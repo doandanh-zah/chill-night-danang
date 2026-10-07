@@ -1,0 +1,575 @@
+import * as THREE from 'three';
+import './style.css';
+import { AudioEngine } from './audio.js';
+import { Input, isTouch } from './input.js';
+import { loadTextures, World } from './world.js';
+import { loadHuman, MonsterView } from './characters.js';
+import { generateLevel } from './level.js';
+import { PostFX } from './postfx.js';
+import { Net } from './net.js';
+import { Voice } from './voice.js';
+import { Game, escapeHtml } from './game.js';
+import { randomSeed } from './rng.js';
+import { t, applyI18n, getLang, setLang } from './i18n.js';
+import { PLAYER_COLORS, MAX_PLAYERS } from './config.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- settings ----------
+const settings = { sens: 1, vol: 0.8, quality: isTouch ? 'low' : 'high', name: '' };
+try {
+  Object.assign(settings, JSON.parse(localStorage.getItem('noclip.settings') || '{}'));
+} catch {}
+const saveSettings = () => {
+  try {
+    localStorage.setItem('noclip.settings', JSON.stringify(settings));
+  } catch {}
+};
+
+// ---------- renderer ----------
+const canvas = $('game');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14100a);
+scene.fog = new THREE.FogExp2(0x1a150b, 0.042);
+scene.add(new THREE.AmbientLight(0xfff0d0, 0.05));
+const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 120);
+scene.add(camera);
+
+let post = null;
+function pixelRatio() {
+  const dpr = window.devicePixelRatio || 1;
+  return settings.quality === 'low' ? Math.min(dpr, 1.25) * 0.75 : settings.quality === 'medium' ? Math.min(dpr, 1.25) : Math.min(dpr, 2);
+}
+function resize() {
+  const w = innerWidth;
+  const h = innerHeight;
+  renderer.setPixelRatio(pixelRatio());
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w / h < 1 ? 85 : 72;
+  camera.updateProjectionMatrix();
+  post?.setSize(w, h, pixelRatio());
+}
+function rebuildPost() {
+  post = new PostFX(renderer, scene, camera, settings.quality);
+  resize();
+}
+addEventListener('resize', resize);
+
+const audio = new AudioEngine();
+audio.setVolume(settings.vol);
+const input = new Input(canvas);
+input.sensitivity = settings.sens;
+
+let assets = null;
+let attract = null;
+let game = null;
+let net = null;
+let voice = null;
+let roster = [];
+let readySet = new Set();
+
+// ---------- screens ----------
+const SCREENS = ['boot', 'title', 'howto', 'settings', 'lobby', 'loading', 'pause', 'end'];
+let returnTo = 'title';
+function show(name) {
+  for (const s of SCREENS) $(s).classList.toggle('show', s === name);
+  current = name;
+}
+let current = 'boot';
+
+function setBar(id, v) {
+  $(id).style.width = `${Math.round(v * 100)}%`;
+}
+
+// ---------- boot ----------
+async function boot() {
+  applyI18n();
+  rebuildPost();
+  let p = [0, 0, 0];
+  const upd = () => setBar('boot-bar', p[0] * 0.4 + p[1] * 0.3 + p[2] * 0.3);
+  const [tex, human] = await Promise.all([
+    loadTextures(renderer, (v) => ((p[0] = v), upd())),
+    loadHuman((v) => ((p[1] = v), upd())),
+    audio.load((v) => ((p[2] = v), upd())),
+  ]);
+  assets = { tex, human };
+  console.info('[noclip] animations:', human.clipNames.join(', '));
+  startAttract();
+  $('name').value = settings.name || '';
+  show('title');
+}
+
+// Menu background: slow drift through a fresh Level 0, with something standing far away.
+function startAttract() {
+  stopAttract();
+  const level = generateLevel(randomSeed());
+  const world = new World(scene, level, assets.tex, settings.quality);
+  const start = level.spawnCell;
+  const dist = level.bfs(start);
+  let far = start;
+  for (let c = 0; c < dist.length; c++) if (dist[c] < 1e8 && dist[c] > dist[far]) far = c;
+  const path = level.path(start, far) || [start];
+  const pts = path.map((c) => level.center(c));
+  const monster = new MonsterView(assets.human);
+  monster.play('idle', 0, 0.5);
+  scene.add(monster.root);
+  attract = { level, world, pts, s: 0, monster, mIdx: Math.min(pts.length - 1, 7), t: 0 };
+  placeAttractMonster();
+}
+function placeAttractMonster() {
+  const a = attract;
+  const [x, z] = a.pts[a.mIdx];
+  a.monster.root.position.set(x, 0, z);
+  a.monster.root.visible = true;
+}
+function stopAttract() {
+  if (!attract) return;
+  scene.remove(attract.world.group, attract.monster.root);
+  for (const l of attract.world.pool) scene.remove(l);
+  attract = null;
+}
+function updateAttract(dt) {
+  const a = attract;
+  a.t += dt;
+  a.s += dt * 1.1;
+  // Walk along the path, cell to cell.
+  const seg = Math.floor(a.s / 3.6);
+  if (seg >= a.pts.length - 2) {
+    startAttract();
+    return;
+  }
+  const f = (a.s % 3.6) / 3.6;
+  const [x0, z0] = a.pts[seg];
+  const [x1, z1] = a.pts[seg + 1];
+  const [x2, z2] = a.pts[Math.min(seg + 2, a.pts.length - 1)];
+  const x = x0 + (x1 - x0) * f;
+  const z = z0 + (z1 - z0) * f;
+  const lx = x1 + (x2 - x1) * f;
+  const lz = z1 + (z2 - z1) * f;
+  camera.position.set(x, 1.6 + Math.sin(a.t * 1.7) * 0.02, z);
+  const yaw = Math.atan2(-(lx - x), -(lz - z));
+  camera.rotation.set(Math.sin(a.t * 0.3) * 0.04, yaw + Math.sin(a.t * 0.23) * 0.12, 0, 'YXZ');
+  const m = a.monster;
+  const mp = m.root.position;
+  m.root.rotation.y = Math.atan2(x - mp.x, z - mp.z);
+  m.update(dt);
+  if (Math.hypot(mp.x - x, mp.z - z) < 9 && a.mIdx < a.pts.length - 1) {
+    a.world.disturb = 0.5;
+    a.mIdx = Math.min(a.pts.length - 1, a.mIdx + 6);
+    placeAttractMonster();
+  }
+  a.world.monsterPos = { x: mp.x, z: mp.z };
+  a.world.update(a.t, camera.position);
+}
+
+// ---------- title ----------
+function playerName() {
+  const n = $('name').value.trim().slice(0, 14) || `Wanderer${(Math.random() * 90 + 10) | 0}`;
+  settings.name = $('name').value.trim();
+  saveSettings();
+  return n;
+}
+function uiClick() {
+  audio.resume();
+  audio.play('uiclick', { vol: 0.4 });
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('button')) uiClick();
+});
+
+$('btn-lang').onclick = () => setLang(getLang() === 'vi' ? 'en' : 'vi');
+$('btn-howto').onclick = () => show('howto');
+$('btn-settings').onclick = () => {
+  returnTo = 'title';
+  openSettings();
+};
+for (const b of document.querySelectorAll('.back')) b.onclick = () => show(returnTo === 'pause' ? 'pause' : 'title');
+
+function openSettings() {
+  $('set-sens').value = settings.sens;
+  $('set-vol').value = settings.vol;
+  $('set-quality').value = settings.quality;
+  show('settings');
+}
+$('set-sens').oninput = (e) => {
+  settings.sens = +e.target.value;
+  input.sensitivity = settings.sens;
+  saveSettings();
+};
+$('set-vol').oninput = (e) => {
+  settings.vol = +e.target.value;
+  audio.setVolume(settings.vol);
+  saveSettings();
+};
+$('set-quality').onchange = (e) => {
+  settings.quality = e.target.value;
+  saveSettings();
+  rebuildPost();
+};
+
+$('btn-solo').onclick = () => {
+  const name = playerName();
+  net = Net.solo();
+  voice = null;
+  roster = [{ id: 'solo', name, index: 0 }];
+  startRound(randomSeed());
+};
+
+$('btn-host').onclick = async () => {
+  const name = playerName();
+  $('title-msg').textContent = t('creating');
+  try {
+    net = new Net();
+    await net.host();
+  } catch (e) {
+    console.warn(e);
+    $('title-msg').textContent = t('errHost');
+    net?.close();
+    net = null;
+    return;
+  }
+  $('title-msg').textContent = '';
+  roster = [{ id: net.id, name, index: 0, host: true }];
+  wireNet();
+  enterLobby();
+};
+
+$('btn-join').onclick = async () => {
+  const code = $('code').value.trim().toUpperCase();
+  if (code.length !== 5) {
+    $('code').focus();
+    return;
+  }
+  const name = playerName();
+  $('title-msg').textContent = t('connecting');
+  net = new Net();
+  wireNet();
+  try {
+    await net.join(code, { t: 'hello', name });
+  } catch (e) {
+    console.warn(e);
+    $('title-msg').textContent = t('errJoin');
+    net?.close();
+    net = null;
+    return;
+  }
+  $('title-msg').textContent = '';
+  roster = [];
+  enterLobby();
+};
+$('code').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') $('btn-join').click();
+});
+
+// ---------- lobby ----------
+function enterLobby() {
+  show('lobby');
+  $('lobby-code').textContent = net.code;
+  $('lobby-msg').textContent = '';
+  if (!voice) voice = new Voice(audio, net.peer, net.id);
+  updateMicButton();
+  renderLobby();
+}
+
+function renderLobby() {
+  const ul = $('lobby-players');
+  ul.innerHTML = '';
+  for (const r of roster) {
+    const li = document.createElement('li');
+    li.style.borderColor = PLAYER_COLORS[r.index % PLAYER_COLORS.length];
+    const tags = [r.id === net.id ? t('you') : '', r.host ? t('hostTag') : ''].filter(Boolean).join(' · ');
+    li.innerHTML = `<span>${escapeHtml(r.name)}</span><span class="tag">${tags}</span>`;
+    ul.appendChild(li);
+  }
+  $('btn-start').classList.toggle('hidden', !net.isHost);
+  $('lobby-wait').classList.toggle('hidden', net.isHost);
+}
+
+function updateMicButton() {
+  const b = $('btn-mic');
+  if (!voice?.stream) b.textContent = t('micAsk');
+  else b.textContent = voice.muted ? t('micOff') : t('micOn');
+}
+$('btn-mic').onclick = async () => {
+  audio.resume();
+  if (!voice) return;
+  if (!voice.stream) {
+    const ok = await voice.enableMic();
+    if (!ok) $('lobby-msg').textContent = t('micDenied');
+  } else voice.setMuted(!voice.muted);
+  updateMicButton();
+};
+$('btn-copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(net.code);
+    $('btn-copy').textContent = t('copied');
+    setTimeout(() => ($('btn-copy').textContent = t('copy')), 1500);
+  } catch {}
+};
+$('btn-leave').onclick = () => leaveAll();
+
+$('btn-start').onclick = () => {
+  if (!net?.isHost) return;
+  net.locked = true;
+  const seed = randomSeed();
+  net.broadcast({ t: 'start', seed, roster });
+  startRound(seed);
+};
+
+function broadcastLobby() {
+  net.broadcast({ t: 'lobby', roster, code: net.code });
+  renderLobby();
+}
+
+function wireNet() {
+  net.on('message', (msg, from) => {
+    if (net.isHost) {
+      if (msg.t === 'hello') {
+        if (roster.find((r) => r.id === from)) return;
+        const used = new Set(roster.map((r) => r.index));
+        let index = 0;
+        while (used.has(index)) index++;
+        if (index >= MAX_PLAYERS) return net.kick(from);
+        roster.push({ id: from, name: String(msg.name || 'Wanderer').slice(0, 14), index });
+        broadcastLobby();
+        audio.play('uiselect', { vol: 0.5 });
+        return;
+      }
+      if (msg.t === 'ready') {
+        readySet.add(from);
+        maybeGo();
+        return;
+      }
+    } else {
+      if (msg.t === 'lobby') {
+        roster = msg.roster;
+        if (current === 'lobby') renderLobby();
+        return;
+      }
+      if (msg.t === 'reject') {
+        leaveAll(msg.reason === 'full' ? t('errFull') : t('errStarted'));
+        return;
+      }
+      if (msg.t === 'start') {
+        roster = msg.roster;
+        startRound(msg.seed);
+        return;
+      }
+      if (msg.t === 'go') {
+        game?.begin();
+        enterPlay();
+        return;
+      }
+      if (msg.t === 'lobbyback') {
+        backToLobby();
+        return;
+      }
+    }
+    game?.onMessage(msg, from);
+  });
+  net.on('leave', (id) => {
+    const r = roster.find((x) => x.id === id);
+    roster = roster.filter((x) => x.id !== id);
+    voice?.drop(id);
+    readySet.delete(id);
+    if (game) {
+      game.playerLeft(id);
+      maybeGo();
+    } else if (r && current === 'lobby') broadcastLobby();
+    if (!game && net.isHost) net.locked = false;
+  });
+  net.on('hostlost', () => leaveAll(t('hostLost')));
+}
+
+// ---------- round ----------
+async function startRound(seed) {
+  show('loading');
+  setBar('load-bar', 0.2);
+  stopAttract();
+  if (game) {
+    game.destroy();
+    game = null;
+  }
+  await new Promise((r) => setTimeout(r, 30));
+  setBar('load-bar', 0.6);
+  game = new Game({
+    renderer,
+    scene,
+    camera,
+    audio,
+    input,
+    human: assets.human,
+    tex: assets.tex,
+    quality: settings.quality,
+    net,
+    voice,
+    roster,
+    seed,
+    myId: net.id,
+    onEnd: onRoundEnd,
+  });
+  // Compile shaders up front so the first frames don't hitch.
+  renderer.compile(scene, camera);
+  setBar('load-bar', 1);
+  if (voice && !net.solo) voice.connectAll(roster.map((r) => r.id));
+  if (isTouch) {
+    try {
+      await document.documentElement.requestFullscreen?.();
+      await screen.orientation?.lock?.('landscape');
+    } catch {}
+  }
+  if (net.solo) {
+    game.begin();
+    enterPlay();
+  } else if (net.isHost) {
+    readySet = new Set([net.id]);
+    maybeGo();
+    setTimeout(() => {
+      if (game && !game.started) {
+        net.broadcast({ t: 'go' });
+        game.begin();
+        enterPlay();
+      }
+    }, 12000);
+  } else net.send({ t: 'ready' });
+}
+
+function maybeGo() {
+  if (!net?.isHost || !game || game.started) return;
+  if (roster.every((r) => readySet.has(r.id))) {
+    net.broadcast({ t: 'go' });
+    game.begin();
+    enterPlay();
+  }
+}
+
+function enterPlay() {
+  show(null);
+  input.enabled = true;
+  input.resetTouchState();
+  if (!isTouch) {
+    input.requestLock();
+    $('lock-hint').classList.toggle('hidden', input.locked);
+  }
+}
+
+canvas.addEventListener('click', () => {
+  audio.resume();
+  if (game && game.started && !game.finished && current === null && !input.locked) input.requestLock();
+});
+input.onLockChange = (locked) => {
+  $('lock-hint').classList.add('hidden');
+  if (!game || !game.started || game.finished) return;
+  if (!locked && current === null) openPause();
+};
+
+function openPause() {
+  input.enabled = false;
+  show('pause');
+}
+$('btn-resume').onclick = () => enterPlay();
+$('btn-pause-settings').onclick = () => {
+  returnTo = 'pause';
+  openSettings();
+};
+$('btn-quit').onclick = () => leaveAll();
+
+function onRoundEnd(ev) {
+  setTimeout(() => {
+    input.enabled = false;
+    input.releaseLock();
+    $('end-title').textContent = ev.win ? t('win') : t('lose');
+    $('end-title').style.color = ev.win ? 'var(--accent)' : 'var(--danger)';
+    const mm = String((ev.time / 60) | 0).padStart(2, '0');
+    const ss = String(ev.time % 60).padStart(2, '0');
+    $('end-stats').innerHTML = `<p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
+    show('end');
+    audio.play(ev.win ? 'bell' : 'glitch4', { vol: 0.6, rate: ev.win ? 1 : 0.7 });
+  }, 1800);
+}
+
+$('btn-again').onclick = () => {
+  if (net?.solo) {
+    startRound(randomSeed());
+    return;
+  }
+  if (net?.isHost) net.broadcast({ t: 'lobbyback' });
+  backToLobby();
+};
+$('btn-end-menu').onclick = () => leaveAll();
+
+function backToLobby() {
+  if (game) {
+    game.destroy();
+    game = null;
+  }
+  input.enabled = false;
+  input.releaseLock();
+  if (net?.isHost) {
+    net.locked = false;
+    broadcastLobby();
+  }
+  startAttract();
+  enterLobby();
+}
+
+function leaveAll(msg) {
+  if (game) {
+    game.destroy();
+    game = null;
+  }
+  voice?.close();
+  voice = null;
+  net?.close();
+  net = null;
+  roster = [];
+  input.enabled = false;
+  input.releaseLock();
+  if (!attract) startAttract();
+  show('title');
+  $('title-msg').textContent = msg || '';
+}
+
+// Dev-only handle for automated testing in the browser console.
+if (import.meta.env.DEV) window.__noclip = { get game() { return game; }, input, audio };
+
+// ---------- loop ----------
+// rAF drives rendering. When the tab is hidden, browsers stop rAF, which would freeze
+// the host's simulation for the whole room, so a worker timer keeps ticking logic.
+let last = performance.now();
+let elapsed = 0;
+function step(render) {
+  const now = performance.now();
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  elapsed += dt;
+  if (game && game.started) {
+    const actions = input.takeActions();
+    if (actions.menu && isTouch) openPause();
+    game.update(dt, actions);
+    if (render) post.render(elapsed, game.fear, game.hit, game.deadFx);
+  } else {
+    input.takeActions();
+    if (attract && render) updateAttract(dt);
+    if (render) post?.render(elapsed, 0.08, 0, 0);
+  }
+}
+function frame() {
+  requestAnimationFrame(frame);
+  step(true);
+}
+const ticker = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 50);'], { type: 'text/javascript' })));
+ticker.onmessage = () => {
+  if (document.hidden) step(false);
+};
+
+boot()
+  .then(() => frame())
+  .catch((e) => {
+    console.error(e);
+    $('boot').querySelector('.dim').textContent = `Error: ${e.message}`;
+  });

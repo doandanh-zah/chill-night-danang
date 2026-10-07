@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0b06" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="NOCLIP — co-op Backrooms horror in your browser." />
+    <title>NOCLIP — Level 0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- Boot loading -->
+    <div id="boot" class="screen show">
+      <div class="logo small">NOCLIP</div>
+      <div class="bar"><div id="boot-bar"></div></div>
+      <div class="dim" data-i18n="loading">Đang tải</div>
+    </div>
+
+    <!-- Title -->
+    <div id="title" class="screen">
+      <div class="title-wrap">
+        <div class="logo" data-text="NOCLIP">NOCLIP</div>
+        <div class="sub">LEVEL 0 <span class="rec">● REC</span></div>
+        <p class="tagline" data-i18n="tagline"></p>
+        <input id="name" maxlength="14" autocomplete="off" data-i18n-ph="name" />
+        <button id="btn-solo" class="btn primary" data-i18n="solo"></button>
+        <button id="btn-host" class="btn" data-i18n="host"></button>
+        <div class="row">
+          <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" data-i18n-ph="code" />
+          <button id="btn-join" class="btn" data-i18n="join"></button>
+        </div>
+        <div class="row small-row">
+          <button id="btn-howto" class="link" data-i18n="howto"></button>
+          <button id="btn-settings" class="link" data-i18n="settings"></button>
+          <button id="btn-lang" class="link">VI / EN</button>
+        </div>
+        <div id="title-msg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- How to -->
+    <div id="howto" class="screen panel-screen">
+      <div class="panel">
+        <h2 data-i18n="howto"></h2>
+        <p class="howto" data-i18n-html="howtoText"></p>
+        <button class="btn back" data-i18n="back"></button>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="screen panel-screen">
+      <div class="panel">
+        <h2 data-i18n="settings"></h2>
+        <label><span data-i18n="sensitivity"></span><input id="set-sens" type="range" min="0.3" max="2.5" step="0.05" /></label>
+        <label><span data-i18n="volume"></span><input id="set-vol" type="range" min="0" max="1" step="0.05" /></label>
+        <label
+          ><span data-i18n="quality"></span>
+          <select id="set-quality">
+            <option value="low" data-i18n="q_low"></option>
+            <option value="medium" data-i18n="q_medium"></option>
+            <option value="high" data-i18n="q_high"></option>
+          </select>
+        </label>
+        <button class="btn back" data-i18n="back"></button>
+      </div>
+    </div>
+
+    <!-- Lobby -->
+    <div id="lobby" class="screen panel-screen">
+      <div class="panel">
+        <h2 data-i18n="lobby"></h2>
+        <div class="dim" data-i18n="roomCode"></div>
+        <div class="code-row"><span id="lobby-code" class="room-code">-----</span><button id="btn-copy" class="btn tiny" data-i18n="copy"></button></div>
+        <div class="dim" data-i18n="players"></div>
+        <ul id="lobby-players"></ul>
+        <button id="btn-mic" class="btn" data-i18n="micAsk"></button>
+        <button id="btn-start" class="btn primary" data-i18n="start"></button>
+        <div id="lobby-wait" class="dim" data-i18n="waitingHost"></div>
+        <button id="btn-leave" class="btn" data-i18n="leave"></button>
+        <div id="lobby-msg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- Round loading -->
+    <div id="loading" class="screen">
+      <div class="logo small">LEVEL 0</div>
+      <div class="bar"><div id="load-bar"></div></div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="rec">● REC <span id="clock">00:00</span></div>
+      <div id="fuses"></div>
+      <div id="objective"></div>
+      <div id="feed"></div>
+      <div id="crosshair"></div>
+      <div id="prompt"></div>
+      <div id="stamina"><div></div></div>
+      <div id="breath" class="hidden"><span data-i18n="breath"></span><div><div></div></div></div>
+      <div id="mic-ind" class="hidden">🎙</div>
+      <div id="spectate" class="hidden"></div>
+    </div>
+    <div id="hide-overlay" class="hidden"></div>
+    <div id="fade"></div>
+    <div id="big" class="hidden"></div>
+
+    <!-- Touch controls -->
+    <div id="touch" class="hidden">
+      <div id="joy"><div id="joy-knob"></div></div>
+      <button data-act="menu" class="tbtn t-menu">II</button>
+      <button data-act="mic" class="tbtn t-mic" data-i18n="b_mic"></button>
+      <button data-act="flash" class="tbtn t-flash" data-i18n="b_flash"></button>
+      <button data-act="crouch" class="tbtn t-crouch" data-i18n="b_crouch"></button>
+      <button data-act="sprint" class="tbtn t-sprint" data-i18n="b_sprint"></button>
+      <button data-act="breath" class="tbtn t-breath hidden" data-i18n="b_breath"></button>
+      <button data-act="interact" class="tbtn t-interact" data-i18n="b_interact"></button>
+    </div>
+
+    <!-- Pause -->
+    <div id="pause" class="screen panel-screen">
+      <div class="panel">
+        <h2 data-i18n="paused"></h2>
+        <button id="btn-resume" class="btn primary" data-i18n="resume"></button>
+        <button id="btn-pause-settings" class="btn" data-i18n="settings"></button>
+        <button id="btn-quit" class="btn" data-i18n="menu"></button>
+      </div>
+    </div>
+
+    <!-- End -->
+    <div id="end" class="screen panel-screen">
+      <div class="panel">
+        <h2 id="end-title"></h2>
+        <div id="end-stats"></div>
+        <button id="btn-again" class="btn primary" data-i18n="again"></button>
+        <button id="btn-end-menu" class="btn" data-i18n="menu"></button>
+      </div>
+    </div>
+
+    <div id="lock-hint" class="hidden" data-i18n="clickToPlay"></div>
+    <div id="rotate" data-i18n="rotate"></div>
+    <div id="scan"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
