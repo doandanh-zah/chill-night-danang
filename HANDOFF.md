@@ -6,7 +6,9 @@ Mốc code đã hoàn thành gần nhất: **`e2bc7f1`**.
 **Phân công tiếp theo:** A (chat này) làm map/ánh sáng/nơi thờ tự/kinh dị; B (chat
 khác do chủ dự án giao) làm truyện/quest/item–tiền/xe đạp/co-op/UI. Xem
 [docs/WORK_SPLIT.md](docs/WORK_SPLIT.md) để biết phạm vi file và cách tích hợp;
-gửi [docs/TASK_B_GAMEPLAY.md](docs/TASK_B_GAMEPLAY.md) cho bên B. Phân công này chưa
+gửi [prompt A](docs/TASK_A_MAP_HORROR.md) / [prompt B](docs/TASK_B_GAMEPLAY.md)
+cho hai nhóm. Code và phân công đã commit tại `4c22c8d`; dùng checkpoint cập nhật
+bộ prompt A/B do chủ dự án gửi làm base chung. Phân công này chưa
 là báo cáo các tính năng mới đã hoàn thành.
 
 Đọc file này trước, sau đó [docs/DANANG_MAP.md](docs/DANANG_MAP.md),

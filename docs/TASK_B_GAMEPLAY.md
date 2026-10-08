@@ -2,7 +2,12 @@
 
 Bạn phụ trách **nửa B** của Chill Night Danang. Đọc `HANDOFF.md` và
 `docs/WORK_SPLIT.md` trước; xem trạng thái hiện tại trong `docs/DANANG_MAP.md`.
-Mốc code chung `e2bc7f1`, handoff `1886936`, branch hiện tại `codex/danang-real-map`.
+Repo: `/Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game`.
+Branch nguồn: `codex/danang-real-map`. Runtime đã kiểm chứng `e2bc7f1`,
+phân công đã commit `4c22c8d`.
+**Bắt đầu từ commit cập nhật bộ prompt A/B mà chủ dự án gửi**, có đủ code và docs;
+không checkout riêng mốc runtime cũ. Kiểm tra `git status`, `git log` và AGENTS.md
+nếu có trước khi sửa. Giữ WIP của nhóm khác.
 
 Agent A đang phụ trách ánh sáng/map/model nơi thờ tự/hiệu ứng bóng ma/âm kinh dị.
 Bạn phụ trách **nghiên cứu truyện VN–Đà Nẵng, cốt truyện, quest graph, item/tiền,

@@ -1,6 +1,11 @@
 # Phân công hai bên — Chill Night Danang
 
-Ngày: 08/10/2026. Mốc code chung: `e2bc7f1`; handoff mới: `1886936`.
+Ngày: 08/10/2026. Runtime đã kiểm chứng: `e2bc7f1`; handoff: `1886936`;
+phân công đã commit: `4c22c8d`.
+**Mốc bắt đầu cho hai nhóm:** commit cập nhật bộ prompt A/B do chủ dự án gửi.
+Commit đó gồm runtime và toàn bộ tài liệu; không checkout riêng `e2bc7f1` vì thiếu
+handoff/phân công mới. Hai nhóm cùng dùng một commit làm base, rồi làm trên branch
+riêng nếu ở checkout/worktree riêng.
 Chủ dự án tự gửi việc sang người/agent ở chat khác; **không tạo agent phụ ở chat này**.
 Đây là phân công công việc tiếp theo, không phải báo cáo đã hoàn thành các tính năng mới.
 
@@ -126,4 +131,7 @@ chủ file áp dụng. Báo sớm nếu contract cần đổi; không âm thầm
 - Asset/dữ liệu mới ngoài phạm vi đã cho phép cần tuân thủ quy tắc download trong
   HANDOFF. Research trang được; không tự tải model/âm/ảnh có bản quyền hay deploy.
 
-Bản giao việc có thể gửi nguyên văn cho bên B: [TASK_B_GAMEPLAY.md](TASK_B_GAMEPLAY.md).
+Prompt có thể gửi nguyên văn:
+
+- Nhóm A: [TASK_A_MAP_HORROR.md](TASK_A_MAP_HORROR.md).
+- Nhóm B: [TASK_B_GAMEPLAY.md](TASK_B_GAMEPLAY.md).
