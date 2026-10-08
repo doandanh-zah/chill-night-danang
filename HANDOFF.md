@@ -3,6 +3,12 @@
 Cập nhật: **08/10/2026**. Branch: **`codex/danang-real-map`**.
 Mốc code đã hoàn thành gần nhất: **`e2bc7f1`**.
 
+**Phân công tiếp theo:** A (chat này) làm map/ánh sáng/nơi thờ tự/kinh dị; B (chat
+khác do chủ dự án giao) làm truyện/quest/item–tiền/xe đạp/co-op/UI. Xem
+[docs/WORK_SPLIT.md](docs/WORK_SPLIT.md) để biết phạm vi file và cách tích hợp;
+gửi [docs/TASK_B_GAMEPLAY.md](docs/TASK_B_GAMEPLAY.md) cho bên B. Phân công này chưa
+là báo cáo các tính năng mới đã hoàn thành.
+
 Đọc file này trước, sau đó [docs/DANANG_MAP.md](docs/DANANG_MAP.md),
 [DESIGN.md](DESIGN.md), [README.md](README.md) và [CREDITS.md](CREDITS.md).
 Handoff này thay thế mô tả cũ về bản đồ ô vuông và cầu tỷ lệ 22%; lịch sử còn trong Git.
