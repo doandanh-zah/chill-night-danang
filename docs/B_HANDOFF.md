@@ -109,6 +109,10 @@ tăng chuỗi này.
 | `tools/verify-gameplay-coop.mjs` (3 context PeerJS thật) | Pass. Peer `gameplay-0` bị từ chối; 3 peer cùng quest sites; client mở túi, bag lặp không đổi seq; hai client nhặt cùng tờ tiền → 1 lần cộng, ví giống nhau; 3 người cùng trả tiền với 20.000đ → đúng 2 xe; client đạp 26–37 m qua collision, host và client kia thấy xe đúng vị trí; client bị “rơi” 1 event `park` → snapshot sửa lại khớp host; client chết khi đang lái + giữ kẹp tóc → xe đỗ lại, kẹp tóc rơi tại chỗ, client khác nhặt; client đóng tab khi đang lái + giữ kẹp tóc → host phát hiện sau 12,7 s (heartbeat), xe đỗ, kẹp tóc rơi, host nhặt. 0 lỗi console. Một lượt chạy trước đó hỏng vì server tín hiệu PeerJS công cộng mất kết nối; chạy lại pass |
 | `tools/verify-gameplay-perf.mjs` | Chạy được nhưng **số không dùng được**: Chromium headless trên máy này chỉ ~3–7 FPS (render phần mềm). Chưa có số FPS thực |
 
+**Thử merge với A (`898513a`):** `git merge-tree` không xung đột; bản merge tạm build pass và
+`verify-quest-logic` pass; `shrines.js` của A giữ footprint 1,3 × 1,15 khớp `SITE_SIZE.shrine`.
+Chưa chạy test browser trên bản merge (đó là bước tích hợp của A).
+
 **Phần dùng teleport:** chỉ trong test co-op để xếp nhiều người vào vị trí (`a@bag`,
 `a@note`, `host@station`, `a@bike`, …, liệt kê trong `raw/verification/B-gameplay-coop-report.json`).
 Đi bộ/đạp qua collision được chứng minh ở test solo. Cái chết trong test co-op là event
