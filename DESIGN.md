@@ -4,14 +4,18 @@ Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) i
 
 ## Map
 
-Generated from a seed each round; stylized, not to scale.
+Static OpenStreetMap geography at 1:1 scale around the Dragon Bridge. Seeded
+randomness still controls the blackout, altars, hiding places and street furniture.
+See [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for accuracy limits and evidence.
 
-- **Han river** runs north–south through the middle (120 m wide in game), with concrete embankments and railings.
-- **Dragon Bridge** crosses it at the centre: the "SMS CAU RONG" model, scaled to 22% and tilted so both ends meet street level, leaving a gentle hump. The dragon rides the median; players walk on either carriageway. Its LEDs cycle colours.
-- **West bank (Bạch Đằng):** riverside promenade with trees, benches and lamps, then a street, then blocks of tube houses cut by narrow alleys (hẻm).
-- **East bank (Trần Hưng Đạo / An Hải):** the Cá Chép Hóa Rồng statue north of the bridge head, the Love Lock pier (Cầu Tình Yêu) with red heart lanterns south of it, then more blocks and alleys.
-- Shopfronts have rolling shutters and Vietnamese signs; balconies, AC units, rooftop water tanks, tangled power lines, parked scooters, stainless street-food tables with red plastic stools.
-- Most street lamps are dead or flickering; the bridge, the pier hearts and the distant districts still glow.
+- **Han river:** actual curved banks, islands and piers; about 566 m across the Dragon crossing in this extract.
+- **Dragon Bridge:** existing CC BY model in real metres, aligned with OSM, original deck profile and approaches joining the real road endpoints. The dragon rides the median; players walk either carriageway. LEDs still cycle colours.
+- **Other bridges:** procedural Han River swing bridge about 1.2 km north and Tran Thi Ly cable-stayed bridge about 1.2 km south. They are non-walkable scenery; Nguyen Van Troi is visible beside Tran Thi Ly.
+- **West bank:** Bach Dang, Tran Phu, Nguyen Van Linh, APEC park and Cham museum footprints from OSM.
+- **East bank:** Tran Hung Dao / Vo Van Kiet, actual buildings, carp statue and Love pier north of the Dragon's head.
+- **Streets:** separate roads and sidewalks, lane markings, street-name signs, planted riverfront, quays and railings. Houses use surveyed footprints, with estimated heights wherever tags are missing and procedural facade decoration.
+- **Playable bounds:** 1,600 × 1,200 m, with the rest visible as scenery. Ghost/objectives stay on the reachable component; six altars split three per bank.
+- **Mood:** district blackout at 2 a.m.; most local street lamps dark or flickering, bridge LEDs and pier hearts glowing. Distant city windows use simplified emissive surfaces.
 
 ## Round flow
 

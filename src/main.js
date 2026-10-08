@@ -13,6 +13,7 @@ import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
 import { t, applyI18n, getLang, setLang } from './i18n.js';
 import { PLAYER_COLORS, MAX_PLAYERS, CELL } from './config.js';
+import { MAP_VERSION } from './geography.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -34,9 +35,9 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070a12);
-scene.fog = new THREE.FogExp2(0x0a0e18, 0.024);
+scene.fog = new THREE.FogExp2(0x0a0e18, 0.00048);
 scene.add(new THREE.AmbientLight(0x8090b0, 0.08));
-const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 900);
+const camera = new THREE.PerspectiveCamera(72, 1, 0.08, 18000);
 scene.add(camera);
 
 let post = null;
@@ -123,13 +124,13 @@ function startAttract() {
 function placeAttractMonster() {
   const a = attract;
   const [x, z] = a.pts[a.mIdx];
-  a.monster.root.position.set(x, 0, z);
+  a.monster.root.position.set(x, a.level.heightAt(x, z), z);
   a.monster.root.visible = true;
 }
 function stopAttract() {
   if (!attract) return;
-  scene.remove(attract.world.group, attract.monster.root);
-  for (const l of attract.world.pool) scene.remove(l);
+  attract.world.dispose();
+  scene.remove(attract.monster.root);
   attract = null;
 }
 function updateAttract(dt) {
@@ -150,7 +151,7 @@ function updateAttract(dt) {
   const z = z0 + (z1 - z0) * f;
   const lx = x1 + (x2 - x1) * f;
   const lz = z1 + (z2 - z1) * f;
-  camera.position.set(x, 1.6 + Math.sin(a.t * 1.7) * 0.02, z);
+  camera.position.set(x, a.level.heightAt(x, z) + 1.6 + Math.sin(a.t * 1.7) * 0.02, z);
   const yaw = Math.atan2(-(lx - x), -(lz - z));
   camera.rotation.set(Math.sin(a.t * 0.3) * 0.04, yaw + Math.sin(a.t * 0.23) * 0.12, 0, 'YXZ');
   const m = a.monster;
@@ -249,7 +250,7 @@ $('btn-join').onclick = async () => {
   net = new Net();
   wireNet();
   try {
-    await net.join(code, { t: 'hello', name });
+    await net.join(code, { t: 'hello', name, mapVersion: MAP_VERSION });
   } catch (e) {
     console.warn(e);
     $('title-msg').textContent = t('errJoin');
@@ -316,12 +317,12 @@ $('btn-start').onclick = () => {
   if (!net?.isHost) return;
   net.locked = true;
   const seed = randomSeed();
-  net.broadcast({ t: 'start', seed, roster });
+  net.broadcast({ t: 'start', seed, roster, mapVersion: MAP_VERSION });
   startRound(seed);
 };
 
 function broadcastLobby() {
-  net.broadcast({ t: 'lobby', roster, code: net.code });
+  net.broadcast({ t: 'lobby', roster, code: net.code, mapVersion: MAP_VERSION });
   renderLobby();
 }
 
@@ -329,6 +330,11 @@ function wireNet() {
   net.on('message', (msg, from) => {
     if (net.isHost) {
       if (msg.t === 'hello') {
+        if (msg.mapVersion !== MAP_VERSION) {
+          net.sendTo(from, { t: 'reject', reason: 'map' });
+          setTimeout(() => net?.kick(from), 300);
+          return;
+        }
         if (roster.find((r) => r.id === from)) return;
         const used = new Set(roster.map((r) => r.index));
         let index = 0;
@@ -346,15 +352,17 @@ function wireNet() {
       }
     } else {
       if (msg.t === 'lobby') {
+        if (msg.mapVersion !== MAP_VERSION) return leaveAll(t('errMap'));
         roster = msg.roster;
         if (current === 'lobby') renderLobby();
         return;
       }
       if (msg.t === 'reject') {
-        leaveAll(msg.reason === 'full' ? t('errFull') : t('errStarted'));
+        leaveAll(msg.reason === 'map' ? t('errMap') : msg.reason === 'full' ? t('errFull') : t('errStarted'));
         return;
       }
       if (msg.t === 'start') {
+        if (msg.mapVersion !== MAP_VERSION) return leaveAll(t('errMap'));
         roster = msg.roster;
         startRound(msg.seed);
         return;
@@ -428,13 +436,6 @@ async function startRound(seed) {
   } else if (net.isHost) {
     readySet = new Set([net.id]);
     maybeGo();
-    setTimeout(() => {
-      if (game && !game.started) {
-        net.broadcast({ t: 'go' });
-        game.begin();
-        enterPlay();
-      }
-    }, 12000);
   } else net.send({ t: 'ready' });
 }
 

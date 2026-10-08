@@ -79,7 +79,7 @@ export class Game {
       p.z = p.tz = sz + Math.sin(a) * 0.9;
       if (p.id !== this.myId) {
         p.view = new PlayerView(this.human, p.index, p.name, p.color, this.world.lm.uniforms);
-        p.view.root.position.set(p.x, 0, p.z);
+        p.view.root.position.set(p.x, this.level.heightAt(p.x, p.z), p.z);
         this.scene.add(p.view.root);
       }
     }
@@ -145,8 +145,7 @@ export class Game {
   }
 
   destroy() {
-    this.scene.remove(this.world.group);
-    for (const l of this.world.pool) this.scene.remove(l);
+    this.world.dispose();
     for (const p of this.players.values()) if (p.view) this.scene.remove(p.view.root);
     for (const l of this.remoteLights) this.scene.remove(l, l.target);
     this.scene.remove(this.mview.root);
@@ -268,8 +267,8 @@ export class Game {
         const f = this.level.fuses[ev.id];
         const by = this.players.get(ev.by);
         // Lighter flick, then the altar's little bell.
-        this.audio.play('click', { vol: 0.7, rate: 0.8, pos: [f.x, 1, f.z] });
-        this.audio.play('bell', { vol: 0.6, rate: 2.2, pos: [f.x, 1, f.z], reverb: 0.6 });
+        this.audio.play('click', { vol: 0.7, rate: 0.8, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z] });
+        this.audio.play('bell', { vol: 0.6, rate: 2.2, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z], reverb: 0.6 });
         if (ev.by === this.myId) this.audio.play('pickup', { vol: 0.5 });
         this.showFeed(t('gotFuse', { n: by?.name ?? '?', c: this.fuses.size }));
         this.level.drainLights(this.fuses.size);
@@ -298,7 +297,7 @@ export class Game {
           $('hide-overlay').className = this.level.hides[ev.spot].type;
         } else {
           const s = this.level.hides[ev.spot];
-          this.audio.play(s.type === 'locker' ? 'latch' : 'creak1', { pos: [s.x, 1, s.z], vol: 0.8, reverb: 0.3 });
+          this.audio.play(s.type === 'locker' ? 'latch' : 'creak1', { pos: [s.x, this.level.heightAt(s.x, s.z) + 1, s.z], vol: 0.8, reverb: 0.3 });
         }
         break;
       }
@@ -314,7 +313,7 @@ export class Game {
         } else {
           const s = this.level.hides[ev.spot];
           if (s) {
-            this.audio.play(s.type === 'locker' ? 'dooropen' : 'creak2', { pos: [s.x, 1, s.z], vol: 0.8, reverb: 0.3 });
+            this.audio.play(s.type === 'locker' ? 'dooropen' : 'creak2', { pos: [s.x, this.level.heightAt(s.x, s.z) + 1, s.z], vol: 0.8, reverb: 0.3 });
             p.x = p.tx = s.exitX;
             p.z = p.tz = s.exitZ;
           }
@@ -323,7 +322,7 @@ export class Game {
       }
       case 'open': {
         const s = this.level.hides[ev.spot];
-        if (s) this.audio.play('metalhit', { pos: [s.x, 1, s.z], vol: 1, reverb: 0.6, rate: 0.8 });
+        if (s) this.audio.play('metalhit', { pos: [s.x, this.level.heightAt(s.x, s.z) + 1, s.z], vol: 1, reverb: 0.6, rate: 0.8 });
         break;
       }
       case 'kill': {
@@ -332,7 +331,7 @@ export class Game {
         if (p.hidden !== null) this.occupied.delete(p.hidden);
         if (ev.id === this.myId) this.startJumpscare();
         else {
-          this.audio.play('fscream2', { pos: [p.x, 1.5, p.z], vol: 1.2, rate: 0.9, reverb: 0.8, ref: 5 });
+          this.audio.play('fscream2', { pos: [p.x, this.level.heightAt(p.x, p.z) + 1.5, p.z], vol: 1.2, rate: 0.9, reverb: 0.8, ref: 5 });
           this.showFeed(t('caught', { n: p.name }), true);
           if (p.view) p.view.root.visible = false;
         }
@@ -342,7 +341,7 @@ export class Game {
       case 'escape': {
         if (!p || p.escaped) return;
         p.escaped = true;
-        this.audio.play('dooropen', { pos: [this.level.exit.x, 1, this.level.exit.z], vol: 1, reverb: 0.5 });
+        this.audio.play('dooropen', { pos: [this.level.exit.x, this.level.heightAt(this.level.exit.x, this.level.exit.z) + 1, this.level.exit.z], vol: 1, reverb: 0.5 });
         this.showFeed(t('escaped', { n: p.name }));
         if (ev.id === this.myId) this.localEscaped();
         else if (p.view) p.view.root.visible = false;
@@ -368,7 +367,7 @@ export class Game {
       }
       case 'msfx': {
         const muffled = !this.level.los(this.camera.position.x, this.camera.position.z, this.mon.x, this.mon.z);
-        this.audio.play(ev.name, { pos: [this.mon.x, 2.2, this.mon.z], vol: ev.vol ?? 1, rate: ev.rate ?? 1, reverb: 0.8, muffled, ref: 3 });
+        this.audio.play(ev.name, { pos: [this.mon.x, this.level.heightAt(this.mon.x, this.mon.z) + 2.2, this.mon.z], vol: ev.vol ?? 1, rate: ev.rate ?? 1, reverb: 0.8, muffled, ref: 3 });
         break;
       }
       case 'over': {
@@ -690,7 +689,7 @@ export class Game {
     const crouch = p.flags & F_CROUCH;
     if (p.hidden !== null) {
       const s = this.level.hides[p.hidden];
-      this.camera.position.set(s.x + s.nx * 0.05, s.type === 'locker' ? 1.55 : 0.42, s.z + s.nz * 0.05);
+      this.camera.position.set(s.x + s.nx * 0.05, this.level.heightAt(s.x, s.z) + (s.type === 'locker' ? 1.55 : 0.42), s.z + s.nz * 0.05);
       this.camera.rotation.set(0, Math.atan2(-s.nx, -s.nz), 0, 'YXZ');
       $('hide-overlay').className = s.type;
     } else {
@@ -794,7 +793,7 @@ export class Game {
     // Monster breathing loop
     if (this.mbreath) {
       if (d < 20 && !this.jumpscare) {
-        this.mbreath.setPos(m.x, 1.6, m.z);
+        this.mbreath.setPos(m.x, this.level.heightAt(m.x, m.z) + 1.6, m.z);
         this.mbreath.setVol(1 - d / 20);
         this.mbreath.setMuffled(!this.level.los(this.camera.position.x, this.camera.position.z, m.x, m.z));
       } else this.mbreath.setVol(0);
@@ -819,7 +818,7 @@ export class Game {
       for (const f of this.level.fuses) {
         if (this.fuses.has(f.id)) continue;
         const fd = Math.hypot(f.x - this.camera.position.x, f.z - this.camera.position.z);
-        if (fd < 18) this.audio.play('bell', { pos: [f.x, 1.2, f.z], vol: 0.35, rate: 2.6, reverb: 0.5, ref: 1.5 });
+        if (fd < 18) this.audio.play('bell', { pos: [f.x, this.level.heightAt(f.x, f.z) + 1.2, f.z], vol: 0.35, rate: 2.6, reverb: 0.5, ref: 1.5 });
       }
     }
     // Dragon fire bursts roar.
@@ -836,7 +835,7 @@ export class Game {
         this.bellT = 2.8;
         const e = this.level.exit;
         const muffled = !this.level.los(this.camera.position.x, this.camera.position.z, e.x, e.z);
-        this.audio.play('bell', { pos: [e.x, 2.5, e.z], vol: 1.6, rate: 0.8, reverb: 0.7, muffled, ref: 10 });
+        this.audio.play('bell', { pos: [e.x, this.level.heightAt(e.x, e.z) + 2.5, e.z], vol: 1.6, rate: 0.8, reverb: 0.7, muffled, ref: 10 });
       }
     }
     // Distant unsettling sounds

@@ -1,0 +1,135 @@
+// Requires Playwright (or PLAYWRIGHT_MODULE pointing at its installed index.mjs).
+// No production mutation. Evidence stays under ignored raw/verification/.
+import { mkdir, writeFile } from 'node:fs/promises';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}),
+});
+const low = process.env.DANANG_QUALITY === 'low';
+const page = await browser.newPage({
+  viewport: low ? { width: 844, height: 390 } : { width: 1440, height: 900 },
+  hasTouch: low,
+  isMobile: low,
+});
+await page.addInitScript((quality) => localStorage.setItem('cnd.settings', JSON.stringify({ quality })), low ? 'low' : 'high');
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => {
+  if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`);
+});
+page.on('response', (r) => {
+  if (r.status() >= 400) console.log('HTTP failure', r.status(), r.url());
+});
+await mkdir('raw/verification', { recursive: true });
+try {
+  await page.goto(process.env.DANANG_URL || 'http://127.0.0.1:5179', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#title.show', { timeout: 60000 });
+  await page.click('#btn-solo');
+  await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 60000 });
+  await page.evaluate(() => {
+    document.exitPointerLock();
+    __cnd.input.enabled = false;
+    __cnd.game.me.camOverride = true;
+  });
+  await page.waitForTimeout(300);
+  await page.evaluate(() => {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('show'));
+  });
+  const info = await page.evaluate(() => {
+    const g = __cnd.game,
+      L = g.level,
+      f = L.frame;
+    return {
+      spawn: L.center(L.spawnCell),
+      exit: L.exit,
+      altars: L.fuses.length,
+      hides: L.hides.length,
+      props: L.props.length,
+      walkable: L.walkable.length,
+      profile: { start: f.start, end: f.end, offY: f.offY, k: f.k },
+      sources: g.world.lightSources.length,
+      lightTargets: g.world.lightTargets.length,
+    };
+  });
+  console.log('Loaded', JSON.stringify(info));
+  const frameTimes = await page.evaluate(async () => {
+    const times = [];
+    let last = performance.now();
+    for (let i = 0; i < 90; i++)
+      await new Promise((resolve) =>
+        requestAnimationFrame((t) => {
+          times.push(t - last);
+          last = t;
+          resolve();
+        }),
+      );
+    times.sort((a, b) => a - b);
+    return { medianMs: times[45], p95Ms: times[85], fps: 1000 / times[45] };
+  });
+  console.log('Headless frame timing', JSON.stringify(frameTimes));
+  for (const [name, position, target] of [
+    ['river-overview', [790, 220, 1050], [790, 16, 540]],
+    ['dragon-deck', null, null],
+    ['han-bridge', [800, 38, 510], [777, 15, -635]],
+    ['tran-thi-ly', [840, 55, 620], [1084, 60, 1800]],
+    ['west-street', [346, 1.7, 658], [476, 10, 600]],
+  ]) {
+    await page.evaluate(
+      ({ name, position, target }) => {
+        const g = __cnd.game,
+          f = g.level.frame;
+        if (name === 'dragon-deck') {
+          const p = f.world(5, 11);
+          position = [p.x, f.heightAt(p.x, p.z) + 1.7, p.z];
+          const q = f.world(120, 0);
+          target = [q.x, 27, q.z];
+        }
+        g.camera.position.set(...position);
+        g.camera.lookAt(...target);
+        __cnd.renderNow();
+      },
+      { name, position, target },
+    );
+    await page.screenshot({ path: `raw/verification/${low ? 'low-' : ''}${name}.png` });
+  }
+  // Host-side objective flow exercises real request validation, not just setPower.
+  const solo = await page.evaluate(() => {
+    const g = __cnd.game;
+    g.me.camOverride = false;
+    for (const f of g.level.fuses) {
+      g.me.x = f.x + f.nx;
+      g.me.z = f.z + f.nz;
+      g.local.x = g.me.x;
+      g.local.z = g.me.z;
+      g.handleRequest(g.myId, { k: 'fuse', id: f.id });
+    }
+    const lit = g.fuses.size,
+      power = g.power;
+    g.me.x = g.level.exit.x;
+    g.me.z = g.level.exit.z;
+    g.local.x = g.me.x;
+    g.local.z = g.me.z;
+    g.handleRequest(g.myId, { k: 'escape' });
+    return { lit, power, escaped: g.local.escaped };
+  });
+  if (solo.lit !== 6 || !solo.power || !solo.escaped) throw new Error(`Solo flow failed: ${JSON.stringify(solo)}`);
+  console.log('Solo objective flow', JSON.stringify(solo));
+  await page.waitForSelector('#end.show', { timeout: 10000 });
+  await page.click('#btn-end-menu');
+  await page.waitForSelector('#title.show', { timeout: 30000 });
+  await page.click('#btn-solo');
+  await page.waitForFunction(() => __cnd.game?.started, null, { timeout: 60000 });
+  await page.evaluate(() => __cnd.renderNow());
+  const replay = await page.evaluate(() => ({ started: __cnd.game.started, altars: __cnd.game.level.fuses.length }));
+  if (!replay.started || replay.altars !== 6) throw new Error('Replay after disposing the previous World failed');
+  console.log('Replay after World disposal', JSON.stringify(replay));
+  console.log('Errors', JSON.stringify(errors));
+  await writeFile(
+    `raw/verification/${low ? 'low-' : ''}browser-report.json`,
+    JSON.stringify({ info, frameTimes, solo, replay, errors }, null, 2),
+  );
+  if (errors.length) throw new Error('Browser console errors');
+} finally {
+  await browser.close();
+}

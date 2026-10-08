@@ -1,5 +1,12 @@
 # Handoff: make the map look like the real Da Nang
 
+> **Update 2026-10-08:** work now lives on `codex/danang-real-map`.
+> The owner authorised OSM downloads and chose 1:1. The map now uses a baked OSM
+> database, a true-scale Dragon model and procedural neighbouring bridges.
+> Read [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for the current implementation,
+> verification evidence and remaining fidelity gaps. The old grid/22% description
+> below is the historical baseline, superseded by that document.
+
 For the next agent working on **Chill Night Danang**. Read this, then [DESIGN.md](DESIGN.md) (game design), [README.md](README.md) (run/build/code map) and [CREDITS.md](CREDITS.md) (licences).
 
 ## The ask (from the owner, verbatim intent)

@@ -646,3 +646,14 @@ select:focus {
     font-size: 40px;
   }
 }
+:root .map-credit {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  z-index: 60;
+  color: #c0c8ce;
+  background: #070a12b3;
+  padding: 3px 5px;
+  font: 10px Arial, sans-serif;
+  text-decoration: none;
+}

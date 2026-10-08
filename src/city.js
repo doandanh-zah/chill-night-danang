@@ -1,0 +1,423 @@
+import * as THREE from 'three';
+import { CITY, DRAGON_AXIS, bounds, roadDistance, inside } from './geography.js';
+import { GeoBuilder } from './world.js';
+import { mulberry32 } from './rng.js';
+import { skylineTexture, SHOP_NAMES } from './textures.js';
+
+const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
+export function polygonGeometry(points, holes = []) {
+  const s = shapeOf(points);
+  s.holes = holes.map((p) => new THREE.Path(p.map(([x, z]) => new THREE.Vector2(x, -z))));
+  const g = new THREE.ShapeGeometry(s);
+  g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position,
+    uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 3, p.getZ(i) / 3);
+  return g;
+}
+function strip(builder, a, b, width, yA, yB, uvScale = 5, color) {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1],
+    len = Math.hypot(dx, dz);
+  if (len < 0.05) return;
+  const nx = ((-dz / len) * width) / 2,
+    nz = ((dx / len) * width) / 2;
+  builder.quad(
+    [a[0] + nx, yA, a[1] + nz],
+    [b[0] + nx, yB, b[1] + nz],
+    [b[0] - nx, yB, b[1] - nz],
+    [a[0] - nx, yA, a[1] - nz],
+    [0, 1, 0],
+    [
+      [0, 0],
+      [len / uvScale, 0],
+      [len / uvScale, width / uvScale],
+      [0, width / uvScale],
+    ],
+    color,
+  );
+}
+const foot = (r) => ['footway', 'pedestrian', 'path', 'steps', 'cycleway'].includes(r.kind);
+export function buildCityGround(w) {
+  const t = w.tex,
+    L = w.level;
+  // Exact river outline cut out of land; river is lower than the quays.
+  const land = polygonGeometry(
+    [
+      [-4500, -5500],
+      [5000, -5500],
+      [5000, 14500],
+      [-4500, 14500],
+    ],
+    CITY.waters.map((p) => p.points),
+  );
+  w.add(new THREE.Mesh(land, w.mat({ map: t.concrete_color, color: 0x535450, roughness: 1 }))).position.y = -0.04;
+  const islandMat = w.mat({ map: t.concrete_color, color: 0x535450, roughness: 1 });
+  for (const water of CITY.waters)
+    for (const island of water.holes || []) w.add(new THREE.Mesh(polygonGeometry(island), islandMat)).position.y = -0.04;
+  const parkMat = w.mat({ color: 0x26372a, roughness: 1 });
+  for (const p of CITY.parks) w.add(new THREE.Mesh(polygonGeometry(p.points), parkMat)).position.y = 0.015;
+  const road = new GeoBuilder(),
+    sidewalk = new GeoBuilder(),
+    markings = new GeoBuilder(),
+    kerb = new GeoBuilder();
+  for (const r of CITY.roads) {
+    if (r.bridge) continue;
+    for (let i = 1; i < r.points.length; i++) {
+      const a = r.points[i - 1],
+        b = r.points[i],
+        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len < 0.1) continue;
+      // OSM footpaths remain paths; each carriageway gets its own widths.
+      strip(sidewalk, a, b, r.width + (foot(r) ? 0 : 6), 0.1, 0.1, 2.2);
+      if (foot(r)) continue;
+      strip(road, a, b, r.width, 0.115, 0.115);
+      const nx = -(b[1] - a[1]) / len,
+        nz = (b[0] - a[0]) / len;
+      for (const sign of [-1, 1]) {
+        const d = (r.width / 2 + 0.12) * sign;
+        strip(kerb, [a[0] + nx * d, a[1] + nz * d], [b[0] + nx * d, b[1] + nz * d], 0.18, 0.17, 0.17);
+      }
+      if (r.width >= 8) {
+        for (let d = 2; d < len - 1; d += 9) {
+          const dx = (b[0] - a[0]) / len,
+            dz = (b[1] - a[1]) / len;
+          strip(
+            markings,
+            [a[0] + dx * d, a[1] + dz * d],
+            [a[0] + dx * Math.min(len, d + 3), a[1] + dz * Math.min(len, d + 3)],
+            0.13,
+            0.125,
+            0.125,
+          );
+        }
+      }
+    }
+  }
+  w.add(
+    new THREE.Mesh(
+      sidewalk.build(),
+      w.mat({ map: t.paving_color, normalMap: t.paving_normal, color: 0xaaa39a, roughness: 0.95 }),
+    ),
+  );
+  w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, color: 0x72767c, roughness: 0.9 })));
+  w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9 })));
+  w.add(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })));
+  // Ramps follow the same profile as collision/players, and meet the street.
+  const f = L.frame,
+    ramps = new GeoBuilder(),
+    edges = new GeoBuilder(),
+    lines = new GeoBuilder();
+  for (const [start, end] of [
+    [f.start - f.rampWest, f.start],
+    [f.end, f.end + f.rampEast],
+  ]) {
+    for (let s = start; s < end; s += 4) {
+      const e = Math.min(end, s + 4),
+        a = f.world(s),
+        b = f.world(e),
+        ya = f.heightAt(a.x, a.z),
+        yb = f.heightAt(b.x, b.z);
+      strip(ramps, [a.x, a.z], [b.x, b.z], 38, ya, yb);
+      for (const d of [-18.5, 18.5]) {
+        const ap = f.world(s, d),
+          bp = f.world(e, d);
+        strip(edges, [ap.x, ap.z], [bp.x, bp.z], 0.5, ya + 0.35, yb + 0.35);
+      }
+      for (const d of [-5.2, -10.5, 5.2, 10.5])
+        if (Math.floor((s - start) / 4) % 3 !== 2) {
+          const ap = f.world(s, d),
+            bp = f.world(e, d);
+          strip(lines, [ap.x, ap.z], [bp.x, bp.z], 0.14, ya + 0.02, yb + 0.02);
+        }
+    }
+  }
+  w.add(new THREE.Mesh(ramps.build(), w.mat({ map: t.road_color, color: 0x73767c, side: THREE.DoubleSide })));
+  w.add(new THREE.Mesh(edges.build(), w.mat({ color: 0xc1bdac })));
+  w.add(new THREE.Mesh(lines.build(), w.mat({ color: 0xd8d1ba })));
+  // Visible perimeter: construction fencing, distinct from real buildings.
+  const fence = new GeoBuilder();
+  const landAt = (x,z) => !CITY.waters.some(w => inside(x,z,w.points) && !(w.holes || []).some(h => inside(x,z,h)));
+  // Keep the river corridor visually continuous beyond the playable boundary.
+  for(const z of [7,L.size.z-8])for(let x=7;x<L.size.x-7;x+=4) {
+    if(landAt(x+2,z))fence.box(x,0,z,Math.min(x+4,L.size.x-7),1.3,z+1,'zZY');
+  }
+  for(const x of [7,L.size.x-8])for(let z=8;z<L.size.z-8;z+=4) {
+    if(landAt(x,z+2))fence.box(x,0,z,x+1,1.3,Math.min(z+4,L.size.z-8),'xXY');
+  }
+  w.add(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })));
+  buildStreetNames(w);
+}
+
+// Facades use their real outlines. Untagged heights are explicitly estimates.
+// Merge geometry in 200 m chunks so frustum/distance culling still works.
+export function buildCityBuildings(w) {
+  const chunks = new Map(),
+    t = w.tex;
+  const skyline = skylineTexture();
+  const wallMat = w.mat({
+    map: t.plaster_color,
+    normalMap: t.plaster_normal,
+    vertexColors: true,
+    roughness: 0.87,
+    side: THREE.DoubleSide,
+  });
+  const winMat = w.mat({ map: t.window, roughness: 0.28, metalness: 0.25, side: THREE.DoubleSide });
+  const litMat = new THREE.MeshBasicMaterial({ map: skyline, color: 0xa7b5ca, side: THREE.DoubleSide });
+  const shutterMat = w.mat({ map: t.shutter, roughness: 0.65, side: THREE.DoubleSide });
+  const signMat = w.mat({ map: t.sign, roughness: 0.7, side: THREE.DoubleSide });
+  const roofMat = w.mat({ color: 0x555852, roughness: 1, side: THREE.DoubleSide });
+  const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
+  w.cityChunks = [];
+  const hash = (s) => {
+    let h = 2166136261;
+    for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return h >>> 0;
+  };
+  for (const building of CITY.buildings) {
+    const p = building.points.slice(0, -1);
+    if (p.length < 3) continue;
+    const b = bounds(p),
+      cx = (b.x0 + b.x1) / 2,
+      cz = (b.z0 + b.z1) / 2,
+      key = `${Math.floor(cx / 200)},${Math.floor(cz / 200)}`;
+    let chunk = chunks.get(key);
+    if (!chunk)
+      chunks.set(
+        key,
+        (chunk = {
+          cx: Math.floor(cx / 200) * 200 + 100,
+          cz: Math.floor(cz / 200) * 200 + 100,
+          walls: new GeoBuilder(true),
+          windows: new GeoBuilder(),
+          lit: new GeoBuilder(),
+          shutters: new GeoBuilder(),
+          signs: new GeoBuilder(),
+          roof: new GeoBuilder(),
+        }),
+      );
+    const seed = hash(building.id),
+      rng = mulberry32(seed);
+    const hotel = /hotel|khách sạn|Vanda/i.test(building.name),
+      church = /Nhà thờ Chính tòa/.test(building.name);
+    const h = building.height || (church ? 22 : hotel ? 35 : 9.9 + (seed % 4) * 3.3),
+      floors = Math.max(1, Math.floor(h / 3.3));
+    const col = new THREE.Color(church ? 0xd9919b : palette[seed % palette.length]);
+    const near = cx > 0 && cz > 0 && cx < w.level.size.x && cz < w.level.size.z;
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i],
+        b = p[(i + 1) % p.length],
+        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len < 0.2) continue;
+      const dx = (b[0] - a[0]) / len,
+        dz = (b[1] - a[1]) / len,
+        n = [-dz, 0, dx];
+      chunk.walls.quad(
+        [a[0], 0, a[1]],
+        [b[0], 0, b[1]],
+        [b[0], h, b[1]],
+        [a[0], h, a[1]],
+        n,
+        [
+          [0, 0],
+          [len / 3, 0],
+          [len / 3, h / 3],
+          [0, h / 3],
+        ],
+        col,
+      );
+      const quad = (g, u0, u1, y0, y1, uv, out = 0.025) =>
+        g.quad(
+          [a[0] + dx * u0 - dz * out, y0, a[1] + dz * u0 + dx * out],
+          [a[0] + dx * u1 - dz * out, y0, a[1] + dz * u1 + dx * out],
+          [a[0] + dx * u1 - dz * out, y1, a[1] + dz * u1 + dx * out],
+          [a[0] + dx * u0 - dz * out, y1, a[1] + dz * u0 + dx * out],
+          n,
+          uv,
+        );
+      if (h > 45 || !near) {
+        // One tiled window surface per wall, not thousands of separate windows.
+        quad(chunk.lit, 0.6, len - 0.6, 3.4, h - 0.4, [
+          [0, 0],
+          [len / 20, 0],
+          [len / 20, h / 40],
+          [0, h / 40],
+        ]);
+      } else {
+        const count = Math.max(1, Math.floor(len / 3.5)),
+          spacing = len / count;
+        for (let floor = 1; floor < floors; floor++)
+          for (let j = 0; j < count; j++) {
+            const u = (j + 0.5) * spacing,
+              v = (seed + j + floor) % 4,
+              ux = (v % 2) / 2,
+              vy = Math.floor(v / 2) / 2;
+            quad(chunk.windows, Math.max(0.3, u - 0.85), Math.min(len - 0.3, u + 0.85), floor * 3.3 + 0.65, floor * 3.3 + 2.45, [
+              [ux, vy],
+              [ux + 0.5, vy],
+              [ux + 0.5, vy + 0.5],
+              [ux, vy + 0.5],
+            ]);
+          }
+        if (len >= 3 && len < 35) {
+          const count = Math.max(1, Math.floor(len / 5)),
+            step = len / count;
+          for (let j = 0; j < count; j++) {
+            const v = (seed + j) % 4;
+            quad(chunk.shutters, j * step + 0.15, (j + 1) * step - 0.15, 0.02, 2.7, [
+              [0, v / 4],
+              [1, v / 4],
+              [1, (v + 1) / 4],
+              [0, (v + 1) / 4],
+            ]);
+            const si = Math.floor(rng() * SHOP_NAMES.length),
+              u0 = (si % 4) / 4,
+              v0 = 1 - (Math.floor(si / 4) + 1) / 4;
+            if (rng() < 0.5)
+              quad(
+                chunk.signs,
+                j * step + 0.15,
+                (j + 1) * step - 0.15,
+                2.9,
+                3.6,
+                [
+                  [u0, v0],
+                  [u0 + 0.25, v0],
+                  [u0 + 0.25, v0 + 0.25],
+                  [u0, v0 + 0.25],
+                ],
+                0.06,
+              );
+          }
+        }
+      }
+    }
+    // Earcut retains non-rectangular roofs, courtyards and angled frontages.
+    const contour = p.map(([x, z]) => new THREE.Vector2(x, z));
+    const tris = THREE.ShapeUtils.triangulateShape(contour, []);
+    for (const tri of tris) {
+      const idx = chunk.roof.pos.length / 3;
+      for (const i of tri) {
+        chunk.roof.pos.push(p[i][0], h, p[i][1]);
+        chunk.roof.nor.push(0, 1, 0);
+        chunk.roof.uv.push(p[i][0] / 3, p[i][1] / 3);
+      }
+      chunk.roof.idx.push(idx, idx + 2, idx + 1);
+    }
+  }
+  for (const c of chunks.values()) {
+    const group = new THREE.Group(),
+      detail = new THREE.Group();
+    group.add(detail);
+    for (const [key, mat, isDetail] of [
+      ['walls', wallMat, false],
+      ['roof', roofMat, false],
+      ['lit', litMat, false],
+      ['windows', winMat, true],
+      ['shutters', shutterMat, true],
+      ['signs', signMat, true],
+    ]) {
+      if (c[key].empty) continue;
+      (isDetail ? detail : group).add(new THREE.Mesh(c[key].build(), mat));
+    }
+    w.add(group);
+    w.cityChunks.push({ group, detail, cx: c.cx, cz: c.cz });
+  }
+}
+
+export function buildCityBanks(w) {
+  const emb = new GeoBuilder(),
+    rail = new GeoBuilder();
+  const river = CITY.waters.find((p) => p.id === 'relation/1891359');
+  if (!river) return;
+  // Quays follow the surveyed outline, including the Love pier indentation.
+  const p = river.points;
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1],
+      b = p[i],
+      mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    if (mid[0] < -500 || mid[0] > 2200 || mid[1] < -2000 || mid[1] > 2800) continue;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      dx = (b[0] - a[0]) / len,
+      dz = (b[1] - a[1]) / len;
+    const n = [-dz, 0, dx];
+    emb.quad([a[0], -3, a[1]], [b[0], -3, b[1]], [b[0], 0, b[1]], [a[0], 0, a[1]], n, [
+      [0, 0],
+      [len / 3, 0],
+      [len / 3, 1],
+      [0, 1],
+    ]);
+    const nearBridge = roadDistance(mid[0], mid[1], [DRAGON_AXIS.a, DRAGON_AXIS.b]).d < 21;
+    if (nearBridge) continue;
+    for (const y of [0.5, 1.05]) strip(rail, a, b, 0.065, y, y);
+    for (let s = 0; s < len; s += 2.4) {
+      const x = a[0] + dx * s,
+        z = a[1] + dz * s;
+      rail.box(x - 0.045, 0, z - 0.045, x + 0.045, 1.1, z + 0.045, 'xXzZ', 1);
+    }
+  }
+  w.add(new THREE.Mesh(emb.build(), w.mat({ map: w.tex.concrete_color, color: 0x9a968b, side: THREE.DoubleSide })));
+  w.add(new THREE.Mesh(rail.build(), w.mat({ color: 0xbfc7cb, metalness: 0.65, roughness: 0.4, side: THREE.DoubleSide })));
+  // OSM maps the pier as part of the bank, rather than a named highway.
+  // Light only its existing outline, north of Dragon Bridge, next to the carp.
+  const hearts = new THREE.SpriteMaterial({
+    map: w.tex.heart,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    transparent: true,
+  });
+  const s = w.level.statue;
+  const pierMat = w.mat({ map: w.tex.paving_color, color: 0xb4a398 });
+  for (const pier of CITY.piers) {
+    w.add(new THREE.Mesh(polygonGeometry(pier.points), pierMat)).position.y = 0.12;
+    const near = Math.hypot(pier.points[0][0] - s.x, pier.points[0][1] - s.z) < 100;
+    if (!near) continue;
+    for (let i = 1; i < pier.points.length; i++) {
+      const a = pier.points[i - 1],
+        b = pier.points[i],
+        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let d = 2; d < len; d += 5) {
+        const h = new THREE.Sprite(hearts);
+        h.scale.setScalar(0.9);
+        h.position.set(a[0] + ((b[0] - a[0]) * d) / len, 2.2, a[1] + ((b[1] - a[1]) * d) / len);
+        w.add(h);
+      }
+    }
+  }
+}
+
+function buildStreetNames(w) {
+  const seen = new Set(),
+    material = w.mat({ color: 0x193d68, roughness: 0.6 });
+  for (const r of CITY.roads) {
+    if (!r.name || r.bridge || seen.has(r.name)) continue;
+    const p = r.points.find((p) => p[0] > 20 && p[0] < 1580 && p[1] > 20 && p[1] < 1180);
+    if (!p) continue;
+    seen.add(r.name);
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 128;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#154275';
+    g.fillRect(0, 0, 512, 128);
+    g.strokeStyle = '#d8e7ed';
+    g.lineWidth = 5;
+    g.strokeRect(6, 6, 500, 116);
+    g.fillStyle = '#eff5e8';
+    g.font = 'bold 32px Arial';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(r.name.toLocaleUpperCase('vi'), 256, 66, 480);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const sign = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.6, 0.65),
+      w.mat({ map: texture, side: THREE.DoubleSide, roughness: 0.6 }),
+    );
+    sign.position.set(p[0] + r.width / 2 + 2, 2.5, p[1]);
+    w.add(sign);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 2.8, 6), material);
+    pole.position.set(sign.position.x, 1.4, sign.position.z);
+    w.add(pole);
+  }
+}

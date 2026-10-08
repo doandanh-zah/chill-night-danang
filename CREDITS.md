@@ -1,8 +1,28 @@
 # Credits
 
+## Map database (ODbL 1.0)
+
+**© OpenStreetMap contributors.** Street centre lines, building footprints, river
+and island outlines, parks, piers and landmark coordinates come from
+[OpenStreetMap](https://www.openstreetmap.org/copyright), under the
+[Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+The adapted database is freely available at
+[`public/assets/data/danang-map.json`](public/assets/data/danang-map.json)
+and at `assets/data/danang-map.json` on any deployment. It remains ODbL 1.0.
+Changes: filtered tags, projected latitude/longitude into local metre coordinates,
+rounded coordinates to 0.1 m, assembled multipolygon outer and inner rings,
+and supplied estimated widths for roads without width/lanes tags. Untagged building
+heights and facade decoration are procedural estimates in the renderer.
+
+Source extract: [OSM API bbox](https://api.openstreetmap.org/api/0.6/map?bbox=108.216,16.044,108.241,16.077)
+plus [complete Hàn river relation 1891359](https://www.openstreetmap.org/relation/1891359).
+Downloaded 2026-10-08 with the owner's permission. Original XML/JSON stays in
+ignored `raw/`; the conversion scripts are in `tools/`.
+
 ## Attribution required (CC BY 4.0)
 
-- **"SMS CAU RONG"** (the Dragon Bridge model) by **lenhnvl**, https://sketchfab.com/3d-models/sms-cau-rong-980807efbf974fab966428e3fa1597e7, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: geometry simplified and compressed, materials replaced, scaled and tilted to fit the game map.
+- **"SMS CAU RONG"** (the Dragon Bridge model) by **lenhnvl**, https://sketchfab.com/3d-models/sms-cau-rong-980807efbf974fab966428e3fa1597e7, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: geometry simplified and compressed, materials replaced, centimetres converted to metres at 1:1 scale, aligned to the OSM crossing, translated to the game's street elevation.
 
 ## CC0 1.0 (public domain)
 

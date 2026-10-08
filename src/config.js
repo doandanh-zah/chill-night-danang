@@ -2,12 +2,7 @@ export const CELL = 4;
 
 // Map layout (cells): west bank city | river promenade | Han river | east promenade | east bank city.
 export const MAP = {
-  W: 56,
-  H: 24,
-  riverX0: 13, // first water column
-  riverX1: 42, // last water column
-  bridgeZ0: 11, // bridge / main avenue rows
-  bridgeZ1: 12,
+  W: 400, H: 300, // 1,600 × 1,200 m playable area; scenery continues beyond it.
   waterY: -2.2,
 };
 
@@ -66,8 +61,8 @@ export const PLAYER_SKINS = ['ClothedLightSkin.png', 'ClothedDarkSkin.png', 'Clo
 // along +x with the dragon's head at +x. k scales length/height, kz scales width.
 export const BRIDGE_MODEL = {
   url: 'assets/models/cau-rong.glb',
-  k: 0.22,
-  kz: 0.205,
+  k: 1,
+  kz: 1,
   modelCenterX: 28.85, // metres, middle of the model's x extent
   modelX0: -267.6,
   modelX1: 325.3,

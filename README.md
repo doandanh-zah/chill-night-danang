@@ -2,6 +2,7 @@
 
 Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–4 players, PC and phone, Vietnamese/English).
 Light incense at 6 altars, wake the Dragon, and reach its head before the woman in white finds you. See [DESIGN.md](DESIGN.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
+Current 1:1 OSM map and verification limits: [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
 
 ## Run
 
@@ -24,6 +25,8 @@ npm run build
 
 | File | Role |
 |---|---|
+| `src/geography.js`, `public/assets/data/danang-map.json` | Baked ODbL city geography, projected metres and bridge transforms |
+| `src/city.js` | Real road surfaces, surveyed building footprints, chunked facades, quays and piers |
 | `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
 | `src/world.js` | Streets, tube houses, river, lamps and wires, props, altars, RGB grid lightmap |
 | `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
@@ -40,3 +43,10 @@ npm run build
 Asset sources and licences: [CREDITS.md](CREDITS.md). The Dragon Bridge model is CC BY 4.0 and must stay credited.
 
 The bridge model in `public/assets/models/cau-rong.glb` was simplified from the 68 MB Sketchfab download (735k → 155k triangles, meshopt-compressed) and its deck height profile is stored in `BRIDGE_MODEL` in `src/config.js`.
+
+
+Map validation: `npm run verify:map`. Browser and two-tab PeerJS checks are in
+`tools/verify-browser.mjs` and `tools/verify-multiplayer.mjs` (Playwright required).
+Regenerate the checked-in database from the ignored original with
+`node tools/fetch-danang.mjs --offline`; the game does not fetch OSM at runtime.
+A fresh external data/model download and production deployment need owner approval.

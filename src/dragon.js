@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { BRIDGE_MODEL } from './config.js';
+import { DRAGON_AXIS } from './geography.js';
 
 // The Dragon Bridge (Cầu Rồng) from the "SMS CAU RONG" model by lenhnvl (CC BY 4.0),
 // placed with bridgeFrame() from level.js. Its LEDs cycle colours at night; when the
@@ -62,10 +63,11 @@ export class DragonBridge {
       o.material = pick(o.material?.name || '');
       o.frustumCulled = true;
     });
-    // centimetres → metres, scaled; tilted so both ends meet the street.
+    // Centimetres → real metres, aligned to the two OSM carriageways.
     model.scale.set(f.k * 0.01, f.k * 0.01, BRIDGE_MODEL.kz * 0.01);
     model.rotation.z = f.theta;
-    model.position.set(f.offX, f.offY, f.zc);
+    model.rotation.y = f.angle;
+    model.position.set(f.offX, f.offY, f.offZ);
     this.group.add(model);
     model.updateMatrixWorld(true);
 
@@ -85,7 +87,7 @@ export class DragonBridge {
     });
     const head = pts.filter((p) => p.x > maxX - 2.5);
     const top = head.reduce((a, p) => (p.y > a.y ? p : a), head[0] || new THREE.Vector3(f.deckX1, 3, f.zc));
-    this.mouth = new THREE.Vector3(maxX + 0.3, Math.max(1.6, top.y - 0.6), f.zc);
+    this.mouth = new THREE.Vector3(maxX + 0.3, Math.max(1.6, top.y - 0.6), head.length ? head.reduce((s,p)=>s+p.z,0)/head.length : top.z);
 
     // Fire: pooled additive sprites + a light that only burns when lit.
     this.fireLight = new THREE.PointLight(0xff7a20, 0, 30, 1.4);
@@ -131,7 +133,8 @@ export class DragonBridge {
         if (burst && Math.random() < 0.85) {
           p.life = 0.9 + Math.random() * 0.4;
           p.s.position.copy(this.mouth);
-          p.v.set(13 + Math.random() * 7, 0.5 + Math.random() * 1.5, (Math.random() - 0.5) * 2.2);
+          const speed = 13 + Math.random() * 7, spread = (Math.random() - 0.5) * 2.2;
+          p.v.set(DRAGON_AXIS.ux * speed - DRAGON_AXIS.uz * spread, 0.5 + Math.random() * 1.5, DRAGON_AXIS.uz * speed + DRAGON_AXIS.ux * spread);
           p.s.visible = true;
         } else {
           p.s.visible = false;

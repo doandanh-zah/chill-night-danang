@@ -168,7 +168,7 @@ export class LocalPlayer {
       const s = this.hidden;
       const h = s.type === 'locker' ? 1.55 : 0.42;
       const back = s.type === 'locker' ? 0.05 : -0.15;
-      c.position.set(s.x + s.nx * back, h, s.z + s.nz * back);
+      c.position.set(s.x + s.nx * back, h + this.L.heightAt(s.x, s.z), s.z + s.nz * back);
     } else {
       const amp = this.crouch ? 0.02 : this.sprinting ? 0.07 : 0.04;
       const bobY = Math.sin(this.bob * 2) * amp * Math.min(1, this.speed / 2);

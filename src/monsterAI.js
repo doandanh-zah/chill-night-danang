@@ -50,12 +50,14 @@ export class MonsterAI {
 
   wake(players) {
     const L = this.L;
-    // Spawn at the reachable cell farthest from every survivor.
+    // Keep the original encounter distance on the much larger geographic map.
+    // A spawn kilometres away would remove the threat for most of the round.
     let best = 0;
     let bestD = -1;
-    for (let c = 0; c < L.W * L.H; c++) {
+    for (const c of L.walkable) {
       let m = Infinity;
       for (const p of players) m = Math.min(m, L.cellDist(c, L.cellAt(p.x, p.z)));
+      if (m > 45) continue; // 180 m, instead of the outer edge of a 1.6 km district.
       if (L.neighbours(c).length && m > bestD) {
         bestD = m;
         best = c;
@@ -314,7 +316,7 @@ export class MonsterAI {
       const x = Math.min(L.W - 1, Math.max(0, x0 + this.rng.int(radius * 2 + 1) - radius));
       const y = Math.min(L.H - 1, Math.max(0, y0 + this.rng.int(radius * 2 + 1) - radius));
       const n = y * L.W + x;
-      if (L.neighbours(n).length) return n;
+      if (L.isOpen(n) && L.neighbours(n).length) return n;
     }
     return c;
   }
@@ -331,10 +333,10 @@ export class MonsterAI {
         if (L.cellDist(c, pc) >= 2.5) break;
       }
     } else {
-      c = this.rng.int(L.W * L.H);
+      c = this.randomCellNear(L.cellAt(this.x, this.z), 30);
       if (this.avoid) {
         const ac = L.cellAt(this.avoid.x, this.avoid.z);
-        for (let i = 0; i < 8 && L.cellDist(c, ac) < 6; i++) c = this.rng.int(L.W * L.H);
+        for (let i = 0; i < 8 && L.cellDist(c, ac) < 6; i++) c = this.randomCellNear(L.cellAt(this.x, this.z), 30);
       }
     }
     const [x, z] = L.center(c);
@@ -346,7 +348,7 @@ export class MonsterAI {
     const fc = L.cellAt(from.x, from.z);
     let best = fc;
     for (let i = 0; i < 20; i++) {
-      const c = this.rng.int(L.W * L.H);
+      const c = this.randomCellNear(fc, 14);
       const d = L.cellDist(c, fc);
       if (d >= 6 && d <= 14) {
         best = c;
@@ -434,4 +436,3 @@ export class MonsterAI {
     return { x: +this.x.toFixed(2), z: +this.z.toFixed(2), yaw: +this.yaw.toFixed(2), s: this.state, a: this.anim, v: +this.speed.toFixed(2), t: this.targetId };
   }
 }
-
