@@ -372,8 +372,9 @@ nếu preview bị ẩn. Giữ dev server đang dùng; không tự tắt server 
   Tham khảo trang để nghiên cứu không đồng nghĩa được dùng ảnh làm texture.
 - Sketchfab cần login: chủ dự án tải file; agent không đăng nhập thay. Giữ asset
   gốc ở raw, commit bản optimized và script chuyển đổi; ghi thêm nguồn trong CREDITS/How-to.
-- Repo hiện không có Git remote. Giữ branch này và WIP của người khác; không reset/clean.
-- Production theo handoff cũ: Vercel project `noclip`, domain `chillnight.thezah.space`;
-  chưa kiểm tra live trong phiên này. Thay đổi branch chưa deploy. Deploy production
-  cần chủ dự án cho phép; có thể dùng `npx vercel@latest deploy --prod --scope lilzahs-projects`
-  sau khi xác minh project/alias và build. `.vercelignore` loại `raw/`.
+- Remote: private repo `doandanh-zah/chill-night-danang` trên GitHub. Giữ branch này và
+  WIP của người khác; không reset/clean, không force-push.
+- Production: Vercel project `chill-night-danang` (team `lilzahs-projects`, trước đây tên
+  `noclip`), domain `chillnight.thezah.space`; `noclip.thezah.space` redirect 308 về đó.
+  Project nối Git: **push lên `main` tự deploy production**, push branch khác tạo preview.
+  Vì vậy merge/push vào `main` cần chủ dự án cho phép như một lần deploy. `.vercelignore` loại `raw/`.
