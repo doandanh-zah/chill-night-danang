@@ -1,0 +1,290 @@
+// In-page driver for B's gameplay verification (served by Vite at /tools/).
+// It plays the round through Game.update() with a scripted input device: walking
+// uses LocalPlayer + level collision, riding uses stepBike + level collision.
+// Nothing is teleported except where a step says so explicitly (reported back).
+import { objectiveField, routeFrom } from '../src/navigation.js';
+import { HOLD } from '../src/quest.js';
+
+const angleDiff = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+const NO_ACTIONS = { interact: false, map: false, journal: false, crouch: false, flash: false, mute: false, next: false, menu: false };
+
+export class Driver {
+  constructor(g, { freezeGhost = true, dt = 1 / 30 } = {}) {
+    this.g = g;
+    this.dt = dt;
+    this.log = [];
+    this.metrics = { walked: 0, ridden: 0, rideSeconds: 0, crashes: 0, bumps: 0, steps: 0, teleports: [] };
+    this.input = { move: { x: 0, y: 0 }, sprint: false, interactHeld: false, holdBreath: false, takeLook: () => [0, 0], resetTouchState() {} };
+    this.realInput = g.input;
+    this.realUpdate = g.update;
+    // The page's own rAF loop keeps rendering but no longer advances the round;
+    // only this driver steps the simulation.
+    g.update = () => {};
+    g.input = this.input;
+    if (freezeGhost && g.ai) {
+      this.aiUpdate = g.ai.update;
+      g.ai.update = () => {};
+    }
+  }
+
+  restore() {
+    this.g.update = this.realUpdate;
+    this.g.input = this.realInput;
+    if (this.aiUpdate) this.g.ai.update = this.aiUpdate;
+  }
+
+  step(actions = {}) {
+    const g = this.g;
+    const ox = g.me.x,
+      oz = g.me.z;
+    this.realUpdate.call(g, this.dt, { ...NO_ACTIONS, ...actions });
+    const d = Math.hypot(g.me.x - ox, g.me.z - oz);
+    if (g.riding) {
+      this.metrics.ridden += d;
+      this.metrics.rideSeconds += this.dt;
+    } else this.metrics.walked += d;
+    this.metrics.steps++;
+  }
+
+  async idle(seconds) {
+    this.input.move = { x: 0, y: 0 };
+    for (let t = 0; t < seconds; t += this.dt) this.step();
+    await new Promise((r) => setTimeout(r, 0));
+  }
+
+  route(target) {
+    const L = this.g.level;
+    return objectiveField(L, [{ cell: L.cellAt(target.x, target.z), x: target.x, z: target.z }]);
+  }
+
+  // Look-ahead point along the BFS route (cell centres), or the target itself.
+  aim(field, target, ahead) {
+    const L = this.g.level,
+      g = this.g;
+    const path = routeFrom(field, L.cellAt(g.me.x, g.me.z));
+    if (path.length <= 2) return target;
+    const c = path[Math.min(ahead, path.length - 1)];
+    const [x, z] = L.center(c);
+    return path.length - 1 <= ahead ? target : { x, z };
+  }
+
+  // A rider/walker looks a few metres ahead and swerves around posts instead of
+  // following cell centres into them. Returns a heading (yaw).
+  clearHeading(x, z, want, r) {
+    const L = this.g.level;
+    const blocked = (yaw) => {
+      for (const d of [0.8, 1.6, 2.6, 3.6]) {
+        const p = { x: x - Math.sin(yaw) * d, z: z - Math.cos(yaw) * d };
+        const q = { ...p };
+        L.collide(q, r);
+        if (Math.hypot(q.x - p.x, q.z - p.z) > 0.02) return true;
+      }
+      return false;
+    };
+    for (const off of [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.3, -1.3]) if (!blocked(want + off)) return want + off;
+    return want;
+  }
+
+  async walkTo(target, radius = 1.4, label = 'walk', maxSeconds = 240) {
+    const g = this.g;
+    if (g.riding) throw new Error(`${label}: still riding`);
+    const field = this.route(target);
+    let stuck = 0,
+      lastD = Infinity;
+    for (let t = 0; t < maxSeconds; t += this.dt) {
+      const d = Math.hypot(target.x - g.me.x, target.z - g.me.z);
+      if (d <= radius) return this.note(label, { metres: Math.round(this.metrics.walked) });
+      const p = this.aim(field, target, 2);
+      const want = Math.atan2(-(p.x - g.me.x), -(p.z - g.me.z));
+      g.me.yaw = d > 2.5 ? this.clearHeading(g.me.x, g.me.z, want, 0.32) : want;
+      this.input.move = { x: 0, y: -1 };
+      this.input.sprint = false;
+      this.step();
+      if (this.metrics.steps % 60 === 0) {
+        if (d > lastD - 0.2) stuck++;
+        else stuck = 0;
+        lastD = d;
+        if (stuck > 6) throw new Error(`${label}: walking stuck at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)} (${d.toFixed(1)} m left)`);
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+    throw new Error(`${label}: walking timed out`);
+  }
+
+  async rideTo(target, radius = 3, label = 'ride', maxSeconds = 300, sprint = false) {
+    const g = this.g;
+    if (!g.riding) throw new Error(`${label}: not riding`);
+    const field = this.route(target);
+    let stuck = 0,
+      lastD = Infinity,
+      lastCrash = 0;
+    for (let t = 0; t < maxSeconds; t += this.dt) {
+      const pose = g.riding.pose;
+      const d = Math.hypot(target.x - pose.x, target.z - pose.z);
+      if (d <= radius) {
+        // Brake to a stop before getting off.
+        for (let k = 0; k < 90 && Math.abs(pose.speed) > 0.1; k++) {
+          this.input.move = { x: 0, y: 1 };
+          this.step();
+        }
+        this.input.move = { x: 0, y: 0 };
+        return this.note(label, { metres: Math.round(this.metrics.ridden), seconds: Math.round(this.metrics.rideSeconds) });
+      }
+      const p = this.aim(field, target, 3);
+      const want = d > 5 ? this.clearHeading(pose.x, pose.z, Math.atan2(-(p.x - pose.x), -(p.z - pose.z)), 0.45) : Math.atan2(-(p.x - pose.x), -(p.z - pose.z));
+      const diff = angleDiff(want, pose.yaw);
+      const steer = Math.max(-1, Math.min(1, -diff * 2.2));
+      // Ease off for sharp corners, like a rider would.
+      const throttle = Math.abs(diff) > 0.9 ? (Math.abs(pose.speed) > 2.2 ? -0.6 : 0.5) : Math.abs(diff) > 0.45 ? 0.6 : 1;
+      this.input.move = { x: steer, y: -throttle };
+      this.input.sprint = sprint;
+      const crashBefore = this.metrics.crashes;
+      const sp = pose.speed;
+      this.step();
+      if (Math.abs(sp) > 4.6 && Math.abs(g.riding?.pose.speed ?? 0) < 0.01) this.metrics.crashes++;
+      if (this.metrics.crashes > crashBefore) lastCrash = t;
+      if (this.metrics.steps % 60 === 0) {
+        if (d > lastD - 0.3) stuck++;
+        else stuck = 0;
+        lastD = d;
+        if (stuck > 8) throw new Error(`${label}: bike stuck at ${pose.x.toFixed(1)},${pose.z.toFixed(1)} (${d.toFixed(1)} m left, last crash ${lastCrash.toFixed(1)}s)`);
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+    throw new Error(`${label}: ride timed out`);
+  }
+
+  face(p) {
+    const g = this.g;
+    g.me.yaw = Math.atan2(-(p.x - g.me.x), -(p.z - g.me.z));
+    g.me.pitch = -0.3;
+    this.input.move = { x: 0, y: 0 };
+    this.step();
+  }
+
+  // Press E (and hold it if the target needs holding), through Game.interact().
+  async use(p, kind, label = kind) {
+    const g = this.g;
+    if (p) this.face(p);
+    const it = g.interactTarget;
+    if (!it || it.kind !== kind) throw new Error(`${label}: expected prompt ${kind}, got ${JSON.stringify(it)} at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)}`);
+    const need = { bag: HOLD.bag, search: HOLD.search, call: HOLD.call, release: HOLD.release }[kind];
+    // A real key press is held down on the same frame its edge arrives.
+    this.input.interactHeld = true;
+    this.step({ interact: true });
+    if (need) for (let t = 0; t < need + 0.3; t += this.dt) this.step();
+    this.input.interactHeld = false;
+    this.step();
+    await new Promise((r) => setTimeout(r, 0));
+    return this.note(label, { stage: g.quest.stage, wallet: g.quest.wallet });
+  }
+
+  // Approach point for something you interact with, on the walkable side.
+  approach(x, z, nx = 0, nz = 0, dist = 1.3) {
+    return { x: x + nx * dist, z: z + nz * dist };
+  }
+
+  note(label, data = {}) {
+    const entry = { label, t: +this.g.elapsed.toFixed(1), ...data };
+    this.log.push(entry);
+    return entry;
+  }
+}
+
+export async function playFullRound(g, shoot = async () => {}) {
+  const D = new Driver(g);
+  const q = g.quest,
+    s = q.sites,
+    L = g.level;
+  const expect = (ok, msg) => {
+    if (!ok) throw new Error(msg);
+  };
+  try {
+    await D.idle(0.2);
+    // 1. The wet bag near spawn: hold E.
+    await D.walkTo(s.bag, 1.3, 'walk-bag');
+    await shoot('bag');
+    await D.use(s.bag, 'bag', 'open-bag');
+    expect(q.stage === 'bike' && q.holderOf('hairpin') === g.myId, 'Bag gives the hairpin and starts the bike stage');
+    // Duplicate request is ignored.
+    const seq = q.seq;
+    g.request({ k: 'bag' });
+    expect(q.seq === seq, 'Duplicate bag request ignored');
+    // 2. Cash in front of the vending machine, then shake it.
+    const notes = L.drops.filter((d) => d.type === 'cash' && Math.hypot(d.x - s.machine.x, d.z - s.machine.z) < 6);
+    expect(notes.length === 3, 'Three notes at the machine');
+    for (const d of notes) {
+      await D.walkTo(d, 1.0, `walk-cash-${d.id}`);
+      await D.use(d, 'drop', `pick-cash-${d.id}`);
+    }
+    expect(q.wallet === 20000, `Machine notes total 20.000đ (got ${q.wallet})`);
+    const front = q.machineFront();
+    await D.walkTo(front, 1.0, 'walk-machine');
+    await D.use(s.machine, 'machine', 'shake-machine');
+    expect(q.shaken && q.wallet === 30000, 'Shaking the machine pays once');
+    g.request({ k: 'machine' });
+    expect(q.wallet === 30000, 'Machine cannot be shaken twice');
+    await shoot('machine');
+    // 3. Rent at the rack.
+    await D.walkTo(q.stationFront(), 1.2, 'walk-station');
+    await shoot('station');
+    await D.use(s.station, 'rent', 'rent-bike');
+    expect(g.riding && q.wallet === 20000, 'Renting costs 10.000đ and mounts the payer');
+    // 4. Ride to the old landing on the east bank, across the Dragon Bridge.
+    let bridgeShot = false;
+    const origStep = D.step.bind(D);
+    D.step = (a) => {
+      origStep(a);
+      if (!bridgeShot && g.riding && L.heightAt(g.me.x, g.me.z) > 6) {
+        bridgeShot = true;
+        D.note('on-bridge-deck', { height: +L.heightAt(g.me.x, g.me.z).toFixed(1) });
+      }
+    };
+    await D.rideTo(s.ferry, 6, 'ride-ferry');
+    expect(q.stage === 'search', 'Arriving at the landing starts the search');
+    expect(bridgeShot, 'Route crossed the bridge deck on the bike');
+    await shoot('ferry');
+    // Get off next to the shelter.
+    const c0 = s.ferry.containers[0];
+    await D.rideTo(c0, 3.2, 'ride-container');
+    await D.use(null, 'dismount', 'dismount-ferry');
+    for (let k = 0; k < 10 && g.riding; k++) D.step();
+    expect(!g.riding, 'Dismounted onto open ground');
+    const bike = q.bikes.find((b) => b.rider === null && !b.locked);
+    // 5. Search the three containers.
+    for (const c of s.ferry.containers) {
+      // Walk up to the container itself; collision stops us at its edge.
+      await D.walkTo(c, 1.9, `walk-${c.shape}`);
+      await D.use(c, 'search', `search-${c.shape}`);
+    }
+    expect(q.stage === 'shrine' && q.holderOf('lantern') === g.myId && q.wallet === 30000, 'Ledger + lantern found, cash added');
+    await shoot('search');
+    // 6. Back on the bike and over to the mother's shrine on the west bank.
+    await D.walkTo(bike, 1.6, 'walk-bike');
+    await D.use(bike, 'mount', 'mount-bike');
+    expect(g.riding, 'Remounted the parked bike');
+    const shrineApproach = D.approach(s.shrine.x, s.shrine.z, s.shrine.nx, s.shrine.nz, 1.4);
+    await D.rideTo(shrineApproach, 4, 'ride-shrine');
+    await D.use(null, 'dismount', 'dismount-shrine');
+    for (let k = 0; k < 10 && g.riding; k++) D.step();
+    await D.walkTo(shrineApproach, 0.6, 'walk-shrine');
+    await D.use(s.shrine, 'place', 'place-hairpin');
+    expect(q.stage === 'call', 'Hairpin placed');
+    await shoot('shrine');
+    await D.use(s.shrine, 'call', 'call-name');
+    expect(q.stage === 'release' && q.items.lantern.lit && g.aiCtx().power, 'Calling her name lights the lantern and starts the hunt');
+    // 7. Carry the lit lantern to the river and release it.
+    const spot = s.release[0];
+    const field = objectiveField(L, [{ cell: L.cellAt(spot.x, spot.z) }]);
+    const releaseDistance = field.dist[L.cellAt(g.me.x, g.me.z)] * 4;
+    await D.walkTo({ x: spot.x + spot.nx * 0.8, z: spot.z + spot.nz * 0.8 }, 0.7, 'walk-river');
+    await shoot('release');
+    await D.use({ x: spot.x - spot.nx * 2, z: spot.z - spot.nz * 2 }, 'release', 'release-lantern');
+    expect(q.stage === 'dawn', 'Lantern released');
+    await D.idle(3);
+    expect(g.local.escaped && g.over, 'Survivor goes home and the round ends in a win');
+    return { log: D.log, metrics: { ...D.metrics, walked: Math.round(D.metrics.walked), ridden: Math.round(D.metrics.ridden), rideSeconds: Math.round(D.metrics.rideSeconds) }, releaseRouteMetres: releaseDistance, ghostFrozen: true };
+  } finally {
+    D.restore();
+  }
+}

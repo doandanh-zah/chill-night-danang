@@ -1,5 +1,9 @@
 import Peer from 'peerjs';
-import { MAX_PLAYERS } from './config.js';
+import { MAX_PLAYERS, GAMEPLAY_VERSION } from './config.js';
+
+// Lobby/start messages carry the gameplay schema; a peer with another quest or
+// vehicle protocol is refused like a map mismatch (main.js shows errMap).
+const STAMPED = new Set(['lobby', 'start']);
 
 const PREFIX = 'noclip-lvl0-';
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -80,7 +84,14 @@ export class Net {
       conn.on('open', () => {
         this.conns.set(conn.peer, conn);
       });
-      conn.on('data', (msg) => this.emit('message', msg, conn.peer));
+      conn.on('data', (msg) => {
+        if (msg?.t === 'hello' && msg.gameplay !== GAMEPLAY_VERSION) {
+          conn.send({ t: 'reject', reason: 'map' });
+          setTimeout(() => conn.close(), 300);
+          return;
+        }
+        this.emit('message', msg, conn.peer);
+      });
       conn.on('close', () => {
         this.conns.delete(conn.peer);
         this.emit('leave', conn.peer);
@@ -106,10 +117,13 @@ export class Net {
       conn.on('open', () => {
         clearTimeout(t);
         this.hostConn = conn;
-        conn.send(hello);
+        conn.send({ ...hello, gameplay: GAMEPLAY_VERSION });
         resolve();
       });
-      conn.on('data', (msg) => this.emit('message', msg, conn.peer));
+      conn.on('data', (msg) => {
+        if (STAMPED.has(msg?.t) && msg.gameplay !== GAMEPLAY_VERSION) msg = { t: 'reject', reason: 'map' };
+        this.emit('message', msg, conn.peer);
+      });
       conn.on('close', () => this.emit('hostlost'));
       conn.on('error', () => {});
     });
@@ -132,6 +146,7 @@ export class Net {
 
   // host -> everyone
   broadcast(msg) {
+    if (STAMPED.has(msg.t)) msg = { ...msg, gameplay: GAMEPLAY_VERSION };
     for (const c of this.conns.values()) if (c.open) c.send(msg);
   }
 

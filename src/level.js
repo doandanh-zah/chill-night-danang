@@ -1,9 +1,10 @@
-import { CELL, MAP, FUSE_COUNT } from './config.js';
+import { CELL, MAP } from './config.js';
 import { mulberry32 } from './rng.js';
 import { CITY, DRAGON_AXIS, dragonFrame, bounds, inside, closestSegment } from './geography.js';
 import { APEC, APEC_SUPPORTS, MUSEUM_FOOTPRINTS, rectangle } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
 import { BIKE_SIZE, navigationClear, wallSite } from './object-placement.js';
+import { placeQuestSites, SITE_SIZE } from './quest-sites.js';
 
 export const BUILDING = 0,
   STREET = 1,
@@ -134,70 +135,14 @@ export function generateLevel(seed) {
       K[c] !== WATER &&
       L.solidSides(c).some(([nx, nz]) => L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) === BUILDING),
   );
-  const altarSites = new Map();
   const spawnRoutes = L.bfs(L.spawnCell);
-  for (const c of cand) {
-    for (const [nx, nz] of L.solidSides(c)) {
-      if (L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) !== BUILDING) continue;
-      const site = wallSite(L, c, nx, nz, 1.3, 1.15);
-      if (site) {
-        altarSites.set(c, site);
-        break;
-      }
-    }
-  }
-  // A freestanding street shrine can sit on the promenade; the spawn area is
-  // an open plaza, so insisting on a house wall put even the first altar far away.
-  for (const c of L.walkable) {
-    if (
-      bank(c) !== 'w' ||
-      used.has(c) ||
-      ![PROMENADE, ALLEY].includes(K[c]) ||
-      spawnRoutes[c] * CELL < 44 ||
-      spawnRoutes[c] * CELL > 72
-    )
-      continue;
-    const [x, z] = L.center(c);
-    if (navigationClear(L, x, z, 1.3, 1.15) && navigationClear(L, x, z + 0.9, 0.65, 0.65))
-      altarSites.set(c, { x, z, nx: 0, nz: 1, rot: 0 });
-  }
-  for (const side of ['w', 'e']) {
-    const picks = [];
-    const end = side === 'w' ? f.world(f.start - f.rampWest) : f.world(f.end + f.rampEast);
-    const near = [...altarSites.keys()].filter(
-      (c) =>
-        bank(c) === side &&
-        altarSites.has(c) &&
-        !used.has(c) &&
-        Math.hypot(...L.center(c).map((v, i) => v - (i ? end.z : end.x))) < 300,
-    );
-    for (let n = 0; n < FUSE_COUNT / 2; n++) {
-      let best = -1,
-        score = -1;
-      for (const c of near) {
-        if (used.has(c)) continue;
-        // The first shrine teaches the interaction within the initial grace
-        // period; remaining shrines still spread across both banks.
-        const d =
-          side === 'w' && n === 0
-            ? Math.max(0, 100 - Math.abs(spawnRoutes[c] * CELL - 60)) * (0.95 + rng() * 0.05)
-            : Math.min(...[L.spawnCell, ...picks].map((a) => L.cellDist(a, c))) * (0.8 + rng() * 0.2);
-        if (d > score) {
-          score = d;
-          best = c;
-        }
-      }
-      if (best < 0) throw new Error('Not enough reachable OSM altar sites');
-      picks.push(best);
-      used.add(best);
-      L.fuses.push({
-        id: L.fuses.length,
-        cell: best,
-        ...altarSites.get(best),
-        style: n % 2 ? 'altar' : 'shrine',
-      });
-    }
-  }
+  // One story instead of six identical altars: bag, cash, rental rack, the old
+  // ferry landing, the mother's shrine and river release points (quest-sites.js).
+  L.quest = placeQuestSites(L, rng, used, spawnRoutes);
+  const sh = L.quest.shrine;
+  // World still renders ritual sites from L.fuses; keep that contract for A.
+  L.fuses.push({ id: 0, cell: sh.cell, x: sh.x, z: sh.z, nx: sh.nx, nz: sh.nz, rot: sh.rot, style: 'shrine', role: 'mother-shrine' });
+  addQuestProps(L);
   // Preserve hiding and local street furniture, sparse enough for a kilometre map.
   let lockers = 0,
     desks = 0,
@@ -294,6 +239,9 @@ export function generateLevel(seed) {
           : LIGHT_OFF;
     if (L.cellDist(c, L.spawnCell) < 3) L.light[c] = LIGHT_ON;
   }
+  // The vending machine panel still glows; the ghostly landing has a weak lamp.
+  L.light[L.quest.machine.cell] = LIGHT_ON;
+  L.light[L.quest.ferry.cell] = LIGHT_FLICKER;
   L.lampCells = [...lampCells];
   L.buildColliders();
   const dropSites = L.walkable.filter((c) => !used.has(c) && K[c] !== BRIDGE && K[c] !== PIER);
@@ -304,11 +252,39 @@ export function generateLevel(seed) {
     L.collide(p, 0.7);
     return Math.hypot(x - p.x, z - p.z) < 0.01 && L.hides.every((h) => Math.hypot(h.exitX - x, h.exitZ - z) > 2);
   };
-  const drop = (cell, type) => {
+  const drop = (cell, type, value) => {
     const [x, z] = L.center(cell);
-    L.drops.push({ id: L.drops.length, cell, x, z, type });
+    L.drops.push({ id: L.drops.length, cell, x, z, type, ...(value ? { value } : {}) });
     used.add(cell);
   };
+  // Notes scattered in front of the vending machine: the first cash of the round.
+  {
+    const m = L.quest.machine,
+      ax = m.nz,
+      az = -m.nx,
+      values = [10000, 5000, 5000];
+    const offsets = [
+      [-1.6, 1.7],
+      [1.2, 2.3],
+      [0.1, 3.4],
+      [-2.4, 3.0],
+      [2.6, 1.4],
+      [0.9, 4.4],
+    ];
+    for (const [a, n] of offsets) {
+      if (L.drops.filter((d) => d.type === 'cash').length >= values.length) break;
+      const x = m.x + ax * a + m.nx * n,
+        z = m.z + az * a + m.nz * n,
+        p = { x, z };
+      if (!navigationClear(L, x, z, 0.5, 0.5)) continue;
+      L.collide(p, 0.35);
+      if (Math.hypot(p.x - x, p.z - z) > 0.01 || L.drops.some((d) => Math.hypot(d.x - x, d.z - z) < 0.9)) continue;
+      const v = values[L.drops.filter((d) => d.type === 'cash').length];
+      L.drops.push({ id: L.drops.length, cell: L.cellAt(x, z), x, z, type: 'cash', value: v });
+    }
+    if (L.drops.filter((d) => d.type === 'cash').length < values.length) throw new Error('No room for cash at the vending machine');
+  }
+  const anchors = [L.quest.bag, L.quest.machine, L.quest.station, L.quest.ferry, L.quest.shrine, ...L.quest.release].map((q) => L.cellAt(q.x, q.z));
   // A first map is close to spawn, not hidden randomly hundreds of metres away.
   const first = dropSites
     .filter((c) => L.cellDist(c, L.spawnCell) >= 2 && L.cellDist(c, L.spawnCell) < 6 && clearDrop(c))
@@ -319,12 +295,29 @@ export function generateLevel(seed) {
     for (const c of rng.shuffle(dropSites.filter((c) => bank(c) === side))) {
       if (n >= 8) break;
       if (used.has(c) || !clearDrop(c) || L.drops.some((d) => L.cellDist(d.cell, c) < 14)) continue;
-      if (!L.fuses.some((f) => L.cellDist(f.cell, c) < 38)) continue;
-      drop(c, n % 4 === 3 ? 'map' : 'water');
+      if (!anchors.some((a) => L.cellDist(a, c) < 45)) continue;
+      // Loose change keeps a second chance to rent if a bike is abandoned.
+      if (n % 4 === 1) drop(c, 'cash', 5000);
+      else drop(c, n % 4 === 3 ? 'map' : 'water');
       n++;
     }
   }
   return L;
+}
+
+// Static quest furniture becomes ordinary prop colliders. Normals are grid-aligned,
+// so rotated footprints are exact axis-aligned boxes.
+function addQuestProps(L) {
+  const box = (type, x, z, w, d, nx, extra = {}) => {
+    const across = nx !== 0;
+    L.props.push({ type, x, z, w: across ? d : w, d: across ? w : d, ...extra });
+  };
+  const q = L.quest;
+  box('quest-machine', q.machine.x, q.machine.z, SITE_SIZE.machine.w, SITE_SIZE.machine.d, q.machine.nx);
+  // Only the rail against the wall is solid; parked bikes are dynamic colliders.
+  const s = q.station;
+  box('quest-rack', s.x - s.nx * (SITE_SIZE.station.d / 2 - 0.2), s.z - s.nz * (SITE_SIZE.station.d / 2 - 0.2), SITE_SIZE.station.w, 0.35, s.nx);
+  for (const c of q.ferry.containers) box('quest-container', c.x, c.z, SITE_SIZE.container.w, SITE_SIZE.container.d, q.ferry.nx, { id: c.id });
 }
 
 export class Level {
@@ -342,6 +335,8 @@ export class Level {
     this.spawnCell = 0;
     this.colliders = [];
     this.cellColliders = [];
+    // Moving/parkable obstacles (bikes): circles {x, z, r}. Ghosts drift through them.
+    this.dynamic = [];
     this.size = { x: W * CELL, z: H * CELL };
   }
 
@@ -493,6 +488,19 @@ export class Level {
         }
         moved = true;
       }
+      if (!ghost)
+        for (const o of this.dynamic) {
+          if (o === pos.ignore) continue;
+          const dx = pos.x - o.x,
+            dz = pos.z - o.z,
+            rr = r + o.r,
+            d2 = dx * dx + dz * dz;
+          if (d2 >= rr * rr || d2 < 1e-9) continue;
+          const d = Math.sqrt(d2);
+          pos.x += (dx / d) * (rr - d);
+          pos.z += (dz / d) * (rr - d);
+          moved = true;
+        }
       if (!moved) break;
     }
     pos.x = Math.max(0.3, Math.min(this.size.x - 0.3, pos.x));
@@ -511,7 +519,8 @@ export class Level {
       if (x < 0 || z < 0 || x > this.size.x || z > this.size.z) return false;
       const c = this.cellAt(x, z);
       if (this.kind[c] === BUILDING) return false;
-      for (const k of this.cellColliders[c]) {
+      // Colliders do not exist yet while placing objectives; buildings still block.
+      for (const k of this.cellColliders[c] || []) {
         const col = this.colliders[k];
         if (col.kind !== 'locker') continue;
         if (x > col.minx && x < col.maxx && z > col.minz && z < col.maxz) return false;

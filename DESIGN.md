@@ -5,7 +5,7 @@ Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) i
 ## Map
 
 Static OpenStreetMap geography at 1:1 scale around the Dragon Bridge. Seeded
-randomness still controls the blackout, altars, hiding places and street furniture.
+randomness still controls the blackout, quest locations, hiding places and street furniture.
 See [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for accuracy limits and evidence.
 
 - **Han river:** actual curved banks, islands and piers; about 566 m across the Dragon crossing in this extract.
@@ -14,16 +14,51 @@ See [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for accuracy limits and evidence.
 - **West bank:** Bach Dang, Tran Phu, Nguyen Van Linh, APEC open lattice roof on its OSM outline and an approximate U-shaped Cham museum.
 - **East bank:** Tran Hung Dao / Vo Van Kiet, actual buildings, carp statue and Love pier north of the Dragon's head.
 - **Streets:** separate roads and sidewalks, lane markings, OSM crossing stripes and signal locations, street-name signs, awnings and balconies, planted riverfront, quays and railings. Houses use OSM footprints, with estimated heights wherever tags are missing and procedural facade decoration.
-- **Playable bounds:** 1,600 × 1,200 m, with the rest visible as scenery. Ghost/objectives stay on the reachable component; six altars split three per bank.
+- **Playable bounds:** 1,600 × 1,200 m, with the rest visible as scenery. Ghost/objectives stay on the reachable component; the story starts on the west bank, crosses to an east-bank landing and returns west.
 - **Mood:** district blackout at 2 a.m.; most local street lamps dark or flickering, bridge LEDs and pier hearts glowing. Distant city windows use simplified emissive surfaces.
+
+## Story: "Chuyến đò cuối" (The last ferry)
+
+Fiction inspired by documented Vietnamese folk belief; characters, the 1998 drowning,
+the ferry landing and the roadside shrine are invented. Full bible, quest graph and
+sources: [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md), [docs/STORY_SOURCES.md](docs/STORY_SOURCES.md).
+
+Ghost Festival night (Rằm tháng Bảy), 2 a.m., blackout. The group's phones die at
+once and every street bends back to the river ("ma đưa lối"). The ghost is Thu, 17,
+who took the last cross-river ferry in 1998 and "never came ashore"; nobody has
+called her name since her mother died.
 
 ## Round flow
 
-1. Everyone spawns in a west-bank alley. 45 s of quiet, then someone starts crying by the river: the ghost is awake.
-2. Find the **6 altars** (street shrines, Thần Tài floor altars), three per bank, and light incense at each. HUD points along a walkable route to the nearest unlit altar; M / Map shows that route. The first altar is a short walk from spawn. A quiet bell confirms lighting incense; altars and the exit do not repeat locator bells.
-3. Each stick lit makes her faster and more perceptive and kills more street lamps.
-4. With all six lit the **Dragon turns blood red and breathes fire**, and she hunts: always drifting toward the nearest survivor.
-5. Escape by reaching the **Dragon's head** at the east end of the bridge. Win if at least one player escapes; lose if everyone is caught.
+| Stage (`game.quest.stage`) | What players do | Why |
+|---|---|---|
+| `arrive` | Hold E on a soaked bag near spawn | 1998 ferry ticket, note to her mother, silver hairpin (carried by the opener) |
+| `bike` | Pick up dropped cash, shake the vending machine (loud), pay 10.000đ into the rental box, ride | Phones are dead, so cash only; the landing is on the east bank, ~600–900 m by route over the Dragon Bridge |
+| `search` | Hold E to search a crate, an upturned basket boat and the ferryman's cabinet (loud) | Passenger ledger (identity, where her mother's shrine is), a paper lotus lantern, loose change |
+| `shrine` | The hairpin carrier lays it on her mother's roadside shrine (west bank) | Return the keepsake |
+| `call` | The lantern carrier holds E for 4 s: incense, lantern lit, calling "Thu" | Calling a name at night is taboo because the dead hear it: she hunts everyone |
+| `release` | Carry the lit lantern to the river edge, hold E to release it | She follows the light home |
+| `dawn` | Power returns, the Dragon lights up and breathes fire; survivors go home (win) | Everyone caught before that loses |
+
+Guidance only points at what the group knows: the bag first, then machine/rack/landing,
+the containers, the shrine once the ledger is read, river edges after the ritual.
+J / Journal keeps every clue for the whole group. Threat (ghost speed, hearing, lamps
+failing) rises with the stage, 0–6, like the old incense count did.
+
+## Money, items and bikes
+
+- Team wallet held by the host. Seeded: 20.000đ at the machine, 10.000đ from shaking it,
+  10.000đ at the landing, loose 5.000đ notes on both banks. Rental 10.000đ, returning a
+  bike to the rack refunds 5.000đ. Prices are game balance, not real fares; the rack is
+  a fictional repair-shop honesty box, not the city's public bike system.
+- Hairpin and lantern have one carrier each; a carrier caught by the ghost or
+  disconnecting drops them where they were, still lit if lit. Anyone can pick them up.
+- Bikes: 4 at the rack. Paying unlocks one and seats the payer; unlocked bikes can be
+  ridden by anyone. W/joystick-up pedal, Shift/full stick pedal hard (stamina), S brake
+  and walk back, A/D steer, E get off (a safe standing spot is required) or return at the
+  rack. Two-wheel collision against buildings/water/props, bridge slopes from `heightAt`,
+  crash stop on hard impacts. Bikes are noisy and lit; she glides at 6.3 m/s after riders
+  (cruise 6.4, hard pedalling 8.2). Riding is optional: the round can be walked.
 
 ## The ghost (ma nữ áo trắng)
 
@@ -51,8 +86,8 @@ Peer-to-peer through PeerJS with a 5-character room code; the host simulates the
 
 ## Controls
 
-PC: WASD, mouse, Shift sprint, C crouch, F flashlight, E interact, Space hold breath, V mute, M map, Esc menu.
-Touch: left joystick, drag right side to look, on-screen buttons.
+PC: WASD, mouse, Shift sprint, C crouch, F flashlight, E interact (hold for bag/search/ritual/release), Space hold breath, V mute, M map, J journal, Esc menu. On a bike: W pedal, Shift hard, S brake, A/D steer, E get off/return.
+Touch: left joystick (on a bike: up pedal, down brake, sideways steer; full push pedals hard), drag right side to look, on-screen buttons; hold E for hold actions; Map and Journal buttons top-left.
 
 ## Audio
 
@@ -60,4 +95,9 @@ Quiet continuous river, wind and low drone have their own Ambience setting (defa
 
 ## Pickups
 
-17 seeded pickups on reachable streets (12 water bottles, 5 map fragments in the verified seeds). One map is near spawn. E / interact picks up an item and uses it immediately. Water refills the recipient's sprint stamina and clears exhaustion. A map marks all six altars for the whole team for 90 seconds. The nearest-objective guidance remains available when the map expires. Host validates range, visibility and living/unhidden state, consumes each drop once and synchronises collection/timer. No inventory or respawn.
+Seeded pickups on reachable streets: water, paper tourist maps and cash. One map is
+near spawn. E / interact picks up an item and uses it immediately. Water refills the
+recipient's stamina; a paper map shows hiding places within 150 m for the whole team for
+90 seconds (no story secrets). Cash goes to the team wallet; picking up street money is
+noisy (folk taboo, see the bible). Host validates range, visibility and living/unhidden,
+on-foot state, consumes each drop once and synchronises collection/timer.

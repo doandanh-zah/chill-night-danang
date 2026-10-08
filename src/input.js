@@ -169,6 +169,11 @@ export class Input {
     return Math.hypot(this.joy.x, this.joy.y) > 0.97 && this.joy.y < -0.5;
   }
 
+  // Hold actions (open the bag, search, the ritual, releasing the lantern).
+  get interactHeld() {
+    return this.keys.has('KeyE') || this.touchHeld.has('interact');
+  }
+
   get holdBreath() {
     return this.keys.has('Space') || this.touchHeld.has('breath');
   }
@@ -179,6 +184,7 @@ export class Input {
     const a = {
       interact: e.has('KeyE') || e.has('T:interact'),
       map: e.has('KeyM') || e.has('T:map'),
+      journal: e.has('KeyJ') || e.has('T:journal'),
       crouch: e.has('KeyC') || e.has('ControlLeft') || e.has('T:crouch'),
       flash: e.has('KeyF') || e.has('T:flash'),
       mute: e.has('KeyV') || e.has('T:mic'),

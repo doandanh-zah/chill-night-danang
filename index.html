@@ -99,14 +99,18 @@
     <!-- HUD -->
     <div id="hud" class="hidden">
       <div id="rec">● REC <span id="clock">00:00</span></div>
-      <div id="fuses"></div>
+      <div id="inv" aria-live="polite"></div>
       <div id="objective"></div>
       <div id="nav-guide"><span id="nav-arrow" aria-hidden="true">↑</span><div><strong id="nav-target"></strong><div id="nav-detail"></div><small id="nav-status"></small></div></div>
       <button id="btn-map" type="button" aria-controls="route-panel" aria-expanded="false" data-i18n="navMap"></button>
+      <button id="btn-journal" type="button" aria-controls="journal" data-i18n="journalBtn"></button>
+      <div id="journal" class="hidden" role="dialog" aria-live="polite"></div>
       <div id="route-panel" class="hidden"><canvas id="route-map" role="img" data-i18n-aria="navMap"></canvas><small data-i18n="mapLegend"></small></div>
       <div id="feed"></div>
       <div id="crosshair"></div>
       <div id="prompt"></div>
+      <div id="hold" class="hidden"><div></div></div>
+      <div id="bike-hud" class="hidden"><b></b><small data-i18n="bikeHint"></small></div>
       <div id="stamina"><div></div></div>
       <div id="breath" class="hidden"><span data-i18n="breath"></span><div><div></div></div></div>
       <div id="mic-ind" class="hidden">🎙</div>

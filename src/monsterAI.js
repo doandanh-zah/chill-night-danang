@@ -120,7 +120,8 @@ export class MonsterAI {
     if (wasCalm && this.rng() < 0.5) this.emit({ type: 'sfx', name: 'growl', rate: 0.8 });
   }
 
-  // players: [{id, x, z, alive, escaped, hidden (spotId|null), crouch, flash}]
+  // players: [{id, x, z, alive, escaped, hidden (spotId|null), crouch, flash, riding}]
+  // ctx.fuses is the story threat level 0..6 (quest.js THREAT); ctx.power = final hunt.
   update(dt, players, ctx) {
     this.time += dt;
     this.stateT += dt;
@@ -168,7 +169,9 @@ export class MonsterAI {
       }
     }
 
-    const speed = this.ctxSpeed(ctx);
+    let speed = this.ctxSpeed(ctx);
+    // A cyclist is not out of reach: she glides faster after riders (bike.js tuning).
+    if (this.state === 'chase' && players.find((p) => p.id === this.targetId)?.riding) speed = Math.max(speed, MONSTER.chaseBike);
     switch (this.state) {
       case 'wander': {
         if (!this.goal || this.arrived()) this.goal = this.pickWanderGoal(live);

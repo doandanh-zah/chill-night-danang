@@ -1,0 +1,234 @@
+// Node-only checks for B's quest/inventory/vehicle logic. No browser, no network.
+// Covers seeded placement, the host reducer (duplicates, ownership, death drops,
+// snapshot repair), ghost speed against cyclists and bike physics on real data.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { generateLevel, BUILDING, WATER } from '../src/level.js';
+import { QuestState, PRICE, THREAT, STAGES, GAMEPLAY_VERSION } from '../src/quest.js';
+import { SITE_SIZE, BIKE_SLOTS } from '../src/quest-sites.js';
+import { navigationClear } from '../src/object-placement.js';
+import { BIKE, stepBike, dismountSpot, parkedColliders } from '../src/bike.js';
+import { MonsterAI } from '../src/monsterAI.js';
+import { MONSTER, PLAYER } from '../src/config.js';
+import { mulberry32 } from '../src/rng.js';
+
+const report = { version: GAMEPLAY_VERSION, seeds: {}, reducer: {}, bike: {}, ghost: {} };
+const hash = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16);
+const metres = (L, routes, p) => routes[L.cellAt(p.x, p.z)] * 4;
+
+for (const seed of [42, 20261008, 987654, 1, 7]) {
+  const L = generateLevel(seed),
+    copy = generateLevel(seed);
+  assert.equal(hash({ q: L.quest, d: L.drops, f: L.fuses, p: L.props }), hash({ q: copy.quest, d: copy.drops, f: copy.fuses, p: copy.props }), 'Quest placement is deterministic');
+  const q = L.quest,
+    routes = L.bfs(L.spawnCell);
+  const r = {
+    bag: metres(L, routes, q.bag),
+    machine: metres(L, routes, q.machine),
+    station: metres(L, routes, q.station),
+    ferry: metres(L, routes, q.ferry),
+    shrine: metres(L, routes, q.shrine),
+  };
+  for (const [k, v] of Object.entries(r)) assert(v < 1e8, `${k} reachable from spawn (seed ${seed})`);
+  assert(r.bag <= 22 && r.machine <= 80 && r.station <= 120, 'Tutorial chain stays near spawn');
+  assert(r.ferry >= 600, 'Far objective is a real ride away');
+  assert(q.ferry.x > L.frame.deckX1 - 50, 'Ferry landing is on the east bank');
+  assert(q.shrine.x < q.ferry.x, 'Shrine is back on the west bank');
+  // Footprints: out of buildings/water, with the model's full size.
+  assert(navigationClear(L, q.machine.x, q.machine.z, SITE_SIZE.machine.w, SITE_SIZE.machine.d, q.machine.rot), 'Machine footprint clear');
+  assert(navigationClear(L, q.station.x, q.station.z, SITE_SIZE.station.w, SITE_SIZE.station.d, q.station.rot), 'Rack footprint clear');
+  assert(navigationClear(L, q.ferry.x, q.ferry.z, SITE_SIZE.hut.w, SITE_SIZE.hut.d, q.ferry.rot), 'Shelter footprint clear');
+  for (const c of q.ferry.containers) assert(navigationClear(L, c.x, c.z, SITE_SIZE.container.w, SITE_SIZE.container.d, c.rot), 'Container footprint clear');
+  assert.deepEqual([...q.ferry.containers.map((c) => c.holds)].sort(), ['cash', 'lantern', 'ledger'], 'Each container holds one thing');
+  // Release points are at the water's edge and reachable from the shrine.
+  const fromShrine = L.bfs(L.cellAt(q.shrine.x, q.shrine.z));
+  assert(q.release.length >= 1, 'At least one release point');
+  for (const p of q.release) {
+    const c = L.cellAt(p.x, p.z);
+    assert(fromShrine[c] * 4 <= 240, 'Release point within a short run of the shrine');
+    assert(L.kindAt((c % L.W) - p.nx, Math.floor(c / L.W) - p.nz) === WATER, 'Release point faces the river');
+  }
+  // Cash available: enough for at least three rentals plus a return.
+  const cash = L.drops.filter((d) => d.type === 'cash').reduce((a, d) => a + d.value, 0) + PRICE.machine + PRICE.ferryCash;
+  assert(cash >= 3 * PRICE.bike, 'Enough cash in the world for three bikes');
+  // Bike slots: parked bikes clear of walls; each has a dismount spot.
+  const quest = new QuestState(L);
+  for (const b of quest.bikes) {
+    for (const s of [-1, 1]) {
+      const p = { x: b.x - Math.sin(b.yaw) * BIKE.half * s, z: b.z - Math.cos(b.yaw) * BIKE.half * s };
+      const before = { ...p };
+      L.collide(p, BIKE.radius);
+      assert(Math.hypot(p.x - before.x, p.z - before.z) < 0.01, 'Docked bike wheels are clear');
+    }
+  }
+  L.dynamic = parkedColliders(quest.bikes);
+  assert(quest.bikes.every((b) => dismountSpot(L, b)), 'Every docked bike has a place to stand');
+  L.dynamic = [];
+  for (const c of [q.machine, q.station, q.shrine, ...q.ferry.containers]) assert(L.isOpen(L.cellAt(c.x, c.z)) || L.kind[L.cellAt(c.x, c.z)] === BUILDING, 'site cell sane');
+  report.seeds[seed] = { routeMetres: r, release: q.release.length, cash, holds: q.ferry.containers.map((c) => c.holds).join(',') };
+}
+
+// ---------- reducer: host validation + event application on every peer ----------
+{
+  const L = generateLevel(42);
+  const host = new QuestState(L),
+    client = new QuestState(L);
+  const s = host.sites;
+  const actor = (id, p, extra = {}) => ({ id, x: p.x, z: p.z, alive: true, hidden: null, riding: host.bikeOf(id)?.id ?? null, ...extra });
+  const log = [];
+  const run = (req, a) => {
+    const ev = host.validate(req, a);
+    if (!ev) return null;
+    host.apply(ev);
+    log.push(ev);
+    client.apply(ev);
+    return ev;
+  };
+  assert.equal(run({ k: 'bag' }, actor('A', { x: s.bag.x + 20, z: s.bag.z })), null, 'Distant bag request rejected');
+  assert(run({ k: 'bag' }, actor('A', s.bag)), 'Bag opens');
+  assert.equal(run({ k: 'bag' }, actor('B', s.bag)), null, 'Bag cannot be opened twice');
+  assert.equal(host.holderOf('hairpin'), 'A');
+  assert.equal(run({ k: 'rent' }, actor('A', host.stationFront())), null, 'Cannot rent without cash');
+  assert(run({ k: 'machine' }, actor('B', host.machineFront())));
+  assert.equal(run({ k: 'machine' }, actor('A', host.machineFront())), null, 'Machine pays out once');
+  assert.equal(host.wallet, PRICE.machine);
+  // Two riders race for the last 10.000đ: exactly one rental.
+  const r1 = run({ k: 'rent' }, actor('A', host.stationFront()));
+  const r2 = run({ k: 'rent' }, actor('B', host.stationFront()));
+  assert(r1 && !r2 && host.wallet === 0, 'Single payment for one 10.000đ');
+  const bike = host.bikeOf('A');
+  assert(bike && !bike.locked);
+  assert.equal(run({ k: 'mount', bike: bike.id }, actor('B', bike)), null, 'Cannot mount a ridden bike');
+  // A rides off, parks somewhere legal; then B may take it.
+  const [px, pz] = L.center(L.spawnCell);
+  assert.equal(run({ k: 'park', x: -50, z: -50, yaw: 0 }, actor('A', bike)), null, 'Parking off-map rejected');
+  bike.x = px;
+  bike.z = pz;
+  assert(run({ k: 'park', x: px, z: pz, yaw: 1 }, actor('A', { x: px, z: pz })), 'Park');
+  assert(run({ k: 'mount', bike: bike.id }, actor('B', { x: px + 1, z: pz })), 'Anyone can remount an unlocked bike');
+  // Ferry reached by B → search stage. Searching requires being on foot.
+  assert(host.ferryReached([{ id: 'B', x: s.ferry.x, z: s.ferry.z, alive: true, escaped: false }]));
+  run({ k: 'search', id: 0 }, actor('B', s.ferry.containers[0]));
+  assert(!host.searched.length, 'Cannot search while riding');
+  const ev = host.ferryReached([{ id: 'B', x: s.ferry.x, z: s.ferry.z, alive: true, escaped: false }]);
+  host.apply(ev);
+  client.apply(ev);
+  const parked = { x: s.ferry.containers[0].x + 1, z: s.ferry.containers[0].z };
+  assert(run({ k: 'park', x: parked.x, z: parked.z, yaw: 0 }, actor('B', parked)));
+  for (const c of s.ferry.containers) run({ k: 'search', id: c.id }, actor('B', c));
+  assert.equal(run({ k: 'search', id: 0 }, actor('B', s.ferry.containers[0])), null, 'Containers searched once');
+  assert.equal(host.stage, 'shrine');
+  assert.equal(host.holderOf('lantern'), 'B');
+  assert.equal(host.wallet, PRICE.ferryCash);
+  // A (hairpin) dies: the hairpin falls where A was; B picks it up.
+  const deathAt = { x: s.shrine.x + s.shrine.nx * 3, z: s.shrine.z + s.shrine.nz * 3 };
+  for (const d of host.dropsFor('A', deathAt.x, deathAt.z)) {
+    host.apply(d);
+    client.apply(d);
+  }
+  assert(host.items.hairpin.ground && host.holderOf('hairpin') === null, 'Hairpin dropped on death');
+  assert.equal(run({ k: 'place' }, actor('B', s.shrine)), null, 'Cannot place without the hairpin');
+  assert(run({ k: 'take', item: 'hairpin' }, actor('B', host.items.hairpin)), 'Dropped hairpin can be picked up');
+  assert(run({ k: 'place' }, actor('B', s.shrine)));
+  assert(run({ k: 'call' }, actor('B', s.shrine)));
+  assert(host.hunting && host.items.lantern.lit && host.threat === THREAT.release);
+  // B "disconnects" carrying the lit lantern; C recovers it and releases.
+  const lostAt = { x: s.release[0].x + s.release[0].nx * 2, z: s.release[0].z + s.release[0].nz * 2 };
+  for (const d of host.dropsFor('B', lostAt.x, lostAt.z)) {
+    host.apply(d);
+    client.apply(d);
+  }
+  assert(host.items.lantern.ground && host.items.lantern.lit, 'Lit lantern dropped on disconnect stays lit');
+  assert(run({ k: 'take', item: 'lantern' }, actor('C', host.items.lantern)));
+  assert.equal(run({ k: 'release', spot: 0 }, actor('C', { x: s.release[0].x + 30, z: s.release[0].z })), null, 'Release needs the water edge');
+  assert(run({ k: 'release', spot: 0 }, actor('C', s.release[0])));
+  assert.equal(host.stage, 'dawn');
+  assert.deepEqual(client.snapshot(), host.snapshot(), 'Event replay gives identical client state');
+  // Snapshot repair: a client that missed everything converges.
+  const late = new QuestState(L);
+  late.restore(host.snapshot());
+  assert.deepEqual(late.snapshot(), host.snapshot(), 'Snapshot restore converges');
+  assert.deepEqual(STAGES, ['arrive', 'bike', 'search', 'shrine', 'call', 'release', 'dawn']);
+  report.reducer = { events: log.length, finalStage: host.stage, journal: host.journal, wallet: host.wallet };
+}
+
+// ---------- ghost speed against a cyclist ----------
+{
+  const L = generateLevel(42);
+  const speedFor = (riding) => {
+    const ai = new MonsterAI(L, mulberry32(5));
+    const [x, z] = L.center(L.spawnCell);
+    ai.x = x;
+    ai.z = z;
+    ai.setState('chase');
+    ai.targetId = 'p';
+    ai.lastSeenT = 0;
+    ai.time = 0;
+    const far = L.quest.station;
+    const players = [{ id: 'p', x: far.x, z: far.z, alive: true, escaped: false, hidden: null, crouch: false, flash: true, riding }];
+    let moved = 0;
+    for (let i = 0; i < 20; i++) {
+      const ox = ai.x,
+        oz = ai.z;
+      ai.update(0.05, players, { fuses: 1, power: false, playerCount: 1, elapsed: 100 });
+      moved += Math.hypot(ai.x - ox, ai.z - oz);
+    }
+    return moved;
+  };
+  const walker = speedFor(false),
+    cyclist = speedFor(true);
+  assert(cyclist > walker * 1.25, `She closes on cyclists faster (${cyclist.toFixed(2)} vs ${walker.toFixed(2)} m/s)`);
+  assert(MONSTER.chaseBike < BIKE.sprint && MONSTER.chaseBike > BIKE.cruise - 0.3, 'Bike only escapes by pedalling hard');
+  report.ghost = { walkerChase: +walker.toFixed(2), cyclistChase: +cyclist.toFixed(2), bikeCruise: BIKE.cruise, bikeSprint: BIKE.sprint };
+}
+
+// ---------- bike physics on real streets, a wall and the bridge ----------
+{
+  const L = generateLevel(42);
+  const q = new QuestState(L);
+  const b = { ...q.bikes[0], speed: 0 };
+  let t = 0;
+  while (b.speed < BIKE.cruise * 0.95 && t < 6) {
+    stepBike(L, b, { throttle: 1, steer: 0 }, 1 / 60);
+    t += 1 / 60;
+  }
+  assert(t < 4, `Reaches cruise speed quickly (${t.toFixed(1)} s)`);
+  let stop = 0;
+  while (b.speed > 0.01 && stop < 3) {
+    stepBike(L, b, { throttle: -1, steer: 0 }, 1 / 60);
+    stop += 1 / 60;
+  }
+  assert(stop < 1.2, 'Brakes stop the bike within a second');
+  // Ride straight at buildings for 20 s: never enters a building cell.
+  const c = { ...q.bikes[1], speed: 0 };
+  let crashed = 0,
+    inside = 0;
+  for (let i = 0; i < 1200; i++) {
+    const r = stepBike(L, c, { throttle: 1, steer: i % 400 < 200 ? 0.3 : -0.2, sprint: true }, 1 / 60);
+    if (r.crashed) crashed++;
+    for (const s of [-1, 1]) {
+      const x = c.x - Math.sin(c.yaw) * BIKE.half * s,
+        z = c.z - Math.cos(c.yaw) * BIKE.half * s;
+      if (!L.isOpen(L.cellAt(x, z))) inside++;
+    }
+  }
+  assert.equal(inside, 0, 'Wheels never enter building/water cells');
+  // Up the bridge deck vs down it: gravity matters, heightAt is followed.
+  const f = L.frame;
+  const mid = f.world(f.start + 60, 8),
+    ahead = f.world(f.start + 61, 8);
+  const yawUp = Math.atan2(-(ahead.x - mid.x), -(ahead.z - mid.z));
+  const up = { x: mid.x, z: mid.z, yaw: yawUp, speed: 5 },
+    down = { x: mid.x, z: mid.z, yaw: yawUp + Math.PI, speed: 5 };
+  for (let i = 0; i < 120; i++) {
+    stepBike(L, up, { throttle: 0, steer: 0 }, 1 / 60);
+    stepBike(L, down, { throttle: 0, steer: 0 }, 1 / 60);
+  }
+  assert(down.speed > up.speed, `Coasting downhill keeps more speed (${down.speed.toFixed(2)} vs ${up.speed.toFixed(2)})`);
+  report.bike = { secondsToCruise: +t.toFixed(2), brakeSeconds: +stop.toFixed(2), crashesInWallTest: crashed, wheelsInsideSolid: inside, coastUp: +up.speed.toFixed(2), coastDown: +down.speed.toFixed(2), deckHeightAtTest: +L.heightAt(up.x, up.z).toFixed(2) };
+  assert(PLAYER.radius < BIKE.radius * 2, 'Bike footprint wider than a walker');
+  void BIKE_SLOTS;
+}
+
+console.log(JSON.stringify(report, null, 1));
+console.log('verify-quest-logic: OK');

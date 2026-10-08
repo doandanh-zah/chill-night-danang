@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FUSE_COUNT, GRACE_SECONDS, NET_HZ, NOISE, PLAYER, PLAYER_COLORS } from './config.js';
+import { GRACE_SECONDS, NET_HZ, NOISE, PLAYER, PLAYER_COLORS } from './config.js';
 import { generateLevel } from './level.js';
 import { World } from './world.js';
 import { MonsterAI } from './monsterAI.js';
@@ -10,31 +10,46 @@ import { t } from './i18n.js';
 import { isTouch } from './input.js';
 import { NavigationHud } from './navigation.js';
 import { MAP_REVEAL_SECONDS } from './drops.js';
+import { QuestState, HOLD, PRICE, RANGE } from './quest.js';
+import { QuestProps } from './quest-props.js';
+import { BIKE, stepBike, dismountSpot, parkedColliders } from './bike.js';
 
 const $ = (id) => document.getElementById(id);
 
 const F_CROUCH = 1;
 const F_FLASH = 2;
 const F_SPRINT = 16;
+const F_BIKE = 32;
+// Requests the quest layer validates; everything else is survival/hiding.
+const QUEST_REQUESTS = new Set(['bag', 'machine', 'rent', 'mount', 'park', 'dock', 'search', 'take', 'place', 'call', 'release']);
+// Interaction kinds that need the button held, with their quest hold duration.
+const HOLD_KINDS = { bag: HOLD.bag, search: HOLD.search, call: HOLD.call, release: HOLD.release };
+// Prompts that only explain why something is not possible yet.
+const INFO_KINDS = new Set(['stationPoor', 'stationEmpty', 'shrineNeed', 'callNeed', 'releaseNeed']);
 
-// One round of Level 0. The host runs the authoritative simulation (entity, fuses,
-// deaths); everyone renders and controls their own survivor.
+// One round of "Chuyến đò cuối". The host runs the authoritative simulation
+// (ghost, quest, wallet, items, bike ownership, deaths); everyone renders and
+// controls their own survivor, including the pose of the bike they ride.
 export class Game {
   constructor(opts) {
     Object.assign(this, opts); // renderer, scene, camera, audio, input, human, tex, quality, net, voice, roster, seed, myId, onEnd
     this.isHost = this.net.isHost;
     this.level = generateLevel(this.seed);
     this.world = new World(this.scene, this.level, this.tex, this.quality);
+    this.quest = new QuestState(this.level);
+    this.props = new QuestProps(this.world, this.quest);
     this.rng = mulberry32(this.seed ^ 0x9e3779b9);
     this.elapsed = 0;
     this.started = false;
     this.over = false;
-    this.fuses = new Set();
     this.collectedDrops = new Set();
     this.mapUntil = 0;
     this.power = false;
+    this.incenseShown = false;
     this.occupied = new Map(); // spotId -> playerId (host)
     this.netT = 0;
+    this.snapN = 0;
+    this.sentQSeq = -1;
     this.time = 0;
     this.fear = 0;
     this.hit = 0;
@@ -46,6 +61,12 @@ export class Game {
     this.voiceNoiseT = 0;
     this.msgFeed = $('feed');
     this.awakeShown = false;
+    this.riding = null; // local bike simulation {id, pose, noiseAcc, pending}
+    this.hold = null; // {kind, id, t, need}
+    this.holdNoiseT = 0;
+    this.journalOpen = false;
+    this.journalSeen = 1;
+    this.lastStage = this.quest.stage;
 
     // Players
     this.players = new Map();
@@ -66,6 +87,7 @@ export class Game {
         tx: 0,
         tz: 0,
         tyaw: 0,
+        bikeYaw: 0,
         view: null,
       };
       this.players.set(r.id, p);
@@ -127,8 +149,13 @@ export class Game {
       const yaw = (i / 8) * Math.PI * 2;
       let d = 0;
       while (d < 30 && this.level.los(this.me.x, this.me.z, this.me.x - Math.sin(yaw) * (d + 0.5), this.me.z - Math.cos(yaw) * (d + 0.5))) d += 0.5;
-      if (d > bestD) {
-        bestD = d;
+      // The wet bag should be the first thing in view when there is a choice.
+      const b = this.quest.sites.bag;
+      const toBag = Math.atan2(-(b.x - this.me.x), -(b.z - this.me.z));
+      const facing = Math.cos(toBag - yaw);
+      const score = d + facing * 12;
+      if (score > bestD) {
+        bestD = score;
         best = yaw;
       }
     }
@@ -139,8 +166,9 @@ export class Game {
 
   begin() {
     this.started = true;
+    for (const p of this.players.values()) p.heard = performance.now() / 1000;
     this.audio.startAmbience();
-    this.showFeed(t('find'));
+    this.showFeed(t('introFeed'));
     document.body.classList.add('ingame');
     $('hud').classList.remove('hidden');
     if (isTouch) $('touch').classList.remove('hidden');
@@ -149,6 +177,7 @@ export class Game {
 
   destroy() {
     this.world.dispose();
+    this.level.dynamic = [];
     for (const p of this.players.values()) if (p.view) this.scene.remove(p.view.root);
     for (const l of this.remoteLights) this.scene.remove(l, l.target);
     this.scene.remove(this.mview.root);
@@ -160,8 +189,10 @@ export class Game {
     $('touch').classList.add('hidden');
     $('hide-overlay').className = 'hidden';
     $('big').className = 'hidden';
+    $('journal').classList.add('hidden');
+    $('btn-journal').onclick = null;
     $('fade').style.opacity = 0;
-    document.body.classList.remove('ingame');
+    document.body.classList.remove('ingame', 'riding');
     for (const id of this.players.keys()) this.voice?.setFlat(id, true);
     this.scene.traverse((o) => {
       if (o.isMesh && o.parent === null) o.geometry?.dispose();
@@ -176,6 +207,8 @@ export class Game {
 
   onMessage(msg, from) {
     if (this.isHost) {
+      const sender = this.players.get(from);
+      if (sender) sender.heard = performance.now() / 1000;
       if (msg.t === 'st') {
         const p = this.players.get(from);
         if (!p || !p.alive || p.escaped) return;
@@ -185,6 +218,14 @@ export class Game {
         p.pitch = msg.pitch;
         p.flags = msg.f;
         p.talk = msg.v;
+        // Only the rider the host assigned may move a bike.
+        const b = this.quest.bikeOf(from);
+        if (b && msg.b === b.id) {
+          b.x = msg.x;
+          b.z = msg.z;
+          b.yaw = msg.by;
+          p.bikeYaw = msg.by;
+        }
       } else if (msg.t === 'noise') {
         if (this.ai) this.ai.hear(msg.x, msg.z, msg.r, this.aiCtx(), msg.spot);
       } else if (msg.t === 'req') this.handleRequest(from, msg);
@@ -227,32 +268,44 @@ export class Game {
   aiCtx() {
     let n = 0;
     for (const p of this.players.values()) if (p.alive && !p.escaped) n++;
-    return { fuses: this.fuses.size, power: this.power, playerCount: n, elapsed: this.elapsed };
+    const hunting = this.quest.hunting;
+    // Calling her name wakes her even if the group raced through the quiet start.
+    return { fuses: this.quest.threat, power: hunting, playerCount: n, elapsed: hunting ? Math.max(this.elapsed, GRACE_SECONDS) : this.elapsed };
+  }
+
+  // Where the host believes a player is: its own simulation, or the latest report.
+  hostPos(p) {
+    return p.id === this.myId ? { x: p.x, z: p.z } : { x: p.tx, z: p.tz };
+  }
+
+  actor(p) {
+    const { x, z } = this.hostPos(p);
+    return { id: p.id, x, z, alive: p.alive && !p.escaped, hidden: p.hidden, riding: this.quest.bikeOf(p.id)?.id ?? null };
   }
 
   // Host validates client actions.
   handleRequest(from, req) {
     const p = this.players.get(from);
     if (!p || !p.alive || p.escaped || this.over) return;
+    if (QUEST_REQUESTS.has(req.k)) {
+      const ev = this.quest.validate(req, this.actor(p));
+      if (ev) this.hostEvent({ k: 'q', ...ev });
+      return;
+    }
     if (req.k === 'drop') {
-      const d=this.level.drops[req.id];
-      if(!d||this.collectedDrops.has(d.id)||p.hidden!==null)return;
+      const d = this.level.drops[req.id];
+      if (!d || this.collectedDrops.has(d.id) || p.hidden !== null || this.quest.bikeOf(from)) return;
       // Remote x/z are interpolated for visuals; validate the latest reported
       // position so a moving client can pick up items without waiting for that lerp.
-      const x=from===this.myId?p.x:p.tx,z=from===this.myId?p.z:p.tz;
-      if(Math.hypot(d.x-x,d.z-z)>PLAYER.interactRange+0.6||!this.level.los(x,z,d.x,d.z))return;
-      this.hostEvent({k:'drop',id:d.id,by:from,until:this.elapsed+MAP_REVEAL_SECONDS});
-    } else if (req.k === 'fuse') {
-      const f = this.level.fuses[req.id];
-      if (!f || this.fuses.has(f.id)) return;
-      if (Math.hypot(f.x - p.x, f.z - p.z) > PLAYER.interactRange + 1.5) return;
-      this.hostEvent({ k: 'fuse', id: f.id, by: from });
-      this.ai?.hear(f.x, f.z, NOISE.pickup, this.aiCtx(), null);
-      if (this.fuses.size >= FUSE_COUNT && !this.power) this.hostEvent({ k: 'power' });
+      const { x, z } = this.hostPos(p);
+      if (Math.hypot(d.x - x, d.z - z) > PLAYER.interactRange + 0.6 || !this.level.los(x, z, d.x, d.z)) return;
+      this.hostEvent({ k: 'drop', id: d.id, by: from, until: this.elapsed + MAP_REVEAL_SECONDS });
+      if (d.type === 'cash') this.ai?.hear(d.x, d.z, NOISE.pickup, this.aiCtx(), null);
     } else if (req.k === 'hide') {
       const s = this.level.hides[req.spot];
-      if (!s || this.occupied.has(s.id) || p.hidden !== null) return;
-      if (Math.hypot(s.x - p.x, s.z - p.z) > 3) return;
+      if (!s || this.occupied.has(s.id) || p.hidden !== null || this.quest.bikeOf(from)) return;
+      const { x, z } = this.hostPos(p);
+      if (Math.hypot(s.x - x, s.z - z) > 3) return;
       this.hostEvent({ k: 'hide', id: from, spot: s.id });
       this.ai?.hear(s.x, s.z, NOISE.hideDoor, this.aiCtx(), null);
     } else if (req.k === 'unhide') {
@@ -260,56 +313,51 @@ export class Game {
       const s = this.level.hides[p.hidden];
       this.hostEvent({ k: 'unhide', id: from, spot: p.hidden });
       if (s) this.ai?.hear(s.x, s.z, NOISE.hideDoor, this.aiCtx(), null);
-    } else if (req.k === 'escape') {
-      if (!this.power) return;
-      const e = this.level.exit;
-      if (Math.hypot(e.x - p.x, e.z - p.z) > 3) return;
-      this.hostEvent({ k: 'escape', id: from });
     }
+  }
+
+  // Host: a dead or departed player's bike is left parked and carried items fall
+  // where they were last valid, so nobody else gets stuck without them.
+  hostDropFor(p) {
+    let { x, z } = this.hostPos(p);
+    if (p.hidden !== null) {
+      const s = this.level.hides[p.hidden];
+      if (s) ({ exitX: x, exitZ: z } = s);
+    }
+    const pos = { x, z };
+    this.level.collide(pos, PLAYER.radius);
+    for (const ev of this.quest.dropsFor(p.id, pos.x, pos.z)) this.hostEvent({ k: 'q', ...ev });
   }
 
   handleEvent(ev) {
     const p = this.players.get(ev.id);
     switch (ev.k) {
+      case 'q': {
+        if (this.quest.apply(ev)) this.onQuestEvent(ev);
+        break;
+      }
       case 'drop': {
-        const d=this.level.drops[ev.id];
-        if(!d||this.collectedDrops.has(ev.id))return;
+        const d = this.level.drops[ev.id];
+        if (!d || this.collectedDrops.has(ev.id)) return;
         this.collectedDrops.add(ev.id);
-        this.world.drops.get(ev.id).visible=false;
-        if(d.type==='map')this.mapUntil=Math.max(this.mapUntil,ev.until);
-        if(ev.by===this.myId){
-          if(d.type==='water'){this.me.stamina=1;this.me.exhausted=false;}
-          this.audio.play('pickup',{vol:0.4});
+        this.world.drops.get(ev.id).visible = false;
+        const n = this.players.get(ev.by)?.name || '';
+        if (d.type === 'map') this.mapUntil = Math.max(this.mapUntil, ev.until);
+        if (d.type === 'cash') {
+          this.quest.apply({ a: 'money', value: d.value, by: ev.by });
+          this.audio.play('pickup', { vol: 0.25, rate: 1.3, pos: [d.x, this.level.heightAt(d.x, d.z) + 0.3, d.z] });
+          this.showFeed(t('gotCash', { n, v: money(d.value), w: money(this.quest.wallet) }));
+          if (this.quest.journal.length > this.journalSeen) this.journalPing();
+          break;
         }
-        this.showFeed(t(d.type==='map'?'gotMap':'gotWater',{n:this.players.get(ev.by)?.name||''}));
-        break;
-      }
-      case 'fuse': {
-        if (this.fuses.has(ev.id)) return;
-        this.fuses.add(ev.id);
-        this.world.collectFuse(ev.id);
-        const f = this.level.fuses[ev.id];
-        const by = this.players.get(ev.by);
-        // Lighter flick, then the altar's little bell.
-        this.audio.play('click', { vol: 0.7, rate: 0.8, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z] });
-        this.audio.play('bell', { vol: 0.28, rate: 1, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z], reverb: 0.2 });
-        if (ev.by === this.myId) this.audio.play('pickup', { vol: 0.5 });
-        this.showFeed(t('gotFuse', { n: by?.name ?? '?', c: this.fuses.size }));
-        this.level.drainLights(this.fuses.size);
-        this.world.disturb = 0.6;
-        this.audio.play(`glitch${1 + ((Math.random() * 4) | 0)}`, { vol: 0.25 });
-        this.updateFuseHud();
-        break;
-      }
-      case 'power': {
-        this.power = true;
-        this.world.setPower(true);
-        this.world.disturb = 1;
-        this.audio.play('bell', { vol: 0.45, rate: 0.7, reverb: 0.3 });
-        this.audio.play('squeal', { vol: 0.9, rate: 0.8, reverb: 1 });
-        this.showFeed(t('power'));
-        setTimeout(() => this.showFeed(t('hunt')), 2500);
-        this.updateObjective();
+        if (ev.by === this.myId) {
+          if (d.type === 'water') {
+            this.me.stamina = 1;
+            this.me.exhausted = false;
+          }
+          this.audio.play('pickup', { vol: 0.4 });
+        }
+        this.showFeed(t(d.type === 'map' ? 'gotMap' : 'gotWater', { n }));
         break;
       }
       case 'hide': {
@@ -317,6 +365,7 @@ export class Game {
         p.hidden = ev.spot;
         this.occupied.set(ev.spot, ev.id);
         if (ev.id === this.myId) {
+          this.cancelHold();
           this.me.enterHide(this.level.hides[ev.spot]);
           $('hide-overlay').className = this.level.hides[ev.spot].type;
         } else {
@@ -351,10 +400,14 @@ export class Game {
       }
       case 'kill': {
         if (!p || !p.alive) return;
+        if (this.isHost) this.hostDropFor(p);
         p.alive = false;
         if (p.hidden !== null) this.occupied.delete(p.hidden);
-        if (ev.id === this.myId) this.startJumpscare();
-        else {
+        if (ev.id === this.myId) {
+          this.endRidingLocal();
+          this.cancelHold();
+          this.startJumpscare();
+        } else {
           this.audio.play('fscream2', { pos: [p.x, this.level.heightAt(p.x, p.z) + 1.5, p.z], vol: 1.2, rate: 0.9, reverb: 0.8, ref: 5 });
           this.showFeed(t('caught', { n: p.name }), true);
           if (p.view) p.view.root.visible = false;
@@ -365,14 +418,16 @@ export class Game {
       case 'escape': {
         if (!p || p.escaped) return;
         p.escaped = true;
-        this.audio.play('dooropen', { pos: [this.level.exit.x, this.level.heightAt(this.level.exit.x, this.level.exit.z) + 1, this.level.exit.z], vol: 1, reverb: 0.5 });
         this.showFeed(t('escaped', { n: p.name }));
-        if (ev.id === this.myId) this.localEscaped();
-        else if (p.view) p.view.root.visible = false;
+        if (ev.id === this.myId) {
+          this.endRidingLocal();
+          this.localEscaped();
+        } else if (p.view) p.view.root.visible = false;
         break;
       }
       case 'left': {
         if (!p) return;
+        if (this.isHost) this.hostDropFor(p);
         p.alive = false;
         if (p.hidden !== null) this.occupied.delete(p.hidden);
         p.hidden = null;
@@ -402,6 +457,104 @@ export class Game {
     if (this.isHost) this.checkOver();
   }
 
+  // Feedback for a quest event that changed state (runs once per peer).
+  onQuestEvent(ev) {
+    const q = this.quest,
+      L = this.level,
+      s = q.sites;
+    const who = this.players.get(ev.by)?.name || '?';
+    const mine = ev.by === this.myId;
+    const at = (p, y = 1) => [p.x, L.heightAt(p.x, p.z) + y, p.z];
+    // Hook for A's ritual/organic sound set: audio.questCue(action, info) returning
+    // true replaces these placeholder one-shots from the existing sample bank.
+    const custom = !!this.audio.questCue?.(ev.a, { ev, mine, stage: q.stage, sites: s });
+    const play = (name, opts) => custom || this.audio.play(name, opts);
+    switch (ev.a) {
+      case 'bag':
+        play('creak2', { vol: 0.5, rate: 1.4, pos: at(s.bag, 0.3) });
+        this.showFeed(t('gotBag', { n: who }));
+        break;
+      case 'machine':
+        play('metalhit', { vol: 0.9, rate: 1.1, pos: at(s.machine), reverb: 0.4 });
+        play('metallight', { vol: 0.6, rate: 1.5, pos: at(s.machine, 0.2) });
+        if (this.isHost) this.ai?.hear(s.machine.x, s.machine.z, 12, this.aiCtx(), null);
+        if (mine) {
+          this.me.stamina = 1;
+          this.me.exhausted = false;
+        }
+        this.showFeed(t('gotMachine', { n: who, v: money(PRICE.machine), w: money(q.wallet) }));
+        break;
+      case 'rent':
+        play('latch', { vol: 0.7, pos: at(s.station) });
+        this.showFeed(t('rented', { n: who, w: money(q.wallet) }));
+        if (mine) this.startRidingLocal(ev.bike);
+        break;
+      case 'mount':
+        play('metallight', { vol: 0.4, rate: 1.2, pos: at(q.bikes[ev.bike], 0.6) });
+        if (mine) this.startRidingLocal(ev.bike);
+        break;
+      case 'park':
+        if (mine) this.finishDismount(q.bikes[ev.bike]);
+        break;
+      case 'dock':
+        play('latch', { vol: 0.7, pos: at(s.station) });
+        this.showFeed(t('docked', { n: who, v: money(PRICE.deposit), w: money(q.wallet) }));
+        if (mine) this.finishDismount(q.bikes[ev.bike], true);
+        break;
+      case 'ferry':
+        play('weird3', { vol: 0.5, rate: 0.6, reverb: 1, muffled: true, pos: at(s.ferry, 1.5) });
+        this.showFeed(t('ferryFound'), true);
+        break;
+      case 'search': {
+        const c = s.ferry.containers[ev.id];
+        play(c.shape === 'cabinet' ? 'creak1' : c.shape === 'boat' ? 'metallight' : 'creak2', { vol: 0.8, pos: at(c, 0.5), reverb: 0.3 });
+        if (this.isHost) this.ai?.hear(c.x, c.z, 9, this.aiCtx(), null);
+        this.showFeed(t(`found_${ev.holds}`, { n: who, w: money(q.wallet) }));
+        break;
+      }
+      case 'take':
+        if (mine) play('pickup', { vol: 0.45 });
+        this.showFeed(t('took', { n: who, i: t(`item_${ev.item}`) }));
+        break;
+      case 'drop':
+        this.showFeed(t('itemDropped', { n: who, i: t(`item_${ev.item}`) }), true);
+        break;
+      case 'place':
+        play('bell', { vol: 0.22, rate: 0.85, pos: at(s.shrine, 1.1), reverb: 0.4 });
+        this.showFeed(t('placed', { n: who }));
+        break;
+      case 'call':
+        this.world.collectFuse(0);
+        this.incenseShown = true;
+        this.world.disturb = 1;
+        L.drainLights(5);
+        L.drainLights(6);
+        play('click', { vol: 0.7, rate: 0.8, pos: at(s.shrine, 1.1) });
+        play('moan4', { vol: 1, rate: 0.75, reverb: 1 });
+        play('squeal', { vol: 0.7, rate: 0.7, reverb: 1 });
+        if (this.isHost) this.ai?.hear(s.shrine.x, s.shrine.z, 80, this.aiCtx(), null);
+        this.showFeed(t('called', { n: who }), true);
+        setTimeout(() => this.showFeed(t('hunt')), 2500);
+        break;
+      case 'release':
+        this.power = true;
+        this.world.setPower(true);
+        this.world.disturb = 1;
+        play('bell', { vol: 0.4, rate: 0.7, reverb: 0.6 });
+        play('moan1', { vol: 0.5, rate: 1.1, reverb: 1, muffled: true });
+        this.showFeed(t('released', { n: who }));
+        if (this.isHost)
+          for (const pl of this.players.values()) if (pl.alive && !pl.escaped) this.hostEvent({ k: 'escape', id: pl.id });
+        break;
+    }
+    if (q.stage !== this.lastStage) {
+      this.lastStage = q.stage;
+      L.drainLights(q.threat);
+      if (q.stage !== 'dawn') setTimeout(() => this.showFeed(`→ ${this.objectiveText()}`), 900);
+    }
+    if (q.journal.length > this.journalSeen) this.journalPing();
+  }
+
   checkOver() {
     if (this.over || !this.isHost) return;
     let active = 0;
@@ -427,22 +580,44 @@ export class Game {
     this.onEnd?.(ev);
   }
 
-  // Host -> clients state, ~15 Hz.
+  // Host -> clients state, ~15 Hz. The quest snapshot is resent whenever it
+  // changed and once a second, so a dropped/reordered event self-repairs.
   makeSnap() {
     const ps = [];
     for (const p of this.players.values()) {
       const local = p.id === this.myId;
       ps.push([p.id, +(local ? p.x : p.tx).toFixed(2), +(local ? p.z : p.tz).toFixed(2), +(local ? p.yaw : p.tyaw).toFixed(2), +p.pitch.toFixed(2), p.flags, p.hidden ?? -1, p.alive ? 1 : 0, p.escaped ? 1 : 0, p.talk ? 1 : 0]);
     }
-    return { t: 'snap', e: +this.elapsed.toFixed(2), m: this.ai.active ? this.ai.snapshot() : null, p: ps, drops:[...this.collectedDrops], mapUntil:this.mapUntil };
+    const snap = { t: 'snap', e: +this.elapsed.toFixed(2), m: this.ai.active ? this.ai.snapshot() : null, p: ps, drops: [...this.collectedDrops], mapUntil: this.mapUntil };
+    snap.bk = this.quest.bikes.filter((b) => b.rider !== null).map((b) => [b.id, +b.x.toFixed(2), +b.z.toFixed(2), +b.yaw.toFixed(3), b.rider]);
+    if (this.quest.seq !== this.sentQSeq || this.snapN++ % NET_HZ === 0) {
+      snap.q = this.quest.snapshot();
+      this.sentQSeq = this.quest.seq;
+    }
+    return snap;
   }
 
   applySnap(s) {
     this.elapsed = s.e;
-    for(const id of s.drops||[])if(!this.collectedDrops.has(id)){
-      this.collectedDrops.add(id);const mesh=this.world.drops.get(id);if(mesh)mesh.visible=false;
+    for (const id of s.drops || [])
+      if (!this.collectedDrops.has(id)) {
+        this.collectedDrops.add(id);
+        const mesh = this.world.drops.get(id);
+        if (mesh) mesh.visible = false;
+      }
+    this.mapUntil = Math.max(this.mapUntil, s.mapUntil || 0);
+    if (s.q && s.q.seq > this.quest.seq) {
+      this.quest.restore(s.q);
+      this.reconcileRiding();
+      this.lastStage = this.quest.stage;
     }
-    this.mapUntil=Math.max(this.mapUntil,s.mapUntil||0);
+    for (const [id, x, z, yaw, rider] of s.bk || []) {
+      if (rider === this.myId) continue;
+      const b = this.quest.bikes[id];
+      if (b && b.rider === rider) Object.assign(b, { x, z, yaw });
+      const p = this.players.get(rider);
+      if (p) p.bikeYaw = yaw;
+    }
     if (s.m) {
       if (this.mon.s === 'dormant') {
         this.mon.x = s.m.x;
@@ -472,6 +647,115 @@ export class Game {
     }
   }
 
+  // After a wholesale quest restore, make the local bike state agree with the host.
+  reconcileRiding() {
+    const mine = this.quest.bikeOf(this.myId);
+    if (this.riding && (!mine || mine.id !== this.riding.id)) this.endRidingLocal(true);
+    else if (!this.riding && mine && this.local.alive && !this.local.escaped) this.startRidingLocal(mine.id);
+  }
+
+  // ---------------- bicycle (local rider) ----------------
+
+  startRidingLocal(id) {
+    const b = this.quest.bikes[id];
+    if (!b || this.riding?.id === id) return;
+    this.cancelHold();
+    this.riding = { id, pose: { x: b.x, z: b.z, yaw: b.yaw, speed: 0 }, noiseAcc: 0, pending: 0, steer: 0, travel: 0 };
+    this.me.crouch = false;
+    this.me.x = b.x;
+    this.me.z = b.z;
+    this.me.yaw = b.yaw;
+    this.me.pitch = Math.min(this.me.pitch, -0.05);
+    document.body.classList.add('riding');
+  }
+
+  // Leave the saddle: move the survivor to a safe spot beside the parked bike.
+  finishDismount(b, docked = false) {
+    if (!this.riding) return;
+    const spot = (docked ? dismountSpot(this.level, { ...b, yaw: b.yaw }) : this.riding.spot) || dismountSpot(this.level, b) || { x: b.x, z: b.z };
+    this.endRidingLocal();
+    this.me.x = spot.x;
+    this.me.z = spot.z;
+    this.level.collide(this.me, PLAYER.radius);
+  }
+
+  endRidingLocal(keepPosition = false) {
+    if (!this.riding) return;
+    if (!keepPosition) {
+      this.me.x = this.riding.pose.x;
+      this.me.z = this.riding.pose.z;
+    }
+    this.riding = null;
+    this.me.eye = PLAYER.eye;
+    this.me.speed = 0;
+    this.me.vx = this.me.vz = 0;
+    document.body.classList.remove('riding');
+    $('bike-hud').classList.add('hidden');
+  }
+
+  requestDismount() {
+    const r = this.riding;
+    if (!r || r.pending > 0) return;
+    const spot = dismountSpot(this.level, r.pose);
+    if (!spot) {
+      this.audio.play('uierror', { vol: 0.4 });
+      this.showFeed(t('noDismount'));
+      return;
+    }
+    r.spot = spot;
+    r.pending = 1.5;
+    r.pose.speed = 0;
+    this.request({ k: 'park', x: r.pose.x, z: r.pose.z, yaw: r.pose.yaw });
+  }
+
+  updateRiding(dt) {
+    const r = this.riding,
+      b = this.quest.bikes[r.id],
+      mv = this.input.move;
+    r.pending = Math.max(0, r.pending - dt);
+    const frozen = r.pending > 0;
+    const wantSprint = this.input.sprint && mv.y < -0.3 && !this.me.exhausted && this.me.stamina > 0 && !frozen;
+    if (wantSprint) {
+      this.me.stamina = Math.max(0, this.me.stamina - dt / (PLAYER.staminaSeconds * 1.4));
+      if (this.me.stamina === 0) this.me.exhausted = true;
+    } else {
+      this.me.stamina = Math.min(1, this.me.stamina + dt / PLAYER.staminaRegenSeconds);
+      if (this.me.stamina > 0.35) this.me.exhausted = false;
+    }
+    const before = r.pose.yaw;
+    r.steer += ((frozen ? 0 : mv.x) - r.steer) * Math.min(1, dt * 10);
+    const res = stepBike(this.level, r.pose, { throttle: frozen ? -1 : -mv.y, steer: r.steer, sprint: wantSprint }, dt);
+    // Keep the view relative to the handlebars, with a limited free look.
+    this.me.yaw += r.pose.yaw - before;
+    const off = ((this.me.yaw - r.pose.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    if (Math.abs(off) > 2.1) this.me.yaw = r.pose.yaw + Math.sign(off) * 2.1;
+    this.me.x = r.pose.x;
+    this.me.z = r.pose.z;
+    this.me.eye += (BIKE.eye - this.me.eye) * Math.min(1, dt * 6);
+    this.me.speed = 0;
+    this.me.sprinting = wantSprint;
+    Object.assign(b, { x: r.pose.x, z: r.pose.z, yaw: r.pose.yaw });
+    // Chain, tyres and the odd rattle carry; hard pedalling carries further.
+    r.noiseAcc += res.moved;
+    r.travel += res.moved;
+    if (r.noiseAcc > BIKE.noiseEvery) {
+      r.noiseAcc = 0;
+      if (!this.audio.questCue?.('bike-chain', { sprint: wantSprint, speed: r.pose.speed })) this.audio.play('click', { vol: 0.12, rate: 2.2 + Math.random() * 0.4 });
+      this.noise(r.pose.x, r.pose.z, wantSprint ? NOISE.sprintStep - 2 : NOISE.walkStep + 2, null);
+    }
+    if (res.crashed) {
+      if (!this.audio.questCue?.('bike-crash', { speed: r.pose.speed })) this.audio.play('metalhit', { vol: 0.9, rate: 1.2, reverb: 0.3 });
+      this.noise(r.pose.x, r.pose.z, 10, null);
+      this.me.shake = 0.8;
+      this.hit = Math.max(this.hit, 0.35);
+    } else if (res.bumped && !this.audio.questCue?.('bike-bump', {})) this.audio.play('metallight', { vol: 0.5, rate: 1.3 });
+    this.me.shake = Math.max(0, this.me.shake - dt * 2);
+    this.me.applyCamera(this.time);
+    const hud = $('bike-hud');
+    hud.classList.remove('hidden');
+    hud.querySelector('b').textContent = `${Math.round(Math.abs(r.pose.speed) * 3.6)} km/h`;
+  }
+
   // ---------------- per-frame ----------------
 
   update(dt, actions) {
@@ -481,22 +765,32 @@ export class Game {
     else if (!this.isHost) this.elapsed += dt;
     const me = this.local;
     const alive = me.alive && !me.escaped;
-    if(actions.map)this.navigation.open=!this.navigation.open;
+    if (actions.map) this.navigation.open = !this.navigation.open;
+    if (actions.journal) this.toggleJournal();
+    // Parked bikes are solid for people and other bikes; the ridden one is not.
+    this.level.dynamic = parkedColliders(this.quest.bikes);
 
     // Local input
     const [lx, ly] = this.input.takeLook();
     if (alive && !this.jumpscare) {
       this.me.look(lx, ly);
-      if (actions.crouch && !this.me.hidden) this.me.toggleCrouch();
+      if (this.riding) {
+        if (actions.interact) this.interact();
+        // On a solo host the dismount is applied synchronously inside interact().
+        if (this.riding) this.updateRiding(dt);
+      } else {
+        if (actions.crouch && !this.me.hidden) this.me.toggleCrouch();
+        const near = this.monsterDistance() < 7.5 && this.mview.root.visible;
+        this.me.update(dt, this.input, this.time, near);
+        if (actions.interact) this.interact();
+        this.updateHold(dt);
+      }
       if (actions.flash) this.me.toggleFlash();
-      const near = this.monsterDistance() < 7.5 && this.mview.root.visible;
-      this.me.update(dt, this.input, this.time, near);
-      if (actions.interact) this.interact();
       me.x = this.me.x;
       me.z = this.me.z;
       me.yaw = this.me.yaw;
       me.pitch = this.me.pitch;
-      me.flags = this.me.flags;
+      me.flags = this.me.flags | (this.riding ? F_BIKE : 0);
       me.talk = this.voice?.level > 0.12;
     } else if (!this.jumpscare && actions.next) this.spectateIdx++;
     if (actions.mute && this.voice) {
@@ -517,7 +811,6 @@ export class Game {
       } else this.voiceNoiseT = 0.1;
     }
 
-    // Host simulation
     // Smooth remote survivors toward their latest reported state.
     const k = 1 - Math.exp(-dt * 10);
     for (const p of this.players.values()) {
@@ -528,8 +821,30 @@ export class Game {
     }
     if (this.isHost) {
       if (!this.over) {
-        const list = [...this.players.values()].map((p) => ({ id: p.id, x: p.id === this.myId ? p.x : p.tx, z: p.id === this.myId ? p.z : p.tz, alive: p.alive, escaped: p.escaped, hidden: p.hidden, crouch: !!(p.flags & F_CROUCH), flash: !!(p.flags & F_FLASH) }));
+        // A peer whose tab died may never fire PeerJS 'close'; silence means gone,
+        // so its bike and quest items are released instead of stuck forever.
+        // Wall clock, not game time: dt is clamped when the host's frame rate drops.
+        const now = performance.now() / 1000;
+        for (const p of this.players.values())
+          if (p.id !== this.myId && p.alive && !p.escaped && now - (p.heard ?? now) > SILENT_SECONDS) {
+            this.hostEvent({ k: 'left', id: p.id });
+            this.net.kick?.(p.id);
+          }
+        const list = [...this.players.values()].map((p) => ({
+          id: p.id,
+          x: p.id === this.myId ? p.x : p.tx,
+          z: p.id === this.myId ? p.z : p.tz,
+          alive: p.alive,
+          escaped: p.escaped,
+          hidden: p.hidden,
+          crouch: !!(p.flags & F_CROUCH),
+          // A bike lamp is always on; riders are easier to spot.
+          flash: !!(p.flags & F_FLASH) || !!(p.flags & F_BIKE),
+          riding: !!this.quest.bikeOf(p.id),
+        }));
         this.ai.update(dt, list, this.aiCtx());
+        const reached = this.quest.ferryReached(list);
+        if (reached) this.hostEvent({ k: 'q', ...reached });
         if (this.ai.active && this.ai.state === 'wander') {
           this.growlT -= dt;
           if (this.growlT <= 0) {
@@ -563,7 +878,14 @@ export class Game {
     if (this.netT <= 0) {
       this.netT = 1 / NET_HZ;
       if (this.isHost) this.net.broadcast(this.makeSnap());
-      else if (alive) this.net.send({ t: 'st', x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 });
+      else if (alive) {
+        const st = { t: 'st', x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
+        if (this.riding) {
+          st.b = this.riding.id;
+          st.by = +this.riding.pose.yaw.toFixed(3);
+        }
+        this.net.send(st);
+      }
     }
 
     this.updateRemoteViews(dt);
@@ -572,6 +894,15 @@ export class Game {
     this.updateJumpscare(dt);
 
     // Lights & world
+    if (this.quest.incense && !this.incenseShown) {
+      this.incenseShown = true;
+      this.world.collectFuse(0);
+    }
+    if (this.quest.stage === 'dawn' && !this.power) {
+      this.power = true;
+      this.world.setPower(true);
+    }
+    this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer } : null);
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;
     this.world.update(this.time, this.camera.position);
     const flashOn = alive && this.me.flash && !this.me.hidden && !this.jumpscare;
@@ -584,19 +915,82 @@ export class Game {
     this.updateHud(dt);
   }
 
+  // ---------------- interaction ----------------
+
   interact() {
     const target = this.interactTarget;
     if (!target) return;
-    if (target.kind === 'fuse') this.request({ k: 'fuse', id: target.id });
-    else if (target.kind === 'drop') this.request({ k: 'drop', id: target.id });
-    else if (target.kind === 'hide') this.request({ k: 'hide', spot: target.id });
-    else if (target.kind === 'unhide') this.request({ k: 'unhide' });
-    else if (target.kind === 'exit') this.request({ k: 'escape' });
-    else if (target.kind === 'locked') this.audio.play('uierror', { vol: 0.4 });
+    if (HOLD_KINDS[target.kind]) {
+      // Starts on press; updateHold() completes it while the button stays down.
+      this.hold = { kind: target.kind, id: target.id, t: 0, need: HOLD_KINDS[target.kind] };
+      this.holdNoiseT = 0;
+      return;
+    }
+    switch (target.kind) {
+      case 'drop':
+        return this.request({ k: 'drop', id: target.id });
+      case 'hide':
+        return this.request({ k: 'hide', spot: target.id });
+      case 'unhide':
+        return this.request({ k: 'unhide' });
+      case 'machine':
+        return this.request({ k: 'machine' });
+      case 'rent':
+        return this.request({ k: 'rent' });
+      case 'mount':
+        return this.request({ k: 'mount', bike: target.id });
+      case 'take':
+        return this.request({ k: 'take', item: target.id });
+      case 'place':
+        return this.request({ k: 'place' });
+      case 'dock':
+        return this.request({ k: 'dock' });
+      case 'dismount':
+        return this.requestDismount();
+    }
+    if (INFO_KINDS.has(target.kind)) this.audio.play('uierror', { vol: 0.4 });
+  }
+
+  cancelHold() {
+    this.hold = null;
+    $('hold').classList.add('hidden');
+  }
+
+  updateHold(dt) {
+    const h = this.hold;
+    if (!h) return;
+    const it = this.findInteractTarget();
+    if (!this.input.interactHeld || !it || it.kind !== h.kind || it.id !== h.id || this.me.hidden) return this.cancelHold();
+    h.t += dt;
+    // Rummaging and calling out are loud; the ritual call is loudest.
+    this.holdNoiseT -= dt;
+    if (this.holdNoiseT <= 0 && (h.kind === 'search' || h.kind === 'call')) {
+      this.holdNoiseT = 0.8;
+      this.noise(this.me.x, this.me.z, h.kind === 'call' ? 22 : 7, null);
+      if (h.kind === 'call' && !this.audio.questCue?.('call-hold', { t: h.t, need: h.need })) this.audio.play('weird1', { vol: 0.25, rate: 0.5 + h.t * 0.05, reverb: 1 });
+    }
+    const bar = $('hold');
+    bar.classList.remove('hidden');
+    bar.firstElementChild.style.width = `${Math.min(100, (h.t / h.need) * 100)}%`;
+    if (h.t >= h.need) {
+      this.cancelHold();
+      if (h.kind === 'bag') this.request({ k: 'bag' });
+      else if (h.kind === 'search') this.request({ k: 'search', id: h.id });
+      else if (h.kind === 'call') this.request({ k: 'call' });
+      else if (h.kind === 'release') this.request({ k: 'release', spot: h.id });
+    }
   }
 
   findInteractTarget() {
     if (this.me.hidden) return { kind: 'unhide' };
+    const q = this.quest,
+      s = q.sites;
+    if (this.riding) {
+      const front = q.stationFront();
+      // Offer the return only after a ride, so E right after renting means "get off".
+      if (this.riding.travel > 8 && Math.hypot(front.x - this.me.x, front.z - this.me.z) < RANGE.station && q.freeSlot() >= 0) return { kind: 'dock' };
+      return { kind: 'dismount' };
+    }
     const fx = -Math.sin(this.me.yaw);
     const fz = -Math.cos(this.me.yaw);
     let best = null;
@@ -614,12 +1008,62 @@ export class Game {
         best = { kind, id };
       }
     };
-    for (const f of this.level.fuses) if (!this.fuses.has(f.id)) consider('fuse', f.id, f.x, f.z, PLAYER.interactRange + 0.3);
-    for(const d of this.level.drops)if(!this.collectedDrops.has(d.id))consider('drop',d.id,d.x,d.z,PLAYER.interactRange+0.3);
-    for (const s of this.level.hides) if (!this.occupied.has(s.id)) consider('hide', s.id, s.x, s.z, PLAYER.interactRange + 0.4);
-    const e = this.level.exit;
-    consider(this.power ? 'exit' : 'locked', 0, e.x, e.z, 2.6);
+    const R = PLAYER.interactRange;
+    for (const d of this.level.drops) if (!this.collectedDrops.has(d.id)) consider('drop', d.id, d.x, d.z, R + 0.3);
+    for (const h of this.level.hides) if (!this.occupied.has(h.id)) consider('hide', h.id, h.x, h.z, R + 0.4);
+    if (q.stage === 'arrive') consider('bag', 0, s.bag.x, s.bag.z, RANGE.bag - 0.2);
+    if (!q.shaken) consider('machine', 0, s.machine.x, s.machine.z, RANGE.machine + 0.3);
+    if (q.bikes.some((b) => b.locked)) {
+      const kind = q.wallet >= PRICE.bike ? 'rent' : 'stationPoor';
+      consider(kind, 0, s.station.x, s.station.z, RANGE.station);
+    }
+    for (const b of q.bikes) if (!b.locked && b.rider === null) consider('mount', b.id, b.x, b.z, RANGE.mount - 0.2);
+    if (!['arrive', 'bike'].includes(q.stage)) for (const c of s.ferry.containers) if (!q.searched.includes(c.id)) consider('search', c.id, c.x, c.z, RANGE.search);
+    for (const [name, it] of Object.entries(q.items)) if (it.ground) consider('take', name, it.x, it.z, RANGE.item - 0.2);
+    if (q.stage === 'shrine') consider(q.holderOf('hairpin') === this.myId ? 'place' : 'shrineNeed', 0, s.shrine.x, s.shrine.z, RANGE.shrine - 0.2);
+    if (q.stage === 'call') consider(q.holderOf('lantern') === this.myId ? 'call' : 'callNeed', 0, s.shrine.x, s.shrine.z, RANGE.shrine - 0.2);
+    if (q.stage === 'release')
+      for (const r of s.release) consider(q.holderOf('lantern') === this.myId ? 'release' : 'releaseNeed', r.id, r.x, r.z, RANGE.release - 0.2);
     return best;
+  }
+
+  promptText(it) {
+    const q = this.quest;
+    const holder = (item) => this.players.get(q.holderOf(item))?.name || t('nobody');
+    switch (it.kind) {
+      case 'drop': {
+        const d = this.level.drops[it.id];
+        return d.type === 'cash' ? t('pickCash', { v: money(d.value) }) : t(d.type === 'map' ? 'pickMap' : 'pickWater');
+      }
+      case 'hide':
+        return this.level.hides[it.id].type === 'locker' ? t('hideLocker') : t('hideDesk');
+      case 'unhide':
+        return t('leaveHide');
+      case 'rent':
+        return t('promptRent', { v: money(PRICE.bike), w: money(q.wallet) });
+      case 'stationPoor':
+        return t('promptPoor', { v: money(PRICE.bike), w: money(q.wallet) });
+      case 'mount':
+        return t('promptMount');
+      case 'dock':
+        return t('promptDock', { v: money(PRICE.deposit) });
+      case 'dismount':
+        return t('promptDismount');
+      case 'take':
+        return t('promptTake', { i: t(`item_${it.id}`) });
+      case 'shrineNeed':
+        return t('promptShrineNeed', { n: holder('hairpin') });
+      case 'callNeed':
+        return t('promptCallNeed', { n: holder('lantern') });
+      case 'releaseNeed':
+        return t('promptReleaseNeed', { n: holder('lantern') });
+      case 'search': {
+        const shape = q.sites.ferry.containers[it.id].shape;
+        return t('promptSearch', { o: t(`shape_${shape}`) });
+      }
+      default:
+        return t(`prompt_${it.kind}`);
+    }
   }
 
   monsterDistance() {
@@ -638,13 +1082,16 @@ export class Game {
       const px = v.root.position.x;
       const pz = v.root.position.z;
       const gy = this.level.heightAt(p.x, p.z);
-      v.root.position.set(p.x, gy, p.z);
+      const riding = !!(p.flags & F_BIKE);
+      // Placeholder rider pose: the walking rig stands over the saddle, idling.
+      v.root.position.set(p.x, gy + (riding ? 0.42 : 0), p.z);
       const sp = Math.hypot(p.x - px, p.z - pz) / Math.max(dt, 1e-4);
       p.spd = (p.spd ?? 0) * 0.85 + sp * 0.15;
-      v.root.rotation.y = p.yaw + Math.PI;
+      v.root.rotation.y = (riding ? p.bikeYaw : p.yaw) + Math.PI;
       const crouch = p.flags & F_CROUCH;
       v.model.scale.y = v.model.scale.x * (crouch ? 0.72 : 1);
-      if (p.spd > 3.9) v.play('run', 0.2, 1);
+      if (riding) v.play('idle', 0.3);
+      else if (p.spd > 3.9) v.play('run', 0.2, 1);
       else if (p.spd > 0.3) v.play('walk', 0.2, crouch ? 0.6 : Math.min(1.4, p.spd / 2.4));
       else v.play('idle', 0.3);
       v.update(dt);
@@ -801,7 +1248,7 @@ export class Game {
 
   localEscaped() {
     this.me.hidden = null;
-    $('fade').style.transition = 'opacity 0.4s';
+    $('fade').style.transition = 'opacity 1.2s';
     $('fade').style.background = '#fff';
     $('fade').style.opacity = 1;
     const big = $('big');
@@ -809,11 +1256,11 @@ export class Game {
       big.textContent = t('youEscaped');
       big.className = 'good';
       $('fade').style.background = '#000';
-    }, 500);
+    }, 1400);
     setTimeout(() => {
       big.className = 'hidden';
       $('fade').style.opacity = 0;
-    }, 3500);
+    }, 4200);
   }
 
   updateAudio(dt) {
@@ -837,7 +1284,7 @@ export class Game {
     }
     const chasingMe = m.s === 'chase' && m.t === this.myId;
     if (chasingMe) fear = Math.max(fear, 0.65);
-    if (meAlive && this.power) fear = Math.max(fear, 0.3);
+    if (meAlive && this.quest.hunting) fear = Math.max(fear, 0.3);
     this.fear += (fear - this.fear) * Math.min(1, dt * 2);
     this.audio.setTension(this.fear, meAlive && (chasingMe || (m.s === 'chase' && d < 14)));
     if (meAlive) this.audio.heartbeat(dt, this.fear);
@@ -874,26 +1321,76 @@ export class Game {
   // ---------------- HUD ----------------
 
   buildHud() {
-    const f = $('fuses');
-    f.innerHTML = '';
-    for (let i = 0; i < FUSE_COUNT; i++) f.appendChild(document.createElement('i'));
     $('feed').innerHTML = '';
     $('spectate').classList.add('hidden');
     $('mic-ind').classList.toggle('hidden', !this.voice?.stream);
     $('mic-ind').classList.toggle('muted', !!this.voice?.muted);
-    this.updateFuseHud();
+    $('journal').classList.add('hidden');
+    $('hold').classList.add('hidden');
+    $('bike-hud').classList.add('hidden');
+    $('btn-journal').onclick = (e) => {
+      e.stopPropagation();
+      this.toggleJournal();
+    };
+    this.updateInventory();
     this.updateObjective();
   }
 
-  updateFuseHud() {
-    [...$('fuses').children].forEach((el, i) => el.classList.toggle('on', i < this.fuses.size));
+  toggleJournal() {
+    this.journalOpen = !this.journalOpen;
+    this.journalSeen = this.quest.journal.length;
+    $('btn-journal').classList.remove('new');
+    this.renderJournal();
+  }
+
+  journalPing() {
+    if (!this.journalOpen) $('btn-journal').classList.add('new');
+    else this.renderJournal();
+  }
+
+  renderJournal() {
+    const el = $('journal');
+    el.classList.toggle('hidden', !this.journalOpen);
+    if (!this.journalOpen) return;
+    const entries = [...this.quest.journal]
+      .reverse()
+      .map((id) => `<article><h3>${escapeHtml(t(`jt_${id}`))}</h3><p>${escapeHtml(t(`j_${id}`))}</p></article>`)
+      .join('');
+    el.innerHTML = `<header><strong>${escapeHtml(t('journal'))}</strong><small>${escapeHtml(t('journalHint'))}</small></header><div class="now">${escapeHtml(this.objectiveText())}</div>${entries}`;
+  }
+
+  objectiveText() {
+    const q = this.quest;
+    const holder = (item) => this.players.get(q.holderOf(item))?.name;
+    switch (q.stage) {
+      case 'bike':
+        return t('obj_bike', { w: money(q.wallet) });
+      case 'search':
+        return t('obj_search', { c: q.searched.length });
+      case 'shrine':
+        return holder('hairpin') ? t('obj_shrine', { n: holder('hairpin') }) : t('obj_shrineLost');
+      case 'call':
+        return holder('lantern') ? t('obj_call', { n: holder('lantern') }) : t('obj_lanternLost');
+      case 'release':
+        return holder('lantern') ? t('obj_release', { n: holder('lantern') }) : t('obj_lanternLost');
+      default:
+        return t(`obj_${q.stage}`);
+    }
   }
 
   updateObjective() {
     const o = $('objective');
-    if (this.power) o.textContent = t('power');
-    else if (this.elapsed < GRACE_SECONDS) o.textContent = t('graceLeft', { s: Math.ceil(GRACE_SECONDS - this.elapsed) });
-    else o.textContent = t('find');
+    let text = this.objectiveText();
+    if (this.elapsed < GRACE_SECONDS && this.quest.stage !== 'dawn') text += ` · ${t('graceLeft', { s: Math.ceil(GRACE_SECONDS - this.elapsed) })}`;
+    if (o.textContent !== text) o.textContent = text;
+  }
+
+  updateInventory() {
+    const q = this.quest;
+    const mine = q.carried(this.myId).map((k) => (k === 'lantern' && q.items.lantern.lit ? t('item_lanternLit') : t(`item_${k}`)));
+    const html = `<span class="cash">${money(q.wallet)}</span>${mine.map((m) => `<span>${escapeHtml(m)}</span>`).join('')}`;
+    const el = $('inv');
+    if (el.innerHTML !== html) el.innerHTML = html;
   }
 
   showFeed(text, danger = false) {
@@ -911,31 +1408,24 @@ export class Game {
     const sec = Math.floor(this.elapsed);
     $('clock').textContent = `${String((sec / 60) | 0).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     this.updateObjective();
+    this.updateInventory();
+    if (this.journalOpen && this.time - (this.journalT || 0) > 0.5) {
+      this.journalT = this.time;
+      this.renderJournal();
+    }
     const prompt = $('prompt');
     const breathBtn = $('touch').querySelector('.t-breath');
     if (alive && !this.jumpscare) {
       this.interactTarget = this.findInteractTarget();
       const it = this.interactTarget;
-      let label = '';
-      if (it) {
-        label =
-          it.kind === 'drop'
-            ? t(this.level.drops[it.id].type==='map'?'pickMap':'pickWater')
-            : it.kind === 'fuse'
-            ? t('pickFuse')
-            : it.kind === 'hide'
-              ? this.level.hides[it.id].type === 'locker'
-                ? t('hideLocker')
-                : t('hideDesk')
-              : it.kind === 'unhide'
-                ? t('leaveHide')
-                : it.kind === 'exit'
-                  ? t('escape')
-                  : t('exitLocked');
-      }
+      const label = it ? this.promptText(it) : '';
+      const holdable = it && HOLD_KINDS[it.kind];
+      const key = holdable ? t(isTouch ? 'holdTouch' : 'holdKey') : 'E';
       const showBreath = this.me.hidden && this.monsterDistance() < 9;
-      prompt.innerHTML = label ? (isTouch ? escapeHtml(label) : `<kbd>E</kbd>${escapeHtml(label)}`) : '';
-      if (showBreath && !this.me.holding) prompt.innerHTML += `<br><small>${isTouch ? t('holdBreathTouch') : t('holdBreath')}</small>`;
+      let html = label ? (isTouch ? escapeHtml(holdable ? `${label} · ${key}` : label) : `<kbd>${escapeHtml(key)}</kbd>${escapeHtml(label)}`) : '';
+      if (it && INFO_KINDS.has(it.kind)) html = `<span class="info">${escapeHtml(label)}</span>`;
+      if (showBreath && !this.me.holding) html += `<br><small>${isTouch ? t('holdBreathTouch') : t('holdBreath')}</small>`;
+      if (prompt.innerHTML !== html) prompt.innerHTML = html;
       const st = $('stamina');
       st.style.opacity = this.me.stamina < 0.99 && !this.me.hidden ? 1 : 0;
       st.firstElementChild.style.width = `${this.me.stamina * 100}%`;
@@ -951,6 +1441,7 @@ export class Game {
       prompt.innerHTML = '';
       $('stamina').style.opacity = 0;
       $('breath').classList.add('hidden');
+      $('bike-hud').classList.add('hidden');
       breathBtn?.classList.add('hidden');
       $('crosshair').style.display = 'none';
     }
@@ -959,11 +1450,18 @@ export class Game {
   }
 }
 
+// Host drops a client that has sent nothing (state is sent at NET_HZ) for this long.
+const SILENT_SECONDS = 10;
+
 // Height of the entity's face above its feet, for the jumpscare framing.
 const MONSTER_FACE_Y = 1.72;
 
 function angleDiff(a, b) {
   return ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+}
+
+export function money(v) {
+  return `${Math.round(v).toLocaleString('vi-VN')}đ`;
 }
 
 export function escapeHtml(s) {
