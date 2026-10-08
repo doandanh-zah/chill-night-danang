@@ -85,17 +85,19 @@ export class NavigationHud {
   update(g) {
     if (g.time < this.nextUpdate) return;
     this.nextUpdate = g.time + 0.15;
-    const signature = getLang() + ':' + (g.power ? 'exit' : [...g.fuses].sort().join(','));
+    const q = g.quest;
+    // Only objectives the group already knows about (quest.targets()).
+    const targets = q.targets();
+    const signature = getLang() + ':' + targets.map((p) => `${p.key}@${p.cell}`).join(',');
     if (this.signature !== signature || !this.field) {
       this.signature = signature;
-      const targets = g.power ? [g.level.exit] : g.level.fuses.filter((f) => !g.fuses.has(f.id));
-      this.field = objectiveField(this.L, targets);
-      this.labels = new Map(targets.map((f) => [f, g.power ? t('navExit') : t('navAltar', { n: f.id + 1 })]));
-      this.streets = new Map(targets.map((f) => [f, nearbyStreet(f.x, f.z)]));
+      this.field = targets.length ? objectiveField(this.L, targets) : null;
+      this.labels = new Map(targets.map((p) => [p, t(`nav_${p.key.split(':')[0]}`)]));
+      this.streets = new Map(targets.map((p) => [p, nearbyStreet(p.x, p.z)]));
     }
     const cell = this.L.cellAt(g.me.x, g.me.z),
-      index = this.field.owner[cell],
-      target = this.field.targets[index];
+      index = this.field ? this.field.owner[cell] : -1,
+      target = index >= 0 ? this.field.targets[index] : null;
     const guide = document.querySelector('#nav-guide');
     const visible = g.local.alive && !g.local.escaped && !g.jumpscare;
     guide.classList.toggle('hidden', !visible || !target);
@@ -141,10 +143,18 @@ export class NavigationHud {
         c.fillText(text, x * sx + 9, z * sz + 6);
       }
     };
-    for (const f of g.level.fuses)
-      if (g.fuses.has(f.id) || revealed || f === target)
-        mark(f.x, f.z, g.fuses.has(f.id) ? '#789b7e' : '#f4c45e', String(f.id + 1));
-    if (g.power) mark(target.x, target.z, '#a9d4e5', '');
+    // A paper tourist map shows nearby places to hide, never story secrets.
+    if (revealed)
+      for (const h of g.level.hides)
+        if (Math.hypot(h.x - g.me.x, h.z - g.me.z) < 150 && !g.occupied.has(h.id)) {
+          c.fillStyle = '#7fb3c4';
+          c.fillRect(h.x * sx - 2, h.z * sz - 2, 4, 4);
+        }
+    for (const b of q.bikes) if (b.rider === null) {
+      c.fillStyle = b.locked ? '#4d8f86' : '#8fe0d2';
+      c.fillRect(b.x * sx - 3, b.z * sz - 3, 6, 6);
+    }
+    for (const p of targets) mark(p.x, p.z, p === target ? '#f4c45e' : '#b99a52', '');
     c.save();
     c.translate(g.me.x * sx, g.me.z * sz);
     c.rotate(-g.me.yaw);

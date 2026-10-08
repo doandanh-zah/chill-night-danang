@@ -1,7 +1,7 @@
 # Chill Night Danang
 
 Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–4 players, PC and phone, Vietnamese/English).
-Light incense at 6 altars, wake the Dragon, and reach its head before the woman in white finds you. See [DESIGN.md](DESIGN.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
+On a Ghost Festival night the riverside loops back on itself: open a soaked bag, scrape together cash, rent a bicycle, cross the Dragon Bridge to a ferry landing that should not exist, learn who never came home and set her lantern on the river before the woman in white catches you. See [DESIGN.md](DESIGN.md); story and sources in [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md) and [docs/STORY_SOURCES.md](docs/STORY_SOURCES.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
 Current 1:1 OSM map and verification limits: [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
 
 ## Run
@@ -30,16 +30,18 @@ npm run build
 | `src/landmark-data.js`, `src/landmarks.js` | APEC open roof, approximate Cham museum and carp sculpture; shared landmark collision footprints |
 | `src/object-placement.js`, `src/scooter.js` | Complete footprint clearance and instanced scooter geometry |
 | `src/frontages.js` | OSM business names matched to nearby building frontages |
-| `src/navigation.js`, `src/drops.js` | Route guidance/minimap and water/map pickups |
+| `src/navigation.js`, `src/drops.js` | Route guidance to known objectives, minimap; water/map/cash pickups |
+| `src/quest.js`, `src/quest-sites.js` | Story stages, host validation, wallet/items/bike ownership, snapshots; seeded quest locations |
+| `src/bike.js`, `src/quest-props.js` | Bicycle physics/collision/dismount; procedural bikes, rental rack, vending machine, ferry landing, keepsakes |
 | `src/street-layout.js` | OSM crossing/signal nodes aligned with carriageways |
 | `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
-| `src/world.js` | Streets, tube houses, river, lamps and wires, props, altars, RGB grid lightmap |
+| `src/world.js` | Streets, tube houses, river, lamps and wires, props, ritual shrine, RGB grid lightmap |
 | `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
 | `src/sky.js`, `src/textures.js` | Night sky and skyline; procedural shutters, signs, windows |
 | `src/characters.js` | Quaternius model loading, the ghost and survivor views |
 | `src/monsterAI.js` | Host-only ghost brain (wander / investigate / chase / search / grab / feed) |
 | `src/player.js` | First-person controller, stamina, hiding, breath |
-| `src/game.js` | Round state, host authority, events, spectating, jumpscare, HUD |
+| `src/game.js` | Round state, host authority, quest/bike events and snapshots, riding, hold actions, journal, spectating, jumpscare, HUD |
 | `src/net.js`, `src/voice.js` | PeerJS rooms and proximity voice chat |
 | `src/audio.js` | Positional SFX, reverb, synthesized night ambience and lullaby |
 | `src/postfx.js` | VHS post-processing |
@@ -52,6 +54,9 @@ The bridge model in `public/assets/models/cau-rong.glb` was simplified from the 
 
 Map validation: `npm run verify:map`. Browser and two-tab PeerJS checks are in
 `tools/verify-browser.mjs`, `tools/verify-multiplayer.mjs` and `tools/verify-built.mjs` (Playwright required).
+Story/quest/bike checks: `node tools/verify-quest-logic.mjs` (no browser), then with a dev server
+`tools/verify-gameplay-solo.mjs` (full round walking/riding + phone touch) and
+`tools/verify-gameplay-coop.mjs` (three PeerJS contexts). See [docs/B_HANDOFF.md](docs/B_HANDOFF.md).
 Regenerate the checked-in database from the ignored original with
 `node tools/fetch-danang.mjs --offline`; the game does not fetch OSM at runtime.
 A fresh external data/model download and production deployment need owner approval.

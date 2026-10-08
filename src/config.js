@@ -6,8 +6,10 @@ export const MAP = {
   waterY: -2.2,
 };
 
-export const FUSE_COUNT = 6; // altars to light incense at
 export const MAX_PLAYERS = 4;
+// Story/quest/inventory/vehicle network schema. Peers must match exactly, in
+// addition to MAP_VERSION (net.js gates hello/lobby/start on it).
+export const GAMEPLAY_VERSION = 'gameplay-1';
 export const GRACE_SECONDS = 45;
 export const NET_HZ = 15;
 
@@ -32,6 +34,7 @@ export const MONSTER = {
   search: 1.9,
   investigate: 2.6,
   chase: 4.3,
+  chaseBike: 6.3, // when the target rides a bike; bike cruise is 6.4, hard pedalling 8.2
   chasePerFuse: 0.13,
   chasePerPlayer: 0.12,
   huntChase: 5.3,
