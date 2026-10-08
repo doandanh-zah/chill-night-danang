@@ -18,7 +18,7 @@ import { MAP_VERSION } from './geography.js';
 const $ = (id) => document.getElementById(id);
 
 // ---------- settings ----------
-const settings = { sens: 1, vol: 0.8, quality: isTouch ? 'low' : 'high', name: '' };
+const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', name: '' };
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem('cnd.settings') || '{}'));
 } catch {}
@@ -63,6 +63,7 @@ addEventListener('resize', resize);
 
 const audio = new AudioEngine();
 audio.setVolume(settings.vol);
+audio.setAmbientVolume(settings.ambVol);
 const input = new Input(canvas);
 input.sensitivity = settings.sens;
 
@@ -193,6 +194,7 @@ for (const b of document.querySelectorAll('.back')) b.onclick = () => show(retur
 function openSettings() {
   $('set-sens').value = settings.sens;
   $('set-vol').value = settings.vol;
+  $('set-amb-vol').value = settings.ambVol;
   $('set-quality').value = settings.quality;
   show('settings');
 }
@@ -204,6 +206,11 @@ $('set-sens').oninput = (e) => {
 $('set-vol').oninput = (e) => {
   settings.vol = +e.target.value;
   audio.setVolume(settings.vol);
+  saveSettings();
+};
+$('set-amb-vol').oninput = (e) => {
+  settings.ambVol = +e.target.value;
+  audio.setAmbientVolume(settings.ambVol);
   saveSettings();
 };
 $('set-quality').onchange = (e) => {

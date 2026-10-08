@@ -1,0 +1,50 @@
+// Exercise the shipped build, without development hooks or source imports.
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}),
+});
+const url = process.env.DANANG_URL || 'http://127.0.0.1:5181';
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const mapResponse = page.waitForResponse((r) => r.url().endsWith('/assets/data/danang-map.json'));
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  const response = await mapResponse;
+  assert.equal(response.status(), 200);
+  const database = await response.json();
+  assert.equal(database.buildings.length, 4173);
+  assert.equal(database.streetNodes.length, 1120);
+  await page.waitForSelector('#title.show', { timeout: 60000 });
+  assert.equal(await page.evaluate(() => typeof window.__cnd), 'undefined');
+  await page.click('#btn-solo');
+  await page.waitForSelector('#hud:not(.hidden)', { timeout: 60000 });
+  await page.waitForSelector('#loading.show', { state: 'hidden', timeout: 60000 });
+  await page.waitForTimeout(1000);
+  await mkdir('raw/verification', { recursive: true });
+  await page.screenshot({ path: 'raw/verification/production-solo.png' });
+  assert.deepEqual(errors, []);
+
+  const unavailable = await browser.newPage();
+  await unavailable.route('**/assets/data/danang-map.json', (route) => route.fulfill({ status: 503, body: 'Map unavailable' }));
+  await unavailable.goto(url, { waitUntil: 'domcontentloaded' });
+  await unavailable.waitForFunction(() => document.querySelector('#boot')?.textContent.includes('Map unavailable'));
+  assert.equal(await unavailable.locator('#title.show').count(), 0);
+  const report = {
+    localProductionBuild: true,
+    bakedMapFetched: true,
+    buildings: database.buildings.length,
+    streetNodes: database.streetNodes.length,
+    soloLoaded: true,
+    noDevelopmentHook: true,
+    mapFailureDisplayed: true,
+    errors,
+  };
+  await writeFile('raw/verification/production-report.json', JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report));
+} finally {
+  await browser.close();
+}

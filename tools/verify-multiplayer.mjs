@@ -15,7 +15,7 @@ async function tab(incompatible = false) {
   const p = await context.newPage();
   if (incompatible) await p.route('**/src/geography.js*', async route => {
     const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replace('danang-1-', 'incompatible-') });
+    await route.fulfill({ response, body: (await response.text()).replace('danang-2-', 'incompatible-') });
   });
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => {

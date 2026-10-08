@@ -39,7 +39,6 @@ export class Game {
     this.jumpscare = null;
     this.ambientT = 15 + Math.random() * 20;
     this.growlT = 10;
-    this.bellT = 0;
     this.voiceNoiseT = 0;
     this.msgFeed = $('feed');
     this.awakeShown = false;
@@ -110,7 +109,6 @@ export class Game {
     this.mon = { x: 0, z: 0, yaw: 0, s: 'dormant', a: 'idle', v: 0, t: null, tx: 0, tz: 0, tyaw: 0 };
     this.mbreath = this.audio.lullaby();
 
-    this.chimeT = 0;
     this.bikeT = 8 + Math.random() * 10;
     this.wasBurning = false;
 
@@ -268,7 +266,7 @@ export class Game {
         const by = this.players.get(ev.by);
         // Lighter flick, then the altar's little bell.
         this.audio.play('click', { vol: 0.7, rate: 0.8, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z] });
-        this.audio.play('bell', { vol: 0.6, rate: 2.2, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z], reverb: 0.6 });
+        this.audio.play('bell', { vol: 0.28, rate: 1, pos: [f.x, this.level.heightAt(f.x, f.z) + 1, f.z], reverb: 0.2 });
         if (ev.by === this.myId) this.audio.play('pickup', { vol: 0.5 });
         this.showFeed(t('gotFuse', { n: by?.name ?? '?', c: this.fuses.size }));
         this.level.drainLights(this.fuses.size);
@@ -281,7 +279,7 @@ export class Game {
         this.power = true;
         this.world.setPower(true);
         this.world.disturb = 1;
-        this.audio.play('bell', { vol: 1, rate: 0.7, reverb: 0.8 });
+        this.audio.play('bell', { vol: 0.45, rate: 0.7, reverb: 0.3 });
         this.audio.play('squeal', { vol: 0.9, rate: 0.8, reverb: 1 });
         this.showFeed(t('power'));
         setTimeout(() => this.showFeed(t('hunt')), 2500);
@@ -811,16 +809,7 @@ export class Game {
     this.audio.setTension(this.fear, meAlive && (chasingMe || (m.s === 'chase' && d < 14)));
     if (meAlive) this.audio.heartbeat(dt, this.fear);
 
-    // Unlit altars ring a faint temple bell now and then, so they can be found by ear.
-    this.chimeT -= dt;
-    if (this.chimeT <= 0) {
-      this.chimeT = 3.5 + Math.random() * 2;
-      for (const f of this.level.fuses) {
-        if (this.fuses.has(f.id)) continue;
-        const fd = Math.hypot(f.x - this.camera.position.x, f.z - this.camera.position.z);
-        if (fd < 18) this.audio.play('bell', { pos: [f.x, this.level.heightAt(f.x, f.z) + 1.2, f.z], vol: 0.35, rate: 2.6, reverb: 0.5, ref: 1.5 });
-      }
-    }
+    // Objective bells are one-shot event feedback, never a repeating locator.
     // Dragon fire bursts roar.
     const burning = this.world.dragon.fireLevel > 0.5;
     if (burning && !this.wasBurning) {
@@ -828,16 +817,6 @@ export class Game {
       this.audio.fireWhoosh(mo.x, mo.y, mo.z);
     }
     this.wasBurning = burning;
-    // Exit bell once powered
-    if (this.power) {
-      this.bellT -= dt;
-      if (this.bellT <= 0) {
-        this.bellT = 2.8;
-        const e = this.level.exit;
-        const muffled = !this.level.los(this.camera.position.x, this.camera.position.z, e.x, e.z);
-        this.audio.play('bell', { pos: [e.x, this.level.heightAt(e.x, e.z) + 2.5, e.z], vol: 1.6, rate: 0.8, reverb: 0.7, muffled, ref: 10 });
-      }
-    }
     // Distant unsettling sounds
     this.ambientT -= dt;
     if (this.ambientT <= 0) {
@@ -954,4 +933,3 @@ function angleDiff(a, b) {
 export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
-

@@ -25,8 +25,10 @@ npm run build
 
 | File | Role |
 |---|---|
-| `src/geography.js`, `public/assets/data/danang-map.json` | Baked ODbL city geography, projected metres and bridge transforms |
-| `src/city.js` | Real road surfaces, surveyed building footprints, chunked facades, quays and piers |
+| `src/map-data.js`, `src/geography.js`, `public/assets/data/danang-map.json` | Baked ODbL city geography, projected metres and bridge transforms |
+| `src/city.js` | Real road surfaces, OSM building footprints, chunked facades, quays and piers |
+| `src/landmark-data.js`, `src/landmarks.js` | APEC open roof, approximate Cham museum and carp sculpture; shared landmark collision footprints |
+| `src/street-layout.js` | OSM crossing/signal nodes aligned with carriageways |
 | `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
 | `src/world.js` | Streets, tube houses, river, lamps and wires, props, altars, RGB grid lightmap |
 | `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
@@ -46,7 +48,9 @@ The bridge model in `public/assets/models/cau-rong.glb` was simplified from the 
 
 
 Map validation: `npm run verify:map`. Browser and two-tab PeerJS checks are in
-`tools/verify-browser.mjs` and `tools/verify-multiplayer.mjs` (Playwright required).
+`tools/verify-browser.mjs`, `tools/verify-multiplayer.mjs` and `tools/verify-built.mjs` (Playwright required).
 Regenerate the checked-in database from the ignored original with
 `node tools/fetch-danang.mjs --offline`; the game does not fetch OSM at runtime.
 A fresh external data/model download and production deployment need owner approval.
+
+Settings → Ambience controls continuous river/wind/drone separately from chase warnings and interactions. Repeating locator bells and the old electronic cricket chirps are removed.

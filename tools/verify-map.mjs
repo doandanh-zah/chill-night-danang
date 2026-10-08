@@ -5,6 +5,7 @@ import { DRAGON_AXIS, HAN_AXIS, LY_AXIS, CITY, inside } from '../src/geography.j
 import { MonsterAI } from '../src/monsterAI.js';
 import { mulberry32 } from '../src/rng.js';
 import { createHash } from 'node:crypto';
+import { APEC_CENTER, APEC_SUPPORTS, MUSEUM_ROOMS, museumWorld } from '../src/landmark-data.js';
 
 const fingerprint = (L) =>
   createHash('sha256')
@@ -27,6 +28,12 @@ for (const seed of [42, 20261008, 987654]) {
   assert.equal(fingerprint(L), fingerprint(copy), 'Peers must generate exactly the same gameplay');
   assert.equal(L.fuses.length, 6);
   assert.equal(L.hides.length, 50);
+  assert(L.isOpen(L.cellAt(...APEC_CENTER)), 'APEC pavilion is open underneath, not a solid box');
+  for (const [x, z] of APEC_SUPPORTS) assert.equal(L.kind[L.cellAt(x, z)], BUILDING, 'Pavilion columns block movement');
+  for (const [x, z] of MUSEUM_ROOMS) {
+    const p = museumWorld(x, z);
+    assert.equal(L.kind[L.cellAt(p.x, p.z)], BUILDING, 'Museum rooms share visual/collision footprints');
+  }
   const reachable = L.bfs(L.spawnCell);
   assert(reachable[L.exit.cell] < 1e9, 'Exit reachable from spawn');
   for (const f of L.fuses) {

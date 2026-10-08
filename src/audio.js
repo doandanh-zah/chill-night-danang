@@ -1,4 +1,4 @@
-// Web Audio engine: positional one-shots, synthesized night ambience (crickets, river,
+// Web Audio engine: positional one-shots, synthesized night ambience (river,
 // wind, distant motorbikes, drone, heartbeat, chase pulse), the ghost's hummed lullaby,
 // and a shared reverb send for the echo between the buildings.
 
@@ -22,7 +22,10 @@ export class AudioEngine {
     this.sfx.connect(this.master);
     this.amb = this.ctx.createGain();
     this.amb.gain.value = 0;
-    this.amb.connect(this.master);
+    this.ambLevel = this.ctx.createGain();
+    this.ambLevel.gain.value = 0.6;
+    this.amb.connect(this.ambLevel);
+    this.ambLevel.connect(this.master);
     this.voice = this.ctx.createGain();
     this.voice.connect(this.master);
     this.reverb = this.ctx.createConvolver();
@@ -38,6 +41,10 @@ export class AudioEngine {
 
   setVolume(v) {
     this.master.gain.value = v;
+  }
+
+  setAmbientVolume(v) {
+    this.ambLevel.gain.setTargetAtTime(Math.max(0, Math.min(1, v)), this.ctx.currentTime, 0.1);
   }
 
   resume() {
@@ -159,42 +166,17 @@ export class AudioEngine {
 
   // Continuous synthesized ambience, started once per round.
   startAmbience() {
-    if (this.started) return;
+    if (this.started) {
+      this.amb.gain.setTargetAtTime(1, this.ctx.currentTime, 1.5);
+      return;
+    }
     this.started = true;
     const c = this.ctx;
-    // Crickets: bursts of a high, narrow chirp at a few rates, plus the river and wind.
+    // River and wind only. The old high-frequency square-gated oscillators
+    // sounded like an electronic ringtone throughout the round.
     this.night = c.createGain();
     this.night.gain.value = 1;
     this.night.connect(this.amb);
-    for (const [f, rate, gain] of [
-      [4300, 7.5, 0.012],
-      [4750, 5.2, 0.009],
-      [3900, 9.1, 0.007],
-    ]) {
-      const o = c.createOscillator();
-      o.frequency.value = f;
-      const g = c.createGain();
-      g.gain.value = 0;
-      const lfo = c.createOscillator();
-      lfo.type = 'square';
-      lfo.frequency.value = rate;
-      const lg = c.createGain();
-      lg.gain.value = gain;
-      const slow = c.createOscillator();
-      slow.type = 'square';
-      slow.frequency.value = 0.35 + Math.random() * 0.3;
-      const sg = c.createGain();
-      sg.gain.value = gain; // gates the chirping on and off every few seconds
-      lfo.connect(lg);
-      lg.connect(g.gain);
-      slow.connect(sg);
-      sg.connect(lg.gain);
-      o.connect(g);
-      g.connect(this.night);
-      o.start();
-      lfo.start();
-      slow.start();
-    }
     const river = c.createBufferSource();
     river.buffer = this.noiseBuffer(4);
     river.loop = true;
@@ -236,7 +218,7 @@ export class AudioEngine {
     lp.type = 'lowpass';
     lp.frequency.value = 140;
     this.droneGain = c.createGain();
-    this.droneGain.gain.value = 0.35;
+    this.droneGain.gain.value = 0.22;
     drone.connect(lp);
     lp.connect(this.droneGain);
     this.droneGain.connect(this.amb);
@@ -245,7 +227,8 @@ export class AudioEngine {
     // Chase layer: detuned low pulse + screeching high band, faded by tension.
     this.chase = c.createGain();
     this.chase.gain.value = 0;
-    this.chase.connect(this.amb);
+    // Chase warnings follow the main volume, independently of quiet ambience.
+    this.chase.connect(this.sfx);
     const pulse = c.createGain();
     pulse.gain.value = 0;
     for (const f of [55, 55.7, 82.4]) {
@@ -286,6 +269,7 @@ export class AudioEngine {
 
   stopAmbience() {
     this.amb.gain.setTargetAtTime(0, this.ctx.currentTime, 0.3);
+    this.chase?.gain.setTargetAtTime(0, this.ctx.currentTime, 0.3);
   }
 
   // Louder river near the water.
@@ -433,7 +417,7 @@ export class AudioEngine {
     if (!this.chase) return;
     const t = this.ctx.currentTime;
     this.chase.gain.setTargetAtTime(chasing ? 0.22 : fear * 0.06, t, chasing ? 0.25 : 1.2);
-    this.droneGain.gain.setTargetAtTime(0.35 + fear * 0.4, t, 0.8);
+    this.droneGain.gain.setTargetAtTime(0.22 + fear * 0.32, t, 0.8);
   }
 
   // Synthesized heartbeat; rate rises with fear. Call every frame.

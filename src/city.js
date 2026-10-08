@@ -3,6 +3,8 @@ import { CITY, DRAGON_AXIS, bounds, roadDistance, inside } from './geography.js'
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
 import { skylineTexture, SHOP_NAMES } from './textures.js';
+import { APEC } from './landmark-data.js';
+import { STREET_DETAILS } from './street-layout.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
 export function polygonGeometry(points, holes = []) {
@@ -137,16 +139,19 @@ export function buildCityGround(w) {
   w.add(new THREE.Mesh(lines.build(), w.mat({ color: 0xd8d1ba })));
   // Visible perimeter: construction fencing, distinct from real buildings.
   const fence = new GeoBuilder();
-  const landAt = (x,z) => !CITY.waters.some(w => inside(x,z,w.points) && !(w.holes || []).some(h => inside(x,z,h)));
+  const landAt = (x, z) => !CITY.waters.some((w) => inside(x, z, w.points) && !(w.holes || []).some((h) => inside(x, z, h)));
   // Keep the river corridor visually continuous beyond the playable boundary.
-  for(const z of [7,L.size.z-8])for(let x=7;x<L.size.x-7;x+=4) {
-    if(landAt(x+2,z))fence.box(x,0,z,Math.min(x+4,L.size.x-7),1.3,z+1,'zZY');
-  }
-  for(const x of [7,L.size.x-8])for(let z=8;z<L.size.z-8;z+=4) {
-    if(landAt(x,z+2))fence.box(x,0,z,x+1,1.3,Math.min(z+4,L.size.z-8),'xXY');
-  }
+  for (const z of [7, L.size.z - 8])
+    for (let x = 7; x < L.size.x - 7; x += 4) {
+      if (landAt(x + 2, z)) fence.box(x, 0, z, Math.min(x + 4, L.size.x - 7), 1.3, z + 1, 'zZY');
+    }
+  for (const x of [7, L.size.x - 8])
+    for (let z = 8; z < L.size.z - 8; z += 4) {
+      if (landAt(x, z + 2)) fence.box(x, 0, z, x + 1, 1.3, Math.min(z + 4, L.size.z - 8), 'xXY');
+    }
   w.add(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })));
   buildStreetNames(w);
+  buildStreetDetails(w);
 }
 
 // Facades use their real outlines. Untagged heights are explicitly estimates.
@@ -167,6 +172,8 @@ export function buildCityBuildings(w) {
   const shutterMat = w.mat({ map: t.shutter, roughness: 0.65, side: THREE.DoubleSide });
   const signMat = w.mat({ map: t.sign, roughness: 0.7, side: THREE.DoubleSide });
   const roofMat = w.mat({ color: 0x555852, roughness: 1, side: THREE.DoubleSide });
+  const metalMat = w.mat({ color: 0x7f8584, metalness: 0.65, roughness: 0.5, side: THREE.DoubleSide });
+  const awningMat = w.mat({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide });
   const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
   w.cityChunks = [];
   const hash = (s) => {
@@ -175,6 +182,7 @@ export function buildCityBuildings(w) {
     return h >>> 0;
   };
   for (const building of CITY.buildings) {
+    if (building.id === APEC.id) continue;
     const p = building.points.slice(0, -1);
     if (p.length < 3) continue;
     const b = bounds(p),
@@ -193,6 +201,8 @@ export function buildCityBuildings(w) {
           lit: new GeoBuilder(),
           shutters: new GeoBuilder(),
           signs: new GeoBuilder(),
+          metal: new GeoBuilder(),
+          awnings: new GeoBuilder(true),
           roof: new GeoBuilder(),
         }),
       );
@@ -212,6 +222,12 @@ export function buildCityBuildings(w) {
       const dx = (b[0] - a[0]) / len,
         dz = (b[1] - a[1]) / len,
         n = [-dz, 0, dx];
+      const mx = (a[0] + b[0]) / 2,
+        mz = (a[1] + b[1]) / 2;
+      if (inside(mx + n[0] * 0.1, mz + n[2] * 0.1, p)) {
+        n[0] *= -1;
+        n[2] *= -1;
+      }
       chunk.walls.quad(
         [a[0], 0, a[1]],
         [b[0], 0, b[1]],
@@ -228,10 +244,10 @@ export function buildCityBuildings(w) {
       );
       const quad = (g, u0, u1, y0, y1, uv, out = 0.025) =>
         g.quad(
-          [a[0] + dx * u0 - dz * out, y0, a[1] + dz * u0 + dx * out],
-          [a[0] + dx * u1 - dz * out, y0, a[1] + dz * u1 + dx * out],
-          [a[0] + dx * u1 - dz * out, y1, a[1] + dz * u1 + dx * out],
-          [a[0] + dx * u0 - dz * out, y1, a[1] + dz * u0 + dx * out],
+          [a[0] + dx * u0 + n[0] * out, y0, a[1] + dz * u0 + n[2] * out],
+          [a[0] + dx * u1 + n[0] * out, y0, a[1] + dz * u1 + n[2] * out],
+          [a[0] + dx * u1 + n[0] * out, y1, a[1] + dz * u1 + n[2] * out],
+          [a[0] + dx * u0 + n[0] * out, y1, a[1] + dz * u0 + n[2] * out],
           n,
           uv,
         );
@@ -290,6 +306,90 @@ export function buildCityBuildings(w) {
               );
           }
         }
+        // Overhead details leave ground-level interaction/hiding approaches clear.
+        if (near && len > 4 && len < 32 && rng() < 0.42) {
+          const u0 = 0.25,
+            u1 = len - 0.25;
+          const at = (u, y, out) => [a[0] + dx * u + n[0] * out, y, a[1] + dz * u + n[2] * out];
+          const awningColor = new THREE.Color([0x304e49, 0x624335, 0x354859][seed % 3]);
+          chunk.awnings.quad(
+            at(u0, 3.2, 0),
+            at(u1, 3.2, 0),
+            at(u1, 2.8, 0.85),
+            at(u0, 2.8, 0.85),
+            [0, 1, 0],
+            [
+              [0, 0],
+              [len / 3, 0],
+              [len / 3, 1],
+              [0, 1],
+            ],
+            awningColor,
+          );
+          if (floors >= 3) {
+            for (let y = 6.6; y < h - 2; y += 6.6) {
+              chunk.metal.quad(
+                at(u0, y, 0),
+                at(u1, y, 0),
+                at(u1, y, 0.65),
+                at(u0, y, 0.65),
+                [0, 1, 0],
+                [
+                  [0, 0],
+                  [1, 0],
+                  [1, 1],
+                  [0, 1],
+                ],
+              );
+              for (const ry of [y + 0.1, y + 0.8])
+                quad(
+                  chunk.metal,
+                  u0,
+                  u1,
+                  ry,
+                  ry + 0.055,
+                  [
+                    [0, 0],
+                    [1, 0],
+                    [1, 1],
+                    [0, 1],
+                  ],
+                  0.65,
+                );
+              for (let u = u0; u < u1; u += 0.5)
+                quad(
+                  chunk.metal,
+                  u,
+                  u + 0.045,
+                  y,
+                  y + 0.8,
+                  [
+                    [0, 0],
+                    [1, 0],
+                    [1, 1],
+                    [0, 1],
+                  ],
+                  0.65,
+                );
+            }
+          }
+          // Wall-mounted AC unit, deterministic by building ID.
+          if (len > 6)
+            quad(
+              chunk.metal,
+              len - 1.9,
+              len - 0.7,
+              4.2,
+              4.9,
+              [
+                [0, 0],
+                [1, 0],
+                [1, 1],
+                [0, 1],
+              ],
+              0.25,
+            );
+        }
       }
     }
     // Earcut retains non-rectangular roofs, courtyards and angled frontages.
@@ -316,6 +416,8 @@ export function buildCityBuildings(w) {
       ['windows', winMat, true],
       ['shutters', shutterMat, true],
       ['signs', signMat, true],
+      ['metal', metalMat, true],
+      ['awnings', awningMat, true],
     ]) {
       if (c[key].empty) continue;
       (isDetail ? detail : group).add(new THREE.Mesh(c[key].build(), mat));
@@ -330,7 +432,7 @@ export function buildCityBanks(w) {
     rail = new GeoBuilder();
   const river = CITY.waters.find((p) => p.id === 'relation/1891359');
   if (!river) return;
-  // Quays follow the surveyed outline, including the Love pier indentation.
+  // Quays follow the OSM outline, including the Love pier indentation.
   const p = river.points;
   for (let i = 1; i < p.length; i++) {
     const a = p[i - 1],
@@ -391,8 +493,23 @@ function buildStreetNames(w) {
     material = w.mat({ color: 0x193d68, roughness: 0.6 });
   for (const r of CITY.roads) {
     if (!r.name || r.bridge || seen.has(r.name)) continue;
-    const p = r.points.find((p) => p[0] > 20 && p[0] < 1580 && p[1] > 20 && p[1] < 1180);
-    if (!p) continue;
+    const i = r.points.findIndex((p) => p[0] > 20 && p[0] < 1580 && p[1] > 20 && p[1] < 1180);
+    if (i < 0) continue;
+    const p = r.points[i],
+      q = r.points[i + 1] || r.points[i - 1];
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (len < 0.1) continue;
+    const n = [-(q[1] - p[1]) / len, (q[0] - p[0]) / len];
+    let site;
+    for (const side of [1, -1]) {
+      const x = p[0] + n[0] * (r.width / 2 + 2) * side,
+        z = p[1] + n[1] * (r.width / 2 + 2) * side;
+      if (!w.level.isOpen(w.level.cellAt(x, z))) continue;
+      if ([...w.level.hides, ...w.level.fuses, ...w.level.props].some((o) => Math.hypot(o.x - x, o.z - z) < 1.4)) continue;
+      site = { x, z, y: w.level.heightAt(x, z), angle: Math.atan2(n[0], n[1]) };
+      break;
+    }
+    if (!site) continue;
     seen.add(r.name);
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -414,10 +531,57 @@ function buildStreetNames(w) {
       new THREE.PlaneGeometry(2.6, 0.65),
       w.mat({ map: texture, side: THREE.DoubleSide, roughness: 0.6 }),
     );
-    sign.position.set(p[0] + r.width / 2 + 2, 2.5, p[1]);
+    sign.position.set(site.x, site.y + 2.5, site.z);
+    sign.rotation.y = site.angle;
     w.add(sign);
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 2.8, 6), material);
-    pole.position.set(sign.position.x, 1.4, sign.position.z);
+    pole.position.set(sign.position.x, site.y + 1.4, sign.position.z);
     w.add(pole);
   }
+}
+
+function buildStreetDetails(w) {
+  const white = new GeoBuilder(),
+    poles = new GeoBuilder(),
+    housings = new GeoBuilder(),
+    lenses = new GeoBuilder();
+  const seen = [];
+  let crossings = 0;
+  for (const s of STREET_DETAILS.filter((s) => s.kind === 'crossing')) {
+    if (!w.level.isOpen(w.level.cellAt(s.x, s.z)) || w.level.kind[w.level.cellAt(s.x, s.z)] === 5) continue;
+    if (seen.some((p) => Math.hypot(p[0] - s.x, p[1] - s.z) < 5)) continue;
+    seen.push([s.x, s.z]);
+    crossings++;
+    for (let d = -s.width / 2 + 0.4; d < s.width / 2 - 0.4; d += 0.8) {
+      const x = s.x - s.uz * d,
+        z = s.z + s.ux * d;
+      strip(white, [x - s.ux * 1.5, z - s.uz * 1.5], [x + s.ux * 1.5, z + s.uz * 1.5], 0.38, 0.13, 0.13, 2);
+    }
+  }
+  for (const p of w.level.props.filter((p) => p.type === 'signal')) {
+    poles.box(p.x - 0.07, 0, p.z - 0.07, p.x + 0.07, 4.2, p.z + 0.07);
+    housings.box(p.x - 0.19, 2.7, p.z - 0.2, p.x + 0.19, 3.9, p.z + 0.2);
+    // Power outage: one subdued amber lens, the others remain dark.
+    const right = [-p.uz, p.ux],
+      x = p.x + p.ux * 0.23,
+      z = p.z + p.uz * 0.23;
+    lenses.quad(
+      [x - right[0] * 0.095, 3.19, z - right[1] * 0.095],
+      [x + right[0] * 0.095, 3.19, z + right[1] * 0.095],
+      [x + right[0] * 0.095, 3.39, z + right[1] * 0.095],
+      [x - right[0] * 0.095, 3.39, z - right[1] * 0.095],
+      [p.ux, 0, p.uz],
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ],
+    );
+  }
+  w.add(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })));
+  w.add(new THREE.Mesh(poles.build(), w.mat({ color: 0x70787a, metalness: 0.55, roughness: 0.5 })));
+  w.add(new THREE.Mesh(housings.build(), w.mat({ color: 0x11171b, roughness: 0.85 })));
+  w.add(new THREE.Mesh(lenses.build(), new THREE.MeshBasicMaterial({ color: 0x856329, side: THREE.DoubleSide })));
+  w.streetDetailCounts = { crossings, signals: w.level.props.filter((p) => p.type === 'signal').length };
 }

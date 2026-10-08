@@ -7,6 +7,7 @@ import { DragonBridge } from './dragon.js';
 import { buildSky } from './sky.js';
 import { CITY } from './geography.js';
 import { buildCityGround, buildCityBuildings, buildCityBanks, polygonGeometry } from './city.js';
+import { buildLandmarks, buildCarp } from './landmarks.js';
 
 export { glowTexture };
 
@@ -319,6 +320,7 @@ export class World {
     this.buildGround();
     this.buildWater();
     this.buildBuildings();
+    buildLandmarks(this);
     this.buildLamps();
     this.buildStreetProps();
     this.buildHides();
@@ -553,36 +555,7 @@ export class World {
       this.add(bm);
       this.add(dm);
     }
-    // Cá Chép Hóa Rồng: pedestal and a carp curling up into a dragon.
-    const s = L.statue;
-    const stone = this.mat({ map: this.tex.concrete_color, color: 0xe6e2d8, roughness: 0.7 });
-    const g = new THREE.Group();
-    g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 1.1, 20), stone).translateY(0.55));
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.3, 1.1, 0),
-      new THREE.Vector3(-0.2, 1.8, 0.1),
-      new THREE.Vector3(0.25, 2.6, 0),
-      new THREE.Vector3(0.0, 3.3, -0.15),
-      new THREE.Vector3(-0.35, 3.8, 0),
-    ]);
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.28, 10), stone));
-    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 4), stone);
-    tail.position.set(0.45, 1.05, 0);
-    tail.rotation.z = -2.4;
-    g.add(tail);
-    const head = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.9, 7), stone);
-    head.position.set(-0.6, 3.95, 0);
-    head.rotation.z = 1.9;
-    g.add(head);
-    for (const zz of [-0.18, 0.18]) {
-      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.6, 5), stone);
-      horn.position.set(-0.3, 4.3, zz);
-      horn.rotation.z = -0.5;
-      g.add(horn);
-    }
-    g.position.set(s.x, L.heightAt(s.x, s.z), s.z);
-    g.rotation.y = -Math.PI / 2;
-    this.add(g);
+    buildCarp(this);
   }
 
   // ---------------- hiding spots ----------------

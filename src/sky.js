@@ -87,7 +87,7 @@ function buildBridge(parent, axis, kind) {
   parent.add(group);
   const ly = kind === 'ly',
     length = axis.length,
-    width = ly ? 34 : 13,
+    width = ly ? 35.5 : 12.9,
     deck = ly ? 10 : 7;
   const concrete = new THREE.MeshStandardMaterial({ color: 0x8c969f, roughness: 0.7 });
   const asphalt = new THREE.MeshStandardMaterial({ color: 0x444b55, roughness: 0.85 });
@@ -119,33 +119,58 @@ function buildBridge(parent, axis, kind) {
     group.add(m);
   };
   if (ly) {
-    // Leaning single pylon with a 3-D fan of stays: recognisable sail silhouette.
+    // City engineering description: 145 m, 12° westward lean, three stay planes.
     const base = -length * 0.12,
-      top = base - 28,
-      height = 142.8;
+      height = 145,
+      lean = Math.tan((12 * Math.PI) / 180) * height,
+      top = base - lean;
     beam([base, 0, 0], [top, height, 0], 2.6, steel);
     beam([base - 2, deck, 0], [top - 1, height, 0], 0.25, light);
-    for (const z of [-width * 0.4, width * 0.4]) {
-      for (let i = 0; i < 22; i++) {
-        const end = -length * 0.44 + i * ((length * 0.87) / 21),
-          y = height - i * 2;
-        cable([top + ((height - y) / height) * 28, y, 0], [end, deck + 0.7, z]);
-      }
+    // East: a single plane on the deck centreline. West: two splayed planes.
+    for (let i = 0; i < 24; i++) {
+      const y = 62 + i * 3.4,
+        px = base - (lean * y) / height;
+      cable([px, y, 0], [base + 18 + i * ((length * 0.56) / 23), deck + 0.7, 0]);
     }
+    for (const z of [-width * 0.4, width * 0.4])
+      for (let i = 0; i < 18; i++) {
+        const y = 75 + i * 3.8,
+          px = base - (lean * y) / height;
+        cable([px, y, 0], [base - 18 - i * ((length * 0.32) / 17), deck + 0.7, z]);
+      }
   } else {
-    // Twin towers either side of the 123 m central swing span, fanned white stays.
-    for (const x of [-61.5, 61.5]) {
-      beam([x, deck, -width / 2 - 1], [x, 37, -1.2], 0.7, steel);
-      beam([x, deck, width / 2 + 1], [x, 37, 1.2], 0.7, steel);
-      beam([x, 37, -1.2], [x, 37, 1.2], 0.7, steel);
-      for (const z of [-width / 2, width / 2])
-        for (let j = 1; j <= 9; j++) for (const dir of [-1, 1]) cable([x, 36, z * 0.08], [x + dir * j * 9, deck + 0.6, z]);
+    // Both steel A-frames sit above the central pivot, not at the ends of the
+    // rotating span. The two cable-stayed halves total 122.7 m (city source).
+    for (const z of [-width / 2 + 0.8, width / 2 - 0.8]) {
+      for (const x of [-9, 9]) {
+        beam([x, deck, z], [0, 37, z], 0.5, steel);
+        beam([x, deck, z + 0.18], [0, 37, z + 0.18], 0.08, light);
+      }
+      for (let i = 1; i <= 9; i++)
+        for (const dir of [-1, 1]) {
+          cable([0, 35.5 - i * 0.32, z], [dir * i * 6.5, deck + 0.6, z]);
+        }
+    }
+    beam([0, 34, -width / 2 + 0.8], [0, 34, width / 2 - 0.8], 0.35, steel);
+    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, deck + 2, 24), concrete);
+    pivot.position.set(0, (deck - 2) / 2, 0);
+    group.add(pivot);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(8.55, 0.15, 5, 32), light);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = deck - 0.8;
+    group.add(rim);
+    for (const x of [-61.35, 61.35]) {
+      const joint = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.1, width), steel);
+      joint.position.set(x, deck + 0.65, 0);
+      group.add(joint);
     }
   }
+
   const cg = new THREE.BufferGeometry();
   cg.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
   group.add(new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: ly ? 0xc5e5ff : 0xffe8bb })));
   for (let x = -length / 2 + 30; x < length / 2; x += 90) {
+    if (!ly && Math.abs(x) < 72) continue;
     const pier = new THREE.Mesh(new THREE.BoxGeometry(4, deck + 3, width * 0.65), concrete);
     pier.position.set(x, (deck - 3) / 2, 0);
     group.add(pier);

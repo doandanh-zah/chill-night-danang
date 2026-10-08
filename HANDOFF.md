@@ -3,6 +3,9 @@
 > **Update 2026-10-08:** work now lives on `codex/danang-real-map`.
 > The owner authorised OSM downloads and chose 1:1. The map now uses a baked OSM
 > database, a true-scale Dragon model and procedural neighbouring bridges.
+> APEC, Cham museum, carp and street details are now added; architecture remains
+> approximate. Repeating ringtone-like tones/bells are removed, with a separate
+> saved Ambience slider. Main JavaScript no longer embeds the city JSON.
 > Read [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for the current implementation,
 > verification evidence and remaining fidelity gaps. The old grid/22% description
 > below is the historical baseline, superseded by that document.

@@ -1,6 +1,8 @@
 import { CELL, MAP, FUSE_COUNT } from './config.js';
 import { mulberry32 } from './rng.js';
 import { CITY, DRAGON_AXIS, dragonFrame, bounds, inside, closestSegment } from './geography.js';
+import { APEC, APEC_SUPPORTS, MUSEUM_FOOTPRINTS, rectangle } from './landmark-data.js';
+import { STREET_DETAILS } from './street-layout.js';
 
 export const BUILDING = 0,
   STREET = 1,
@@ -63,7 +65,11 @@ export function generateLevel(seed) {
       corridor(a, b, road.width, foot(road) ? PROMENADE : STREET, true);
     }
   }
-  for (const b of CITY.buildings) polygon(b.points, BUILDING);
+  for (const b of CITY.buildings) if (b.id !== APEC.id) polygon(b.points, BUILDING);
+  // Open pavilion: only its supports obstruct navigation. Museum rooms use
+  // the same curated footprints in rendering and collision before placing props.
+  for (const p of MUSEUM_FOOTPRINTS) polygon(p, BUILDING);
+  for (const [x, z] of APEC_SUPPORTS) polygon(rectangle(x, z, 4, 4), BUILDING);
   // True-scale deck and accessible approaches; the central dragon median is solid.
   const a = f.world(f.start - f.rampWest),
     b = f.world(f.end + f.rampEast);
@@ -104,6 +110,19 @@ export function generateLevel(seed) {
     });
   L.spawnCell = spawn[rng.int(Math.min(8, spawn.length))];
   const used = new Set([L.spawnCell, L.exit.cell]);
+  const signals = new Set();
+  for (const s of STREET_DETAILS.filter((s) => s.kind === 'traffic_signals')) {
+    for (const side of [1, -1]) {
+      const x = s.x - s.uz * (s.width / 2 + 1.25) * side,
+        z = s.z + s.ux * (s.width / 2 + 1.25) * side,
+        c = L.cellAt(x, z);
+      if (!L.isOpen(c) || K[c] === BRIDGE || signals.has(c) || L.cellDist(c, L.spawnCell) < 3) continue;
+      signals.add(c);
+      used.add(c);
+      L.props.push({ type: 'signal', x, z, ux: s.ux * side, uz: s.uz * side, r: 0.12, id: s.id });
+      break;
+    }
+  }
   const cand = L.walkable.filter(
     (c) =>
       c % L.W > 10 &&
@@ -222,7 +241,7 @@ export function generateLevel(seed) {
       L.props.push({ type: 'lamp', ...p, rot: 0, r: 0.12 });
       lampCells.add(L.cellAt(p.x, p.z));
     }
-  L.props.push({ type: 'statue', ...L.statue, r: 1.2 });
+  L.props.push({ type: 'statue', ...L.statue, r: 1.6 });
   for (const c of L.walkable) {
     const k = K[c];
     L.light[c] =

@@ -11,16 +11,16 @@ See [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for accuracy limits and evidence.
 - **Han river:** actual curved banks, islands and piers; about 566 m across the Dragon crossing in this extract.
 - **Dragon Bridge:** existing CC BY model in real metres, aligned with OSM, original deck profile and approaches joining the real road endpoints. The dragon rides the median; players walk either carriageway. LEDs still cycle colours.
 - **Other bridges:** procedural Han River swing bridge about 1.2 km north and Tran Thi Ly cable-stayed bridge about 1.2 km south. They are non-walkable scenery; Nguyen Van Troi is visible beside Tran Thi Ly.
-- **West bank:** Bach Dang, Tran Phu, Nguyen Van Linh, APEC park and Cham museum footprints from OSM.
+- **West bank:** Bach Dang, Tran Phu, Nguyen Van Linh, APEC open lattice roof on its OSM outline and an approximate U-shaped Cham museum.
 - **East bank:** Tran Hung Dao / Vo Van Kiet, actual buildings, carp statue and Love pier north of the Dragon's head.
-- **Streets:** separate roads and sidewalks, lane markings, street-name signs, planted riverfront, quays and railings. Houses use surveyed footprints, with estimated heights wherever tags are missing and procedural facade decoration.
+- **Streets:** separate roads and sidewalks, lane markings, OSM crossing stripes and signal locations, street-name signs, awnings and balconies, planted riverfront, quays and railings. Houses use OSM footprints, with estimated heights wherever tags are missing and procedural facade decoration.
 - **Playable bounds:** 1,600 × 1,200 m, with the rest visible as scenery. Ghost/objectives stay on the reachable component; six altars split three per bank.
 - **Mood:** district blackout at 2 a.m.; most local street lamps dark or flickering, bridge LEDs and pier hearts glowing. Distant city windows use simplified emissive surfaces.
 
 ## Round flow
 
 1. Everyone spawns in a west-bank alley. 45 s of quiet, then someone starts crying by the river: the ghost is awake.
-2. Find the **6 altars** (street shrines, Thần Tài floor altars), three per bank, and light incense at each. Unlit altars ring a faint bell.
+2. Find the **6 altars** (street shrines, Thần Tài floor altars), three per bank, and light incense at each. A quiet bell confirms lighting incense; altars and the exit do not repeat locator bells.
 3. Each stick lit makes her faster and more perceptive and kills more street lamps.
 4. With all six lit the **Dragon turns blood red and breathes fire**, and she hunts: always drifting toward the nearest survivor.
 5. Escape by reaching the **Dragon's head** at the east end of the bridge. Win if at least one player escapes; lose if everyone is caught.
@@ -53,3 +53,7 @@ Peer-to-peer through PeerJS with a 5-character room code; the host simulates the
 
 PC: WASD, mouse, Shift sprint, C crouch, F flashlight, E interact, Space hold breath, V mute, Esc menu.
 Touch: left joystick, drag right side to look, on-screen buttons.
+
+## Audio
+
+Quiet continuous river, wind and low drone have their own Ambience setting (default 60%). Chase warnings, heartbeat, ghost sounds and interaction feedback follow the main volume. High-frequency synthetic cricket tones and repeating altar/exit bells have been removed. Ambience resumes when starting another round.

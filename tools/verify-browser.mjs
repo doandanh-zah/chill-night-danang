@@ -12,7 +12,9 @@ const page = await browser.newPage({
   hasTouch: low,
   isMobile: low,
 });
-await page.addInitScript((quality) => localStorage.setItem('cnd.settings', JSON.stringify({ quality })), low ? 'low' : 'high');
+await page.addInitScript((quality) => {
+  if (!localStorage.getItem('cnd.settings')) localStorage.setItem('cnd.settings', JSON.stringify({ quality }));
+}, low ? 'low' : 'high');
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => {
@@ -25,6 +27,26 @@ await mkdir('raw/verification', { recursive: true });
 try {
   await page.goto(process.env.DANANG_URL || 'http://127.0.0.1:5179', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#title.show', { timeout: 60000 });
+  await page.click('#btn-settings');
+  const volume = await page.evaluate(() => {
+    const slider = document.querySelector('#set-amb-vol');
+    slider.value = '0';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    return { saved: JSON.parse(localStorage.getItem('cnd.settings')), label: slider.parentElement.textContent.trim() };
+  });
+  if (volume.saved.ambVol !== 0 || volume.saved.vol !== 0.8 || !volume.label) throw new Error('Independent ambience setting failed');
+  // Reload without overwriting saved settings to check persistence and migration
+  // from the earlier settings object, which lacked ambVol.
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#title.show', { timeout: 60000 });
+  await page.click('#btn-settings');
+  if ((await page.inputValue('#set-amb-vol')) !== '0') throw new Error('Ambience setting did not persist');
+  await page.evaluate(() => {
+    const slider = document.querySelector('#set-amb-vol');
+    slider.value = '0.6';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.click('#settings .back');
   await page.click('#btn-solo');
   await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 60000 });
   await page.evaluate(() => {
@@ -50,6 +72,8 @@ try {
       profile: { start: f.start, end: f.end, offY: f.offY, k: f.k },
       sources: g.world.lightSources.length,
       lightTargets: g.world.lightTargets.length,
+      streetDetails: g.world.streetDetailCounts,
+      landmarks: g.world.landmarks.children.map((c) => c.name),
     };
   });
   console.log('Loaded', JSON.stringify(info));
@@ -74,6 +98,10 @@ try {
     ['han-bridge', [800, 38, 510], [777, 15, -635]],
     ['tran-thi-ly', [840, 55, 620], [1084, 60, 1800]],
     ['west-street', [346, 1.7, 658], [476, 10, 600]],
+    ['apec', [358, 1.7, 968], [359, 7, 933]],
+    ['cham-museum', [387, 1.7, 714], [364, 4, 676]],
+    ['carp-pier', [1072, 1.7, 405], [1063.8, 4, 396.8]],
+    ['riverside-frontage', [1085, 1.7, 340], [1160, 7, 340]],
   ]) {
     await page.evaluate(
       ({ name, position, target }) => {
@@ -93,6 +121,11 @@ try {
     );
     await page.screenshot({ path: `raw/verification/${low ? 'low-' : ''}${name}.png` });
   }
+  const audio = await page.evaluate(async () => {
+    const checks = await import('/tools/browser-audio-checks.js');
+    return { ambience: await checks.verifyAmbienceSpectrum(), round: checks.verifyRoundAudio(__cnd.game) };
+  });
+  console.log('Audio checks', JSON.stringify(audio));
   // Host-side objective flow exercises real request validation, not just setPower.
   const solo = await page.evaluate(() => {
     const g = __cnd.game;
@@ -127,7 +160,7 @@ try {
   console.log('Errors', JSON.stringify(errors));
   await writeFile(
     `raw/verification/${low ? 'low-' : ''}browser-report.json`,
-    JSON.stringify({ info, frameTimes, solo, replay, errors }, null, 2),
+    JSON.stringify({ info, frameTimes, audio, volume, solo, replay, errors }, null, 2),
   );
   if (errors.length) throw new Error('Browser console errors');
 } finally {
