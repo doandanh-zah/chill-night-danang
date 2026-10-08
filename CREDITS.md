@@ -3,7 +3,7 @@
 ## Map database (ODbL 1.0)
 
 **© OpenStreetMap contributors.** Street centre lines, building footprints, river
-and island outlines, parks, piers, crossing/signal nodes and landmark coordinates come from
+and island outlines, parks, piers, crossing/signal nodes, business names and landmark coordinates come from
 [OpenStreetMap](https://www.openstreetmap.org/copyright), under the
 [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
@@ -47,6 +47,6 @@ Attribution is not required but given gladly.
 Libraries: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [Vite](https://vite.dev) (MIT).
 Font: [VT323](https://fonts.google.com/specimen/VT323) (OFL), loaded from Google Fonts.
 
-River, wind, distant motorbikes, the ghost's hummed lullaby, the dragon's fire, heartbeat and chase music are synthesized at runtime with the Web Audio API. Shop signs, shutters, window grilles and other street textures are drawn procedurally.
+River, wind, distant motorbikes, the ghost's hummed lullaby, the dragon's fire, heartbeat and chase music are synthesized at runtime with the Web Audio API. Business signboards (names from OSM), shutters, window grilles and other street textures are drawn procedurally.
 
 APEC pavilion, Cham museum, Han/Tran Thi Ly bridges and the carp sculpture are procedural approximations created in code. Architectural references (viewed only, not copied into assets) are linked in [docs/DANANG_MAP.md](docs/DANANG_MAP.md).

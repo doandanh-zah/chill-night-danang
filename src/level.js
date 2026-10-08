@@ -3,6 +3,7 @@ import { mulberry32 } from './rng.js';
 import { CITY, DRAGON_AXIS, dragonFrame, bounds, inside, closestSegment } from './geography.js';
 import { APEC, APEC_SUPPORTS, MUSEUM_FOOTPRINTS, rectangle } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
+import { BIKE_SIZE, navigationClear, wallSite } from './object-placement.js';
 
 export const BUILDING = 0,
   STREET = 1,
@@ -133,18 +134,54 @@ export function generateLevel(seed) {
       K[c] !== WATER &&
       L.solidSides(c).some(([nx, nz]) => L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) === BUILDING),
   );
+  const altarSites = new Map();
+  const spawnRoutes = L.bfs(L.spawnCell);
+  for (const c of cand) {
+    for (const [nx, nz] of L.solidSides(c)) {
+      if (L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) !== BUILDING) continue;
+      const site = wallSite(L, c, nx, nz, 1.3, 1.15);
+      if (site) {
+        altarSites.set(c, site);
+        break;
+      }
+    }
+  }
+  // A freestanding street shrine can sit on the promenade; the spawn area is
+  // an open plaza, so insisting on a house wall put even the first altar far away.
+  for (const c of L.walkable) {
+    if (
+      bank(c) !== 'w' ||
+      used.has(c) ||
+      ![PROMENADE, ALLEY].includes(K[c]) ||
+      spawnRoutes[c] * CELL < 44 ||
+      spawnRoutes[c] * CELL > 72
+    )
+      continue;
+    const [x, z] = L.center(c);
+    if (navigationClear(L, x, z, 1.3, 1.15) && navigationClear(L, x, z + 0.9, 0.65, 0.65))
+      altarSites.set(c, { x, z, nx: 0, nz: 1, rot: 0 });
+  }
   for (const side of ['w', 'e']) {
     const picks = [];
     const end = side === 'w' ? f.world(f.start - f.rampWest) : f.world(f.end + f.rampEast);
-    const near = cand.filter(
-      (c) => bank(c) === side && !used.has(c) && Math.hypot(...L.center(c).map((v, i) => v - (i ? end.z : end.x))) < 300,
+    const near = [...altarSites.keys()].filter(
+      (c) =>
+        bank(c) === side &&
+        altarSites.has(c) &&
+        !used.has(c) &&
+        Math.hypot(...L.center(c).map((v, i) => v - (i ? end.z : end.x))) < 300,
     );
     for (let n = 0; n < FUSE_COUNT / 2; n++) {
       let best = -1,
         score = -1;
       for (const c of near) {
         if (used.has(c)) continue;
-        const d = Math.min(...[L.spawnCell, ...picks].map((a) => L.cellDist(a, c))) * (0.8 + rng() * 0.2);
+        // The first shrine teaches the interaction within the initial grace
+        // period; remaining shrines still spread across both banks.
+        const d =
+          side === 'w' && n === 0
+            ? Math.max(0, 100 - Math.abs(spawnRoutes[c] * CELL - 60)) * (0.95 + rng() * 0.05)
+            : Math.min(...[L.spawnCell, ...picks].map((a) => L.cellDist(a, c))) * (0.8 + rng() * 0.2);
         if (d > score) {
           score = d;
           best = c;
@@ -153,19 +190,10 @@ export function generateLevel(seed) {
       if (best < 0) throw new Error('Not enough reachable OSM altar sites');
       picks.push(best);
       used.add(best);
-      const sides = L.solidSides(best).filter(
-        ([nx, nz]) => L.kindAt((best % L.W) - nx, Math.floor(best / L.W) - nz) === BUILDING,
-      );
-      const [nx, nz] = rng.pick(sides),
-        [cx, cz] = L.center(best),
-        off = CELL / 2 - 0.6;
       L.fuses.push({
         id: L.fuses.length,
         cell: best,
-        x: cx - nx * off,
-        z: cz - nz * off,
-        nx,
-        nz,
+        ...altarSites.get(best),
         style: n % 2 ? 'altar' : 'shrine',
       });
     }
@@ -183,9 +211,9 @@ export function generateLevel(seed) {
     if ((lockers < 30 || desks < 20) && r < 0.1) {
       const type = lockers < 30 && (r < 0.06 || desks >= 20) ? 'locker' : 'desk',
         p = PROPS[type === 'locker' ? 'LOCKER' : 'DESK'];
-      const off = CELL / 2 - p.d / 2 - 0.1,
-        x = cx - nx * off,
-        z = cz - nz * off;
+      const site = wallSite(L, c, nx, nz, p.w, p.d);
+      if (!site) continue;
+      const { x, z } = site;
       L.hides.push({
         id: L.hides.length,
         type,
@@ -200,8 +228,18 @@ export function generateLevel(seed) {
       used.add(c);
       if (type === 'locker') lockers++;
       else desks++;
-    } else if (r < 0.15 && K[c] !== PROMENADE && bikes < 320) {
-      L.props.push({ type: 'bike', x: cx - nx * 1.35, z: cz - nz * 1.35, rot: Math.atan2(nx, nz), color: rng.int(5), r: 0.36 });
+    } else if (r < 0.15 && K[c] !== PROMENADE && bikes < 120) {
+      // Park parallel to the frontage. Check mirrors, both wheels and the whole
+      // body against actual building outlines and navigation, not only its centre.
+      const rot = Math.atan2(nz, -nx),
+        x = cx - nx * 0.65,
+        z = cz - nz * 0.65;
+      if (!navigationClear(L, x, z, BIKE_SIZE.width, BIKE_SIZE.depth, rot)) continue;
+      const w = Math.abs(Math.cos(rot)) * BIKE_SIZE.width + Math.abs(Math.sin(rot)) * BIKE_SIZE.depth;
+      const d = Math.abs(Math.sin(rot)) * BIKE_SIZE.width + Math.abs(Math.cos(rot)) * BIKE_SIZE.depth;
+      if (L.props.some((p) => Math.hypot(p.x - x, p.z - z) < 1.8)) continue;
+      L.props.push({ type: 'bike', x, z, rot, color: rng.int(5), w, d });
+      used.add(c);
       bikes++;
     }
   }
@@ -258,6 +296,34 @@ export function generateLevel(seed) {
   }
   L.lampCells = [...lampCells];
   L.buildColliders();
+  const dropSites = L.walkable.filter((c) => !used.has(c) && K[c] !== BRIDGE && K[c] !== PIER);
+  const clearDrop = (c) => {
+    const [x, z] = L.center(c),
+      p = { x, z };
+    if (!navigationClear(L, x, z, 0.7, 0.7)) return false;
+    L.collide(p, 0.7);
+    return Math.hypot(x - p.x, z - p.z) < 0.01 && L.hides.every((h) => Math.hypot(h.exitX - x, h.exitZ - z) > 2);
+  };
+  const drop = (cell, type) => {
+    const [x, z] = L.center(cell);
+    L.drops.push({ id: L.drops.length, cell, x, z, type });
+    used.add(cell);
+  };
+  // A first map is close to spawn, not hidden randomly hundreds of metres away.
+  const first = dropSites
+    .filter((c) => L.cellDist(c, L.spawnCell) >= 2 && L.cellDist(c, L.spawnCell) < 6 && clearDrop(c))
+    .sort((a, b) => L.cellDist(a, L.spawnCell) - L.cellDist(b, L.spawnCell))[0];
+  if (first !== undefined) drop(first, 'map');
+  for (const side of ['w', 'e']) {
+    let n = 0;
+    for (const c of rng.shuffle(dropSites.filter((c) => bank(c) === side))) {
+      if (n >= 8) break;
+      if (used.has(c) || !clearDrop(c) || L.drops.some((d) => L.cellDist(d.cell, c) < 14)) continue;
+      if (!L.fuses.some((f) => L.cellDist(f.cell, c) < 38)) continue;
+      drop(c, n % 4 === 3 ? 'map' : 'water');
+      n++;
+    }
+  }
   return L;
 }
 
@@ -271,6 +337,7 @@ export class Level {
     this.fuses = [];
     this.hides = [];
     this.props = [];
+    this.drops = [];
     this.exit = null;
     this.spawnCell = 0;
     this.colliders = [];

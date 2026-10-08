@@ -178,6 +178,7 @@ export class Input {
     const e = this.edges;
     const a = {
       interact: e.has('KeyE') || e.has('T:interact'),
+      map: e.has('KeyM') || e.has('T:map'),
       crouch: e.has('KeyC') || e.has('ControlLeft') || e.has('T:crouch'),
       flash: e.has('KeyF') || e.has('T:flash'),
       mute: e.has('KeyV') || e.has('T:mic'),

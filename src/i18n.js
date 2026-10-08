@@ -10,6 +10,16 @@ const STRINGS = {
     howto: 'Cách chơi',
     back: 'Quay lại',
     sensitivity: 'Độ nhạy nhìn',
+    navMap: 'Bản đồ',
+    navAltar: 'Bàn thờ {n}', navExit: 'Đầu Rồng · lối thoát',
+    navWest: 'Bờ Tây', navEast: 'Bờ Đông', navRiverside: 'Ven sông',
+    navHint: 'Đi theo mũi tên · M / nút Bản đồ',
+    mapLegend: 'Mũi tên trắng: bạn · Vàng: mục tiêu · Đường vàng: lộ trình',
+    mapActive: 'Bản đồ đã đánh dấu 6 bàn thờ · {s}s',
+    pickMap: 'Nhặt mảnh bản đồ · đánh dấu bàn thờ 90s',
+    pickWater: 'Uống nước · hồi đầy thể lực',
+    gotMap: '{n} tìm thấy bản đồ — cả nhóm thấy vị trí bàn thờ trong 90s',
+    gotWater: '{n} uống nước và hồi đầy thể lực',
     volume: 'Âm lượng',
     ambientVolume: 'Âm nền',
     quality: 'Đồ hoạ',
@@ -74,7 +84,7 @@ const STRINGS = {
     rotate: 'Xoay ngang điện thoại để chơi',
     errMap: 'Phiên bản bản đồ khác nhau. Hãy tải lại game trên mọi máy.',
     howtoText:
-      '<b>Mục tiêu:</b> tìm 6 bàn thờ quanh Cầu Rồng và thắp nhang. Đủ 6 nén, Rồng phun lửa — chạy tới đầu Rồng ở bờ Đông để thoát.<br><b>Ma nữ:</b> cô ấy nhìn và nghe. Chạy thì ồn, ngồi xổm thì im. Đèn pin giúp bạn thấy — và giúp cô ấy thấy bạn. Bên kia sông vẫn nhìn thấy nhau.<br><b>Trốn:</b> chui vào tủ gỗ hoặc gầm bàn quán nhậu khi cô ấy KHÔNG nhìn thấy. Khi cô ấy lại gần, nín thở.<br><b>PC:</b> WASD di chuyển · Chuột nhìn · Shift chạy · C ngồi · F đèn pin · E tương tác · Space nín thở · V tắt/bật mic · Esc menu<br><b>Điện thoại:</b> joystick trái · vuốt phải để nhìn · đẩy joystick hết cỡ để chạy<br><small>Model Cầu Rồng: "SMS CAU RONG" của lenhnvl (CC BY 4.0). Bản đồ: © OpenStreetMap contributors (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>). <a href="assets/data/danang-map.json" target="_blank" rel="noopener">Dữ liệu bản đồ</a>. Nguồn khác: CREDITS.md</small>',
+      '<b>Mục tiêu:</b> theo mũi tên tìm 6 bàn thờ quanh Cầu Rồng và thắp nhang. M / nút Bản đồ xem đường đi. Nhặt mảnh bản đồ để đánh dấu toàn bộ bàn thờ trong 90 giây; nước uống hồi đầy thể lực. Đủ 6 nén, Rồng phun lửa — chạy tới đầu Rồng ở bờ Đông để thoát.<br><b>Ma nữ:</b> cô ấy nhìn và nghe. Chạy thì ồn, ngồi xổm thì im. Đèn pin giúp bạn thấy — và giúp cô ấy thấy bạn. Bên kia sông vẫn nhìn thấy nhau.<br><b>Trốn:</b> chui vào tủ gỗ hoặc gầm bàn quán nhậu khi cô ấy KHÔNG nhìn thấy. Khi cô ấy lại gần, nín thở.<br><b>PC:</b> WASD di chuyển · Chuột nhìn · Shift chạy · C ngồi · F đèn pin · E tương tác · Space nín thở · V tắt/bật mic · Esc menu<br><b>Điện thoại:</b> joystick trái · vuốt phải để nhìn · đẩy joystick hết cỡ để chạy<br><small>Model Cầu Rồng: "SMS CAU RONG" của lenhnvl (CC BY 4.0). Bản đồ: © OpenStreetMap contributors (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>). <a href="assets/data/danang-map.json" target="_blank" rel="noopener">Dữ liệu bản đồ</a>. Nguồn khác: CREDITS.md</small>',
     b_interact: 'E',
     b_crouch: 'NGỒI',
     b_flash: 'ĐÈN',
@@ -93,6 +103,16 @@ const STRINGS = {
     howto: 'How to play',
     back: 'Back',
     sensitivity: 'Look sensitivity',
+    navMap: 'Map',
+    navAltar: 'Altar {n}', navExit: 'Dragon head · exit',
+    navWest: 'West bank', navEast: 'East bank', navRiverside: 'Riverfront',
+    navHint: 'Follow the arrow · M / Map button',
+    mapLegend: 'White arrow: you · Gold: objective · Gold line: route',
+    mapActive: 'All 6 altars marked · {s}s',
+    pickMap: 'Pick up map · mark altars for 90s',
+    pickWater: 'Drink water · refill stamina',
+    gotMap: '{n} found a map — the team sees altars for 90s',
+    gotWater: '{n} drank water and recovered stamina',
     volume: 'Volume',
     ambientVolume: 'Ambience',
     quality: 'Graphics',
@@ -157,7 +177,7 @@ const STRINGS = {
     rotate: 'Rotate your phone to landscape',
     errMap: 'Map versions differ. Reload the game on every device.',
     howtoText:
-      '<b>Goal:</b> find 6 altars around the Dragon Bridge and light incense. With all 6 lit the Dragon breathes fire — run to its head on the east bank to escape.<br><b>The ghost:</b> she sees and hears. Sprinting is loud, crouching is silent. Your flashlight helps you see — and helps her see you. You can see each other across the river.<br><b>Hide:</b> get into a wardrobe or under a street-food table while she is NOT watching. When she comes close, hold your breath.<br><b>PC:</b> WASD move · Mouse look · Shift sprint · C crouch · F flashlight · E interact · Space hold breath · V mute · Esc menu<br><b>Phone:</b> left joystick · drag right side to look · push the stick fully to sprint<br><small>Dragon Bridge model: "SMS CAU RONG" by lenhnvl (CC BY 4.0). Map: © OpenStreetMap contributors (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>). <a href="assets/data/danang-map.json" target="_blank" rel="noopener">Map database</a>. Other assets: CREDITS.md</small>',
+      '<b>Goal:</b> follow the arrow to 6 altars around the Dragon Bridge and light incense. M / Map shows the route. Pick up a map to mark all altars for 90 seconds; water refills stamina. With all 6 lit the Dragon breathes fire — run to its head on the east bank to escape.<br><b>The ghost:</b> she sees and hears. Sprinting is loud, crouching is silent. Your flashlight helps you see — and helps her see you. You can see each other across the river.<br><b>Hide:</b> get into a wardrobe or under a street-food table while she is NOT watching. When she comes close, hold your breath.<br><b>PC:</b> WASD move · Mouse look · Shift sprint · C crouch · F flashlight · E interact · Space hold breath · V mute · Esc menu<br><b>Phone:</b> left joystick · drag right side to look · push the stick fully to sprint<br><small>Dragon Bridge model: "SMS CAU RONG" by lenhnvl (CC BY 4.0). Map: © OpenStreetMap contributors (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>). <a href="assets/data/danang-map.json" target="_blank" rel="noopener">Map database</a>. Other assets: CREDITS.md</small>',
     b_interact: 'E',
     b_crouch: 'CROUCH',
     b_flash: 'LIGHT',
@@ -193,6 +213,7 @@ export function t(key, vars) {
 export function applyI18n(root = document) {
   for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const el of root.querySelectorAll('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
+  for (const el of root.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label',t(el.dataset.i18nAria));
   for (const el of root.querySelectorAll('[data-i18n-ph]')) el.placeholder = t(el.dataset.i18nPh);
   document.documentElement.lang = lang;
 }

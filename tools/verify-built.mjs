@@ -18,12 +18,16 @@ try {
   const database = await response.json();
   assert.equal(database.buildings.length, 4173);
   assert.equal(database.streetNodes.length, 1120);
+  assert.equal(database.places.length, 972);
   await page.waitForSelector('#title.show', { timeout: 60000 });
   assert.equal(await page.evaluate(() => typeof window.__cnd), 'undefined');
   await page.click('#btn-solo');
   await page.waitForSelector('#hud:not(.hidden)', { timeout: 60000 });
   await page.waitForSelector('#loading.show', { state: 'hidden', timeout: 60000 });
   await page.waitForTimeout(1000);
+  await page.waitForFunction(()=>document.querySelector('#nav-target').textContent.length>0);
+  await page.keyboard.press('m');
+  await page.waitForSelector('#route-panel:not(.hidden)');
   await mkdir('raw/verification', { recursive: true });
   await page.screenshot({ path: 'raw/verification/production-solo.png' });
   assert.deepEqual(errors, []);
@@ -39,6 +43,7 @@ try {
     buildings: database.buildings.length,
     streetNodes: database.streetNodes.length,
     soloLoaded: true,
+    routeHudAndMapLoaded:true,
     noDevelopmentHook: true,
     mapFailureDisplayed: true,
     errors,

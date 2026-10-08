@@ -2,12 +2,15 @@ import * as THREE from 'three';
 import { CELL, MAP } from './config.js';
 import { BUILDING, STREET, ALLEY, PROMENADE, WATER, BRIDGE, PIER, LIGHT_OFF, LIGHT_FLICKER, PROPS } from './level.js';
 import { mulberry32 } from './rng.js';
-import { shutterTexture, windowTexture, signTexture, wardrobeTexture, heartTexture, glowTexture, smokeTexture, SHOP_NAMES } from './textures.js';
+import { shutterTexture, windowTexture, signTexture, wardrobeTexture, heartTexture, glowTexture, smokeTexture } from './textures.js';
 import { DragonBridge } from './dragon.js';
 import { buildSky } from './sky.js';
 import { CITY } from './geography.js';
 import { buildCityGround, buildCityBuildings, buildCityBanks, polygonGeometry } from './city.js';
 import { buildLandmarks, buildCarp } from './landmarks.js';
+import { SIGN_NAMES, SIGN_COLUMNS } from './frontages.js';
+import { buildDrops } from './drops.js';
+import { scooterGeometry } from './scooter.js';
 
 export { glowTexture };
 
@@ -260,7 +263,7 @@ export async function loadTextures(renderer, onProgress) {
   );
   out.shutter = shutterTexture();
   out.window = windowTexture();
-  out.sign = signTexture();
+  out.sign = signTexture(SIGN_NAMES, SIGN_COLUMNS);
   out.wardrobe = wardrobeTexture();
   out.heart = heartTexture();
   out.glowWarm = glowTexture('255,170,80');
@@ -325,6 +328,7 @@ export class World {
     this.buildStreetProps();
     this.buildHides();
     this.buildAltars();
+    buildDrops(this);
     this.dragon = new DragonBridge(this);
     this.sky = buildSky(this.group, this.level, this.tex);
     // Real point lights near the camera add falloff and specular on top of the lightmap.
@@ -531,29 +535,16 @@ export class World {
     }
     const bikes = by('bike');
     if (bikes.length) {
-      // Low-poly scooter along local +z.
-      const body = mergeParts([
-        { geo: new THREE.BoxGeometry(0.34, 0.42, 0.9), matrix: M(0, 0.55, -0.15) },
-        { geo: new THREE.BoxGeometry(0.3, 0.55, 0.22), matrix: M(0, 0.62, 0.5, 0, -0.35) },
-        { geo: new THREE.BoxGeometry(0.36, 0.12, 0.45), matrix: M(0, 0.42, 0.25) },
-      ]);
-      const dark = mergeParts([
-        { geo: new THREE.CylinderGeometry(0.27, 0.27, 0.1, 12), matrix: M(0, 0.27, 0.62, 0, 0, Math.PI / 2) },
-        { geo: new THREE.CylinderGeometry(0.27, 0.27, 0.12, 12), matrix: M(0, 0.27, -0.6, 0, 0, Math.PI / 2) },
-        { geo: new THREE.BoxGeometry(0.3, 0.1, 0.62), matrix: M(0, 0.82, -0.22) },
-        { geo: new THREE.BoxGeometry(0.6, 0.05, 0.05), matrix: M(0, 1.0, 0.58) },
-        { geo: new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), matrix: M(0, 0.78, 0.62, 0, -0.3) },
-      ]);
-      const bm = new THREE.InstancedMesh(body, this.mat({ color: 0xffffff, metalness: 0.3, roughness: 0.35 }), bikes.length);
-      const dm = new THREE.InstancedMesh(dark, this.mat({ color: 0x151515, roughness: 0.8 }), bikes.length);
-      bikes.forEach((p, i) => {
-        const m = M(p.x, L.heightAt(p.x, p.z), p.z, p.rot);
-        bm.setMatrixAt(i, m);
-        dm.setMatrixAt(i, m);
-        bm.setColorAt(i, BIKE_COLORS[p.color % BIKE_COLORS.length]);
+      const geometries=scooterGeometry();
+      const meshes=Object.entries(geometries).map(([kind,geometry])=>{
+        const colors={body:0xffffff,dark:0x151a20,metal:0x9da7af,lens:0xc4c8b1};
+        const mesh=new THREE.InstancedMesh(geometry,this.mat({color:colors[kind],metalness:kind==='metal'?0.8:0.2,roughness:kind==='dark'?0.85:0.4}),bikes.length);
+        this.add(mesh);return {kind,mesh};
       });
-      this.add(bm);
-      this.add(dm);
+      bikes.forEach((p, i) => {
+        const m = M(p.x, L.heightAt(p.x, p.z)+0.13, p.z, p.rot);
+        for(const {kind,mesh} of meshes){mesh.setMatrixAt(i,m);if(kind==='body')mesh.setColorAt(i,BIKE_COLORS[p.color%BIKE_COLORS.length]);}
+      });
     }
     buildCarp(this);
   }
@@ -736,6 +727,7 @@ export class World {
 
   // ---------------- per-frame ----------------
   update(t, camPos) {
+    for(const p of this.dropHints)p.hint.visible=Math.hypot(camPos.x-p.x,camPos.z-p.z)<18;
     const L = this.level;
     const N = L.W * L.H;
     const lv = this.lightValue;

@@ -20,7 +20,7 @@ See [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for accuracy limits and evidence.
 ## Round flow
 
 1. Everyone spawns in a west-bank alley. 45 s of quiet, then someone starts crying by the river: the ghost is awake.
-2. Find the **6 altars** (street shrines, Thần Tài floor altars), three per bank, and light incense at each. A quiet bell confirms lighting incense; altars and the exit do not repeat locator bells.
+2. Find the **6 altars** (street shrines, Thần Tài floor altars), three per bank, and light incense at each. HUD points along a walkable route to the nearest unlit altar; M / Map shows that route. The first altar is a short walk from spawn. A quiet bell confirms lighting incense; altars and the exit do not repeat locator bells.
 3. Each stick lit makes her faster and more perceptive and kills more street lamps.
 4. With all six lit the **Dragon turns blood red and breathes fire**, and she hunts: always drifting toward the nearest survivor.
 5. Escape by reaching the **Dragon's head** at the east end of the bridge. Win if at least one player escapes; lose if everyone is caught.
@@ -51,9 +51,13 @@ Peer-to-peer through PeerJS with a 5-character room code; the host simulates the
 
 ## Controls
 
-PC: WASD, mouse, Shift sprint, C crouch, F flashlight, E interact, Space hold breath, V mute, Esc menu.
+PC: WASD, mouse, Shift sprint, C crouch, F flashlight, E interact, Space hold breath, V mute, M map, Esc menu.
 Touch: left joystick, drag right side to look, on-screen buttons.
 
 ## Audio
 
 Quiet continuous river, wind and low drone have their own Ambience setting (default 60%). Chase warnings, heartbeat, ghost sounds and interaction feedback follow the main volume. High-frequency synthetic cricket tones and repeating altar/exit bells have been removed. Ambience resumes when starting another round.
+
+## Pickups
+
+17 seeded pickups on reachable streets (12 water bottles, 5 map fragments in the verified seeds). One map is near spawn. E / interact picks up an item and uses it immediately. Water refills the recipient's sprint stamina and clears exhaustion. A map marks all six altars for the whole team for 90 seconds. The nearest-objective guidance remains available when the map expires. Host validates range, visibility and living/unhidden state, consumes each drop once and synchronises collection/timer. No inventory or respawn.

@@ -107,8 +107,20 @@ function buildBridge(parent, axis, kind) {
     rail.position.set(0, deck + 1.2, z);
     group.add(rail);
   }
+  // OSM divides Han into approach + rotating span + approach. Use the
+  // middle segment as its pivot, not the midpoint of the entire road.
+  const centreRoad =
+    !ly &&
+    axis.roads.reduce((a, b) =>
+      Math.abs(a.points.at(-1)[0] - a.points[0][0]) < Math.abs(b.points.at(-1)[0] - b.points[0][0]) ? a : b,
+    );
+  const pivot = centreRoad
+    ? ((centreRoad.points[0][0] + centreRoad.points.at(-1)[0]) / 2 - axis.cx) * axis.ux +
+      ((centreRoad.points[0][1] + centreRoad.points.at(-1)[1]) / 2 - axis.cz) * axis.uz
+    : 0;
+  group.userData = { kind, spanCount: 1, pivot };
   const lines = [];
-  const cable = (a, b) => lines.push(...a, ...b);
+  const cable = (a, b) => lines.push(a[0] + pivot, a[1], a[2], b[0] + pivot, b[1], b[2]);
   const beam = (a, b, r, mat) => {
     const from = new THREE.Vector3(...a),
       to = new THREE.Vector3(...b),
@@ -139,29 +151,32 @@ function buildBridge(parent, axis, kind) {
         cable([px, y, 0], [base - 18 - i * ((length * 0.32) / 17), deck + 0.7, z]);
       }
   } else {
+    const swingBeam = (a, b, r, mat) => beam([a[0] + pivot, a[1], a[2]], [b[0] + pivot, b[1], b[2]], r, mat);
     // Both steel A-frames sit above the central pivot, not at the ends of the
     // rotating span. The two cable-stayed halves total 122.7 m (city source).
     for (const z of [-width / 2 + 0.8, width / 2 - 0.8]) {
       for (const x of [-9, 9]) {
-        beam([x, deck, z], [0, 37, z], 0.5, steel);
-        beam([x, deck, z + 0.18], [0, 37, z + 0.18], 0.08, light);
+        swingBeam([x, deck, z], [0, 37, z], 0.5, steel);
+        swingBeam([x, deck, z + 0.18], [0, 37, z + 0.18], 0.08, light);
       }
       for (let i = 1; i <= 9; i++)
         for (const dir of [-1, 1]) {
           cable([0, 35.5 - i * 0.32, z], [dir * i * 6.5, deck + 0.6, z]);
         }
     }
-    beam([0, 34, -width / 2 + 0.8], [0, 34, width / 2 - 0.8], 0.35, steel);
-    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, deck + 2, 24), concrete);
-    pivot.position.set(0, (deck - 2) / 2, 0);
-    group.add(pivot);
+    // Cross-bracing visibly joins the two side frames into a single structure.
+    for (const y of [deck + 1.5, 20, 29]) swingBeam([0, y, -width / 2 + 0.8], [0, y, width / 2 - 0.8], 0.18, steel);
+    swingBeam([0, 34, -width / 2 + 0.8], [0, 34, width / 2 - 0.8], 0.35, steel);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, deck + 2, 24), concrete);
+    hub.position.set(group.userData.pivot, (deck - 2) / 2, 0);
+    group.add(hub);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(8.55, 0.15, 5, 32), light);
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = deck - 0.8;
+    rim.position.set(group.userData.pivot, deck - 0.8, 0);
     group.add(rim);
     for (const x of [-61.35, 61.35]) {
       const joint = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.1, width), steel);
-      joint.position.set(x, deck + 0.65, 0);
+      joint.position.set(x + group.userData.pivot, deck + 0.65, 0);
       group.add(joint);
     }
   }
@@ -170,7 +185,7 @@ function buildBridge(parent, axis, kind) {
   cg.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
   group.add(new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: ly ? 0xc5e5ff : 0xffe8bb })));
   for (let x = -length / 2 + 30; x < length / 2; x += 90) {
-    if (!ly && Math.abs(x) < 72) continue;
+    if (!ly && Math.abs(x - pivot) < 72) continue;
     const pier = new THREE.Mesh(new THREE.BoxGeometry(4, deck + 3, width * 0.65), concrete);
     pier.position.set(x, (deck - 3) / 2, 0);
     group.add(pier);

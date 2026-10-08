@@ -28,6 +28,9 @@ npm run build
 | `src/map-data.js`, `src/geography.js`, `public/assets/data/danang-map.json` | Baked ODbL city geography, projected metres and bridge transforms |
 | `src/city.js` | Real road surfaces, OSM building footprints, chunked facades, quays and piers |
 | `src/landmark-data.js`, `src/landmarks.js` | APEC open roof, approximate Cham museum and carp sculpture; shared landmark collision footprints |
+| `src/object-placement.js`, `src/scooter.js` | Complete footprint clearance and instanced scooter geometry |
+| `src/frontages.js` | OSM business names matched to nearby building frontages |
+| `src/navigation.js`, `src/drops.js` | Route guidance/minimap and water/map pickups |
 | `src/street-layout.js` | OSM crossing/signal nodes aligned with carriageways |
 | `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
 | `src/world.js` | Streets, tube houses, river, lamps and wires, props, altars, RGB grid lightmap |
@@ -54,3 +57,5 @@ Regenerate the checked-in database from the ignored original with
 A fresh external data/model download and production deployment need owner approval.
 
 Settings → Ambience controls continuous river/wind/drone separately from chase warnings and interactions. Repeating locator bells and the old electronic cricket chirps are removed.
+
+M / Map opens the walking route. Pick up water for stamina or a map fragment to mark all altars for the team for 90 seconds. The first altar and a starter map are close to spawn.

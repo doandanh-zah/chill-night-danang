@@ -6,6 +6,9 @@
 > APEC, Cham museum, carp and street details are now added; architecture remains
 > approximate. Repeating ringtone-like tones/bells are removed, with a separate
 > saved Ambience slider. Main JavaScript no longer embeds the city JSON.
+> Scooters now have full-footprint placement checks; facade signs use OSM business
+> names. Nearest-altar route guidance, M/touch minimap and seeded water/map pickups
+> are implemented and host-authoritative. First shrine/map are near spawn.
 > Read [docs/DANANG_MAP.md](docs/DANANG_MAP.md) for the current implementation,
 > verification evidence and remaining fidelity gaps. The old grid/22% description
 > below is the historical baseline, superseded by that document.

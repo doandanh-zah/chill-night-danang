@@ -184,6 +184,10 @@ document.addEventListener('click', (e) => {
 });
 
 $('btn-lang').onclick = () => setLang(getLang() === 'vi' ? 'en' : 'vi');
+$('btn-map').onclick = (e) => {
+  e.stopPropagation();
+  if(game?.started)game.navigation.open=!game.navigation.open;
+};
 $('btn-howto').onclick = () => show('howto');
 $('btn-settings').onclick = () => {
   returnTo = 'title';

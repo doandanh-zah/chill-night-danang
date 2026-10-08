@@ -98,7 +98,8 @@ const roads = [],
   parks = [],
   landmarks = [],
   piers = [],
-  streetNodes = [];
+  streetNodes = [],
+  places = [];
 const highwayWidth = {
   motorway: 14,
   trunk: 14,
@@ -118,6 +119,10 @@ const highwayWidth = {
 for (const e of osm.elements) {
   const t = e.tags || {},
     id = `${e.type}/${e.id}`;
+  if(t.name && (t.shop || ['restaurant','cafe','fast_food','pharmacy','bank'].includes(t.amenity) || ['hotel','guest_house','hostel'].includes(t.tourism))) {
+    const point=e.type==='node'?project(e):ring(e.geometry)[0];
+    if(point)places.push({id,name:t['name:vi']||t.name,kind:t.shop||t.amenity||t.tourism,point});
+  }
   if (e.type === 'node' && ['traffic_signals', 'crossing'].includes(t.highway))
     streetNodes.push({ id, kind: t.highway, point: project(e), crossing: t.crossing || '', direction: t.direction || '' });
   if (e.type === 'way' && t.highway && highwayWidth[t.highway]) {
@@ -178,6 +183,7 @@ const data = {
   landmarks,
   piers,
   streetNodes,
+  places,
 };
 await writeFile('public/assets/data/danang-map.json', JSON.stringify(data));
 console.log(

@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { CITY, DRAGON_AXIS, bounds, roadDistance, inside } from './geography.js';
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
-import { skylineTexture, SHOP_NAMES } from './textures.js';
+import { skylineTexture } from './textures.js';
+import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
 import { APEC } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
 
@@ -206,6 +207,7 @@ export function buildCityBuildings(w) {
           roof: new GeoBuilder(),
         }),
       );
+    const frontage = FRONTAGES.get(building.id);
     const seed = hash(building.id),
       rng = mulberry32(seed);
     const hotel = /hotel|khách sạn|Vanda/i.test(building.name),
@@ -275,39 +277,27 @@ export function buildCityBuildings(w) {
               [ux, vy + 0.5],
             ]);
           }
-        if (len >= 3 && len < 35) {
-          const count = Math.max(1, Math.floor(len / 5)),
-            step = len / count;
-          for (let j = 0; j < count; j++) {
-            const v = (seed + j) % 4;
-            quad(chunk.shutters, j * step + 0.15, (j + 1) * step - 0.15, 0.02, 2.7, [
-              [0, v / 4],
-              [1, v / 4],
-              [1, (v + 1) / 4],
-              [0, (v + 1) / 4],
+        if (i === frontage.edge && len >= 3) {
+          // Named businesses have shutters; homes keep a door and ground windows.
+          if (frontage.name) {
+            quad(chunk.shutters, 0.2, Math.min(len - 0.2, 5.5), 0.13, 2.7, [
+              [0, 0],
+              [1, 0],
+              [1, 0.25],
+              [0, 0.25],
             ]);
-            const si = Math.floor(rng() * SHOP_NAMES.length),
-              u0 = (si % 4) / 4,
-              v0 = 1 - (Math.floor(si / 4) + 1) / 4;
-            if (rng() < 0.5)
-              quad(
-                chunk.signs,
-                j * step + 0.15,
-                (j + 1) * step - 0.15,
-                2.9,
-                3.6,
-                [
-                  [u0, v0],
-                  [u0 + 0.25, v0],
-                  [u0 + 0.25, v0 + 0.25],
-                  [u0, v0 + 0.25],
-                ],
-                0.06,
-              );
+          } else {
+            const u = Math.min(len / 2, 2);
+            quad(chunk.windows, u - 0.6, u + 0.6, 0.13, 2.6, [
+              [0, 0],
+              [0.5, 0],
+              [0.5, 0.5],
+              [0, 0.5],
+            ]);
           }
         }
         // Overhead details leave ground-level interaction/hiding approaches clear.
-        if (near && len > 4 && len < 32 && rng() < 0.42) {
+        if (near && i === frontage.edge && len > 4 && len < 32 && rng() < 0.42) {
           const u0 = 0.25,
             u1 = len - 0.25;
           const at = (u, y, out) => [a[0] + dx * u + n[0] * out, y, a[1] + dz * u + n[2] * out];
@@ -390,6 +380,44 @@ export function buildCityBuildings(w) {
               0.25,
             );
         }
+      }
+    }
+    // One named frontage per business, rather than random adverts on every wall.
+    if (near && frontage.name) {
+      const a = p[frontage.edge],
+        b = p[(frontage.edge + 1) % p.length];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+        dx = (b[0] - a[0]) / len,
+        dz = (b[1] - a[1]) / len;
+      let nx = -dz,
+        nz = dx;
+      const mx = (a[0] + b[0]) / 2,
+        mz = (a[1] + b[1]) / 2;
+      if (inside(mx + nx * 0.1, mz + nz * 0.1, p)) {
+        nx = -nx;
+        nz = -nz;
+      }
+      if (len > 2) {
+        const si = SIGN_NAMES.indexOf(frontage.name),
+          u = (si % SIGN_COLUMNS) / SIGN_COLUMNS,
+          v = 1 - (Math.floor(si / SIGN_COLUMNS) + 1) / SIGN_ROWS;
+        const half = Math.min(len / 2 - 0.15, 4.5),
+          point = (d, y) => [mx + dx * d + nx * 0.08, y, mz + dz * d + nz * 0.08];
+        const padU = 2 / (SIGN_COLUMNS * 256),
+          padV = 2 / (SIGN_ROWS * 64);
+        chunk.signs.quad(
+          point(-half, 2.9),
+          point(half, 2.9),
+          point(half, 3.7),
+          point(-half, 3.7),
+          [nx, 0, nz],
+          [
+            [u + padU, v + padV],
+            [u + 1 / SIGN_COLUMNS - padU, v + padV],
+            [u + 1 / SIGN_COLUMNS - padU, v + 1 / SIGN_ROWS - padV],
+            [u + padU, v + 1 / SIGN_ROWS - padV],
+          ],
+        );
       }
     }
     // Earcut retains non-rectangular roofs, courtyards and angled frontages.

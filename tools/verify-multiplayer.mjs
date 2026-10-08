@@ -13,10 +13,11 @@ async function tab(incompatible = false) {
   contexts.push(context);
   await context.addInitScript(() => localStorage.setItem('cnd.settings', JSON.stringify({ quality: 'low' })));
   const p = await context.newPage();
-  if (incompatible) await p.route('**/src/geography.js*', async route => {
-    const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replace('danang-2-', 'incompatible-') });
-  });
+  if (incompatible)
+    await p.route('**/src/geography.js*', async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace('danang-3-', 'incompatible-') });
+    });
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => {
     if (m.type() === 'warning' || m.type() === 'error') console.log(m.type(), m.text());
@@ -38,7 +39,9 @@ try {
   const bad = await tab(true);
   await bad.fill('#code', code);
   await bad.click('#btn-join');
-  await bad.waitForFunction(() => /Map versions|Phiên bản/.test(document.querySelector('#title-msg').textContent), null, { timeout: 20000 });
+  await bad.waitForFunction(() => /Map versions|Phiên bản/.test(document.querySelector('#title-msg').textContent), null, {
+    timeout: 20000,
+  });
   await bad.close();
   await host.click('#btn-start');
   await Promise.all([host, client].map((p) => p.waitForFunction(() => __cnd.game?.started, null, { timeout: 60000 })));
@@ -52,6 +55,7 @@ try {
         altars: L.fuses,
         hides: L.hides,
         exit: L.exit,
+        drops: L.drops,
         players: g.players.size,
         started: g.started,
       };
@@ -85,6 +89,58 @@ try {
   assert.equal(hc.lit, cc.lit);
   assert.equal(hc.lit, 1);
   assert.equal(hc.power, cc.power);
+  // Real client requests: host arbitration removes each drop on both peers.
+  async function pickup(type) {
+    const id = await client.evaluate((type) => {
+      const g = __cnd.game,
+        d = g.level.drops.find((d) => d.type === type);
+      g.me.x = d.x;
+      g.me.z = d.z + 0.6;
+      g.me.yaw = 0;
+      g.net.send({ t: 'st', x: g.me.x, z: g.me.z, yaw: 0, pitch: 0, f: 0, v: 0 });
+      return d.id;
+    }, type);
+    await host.waitForFunction(
+      (id) => {
+        const g = __cnd.game,
+          d = g.level.drops[id],
+          p = [...g.players.values()].find((p) => p.id !== g.myId);
+        return Math.hypot(p.tx - d.x, p.tz - d.z) < 1;
+      },
+      id,
+      { timeout: 10000 },
+    );
+    await client.evaluate((id) => __cnd.game.request({ k: 'drop', id }), id);
+    await Promise.all(
+      [host, client].map((p) => p.waitForFunction((id) => __cnd.game.collectedDrops.has(id), id, { timeout: 10000 })),
+    );
+    return id;
+  }
+  const mapId = await pickup('map');
+  const mapStates = await Promise.all(
+    [host, client].map((p) =>
+      p.evaluate((id) => ({ until: __cnd.game.mapUntil, visible: __cnd.game.world.drops.get(id).visible }), mapId),
+    ),
+  );
+  assert(mapStates[0].until > 0);
+  assert.deepEqual(mapStates[0], mapStates[1]);
+  assert.equal(mapStates[0].visible, false);
+  await host.evaluate(() => {
+    __cnd.game.me.stamina = 0.05;
+  });
+  await client.evaluate(() => {
+    __cnd.game.me.stamina = 0.1;
+    __cnd.game.me.exhausted = true;
+  });
+  await pickup('water');
+  const clientWater = await client.evaluate(() => ({ stamina: __cnd.game.me.stamina, exhausted: __cnd.game.me.exhausted }));
+  assert.equal(clientWater.stamina, 1);
+  assert.equal(clientWater.exhausted, false);
+  assert((await host.evaluate(() => __cnd.game.me.stamina)) < 0.95, 'Only the recipient receives the water refill');
+  await client.evaluate((id) => __cnd.game.request({ k: 'drop', id }), mapId);
+  await host.waitForTimeout(250);
+  assert.equal(await host.evaluate(() => __cnd.game.collectedDrops.size), 2);
+  assert.equal(await host.evaluate(() => __cnd.game.mapUntil), mapStates[0].until);
   assert.equal(errors.length, 0);
   await mkdir('raw/verification', { recursive: true });
   await writeFile(
@@ -96,6 +152,9 @@ try {
         players: a.players,
         identicalMap: true,
         clientAltarRequestSynced: true,
+        clientDropRequestsSynced: true,
+        teamMapReveal: true,
+        waterOnlyRecipient: true,
         rejectedIncompatibleMap: true,
         host: hc,
         client: cc,
@@ -105,7 +164,19 @@ try {
       2,
     ),
   );
-  console.log(JSON.stringify({ seed: a.seed, players: a.players, identicalMap: true, clientAltarRequestSynced: true, rejectedIncompatibleMap: true, errors }));
+  console.log(
+    JSON.stringify({
+      seed: a.seed,
+      players: a.players,
+      identicalMap: true,
+      clientAltarRequestSynced: true,
+      clientDropRequestsSynced: true,
+      teamMapReveal: true,
+      waterOnlyRecipient: true,
+      rejectedIncompatibleMap: true,
+      errors,
+    }),
+  );
 } catch (e) {
   console.log(
     'Failure states',

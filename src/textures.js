@@ -55,14 +55,6 @@ export function shutterTexture() {
       g.save();
       g.translate(0, y0);
       grime(g, w, vh, 40, 0.25);
-      if (Math.random() < 0.7) {
-        // Hand-painted phone number / "cho thuê" ads that cover Vietnamese shutters.
-        g.fillStyle = 'rgba(20,20,20,0.75)';
-        g.font = 'bold 22px Arial';
-        g.fillText(['CHO THUÊ', 'KHOAN CẮT BÊ TÔNG', 'THÔNG CỐNG', 'SANG NHƯỢNG'][i], 18, vh * 0.45);
-        g.font = '18px Arial';
-        g.fillText(`09${(Math.random() * 1e8).toFixed(0).padStart(8, '0')}`, 30, vh * 0.45 + 26);
-      }
       g.restore();
     });
   });
@@ -117,55 +109,19 @@ export function windowTexture() {
   });
 }
 
-export const SHOP_NAMES = [
-  ['MÌ QUẢNG', 'Bà Mua'],
-  ['BÚN CHẢ CÁ', '109'],
-  ['TẠP HÓA', 'Cô Ba'],
-  ['CÀ PHÊ', 'Muối'],
-  ['BÁNH XÈO', 'Bà Dưỡng'],
-  ['NHÀ NGHỈ', 'Hoa Hồng'],
-  ['SỬA XE', 'Honda - Yamaha'],
-  ['BÁNH MÌ', 'Phượng'],
-  ['HẢI SẢN', 'Bé Mặn'],
-  ['NƯỚC MÍA', 'Sầu Riêng'],
-  ['KARAOKE', 'Tình Yêu'],
-  ['NHÀ THUỐC', 'Long Châu'],
-  ['ỐC HÚT', 'Sông Hàn'],
-  ['GỎI CÁ', 'Nam Ô'],
-  ['PHOTOCOPY', 'In Ấn'],
-  ['CƠM GÀ', 'A Hải'],
-];
-
-// Shop signboards atlas: 4 columns × 4 rows, each 512×128.
-export function signTexture() {
-  const colors = [
-    ['#b81d1d', '#ffe36e'],
-    ['#1b4fa0', '#ffffff'],
-    ['#f2e6c4', '#b81d1d'],
-    ['#1f7a3a', '#fff6c9'],
-    ['#ffd400', '#c4161c'],
-    ['#ffffff', '#1b4fa0'],
-  ];
-  return canvas(2048, 512, (g) => {
-    SHOP_NAMES.forEach(([name, sub], i) => {
-      const ox = (i % 4) * 512;
-      const oy = ((i / 4) | 0) * 128;
-      const [bg, fg] = colors[(i * 5) % colors.length];
-      g.fillStyle = bg;
-      g.fillRect(ox, oy, 512, 128);
-      g.strokeStyle = fg;
-      g.lineWidth = 6;
-      g.strokeRect(ox + 8, oy + 8, 496, 112);
-      g.fillStyle = fg;
-      g.textAlign = 'center';
-      g.font = 'bold 56px Arial, sans-serif';
-      g.fillText(name, ox + 256, oy + 66);
-      g.font = 'italic 28px Arial, sans-serif';
-      g.fillText(sub, ox + 256, oy + 104);
-      g.save();
-      g.translate(ox, oy);
-      grime(g, 512, 128, 30, 0.3);
-      g.restore();
+// Names from existing OSM business points, attached to nearby building facades.
+export function signTexture(names, columns = 8) {
+  const rows = Math.max(1, Math.ceil(names.length / columns));
+  return canvas(columns * 256, rows * 64, (g) => {
+    names.forEach((name, i) => {
+      const x=(i%columns)*256,y=Math.floor(i/columns)*64;
+      const tones=[['#d9d4c4','#223943'],['#182d3c','#ddd9cd'],['#244a40','#e7debb']];
+      const [bg,fg]=tones[i%tones.length];
+      g.fillStyle=bg;g.fillRect(x,y,256,64);
+      g.strokeStyle=fg;g.lineWidth=2;g.strokeRect(x+4,y+4,248,56);
+      g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+      g.font=`bold ${name.length>27?19:24}px Arial`;
+      g.fillText(name,x+128,y+32,238);
     });
   });
 }

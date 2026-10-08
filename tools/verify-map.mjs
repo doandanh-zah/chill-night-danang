@@ -6,12 +6,13 @@ import { MonsterAI } from '../src/monsterAI.js';
 import { mulberry32 } from '../src/rng.js';
 import { createHash } from 'node:crypto';
 import { APEC_CENTER, APEC_SUPPORTS, MUSEUM_ROOMS, museumWorld } from '../src/landmark-data.js';
+import { BIKE_SIZE, footprintClear, navigationClear } from '../src/object-placement.js';
 
 const fingerprint = (L) =>
   createHash('sha256')
     .update(L.kind)
     .update(L.light)
-    .update(JSON.stringify({ f: L.fuses, h: L.hides, p: L.props, s: L.spawnCell }))
+    .update(JSON.stringify({ f: L.fuses, h: L.hides, p: L.props, d: L.drops, s: L.spawnCell }))
     .digest('hex');
 const river = CITY.waters.find((w) => w.id === 'relation/1891359');
 assert(river && river.points.length > 1000, 'Complete river relation is required');
@@ -35,6 +36,25 @@ for (const seed of [42, 20261008, 987654]) {
     assert.equal(L.kind[L.cellAt(p.x, p.z)], BUILDING, 'Museum rooms share visual/collision footprints');
   }
   const reachable = L.bfs(L.spawnCell);
+  assert(reachable[L.fuses[0].cell] * 4 <= 100, 'First altar is within a short walk of spawn');
+  const bikes = L.props.filter((p) => p.type === 'bike');
+  assert(bikes.length > 30 && bikes.length <= 120);
+  for (const p of bikes)
+    assert(
+      navigationClear(L, p.x, p.z, BIKE_SIZE.width, BIKE_SIZE.depth, p.rot),
+      'Complete scooter footprint avoids real walls/water',
+    );
+  assert(L.drops.length >= 15);
+  assert(
+    L.drops.some((d) => d.type === 'map' && L.cellDist(d.cell, L.spawnCell) < 6),
+    'Starter map is near spawn',
+  );
+  for (const d of L.drops) {
+    assert(reachable[d.cell] < 1e9 && footprintClear(d.x, d.z, 0.7, 0.7), 'Drop is reachable and outside real buildings');
+    const p = { x: d.x, z: d.z };
+    L.collide(p, 0.7);
+    assert(Math.hypot(p.x - d.x, p.z - d.z) < 0.01, 'Pickup approach is clear of props');
+  }
   assert(reachable[L.exit.cell] < 1e9, 'Exit reachable from spawn');
   for (const f of L.fuses) {
     assert(reachable[f.cell] < 1e9, 'Altar reachable');

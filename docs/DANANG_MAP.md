@@ -8,7 +8,8 @@ deploy. Không xem bản này là bản sao ảnh thực tế của toàn thành
 
 - 2.021 đoạn đường, 4.173 footprint công trình, 122 polygon công viên/đất xanh,
   198 địa danh và 2 footprint bến/cầu đi bộ từ OSM. Bổ sung 1.120 node
-  crossing/traffic_signals từ cùng bản gốc đã được cho phép tải, không tải thêm.
+  crossing/traffic_signals từ cùng bản gốc đã được cho phép tải, không tải thêm. Bản rút gọn hiện còn có 972 điểm kinh doanh có tên;
+  302 tên được gắn với mặt nhà gần nhất trong renderer.
 - Bbox khảo sát: 108.216–108.241°E, 16.044–16.077°N. Đường bao sông Hàn lấy thêm
   toàn bộ relation 1891359, gồm 7 đảo/lỗ polygon; không khép đường bờ bằng tọa độ đoán.
 - Tọa độ đổi sang mét: x hướng đông, z hướng nam. Tâm tham chiếu
@@ -82,8 +83,39 @@ Bờ kè/lan can theo đường bao sông; bến Tình Yêu có đèn trái tim 
 Phố có carriageway, vỉa hè, kerb, vạch đường và biển tên phố xoay theo tuyến đường.
 Thêm 136 vạch qua đường và 23 cột đèn tín hiệu trong khu vực chơi, dựa trên node
 OSM lọc theo đường xe chạy. Bề rộng/vị trí cột bên đường là suy luận; đây chưa
-phải mô phỏng điều khiển giao thông. Mặt tiền gần camera có mái hiên, ban công,
+phải mô phỏng điều khiển giao thông. Biển hiệu dùng tên kinh doanh trong extract OSM, không chọn ngẫu nhiên từ atlas
+16 biển cũ. Gắn với công trình gần nhất trong 14 m hoặc chứa điểm; đây là suy luận
+địa chỉ/mặt nhà, chưa phải ảnh biển hiệu hay danh sách cơ sở đang hoạt động. Mỗi
+nhà chỉ có một mặt tiền kinh doanh; nhà dân có cửa/cửa sổ thay vì biến mọi mặt
+thành cửa hàng. Bỏ quảng cáo khoan cắt bê tông/thông cống và số điện thoại lặp
+trong texture cửa cuốn. Mặt tiền gần camera có mái hiên, ban công,
 lan can và máy lạnh; sửa hướng normal để chi tiết nằm ngoài tường.
+
+### Xe máy, tìm bàn thờ và vật phẩm (cập nhật cùng ngày)
+
+- Xe tay ga mới có thân bo viền, yên, khoảng để chân, lốp và nan bánh, gương,
+  pô và đèn tắt. Đây là model procedural, chưa phải model đo theo một dòng xe.
+- Tối đa 120 xe. Đỗ song song mặt nhà; kiểm tra cả footprint 0,9 × 2,12 m với
+  polygon nhà OSM, bảo tàng, chân APEC và navigation trước khi đặt. Collider dùng
+  kích thước toàn xe. Không dùng mỗi tâm ô/radius 0,36 m như trước.
+- Vị trí bàn thờ/chỗ trốn cũng được kiểm tra toàn khối và lối tiếp cận với nhà thật.
+  Bàn thờ đầu tiên có đường đi khoảng 60 m từ spawn trong các seed đã thử.
+- HUD luôn chỉ tới bàn thờ chưa thắp gần nhất **theo đường đi**, hiện số thứ tự,
+  bờ sông, phố gần đó và khoảng cách theo lưới. M / nút Bản đồ bật/tắt minimap
+  bắc ở trên, vị trí người chơi và lộ trình vòng qua ô nhà/nước. Sau đủ nhang,
+  chỉ hướng tới lối thoát ở đầu Rồng. Không đánh dấu vị trí ma.
+- 17 vật phẩm seeded (12 nước, 5 bản đồ) trong các seed kiểm tra. Một bản đồ
+  cách spawn dưới 24 m. Icon chỉ hiện gần 18 m; nhặt bằng E/nút tương tác.
+- Nước dùng ngay, hồi đầy thể lực và hết trạng thái kiệt sức cho người nhặt.
+  Mảnh bản đồ đánh dấu cả 6 bàn thờ trên minimap cho cả nhóm trong 90 giây;
+  hết hạn vẫn giữ hướng tới mục tiêu gần nhất. Bàn thờ đã thắp chuyển màu.
+- Host kiểm tra người còn sống, không trốn, khoảng cách và LOS; chỉ tiêu thụ
+  vật phẩm một lần. Client gửi yêu cầu, host phát sự kiện và snapshot sửa lệch
+  trạng thái đồ đã nhặt/timer. Không có inventory, bán đồ hay respawn vật phẩm.
+- Cầu Sông Hàn: kiểm tra toàn scene khi solo và chơi lại đều có **một** group
+  cầu. Hai khung hai bên được nối giằng ngang; trụ xoay đặt tại giữa đoạn nhịp
+  trung tâm trong OSM, thay vì giữa toàn bộ đường cầu. Không tìm thấy hai bản sao
+  cầu trong scene kiểm tra; chưa có ảnh góc nhìn cụ thể từ chủ dự án để đối chiếu.
 
 ### Âm thanh
 
@@ -101,7 +133,7 @@ lan can và máy lạnh; sửa hướng normal để chi tiết nằm ngoài tư
 - Chỉ chọn objective/chỗ trốn trong component đi được từ cầu; 3 bàn thờ mỗi bờ.
 - Ghost chỉ chọn ô đi được. Giữ khoảng cách xuất hiện tối đa 180 m, roaming
   trong khu lân cận, tránh xuất hiện/đi lang thang cách người chơi nhiều kilometre.
-- Tủ, bàn, xe và cây dùng instancing; xe được giới hạn 320 chiếc.
+- Tủ, bàn, xe và cây dùng instancing; xe được giới hạn 120 chiếc.
 - Lightmap có cao độ nền trong kênh alpha. Chỉ cập nhật nguồn sáng và lân cận,
   15 Hz; texture nước vẫn cập nhật từng frame. Drain lights chọn đúng các ô có đèn.
 - Hủy World giải phóng geometry/material/texture do World tạo, giữ geometry
@@ -140,10 +172,11 @@ npm run preview -- --port 5181 --strictPort
 `tools/verify-map.mjs` kiểm tra 3 seed: determinism, 6 bàn thờ có đường đi,
 50 lối thoát chỗ trốn không kẹt, hai carriageway nối qua toàn bộ profile/ramp,
 ghost xuất hiện/roam trên đất đi được; mái APEC mở, chân đỡ/phòng bảo tàng
-chặn đúng collision. Route spawn→đầu rồng khoảng 632–652 m
+chặn đúng collision; xe/vật phẩm không xuyên footprint nhà,
+vật phẩm được sinh đồng nhất và có đường tiếp cận. Route spawn→đầu rồng khoảng 632–652 m
 trong các seed được kiểm tra; không coi đó là chiều dài model cầu.
 
-`tools/verify-browser.mjs` dùng Chromium/Playwright: tải title/solo, chụp 9 góc (gồm APEC, bảo tàng, tượng và mặt phố),
+`tools/verify-browser.mjs` dùng Chromium/Playwright: tải title/solo, chụp 11 góc (thêm xe và cận cầu Sông Hàn),
 chạy yêu cầu host thắp đủ 6 nhang → power → escape, ghi lỗi console và frame
 timing, rồi quay về menu và chơi ván mới để kiểm tra giải phóng/tạo lại World.
 `DANANG_QUALITY=low` dùng viewport touch 844×390. Đây là kiểm tra trình
@@ -152,7 +185,14 @@ chưa đo một ván đi bộ tự nhiên 10–20 phút.
 
 `tools/verify-multiplayer.mjs`: hai context độc lập kết nối PeerJS thật, so sánh
 map/objective, thao tác nhang từ client và nhận cùng trạng thái trên host/client.
-Cũng thử từ chối client có version map khác. Không bật mic/voice.
+Thử client nhặt nước/bản đồ, chỉ người nhặt nhận hồi stamina, cả nhóm nhận
+bản đồ và không thể nhặt lại để kéo dài timer. Cũng thử từ chối client có version
+map khác (`danang-3`). Không bật mic/voice.
+
+`tools/browser-gameplay-checks.js` đi khoảng 59 m tới bàn thờ đầu tiên bằng
+controller/collision thật (input mô phỏng), kiểm tra route gần nhất, một cầu
+Sông Hàn trong scene, nhặt đồ qua interaction thật, từ chối nhặt từ xa/nhặt lặp,
+hồi stamina và timer bản đồ hết hạn. Browser test còn bấm M/nút Map thật.
 
 `tools/browser-audio-checks.js` dùng OfflineAudioContext render graph thật: dải
 âm cao cũ không còn tone liên tục, mute âm nền ra silence, chase vẫn nghe được,
@@ -169,15 +209,15 @@ Chromium đã cài. Có thể đặt `DANANG_URL` để chọn server; `verify-b
 ở port 5181, hai script khác mặc định dev ở port 5179. Evidence local trong
 `raw/verification/` gồm PNG và JSON; không đưa vào bản deploy.
 
-Build đã tách database khỏi JavaScript: main bundle khoảng 995 KB / gzip 273 KB,
-so với bản trước 2,44 MB / gzip 541 KB. JSON khoảng 1,68 MB vẫn tải riêng trước
+Build đã tách database khỏi JavaScript: main bundle khoảng 1,01 MB / gzip 280 KB,
+so với bản trước 2,44 MB / gzip 541 KB. JSON khoảng 1,76 MB vẫn tải riêng trước
 boot; đây là giảm JavaScript phải parse, không phải giảm toàn bộ dung lượng tải.
 Chưa chia chunk theo khu phố hoặc chuyển tải dữ liệu ra sau title.
 
 Kết quả 2026-10-08: build + 3 seed map + high/low solo/replay + hai context PeerJS
 và bản preview production local. Frame timing high/low ở Chromium headless được
-ghi trong JSON (hai lượt cuối median 16,7 ms, khoảng 60 FPS; p95 high 18,2 ms,
-low 18,4 ms); không so sánh trực tiếp với con số 30 FPS của lượt trước vì không
+ghi trong JSON (median khoảng 16,7 ms, khoảng 60 FPS); không so sánh trực tiếp
+với con số 30 FPS của lượt trước vì không
 có benchmark cố định, cùng seed/camera/môi trường.
 
 ## Tái tạo dữ liệu và giấy phép

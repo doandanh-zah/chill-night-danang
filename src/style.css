@@ -657,3 +657,22 @@ select:focus {
   font: 10px Arial, sans-serif;
   text-decoration: none;
 }
+
+/* Route guidance stays clear of the reticle and touch movement controls. */
+#nav-guide { position:absolute;left:max(18px,env(safe-area-inset-left));top:108px;display:flex;gap:10px;align-items:center;max-width:340px;padding:8px 12px;background:#080f18d9;border-left:2px solid var(--accent);font-size:19px; }
+#nav-arrow { font:32px Arial;color:#f3d282;display:block; }
+#nav-target { color:var(--accent);font-weight:normal; }
+#nav-detail { color:#e2e8e8; }
+#nav-status { color:#a6b3bc; font-size:16px; }
+#btn-map { position:absolute;left:max(18px,env(safe-area-inset-left));top:60px;min-width:86px;min-height:44px;pointer-events:auto;background:#101a25de;border:1px solid var(--line);color:var(--fg);font:20px var(--font);cursor:pointer; }
+#btn-map:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+#route-panel { position:absolute;left:max(18px,env(safe-area-inset-left));top:207px;width:260px;padding:8px;background:#080f18ed;border:1px solid var(--line); }
+#route-map { display:block;width:100%;aspect-ratio:4/3; }
+#route-panel small { font-size:16px;display:block;margin-top:6px;color:#d0d7d8; }
+@media (pointer:coarse) {
+  #btn-map { left:calc(max(16px,env(safe-area-inset-left)) + 124px);top:55px; }
+  #nav-guide { top:106px;max-width:300px;font-size:17px;padding:5px 8px; }
+  #nav-status { font-size:15px; }
+  #route-panel { left:calc(50% - 100px);right:auto;top:174px;width:200px; }
+  #route-panel small { font-size:14px; }
+}

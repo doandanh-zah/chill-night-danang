@@ -1,4 +1,4 @@
-// Fetch the baked local database once; keep its 1.6 MB out of the JS parser.
+// Fetch the baked local database once; keep its 1.8 MB out of the JS parser.
 // Node verification reads the same file, without making a network request.
 async function loadMap() {
   if (typeof document === 'undefined') {
@@ -12,7 +12,7 @@ async function loadMap() {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Map HTTP ${response.status}`);
     const data = await response.json();
-    if (!data.roads?.length || !data.buildings?.length || !data.streetNodes) throw new Error('Invalid Da Nang database');
+    if (!data.roads?.length || !data.buildings?.length || !data.streetNodes || !data.places) throw new Error('Invalid Da Nang database');
     return data;
   } catch (error) {
     const boot = document.querySelector('#boot');

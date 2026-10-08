@@ -12,13 +12,19 @@ const page = await browser.newPage({
   hasTouch: low,
   isMobile: low,
 });
-await page.addInitScript((quality) => {
-  if (!localStorage.getItem('cnd.settings')) localStorage.setItem('cnd.settings', JSON.stringify({ quality }));
-}, low ? 'low' : 'high');
+await page.addInitScript(
+  (quality) => {
+    if (!localStorage.getItem('cnd.settings')) localStorage.setItem('cnd.settings', JSON.stringify({ quality }));
+  },
+  low ? 'low' : 'high',
+);
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => {
-  if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`);
+  if (m.type() === 'error') {
+    errors.push(`${m.text()} ${m.location().url}`);
+    console.error(m.text());
+  }
 });
 page.on('response', (r) => {
   if (r.status() >= 400) console.log('HTTP failure', r.status(), r.url());
@@ -34,7 +40,8 @@ try {
     slider.dispatchEvent(new Event('input', { bubbles: true }));
     return { saved: JSON.parse(localStorage.getItem('cnd.settings')), label: slider.parentElement.textContent.trim() };
   });
-  if (volume.saved.ambVol !== 0 || volume.saved.vol !== 0.8 || !volume.label) throw new Error('Independent ambience setting failed');
+  if (volume.saved.ambVol !== 0 || volume.saved.vol !== 0.8 || !volume.label)
+    throw new Error('Independent ambience setting failed');
   // Reload without overwriting saved settings to check persistence and migration
   // from the earlier settings object, which lacked ambVol.
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -74,9 +81,27 @@ try {
       lightTargets: g.world.lightTargets.length,
       streetDetails: g.world.streetDetailCounts,
       landmarks: g.world.landmarks.children.map((c) => c.name),
+      drops: L.drops.length,
+      bikes: L.props.filter((p) => p.type === 'bike').length,
     };
   });
   console.log('Loaded', JSON.stringify(info));
+  await page.evaluate(() => {
+    __cnd.input.enabled = true;
+    __cnd.game.navigation.open = false;
+  });
+  await page.keyboard.press('m');
+  await page.waitForFunction(() => __cnd.game.navigation.open);
+  await page.click('#btn-map');
+  await page.waitForFunction(() => !__cnd.game.navigation.open);
+  await page.evaluate(() => {
+    __cnd.input.enabled = false;
+  });
+  const gameplay = await page.evaluate(async () => {
+    const { verifyGameplay } = await import('/tools/browser-gameplay-checks.js');
+    return verifyGameplay(__cnd.game);
+  });
+  console.log('Gameplay', JSON.stringify(gameplay));
   const frameTimes = await page.evaluate(async () => {
     const times = [];
     let last = performance.now();
@@ -96,12 +121,14 @@ try {
     ['river-overview', [790, 220, 1050], [790, 16, 540]],
     ['dragon-deck', null, null],
     ['han-bridge', [800, 38, 510], [777, 15, -635]],
+    ['han-bridge-close', [800, 22, -485], [744, 18, -630]],
     ['tran-thi-ly', [840, 55, 620], [1084, 60, 1800]],
     ['west-street', [346, 1.7, 658], [476, 10, 600]],
     ['apec', [358, 1.7, 968], [359, 7, 933]],
     ['cham-museum', [387, 1.7, 714], [364, 4, 676]],
     ['carp-pier', [1072, 1.7, 405], [1063.8, 4, 396.8]],
     ['riverside-frontage', [1085, 1.7, 340], [1160, 7, 340]],
+    ['scooter', null, null],
   ]) {
     await page.evaluate(
       ({ name, position, target }) => {
@@ -112,6 +139,11 @@ try {
           position = [p.x, f.heightAt(p.x, p.z) + 1.7, p.z];
           const q = f.world(120, 0);
           target = [q.x, 27, q.z];
+        } else if (name === 'scooter') {
+          const p = g.level.props.find((p) => p.type === 'bike' && p.color === 0) || g.level.props.find((p) => p.type === 'bike');
+          const y = g.level.heightAt(p.x, p.z);
+          position = [p.x - Math.cos(p.rot) * 2.5, y + 1.2, p.z + Math.sin(p.rot) * 2.5];
+          target = [p.x, y + 0.78, p.z];
         }
         g.camera.position.set(...position);
         g.camera.lookAt(...target);
@@ -157,10 +189,18 @@ try {
   const replay = await page.evaluate(() => ({ started: __cnd.game.started, altars: __cnd.game.level.fuses.length }));
   if (!replay.started || replay.altars !== 6) throw new Error('Replay after disposing the previous World failed');
   console.log('Replay after World disposal', JSON.stringify(replay));
+  const replayHan = await page.evaluate(() => {
+    let n = 0;
+    __cnd.game.scene.traverse((o) => {
+      if (o.name === 'Cầu Sông Hàn') n++;
+    });
+    return n;
+  });
+  if (replayHan !== 1) throw new Error('Han Bridge duplicates after starting another round');
   console.log('Errors', JSON.stringify(errors));
   await writeFile(
     `raw/verification/${low ? 'low-' : ''}browser-report.json`,
-    JSON.stringify({ info, frameTimes, audio, volume, solo, replay, errors }, null, 2),
+    JSON.stringify({ info, frameTimes, audio, gameplay, volume, solo, replay, errors }, null, 2),
   );
   if (errors.length) throw new Error('Browser console errors');
 } finally {

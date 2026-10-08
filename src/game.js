@@ -8,6 +8,8 @@ import { LocalPlayer } from './player.js';
 import { mulberry32 } from './rng.js';
 import { t } from './i18n.js';
 import { isTouch } from './input.js';
+import { NavigationHud } from './navigation.js';
+import { MAP_REVEAL_SECONDS } from './drops.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -28,6 +30,8 @@ export class Game {
     this.started = false;
     this.over = false;
     this.fuses = new Set();
+    this.collectedDrops = new Set();
+    this.mapUntil = 0;
     this.power = false;
     this.occupied = new Map(); // spotId -> playerId (host)
     this.netT = 0;
@@ -113,6 +117,7 @@ export class Game {
     this.wasBurning = false;
 
     this.buildHud();
+    this.navigation = new NavigationHud(this.level);
   }
 
   bestSpawnYaw() {
@@ -229,7 +234,15 @@ export class Game {
   handleRequest(from, req) {
     const p = this.players.get(from);
     if (!p || !p.alive || p.escaped || this.over) return;
-    if (req.k === 'fuse') {
+    if (req.k === 'drop') {
+      const d=this.level.drops[req.id];
+      if(!d||this.collectedDrops.has(d.id)||p.hidden!==null)return;
+      // Remote x/z are interpolated for visuals; validate the latest reported
+      // position so a moving client can pick up items without waiting for that lerp.
+      const x=from===this.myId?p.x:p.tx,z=from===this.myId?p.z:p.tz;
+      if(Math.hypot(d.x-x,d.z-z)>PLAYER.interactRange+0.6||!this.level.los(x,z,d.x,d.z))return;
+      this.hostEvent({k:'drop',id:d.id,by:from,until:this.elapsed+MAP_REVEAL_SECONDS});
+    } else if (req.k === 'fuse') {
       const f = this.level.fuses[req.id];
       if (!f || this.fuses.has(f.id)) return;
       if (Math.hypot(f.x - p.x, f.z - p.z) > PLAYER.interactRange + 1.5) return;
@@ -258,6 +271,19 @@ export class Game {
   handleEvent(ev) {
     const p = this.players.get(ev.id);
     switch (ev.k) {
+      case 'drop': {
+        const d=this.level.drops[ev.id];
+        if(!d||this.collectedDrops.has(ev.id))return;
+        this.collectedDrops.add(ev.id);
+        this.world.drops.get(ev.id).visible=false;
+        if(d.type==='map')this.mapUntil=Math.max(this.mapUntil,ev.until);
+        if(ev.by===this.myId){
+          if(d.type==='water'){this.me.stamina=1;this.me.exhausted=false;}
+          this.audio.play('pickup',{vol:0.4});
+        }
+        this.showFeed(t(d.type==='map'?'gotMap':'gotWater',{n:this.players.get(ev.by)?.name||''}));
+        break;
+      }
       case 'fuse': {
         if (this.fuses.has(ev.id)) return;
         this.fuses.add(ev.id);
@@ -408,11 +434,15 @@ export class Game {
       const local = p.id === this.myId;
       ps.push([p.id, +(local ? p.x : p.tx).toFixed(2), +(local ? p.z : p.tz).toFixed(2), +(local ? p.yaw : p.tyaw).toFixed(2), +p.pitch.toFixed(2), p.flags, p.hidden ?? -1, p.alive ? 1 : 0, p.escaped ? 1 : 0, p.talk ? 1 : 0]);
     }
-    return { t: 'snap', e: +this.elapsed.toFixed(2), m: this.ai.active ? this.ai.snapshot() : null, p: ps };
+    return { t: 'snap', e: +this.elapsed.toFixed(2), m: this.ai.active ? this.ai.snapshot() : null, p: ps, drops:[...this.collectedDrops], mapUntil:this.mapUntil };
   }
 
   applySnap(s) {
     this.elapsed = s.e;
+    for(const id of s.drops||[])if(!this.collectedDrops.has(id)){
+      this.collectedDrops.add(id);const mesh=this.world.drops.get(id);if(mesh)mesh.visible=false;
+    }
+    this.mapUntil=Math.max(this.mapUntil,s.mapUntil||0);
     if (s.m) {
       if (this.mon.s === 'dormant') {
         this.mon.x = s.m.x;
@@ -451,6 +481,7 @@ export class Game {
     else if (!this.isHost) this.elapsed += dt;
     const me = this.local;
     const alive = me.alive && !me.escaped;
+    if(actions.map)this.navigation.open=!this.navigation.open;
 
     // Local input
     const [lx, ly] = this.input.takeLook();
@@ -557,6 +588,7 @@ export class Game {
     const target = this.interactTarget;
     if (!target) return;
     if (target.kind === 'fuse') this.request({ k: 'fuse', id: target.id });
+    else if (target.kind === 'drop') this.request({ k: 'drop', id: target.id });
     else if (target.kind === 'hide') this.request({ k: 'hide', spot: target.id });
     else if (target.kind === 'unhide') this.request({ k: 'unhide' });
     else if (target.kind === 'exit') this.request({ k: 'escape' });
@@ -583,6 +615,7 @@ export class Game {
       }
     };
     for (const f of this.level.fuses) if (!this.fuses.has(f.id)) consider('fuse', f.id, f.x, f.z, PLAYER.interactRange + 0.3);
+    for(const d of this.level.drops)if(!this.collectedDrops.has(d.id))consider('drop',d.id,d.x,d.z,PLAYER.interactRange+0.3);
     for (const s of this.level.hides) if (!this.occupied.has(s.id)) consider('hide', s.id, s.x, s.z, PLAYER.interactRange + 0.4);
     const e = this.level.exit;
     consider(this.power ? 'exit' : 'locked', 0, e.x, e.z, 2.6);
@@ -872,6 +905,7 @@ export class Game {
   }
 
   updateHud() {
+    this.navigation.update(this);
     const me = this.local;
     const alive = me.alive && !me.escaped;
     const sec = Math.floor(this.elapsed);
@@ -885,7 +919,9 @@ export class Game {
       let label = '';
       if (it) {
         label =
-          it.kind === 'fuse'
+          it.kind === 'drop'
+            ? t(this.level.drops[it.id].type==='map'?'pickMap':'pickWater')
+            : it.kind === 'fuse'
             ? t('pickFuse')
             : it.kind === 'hide'
               ? this.level.hides[it.id].type === 'locker'

@@ -2,7 +2,7 @@ import data from './map-data.js';
 import { BRIDGE_MODEL } from './config.js';
 
 export const CITY = data;
-export const MAP_VERSION = `danang-2-${data.sourceSha256.slice(0, 16)}`;
+export const MAP_VERSION = `danang-3-${data.sourceSha256.slice(0, 16)}`;
 export const project = (lat, lon) => {
   const r = (6378137 * Math.PI) / 180,
     o = data.origin;
