@@ -1,6 +1,6 @@
 const STRINGS = {
   vi: {
-    tagline: 'Bạn đã noclip khỏi thực tại.',
+    tagline: '2 giờ sáng. Cả khu cúp điện. Chỉ còn Cầu Rồng sáng đèn.',
     name: 'Tên của bạn',
     solo: 'Chơi một mình',
     host: 'Tạo phòng',
@@ -38,19 +38,19 @@ const STRINGS = {
     hostLost: 'Mất kết nối với chủ phòng.',
     you: 'bạn',
     hostTag: 'chủ phòng',
-    fuses: 'Cầu chì',
-    find: 'Tìm 6 cầu chì để mở cửa EXIT',
+    fuses: 'Nhang',
+    find: 'Thắp nhang ở 6 bàn thờ để giải oan',
     graceLeft: 'Yên tĩnh… còn {s}s',
-    awake: 'Có thứ gì đó đã thức dậy.',
-    pickFuse: 'Nhặt cầu chì',
-    hideLocker: 'Trốn vào tủ',
+    awake: 'Có tiếng ai khóc bên sông…',
+    pickFuse: 'Thắp nhang',
+    hideLocker: 'Trốn vào tủ gỗ',
     hideDesk: 'Chui xuống gầm bàn',
     leaveHide: 'Ra ngoài',
-    escape: 'Thoát qua EXIT',
-    exitLocked: 'Cửa bị khoá — chưa có điện',
-    gotFuse: '{n} nhặt được cầu chì ({c}/6)',
-    power: 'Cửa EXIT đã có điện! Lần theo tiếng chuông…',
-    hunt: 'Nó biết bạn ở đâu. CHẠY.',
+    escape: 'Chạy tới đầu Rồng',
+    exitLocked: 'Rồng chưa thức — hãy thắp đủ nhang',
+    gotFuse: '{n} đã thắp nhang ({c}/6)',
+    power: 'Rồng phun lửa! Chạy về đầu Rồng ở bờ Đông…',
+    hunt: 'Cô ấy nổi giận. CHẠY.',
     caught: '{n} đã bị bắt.',
     escaped: '{n} đã thoát!',
     left: '{n} đã rời phòng.',
@@ -61,8 +61,8 @@ const STRINGS = {
     holdBreath: 'Giữ [SPACE] để nín thở',
     holdBreathTouch: 'Giữ nút NÍN THỞ',
     breath: 'Hơi thở',
-    win: 'THOÁT KHỎI LEVEL 0',
-    lose: 'KHÔNG AI THOÁT ĐƯỢC',
+    win: 'VƯỢT QUA ĐÊM ĐÀ NẴNG',
+    lose: 'KHÔNG AI THẤY BÌNH MINH',
     time: 'Thời gian',
     survivors: 'Thoát được',
     again: 'Về sảnh',
@@ -72,7 +72,7 @@ const STRINGS = {
     clickToPlay: 'Click để chơi',
     rotate: 'Xoay ngang điện thoại để chơi',
     howtoText:
-      '<b>Mục tiêu:</b> tìm 6 cầu chì phát sáng, rồi thoát qua cửa EXIT.<br><b>Quái vật:</b> nó nhìn và nghe. Chạy thì ồn, ngồi xổm thì im. Đèn pin giúp bạn thấy — và giúp nó thấy bạn.<br><b>Trốn:</b> chui vào tủ hoặc gầm bàn khi nó KHÔNG nhìn thấy. Khi nó lại gần, nín thở.<br><b>PC:</b> WASD di chuyển · Chuột nhìn · Shift chạy · C ngồi · F đèn pin · E tương tác · Space nín thở · V tắt/bật mic · Esc menu<br><b>Điện thoại:</b> joystick trái · vuốt phải để nhìn · đẩy joystick hết cỡ để chạy',
+      '<b>Mục tiêu:</b> tìm 6 bàn thờ (nghe tiếng chuông nhỏ) quanh Cầu Rồng và thắp nhang. Đủ 6 nén, Rồng phun lửa — chạy tới đầu Rồng ở bờ Đông để thoát.<br><b>Ma nữ:</b> cô ấy nhìn và nghe. Chạy thì ồn, ngồi xổm thì im. Đèn pin giúp bạn thấy — và giúp cô ấy thấy bạn. Bên kia sông vẫn nhìn thấy nhau.<br><b>Trốn:</b> chui vào tủ gỗ hoặc gầm bàn quán nhậu khi cô ấy KHÔNG nhìn thấy. Khi cô ấy lại gần, nín thở.<br><b>PC:</b> WASD di chuyển · Chuột nhìn · Shift chạy · C ngồi · F đèn pin · E tương tác · Space nín thở · V tắt/bật mic · Esc menu<br><b>Điện thoại:</b> joystick trái · vuốt phải để nhìn · đẩy joystick hết cỡ để chạy',
     b_interact: 'E',
     b_crouch: 'NGỒI',
     b_flash: 'ĐÈN',
@@ -81,7 +81,7 @@ const STRINGS = {
     b_mic: 'MIC',
   },
   en: {
-    tagline: 'You noclipped out of reality.',
+    tagline: '2 a.m. The whole district is blacked out. Only the Dragon Bridge still glows.',
     name: 'Your name',
     solo: 'Play solo',
     host: 'Create room',
@@ -119,19 +119,19 @@ const STRINGS = {
     hostLost: 'Lost connection to the host.',
     you: 'you',
     hostTag: 'host',
-    fuses: 'Fuses',
-    find: 'Find 6 fuses to power the EXIT',
+    fuses: 'Incense',
+    find: 'Light incense at 6 altars to put her to rest',
     graceLeft: 'Quiet… {s}s left',
-    awake: 'Something has woken up.',
-    pickFuse: 'Take fuse',
-    hideLocker: 'Hide in locker',
-    hideDesk: 'Hide under desk',
+    awake: 'Someone is crying by the river…',
+    pickFuse: 'Light incense',
+    hideLocker: 'Hide in the wardrobe',
+    hideDesk: 'Hide under the table',
     leaveHide: 'Get out',
-    escape: 'Escape through EXIT',
-    exitLocked: 'Locked — no power',
-    gotFuse: '{n} found a fuse ({c}/6)',
-    power: 'EXIT is powered! Follow the bell…',
-    hunt: 'It knows where you are. RUN.',
+    escape: 'Run to the Dragon\'s head',
+    exitLocked: 'The Dragon sleeps — light all the incense',
+    gotFuse: '{n} lit incense ({c}/6)',
+    power: 'The Dragon breathes fire! Run to its head on the east bank…',
+    hunt: 'She is furious. RUN.',
     caught: '{n} was caught.',
     escaped: '{n} escaped!',
     left: '{n} left the room.',
@@ -142,8 +142,8 @@ const STRINGS = {
     holdBreath: 'Hold [SPACE] to hold your breath',
     holdBreathTouch: 'Hold the BREATH button',
     breath: 'Breath',
-    win: 'ESCAPED LEVEL 0',
-    lose: 'NOBODY GOT OUT',
+    win: 'YOU SURVIVED THE DA NANG NIGHT',
+    lose: 'NOBODY SAW THE SUNRISE',
     time: 'Time',
     survivors: 'Escaped',
     again: 'Back to lobby',
@@ -153,7 +153,7 @@ const STRINGS = {
     clickToPlay: 'Click to play',
     rotate: 'Rotate your phone to landscape',
     howtoText:
-      '<b>Goal:</b> find 6 glowing fuses, then escape through the EXIT door.<br><b>The entity:</b> it sees and hears. Sprinting is loud, crouching is silent. Your flashlight helps you see — and helps it see you.<br><b>Hide:</b> get into a locker or under a desk while it is NOT watching. When it comes close, hold your breath.<br><b>PC:</b> WASD move · Mouse look · Shift sprint · C crouch · F flashlight · E interact · Space hold breath · V mute · Esc menu<br><b>Phone:</b> left joystick · drag right side to look · push the stick fully to sprint',
+      '<b>Goal:</b> find 6 altars around the Dragon Bridge (listen for a small bell) and light incense. With all 6 lit the Dragon breathes fire — run to its head on the east bank to escape.<br><b>The ghost:</b> she sees and hears. Sprinting is loud, crouching is silent. Your flashlight helps you see — and helps her see you. You can see each other across the river.<br><b>Hide:</b> get into a wardrobe or under a street-food table while she is NOT watching. When she comes close, hold your breath.<br><b>PC:</b> WASD move · Mouse look · Shift sprint · C crouch · F flashlight · E interact · Space hold breath · V mute · Esc menu<br><b>Phone:</b> left joystick · drag right side to look · push the stick fully to sprint',
     b_interact: 'E',
     b_crouch: 'CROUCH',
     b_flash: 'LIGHT',
@@ -165,7 +165,7 @@ const STRINGS = {
 
 let lang = 'vi';
 try {
-  lang = localStorage.getItem('noclip.lang') || (navigator.language?.startsWith('vi') ? 'vi' : 'en');
+  lang = localStorage.getItem('cnd.lang') || (navigator.language?.startsWith('vi') ? 'vi' : 'en');
 } catch {}
 
 export function getLang() {
@@ -175,7 +175,7 @@ export function getLang() {
 export function setLang(l) {
   lang = l;
   try {
-    localStorage.setItem('noclip.lang', l);
+    localStorage.setItem('cnd.lang', l);
   } catch {}
   applyI18n();
 }

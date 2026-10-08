@@ -11,18 +11,18 @@ import { Voice } from './voice.js';
 import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
 import { t, applyI18n, getLang, setLang } from './i18n.js';
-import { PLAYER_COLORS, MAX_PLAYERS } from './config.js';
+import { PLAYER_COLORS, MAX_PLAYERS, CELL } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 
 // ---------- settings ----------
 const settings = { sens: 1, vol: 0.8, quality: isTouch ? 'low' : 'high', name: '' };
 try {
-  Object.assign(settings, JSON.parse(localStorage.getItem('noclip.settings') || '{}'));
+  Object.assign(settings, JSON.parse(localStorage.getItem('cnd.settings') || '{}'));
 } catch {}
 const saveSettings = () => {
   try {
-    localStorage.setItem('noclip.settings', JSON.stringify(settings));
+    localStorage.setItem('cnd.settings', JSON.stringify(settings));
   } catch {}
 };
 
@@ -30,12 +30,12 @@ const saveSettings = () => {
 const canvas = $('game');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.15;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x14100a);
-scene.fog = new THREE.FogExp2(0x1a150b, 0.042);
-scene.add(new THREE.AmbientLight(0xfff0d0, 0.05));
-const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 120);
+scene.background = new THREE.Color(0x070a12);
+scene.fog = new THREE.FogExp2(0x0a0e18, 0.024);
+scene.add(new THREE.AmbientLight(0x8090b0, 0.08));
+const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 900);
 scene.add(camera);
 
 let post = null;
@@ -97,22 +97,19 @@ async function boot() {
     audio.load((v) => ((p[2] = v), upd())),
   ]);
   assets = { tex, human };
-  console.info('[noclip] animations:', human.clipNames.join(', '));
+  console.info('[cnd] animations:', human.clipNames.join(', '));
   startAttract();
   $('name').value = settings.name || '';
   show('title');
 }
 
-// Menu background: slow drift through a fresh Level 0, with something standing far away.
+// Menu background: a slow walk from the alleys toward the Dragon Bridge, with her standing ahead.
 function startAttract() {
   stopAttract();
   const level = generateLevel(randomSeed());
   const world = new World(scene, level, assets.tex, settings.quality);
   const start = level.spawnCell;
-  const dist = level.bfs(start);
-  let far = start;
-  for (let c = 0; c < dist.length; c++) if (dist[c] < 1e8 && dist[c] > dist[far]) far = c;
-  const path = level.path(start, far) || [start];
+  const path = level.path(start, level.exit.cell) || [start];
   const pts = path.map((c) => level.center(c));
   const monster = new MonsterView(assets.human);
   monster.play('idle', 0, 0.5);
@@ -137,12 +134,12 @@ function updateAttract(dt) {
   a.t += dt;
   a.s += dt * 1.1;
   // Walk along the path, cell to cell.
-  const seg = Math.floor(a.s / 3.6);
+  const seg = Math.floor(a.s / CELL);
   if (seg >= a.pts.length - 2) {
     startAttract();
     return;
   }
-  const f = (a.s % 3.6) / 3.6;
+  const f = (a.s % CELL) / CELL;
   const [x0, z0] = a.pts[seg];
   const [x1, z1] = a.pts[seg + 1];
   const [x2, z2] = a.pts[Math.min(seg + 2, a.pts.length - 1)];
@@ -535,7 +532,7 @@ function leaveAll(msg) {
 }
 
 // Dev-only handle for automated testing in the browser console.
-if (import.meta.env.DEV) window.__noclip = { get game() { return game; }, input, audio };
+if (import.meta.env.DEV) window.__cnd = { get game() { return game; }, input, audio, renderNow: () => step(true) };
 
 // ---------- loop ----------
 // rAF drives rendering. When the tab is hidden, browsers stop rAF, which would freeze

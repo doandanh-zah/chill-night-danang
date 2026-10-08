@@ -1,11 +1,11 @@
 :root {
-  --bg: #0d0b06;
-  --fg: #efe3b8;
-  --dim: #a8996c;
-  --accent: #e8c547;
+  --bg: #070a12;
+  --fg: #f0e9dc;
+  --dim: #9aa3b8;
+  --accent: #f2b33d;
   --danger: #e0473a;
-  --panel: rgba(18, 15, 8, 0.86);
-  --line: rgba(232, 197, 71, 0.35);
+  --panel: rgba(8, 11, 20, 0.88);
+  --line: rgba(242, 179, 61, 0.35);
   --font: 'VT323', ui-monospace, monospace;
 }
 
@@ -64,10 +64,10 @@ canvas#game {
   z-index: 40;
 }
 #title {
-  background: radial-gradient(ellipse at center, rgba(13, 11, 6, 0.15) 0%, rgba(13, 11, 6, 0.75) 70%, rgba(13, 11, 6, 0.95) 100%);
+  background: radial-gradient(ellipse at center, rgba(7, 10, 18, 0.1) 0%, rgba(7, 10, 18, 0.7) 70%, rgba(7, 10, 18, 0.95) 100%);
 }
 .panel-screen {
-  background: rgba(8, 7, 3, 0.6);
+  background: rgba(4, 6, 12, 0.6);
   backdrop-filter: blur(2px);
 }
 
@@ -81,11 +81,11 @@ canvas#game {
 }
 
 .logo {
-  font-size: clamp(64px, 16vw, 128px);
+  font-size: clamp(52px, 12vw, 108px);
   line-height: 0.9;
   letter-spacing: 0.08em;
   color: var(--fg);
-  text-shadow: 3px 0 rgba(255, 40, 40, 0.55), -3px 0 rgba(40, 200, 255, 0.45), 0 0 24px rgba(232, 197, 71, 0.35);
+  text-shadow: 3px 0 rgba(255, 40, 40, 0.55), -3px 0 rgba(40, 200, 255, 0.45), 0 0 28px rgba(242, 179, 61, 0.45);
   animation: jitter 3.2s infinite steps(1);
   position: relative;
 }
@@ -321,16 +321,31 @@ select:focus {
   display: flex;
   gap: 8px;
 }
+/* Incense sticks: dark until lit, then a glowing ember tip. */
 #fuses i {
-  width: 16px;
-  height: 26px;
-  border: 1px solid rgba(255, 170, 80, 0.6);
+  width: 4px;
+  height: 28px;
+  background: rgba(155, 59, 42, 0.45);
   display: block;
-  transform: skewX(-8deg);
+  position: relative;
+  margin: 0 4px;
+}
+#fuses i::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(80, 40, 30, 0.6);
 }
 #fuses i.on {
-  background: #ff9a3c;
-  box-shadow: 0 0 10px #ff9a3c;
+  background: #9b3b2a;
+}
+#fuses i.on::before {
+  background: #ff8a2a;
+  box-shadow: 0 0 10px 3px #ff6a1a;
 }
 #objective {
   position: absolute;

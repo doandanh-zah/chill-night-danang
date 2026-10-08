@@ -1,182 +1,194 @@
-import { CELL, WALL_T, DOOR_W, GRID, FUSE_COUNT } from './config.js';
+import { CELL, MAP, FUSE_COUNT } from './config.js';
 import { mulberry32 } from './rng.js';
 
-// Edge types
-export const OPEN = 0;
-export const WALL = 1;
-export const DOOR = 2;
-export const EXIT = 3;
+// Cell kinds
+export const BUILDING = 0;
+export const STREET = 1;
+export const ALLEY = 2;
+export const PROMENADE = 3;
+export const WATER = 4;
+export const BRIDGE = 5;
+export const PIER = 6;
 
-// Light states
+// Light states (per cell emitter)
 export const LIGHT_OFF = 0;
 export const LIGHT_ON = 1;
 export const LIGHT_FLICKER = 2;
 
-const LOCKER = { w: 0.62, d: 0.5, h: 1.95 };
-const DESK = { w: 1.5, d: 0.78, h: 0.76 };
+const LOCKER = { w: 0.9, d: 0.55, h: 1.9 }; // wooden wardrobe (tủ gỗ)
+const DESK = { w: 1.2, d: 0.7, h: 0.72 }; // stainless street-food table (bàn inox)
 export const PROPS = { LOCKER, DESK };
 
+const OPEN_KINDS = new Set([STREET, ALLEY, PROMENADE, BRIDGE, PIER]);
+
+// Area around the Dragon Bridge (Cầu Rồng), Da Nang, at 2 a.m. during a power cut.
+// Stylized, not to scale: west bank (Bạch Đằng) and east bank (Trần Hưng Đạo / An Hải)
+// city blocks with alleys, the Han river between them, the bridge across the middle.
 export function generateLevel(seed) {
   const rng = mulberry32(seed);
-  const W = GRID;
-  const H = GRID;
+  const { W, H, riverX0, riverX1, bridgeZ0, bridgeZ1 } = MAP;
   const L = new Level(W, H, seed);
-  const { h, v } = L;
+  const K = L.kind;
+  const set = (x, z, k) => (K[z * W + x] = k);
+  const get = (x, z) => K[z * W + x];
 
-  // 1. Perfect maze by randomized DFS, so everything is reachable.
-  const visited = new Uint8Array(W * H);
-  const stack = [rng.int(W * H)];
-  visited[stack[0]] = 1;
-  while (stack.length) {
-    const c = stack[stack.length - 1];
-    const x = c % W;
-    const y = (c / W) | 0;
-    const opts = [];
-    if (y > 0 && !visited[c - W]) opts.push([c - W, 'h', L.hIdx(x, y)]);
-    if (y < H - 1 && !visited[c + W]) opts.push([c + W, 'h', L.hIdx(x, y + 1)]);
-    if (x > 0 && !visited[c - 1]) opts.push([c - 1, 'v', L.vIdx(x, y)]);
-    if (x < W - 1 && !visited[c + 1]) opts.push([c + 1, 'v', L.vIdx(x + 1, y)]);
-    if (!opts.length) {
-      stack.pop();
-      continue;
+  const westCity = [1, riverX0 - 3]; // x range of west city blocks
+  const eastCity = [riverX1 + 3, W - 2];
+  K.fill(BUILDING);
+  for (let z = 0; z < H; z++) {
+    for (let x = riverX0; x <= riverX1; x++) set(x, z, WATER);
+    if (z === 0 || z === H - 1) continue;
+    set(riverX0 - 1, z, PROMENADE); // riverside walk, west
+    set(riverX0 - 2, z, STREET); // Bạch Đằng
+    set(riverX1 + 1, z, PROMENADE); // riverside walk, east
+    set(riverX1 + 2, z, STREET); // Trần Hưng Đạo
+  }
+  // Bridge and its avenue across both banks.
+  for (let z = bridgeZ0; z <= bridgeZ1; z++)
+    for (let x = 1; x < W - 1; x++) set(x, z, x >= riverX0 && x <= riverX1 ? BRIDGE : STREET);
+
+  // Cross streets at slightly random rows/columns.
+  const rowA = 3 + rng.int(3);
+  const rowB = H - 4 - rng.int(3);
+  const colW = 4 + rng.int(3);
+  const colE = W - 5 - rng.int(3);
+  for (const [x0, x1] of [westCity, eastCity])
+    for (let x = x0; x <= x1; x++) {
+      set(x, rowA, STREET);
+      set(x, rowB, STREET);
     }
-    const [n, axis, e] = rng.pick(opts);
-    (axis === 'h' ? h : v)[e] = OPEN;
-    visited[n] = 1;
-    stack.push(n);
+  for (let z = 1; z < H - 1; z++) {
+    set(colW, z, STREET);
+    set(colE, z, STREET);
   }
 
-  // 2. Open the maze up into the irregular office layout of Level 0.
-  for (let y = 1; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const i = L.hIdx(x, y);
-      if (h[i] !== WALL) continue;
-      const r = rng();
-      h[i] = r < 0.36 ? OPEN : r < 0.58 ? DOOR : WALL;
-    }
-  for (let y = 0; y < H; y++)
-    for (let x = 1; x < W; x++) {
-      const i = L.vIdx(x, y);
-      if (v[i] !== WALL) continue;
-      const r = rng();
-      v[i] = r < 0.36 ? OPEN : r < 0.58 ? DOOR : WALL;
-    }
-
-  // 3. A few large pillared halls.
-  for (let k = 0; k < 6; k++) {
-    const rw = 3 + rng.int(4);
-    const rh = 3 + rng.int(4);
-    const rx = rng.int(W - rw);
-    const ry = rng.int(H - rh);
-    for (let y = ry; y < ry + rh; y++)
-      for (let x = rx; x < rx + rw; x++) {
-        if (x > rx) v[L.vIdx(x, y)] = OPEN;
-        if (y > ry) h[L.hIdx(x, y)] = OPEN;
+  // Alleys (hẻm): random walks carved into blocks from their edges, avoiding 2×2 open
+  // squares so they stay narrow and maze-like.
+  const isOpen = (x, z) => x >= 0 && z >= 0 && x < W && z < H && OPEN_KINDS.has(get(x, z));
+  const wouldSquare = (x, z) => {
+    for (const [dx, dz] of [[0, 0], [-1, 0], [0, -1], [-1, -1]]) {
+      let n = 0;
+      for (const [ax, az] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const px = x + dx + ax;
+        const pz = z + dz + az;
+        if ((px === x && pz === z) || isOpen(px, pz)) n++;
       }
-    for (let y = ry + 1; y < ry + rh; y++)
-      for (let x = rx + 1; x < rx + rw; x++) if (rng() < 0.55) L.pillars.push({ x: x * CELL, z: y * CELL, s: 0.5 });
+      if (n === 4) return true;
+    }
+    return false;
+  };
+  const inCity = (x, z) => z >= 1 && z <= H - 2 && ((x >= westCity[0] && x <= westCity[1]) || (x >= eastCity[0] && x <= eastCity[1]));
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  for (let attempt = 0; attempt < 700; attempt++) {
+    // Start from a building cell that touches an open cell.
+    const x = 1 + rng.int(W - 2);
+    const z = 1 + rng.int(H - 2);
+    if (!inCity(x, z) || get(x, z) !== BUILDING) continue;
+    const touch = dirs.filter(([dx, dz]) => isOpen(x + dx, z + dz));
+    if (!touch.length) continue;
+    let [dx, dz] = rng.pick(touch).map((v) => -v);
+    let cx = x;
+    let cz = z;
+    const len = 2 + rng.int(7);
+    for (let s = 0; s < len; s++) {
+      if (!inCity(cx, cz) || get(cx, cz) !== BUILDING || wouldSquare(cx, cz)) break;
+      set(cx, cz, ALLEY);
+      if (rng() < 0.3) [dx, dz] = rng() < 0.5 ? [dz, dx] : [-dz, -dx];
+      cx += dx;
+      cz += dz;
+    }
   }
 
-  // 4. Spawn near the middle; exit on the far boundary.
-  const mid = (W / 2) | 0;
-  const spawnCell = L.cell(mid - 3 + rng.int(7), mid - 3 + rng.int(7));
-  L.spawnCell = spawnCell;
-  const dist = L.bfs(spawnCell);
-  const boundary = [];
+  // Cầu Tình Yêu: a short pier off the east promenade, south of the bridge.
+  const pierZ = bridgeZ1 + 4 + rng.int(3);
+  for (let x = riverX1 - 2; x <= riverX1; x++) set(x, pierZ, PIER);
+  L.pier = { z: pierZ, x0: riverX1 - 2, x1: riverX1 };
+
+  // Landmarks
+  const [ecx] = L.center(L.cell(riverX1 + 1, 0));
+  L.statue = { x: ecx - 1.0, z: (bridgeZ0 - 2) * CELL + CELL / 2 }; // Cá Chép Hóa Rồng, north of the bridge head
+  L.bridge = { x0: riverX0 * CELL, x1: (riverX1 + 1) * CELL, z0: bridgeZ0 * CELL, z1: (bridgeZ1 + 1) * CELL };
+  // Exit: the dragon's head at the east end of the bridge.
+  L.exit = { x: (riverX1 + 1) * CELL + 2, z: bridgeZ1 * CELL, nx: -1, nz: 0, cell: L.cell(riverX1 + 1, bridgeZ1) };
+
+  // Spawn: a west-bank alley or street as far from the bridge head as possible.
+  const exitDist = L.bfs(L.exit.cell);
+  const spawnCands = [];
   for (let c = 0; c < W * H; c++) {
     const x = c % W;
-    const y = (c / W) | 0;
-    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) boundary.push(c);
+    if (x <= westCity[1] && L.isOpen(c) && exitDist[c] < 1e8) spawnCands.push(c);
   }
-  boundary.sort((a, b) => dist[b] - dist[a]);
-  const exitCell = boundary[rng.int(Math.min(6, boundary.length))];
-  {
-    const x = exitCell % W;
-    const y = (exitCell / W) | 0;
-    const sides = [];
-    if (y === 0) sides.push(['h', L.hIdx(x, 0), 0, -1]);
-    if (y === H - 1) sides.push(['h', L.hIdx(x, H), 0, 1]);
-    if (x === 0) sides.push(['v', L.vIdx(0, y), -1, 0]);
-    if (x === W - 1) sides.push(['v', L.vIdx(W, y), 1, 0]);
-    const [axis, e, ox, oz] = rng.pick(sides);
-    (axis === 'h' ? h : v)[e] = EXIT;
-    const [cx, cz] = L.center(exitCell);
-    L.exit = {
-      cell: exitCell,
-      // Door sits in the boundary wall; normal points back into the level.
-      x: cx + (ox * CELL) / 2,
-      z: cz + (oz * CELL) / 2,
-      nx: -ox,
-      nz: -oz,
-    };
-  }
+  spawnCands.sort((a, b) => exitDist[b] - exitDist[a]);
+  L.spawnCell = spawnCands[rng.int(Math.min(8, spawnCands.length))];
+  const dist = L.bfs(L.spawnCell);
 
-  // 5. Fuses: spread out with farthest-point sampling.
-  const used = new Set([spawnCell, exitCell]);
-  const picked = [spawnCell, exitCell];
-  for (let f = 0; f < FUSE_COUNT; f++) {
-    let best = -1;
-    let bestScore = -1;
+  // Altars (am thờ, bàn thờ Thần Tài, miếu): three per bank, spread out, against something solid.
+  const used = new Set([L.spawnCell, L.exit.cell]);
+  const pickSpread = (cands, n, anchors) => {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      let best = -1;
+      let bestS = -1;
+      for (const c of cands) {
+        if (used.has(c)) continue;
+        let m = Infinity;
+        for (const a of [...anchors, ...out]) m = Math.min(m, L.cellDist(c, a));
+        const s = m * (0.75 + 0.5 * rng());
+        if (s > bestS) {
+          bestS = s;
+          best = c;
+        }
+      }
+      if (best < 0) break;
+      used.add(best);
+      out.push(best);
+    }
+    return out;
+  };
+  const altarCand = (side) => {
+    const out = [];
     for (let c = 0; c < W * H; c++) {
-      if (used.has(c) || dist[c] < 5) continue;
-      let m = Infinity;
-      for (const p of picked) m = Math.min(m, L.cellDist(c, p));
-      const score = m * (0.8 + 0.4 * rng());
-      if (score > bestScore) {
-        bestScore = score;
-        best = c;
-      }
+      const x = c % W;
+      const onSide = side === 'w' ? x < riverX0 : x > riverX1 || get(x, (c / W) | 0) === PIER;
+      if (!onSide || !L.isOpen(c) || get(x, (c / W) | 0) === BRIDGE || dist[c] > 1e8 || dist[c] < 4) continue;
+      if (L.solidSides(c).length) out.push(c);
     }
-    used.add(best);
-    picked.push(best);
-    const [cx, cz] = L.center(best);
-    L.fuses.push({ id: f, cell: best, x: cx + rng.range(-0.8, 0.8), z: cz + rng.range(-0.8, 0.8) });
-  }
+    return out;
+  };
+  const altarCells = [...pickSpread(altarCand('w'), 3, [L.spawnCell]), ...pickSpread(altarCand('e'), 3, [L.exit.cell])];
+  altarCells.slice(0, FUSE_COUNT).forEach((c, id) => {
+    const [nx, nz] = rng.pick(L.solidSides(c));
+    const [cx, cz] = L.center(c);
+    const off = CELL / 2 - 0.45;
+    const along = rng.range(-0.9, 0.9);
+    const x = cx - nx * off + (nz !== 0 ? along : 0);
+    const z = cz - nz * off + (nx !== 0 ? along : 0);
+    const style = get(c % W, (c / W) | 0) === ALLEY ? 'shrine' : rng() < 0.5 ? 'shrine' : 'altar';
+    L.fuses.push({ id, cell: c, x, z, nx, nz, style });
+  });
 
-  // 6. Lights: coarse value noise carves out dark zones.
-  const N = 6;
-  const gw = Math.ceil(W / N) + 2;
-  const grid = Array.from({ length: gw * gw }, () => rng());
-  const smooth = (t) => t * t * (3 - 2 * t);
-  for (let c = 0; c < W * H; c++) {
-    const x = c % W;
-    const y = (c / W) | 0;
-    const gx = x / N;
-    const gy = y / N;
-    const ix = gx | 0;
-    const iy = gy | 0;
-    const fx = smooth(gx - ix);
-    const fy = smooth(gy - iy);
-    const a = grid[iy * gw + ix];
-    const b = grid[iy * gw + ix + 1];
-    const c2 = grid[(iy + 1) * gw + ix];
-    const d = grid[(iy + 1) * gw + ix + 1];
-    const n = a + (b - a) * fx + (c2 - a) * fy + (a - b - c2 + d) * fx * fy;
-    let s = n < 0.3 ? LIGHT_OFF : rng() < 0.09 ? LIGHT_FLICKER : LIGHT_ON;
-    if (s === LIGHT_ON && rng() < 0.05) s = LIGHT_OFF;
-    if (L.cellDist(c, spawnCell) <= 2.5 || c === exitCell) s = LIGHT_ON;
-    L.light[c] = s;
-  }
-
-  // 7. Hiding spots against solid walls.
+  // Hiding spots: wardrobes against buildings, food tables along walls and the river rail.
   const order = rng.shuffle([...Array(W * H).keys()]);
   let lockers = 0;
   let desks = 0;
   for (const c of order) {
-    if (used.has(c) || L.cellDist(c, spawnCell) < 2) continue;
+    if (used.has(c) || !L.isOpen(c) || get(c % W, (c / W) | 0) === BRIDGE || L.cellDist(c, L.spawnCell) < 2) continue;
     const sides = L.solidSides(c);
     if (!sides.length) continue;
+    const k = get(c % W, (c / W) | 0);
     const r = rng();
     let type = null;
-    if (r < 0.3 && lockers < 30) type = 'locker';
-    else if (r < 0.42 && desks < 16) type = 'desk';
+    if (k !== PROMENADE && k !== PIER && r < 0.22 && lockers < 26) type = 'locker';
+    else if (r < 0.34 && desks < 18) type = 'desk';
     if (!type) continue;
-    const [nx, nz] = rng.pick(sides);
+    const buildingSides = sides.filter(([nx, nz]) => get((c % W) - nx, ((c / W) | 0) - nz) === BUILDING);
+    const pool = type === 'locker' ? buildingSides : sides;
+    if (!pool.length) continue;
+    const [nx, nz] = rng.pick(pool);
     const P = type === 'locker' ? LOCKER : DESK;
     const [cx, cz] = L.center(c);
-    const along = rng.range(-(CELL / 2 - P.w / 2 - 0.25), CELL / 2 - P.w / 2 - 0.25);
-    const off = CELL / 2 - WALL_T / 2 - P.d / 2 - 0.02;
-    // n points into the cell (away from the wall).
+    const along = rng.range(-(CELL / 2 - P.w / 2 - 0.3), CELL / 2 - P.w / 2 - 0.3);
+    const off = CELL / 2 - P.d / 2 - 0.05;
     const x = cx - nx * off + (nz !== 0 ? along : 0);
     const z = cz - nz * off + (nx !== 0 ? along : 0);
     const out = P.d / 2 + 0.6;
@@ -184,6 +196,65 @@ export function generateLevel(seed) {
     used.add(c);
     if (type === 'locker') lockers++;
     else desks++;
+  }
+
+  // Street furniture. Everything sits near cell edges so the centre lines stay walkable.
+  const P = L.props;
+  for (let c = 0; c < W * H; c++) {
+    const x = c % W;
+    const z = (c / W) | 0;
+    const k = get(x, z);
+    const [cx, cz] = L.center(c);
+    if (k === PROMENADE) {
+      const riverSide = x === riverX0 - 1 ? 1 : -1; // +x toward the river on the west bank
+      if (z % 2 === 0) P.push({ type: 'tree', x: cx - riverSide * 1.5, z: cz, r: 0.28 });
+      const statueCell = x === riverX1 + 1 && Math.abs(cz - L.statue.z) < 3;
+      if (z % 2 === 1 && !statueCell) P.push({ type: 'lamp', x: cx + riverSide * 1.65, z: cz, rot: riverSide > 0 ? Math.PI / 2 : -Math.PI / 2, r: 0.12 });
+      if (z % 3 === 2 && z % 2 === 0 && !used.has(c) && !statueCell) P.push({ type: 'bench', x: cx + riverSide * 1.25, z: cz + 0.8, rot: riverSide > 0 ? Math.PI / 2 : -Math.PI / 2, r: 0.4 });
+    } else if (k === BRIDGE) {
+      if (x % 2 === 0) for (const side of z === bridgeZ0 ? [-1] : [1]) P.push({ type: 'lamp', x: cx, z: cz + side * 1.8, rot: side > 0 ? 0 : Math.PI, r: 0.1 });
+    } else if (k === STREET || k === ALLEY) {
+      const bSides = L.solidSides(c).filter(([nx, nz]) => get(x - nx, z - nz) === BUILDING);
+      if (!bSides.length) continue;
+      const [nx, nz] = bSides[(x * 7 + z * 13) % bSides.length];
+      const edge = CELL / 2 - 0.35;
+      if (k === STREET && (x + z) % 2 === 0) P.push({ type: 'lamp', x: cx - nx * edge, z: cz - nz * edge, rot: Math.atan2(nx, nz), r: 0.12 });
+      else if ((x * 3 + z) % 3 === 0) P.push({ type: 'pole', x: cx - nx * edge + (nz !== 0 ? 1.4 : 0), z: cz - nz * edge + (nx !== 0 ? 1.4 : 0), r: 0.14 });
+      if (!used.has(c) && rng() < 0.35) {
+        // A row of parked motorbikes along the shopfront.
+        const n = 1 + rng.int(3);
+        for (let i = 0; i < n; i++) {
+          const along = -1.1 + i * 0.85 + rng.range(-0.1, 0.1);
+          P.push({
+            type: 'bike',
+            x: cx - nx * (CELL / 2 - 0.55) + (nz !== 0 ? along : 0),
+            z: cz - nz * (CELL / 2 - 0.55) + (nx !== 0 ? along : 0),
+            rot: Math.atan2(nx, nz) + Math.PI / 2 + rng.range(-0.25, 0.25),
+            color: rng.int(5),
+            r: 0.36,
+          });
+        }
+      }
+    }
+  }
+  P.push({ type: 'statue', x: L.statue.x, z: L.statue.z, r: 0.75 });
+  // Where the dragon's body dips down to touch the deck (see dragonPoints in dragon.js).
+  {
+    const b = L.bridge;
+    const BL = b.x1 - b.x0;
+    const zm = (b.z0 + b.z1) / 2;
+    for (const dx of [-5.5, -3.6, -1.6, BL / 3, (2 * BL) / 3, BL - 1]) P.push({ type: 'dragonfoot', x: b.x0 + dx, z: zm, r: 0.75 });
+  }
+
+  // Lights: most of the district is in a blackout.
+  for (let c = 0; c < W * H; c++) {
+    const k = K[c];
+    let s = LIGHT_OFF;
+    if (k === BRIDGE || k === PIER) s = LIGHT_ON;
+    else if (k === STREET || k === PROMENADE) s = rng() < 0.38 ? LIGHT_ON : rng() < 0.3 ? LIGHT_FLICKER : LIGHT_OFF;
+    else if (k === ALLEY) s = rng() < 0.22 ? LIGHT_ON : rng() < 0.15 ? LIGHT_FLICKER : LIGHT_OFF;
+    if (L.isOpen(c) && L.cellDist(c, L.spawnCell) <= 1.5) s = LIGHT_ON;
+    L.light[c] = s;
   }
 
   L.buildColliders();
@@ -195,12 +266,11 @@ export class Level {
     this.W = W;
     this.H = H;
     this.seed = seed;
-    this.h = new Uint8Array(W * (H + 1)).fill(WALL);
-    this.v = new Uint8Array((W + 1) * H).fill(WALL);
-    this.pillars = [];
+    this.kind = new Uint8Array(W * H);
     this.light = new Uint8Array(W * H);
     this.fuses = [];
     this.hides = [];
+    this.props = [];
     this.exit = null;
     this.spawnCell = 0;
     this.colliders = [];
@@ -208,12 +278,6 @@ export class Level {
     this.size = { x: W * CELL, z: H * CELL };
   }
 
-  hIdx(x, y) {
-    return y * this.W + x;
-  }
-  vIdx(x, y) {
-    return y * (this.W + 1) + x;
-  }
   cell(x, y) {
     return y * this.W + x;
   }
@@ -230,30 +294,36 @@ export class Level {
     const dy = ((a / this.W) | 0) - ((b / this.W) | 0);
     return Math.hypot(dx, dy);
   }
+  isOpen(c) {
+    return OPEN_KINDS.has(this.kind[c]);
+  }
+  kindAt(x, z) {
+    if (x < 0 || z < 0 || x >= this.W || z >= this.H) return BUILDING;
+    return this.kind[z * this.W + x];
+  }
 
-  // Neighbours reachable from cell c: [neighbourCell, edgeType]
   neighbours(c) {
     const W = this.W;
     const x = c % W;
     const y = (c / W) | 0;
     const out = [];
-    const ok = (t) => t === OPEN || t === DOOR;
-    if (y > 0 && ok(this.h[this.hIdx(x, y)])) out.push(c - W);
-    if (y < this.H - 1 && ok(this.h[this.hIdx(x, y + 1)])) out.push(c + W);
-    if (x > 0 && ok(this.v[this.vIdx(x, y)])) out.push(c - 1);
-    if (x < W - 1 && ok(this.v[this.vIdx(x + 1, y)])) out.push(c + 1);
+    if (y > 0 && this.isOpen(c - W)) out.push(c - W);
+    if (y < this.H - 1 && this.isOpen(c + W)) out.push(c + W);
+    if (x > 0 && this.isOpen(c - 1)) out.push(c - 1);
+    if (x < W - 1 && this.isOpen(c + 1)) out.push(c + 1);
     return out;
   }
 
-  // Directions (pointing into the cell) of full walls around c.
+  // Directions (pointing into the cell) of solid neighbours (buildings or water).
   solidSides(c) {
     const x = c % this.W;
     const y = (c / this.W) | 0;
     const s = [];
-    if (this.h[this.hIdx(x, y)] === WALL) s.push([0, 1]);
-    if (this.h[this.hIdx(x, y + 1)] === WALL) s.push([0, -1]);
-    if (this.v[this.vIdx(x, y)] === WALL) s.push([1, 0]);
-    if (this.v[this.vIdx(x + 1, y)] === WALL) s.push([-1, 0]);
+    const solid = (k) => k === BUILDING || k === WATER;
+    if (solid(this.kindAt(x, y - 1))) s.push([0, 1]);
+    if (solid(this.kindAt(x, y + 1))) s.push([0, -1]);
+    if (solid(this.kindAt(x - 1, y))) s.push([1, 0]);
+    if (solid(this.kindAt(x + 1, y))) s.push([-1, 0]);
     return s;
   }
 
@@ -272,65 +342,59 @@ export class Level {
     return dist;
   }
 
-  // Wall segments as [x0, z0, x1, z1, yBottom, yTop] boxes, shared by collision and rendering.
-  wallBoxes() {
-    const boxes = [];
-    const t = WALL_T / 2;
-    const seg = (axis, line, a0, a1, y0, y1) => {
-      if (axis === 'h') boxes.push([a0 - t, line - t, a1 + t, line + t, y0, y1]);
-      else boxes.push([line - t, a0 - t, line + t, a1 + t, y0, y1]);
-    };
-    const edge = (axis, type, line, a0) => {
-      const a1 = a0 + CELL;
-      if (type === WALL || type === EXIT) seg(axis, line, a0, a1, 0, 1);
-      else if (type === DOOR) {
-        const m = (a0 + a1) / 2;
-        seg(axis, line, a0, m - DOOR_W / 2, 0, 1);
-        seg(axis, line, m + DOOR_W / 2, a1, 0, 1);
-        boxes.push({ lintel: true, axis, line, a0: m - DOOR_W / 2, a1: m + DOOR_W / 2 });
-      }
-    };
-    for (let y = 0; y <= this.H; y++) for (let x = 0; x < this.W; x++) edge('h', this.h[this.hIdx(x, y)], y * CELL, x * CELL);
-    for (let y = 0; y < this.H; y++) for (let x = 0; x <= this.W; x++) edge('v', this.v[this.vIdx(x, y)], x * CELL, y * CELL);
-    return boxes;
-  }
-
   buildColliders() {
     const cols = [];
-    for (const b of this.wallBoxes()) {
-      if (b.lintel) continue;
-      cols.push({ minx: b[0], minz: b[1], maxx: b[2], maxz: b[3], kind: 'wall' });
+    const { W, H } = this;
+    // Solid cells merged into horizontal runs.
+    for (const kind of [BUILDING, WATER]) {
+      for (let z = 0; z < H; z++) {
+        let x = 0;
+        while (x < W) {
+          if (this.kind[z * W + x] !== kind) {
+            x++;
+            continue;
+          }
+          const x0 = x;
+          while (x < W && this.kind[z * W + x] === kind) x++;
+          cols.push({ minx: x0 * CELL, minz: z * CELL, maxx: x * CELL, maxz: (z + 1) * CELL, kind: kind === BUILDING ? 'building' : 'water' });
+        }
+      }
     }
-    for (const p of this.pillars) cols.push({ minx: p.x - p.s / 2, minz: p.z - p.s / 2, maxx: p.x + p.s / 2, maxz: p.z + p.s / 2, kind: 'wall' });
     for (const s of this.hides) {
       const P = s.type === 'locker' ? LOCKER : DESK;
       const hw = s.nx !== 0 ? P.d / 2 : P.w / 2;
       const hd = s.nx !== 0 ? P.w / 2 : P.d / 2;
       cols.push({ minx: s.x - hw, minz: s.z - hd, maxx: s.x + hw, maxz: s.z + hd, kind: s.type });
     }
+    for (const f of this.fuses) cols.push({ minx: f.x - 0.35, minz: f.z - 0.35, maxx: f.x + 0.35, maxz: f.z + 0.35, kind: 'prop' });
+    for (const p of this.props) {
+      const r = p.r ?? 0.2;
+      cols.push({ minx: p.x - r, minz: p.z - r, maxx: p.x + r, maxz: p.z + r, kind: 'prop' });
+    }
     this.colliders = cols;
-    this.cellColliders = Array.from({ length: this.W * this.H }, () => []);
+    this.cellColliders = Array.from({ length: W * H }, () => []);
     const m = 0.6;
     cols.forEach((c, i) => {
       const x0 = Math.max(0, Math.floor((c.minx - m) / CELL));
-      const x1 = Math.min(this.W - 1, Math.floor((c.maxx + m) / CELL));
+      const x1 = Math.min(W - 1, Math.floor((c.maxx + m) / CELL));
       const z0 = Math.max(0, Math.floor((c.minz - m) / CELL));
-      const z1 = Math.min(this.H - 1, Math.floor((c.maxz + m) / CELL));
-      for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) this.cellColliders[z * this.W + x].push(i);
+      const z1 = Math.min(H - 1, Math.floor((c.maxz + m) / CELL));
+      for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) this.cellColliders[z * W + x].push(i);
     });
   }
 
   // Pushes a circle out of colliders. pos is {x, z}; mutated in place.
-  collide(pos, r, ignoreDesks = false) {
+  // ghost=true: the entity drifts through furniture and only respects buildings and water.
+  collide(pos, r, ghost = false) {
     for (let iter = 0; iter < 3; iter++) {
       let moved = false;
       for (const i of this.cellColliders[this.cellAt(pos.x, pos.z)]) {
         const c = this.colliders[i];
-        if (ignoreDesks && c.kind === 'desk') continue;
+        if (ghost && c.kind !== 'building' && c.kind !== 'water') continue;
         const px = Math.max(c.minx, Math.min(pos.x, c.maxx));
         const pz = Math.max(c.minz, Math.min(pos.z, c.maxz));
-        let dx = pos.x - px;
-        let dz = pos.z - pz;
+        const dx = pos.x - px;
+        const dz = pos.z - pz;
         const d2 = dx * dx + dz * dz;
         if (d2 >= r * r) continue;
         if (d2 > 1e-9) {
@@ -338,7 +402,6 @@ export class Level {
           pos.x += (dx / d) * (r - d);
           pos.z += (dz / d) * (r - d);
         } else {
-          // Centre is inside the box: leave by the shortest side.
           const l = pos.x - c.minx + r;
           const rr = c.maxx - pos.x + r;
           const t = pos.z - c.minz + r;
@@ -357,26 +420,27 @@ export class Level {
     pos.z = Math.max(0.3, Math.min(this.size.z - 0.3, pos.z));
   }
 
-  // Line of sight in the horizontal plane. Desks do not block sight.
+  // Horizontal line of sight. Only buildings and wardrobes block it; you can see across the river.
   los(ax, az, bx, bz) {
     const dx = bx - ax;
     const dz = bz - az;
     const len = Math.hypot(dx, dz);
-    const n = Math.ceil(len / 0.25);
+    const n = Math.ceil(len / 0.3);
     for (let i = 1; i < n; i++) {
       const x = ax + (dx * i) / n;
       const z = az + (dz * i) / n;
       if (x < 0 || z < 0 || x > this.size.x || z > this.size.z) return false;
-      for (const k of this.cellColliders[this.cellAt(x, z)]) {
-        const c = this.colliders[k];
-        if (c.kind === 'desk') continue;
-        if (x > c.minx && x < c.maxx && z > c.minz && z < c.maxz) return false;
+      const c = this.cellAt(x, z);
+      if (this.kind[c] === BUILDING) return false;
+      for (const k of this.cellColliders[c]) {
+        const col = this.colliders[k];
+        if (col.kind !== 'locker') continue;
+        if (x > col.minx && x < col.maxx && z > col.minz && z < col.maxz) return false;
       }
     }
     return true;
   }
 
-  // A* over cells. Returns a list of cells from start to goal (inclusive), or null.
   path(start, goal) {
     if (start === goal) return [goal];
     const N = this.W * this.H;
@@ -413,13 +477,13 @@ export class Level {
     return out.reverse();
   }
 
-  // Deterministic light loss as the team collects fuses, identical on every peer.
-  drainLights(fuseCount) {
-    const rng = mulberry32(this.seed ^ (fuseCount * 2654435761));
-    const exitC = this.exit.cell;
-    for (let k = 0; k < 18; k++) {
+  // Deterministic lamp failures as incense gets lit, identical on every peer.
+  drainLights(count) {
+    const rng = mulberry32(this.seed ^ (count * 2654435761));
+    for (let k = 0; k < 40; k++) {
       const c = rng.int(this.W * this.H);
-      if (c === exitC || this.cellDist(c, this.spawnCell) < 2) continue;
+      const kind = this.kind[c];
+      if (kind === BRIDGE || kind === PIER || this.cellDist(c, this.spawnCell) < 2) continue;
       if (this.light[c] === LIGHT_ON) this.light[c] = rng() < 0.4 ? LIGHT_FLICKER : LIGHT_OFF;
     }
   }

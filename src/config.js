@@ -1,11 +1,17 @@
-export const CELL = 3.6;
-export const WALL_H = 3.0;
-export const WALL_T = 0.2;
-export const DOOR_W = 1.4;
-export const DOOR_H = 2.25;
-export const GRID = 26;
+export const CELL = 4;
 
-export const FUSE_COUNT = 6;
+// Map layout (cells): west bank city | river promenade | Han river | east promenade | east bank city.
+export const MAP = {
+  W: 36,
+  H: 24,
+  riverX0: 13, // first water column
+  riverX1: 22, // last water column
+  bridgeZ0: 11, // bridge / main avenue rows
+  bridgeZ1: 12,
+  waterY: -2.2,
+};
+
+export const FUSE_COUNT = 6; // altars to light incense at
 export const MAX_PLAYERS = 4;
 export const GRACE_SECONDS = 45;
 export const NET_HZ = 15;
@@ -26,7 +32,7 @@ export const PLAYER = {
 
 export const MONSTER = {
   radius: 0.38,
-  height: 2.6,
+  height: 1.78,
   wander: 1.5,
   search: 1.9,
   investigate: 2.6,

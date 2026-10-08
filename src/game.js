@@ -43,7 +43,6 @@ export class Game {
     this.voiceNoiseT = 0;
     this.msgFeed = $('feed');
     this.awakeShown = false;
-    this.mstepAcc = 0;
 
     // Players
     this.players = new Map();
@@ -109,10 +108,11 @@ export class Game {
     this.mview.root.visible = false;
     this.scene.add(this.mview.root);
     this.mon = { x: 0, z: 0, yaw: 0, s: 'dormant', a: 'idle', v: 0, t: null, tx: 0, tz: 0, tyaw: 0 };
-    this.mbreath = this.audio.loop('mbreath', 1.5);
-    this.mbreath?.setRate(0.55);
+    this.mbreath = this.audio.lullaby();
 
-    this.buzzers = this.level.fuses.map((f) => ({ id: f.id, f, b: this.audio.buzzer(f.x, 0.4, f.z) }));
+    this.chimeT = 0;
+    this.bikeT = 8 + Math.random() * 10;
+    this.wasBurning = false;
 
     this.buildHud();
   }
@@ -152,7 +152,6 @@ export class Game {
     this.scene.remove(this.mview.root);
     this.camera.remove(this.flashlight, this.flashlight.target);
     this.mbreath?.stop();
-    for (const b of this.buzzers) b.b?.stop();
     this.audio.stopAmbience();
     this.audio.setTension(0, false);
     $('hud').classList.add('hidden');
@@ -266,13 +265,12 @@ export class Game {
         if (this.fuses.has(ev.id)) return;
         this.fuses.add(ev.id);
         this.world.collectFuse(ev.id);
-        const bz = this.buzzers.find((b) => b.id === ev.id);
-        bz?.b.stop();
-        if (bz) bz.b = null;
         const f = this.level.fuses[ev.id];
         const by = this.players.get(ev.by);
-        this.audio.play('pickup', { vol: ev.by === this.myId ? 0.8 : 0.5, pos: ev.by === this.myId ? null : [f.x, 0.5, f.z] });
-        this.audio.play('metallight', { vol: 0.5, pos: [f.x, 0.5, f.z], reverb: 0.4 });
+        // Lighter flick, then the altar's little bell.
+        this.audio.play('click', { vol: 0.7, rate: 0.8, pos: [f.x, 1, f.z] });
+        this.audio.play('bell', { vol: 0.6, rate: 2.2, pos: [f.x, 1, f.z], reverb: 0.6 });
+        if (ev.by === this.myId) this.audio.play('pickup', { vol: 0.5 });
         this.showFeed(t('gotFuse', { n: by?.name ?? '?', c: this.fuses.size }));
         this.level.drainLights(this.fuses.size);
         this.world.disturb = 0.6;
@@ -285,7 +283,7 @@ export class Game {
         this.world.setPower(true);
         this.world.disturb = 1;
         this.audio.play('bell', { vol: 1, rate: 0.7, reverb: 0.8 });
-        this.audio.play('roar1', { vol: 0.8, rate: 0.5, reverb: 1 });
+        this.audio.play('squeal', { vol: 0.9, rate: 0.8, reverb: 1 });
         this.showFeed(t('power'));
         setTimeout(() => this.showFeed(t('hunt')), 2500);
         this.updateObjective();
@@ -334,7 +332,7 @@ export class Game {
         if (p.hidden !== null) this.occupied.delete(p.hidden);
         if (ev.id === this.myId) this.startJumpscare();
         else {
-          this.audio.play('scream2', { pos: [p.x, 1.5, p.z], vol: 1, rate: 0.75, reverb: 0.8, ref: 4 });
+          this.audio.play('fscream2', { pos: [p.x, 1.5, p.z], vol: 1.2, rate: 0.9, reverb: 0.8, ref: 5 });
           this.showFeed(t('caught', { n: p.name }), true);
           if (p.view) p.view.root.visible = false;
         }
@@ -362,7 +360,7 @@ export class Game {
       }
       case 'wake': {
         this.world.disturb = 1;
-        this.audio.play('howl', { vol: 0.7, rate: 0.5, reverb: 1, muffled: true });
+        this.audio.play('moan2', { vol: 0.8, rate: 0.85, reverb: 1, muffled: true });
         this.audio.play('glitch2', { vol: 0.3 });
         this.showFeed(t('awake'), true);
         this.awakeShown = true;
@@ -516,7 +514,8 @@ export class Game {
           else if (e.type === 'wake') this.hostEvent({ k: 'wake' });
           else if (e.type === 'open') this.hostEvent({ k: 'open', spot: e.spot });
           else if (e.type === 'sfx') {
-            const n = e.name === 'growl' ? `growl${1 + ((this.rng() * 7) | 0)}` : e.name === 'roar' ? `roar${1 + ((this.rng() * 3) | 0)}` : e.name;
+            // The AI speaks in generic cues; the ghost answers with moans and a shriek.
+            const n = e.name === 'growl' ? `moan${1 + ((this.rng() * 5) | 0)}` : e.name === 'roar' ? 'squeal' : e.name;
             this.hostEvent({ k: 'msfx', name: n, rate: e.rate });
           }
         }
@@ -549,7 +548,9 @@ export class Game {
     this.world.update(this.time, this.camera.position);
     const flashOn = alive && this.me.flash && !this.me.hidden && !this.jumpscare;
     this.flashlight.intensity = flashOn ? 24 * (0.92 + Math.random() * 0.08) : 0;
-    this.audio.setHumLevel(0.3 + this.world.lightAt(this.camera.position.x, this.camera.position.z) * 0.9);
+    const riverX = this.level.bridge ? Math.min(Math.abs(this.camera.position.x - this.level.bridge.x0), Math.abs(this.camera.position.x - this.level.bridge.x1)) : 99;
+    const onRiver = this.camera.position.x > this.level.bridge.x0 && this.camera.position.x < this.level.bridge.x1;
+    this.audio.setRiver(onRiver ? 1 : Math.max(0, 1 - riverX / 14));
 
     this.updateAudio(dt);
     this.updateHud(dt);
@@ -661,29 +662,13 @@ export class Game {
     }
     if (this.jumpscare) return;
     mv.root.visible = true;
-    const ox = mv.root.position.x;
-    const oz = mv.root.position.z;
     mv.root.position.set(m.x, 0, m.z);
     mv.root.rotation.y = m.yaw;
-    const moved = Math.hypot(m.x - ox, m.z - oz);
-    if (m.a === 'run') mv.play('run', 0.2, 1.15);
-    else if (m.a === 'walk') mv.play('walk', 0.3, 0.6 + Math.min(0.5, m.v * 0.15));
-    else if (m.a === 'attack') mv.play('attack', 0.2, 0.8);
-    else mv.play('idle', 0.4, 0.6);
+    // She glides: one hanging idle pose, leaning further into faster movement.
+    const target = m.a === 'run' ? 1 : m.a === 'walk' ? 0.3 : 0;
+    mv.speedFactor += (target - mv.speedFactor) * Math.min(1, dt * 3);
+    mv.play('idle', 0.4, 0.5);
     mv.update(dt);
-    // Heavy footsteps
-    if (moved < 1) {
-      this.mstepAcc += moved;
-      const stride = m.a === 'run' ? 2.4 : 1.6;
-      if (this.mstepAcc > stride) {
-        this.mstepAcc = 0;
-        const d = this.monsterDistance();
-        if (d < 30) {
-          const muffled = !this.level.los(this.camera.position.x, this.camera.position.z, m.x, m.z);
-          this.audio.play(`mstep${(Math.random() * 5) | 0}`, { pos: [m.x, 0.1, m.z], vol: m.a === 'run' ? 1.2 : 0.8, rate: 0.55 + Math.random() * 0.1, reverb: 0.4, muffled, ref: 2.5 });
-        }
-      }
-    }
   }
 
   spectateTarget() {
@@ -734,8 +719,10 @@ export class Game {
     mv.play('attack', 0.05, 1.2);
     this.me.pitch = 0.12;
     this.me.camOverride = false;
-    this.audio.play('scream1', { vol: 1.6, rate: 0.7, reverb: 0.6 });
-    this.audio.play('roar2', { vol: 1.2, rate: 0.6 });
+    mv.reveal(true);
+    mv.speedFactor = 1;
+    this.audio.play('fscream1', { vol: 1.8, rate: 0.95, reverb: 0.6 });
+    this.audio.play('squeal', { vol: 1.0, rate: 1.1 });
     this.audio.play('glitch3', { vol: 0.8 });
     this.hit = 1;
     $('hide-overlay').className = 'hidden';
@@ -762,6 +749,7 @@ export class Game {
       $('fade').style.transition = 'none';
       $('fade').style.opacity = 1;
       this.mview.root.visible = false;
+      this.mview.reveal(false);
       this.me.shake = 0;
     } else if (j.t < 4.2) {
       if (!j.shown) {
@@ -804,9 +792,9 @@ export class Game {
     const meAlive = this.local.alive && !this.local.escaped;
     // Monster breathing loop
     if (this.mbreath) {
-      if (d < 14 && !this.jumpscare) {
-        this.mbreath.setPos(m.x, 2.3, m.z);
-        this.mbreath.setVol(0.9 * (1 - d / 14));
+      if (d < 20 && !this.jumpscare) {
+        this.mbreath.setPos(m.x, 1.6, m.z);
+        this.mbreath.setVol(1 - d / 20);
         this.mbreath.setMuffled(!this.level.los(this.camera.position.x, this.camera.position.z, m.x, m.z));
       } else this.mbreath.setVol(0);
     }
@@ -823,12 +811,23 @@ export class Game {
     this.audio.setTension(this.fear, meAlive && (chasingMe || (m.s === 'chase' && d < 14)));
     if (meAlive) this.audio.heartbeat(dt, this.fear);
 
-    // Fuse buzz
-    for (const b of this.buzzers) {
-      if (!b.b) continue;
-      const fd = Math.hypot(b.f.x - this.camera.position.x, b.f.z - this.camera.position.z);
-      b.b.set(fd < 13 ? 0.05 : 0);
+    // Unlit altars ring a faint temple bell now and then, so they can be found by ear.
+    this.chimeT -= dt;
+    if (this.chimeT <= 0) {
+      this.chimeT = 3.5 + Math.random() * 2;
+      for (const f of this.level.fuses) {
+        if (this.fuses.has(f.id)) continue;
+        const fd = Math.hypot(f.x - this.camera.position.x, f.z - this.camera.position.z);
+        if (fd < 18) this.audio.play('bell', { pos: [f.x, 1.2, f.z], vol: 0.35, rate: 2.6, reverb: 0.5, ref: 1.5 });
+      }
     }
+    // Dragon fire bursts roar.
+    const burning = this.world.dragon.fireLevel > 0.5;
+    if (burning && !this.wasBurning) {
+      const mo = this.world.dragon.mouth;
+      this.audio.fireWhoosh(mo.x, mo.y, mo.z);
+    }
+    this.wasBurning = burning;
     // Exit bell once powered
     if (this.power) {
       this.bellT -= dt;
@@ -845,8 +844,16 @@ export class Game {
       this.ambientT = 20 + Math.random() * 35;
       const a = Math.random() * Math.PI * 2;
       const r = 20 + Math.random() * 15;
-      const name = Math.random() < 0.3 ? 'howl' : `weird${1 + ((Math.random() * 5) | 0)}`;
+      const roll = Math.random();
+      const name = roll < 0.4 ? `bark${1 + ((Math.random() * 2) | 0)}` : roll < 0.6 ? 'howl' : `weird${1 + ((Math.random() * 5) | 0)}`;
       this.audio.play(name, { pos: [this.camera.position.x + Math.cos(a) * r, 2, this.camera.position.z + Math.sin(a) * r], vol: 0.6, rate: 0.45 + Math.random() * 0.3, reverb: 1, muffled: true, ref: 8 });
+    }
+    this.bikeT -= dt;
+    if (this.bikeT <= 0) {
+      this.bikeT = 15 + Math.random() * 25;
+      const a = Math.random() * Math.PI * 2;
+      const r = 60 + Math.random() * 40;
+      this.audio.motorbike(this.camera.position.x + Math.cos(a) * r, this.camera.position.z + Math.sin(a) * r, -Math.sin(a) * 14, Math.cos(a) * 14);
     }
     this.hit = Math.max(0, this.hit - dt * 1.5);
     this.deadFx = meAlive ? 0 : Math.max(this.deadFx, this.jumpscare ? 0 : 0.6);
@@ -938,7 +945,7 @@ export class Game {
 }
 
 // Height of the entity's face above its feet, for the jumpscare framing.
-const MONSTER_FACE_Y = 2.35;
+const MONSTER_FACE_Y = 1.72;
 
 function angleDiff(a, b) {
   return ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { MONSTER, PLAYER_SKINS } from './config.js';
-import { glowTexture, patchLightmap } from './world.js';
+import { patchLightmap } from './world.js';
 
 const CLIP_PATTERNS = {
   idle: /idle/i,
@@ -76,91 +76,180 @@ class CharacterBase {
   }
 }
 
-// Bone tweaks layered on top of every animation frame: stretched neck, long arms,
-// oversized hands and a forward hunch turn the stock human into something wrong.
-const MONSTER_BONES = {
-  Neck: [1, 2.1, 1],
-  Head: [0.82, 0.9, 0.82],
-  LeftArm: [0.9, 1.35, 0.9],
-  RightArm: [0.9, 1.35, 0.9],
-  LeftForeArm: [0.9, 1.3, 0.9],
-  RightForeArm: [0.9, 1.3, 0.9],
-  LeftHand: [1.5, 1.7, 1.5],
-  RightHand: [1.5, 1.7, 1.5],
+// Ma nữ áo trắng: the stock human, slimmed and floating, in a white áo dài with long
+// black hair hanging over her face. She glides rather than walks.
+const GHOST_BONES = {
+  Head: [0.92, 0.95, 0.92],
+  LeftArm: [0.85, 1.12, 0.85],
+  RightArm: [0.85, 1.12, 0.85],
+  LeftForeArm: [0.85, 1.12, 0.85],
+  RightForeArm: [0.85, 1.12, 0.85],
 };
+
+function ghostFaceTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 320;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(128, 150, 20, 128, 160, 150);
+  grd.addColorStop(0, '#f4f1ea');
+  grd.addColorStop(0.7, '#cfd2d0');
+  grd.addColorStop(1, 'rgba(160,170,170,0)');
+  g.fillStyle = grd;
+  g.beginPath();
+  g.ellipse(128, 160, 100, 140, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#050505';
+  for (const x of [88, 168]) {
+    g.beginPath();
+    g.ellipse(x, 135, 24, 30, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  // tears of something dark
+  g.strokeStyle = 'rgba(20,0,0,0.85)';
+  g.lineWidth = 5;
+  for (const x of [84, 172]) {
+    g.beginPath();
+    g.moveTo(x, 160);
+    g.bezierCurveTo(x - 4, 200, x + 6, 230, x, 280);
+    g.stroke();
+  }
+  g.fillStyle = '#0a0000';
+  g.beginPath();
+  g.ellipse(128, 238, 26, 48, 0, 0, Math.PI * 2);
+  g.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 
 export class MonsterView extends CharacterBase {
   constructor(human) {
-    super(human, MONSTER.height, 0.72);
-    // Unlit pure black: reads as a cut-out of nothing, even under the flashlight.
-    const mat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    super(human, MONSTER.height, 0.86);
+    const skin = new THREE.MeshStandardMaterial({ color: 0xe8e6e0, roughness: 0.9, emissive: 0x2a2c30 });
     this.model.traverse((o) => {
-      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => mat) : mat;
+      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => skin) : skin;
     });
     this.bones = {};
     this.model.traverse((o) => {
       if (o.isBone) this.bones[o.name] = o;
     });
     this.headTop = this.bones.HeadTop_End || null;
-    const glow = glowTexture('255,250,235');
-    const eyeMat = new THREE.SpriteMaterial({ map: glow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
-    const coreMat = new THREE.MeshBasicMaterial({ color: 0xfffbea, fog: false });
-    this.eyes = [];
-    for (let i = 0; i < 2; i++) {
-      const g = new THREE.Group();
-      const sp = new THREE.Sprite(eyeMat);
-      sp.scale.setScalar(0.15);
-      const core = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), coreMat);
-      g.add(sp, core);
-      this.root.add(g);
-      this.eyes.push(g);
+    this.hips = this.bones.Hips || null;
+
+    const cloth = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.85, emissive: 0x30333a, side: THREE.DoubleSide, transparent: true, opacity: 0.94 });
+    // Áo dài: a flared skirt plus the long front and back panels (tà áo).
+    this.skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.36, 1, 18, 1, true), cloth);
+    this.root.add(this.skirt);
+    this.panels = [];
+    for (const side of [1, -1]) {
+      const geo = new THREE.PlaneGeometry(0.42, 1, 1, 6);
+      geo.translate(0, -0.5, 0);
+      const p = new THREE.Mesh(geo, cloth);
+      this.root.add(p);
+      this.panels.push({ mesh: p, side, base: geo.attributes.position.array.slice() });
     }
+
+    // Hair: curtains of strands hanging straight down under gravity: over the face to
+    // the chest, down the back to the waist, and a lock on each side.
+    const hairMat = new THREE.MeshBasicMaterial({ color: 0x020202, side: THREE.DoubleSide });
+    this.hair = new THREE.Group();
+    this.front = [];
+    const strand = (x, z, len, w, front) => {
+      const geo = new THREE.PlaneGeometry(w, len, 1, 4);
+      geo.translate(0, -len / 2 + 0.12, 0);
+      const m = new THREE.Mesh(geo, hairMat);
+      m.position.set(x, 0, z);
+      m.userData = { phase: Math.random() * 6, x, z, front };
+      this.hair.add(m);
+      if (front) this.front.push(m);
+      return m;
+    };
+    for (let i = 0; i < 7; i++) strand(-0.11 + i * 0.037, 0.15 + (i % 2) * 0.008, 0.72 + Math.random() * 0.12, 0.05, true);
+    for (let i = 0; i < 9; i++) strand(-0.15 + i * 0.037, -0.13 - (i % 2) * 0.01, 0.95 + Math.random() * 0.15, 0.05, false).rotation.y = Math.PI;
+    for (const sx of [-1, 1])
+      for (let i = 0; i < 3; i++) strand(sx * 0.15, -0.08 + i * 0.07, 0.8 + Math.random() * 0.1, 0.05, false).rotation.y = (sx * Math.PI) / 2;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8, 0, Math.PI * 2, 0, Math.PI / 1.7), hairMat);
+    cap.position.y = 0.06;
+    this.hair.add(cap);
+    this.face = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), new THREE.MeshBasicMaterial({ map: ghostFaceTexture(), transparent: true }));
+    this.face.position.set(0, -0.02, 0.13);
+    this.face.visible = false;
+    this.hair.add(this.face);
+    this.root.add(this.hair);
+
+    this.revealed = false;
+    this.speedFactor = 0;
+    this.time = Math.random() * 10;
     this.twitch = 0;
     this.twitchAxis = new THREE.Euler();
     this.nextTwitch = 1;
     this._v = new THREE.Vector3();
     this._v2 = new THREE.Vector3();
     this._q = new THREE.Quaternion();
-    this._hunch = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.32, 0, 0));
+    this._tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.15, 0, 0.32));
+  }
+
+  // Jumpscare: the hair parts to show the face.
+  reveal(on) {
+    this.revealed = on;
+    this.face.visible = on;
   }
 
   update(dt) {
+    this.time += dt;
     super.update(dt);
-    for (const [name, sc] of Object.entries(MONSTER_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
-    this.bones.Spine2?.quaternion.multiply(this._hunch);
-    // Jerky head: brief random snaps layered on the animation.
+    for (const [name, sc] of Object.entries(GHOST_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
+    // Head hangs to one side; random snaps on top.
+    this.bones.Neck?.quaternion.multiply(this._tilt);
     this.nextTwitch -= dt;
     if (this.nextTwitch <= 0) {
-      this.nextTwitch = 0.6 + Math.random() * 2.2;
-      this.twitch = 0.12 + Math.random() * 0.15;
-      this.twitchAxis.set((Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 1.3, (Math.random() - 0.5) * 1.2);
+      this.nextTwitch = 0.8 + Math.random() * 2.5;
+      this.twitch = 0.1 + Math.random() * 0.12;
+      this.twitchAxis.set((Math.random() - 0.5) * 0.9, (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 1.3);
     }
     if (this.head && this.twitch > 0) {
       this.twitch -= dt;
       this._q.setFromEuler(this.twitchAxis);
       this.head.quaternion.multiply(this._q);
     }
+    // Float and lean into the glide.
+    const s = this.speedFactor;
+    this.model.position.y = 0.16 + Math.sin(this.time * 1.4) * 0.05;
+    this.model.rotation.x = s * 0.28;
     this.root.updateMatrixWorld(true);
-    // Eyes sit on the face: between the head joint and the top of the skull, pushed
-    // forward along the head's own facing so they follow twitches and the hunch.
-    if (this.head && this.headTop) {
-      const base = this.head.getWorldPosition(this._v);
-      const top = this.headTop.getWorldPosition(this._v2);
-      const up = top.clone().sub(base);
-      const len = up.length();
-      up.normalize();
-      const face = base.addScaledVector(up, len * 0.58);
-      const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(this.head.getWorldQuaternion(this._q));
-      fwd.addScaledVector(up, -fwd.dot(up));
-      // Head bone axes vary; fall back to the body's facing if the guess is degenerate or backwards.
-      const bodyFwd = new THREE.Vector3(Math.sin(this.root.rotation.y), 0, Math.cos(this.root.rotation.y));
-      if (fwd.lengthSq() < 0.01) fwd.copy(bodyFwd);
-      fwd.normalize();
-      if (fwd.dot(bodyFwd) < 0) fwd.negate();
-      const side = new THREE.Vector3().crossVectors(up, fwd).normalize();
-      for (let i = 0; i < 2; i++) {
-        const p = face.clone().addScaledVector(fwd, len * 0.36).addScaledVector(side, (i ? 1 : -1) * len * 0.17);
-        this.eyes[i].position.copy(this.root.worldToLocal(p));
+
+    if (this.head) {
+      const hp = this.root.worldToLocal(this.head.getWorldPosition(this._v));
+      const top = this.headTop ? this.root.worldToLocal(this.headTop.getWorldPosition(this._v2)) : hp.clone().add(new THREE.Vector3(0, 0.3, 0));
+      this.hair.position.copy(hp).lerp(top, 0.6);
+      this.hair.rotation.set(0, this.twitch > 0 ? this.twitchAxis.y * 0.4 : 0, 0);
+      for (const st of this.hair.children) {
+        const u = st.userData;
+        if (u.phase === undefined) continue;
+        // Gentle sway; streams back when she rushes; the face curtain parts on reveal.
+        st.rotation.x = Math.sin(this.time * 1.6 + u.phase) * 0.04 + (u.front ? -s * 0.5 : 0);
+        st.position.x = u.x + (this.revealed && u.front ? Math.sign(u.x || 0.01) * 0.12 : 0);
+        st.rotation.z = this.revealed && u.front ? Math.sign(u.x || 0.01) * 0.35 : 0;
+      }
+    }
+    if (this.hips) {
+      const hp = this.root.worldToLocal(this.hips.getWorldPosition(this._v));
+      const h = Math.max(0.5, hp.y + 0.05);
+      this.skirt.scale.set(1, h, 1);
+      this.skirt.position.set(hp.x, h / 2 - 0.02, hp.z);
+      for (const pnl of this.panels) {
+        const m = pnl.mesh;
+        m.position.set(hp.x, hp.y + 0.12, hp.z + pnl.side * 0.2);
+        m.scale.y = h + 0.12;
+        // Ripple the panel; it trails behind when gliding fast.
+        const pos = m.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const y = pnl.base[i * 3 + 1];
+          const k = -y;
+          pos.setZ(i, pnl.side * (k * k * 0.12) + Math.sin(this.time * 3 + y * 6 + pnl.side) * 0.04 * k - s * k * k * 0.5);
+        }
+        pos.needsUpdate = true;
       }
     }
   }
