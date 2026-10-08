@@ -58,7 +58,7 @@ export function buildSky(parent, level) {
   disc.position.copy(moon.position);
   disc.lookAt(cx, 0, cz);
   g.add(disc);
-  g.add(new THREE.HemisphereLight(0x617498, 0x10110d, 0.75));
+  g.add(new THREE.HemisphereLight(0x7586a7, 0x29312d, 1.04));
   buildBridge(g, HAN_AXIS, 'han');
   buildBridge(g, LY_AXIS, 'ly');
   const old = CITY.roads.find((r) => r.bridge && /Nguyễn Văn Trỗi/.test(r.name));

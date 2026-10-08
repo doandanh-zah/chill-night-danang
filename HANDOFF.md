@@ -1,5 +1,27 @@
 # HANDOFF — Chill Night Danang
 
+## Checkpoint nhóm A sau base `296f569` — 08/10/2026
+
+**Đã triển khai và chạy được:** ánh hắt/fog/VHS dễ đọc hơn; mặt tiền có thêm
+chi tiết theo footprint OSM; am/bàn thờ có mái/kèo/đồ thờ/khói; apparition cục bộ
+có cooldown và không đổi ma thật; chase/giọng thở/diễn xuất reveal mới; cleanup
+World/postfx/character khi replay. Xem [docs/A_CHECKPOINT.md](docs/A_CHECKPOINT.md)
+cho file, contract/API và cách bàn giao B; [ảnh/checks](docs/A_VISUAL_EVIDENCE.md),
+[kiến trúc/footprint](docs/A_SHRINES.md), [âm/hook Game](docs/A_AUDIO.md).
+
+**Chưa tích hợp:** B chưa bàn giao quest/tiền/xe/trạm/máy nước mới. Miếu một gian
+lớn chỉ là model/contract, chưa đặt vào map với collider mới. Game cũ còn trigger
+bell/glitch nghi lễ và triple scream; API thay thế/hook đã bàn giao B, chase và
+reveal đã dùng API cũ để chạy ngay. Chưa nghe/chốt chất âm bằng tai nghe/loa thật,
+chưa kiểm thử quest mới, phone hoặc hai thiết bị thật. Không dùng pass vòng sáu
+nhang cũ làm bằng chứng quest mới. A chưa cập nhật test chung cho schema B chưa có.
+
+Giữ branch checkout chung `codex/danang-real-map`, chỉ stage file A, không tải
+asset/dữ liệu mới, không deploy/push. Các phần bên dưới là **baseline/lịch sử
+trước checkpoint A**, phải đối chiếu trạng thái mới ở trên khi đọc mục “chưa làm”.
+
+---
+
 Cập nhật: **08/10/2026**. Branch: **`codex/danang-real-map`**.
 Mốc code đã hoàn thành gần nhất: **`e2bc7f1`**.
 

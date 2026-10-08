@@ -11,6 +11,8 @@ import { buildLandmarks, buildCarp } from './landmarks.js';
 import { SIGN_NAMES, SIGN_COLUMNS } from './frontages.js';
 import { buildDrops } from './drops.js';
 import { scooterGeometry } from './scooter.js';
+import { Apparitions } from './apparitions.js';
+import { buildShrine, updateShrine } from './shrines.js';
 
 export { glowTexture };
 
@@ -516,7 +518,7 @@ export class World {
         trunk.setMatrixAt(i, M(p.x, L.heightAt(p.x, p.z), p.z));
         for (let k = 0; k < 3; k++) {
           const a = (k / 3) * Math.PI * 2 + i;
-          leaves.setMatrixAt(i * 3 + k, M(p.x + Math.cos(a) * 0.6, 3.4 + k * 0.5, p.z + Math.sin(a) * 0.6, a, 0, 0, 1.1 + ((i * 7 + k) % 5) * 0.12));
+          leaves.setMatrixAt(i * 3 + k, M(p.x + Math.cos(a) * 0.6, L.heightAt(p.x, p.z) + 3.4 + k * 0.5, p.z + Math.sin(a) * 0.6, a, 0, 0, 1.1 + ((i * 7 + k) % 5) * 0.12));
         }
       });
       this.add(trunk);
@@ -617,82 +619,13 @@ export class World {
   // ---------------- altars ----------------
   buildAltars() {
     this.altars = [];
-    const red = this.mat({ color: 0x8e1414, roughness: 0.55 });
-    const gold = this.mat({ color: 0xc9a12e, metalness: 0.8, roughness: 0.35 });
-    const stone = this.mat({ map: this.tex.concrete_color, color: 0xb0aca2 });
-    const incenseMat = new THREE.MeshBasicMaterial({ color: 0x9b3b2a });
-    const glowRed = new THREE.SpriteMaterial({ map: this.tex.glowRed, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
-    for (const f of this.level.fuses) {
-      const g = new THREE.Group();
-      let topY;
-      if (f.style === 'shrine') {
-        // Outdoor street shrine (am thờ): post, little red house, tiled roof.
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.05, 0.22), stone).translateY(0.52));
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 0.5), red).translateY(1.32));
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.35, 4), red);
-        roof.rotation.y = Math.PI / 4;
-        roof.position.y = 1.77;
-        g.add(roof);
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.04, 0.54), gold).translateY(1.06));
-        topY = 1.08;
-      } else {
-        // Floor altar (bàn thờ Thần Tài - Ông Địa): red cabinet with gold trim.
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.62, 0.5), red).translateY(0.31));
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.89, 0.04, 0.54), gold).translateY(0.63));
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 0.04), red).translateY(0.9).translateZ(-0.23));
-        for (const x of [-0.22, 0.22]) g.add(new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), gold).translateX(x).translateY(0.72));
-        topY = 0.65;
-      }
-      // Incense bowl (bát hương) and candles.
-      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.1, 12), gold).translateY(topY + 0.05).translateZ(0.06));
-      const candles = [];
-      for (const x of [-0.24, 0.24]) {
-        const cdl = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8), new THREE.MeshBasicMaterial({ color: 0xd02020 }));
-        cdl.position.set(x, topY + 0.07, 0.08);
-        g.add(cdl);
-        const glow = new THREE.Sprite(glowRed);
-        glow.scale.setScalar(0.5);
-        glow.position.set(x, topY + 0.2, 0.08);
-        g.add(glow);
-        candles.push(glow);
-      }
-      // Incense sticks appear once lit.
-      const sticks = new THREE.Group();
-      const tips = [];
-      for (let i = 0; i < 3; i++) {
-        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.32, 4), incenseMat);
-        st.position.set((i - 1) * 0.035, topY + 0.24, 0.06);
-        st.rotation.z = (i - 1) * 0.12;
-        sticks.add(st);
-        const tip = new THREE.Sprite(
-          new THREE.SpriteMaterial({ map: this.tex.glowWarm, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }),
-        );
-        tip.scale.setScalar(0.12);
-        tip.position.set((i - 1) * 0.055, topY + 0.4, 0.06);
-        sticks.add(tip);
-        tips.push(tip);
-      }
-      sticks.visible = false;
-      g.add(sticks);
-      const smoke = [];
-      for (let i = 0; i < 6; i++) {
-        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex.smoke, depthWrite: false, transparent: true, opacity: 0 }));
-        sp.position.set(0, topY + 0.45, 0.06);
-        sticks.add(sp);
-        smoke.push({ sp, t: i / 6 });
-      }
-      g.position.set(f.x, this.level.heightAt(f.x, f.z), f.z);
-      g.rotation.y = Math.atan2(f.nx, f.nz);
-      this.add(g);
-      this.altars.push({ id: f.id, group: g, candles, sticks, tips, smoke, topY, lit: false });
-    }
+    for (const f of this.level.fuses) this.altars.push(buildShrine(this, f));
   }
 
   collectFuse(id) {
     const a = this.altars.find((x) => x.id === id);
     if (!a) return;
-    a.lit = true;
-    a.sticks.visible = true;
+    a.setLit(true);
   }
 
   setPower(on) {
@@ -700,7 +633,16 @@ export class World {
     this.dragon.setFire(on);
   }
 
+  // B supplies authoritative state; these effects never write it back.
+  updateHorror(dt, camera, state) {
+    if (!this.apparitions) this.apparitions = new Apparitions(this.group, this.level, state.viewerId);
+    this.apparitions.update(dt, camera, state);
+  }
+
   dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.apparitions?.dispose();
     this.scene.remove(this.group);
     for (const light of this.pool) this.scene.remove(light);
     const sharedGeometry = new Set();
@@ -744,6 +686,7 @@ export class World {
       const distance = camPos ? Math.hypot(chunk.cx - camPos.x, chunk.cz - camPos.z) : 0;
       chunk.group.visible = distance < (this.quality === 'low' ? 1800 : 3300);
       chunk.detail.visible = distance < (this.quality === 'low' ? 350 : 650);
+      if (chunk.fine) chunk.fine.visible = distance < (this.quality === 'low' ? 210 : 380);
     }
     if (t >= this.nextLightUpdate) {
       this.nextLightUpdate = t + 1 / 15;
@@ -871,18 +814,9 @@ export class World {
     } // throttled grid lights
 
     // 5. Altars: candles flicker; lit incense smokes.
-    for (const a of this.altars) {
-      for (const c of a.candles) c.material.opacity = 0.55 + Math.sin(t * 11 + a.id * 3) * 0.2 + Math.random() * 0.15;
-      if (!a.lit) continue;
-      for (const tip of a.tips) tip.material.opacity = 0.7 + Math.random() * 0.3;
-      for (const s of a.smoke) {
-        s.t = (s.t + 0.004) % 1;
-        s.sp.position.y = a.topY + 0.45 + s.t * 1.4;
-        s.sp.position.x = Math.sin(s.t * 6 + t + a.id) * 0.08 * s.t;
-        s.sp.scale.setScalar(0.1 + s.t * 0.45);
-        s.sp.material.opacity = Math.sin(s.t * Math.PI) * 0.35;
-      }
-    }
+    const dt = this.lastVisualTime == null ? 0 : Math.max(0, Math.min(0.1, t - this.lastVisualTime));
+    this.lastVisualTime = t;
+    for (const a of this.altars) updateShrine(a, t, dt);
   }
 
   lightAt(x, z) {

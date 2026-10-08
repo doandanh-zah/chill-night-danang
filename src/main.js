@@ -32,11 +32,11 @@ const saveSettings = () => {
 const canvas = $('game');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.12;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070a12);
-scene.fog = new THREE.FogExp2(0x0a0e18, 0.00048);
-scene.add(new THREE.AmbientLight(0x8090b0, 0.08));
+scene.fog = new THREE.FogExp2(0x101624, 0.00054);
+scene.add(new THREE.AmbientLight(0x8b9aba, 0.14));
 const camera = new THREE.PerspectiveCamera(72, 1, 0.08, 18000);
 scene.add(camera);
 
@@ -56,6 +56,7 @@ function resize() {
   post?.setSize(w, h, pixelRatio());
 }
 function rebuildPost() {
+  post?.dispose();
   post = new PostFX(renderer, scene, camera, settings.quality);
   resize();
 }
@@ -132,6 +133,7 @@ function stopAttract() {
   if (!attract) return;
   attract.world.dispose();
   scene.remove(attract.monster.root);
+  attract.monster.dispose();
   attract = null;
 }
 function updateAttract(dt) {
@@ -405,14 +407,19 @@ function wireNet() {
 }
 
 // ---------- round ----------
+function disposeRound() {
+  if (!game) return;
+  game.destroy();
+  game.mview.dispose();
+  for (const p of game.players.values()) p.view?.dispose();
+  game = null;
+}
+
 async function startRound(seed) {
   show('loading');
   setBar('load-bar', 0.2);
   stopAttract();
-  if (game) {
-    game.destroy();
-    game = null;
-  }
+  disposeRound();
   await new Promise((r) => setTimeout(r, 30));
   setBar('load-bar', 0.6);
   game = new Game({
@@ -500,7 +507,7 @@ function onRoundEnd(ev) {
     const ss = String(ev.time % 60).padStart(2, '0');
     $('end-stats').innerHTML = `<p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
     show('end');
-    audio.play(ev.win ? 'bell' : 'glitch4', { vol: 0.6, rate: ev.win ? 1 : 0.7 });
+    audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game?.seed}:${ev.win}` });
   }, 1800);
 }
 
@@ -515,10 +522,7 @@ $('btn-again').onclick = () => {
 $('btn-end-menu').onclick = () => leaveAll();
 
 function backToLobby() {
-  if (game) {
-    game.destroy();
-    game = null;
-  }
+  disposeRound();
   input.enabled = false;
   input.releaseLock();
   if (net?.isHost) {
@@ -530,10 +534,7 @@ function backToLobby() {
 }
 
 function leaveAll(msg) {
-  if (game) {
-    game.destroy();
-    game = null;
-  }
+  disposeRound();
   voice?.close();
   voice = null;
   net?.close();
@@ -563,6 +564,15 @@ function step(render) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
     game.update(dt, actions);
+    game.world.updateHorror(dt, camera, {
+      viewerId: game.myId,
+      alive: game.local.alive && !game.local.escaped && !game.jumpscare,
+      chasing: game.mon.s === 'chase' || game.mon.s === 'grab',
+      hidden: !!game.me.hidden,
+      enabled: render && current === null && !document.hidden && !game.over,
+      realMonster: game.mon.s === 'dormant' ? null : game.mon,
+      questStage: game.quest?.stage ?? null,
+    });
     if (render) post.render(elapsed, game.fear, game.hit, game.deadFx);
   } else {
     input.takeActions();

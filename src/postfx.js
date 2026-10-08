@@ -25,21 +25,21 @@ const VHSShader = {
       vec2 cc = uv - 0.5;
       uv = 0.5 + cc * (1.0 + 0.035 * dot(cc, cc));
       float band = smoothstep(0.0, 0.02, abs(fract(uv.y * 0.6 - time * 0.07) - 0.5) - 0.47);
-      float glitch = step(0.985 - hit * 0.2 - fear * 0.012, rnd(vec2(floor(time * 20.0), floor(uv.y * 40.0))));
-      uv.x += (glitch * (rnd(vec2(time, uv.y)) - 0.5) * 0.06) + (1.0 - band) * 0.003 + hit * sin(uv.y * 80.0 + time * 50.0) * 0.01;
-      float ab = 0.0012 + fear * 0.004 + hit * 0.02;
+      float glitch = step(0.985 - hit * 0.08 - fear * 0.012, rnd(vec2(floor(time * 20.0), floor(uv.y * 40.0))));
+      uv.x += (glitch * (rnd(vec2(time, uv.y)) - 0.5) * 0.06) + (1.0 - band) * 0.003 + hit * sin(uv.y * 80.0 + time * 50.0) * 0.003;
+      float ab = 0.0012 + fear * 0.004 + hit * 0.006;
       vec3 col;
       col.r = texture2D(tDiffuse, uv + vec2(ab, 0.0)).r;
       col.g = texture2D(tDiffuse, uv).g;
       col.b = texture2D(tDiffuse, uv - vec2(ab, 0.0)).b;
       float n = rnd(uv * res + fract(time * 7.13));
-      col += (n - 0.5) * (0.07 + fear * 0.06 + hit * 0.4);
+      col += (n - 0.5) * (0.035 + fear * 0.04 + hit * 0.14);
       col *= 0.96 + 0.04 * sin(uv.y * res.y * 1.4);
       col *= mix(1.0, 0.82, 1.0 - band);
-      float v = smoothstep(0.85, 0.2, length(cc) * (1.0 + fear * 0.35));
-      col *= mix(0.25, 1.0, v);
+      float v = (1.0 - smoothstep(0.2, 0.85, length(cc) * (1.0 + fear * 0.35)));
+      col *= mix(0.52, 1.0, v);
       col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * vec3(1.0, 0.75, 0.7), dead * 0.85);
-      col = mix(col, vec3(0.5, 0.0, 0.0), hit * 0.25);
+      col = mix(col, vec3(0.5, 0.0, 0.0), hit * 0.18);
       if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) col = vec3(0.0);
       gl_FragColor = vec4(col, 1.0);
     }`,
@@ -51,13 +51,18 @@ export class PostFX {
     this.composer = new EffectComposer(renderer);
     this.composer.addPass(new RenderPass(scene, camera));
     if (quality === 'high') {
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.35, 0.5, 0.82);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.23, 0.45, 0.92);
       this.composer.addPass(this.bloom);
     }
     this.composer.addPass(new OutputPass());
     this.vhs = new ShaderPass(VHSShader);
     this.composer.addPass(this.vhs);
     this.u = this.vhs.uniforms;
+  }
+
+  dispose() {
+    for (const pass of this.composer.passes) pass.dispose?.();
+    this.composer.dispose();
   }
 
   setSize(w, h, pr) {

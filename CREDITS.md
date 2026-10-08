@@ -47,6 +47,13 @@ Attribution is not required but given gladly.
 Libraries: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [Vite](https://vite.dev) (MIT).
 Font: [VT323](https://fonts.google.com/specimen/VT323) (OFL), loaded from Google Fonts.
 
-River, wind, distant motorbikes, the ghost's hummed lullaby, the dragon's fire, heartbeat and chase music are synthesized at runtime with the Web Audio API. Business signboards (names from OSM), shutters, window grilles and other street textures are drawn procedurally.
+River, wind, distant motorbikes, the dragon's fire and heartbeat are synthesized at runtime with the Web Audio API. Ghost breathing and chase now use filtered, enveloped montages of the existing credited moan/howl/creak recordings; the new event scream and ritual APIs likewise edit shipped recordings. These are fictional sound design, not recorded liturgy. Business signboards (names from OSM), shutters, window grilles and other street textures are drawn procedurally.
 
 APEC pavilion, Cham museum, Han/Tran Thi Ly bridges and the carp sculpture are procedural approximations created in code. Architectural references (viewed only, not copied into assets) are linked in [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
+
+
+Group A added procedural roadside am, domestic Thần Tài–Ông Địa cabinet and a
+fictional single-bay miếu model (the larger hall is staged, not placed live).
+Roof/frame/ceramics/offerings/wear and local apparition geometry are generated
+in code. Architecture references were read only; no new image/model/audio/data
+was downloaded. Source distinctions and links: [docs/A_SHRINES.md](docs/A_SHRINES.md).

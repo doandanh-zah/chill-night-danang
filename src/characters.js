@@ -88,45 +88,78 @@ const GHOST_BONES = {
 
 function ghostFaceTexture() {
   const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 320;
+  c.width = 384; c.height = 512;
   const g = c.getContext('2d');
-  const grd = g.createRadialGradient(128, 150, 20, 128, 160, 150);
-  grd.addColorStop(0, '#f4f1ea');
-  grd.addColorStop(0.7, '#cfd2d0');
-  grd.addColorStop(1, 'rgba(160,170,170,0)');
-  g.fillStyle = grd;
+  // An uneven, smoke-stained face with a narrow jaw. The old round sockets and
+  // flat white oval read as a symbol; mottled shadows keep features ambiguous.
   g.beginPath();
-  g.ellipse(128, 160, 100, 140, 0, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = '#050505';
-  for (const x of [88, 168]) {
-    g.beginPath();
-    g.ellipse(x, 135, 24, 30, 0, 0, Math.PI * 2);
-    g.fill();
+  g.moveTo(188, 24);
+  g.bezierCurveTo(292, 26, 326, 115, 310, 252);
+  g.bezierCurveTo(298, 331, 244, 439, 198, 465);
+  g.bezierCurveTo(157, 455, 91, 353, 74, 279);
+  g.bezierCurveTo(47, 145, 78, 29, 188, 24);
+  g.closePath();
+  const skin = g.createLinearGradient(50, 90, 318, 422);
+  skin.addColorStop(0, '#626c68'); skin.addColorStop(0.42, '#a5aaa0');
+  skin.addColorStop(0.7, '#858b82'); skin.addColorStop(1, '#454e4a');
+  g.fillStyle = skin; g.fill();
+  g.save(); g.clip();
+  for (let i = 0; i < 170; i++) {
+    const x = 43 + ((i * 73) % 283), y = 39 + ((i * 137) % 432);
+    g.fillStyle = i % 3 ? 'rgba(29,36,34,0.055)' : 'rgba(184,184,158,0.07)';
+    g.beginPath(); g.ellipse(x, y, 3 + i % 9, 5 + i % 11, i * 0.6, 0, Math.PI * 2); g.fill();
   }
-  // tears of something dark
-  g.strokeStyle = 'rgba(20,0,0,0.85)';
-  g.lineWidth = 5;
-  for (const x of [84, 172]) {
-    g.beginPath();
-    g.moveTo(x, 160);
-    g.bezierCurveTo(x - 4, 200, x + 6, 230, x, 280);
-    g.stroke();
+  // Cheek/temple hollows and asymmetric sockets fade rather than round outlines.
+  for (const [x, y, w, h] of [[115, 202, 55, 40], [263, 186, 49, 44], [91, 318, 30, 65], [275, 305, 26, 72]]) {
+    const shade = g.createRadialGradient(x, y, 2, x, y, Math.max(w, h));
+    shade.addColorStop(0, 'rgba(11,16,17,0.9)'); shade.addColorStop(1, 'rgba(27,34,31,0)');
+    g.fillStyle = shade; g.beginPath(); g.ellipse(x, y, w, h, x < 180 ? -0.25 : 0.15, 0, Math.PI * 2); g.fill();
   }
-  g.fillStyle = '#0a0000';
-  g.beginPath();
-  g.ellipse(128, 238, 26, 48, 0, 0, Math.PI * 2);
-  g.fill();
+  for (const [x, y, tilt] of [[116, 209, -0.14], [258, 195, 0.17]]) {
+    g.save(); g.translate(x, y); g.rotate(tilt);
+    g.fillStyle = '#080d0e'; g.beginPath();
+    g.moveTo(-27, 2); g.quadraticCurveTo(-5, -11, 25, -3);
+    g.quadraticCurveTo(4, 13, -27, 2); g.fill();
+    g.fillStyle = 'rgba(145,155,146,0.35)';
+    g.fillRect(-4, 3, 5, 1); g.restore();
+  }
+  g.strokeStyle = 'rgba(37,44,40,0.38)'; g.lineWidth = 2;
+  for (const [x, y, end] of [[104, 224, 346], [273, 212, 311], [262, 224, 360]]) {
+    g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x - 9, y + 41, x + 5, end - 35, x - 7, end); g.stroke();
+  }
+  // Unequal nasolabial folds and an off-centre gaping mouth, with soft edges.
+  g.strokeStyle = 'rgba(36,42,37,0.55)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(186, 228); g.bezierCurveTo(174, 250, 163, 278, 172, 293); g.stroke();
+  g.beginPath(); g.moveTo(204, 289); g.bezierCurveTo(244, 299, 256, 351, 245, 396); g.stroke();
+  const mouthShadow = g.createRadialGradient(190, 370, 8, 193, 370, 68);
+  mouthShadow.addColorStop(0, '#070a0a'); mouthShadow.addColorStop(0.55, '#111916'); mouthShadow.addColorStop(1, 'rgba(41,48,42,0)');
+  g.fillStyle = mouthShadow; g.beginPath(); g.ellipse(191, 369, 48, 72, -0.1, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#070c0b'; g.beginPath(); g.moveTo(171, 319);
+  g.bezierCurveTo(193, 306, 214, 325, 216, 351);
+  g.bezierCurveTo(225, 391, 206, 425, 180, 414);
+  g.bezierCurveTo(154, 389, 160, 343, 171, 319); g.fill();
+  // Two indistinct tooth fragments, never a regular smiling row.
+  g.fillStyle = 'rgba(124,130,110,0.35)';
+  g.beginPath(); g.moveTo(173, 322); g.lineTo(179, 325); g.lineTo(178, 332); g.lineTo(173, 330); g.fill();
+  g.beginPath(); g.moveTo(195, 323); g.lineTo(201, 327); g.lineTo(198, 334); g.fill();
+  g.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
 
+// Local visual framing metadata for the Game-owned lunge; no gameplay state.
+export const MONSTER_REVEAL_FRAMING = Object.freeze({
+  anchorMinY: 1.78,
+  anchorMaxZ: 0.025,
+  faceOffsetY: -0.025,
+  faceOffsetZ: 0.17,
+});
+
 export class MonsterView extends CharacterBase {
   constructor(human) {
     super(human, MONSTER.height, 0.86);
-    const skin = new THREE.MeshStandardMaterial({ color: 0xe8e6e0, roughness: 0.9, emissive: 0x2a2c30 });
+    const skin = new THREE.MeshStandardMaterial({ color: 0xbec6bc, roughness: 0.95, emissive: 0x121a18 });
     this.model.traverse((o) => {
       if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => skin) : skin;
     });
@@ -165,18 +198,38 @@ export class MonsterView extends CharacterBase {
       if (front) this.front.push(m);
       return m;
     };
-    for (let i = 0; i < 7; i++) strand(-0.11 + i * 0.037, 0.15 + (i % 2) * 0.008, 0.72 + Math.random() * 0.12, 0.05, true);
-    for (let i = 0; i < 9; i++) strand(-0.15 + i * 0.037, -0.13 - (i % 2) * 0.01, 0.95 + Math.random() * 0.15, 0.05, false).rotation.y = Math.PI;
+    for (let i = 0; i < 7; i++) strand(-0.11 + i * 0.037, 0.15 + (i % 2) * 0.008, 0.72 + Math.random() * 0.12, 0.026, true);
+    for (let i = 0; i < 9; i++) strand(-0.15 + i * 0.037, -0.13 - (i % 2) * 0.01, 0.95 + Math.random() * 0.15, 0.029, false).rotation.y = Math.PI;
     for (const sx of [-1, 1])
-      for (let i = 0; i < 3; i++) strand(sx * 0.15, -0.08 + i * 0.07, 0.8 + Math.random() * 0.1, 0.05, false).rotation.y = (sx * Math.PI) / 2;
+      for (let i = 0; i < 3; i++) strand(sx * 0.15, -0.08 + i * 0.07, 0.8 + Math.random() * 0.1, 0.029, false).rotation.y = (sx * Math.PI) / 2;
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8, 0, Math.PI * 2, 0, Math.PI / 1.7), hairMat);
-    cap.position.y = 0.06;
+    cap.position.set(0, 0.075, -0.045);
     this.hair.add(cap);
-    this.face = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), new THREE.MeshBasicMaterial({ map: ghostFaceTexture(), transparent: true }));
-    this.face.position.set(0, -0.02, 0.13);
+    this.face = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), new THREE.MeshStandardMaterial({ map: ghostFaceTexture(), transparent: true, alphaTest: 0.03, roughness: 1, color: 0xaeb8ae, emissive: 0x090c0b, side: THREE.DoubleSide }));
+    this.face.position.set(0, MONSTER_REVEAL_FRAMING.faceOffsetY, MONSTER_REVEAL_FRAMING.faceOffsetZ);
     this.face.visible = false;
     this.hair.add(this.face);
+    // The lower jaw is a shallow dimensional silhouette, separate from the
+    // face plane. Hair initially hides it; reveal opens it in a delayed snap.
+    const jawMat = new THREE.MeshStandardMaterial({ color: 0x6c776e, roughness: 1, emissive: 0x050806 });
+    this.jaw = new THREE.Group();
+    this.jaw.position.set(0, -0.07, 0.14);
+    const chin = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 6), jawMat);
+    chin.scale.set(1.7, 0.3, 0.25); chin.position.set(0, -0.102, -0.022);
+    this.jaw.add(chin);
+    for (const x of [-0.035, 0.035]) {
+      const edge = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.004, 0.055, 6), jawMat);
+      edge.position.set(x, -0.08, -0.022); edge.rotation.z = x > 0 ? -0.28 : 0.28;
+      this.jaw.add(edge);
+    }
+    this.jaw.visible = false;
+    this.hair.add(this.jaw);
     this.root.add(this.hair);
+    this.ownedGeometries = new Set([this.skirt.geometry, ...this.panels.map((p) => p.mesh.geometry)]);
+    this.hair.traverse((o) => { if (o.isMesh) this.ownedGeometries.add(o.geometry); });
+    this.ownedMaterials = new Set([skin, cloth, hairMat, this.face.material, jawMat]);
+    this.revealAge = 0;
+    this.revealAmount = 0;
 
     this.revealed = false;
     this.speedFactor = 0;
@@ -193,11 +246,20 @@ export class MonsterView extends CharacterBase {
   // Jumpscare: the hair parts to show the face.
   reveal(on) {
     this.revealed = on;
+    this.revealAge = 0;
     this.face.visible = on;
+    this.jaw.visible = on;
+    if (!on) this.revealAmount = 0;
   }
 
   update(dt) {
     this.time += dt;
+    this.revealAge += dt;
+    this.revealAmount = this.revealed ? Math.min(1, this.revealAge / 0.18) : 0;
+    const snap = this.revealed ? Math.max(0, Math.min(1, (this.revealAge - 0.09) / 0.13)) : 0;
+    this.face.scale.y = 1 + snap * 0.11;
+    this.jaw.rotation.x = -snap * 0.68;
+    this.jaw.scale.y = 1 + snap * 0.18;
     super.update(dt);
     for (const [name, sc] of Object.entries(GHOST_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
     // Head hangs to one side; random snaps on top.
@@ -216,21 +278,34 @@ export class MonsterView extends CharacterBase {
     // Float and lean into the glide.
     const s = this.speedFactor;
     this.model.position.y = 0.16 + Math.sin(this.time * 1.4) * 0.05;
-    this.model.rotation.x = s * 0.28;
+    // Game owns the .75 → .35 m root lunge. A positive full-body lean here
+    // previously pushed the head through the camera during the real attack.
+    this.model.rotation.x = this.revealed ? -0.08 : s * 0.28;
+    // A held crooked posture follows the initial reveal, with one small recoil.
+    this.model.rotation.z = this.revealed ? -0.11 + Math.sin(Math.min(this.revealAge, 0.5) * 17) * 0.025 : 0;
     this.root.updateMatrixWorld(true);
 
     if (this.head) {
       const hp = this.root.worldToLocal(this.head.getWorldPosition(this._v));
       const top = this.headTop ? this.root.worldToLocal(this.headTop.getWorldPosition(this._v2)) : hp.clone().add(new THREE.Vector3(0, 0.3, 0));
       this.hair.position.copy(hp).lerp(top, 0.6);
-      this.hair.rotation.set(0, this.twitch > 0 ? this.twitchAxis.y * 0.4 : 0, 0);
+      // Attack clips may also translate the head locally. Bound the face anchor
+      // in reveal mode: face z=.17 plus anchor≤.025 stays inside the root lunge.
+      // This changes only local visual geometry, never host monster/root motion.
+      if (this.revealed) {
+        this.hair.position.z = Math.min(this.hair.position.z, MONSTER_REVEAL_FRAMING.anchorMaxZ);
+        // The attack can bow its head below the camera near the end of the
+        // lunge. Clamp the recomputed anchor, never accumulate an offset.
+        this.hair.position.y = Math.max(this.hair.position.y, MONSTER_REVEAL_FRAMING.anchorMinY);
+      }
+      this.hair.rotation.set(this.revealAmount * -0.08, this.twitch > 0 && !this.revealed ? this.twitchAxis.y * 0.4 : 0, this.revealAmount * -0.1);
       for (const st of this.hair.children) {
         const u = st.userData;
         if (u.phase === undefined) continue;
         // Gentle sway; streams back when she rushes; the face curtain parts on reveal.
-        st.rotation.x = Math.sin(this.time * 1.6 + u.phase) * 0.04 + (u.front ? -s * 0.5 : 0);
-        st.position.x = u.x + (this.revealed && u.front ? Math.sign(u.x || 0.01) * 0.12 : 0);
-        st.rotation.z = this.revealed && u.front ? Math.sign(u.x || 0.01) * 0.35 : 0;
+        st.rotation.x = Math.sin(this.time * 1.6 + u.phase) * 0.04 + (u.front ? -s * 0.15 : 0);
+        st.position.x = u.x + (u.front ? Math.sign(u.x || 0.01) * 0.06 * this.revealAmount : 0);
+        st.rotation.z = u.front ? Math.sign(u.x || 0.01) * 0.1 * this.revealAmount : 0;
       }
     }
     if (this.hips) {
@@ -252,6 +327,19 @@ export class MonsterView extends CharacterBase {
         pos.needsUpdate = true;
       }
     }
+  }
+  // B calls this from Game.destroy after scene.remove(mview.root). Shared FBX
+  // mesh geometry/skin textures are deliberately retained for the next round.
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.mixer.stopAllAction();
+    this.mixer.uncacheRoot(this.model);
+    this.face.material.map?.dispose();
+    for (const g of this.ownedGeometries) g.dispose();
+    for (const m of this.ownedMaterials) m.dispose();
+    this.ownedGeometries.clear();
+    this.ownedMaterials.clear();
   }
 }
 
@@ -283,6 +371,7 @@ export class PlayerView extends CharacterBase {
     this.model.traverse((o) => {
       if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => mat) : mat;
     });
+    this.bodyMaterial = mat;
     this.tag = nameTag(name, color);
     this.tag.position.y = 2.05;
     this.root.add(this.tag);
@@ -297,4 +386,18 @@ export class PlayerView extends CharacterBase {
     this.beam.position.y = 1.45;
     this.root.add(this.beam);
   }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.mixer.stopAllAction();
+    this.mixer.uncacheRoot(this.model);
+    this.bodyMaterial.dispose();
+    this.tag.material.map?.dispose();
+    this.tag.material.dispose();
+    // Sprite geometry is shared inside Three.js; only the owned beam is freed.
+    this.beam.geometry.dispose();
+    this.beam.material.dispose();
+  }
+
 }

@@ -177,6 +177,7 @@ export function buildCityBuildings(w) {
   const awningMat = w.mat({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide });
   const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
   w.cityChunks = [];
+  w.facadeDetailCounts = { decorated: 0, grilles: 0, roofUtilities: 0 };
   const hash = (s) => {
     let h = 2166136261;
     for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
@@ -205,6 +206,7 @@ export function buildCityBuildings(w) {
           metal: new GeoBuilder(),
           awnings: new GeoBuilder(true),
           roof: new GeoBuilder(),
+          fineMetal: new GeoBuilder(),
         }),
       );
     const frontage = FRONTAGES.get(building.id);
@@ -294,6 +296,44 @@ export function buildCityBuildings(w) {
               [0.5, 0.5],
               [0, 0.5],
             ]);
+          }
+        }
+        // Da Nang tube-house vocabulary: painted portals, party-wall seams,
+        // tide marks and security grilles. Decoration follows OSM facade edges;
+        // nothing at walking height projects more than 4 cm into the street.
+        if (near && i === frontage.edge && len > 2.8 && len < 34) {
+          w.facadeDetailCounts.decorated++;
+          const style = seed % 5;
+          const trim = col.clone().multiplyScalar(style === 0 ? 0.63 : 1.13);
+          const faceColor = (u0,u1,y0,y1,color,out=0.035) => chunk.awnings.quad(
+            [a[0]+dx*u0+n[0]*out,y0,a[1]+dz*u0+n[2]*out],
+            [a[0]+dx*u1+n[0]*out,y0,a[1]+dz*u1+n[2]*out],
+            [a[0]+dx*u1+n[0]*out,y1,a[1]+dz*u1+n[2]*out],
+            [a[0]+dx*u0+n[0]*out,y1,a[1]+dz*u0+n[2]*out], n,
+            [[0,0],[1,0],[1,1],[0,1]], color);
+          for (const u of [0.04,len-0.23]) faceColor(u,u+0.18,0.12,Math.min(h,7),trim);
+          faceColor(0.22,len-0.22,2.73,2.85,trim);
+          // Uneven dark lower plaster records flood/damp wear, without signs.
+          faceColor(0.02,len-0.02,0.03,0.14+(seed%7)*0.035,col.clone().multiplyScalar(0.48),0.016);
+          if (style < 3) {
+            for (let floor=1;floor<Math.min(floors,4);floor++) {
+              const center = Math.min(len/2,2.3), bottom = floor*3.3+0.65;
+              for (let u=center-0.73;u<center+0.76;u+=0.24) {
+                quad(chunk.fineMetal,u,u+0.024,bottom,bottom+1.8,[[0,0],[1,0],[1,1],[0,1]],0.06);
+                w.facadeDetailCounts.grilles++;
+              }
+              quad(chunk.fineMetal,center-0.8,center+0.8,bottom+0.85,bottom+0.88,[[0,0],[1,0],[1,1],[0,1]],0.063);
+            }
+          }
+          // A few rooftop service boxes entirely inside existing roof footprints.
+          // Fine geometry has its own short-distance culling gate.
+          if (seed % 4 === 0 && len > 5) {
+            const rx = mx-n[0]*1.1, rz = mz-n[2]*1.1;
+            const corners = [[rx-.4,rz-.4],[rx+.4,rz-.4],[rx+.4,rz+.4],[rx-.4,rz+.4]];
+            if (corners.every(([x,z])=>inside(x,z,p))) {
+              chunk.fineMetal.box(rx-.38,h,rz-.38,rx+.38,h+0.75,rz+.38);
+              w.facadeDetailCounts.roofUtilities++;
+            }
           }
         }
         // Overhead details leave ground-level interaction/hiding approaches clear.
@@ -435,8 +475,9 @@ export function buildCityBuildings(w) {
   }
   for (const c of chunks.values()) {
     const group = new THREE.Group(),
-      detail = new THREE.Group();
-    group.add(detail);
+      detail = new THREE.Group(),
+      fine = new THREE.Group();
+    group.add(detail, fine);
     for (const [key, mat, isDetail] of [
       ['walls', wallMat, false],
       ['roof', roofMat, false],
@@ -446,12 +487,13 @@ export function buildCityBuildings(w) {
       ['signs', signMat, true],
       ['metal', metalMat, true],
       ['awnings', awningMat, true],
+      ['fineMetal', metalMat, true],
     ]) {
       if (c[key].empty) continue;
-      (isDetail ? detail : group).add(new THREE.Mesh(c[key].build(), mat));
+      (key === 'fineMetal' ? fine : isDetail ? detail : group).add(new THREE.Mesh(c[key].build(), mat));
     }
     w.add(group);
-    w.cityChunks.push({ group, detail, cx: c.cx, cz: c.cz });
+    w.cityChunks.push({ group, detail, fine, cx: c.cx, cz: c.cz });
   }
 }
 

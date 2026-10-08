@@ -237,3 +237,13 @@ Output: `public/assets/data/danang-map.json`, ODbL 1.0. Game tải database loca
 này; không gọi OSM khi chơi. Database được tải trực tiếp trong How-to, có ghi công
 liên tục ở góc màn hình, đầy đủ ở CREDITS.md. Giữ CC BY 4.0 của model Cầu Rồng.
 Không tải thêm model 3D, không sửa bản gốc `raw/cau-rong/`, chưa deploy production.
+
+
+## Checkpoint visual A sau `296f569`
+
+Không đổi extract OSM/địa lý/tỷ lệ/version. Ánh hắt/fog/VHS mới, chi tiết mặt
+tiền theo footprint và model am/đồ thờ đã gắn vào World. Bóng ma ngoại vi là
+visual riêng người nhìn, không đổi navigation/ma thật/quest. Miếu lớn có contract
+riêng nhưng chưa đặt vào map. Hồ sơ hiện hành và giới hạn tích hợp:
+[A_CHECKPOINT.md](A_CHECKPOINT.md), [A_VISUAL_EVIDENCE.md](A_VISUAL_EVIDENCE.md),
+[A_SHRINES.md](A_SHRINES.md), [A_AUDIO.md](A_AUDIO.md).

@@ -1,5 +1,5 @@
 // Web Audio engine: positional one-shots, synthesized night ambience (river,
-// wind, distant motorbikes, drone, heartbeat, chase pulse), the ghost's hummed lullaby,
+// wind, distant motorbikes, drone, heartbeat, recorded chase/breath),
 // and a shared reverb send for the echo between the buildings.
 
 const SFX = [
@@ -17,8 +17,18 @@ export class AudioEngine {
     this.ctx = new AC();
     this.buffers = {};
     this.master = this.ctx.createGain();
-    this.master.connect(this.ctx.destination);
+    // Leave output headroom for simultaneous co-op events; compression is a
+    // safety net, not a loudness boost. Voice and every old/new SFX obey master.
+    this.limiter = this.ctx.createDynamicsCompressor();
+    this.limiter.threshold.value = -8;
+    this.limiter.knee.value = 3;
+    this.limiter.ratio.value = 12;
+    this.limiter.attack.value = 0.003;
+    this.limiter.release.value = 0.2;
+    this.master.connect(this.limiter);
+    this.limiter.connect(this.ctx.destination);
     this.sfx = this.ctx.createGain();
+    this.sfx.gain.value = 0.65;
     this.sfx.connect(this.master);
     this.amb = this.ctx.createGain();
     this.amb.gain.value = 0;
@@ -37,10 +47,13 @@ export class AudioEngine {
     this.occluded = new WeakMap();
     this.heartTimer = 0;
     this.started = false;
+    this.oneShots = new Set();
+    this.eventIds = new Set();
+    this.eventTimes = new Map();
   }
 
   setVolume(v) {
-    this.master.gain.value = v;
+    this.master.gain.value = Math.max(0, Math.min(1, Number(v) || 0));
   }
 
   setAmbientVolume(v) {
@@ -114,39 +127,125 @@ export class AudioEngine {
     return p;
   }
 
-  // opts: { pos:[x,y,z], vol, rate, reverb, muffled, ref }
+  trackSource(src, nodes) {
+    this.oneShots.add(src);
+    src.onended = () => {
+      this.oneShots.delete(src);
+      nodes.forEach(n => n.disconnect());
+    };
+  }
+
+  // Existing API preserved. New optional delay/duration/attack/release provide
+  // performance timing without wall-clock timers surviving round teardown.
   play(name, opts = {}) {
     const buf = this.buffers[name];
     if (!buf) return null;
-    const src = this.ctx.createBufferSource();
+    const c = this.ctx, src = c.createBufferSource(), nodes = [src];
     src.buffer = buf;
-    src.playbackRate.value = opts.rate ?? 1;
-    const g = this.ctx.createGain();
-    g.gain.value = opts.vol ?? 1;
+    const rate = Math.max(0.35, Math.min(2, opts.rate ?? 1));
+    src.playbackRate.value = rate;
+    const g = c.createGain();
+    nodes.push(g);
+    const t = c.currentTime + Math.max(0, opts.delay || 0);
+    const dur = Math.min(buf.duration / rate, opts.duration ?? buf.duration / rate);
+    const vol = Math.max(0, Math.min(1, opts.vol ?? 1));
+    g.gain.setValueAtTime(0, c.currentTime);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + Math.min(dur * 0.2, opts.attack ?? 0.012));
+    g.gain.setValueAtTime(vol, t + Math.max(dur * 0.2, dur - (opts.release ?? 0.08)));
+    g.gain.linearRampToValueAtTime(0, t + dur);
     let node = src;
-    if (opts.muffled) {
-      const lp = this.ctx.createBiquadFilter();
+    if (opts.muffled || opts.lowpass) {
+      const lp = c.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.value = 700;
+      lp.frequency.value = opts.lowpass || 700;
+      nodes.push(lp);
       node.connect(lp);
       node = lp;
     }
     node.connect(g);
     let out = g;
     if (opts.pos) {
-      const p = this.panner(opts.pos[0], opts.pos[1], opts.pos[2], opts.ref ?? 2);
+      const p = this.panner(...opts.pos, opts.ref ?? 2, opts.maxDistance ?? 40);
+      nodes.push(p);
       g.connect(p);
       out = p;
     }
     out.connect(this.sfx);
     if (opts.reverb) {
-      const s = this.ctx.createGain();
-      s.gain.value = opts.reverb;
-      out.connect(s);
-      s.connect(this.reverbSend);
+      const send = c.createGain();
+      send.gain.value = Math.min(0.65, opts.reverb);
+      nodes.push(send);
+      out.connect(send);
+      send.connect(this.reverbSend);
     }
-    src.start();
+    this.trackSource(src, nodes);
+    src.start(t);
+    src.stop(t + dur + 0.01);
     return src;
+  }
+
+  // No quest state here. B emits these only after its authoritative event.
+  // Stable event ids deduplicate snapshot/event re-delivery within one round.
+  event(kind, opts = {}) {
+    const cooldown = { ritual: 6, apparition: 18, clue: 2, jumpscare: 4, escape: 4, failure: 4 }[kind];
+    if (cooldown === undefined) return false;
+    const t = this.ctx.currentTime;
+    if (opts.id != null && this.eventIds.has(String(opts.id))) return false;
+    if (t - (this.eventTimes.get(kind) ?? -Infinity) < cooldown) return false;
+    if (opts.id != null) this.eventIds.add(String(opts.id));
+    this.eventTimes.set(kind, t);
+    if (kind === 'ritual') this.ritual(opts);
+    else if (kind === 'jumpscare') this.jumpscare(opts);
+    else if (kind === 'apparition') this.play('moan4', { ...opts, vol: 0.13, rate: 0.7, lowpass: 1100, reverb: 0.35, duration: 2.3, attack: 0.4, release: 0.7 });
+    else if (kind === 'escape') this.play('latch', { ...opts, vol: 0.25, rate: 0.8, lowpass: 2400, duration: 1.1, reverb: 0.18 });
+    else if (kind === 'failure') this.play('moan2', { ...opts, vol: 0.24, rate: 0.75, lowpass: 1200, duration: 2.4, attack: 0.25, reverb: 0.3 });
+    else this.play('creak2', { ...opts, vol: 0.15, rate: 0.82, lowpass: 1400, duration: 1.3 });
+    return true;
+  }
+
+  ritual(opts = {}) {
+    // Ceramic/wood contact then a distant exhalation. No completion bell or
+    // synth tone; the silence between layers is part of the event.
+    this.play('click', { ...opts, vol: 0.17, rate: 0.7, lowpass: 2200, duration: 0.6 });
+    this.play('creak2', { ...opts, vol: 0.19, rate: 0.62, lowpass: 1500, delay: 0.16, duration: 1.6, attack: 0.1, reverb: 0.2 });
+    this.play('moan3', { ...opts, vol: 0.22, rate: 0.72, lowpass: 1700, delay: 0.85, duration: 3.1, attack: 0.5, release: 1, reverb: 0.45 });
+  }
+
+  jumpscare(opts = {}) {
+    // Breath intake, throat onset, then a lower strained tail aligned to reveal.
+    // Existing recordings only; no glitch layer and no louder master setting.
+    this.play('moan1', { ...opts, vol: 0.28, rate: 1.14, lowpass: 1900, duration: 0.28 });
+    this.play('fscream2', { ...opts, vol: 0.68, rate: 0.91, delay: 0.08, duration: 1.45, reverb: 0.22, lowpass: 6500 });
+    this.play('fscream3', { ...opts, vol: 0.22, rate: 0.64, delay: 0.34, duration: 1.3, attack: 0.15, reverb: 0.3, lowpass: 3200 });
+  }
+
+  // Bake a sparse non-musical breath montage from shipped vocal/wood recordings.
+  // Gaps and unequal attacks avoid a metronomic loop; grain edges fade to zero.
+  organicBuffer(seconds, chase = false) {
+    const rate = this.ctx.sampleRate;
+    const buf = this.ctx.createBuffer(1, Math.floor(seconds * rate), rate);
+    const out = buf.getChannelData(0);
+    const grains = chase
+      ? [['moan1', 0.2, 1.4, 0.83, 0.42], ['creak1', 1.8, 0.8, 0.73, 0.18], ['moan3', 3.1, 2.1, 0.74, 0.52], ['howl', 6.2, 1.7, 0.64, 0.23], ['moan2', 9.1, 2.2, 0.89, 0.47]]
+      : [['moan3', 0.8, 2.8, 0.65, 0.4], ['moan1', 5.9, 2.4, 0.75, 0.32], ['moan4', 11, 3, 0.68, 0.3]];
+    for (const [name, at, dur, pitch, gain] of grains) {
+      const source = this.buffers[name];
+      if (!source) continue;
+      const data = source.getChannelData(0);
+      for (let i = 0; i < dur * rate; i++) {
+        const dst = Math.floor(at * rate) + i;
+        const read = i * pitch * source.sampleRate / rate;
+        const k = Math.floor(read);
+        if (dst >= out.length || k + 1 >= data.length) break;
+        const phase = i / (dur * rate);
+        const fade = Math.min(1, phase * 8, (1 - phase) * 5);
+        out[dst] += (data[k] + (data[k + 1] - data[k]) * (read - k)) * fade * gain;
+      }
+    }
+    // The fallback preserves an audible warning if an asset failed to decode.
+    if (!grains.some(([name]) => this.buffers[name])) return this.noiseBuffer(seconds, true);
+    return buf;
   }
 
   noiseBuffer(seconds, brown = false) {
@@ -166,6 +265,9 @@ export class AudioEngine {
 
   // Continuous synthesized ambience, started once per round.
   startAmbience() {
+    this.eventIds.clear();
+    this.eventTimes.clear();
+    this.heartTimer = 0;
     if (this.started) {
       this.amb.gain.setTargetAtTime(1, this.ctx.currentTime, 1.5);
       return;
@@ -224,50 +326,29 @@ export class AudioEngine {
     this.droneGain.connect(this.amb);
     drone.start();
 
-    // Chase layer: detuned low pulse + screeching high band, faded by tension.
+    // Recorded breath/throat/wood with uneven phrasing replaces the detuned
+    // sawtooth pulse and narrow electronic screech. Quiet when not pursuing.
     this.chase = c.createGain();
     this.chase.gain.value = 0;
-    // Chase warnings follow the main volume, independently of quiet ambience.
     this.chase.connect(this.sfx);
-    const pulse = c.createGain();
-    pulse.gain.value = 0;
-    for (const f of [55, 55.7, 82.4]) {
-      const o = c.createOscillator();
-      o.type = 'sawtooth';
-      o.frequency.value = f;
-      o.connect(pulse);
-      o.start();
-    }
-    const lfo = c.createOscillator();
-    lfo.frequency.value = 2.2;
-    const lfoG = c.createGain();
-    lfoG.gain.value = 0.25;
-    lfo.connect(lfoG);
-    lfoG.connect(pulse.gain);
-    lfo.start();
-    const plp = c.createBiquadFilter();
-    plp.type = 'lowpass';
-    plp.frequency.value = 400;
-    pulse.connect(plp);
-    plp.connect(this.chase);
-    const scr = c.createBufferSource();
-    scr.buffer = this.noiseBuffer(3);
-    scr.loop = true;
-    const sbp = c.createBiquadFilter();
-    sbp.type = 'bandpass';
-    sbp.frequency.value = 3200;
-    sbp.Q.value = 18;
-    const sg = c.createGain();
-    sg.gain.value = 0.35;
-    scr.connect(sbp);
-    sbp.connect(sg);
-    sg.connect(this.chase);
-    scr.start();
+    const breath = c.createBufferSource();
+    breath.buffer = this.organicBuffer(13, true);
+    breath.loop = true;
+    const throat = c.createBiquadFilter();
+    throat.type = 'lowpass';
+    throat.frequency.value = 2300;
+    breath.connect(throat);
+    throat.connect(this.chase);
+    breath.start();
 
     this.amb.gain.setTargetAtTime(1, c.currentTime, 1.5);
   }
 
   stopAmbience() {
+    for (const src of this.oneShots) {
+      try { src.stop(); } catch {}
+    }
+    this.oneShots.clear();
     this.amb.gain.setTargetAtTime(0, this.ctx.currentTime, 0.3);
     this.chase?.gain.setTargetAtTime(0, this.ctx.currentTime, 0.3);
   }
@@ -303,91 +384,20 @@ export class AudioEngine {
     lp.connect(g);
     g.connect(p);
     p.connect(this.sfx);
+    this.trackSource(o, [o, lp, g, p]);
     o.start(t);
     o.stop(t + dur + 0.1);
   }
 
-  // The ghost's hummed lullaby (ầu ơ...): a breathy vowel through two formants,
-  // gliding over a pentatonic phrase. Positional; volume driven per frame.
+  // Compatibility name for the old Game hook. A sparse recorded exhalation
+  // replaces the synthetic pentatonic vowel; it is not a documented folk chant.
   lullaby() {
-    const c = this.ctx;
-    const o = c.createOscillator();
-    o.type = 'sawtooth';
-    const vib = c.createOscillator();
-    vib.frequency.value = 5.2;
-    const vg = c.createGain();
-    vg.gain.value = 6;
-    vib.connect(vg);
-    vg.connect(o.frequency);
-    const f1 = c.createBiquadFilter();
-    f1.type = 'bandpass';
-    f1.frequency.value = 420;
-    f1.Q.value = 6;
-    const f2 = c.createBiquadFilter();
-    f2.type = 'bandpass';
-    f2.frequency.value = 900;
-    f2.Q.value = 8;
-    const mix = c.createGain();
-    mix.gain.value = 0;
-    const g = c.createGain();
-    g.gain.value = 0;
-    const lp = c.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 20000;
-    const p = this.panner(0, 0, 0, 1.5, 40);
-    o.connect(f1);
-    o.connect(f2);
-    f1.connect(mix);
-    f2.connect(mix);
-    mix.connect(lp);
-    lp.connect(g);
-    g.connect(p);
-    p.connect(this.sfx);
-    const send = c.createGain();
-    send.gain.value = 0.6;
-    g.connect(send);
-    send.connect(this.reverbSend);
-    o.start();
-    vib.start();
-    // Phrase in semitones over A (≈ 330 Hz): a slow descending folk-like line.
-    const phrase = [0, 3, 5, 3, 0, -2, 0, -5, -2, 0, 3, 0];
-    let i = 0;
-    const tick = () => {
-      if (this._lullabyStopped) return;
-      const t = c.currentTime;
-      const n = phrase[i++ % phrase.length];
-      const dur = 0.55 + Math.random() * 0.5;
-      o.frequency.setTargetAtTime(330 * Math.pow(2, n / 12), t, 0.08);
-      mix.gain.cancelScheduledValues(t);
-      mix.gain.setTargetAtTime(0.9, t, 0.06);
-      mix.gain.setTargetAtTime(i % 4 === 0 ? 0 : 0.5, t + dur * 0.7, 0.1);
-      this._lullabyTimer = setTimeout(tick, dur * 1000 + (i % 4 === 0 ? 700 : 0));
-    };
-    this._lullabyStopped = false;
-    tick();
-    const tt = () => c.currentTime;
-    return {
-      setPos: (x, y, z) => {
-        if (p.positionX) {
-          p.positionX.setTargetAtTime(x, tt(), 0.05);
-          p.positionY.setTargetAtTime(y, tt(), 0.05);
-          p.positionZ.setTargetAtTime(z, tt(), 0.05);
-        } else p.setPosition(x, y, z);
-      },
-      setVol: (v) => g.gain.setTargetAtTime(v * 0.25, tt(), 0.2),
-      setMuffled: (m) => lp.frequency.setTargetAtTime(m ? 700 : 20000, tt(), 0.1),
-      stop: () => {
-        this._lullabyStopped = true;
-        clearTimeout(this._lullabyTimer);
-        g.gain.setTargetAtTime(0, tt(), 0.05);
-        setTimeout(() => {
-          try {
-            o.stop();
-            vib.stop();
-          } catch {}
-        }, 300);
-      },
-    };
+    this.buffers._ghostBreath = this.organicBuffer(17);
+    const handle = this.loop('_ghostBreath', 1.5);
+    if (!handle) return null;
+    const setVol = handle.setVol;
+    handle.setVol = (v) => setVol(Math.max(0, Math.min(1, v)) * 0.23);
+    return handle;
   }
 
   // Short roaring whoosh for the dragon's fire bursts.
@@ -403,20 +413,21 @@ export class AudioEngine {
     lp.frequency.linearRampToValueAtTime(500, t + 2.4);
     const g = c.createGain();
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(2.2, t + 0.15);
+    g.gain.linearRampToValueAtTime(1.5, t + 0.15);
     g.gain.linearRampToValueAtTime(0, t + 2.5);
     const p = this.panner(x, y, z, 8, 200);
     src.connect(lp);
     lp.connect(g);
     g.connect(p);
     p.connect(this.sfx);
+    this.trackSource(src, [src, lp, g, p]);
     src.start(t);
   }
 
   setTension(fear, chasing) {
     if (!this.chase) return;
     const t = this.ctx.currentTime;
-    this.chase.gain.setTargetAtTime(chasing ? 0.22 : fear * 0.06, t, chasing ? 0.25 : 1.2);
+    this.chase.gain.setTargetAtTime(chasing ? 0.48 : 0, t, chasing ? 0.18 : 0.7);
     this.droneGain.gain.setTargetAtTime(0.22 + fear * 0.32, t, 0.8);
   }
 
@@ -443,6 +454,7 @@ export class AudioEngine {
       g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + 0.2);
       o.connect(g);
       g.connect(this.sfx);
+      this.trackSource(o, [o, g]);
       o.start(c.currentTime + delay);
       o.stop(c.currentTime + delay + 0.25);
     }
@@ -501,6 +513,7 @@ export class AudioEngine {
     lp.connect(g);
     g.connect(p);
     p.connect(this.sfx);
+    src.onended = () => [src, lp, g, p].forEach(n => n.disconnect());
     src.start();
     const t = () => this.ctx.currentTime;
     return {
