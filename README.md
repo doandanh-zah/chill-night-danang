@@ -1,7 +1,7 @@
 # Chill Night Danang
 
 Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–4 players, PC and phone, Vietnamese/English).
-Light incense at 6 altars, wake the Dragon, and reach its head before the woman in white finds you. See [DESIGN.md](DESIGN.md).
+Light incense at 6 altars, wake the Dragon, and reach its head before the woman in white finds you. See [DESIGN.md](DESIGN.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
 
 ## Run
 

@@ -1,0 +1,12 @@
+{
+  "name": "cnd-asset-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline scripts for preparing 3D assets. Not part of the game build.",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0"
+  }
+}

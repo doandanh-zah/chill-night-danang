@@ -4,3 +4,4 @@ raw
 .DS_Store
 .vercel
 .env*
+tools/node_modules
