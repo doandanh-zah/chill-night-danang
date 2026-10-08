@@ -607,7 +607,8 @@ export class Game {
       if (!visible) continue;
       const px = v.root.position.x;
       const pz = v.root.position.z;
-      v.root.position.set(p.x, 0, p.z);
+      const gy = this.level.heightAt(p.x, p.z);
+      v.root.position.set(p.x, gy, p.z);
       const sp = Math.hypot(p.x - px, p.z - pz) / Math.max(dt, 1e-4);
       p.spd = (p.spd ?? 0) * 0.85 + sp * 0.15;
       v.root.rotation.y = p.yaw + Math.PI;
@@ -626,14 +627,14 @@ export class Game {
         const fx = -Math.sin(p.yaw) * Math.cos(p.pitch);
         const fz = -Math.cos(p.yaw) * Math.cos(p.pitch);
         const fy = Math.sin(p.pitch);
-        const hy = crouch ? 1.0 : 1.4;
+        const hy = (crouch ? 1.0 : 1.4) + gy;
         l.position.set(p.x + fx * 0.3, hy, p.z + fz * 0.3);
         l.target.position.set(p.x + fx * 5, hy + fy * 5, p.z + fz * 5);
         l.intensity = 30;
       }
       // Proximity voice placement.
       if (this.voice) {
-        const head = { x: p.x, y: crouch ? 1.0 : 1.6, z: p.z };
+        const head = { x: p.x, y: (crouch ? 1.0 : 1.6) + gy, z: p.z };
         const occ = !this.level.los(this.camera.position.x, this.camera.position.z, p.x, p.z);
         this.voice.position(p.id, head, null, 1, occ);
       }
@@ -662,7 +663,7 @@ export class Game {
     }
     if (this.jumpscare) return;
     mv.root.visible = true;
-    mv.root.position.set(m.x, 0, m.z);
+    mv.root.position.set(m.x, this.level.heightAt(m.x, m.z), m.z);
     mv.root.rotation.y = m.yaw;
     // She glides: one hanging idle pose, leaning further into faster movement.
     const target = m.a === 'run' ? 1 : m.a === 'walk' ? 0.3 : 0;
@@ -699,7 +700,7 @@ export class Game {
       const fz = -Math.cos(p.yaw);
       const target = { x: p.x - fx * back, z: p.z - fz * back };
       this.level.collide(target, 0.25);
-      this.camera.position.set(target.x, crouch ? 1.4 : 2.0, target.z);
+      this.camera.position.set(target.x, (crouch ? 1.4 : 2.0) + this.level.heightAt(p.x, p.z), target.z);
       this.camera.rotation.set(p.pitch * 0.6 - 0.18, p.yaw, 0, 'YXZ');
       $('hide-overlay').className = 'hidden';
     }

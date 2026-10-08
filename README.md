@@ -1,7 +1,7 @@
-# NOCLIP — Level 0
+# Chill Night Danang
 
-Co-op Backrooms horror for the browser (1–4 players, PC and phone, Vietnamese/English).
-Find 6 fuses, power the EXIT, and get out before the entity finds you. See [DESIGN.md](DESIGN.md).
+Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–4 players, PC and phone, Vietnamese/English).
+Light incense at 6 altars, wake the Dragon, and reach its head before the woman in white finds you. See [DESIGN.md](DESIGN.md).
 
 ## Run
 
@@ -24,15 +24,19 @@ npm run build
 
 | File | Role |
 |---|---|
-| `src/level.js` | Seeded level generation, collision, line of sight, A* |
-| `src/world.js` | Meshes, grid lightmap shader patch, flickering lights, props, fuses, EXIT |
-| `src/characters.js` | Quaternius model loading, entity and survivor views |
-| `src/monsterAI.js` | Host-only entity brain (wander / investigate / chase / search / grab / feed) |
+| `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
+| `src/world.js` | Streets, tube houses, river, lamps and wires, props, altars, RGB grid lightmap |
+| `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
+| `src/sky.js`, `src/textures.js` | Night sky and skyline; procedural shutters, signs, windows |
+| `src/characters.js` | Quaternius model loading, the ghost and survivor views |
+| `src/monsterAI.js` | Host-only ghost brain (wander / investigate / chase / search / grab / feed) |
 | `src/player.js` | First-person controller, stamina, hiding, breath |
 | `src/game.js` | Round state, host authority, events, spectating, jumpscare, HUD |
 | `src/net.js`, `src/voice.js` | PeerJS rooms and proximity voice chat |
-| `src/audio.js` | Positional SFX, reverb, synthesized ambience |
+| `src/audio.js` | Positional SFX, reverb, synthesized night ambience and lullaby |
 | `src/postfx.js` | VHS post-processing |
 | `src/main.js` | Boot, menus, lobby, render loop |
 
-Asset sources and licences: [CREDITS.md](CREDITS.md).
+Asset sources and licences: [CREDITS.md](CREDITS.md). The Dragon Bridge model is CC BY 4.0 and must stay credited.
+
+The bridge model in `public/assets/models/cau-rong.glb` was simplified from the 68 MB Sketchfab download (735k → 155k triangles, meshopt-compressed) and its deck height profile is stored in `BRIDGE_MODEL` in `src/config.js`.

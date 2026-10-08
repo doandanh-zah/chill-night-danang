@@ -1,4 +1,4 @@
-import { CELL, MAP, FUSE_COUNT } from './config.js';
+import { CELL, MAP, FUSE_COUNT, BRIDGE_MODEL } from './config.js';
 import { mulberry32 } from './rng.js';
 
 // Cell kinds
@@ -20,6 +20,41 @@ const DESK = { w: 1.2, d: 0.7, h: 0.72 }; // stainless street-food table (bàn i
 export const PROPS = { LOCKER, DESK };
 
 const OPEN_KINDS = new Set([STREET, ALLEY, PROMENADE, BRIDGE, PIER]);
+
+// Placement of the Dragon Bridge model in the world. The model's deck rises 7 m from its
+// west end to its east end; it is tilted so both ends meet street level, which leaves the
+// real ~0.8 m hump in the middle. Shared by the level (walk height) and the renderer.
+export function bridgeFrame() {
+  const { k, profile } = BRIDGE_MODEL;
+  const P = profile;
+  const n = P.y.length;
+  const xA = P.x0;
+  const xB = P.x0 + (n - 1) * P.step;
+  const yA = P.y[0] / 100;
+  const yB = P.y[n - 1] / 100;
+  const slope = (yB - yA) / (xB - xA);
+  const c = yA - slope * xA;
+  const theta = -Math.atan(slope);
+  const riverCenter = ((MAP.riverX0 + MAP.riverX1 + 1) * CELL) / 2;
+  const offX = riverCenter - k * BRIDGE_MODEL.modelCenterX;
+  const offY = -k * c * Math.cos(theta);
+  const zc = (MAP.bridgeZ0 + MAP.bridgeZ1 + 1) * CELL * 0.5;
+  const sin = Math.sin(theta);
+  const cos = Math.cos(theta);
+  const deckX0 = offX + k * xA;
+  const deckX1 = offX + k * xB;
+  const halfW = 19 * BRIDGE_MODEL.kz;
+  const heightAt = (x, z) => {
+    if (x <= deckX0 || x >= deckX1 || Math.abs(z - zc) > halfW + 0.3) return 0;
+    const xm = (x - offX) / k / cos;
+    const f = (xm - xA) / P.step;
+    const i = Math.max(0, Math.min(n - 2, Math.floor(f)));
+    const t = Math.min(1, Math.max(0, f - i));
+    const ym = (P.y[i] + (P.y[i + 1] - P.y[i]) * t) / 100;
+    return Math.max(0, offY + k * (xm * sin + ym * cos));
+  };
+  return { k, theta, offX, offY, zc, deckX0, deckX1, halfW, heightAt };
+}
 
 // Area around the Dragon Bridge (Cầu Rồng), Da Nang, at 2 a.m. during a power cut.
 // Stylized, not to scale: west bank (Bạch Đằng) and east bank (Trần Hưng Đạo / An Hải)
@@ -108,6 +143,7 @@ export function generateLevel(seed) {
   const [ecx] = L.center(L.cell(riverX1 + 1, 0));
   L.statue = { x: ecx - 1.0, z: (bridgeZ0 - 2) * CELL + CELL / 2 }; // Cá Chép Hóa Rồng, north of the bridge head
   L.bridge = { x0: riverX0 * CELL, x1: (riverX1 + 1) * CELL, z0: bridgeZ0 * CELL, z1: (bridgeZ1 + 1) * CELL };
+  L.frame = bridgeFrame();
   // Exit: the dragon's head at the east end of the bridge.
   L.exit = { x: (riverX1 + 1) * CELL + 2, z: bridgeZ1 * CELL, nx: -1, nz: 0, cell: L.cell(riverX1 + 1, bridgeZ1) };
 
@@ -211,8 +247,6 @@ export function generateLevel(seed) {
       const statueCell = x === riverX1 + 1 && Math.abs(cz - L.statue.z) < 3;
       if (z % 2 === 1 && !statueCell) P.push({ type: 'lamp', x: cx + riverSide * 1.65, z: cz, rot: riverSide > 0 ? Math.PI / 2 : -Math.PI / 2, r: 0.12 });
       if (z % 3 === 2 && z % 2 === 0 && !used.has(c) && !statueCell) P.push({ type: 'bench', x: cx + riverSide * 1.25, z: cz + 0.8, rot: riverSide > 0 ? Math.PI / 2 : -Math.PI / 2, r: 0.4 });
-    } else if (k === BRIDGE) {
-      if (x % 2 === 0) for (const side of z === bridgeZ0 ? [-1] : [1]) P.push({ type: 'lamp', x: cx, z: cz + side * 1.8, rot: side > 0 ? 0 : Math.PI, r: 0.1 });
     } else if (k === STREET || k === ALLEY) {
       const bSides = L.solidSides(c).filter(([nx, nz]) => get(x - nx, z - nz) === BUILDING);
       if (!bSides.length) continue;
@@ -238,12 +272,10 @@ export function generateLevel(seed) {
     }
   }
   P.push({ type: 'statue', x: L.statue.x, z: L.statue.z, r: 0.75 });
-  // Where the dragon's body dips down to touch the deck (see dragonPoints in dragon.js).
+  // The dragon rides the bridge's central median: walk on either side of it.
   {
-    const b = L.bridge;
-    const BL = b.x1 - b.x0;
-    const zm = (b.z0 + b.z1) / 2;
-    for (const dx of [-5.5, -3.6, -1.6, BL / 3, (2 * BL) / 3, BL - 1]) P.push({ type: 'dragonfoot', x: b.x0 + dx, z: zm, r: 0.75 });
+    const f = bridgeFrame();
+    P.push({ type: 'median', x: (f.deckX0 + f.deckX1) / 2, z: f.zc, w: f.deckX1 - f.deckX0 - 6, d: 1.6 });
   }
 
   // Lights: most of the district is in a blackout.
@@ -296,6 +328,10 @@ export class Level {
   }
   isOpen(c) {
     return OPEN_KINDS.has(this.kind[c]);
+  }
+  // Ground height: zero everywhere except on the bridge deck.
+  heightAt(x, z) {
+    return this.frame ? this.frame.heightAt(x, z) : 0;
   }
   kindAt(x, z) {
     if (x < 0 || z < 0 || x >= this.W || z >= this.H) return BUILDING;
@@ -368,8 +404,9 @@ export class Level {
     }
     for (const f of this.fuses) cols.push({ minx: f.x - 0.35, minz: f.z - 0.35, maxx: f.x + 0.35, maxz: f.z + 0.35, kind: 'prop' });
     for (const p of this.props) {
-      const r = p.r ?? 0.2;
-      cols.push({ minx: p.x - r, minz: p.z - r, maxx: p.x + r, maxz: p.z + r, kind: 'prop' });
+      const hw = p.w ? p.w / 2 : p.r ?? 0.2;
+      const hd = p.d ? p.d / 2 : p.r ?? 0.2;
+      cols.push({ minx: p.x - hw, minz: p.z - hd, maxx: p.x + hw, maxz: p.z + hd, kind: 'prop' });
     }
     this.colliders = cols;
     this.cellColliders = Array.from({ length: W * H }, () => []);

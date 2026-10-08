@@ -43,11 +43,15 @@ export class Input {
 
   requestLock() {
     if (isTouch) return;
+    // Browsers may refuse (embedded frames, no recent gesture); the lock hint stays up then.
+    const ignore = () => {};
     try {
       const p = this.canvas.requestPointerLock({ unadjustedMovement: true });
-      p?.catch?.(() => this.canvas.requestPointerLock());
+      p?.catch?.(() => this.canvas.requestPointerLock()?.catch?.(ignore));
     } catch {
-      this.canvas.requestPointerLock();
+      try {
+        this.canvas.requestPointerLock()?.catch?.(ignore);
+      } catch {}
     }
   }
 

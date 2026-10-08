@@ -172,7 +172,7 @@ export class LocalPlayer {
     } else {
       const amp = this.crouch ? 0.02 : this.sprinting ? 0.07 : 0.04;
       const bobY = Math.sin(this.bob * 2) * amp * Math.min(1, this.speed / 2);
-      c.position.set(this.x, this.eye + bobY, this.z);
+      c.position.set(this.x, this.eye + bobY + this.L.heightAt(this.x, this.z), this.z);
     }
     let sx = 0;
     let sy = 0;

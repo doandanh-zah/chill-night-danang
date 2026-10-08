@@ -228,7 +228,7 @@ export class World {
       const k = L.kind[c];
       const x0 = (c % L.W) * CELL;
       const z0 = ((c / L.W) | 0) * CELL;
-      if (k === STREET || k === BRIDGE) road.box(x0, 0, z0, x0 + CELL, 0, z0 + CELL, 'Y', 5);
+      if (k === STREET) road.box(x0, 0, z0, x0 + CELL, 0, z0 + CELL, 'Y', 5); // the bridge model brings its own deck
       else if (k === PROMENADE || k === PIER) paving.box(x0, 0, z0, x0 + CELL, 0, z0 + CELL, 'Y', 2.2);
       else if (k === ALLEY) alley.box(x0, 0, z0, x0 + CELL, 0, z0 + CELL, 'Y', 3);
       // Kerbs where street meets paving.

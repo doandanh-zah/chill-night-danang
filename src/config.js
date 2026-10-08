@@ -2,10 +2,10 @@ export const CELL = 4;
 
 // Map layout (cells): west bank city | river promenade | Han river | east promenade | east bank city.
 export const MAP = {
-  W: 36,
+  W: 56,
   H: 24,
   riverX0: 13, // first water column
-  riverX1: 22, // last water column
+  riverX1: 42, // last water column
   bridgeZ0: 11, // bridge / main avenue rows
   bridgeZ1: 12,
   waterY: -2.2,
@@ -61,3 +61,20 @@ export const NOISE = {
 
 export const PLAYER_COLORS = ['#e8c547', '#5fb3d9', '#d9675f', '#8bd96b'];
 export const PLAYER_SKINS = ['ClothedLightSkin.png', 'ClothedDarkSkin.png', 'ClothedLightSkin1.png', 'ClothedDarkSkin1.png'];
+
+// Dragon Bridge model ("SMS CAU RONG" by lenhnvl, CC BY 4.0), authored in centimetres
+// along +x with the dragon's head at +x. k scales length/height, kz scales width.
+export const BRIDGE_MODEL = {
+  url: 'assets/models/cau-rong.glb',
+  k: 0.22,
+  kz: 0.205,
+  modelCenterX: 28.85, // metres, middle of the model's x extent
+  modelX0: -267.6,
+  modelX1: 325.3,
+  // Deck top (lane markings) every 5 m from x0, in model centimetres.
+  profile: {
+    x0: -265,
+    step: 5,
+    y: [1757,1774,1792,1809,1827,1844,1862,1879,1897,1914,1932,1949,1966,1984,2001,2019,2036,2054,2071,2089,2106,2124,2141,2158,2176,2193,2211,2228,2246,2263,2281,2298,2316,2333,2351,2368,2386,2403,2420,2438,2455,2473,2490,2508,2526,2544,2561,2577,2591,2605,2619,2632,2646,2660,2674,2688,2701,2715,2724,2732,2740,2748,2756,2764,2772,2781,2789,2797,2810,2806,2809,2811,2814,2817,2819,2822,2825,2828,2830,2839,2830,2827,2824,2822,2819,2816,2814,2811,2808,2805,2810,2795,2787,2779,2771,2763,2755,2746,2738,2730,2724,2713,2699,2685,2671,2657,2644,2630,2616,2602,2588,2581,2559,2541,2523,2506,2488,2471,2453],
+  },
+};

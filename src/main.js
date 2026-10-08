@@ -5,6 +5,7 @@ import { Input, isTouch } from './input.js';
 import { loadTextures, World } from './world.js';
 import { loadHuman, MonsterView } from './characters.js';
 import { generateLevel } from './level.js';
+import { loadBridgeModel } from './dragon.js';
 import { PostFX } from './postfx.js';
 import { Net } from './net.js';
 import { Voice } from './voice.js';
@@ -89,13 +90,15 @@ function setBar(id, v) {
 async function boot() {
   applyI18n();
   rebuildPost();
-  let p = [0, 0, 0];
-  const upd = () => setBar('boot-bar', p[0] * 0.4 + p[1] * 0.3 + p[2] * 0.3);
-  const [tex, human] = await Promise.all([
+  let p = [0, 0, 0, 0];
+  const upd = () => setBar('boot-bar', p[0] * 0.25 + p[1] * 0.25 + p[2] * 0.2 + p[3] * 0.3);
+  const [tex, human, , bridge] = await Promise.all([
     loadTextures(renderer, (v) => ((p[0] = v), upd())),
     loadHuman((v) => ((p[1] = v), upd())),
     audio.load((v) => ((p[2] = v), upd())),
+    loadBridgeModel((v) => ((p[3] = v), upd())),
   ]);
+  tex.bridgeModel = bridge;
   assets = { tex, human };
   console.info('[cnd] animations:', human.clipNames.join(', '));
   startAttract();

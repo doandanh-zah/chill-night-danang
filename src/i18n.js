@@ -72,7 +72,7 @@ const STRINGS = {
     clickToPlay: 'Click để chơi',
     rotate: 'Xoay ngang điện thoại để chơi',
     howtoText:
-      '<b>Mục tiêu:</b> tìm 6 bàn thờ (nghe tiếng chuông nhỏ) quanh Cầu Rồng và thắp nhang. Đủ 6 nén, Rồng phun lửa — chạy tới đầu Rồng ở bờ Đông để thoát.<br><b>Ma nữ:</b> cô ấy nhìn và nghe. Chạy thì ồn, ngồi xổm thì im. Đèn pin giúp bạn thấy — và giúp cô ấy thấy bạn. Bên kia sông vẫn nhìn thấy nhau.<br><b>Trốn:</b> chui vào tủ gỗ hoặc gầm bàn quán nhậu khi cô ấy KHÔNG nhìn thấy. Khi cô ấy lại gần, nín thở.<br><b>PC:</b> WASD di chuyển · Chuột nhìn · Shift chạy · C ngồi · F đèn pin · E tương tác · Space nín thở · V tắt/bật mic · Esc menu<br><b>Điện thoại:</b> joystick trái · vuốt phải để nhìn · đẩy joystick hết cỡ để chạy',
+      '<b>Mục tiêu:</b> tìm 6 bàn thờ (nghe tiếng chuông nhỏ) quanh Cầu Rồng và thắp nhang. Đủ 6 nén, Rồng phun lửa — chạy tới đầu Rồng ở bờ Đông để thoát.<br><b>Ma nữ:</b> cô ấy nhìn và nghe. Chạy thì ồn, ngồi xổm thì im. Đèn pin giúp bạn thấy — và giúp cô ấy thấy bạn. Bên kia sông vẫn nhìn thấy nhau.<br><b>Trốn:</b> chui vào tủ gỗ hoặc gầm bàn quán nhậu khi cô ấy KHÔNG nhìn thấy. Khi cô ấy lại gần, nín thở.<br><b>PC:</b> WASD di chuyển · Chuột nhìn · Shift chạy · C ngồi · F đèn pin · E tương tác · Space nín thở · V tắt/bật mic · Esc menu<br><b>Điện thoại:</b> joystick trái · vuốt phải để nhìn · đẩy joystick hết cỡ để chạy<br><small>Model Cầu Rồng: "SMS CAU RONG" của lenhnvl (CC BY 4.0). Nguồn tài nguyên khác: CREDITS.md</small>',
     b_interact: 'E',
     b_crouch: 'NGỒI',
     b_flash: 'ĐÈN',
@@ -153,7 +153,7 @@ const STRINGS = {
     clickToPlay: 'Click to play',
     rotate: 'Rotate your phone to landscape',
     howtoText:
-      '<b>Goal:</b> find 6 altars around the Dragon Bridge (listen for a small bell) and light incense. With all 6 lit the Dragon breathes fire — run to its head on the east bank to escape.<br><b>The ghost:</b> she sees and hears. Sprinting is loud, crouching is silent. Your flashlight helps you see — and helps her see you. You can see each other across the river.<br><b>Hide:</b> get into a wardrobe or under a street-food table while she is NOT watching. When she comes close, hold your breath.<br><b>PC:</b> WASD move · Mouse look · Shift sprint · C crouch · F flashlight · E interact · Space hold breath · V mute · Esc menu<br><b>Phone:</b> left joystick · drag right side to look · push the stick fully to sprint',
+      '<b>Goal:</b> find 6 altars around the Dragon Bridge (listen for a small bell) and light incense. With all 6 lit the Dragon breathes fire — run to its head on the east bank to escape.<br><b>The ghost:</b> she sees and hears. Sprinting is loud, crouching is silent. Your flashlight helps you see — and helps her see you. You can see each other across the river.<br><b>Hide:</b> get into a wardrobe or under a street-food table while she is NOT watching. When she comes close, hold your breath.<br><b>PC:</b> WASD move · Mouse look · Shift sprint · C crouch · F flashlight · E interact · Space hold breath · V mute · Esc menu<br><b>Phone:</b> left joystick · drag right side to look · push the stick fully to sprint<br><small>Dragon Bridge model: "SMS CAU RONG" by lenhnvl (CC BY 4.0). Other assets: CREDITS.md</small>',
     b_interact: 'E',
     b_crouch: 'CROUCH',
     b_flash: 'LIGHT',
