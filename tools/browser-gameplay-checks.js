@@ -9,24 +9,27 @@ export function verifyGameplay(g) {
   const original = { x: g.me.x, z: g.me.z, yaw: g.me.yaw, stamina: g.me.stamina, exhausted: g.me.exhausted,
     vx:g.me.vx,vz:g.me.vz,speed:g.me.speed,bob:g.me.bob,stepAcc:g.me.stepAcc };
   try {
-    const field = objectiveField(g.level, g.level.fuses),
+    // At the start the only known objective is the wet bag (quest.targets()).
+    const targets = g.quest.targets(),
+      field = objectiveField(g.level, targets),
       cell = g.level.spawnCell,
       path = routeFrom(field, cell);
     const bfs = g.level.bfs(cell),
-      shortest = Math.min(...g.level.fuses.map((f) => bfs[f.cell]));
+      shortest = Math.min(...targets.map((f) => bfs[f.cell]));
+    ensure(targets.length === 1 && targets[0].key === 'bag', 'Guidance only knows the starting bag');
     ensure(
       field.dist[cell] === shortest && path.every((c) => g.level.isOpen(c)),
-      'Guidance chooses nearest altar by walkable route',
+      'Guidance follows the walkable route to the bag',
     );
     const counts = {};
     g.scene.traverse((o) => {
       if (o.name === 'Cầu Sông Hàn') counts.han = (counts.han || 0) + 1;
     });
     ensure(counts.han === 1, 'Exactly one Han Bridge in the complete scene, after disposing attract mode');
-    // Walk with the actual player controller/collision; no teleport to the altar.
-    const shrine=field.targets[field.owner[cell]];
+    // Walk with the actual player controller/collision; no teleport to the bag.
+    const bag=field.targets[field.owner[cell]];
     let waypoint=1,walked=0;
-    for(let i=0;i<600&&Math.hypot(g.me.x-shrine.x,g.me.z-shrine.z)>1.6;i++){
+    for(let i=0;i<600&&Math.hypot(g.me.x-bag.x,g.me.z-bag.z)>1.6;i++){
       const [x,z]=g.level.center(path[Math.min(waypoint,path.length-1)]);
       if(Math.hypot(g.me.x-x,g.me.z-z)<0.4&&waypoint<path.length-1){waypoint++;continue;}
       g.me.yaw=Math.atan2(-(x-g.me.x),-(z-g.me.z));
@@ -34,9 +37,9 @@ export function verifyGameplay(g) {
       g.me.update(0.05,{move:{x:0,y:-1},sprint:false,holdBreath:false},g.time,false);
       walked+=Math.hypot(g.me.x-ox,g.me.z-oz);
     }
-    ensure(Math.hypot(g.me.x-shrine.x,g.me.z-shrine.z)<=1.6,'Starter altar reachable by simulated walking with real collisions');
-    g.me.yaw=Math.atan2(-(shrine.x-g.me.x),-(shrine.z-g.me.z));
-    ensure(g.findInteractTarget()?.kind==='fuse','Walking ends at a usable altar prompt');
+    ensure(Math.hypot(g.me.x-bag.x,g.me.z-bag.z)<=1.6,'Starting bag reachable by simulated walking with real collisions');
+    g.me.yaw=Math.atan2(-(bag.x-g.me.x),-(bag.z-g.me.z));
+    ensure(g.findInteractTarget()?.kind==='bag','Walking ends at the open-bag prompt');
     Object.assign(g.me,original);
     const map = g.level.drops.find((d) => d.type === 'map');
     g.handleRequest(g.myId, { k: 'drop', id: map.id });
@@ -57,7 +60,7 @@ export function verifyGameplay(g) {
     };
     collect(map);
     const until = g.mapUntil;
-    ensure(until > g.elapsed, 'Map reveals altars for a timed interval');
+    ensure(until > g.elapsed, 'Paper map shows hiding places for a timed interval');
     g.handleRequest(g.myId, { k: 'drop', id: map.id });
     ensure(g.mapUntil === until, 'Duplicate requests do not extend the map effect');
     const water = g.level.drops.find((d) => d.type === 'water');
@@ -74,13 +77,12 @@ export function verifyGameplay(g) {
     g.navigation.nextUpdate = 0;
     g.navigation.update(g);
     ensure(
-      !document.querySelector('#nav-status').textContent.includes('marked') &&
-        !document.querySelector('#nav-status').textContent.includes('đánh dấu'),
+      !/Paper map|Bản đồ giấy/.test(document.querySelector('#nav-status').textContent),
       'Map reveal expires',
     );
     return {
       nearestRouteCells: shortest,
-      walkedToFirstAltarMeters:Math.round(walked),
+      walkedToBagMeters:Math.round(walked),
       hanBridgeCount: counts.han,
       drops: g.level.drops.length,
       mapPicked: true,

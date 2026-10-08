@@ -7,7 +7,7 @@ const out = {};
 for (const quality of ['high', 'low']) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.addInitScript((q) => localStorage.setItem('cnd.settings', JSON.stringify({ quality: q })), quality);
-  await page.goto(process.env.DANANG_URL || 'http://127.0.0.1:5191');
+  await page.goto(process.env.DANANG_URL || 'http://127.0.0.1:5179');
   await page.waitForSelector('#title.show', { timeout: 120000 });
   await page.click('#btn-solo');
   await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 60000 });

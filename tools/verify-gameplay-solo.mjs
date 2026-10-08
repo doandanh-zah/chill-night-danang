@@ -1,12 +1,12 @@
 // B: full solo round in a real browser, plus touch controls on a phone-sized viewport.
-// Needs the dev server (DANANG_URL, default http://127.0.0.1:5191) and Playwright
+// Needs the dev server (DANANG_URL, default http://127.0.0.1:5179) and Playwright
 // (PLAYWRIGHT_MODULE / DANANG_CHROMIUM as in docs/DANANG_MAP.md).
 // The route run freezes the ghost so the scripted rider is not killed; ghost
 // behaviour against riders is covered by tools/verify-quest-logic.mjs.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const URL = process.env.DANANG_URL || 'http://127.0.0.1:5191';
+const URL = process.env.DANANG_URL || 'http://127.0.0.1:5179';
 const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
 const out = 'raw/verification';
 await mkdir(out, { recursive: true });

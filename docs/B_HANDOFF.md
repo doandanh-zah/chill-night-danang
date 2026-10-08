@@ -88,15 +88,15 @@ trong `hello`. Peer cũ/khác schema nhận `{t:'reject', reason:'map'}` → mai
 lỗi phiên bản như cũ. `MAP_VERSION` của A **không cần đổi**. Khi đổi schema quest/xe,
 tăng chuỗi này.
 
-### Test dùng chung A cần cập nhật khi tích hợp
+### Test dùng chung (đã cập nhật trên `main` theo yêu cầu chủ dự án)
 
-| Test | Vì sao vỡ | Đề xuất |
-|---|---|---|
-| `tools/verify-map.mjs` | `L.fuses.length === 6`, bàn thờ đầu ≤ 100 m | `=== 1`; am ≤ 420 m. Đã thử bản sửa 2 dòng này: mọi hợp đồng còn lại pass 3 seed |
-| `tools/verify-browser.mjs` | Gửi `{k:'fuse'}` ×6 rồi `escape` ở đầu Rồng | Gọi `playFullRound` từ `tools/verify-gameplay-driver.js` |
-| `tools/browser-gameplay-checks.js` | Dẫn đường tới `level.fuses`, prompt `fuse` | Dùng `game.quest.targets()`; prompt đầu là `bag` |
-| `tools/verify-multiplayer.mjs` | Request `fuse`, `game.fuses` | Dùng `tools/verify-gameplay-coop.mjs` hoặc request `bag` |
-| `tools/browser-audio-checks.js` | Dùng `level.fuses[0]`/`level.exit` làm điểm nghe | Vẫn chạy được với 1 am; nên đổi sang `quest.sites.shrine`/`release[0]` |
+| Test | Thay đổi |
+|---|---|
+| `tools/verify-map.mjs` | 1 am (`role: 'mother-shrine'`); túi ≤ 30 m, am ≤ 420 m; mọi điểm quest reachable; fingerprint gồm `L.quest` |
+| `tools/browser-gameplay-checks.js` | Dẫn đường ban đầu chỉ biết túi; đi bộ thật tới prompt `bag`; bản đồ giấy hết hạn |
+| `tools/verify-browser.mjs` | Luồng solo = `playFullRound` (đi bộ/đạp xe thật, 0 teleport, ma đóng băng); replay kiểm 1 am, stage `arrive`, ví 0 |
+| `tools/verify-multiplayer.mjs` | Client mở túi thay cho thắp nhang; hai peer cùng `L.quest`, cùng người giữ kẹp tóc |
+| `tools/browser-audio-checks.js`, `tools/verify-built.mjs`, test `verify-visual-*`/`verify-horror-*` của A | Không phụ thuộc 6 bàn thờ, không đổi |
 
 ## 3. Kết quả kiểm tra (09/10/2026, máy chủ dự án, Chromium headless Playwright)
 

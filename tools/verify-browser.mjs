@@ -72,7 +72,8 @@ try {
     return {
       spawn: L.center(L.spawnCell),
       exit: L.exit,
-      altars: L.fuses.length,
+      shrines: L.fuses.length,
+      questStage: g.quest.stage,
       hides: L.hides.length,
       props: L.props.length,
       walkable: L.walkable.length,
@@ -158,36 +159,25 @@ try {
     return { ambience: await checks.verifyAmbienceSpectrum(), round: checks.verifyRoundAudio(__cnd.game) };
   });
   console.log('Audio checks', JSON.stringify(audio));
-  // Host-side objective flow exercises real request validation, not just setPower.
-  const solo = await page.evaluate(() => {
+  // The whole story through Game.update: real walking/riding and host request
+  // validation (tools/verify-gameplay-driver.js). The ghost is frozen meanwhile.
+  const solo = await page.evaluate(async () => {
     const g = __cnd.game;
     g.me.camOverride = false;
-    for (const f of g.level.fuses) {
-      g.me.x = f.x + f.nx;
-      g.me.z = f.z + f.nz;
-      g.local.x = g.me.x;
-      g.local.z = g.me.z;
-      g.handleRequest(g.myId, { k: 'fuse', id: f.id });
-    }
-    const lit = g.fuses.size,
-      power = g.power;
-    g.me.x = g.level.exit.x;
-    g.me.z = g.level.exit.z;
-    g.local.x = g.me.x;
-    g.local.z = g.me.z;
-    g.handleRequest(g.myId, { k: 'escape' });
-    return { lit, power, escaped: g.local.escaped };
+    const { playFullRound } = await import('/tools/verify-gameplay-driver.js');
+    const r = await playFullRound(g);
+    return { stage: g.quest.stage, power: g.power, escaped: g.local.escaped, walked: r.metrics.walked, ridden: r.metrics.ridden, teleports: r.metrics.teleports.length };
   });
-  if (solo.lit !== 6 || !solo.power || !solo.escaped) throw new Error(`Solo flow failed: ${JSON.stringify(solo)}`);
+  if (solo.stage !== 'dawn' || !solo.power || !solo.escaped || solo.teleports) throw new Error(`Solo flow failed: ${JSON.stringify(solo)}`);
   console.log('Solo objective flow', JSON.stringify(solo));
-  await page.waitForSelector('#end.show', { timeout: 10000 });
+  await page.waitForSelector('#end.show', { timeout: 20000 });
   await page.click('#btn-end-menu');
   await page.waitForSelector('#title.show', { timeout: 30000 });
   await page.click('#btn-solo');
   await page.waitForFunction(() => __cnd.game?.started, null, { timeout: 60000 });
   await page.evaluate(() => __cnd.renderNow());
-  const replay = await page.evaluate(() => ({ started: __cnd.game.started, altars: __cnd.game.level.fuses.length }));
-  if (!replay.started || replay.altars !== 6) throw new Error('Replay after disposing the previous World failed');
+  const replay = await page.evaluate(() => ({ started: __cnd.game.started, shrines: __cnd.game.level.fuses.length, stage: __cnd.game.quest.stage, wallet: __cnd.game.quest.wallet }));
+  if (!replay.started || replay.shrines !== 1 || replay.stage !== 'arrive' || replay.wallet !== 0) throw new Error('Replay after disposing the previous World failed');
   console.log('Replay after World disposal', JSON.stringify(replay));
   const replayHan = await page.evaluate(() => {
     let n = 0;

@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const URL = process.env.DANANG_URL || 'http://127.0.0.1:5191';
+const URL = process.env.DANANG_URL || 'http://127.0.0.1:5179';
 const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
 const errors = [],
   teleports = [],

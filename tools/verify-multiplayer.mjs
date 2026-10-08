@@ -53,6 +53,7 @@ try {
         seed: L.seed,
         spawn: L.spawnCell,
         altars: L.fuses,
+        quest: L.quest,
         hides: L.hides,
         exit: L.exit,
         drops: L.drops,
@@ -62,33 +63,35 @@ try {
     });
   const [a, b] = await Promise.all([summary(host), summary(client)]);
   assert.deepEqual(a, b, 'Peers have identical map and objectives');
+  // First story step: the client opens the wet bag; the host validates and both
+  // peers advance the quest and agree on who carries the hairpin.
   await client.evaluate(() => {
     const g = __cnd.game,
-      f = g.level.fuses[0];
-    g.me.x = f.x + f.nx;
-    g.me.z = f.z + f.nz;
+      f = g.quest.sites.bag;
+    g.me.x = f.x;
+    g.me.z = f.z + 0.9;
     g.net.send({ t: 'st', x: g.me.x, z: g.me.z, yaw: 0, pitch: 0, f: 0, v: 0 });
   });
   await host.waitForFunction(
     () => {
       const g = __cnd.game,
-        f = g.level.fuses[0],
+        f = g.quest.sites.bag,
         p = [...g.players.values()].find((p) => p.id !== g.myId);
-      return Math.hypot(p.x - f.x, p.z - f.z) < 2;
+      return Math.hypot(p.tx - f.x, p.tz - f.z) < 2;
     },
     null,
     { timeout: 10000 },
   );
-  await client.evaluate(() => __cnd.game.request({ k: 'fuse', id: 0 }));
-  await Promise.all([host, client].map((p) => p.waitForFunction(() => __cnd.game.fuses.has(0), null, { timeout: 10000 })));
+  await client.evaluate(() => __cnd.game.request({ k: 'bag' }));
+  await Promise.all([host, client].map((p) => p.waitForFunction(() => __cnd.game.quest.stage === 'bike', null, { timeout: 10000 })));
   const [hc, cc] = await Promise.all(
     [host, client].map((p) =>
-      p.evaluate(() => ({ lit: __cnd.game.fuses.size, power: __cnd.game.power, ghost: __cnd.game.mon.s })),
+      p.evaluate(() => ({ stage: __cnd.game.quest.stage, hairpin: __cnd.game.quest.holderOf('hairpin'), ghost: __cnd.game.mon.s })),
     ),
   );
-  assert.equal(hc.lit, cc.lit);
-  assert.equal(hc.lit, 1);
-  assert.equal(hc.power, cc.power);
+  assert.equal(hc.stage, cc.stage);
+  assert.equal(hc.hairpin, cc.hairpin);
+  assert.equal(hc.hairpin, await client.evaluate(() => __cnd.game.myId), 'The client who opened the bag carries the hairpin');
   // Real client requests: host arbitration removes each drop on both peers.
   async function pickup(type) {
     const id = await client.evaluate((type) => {
@@ -151,7 +154,7 @@ try {
         seed: a.seed,
         players: a.players,
         identicalMap: true,
-        clientAltarRequestSynced: true,
+        clientBagRequestSynced: true,
         clientDropRequestsSynced: true,
         teamMapReveal: true,
         waterOnlyRecipient: true,
@@ -169,7 +172,7 @@ try {
       seed: a.seed,
       players: a.players,
       identicalMap: true,
-      clientAltarRequestSynced: true,
+      clientBagRequestSynced: true,
       clientDropRequestsSynced: true,
       teamMapReveal: true,
       waterOnlyRecipient: true,

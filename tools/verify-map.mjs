@@ -12,7 +12,7 @@ const fingerprint = (L) =>
   createHash('sha256')
     .update(L.kind)
     .update(L.light)
-    .update(JSON.stringify({ f: L.fuses, h: L.hides, p: L.props, d: L.drops, s: L.spawnCell }))
+    .update(JSON.stringify({ f: L.fuses, q: L.quest, h: L.hides, p: L.props, d: L.drops, s: L.spawnCell }))
     .digest('hex');
 const river = CITY.waters.find((w) => w.id === 'relation/1891359');
 assert(river && river.points.length > 1000, 'Complete river relation is required');
@@ -27,7 +27,9 @@ for (const seed of [42, 20261008, 987654]) {
     L = generateLevel(seed),
     copy = generateLevel(seed);
   assert.equal(fingerprint(L), fingerprint(copy), 'Peers must generate exactly the same gameplay');
-  assert.equal(L.fuses.length, 6);
+  // One ritual site (the mother's shrine); the rest of the story lives in L.quest.
+  assert.equal(L.fuses.length, 1);
+  assert.equal(L.fuses[0].role, 'mother-shrine');
   assert.equal(L.hides.length, 50);
   assert(L.isOpen(L.cellAt(...APEC_CENTER)), 'APEC pavilion is open underneath, not a solid box');
   for (const [x, z] of APEC_SUPPORTS) assert.equal(L.kind[L.cellAt(x, z)], BUILDING, 'Pavilion columns block movement');
@@ -36,7 +38,10 @@ for (const seed of [42, 20261008, 987654]) {
     assert.equal(L.kind[L.cellAt(p.x, p.z)], BUILDING, 'Museum rooms share visual/collision footprints');
   }
   const reachable = L.bfs(L.spawnCell);
-  assert(reachable[L.fuses[0].cell] * 4 <= 100, 'First altar is within a short walk of spawn');
+  assert(reachable[L.cellAt(L.quest.bag.x, L.quest.bag.z)] * 4 <= 30, 'Starting bag is within a short walk of spawn');
+  assert(reachable[L.fuses[0].cell] * 4 <= 420, 'Shrine is reachable on the west bank');
+  for (const p of [L.quest.machine, L.quest.station, L.quest.ferry, ...L.quest.ferry.containers, ...L.quest.release])
+    assert(reachable[L.cellAt(p.x, p.z)] < 1e9, 'Quest location reachable from spawn');
   const bikes = L.props.filter((p) => p.type === 'bike');
   assert(bikes.length > 30 && bikes.length <= 120);
   for (const p of bikes)
@@ -57,11 +62,11 @@ for (const seed of [42, 20261008, 987654]) {
   }
   assert(reachable[L.exit.cell] < 1e9, 'Exit reachable from spawn');
   for (const f of L.fuses) {
-    assert(reachable[f.cell] < 1e9, 'Altar reachable');
+    assert(reachable[f.cell] < 1e9, 'Shrine reachable');
     const pos = { x: f.x + f.nx * 0.8, z: f.z + f.nz * 0.8 },
       before = { ...pos };
     L.collide(pos, 0.3);
-    assert(Math.hypot(pos.x - before.x, pos.z - before.z) < 0.05, 'Altar interaction approach must be clear');
+    assert(Math.hypot(pos.x - before.x, pos.z - before.z) < 0.05, 'Shrine interaction approach must be clear');
   }
   for (const h of L.hides) {
     assert(reachable[h.cell] < 1e9, 'Hiding spot reachable');
@@ -95,7 +100,7 @@ for (const seed of [42, 20261008, 987654]) {
   const path = L.path(L.spawnCell, L.exit.cell);
   assert(path && path.every((c) => L.isOpen(c)));
   console.log(
-    `seed ${seed}: deterministic, six reachable altars, 50 clear hiding exits, ${path.length * 4} m spawn→head route, ${(performance.now() - t).toFixed(0)} ms for two builds + checks`,
+    `seed ${seed}: deterministic, reachable quest chain and shrine, 50 clear hiding exits, ${path.length * 4} m spawn→head route, ${(performance.now() - t).toFixed(0)} ms for two builds + checks`,
   );
 }
 console.log('Map contracts passed. This does not prove physical phone performance or real-device voice.');

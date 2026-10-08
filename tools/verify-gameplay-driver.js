@@ -244,9 +244,10 @@ export async function playFullRound(g, shoot = async () => {}) {
     expect(q.stage === 'search', 'Arriving at the landing starts the search');
     expect(bridgeShot, 'Route crossed the bridge deck on the bike');
     await shoot('ferry');
-    // Get off next to the shelter.
-    const c0 = s.ferry.containers[0];
-    await D.rideTo(c0, 3.2, 'ride-container');
+    // Park on the promenade a few metres inland of the shelter, clear of the
+    // containers, so the parked bike does not take over their prompts.
+    const park = [6, 8, 10, 4].map((k) => ({ x: s.ferry.x + s.ferry.nx * k, z: s.ferry.z + s.ferry.nz * k })).find((p) => L.isOpen(L.cellAt(p.x, p.z))) || s.ferry;
+    await D.rideTo(park, 2.5, 'ride-park');
     await D.use(null, 'dismount', 'dismount-ferry');
     for (let k = 0; k < 10 && g.riding; k++) D.step();
     expect(!g.riding, 'Dismounted onto open ground');
