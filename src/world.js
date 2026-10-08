@@ -19,9 +19,10 @@ export { glowTexture };
 const FLOOR_H = 3.3;
 
 // ---------- lightmap ----------
-// One RGB texel per cell. Street lamps, alley bulbs, the bridge LEDs and the pier hearts
+// One RGB texel per cell. Street lamps, alley bulbs and the pier hearts
 // write colour into it every frame; materials add it as indirect light, so hundreds of
 // lamps can flicker and die without hundreds of real light sources.
+// Dragon LEDs belong to the upper dragon mesh; the deck is not a light emitter.
 export function createLightmapUniforms(level) {
   const data = new Uint8Array(level.W * level.H * 4);
   for (let c = 0; c < level.W * level.H; c++) {
@@ -301,7 +302,9 @@ export class World {
     this.lightSources = [];
     const targets = new Set();
     for (let c = 0; c < N; c++)
-      if (level.light[c] || level.kind[c] === BRIDGE) {
+      // Level's bridge flag is a gameplay signal, not a lamp on every deck cell.
+      // Keep the blacked-out deck/columns under ambient light and the flashlight.
+      if (level.light[c] && level.kind[c] !== BRIDGE) {
         this.lightSources.push(c);
         targets.add(c);
         const x = c % level.W,
@@ -698,12 +701,7 @@ export class World {
         let r = 0;
         let g = 0;
         let b = 0;
-        if (k === BRIDGE) {
-          v = 0.75;
-          r = led.r;
-          g = led.g;
-          b = led.b;
-        } else if (k === PIER) {
+        if (k === PIER) {
           v = 0.6;
           r = 1;
           g = 0.18;
@@ -770,9 +768,7 @@ export class World {
       for (const h of this.lampHeads) {
         h.cells.forEach((c, i) => {
           const v = lv[c];
-          const k = L.kind[c];
-          if (k === BRIDGE) col.setRGB(0.2 + led.r * 1.5, 0.2 + led.g * 1.5, 0.2 + led.b * 1.5);
-          else col.setRGB(0.08 + v * 2.2, 0.07 + v * 1.25, 0.05 + v * 0.45);
+          col.setRGB(0.08 + v * 2.2, 0.07 + v * 1.25, 0.05 + v * 0.45);
           h.mesh.setColorAt(i, col);
         });
         h.mesh.instanceColor.needsUpdate = true;
@@ -806,7 +802,7 @@ export class World {
             return;
           }
           const c = n[1];
-          l.position.set(n[2], L.heightAt(n[2], n[3]) + (L.kind[c] === BRIDGE ? 3.5 : 5.5), n[3]);
+          l.position.set(n[2], L.heightAt(n[2], n[3]) + 5.5, n[3]);
           l.color.setRGB(em[c * 3] / Math.max(0.01, lv[c]), em[c * 3 + 1] / Math.max(0.01, lv[c]), em[c * 3 + 2] / Math.max(0.01, lv[c]));
           l.intensity = lv[c] * 22;
         });

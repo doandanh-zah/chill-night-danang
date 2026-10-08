@@ -1,5 +1,17 @@
 # HANDOFF — Chill Night Danang
 
+## Sửa ánh LED Cầu Rồng — 09/10/2026
+
+Theo phản hồi chủ dự án, bỏ nguồn LED phủ mọi ô mặt cầu, màu LED ở đèn đường
+và point light giả trên cầu trong `src/world.js`. Chỉ vật liệu thân/vảy/đầu rồng
+phía trên phát sáng và đổi màu; mặt cầu, lan can và trụ nhận ambient/đèn pin.
+Phản chiếu xuống sông và hiệu ứng phun lửa giữ nguyên. Không đổi Level/Game,
+tọa độ, collider hoặc quest. Regression `tools/verify-visual-dragon.mjs` pass
+seed48271, high/low, hai góc nhìn, đèn pin bật/tắt; ảnh trước/sau ở
+`raw/verification/A-dragon-before/` và `A-dragon-after/`. Nguồn LED mặt cầu
+1.778 → 0, lightmap giữa cầu bằng 0 với cả LED vàng/xanh, rồng vẫn đổi màu.
+Build pass; đây là kiểm chứng visual local, không kiểm chứng quest mới/thiết bị thật.
+
 ## Checkpoint nhóm A sau base `296f569` — 08/10/2026
 
 **Đã triển khai và chạy được:** ánh hắt/fog/VHS dễ đọc hơn; mặt tiền có thêm
