@@ -16,6 +16,21 @@ const CLIP_PATTERNS = {
 const PALETTE_ROWS = { skin: [0, 6], brows: [6, 11], hair: [11, 17], shirt: [17, 23], trousers: [23, 29], shoes: [29, 32] };
 const FOOT_BONES = /^(Left|Right)(Foot|ToeBase|Toe_End|Leg)$/;
 
+// Eight survivor looks for an eight-player lobby. Config's PLAYER_OUTFITS come
+// first; these fill the rest with other everyday night clothes. A small spread
+// of height/build keeps a group from reading as one model recoloured.
+export const SURVIVOR_LOOKS = 8;
+const EXTRA_OUTFITS = [
+  { skin: '#c99872', hair: '#1a1411', shirt: '#d9d6cc', trousers: '#1c2433', shoes: '#2a2a2c' }, // white shirt, navy trousers
+  { skin: '#a8774f', hair: '#0f0c0a', shirt: '#6e5236', trousers: '#3a3428', shoes: '#4a3222' }, // brown work shirt
+  { skin: '#e2b996', hair: '#3a2618', shirt: '#2f5a55', trousers: '#2b2b30', shoes: '#151515' }, // teal windbreaker
+  { skin: '#bb8a63', hair: '#14100e', shirt: '#86682c', trousers: '#4b4f55', shoes: '#c9c3b6' }, // mustard tee, grey jeans
+];
+const BUILDS = [
+  [1.75, 1], [1.69, 0.96], [1.72, 1], [1.79, 1.05],
+  [1.64, 0.94], [1.77, 1.03], [1.7, 0.98], [1.74, 1.02],
+]; // [height m, width scale]
+
 function outfitTexture(o) {
   const c = document.createElement('canvas');
   c.width = c.height = 32;
@@ -58,7 +73,8 @@ export async function loadHuman(onProgress) {
   const loader = new FBXLoader();
   const fbx = await loader.loadAsync('assets/models/human.fbx', (e) => e.total && onProgress?.(e.loaded / e.total));
   shoeFeet(fbx);
-  const skins = PLAYER_OUTFITS.map(outfitTexture);
+  const looks = [...PLAYER_OUTFITS, ...EXTRA_OUTFITS].slice(0, Math.max(SURVIVOR_LOOKS, PLAYER_OUTFITS.length));
+  const skins = looks.map(outfitTexture);
   const clips = {};
   for (const [k, re] of Object.entries(CLIP_PATTERNS)) clips[k] = fbx.animations.find((a) => re.test(a.name)) || null;
   fbx.updateMatrixWorld(true);
@@ -456,10 +472,11 @@ function reach(upper, lower, end, target, pole) {
 
 // Soft volumetric flashlight beam: bright near the lens, gone by the tip, and
 // faded at the silhouette so it reads as lit dust rather than a solid cone.
-const BEAM_LEN = 6;
+const BEAM_LEN = 11;
+const BEAM_RADIUS = 1.9; // bright core of the torch, narrower than the SpotLight cone
 function beamMaterial() {
   return new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(0xffe6bd) }, uStrength: { value: 0.16 }, uLen: { value: BEAM_LEN } },
+    uniforms: { uColor: { value: new THREE.Color(0xffe6bd) }, uStrength: { value: 0.22 }, uLen: { value: BEAM_LEN } },
     vertexShader: /* glsl */ `
       uniform float uLen;
       varying float vT; varying vec3 vN; varying vec3 vV; varying float vDist;
@@ -476,8 +493,9 @@ function beamMaterial() {
       varying float vT; varying vec3 vN; varying vec3 vV; varying float vDist;
       void main() {
         float facing = abs(dot(normalize(vN), vV / vDist));
-        float along = smoothstep(0.0, 0.05, vT) * pow(1.0 - vT, 2.2);
-        float far = 1.0 - smoothstep(16.0, 36.0, vDist);
+        float along = smoothstep(0.0, 0.04, vT) * pow(1.0 - vT, 1.8);
+        // Another survivor's torch should read down the street, not only up close.
+        float far = 1.0 - smoothstep(26.0, 70.0, vDist);
         // Close to the camera the cone wall fills the screen; let it thin out.
         float near = smoothstep(0.4, 2.2, vDist);
         gl_FragColor = vec4(uColor * uStrength * pow(facing, 2.5) * along * far * near, 1.0);
@@ -511,8 +529,11 @@ const HEAD_SCALE = 0.87; // the stock human is cartoon-proportioned (≈5.5 head
 
 export class PlayerView extends CharacterBase {
   constructor(human, index, name, color, lmUniforms) {
-    super(human, 1.75, 1);
-    const skin = human.skins[index % human.skins.length];
+    const look = index % human.skins.length;
+    const [height, build] = BUILDS[look % BUILDS.length];
+    super(human, height, build);
+    this.look = look;
+    const skin = human.skins[look];
     const mat = patchLightmap(new THREE.MeshStandardMaterial({ map: skin, roughness: 0.85 }), lmUniforms);
     this.model.traverse((o) => {
       if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => mat) : mat;
@@ -544,7 +565,7 @@ export class PlayerView extends CharacterBase {
 
     // Visible beam (the real SpotLight is pooled by the game). Apex at the
     // origin, opening along +z.
-    const coneGeo = new THREE.ConeGeometry(0.85, BEAM_LEN, 28, 1, true);
+    const coneGeo = new THREE.ConeGeometry(BEAM_RADIUS, BEAM_LEN, 28, 1, true);
     coneGeo.translate(0, -BEAM_LEN / 2, 0);
     coneGeo.rotateX(-Math.PI / 2);
     this.beam = new THREE.Mesh(coneGeo, beamMaterial());
@@ -612,8 +633,8 @@ export class PlayerView extends CharacterBase {
     const dist = toEye.length();
     const facing = Math.max(0, toEye.dot(this.lightDir) / Math.max(dist, 1e-3));
     this.torchMats[2].opacity = 0.15 + facing * facing * 0.85;
-    this.glow.scale.setScalar((riding ? 0.32 : 0.22) * (0.6 + facing * 0.8));
-    this.beam.material.uniforms.uStrength.value = riding ? 0.13 : 0.16;
+    this.glow.scale.setScalar((riding ? 0.36 : 0.28) * (0.6 + facing * 0.9));
+    this.beam.material.uniforms.uStrength.value = riding ? 0.17 : 0.22;
     return true;
   }
 

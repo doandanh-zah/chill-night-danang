@@ -32,11 +32,12 @@ const saveSettings = () => {
 const canvas = $('game');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070a12);
-scene.fog = new THREE.FogExp2(0x101624, 0.00054);
-scene.add(new THREE.AmbientLight(0x8b9aba, 0.14));
+// Night murk: distant blocks sink into a cold haze; near streets stay legible.
+scene.fog = new THREE.FogExp2(0x0d121c, 0.0016);
+scene.add(new THREE.AmbientLight(0x7d8cab, 0.09));
 const camera = new THREE.PerspectiveCamera(72, 1, 0.08, 18000);
 scene.add(camera);
 
