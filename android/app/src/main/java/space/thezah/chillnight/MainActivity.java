@@ -44,6 +44,7 @@ public final class MainActivity extends Activity {
     private ProgressBar progress;
     private Button retry;
     private PermissionRequest pendingMicrophone;
+    private Boolean microphoneDecision;
     private boolean pageFailed;
     private boolean foreground;
 
@@ -124,7 +125,7 @@ public final class MainActivity extends Activity {
                 runOnUiThread(() -> requestMicrophone(request));
             }
             @Override public void onPermissionRequestCanceled(PermissionRequest request) {
-                if (pendingMicrophone == request) pendingMicrophone = null;
+                if (pendingMicrophone == request) { pendingMicrophone = null; microphoneDecision = null; }
             }
         });
         web.setDownloadListener((url, userAgent, disposition, mime, size) -> openBrowser(url));
@@ -213,10 +214,17 @@ public final class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
-        if (code == MICROPHONE) resolveMicrophone(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+        if (code == MICROPHONE) {
+            boolean granted = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
+            // Some devices pause the Activity for the OS permission dialog.
+            // Resolve after resume rather than rejecting an approval during that pause.
+            if (foreground) resolveMicrophone(granted);
+            else microphoneDecision = granted;
+        }
     }
 
     private void resolveMicrophone(boolean granted) {
+        microphoneDecision = null;
         PermissionRequest request = pendingMicrophone;
         pendingMicrophone = null;
         if (request == null) return;
@@ -227,6 +235,7 @@ public final class MainActivity extends Activity {
     }
 
     private void denyPendingMicrophone() {
+        microphoneDecision = null;
         if (pendingMicrophone != null) { pendingMicrophone.deny(); pendingMicrophone = null; }
     }
 
@@ -261,6 +270,7 @@ public final class MainActivity extends Activity {
         super.onResume();
         foreground = true;
         if (web != null) { web.onResume(); notifyWeb("foreground"); }
+        if (microphoneDecision != null) resolveMicrophone(microphoneDecision);
     }
 
     @Override public void onPause() {
