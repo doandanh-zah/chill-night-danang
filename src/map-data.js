@@ -1,4 +1,4 @@
-// Fetch the baked local database once; keep its 1.8 MB out of the JS parser.
+// Fetch the baked local database once; keep its 2.7 MB out of the JS parser.
 // Node verification reads the same file, without making a network request.
 async function loadMap() {
   if (typeof document === 'undefined') {
@@ -24,4 +24,34 @@ async function loadMap() {
     throw error;
   }
 }
-export default await loadMap();
+// Expand invented infill rows into lot footprints. They join `buildings` so that
+// collision, minimap and prop clearance treat them as solid; OSM records keep
+// their ids and `heightSource`, and every lot is marked `kind: 'infill'`.
+export const FLOOR = { ground: 3.8, upper: 3.4, parapet: 0.6 };
+function expandInfill(data) {
+  data.infillLots = [];
+  data.osmBuildingCount = data.buildings.length;
+  for (const [r, row] of (data.infill?.rows || []).entries()) {
+    const [ax, az] = row.a,
+      [ux, uz] = row.u,
+      [nx, nz] = row.n;
+    for (const [l, [u, width, depth, floors, style]] of row.lots.entries()) {
+      const f0 = [ax + ux * u, az + uz * u],
+        f1 = [f0[0] + ux * width, f0[1] + uz * width];
+      const points = [f0, f1, [f1[0] - nx * depth, f1[1] - nz * depth], [f0[0] - nx * depth, f0[1] - nz * depth], f0];
+      const lot = {
+        id: `infill/${r}/${l}`,
+        name: '',
+        kind: 'infill',
+        points,
+        height: FLOOR.ground + (floors - 1) * FLOOR.upper,
+        heightSource: 'infill',
+        infill: { row: r, lot: l, width, depth, floors, style, u: [ux, uz], n: [nx, nz], road: row.road },
+      };
+      data.infillLots.push(lot);
+      data.buildings.push(lot);
+    }
+  }
+  return data;
+}
+export default expandInfill(await loadMap());
