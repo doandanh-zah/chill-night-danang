@@ -6,12 +6,30 @@ export const MAP = {
   waterY: -2.2,
 };
 
-export const MAX_PLAYERS = 4;
-// Story/quest/inventory/vehicle network schema. Peers must match exactly, in
+export const MAX_PLAYERS = 8;
+// Party capacity and story/quest/inventory/vehicle protocol. Peers match exactly, in
 // addition to MAP_VERSION (net.js gates hello/lobby/start on it).
-export const GAMEPLAY_VERSION = 'gameplay-1';
+export const GAMEPLAY_VERSION = 'gameplay-2';
 export const GRACE_SECONDS = 30;
 export const NET_HZ = 15;
+
+// Shared with E: use the number of connected, living, unescaped survivors.
+// Invalid/empty counts are solo; fractional counts are rounded down, capped at 8.
+export function difficultyFactor(playerCount) {
+  const count = Number.isFinite(playerCount) ? Math.min(MAX_PLAYERS, Math.max(1, Math.floor(playerCount))) : 1;
+  return 1 + (count - 1) * 0.08;
+}
+
+export const VOICE = { bitrate: 24000, retryMs: 2000 };
+
+// E's spawn integration uses this for BOTH LocalPlayer and remote placeholders.
+// Keep the original four positions (including solo); add four diagonals.
+// Minimum separation is 0.85 m (body diameter = 0.6 m).
+export function partySpawnOffset(index) {
+  const a = ((index < 4 ? index : index - 4 + 0.5) / 4) * Math.PI * 2;
+  const radius = index < 4 ? 0.9 : 1.2;
+  return { x: Math.cos(a) * radius, z: Math.sin(a) * radius };
+}
 
 export const PLAYER = {
   radius: 0.3,
@@ -36,7 +54,7 @@ export const MONSTER = {
   chase: 4.5,
   chaseBike: 6.3, // when the target rides a bike; bike cruise is 6.4, hard pedalling 8.2
   chasePerFuse: 0.15,
-  chasePerPlayer: 0.12,
+  partySpeedScale: 0.5, // speed multiplier = 1 + (difficultyFactor - 1) * scale
   huntChase: 5.5,
   huntInvestigate: 3.4,
   fov: (150 * Math.PI) / 180,
@@ -68,8 +86,8 @@ export const NOISE = {
   gasp: 11,
 };
 
-export const PLAYER_COLORS = ['#e8c547', '#5fb3d9', '#d9675f', '#8bd96b'];
-// Everyday night-out clothes for the four survivors, painted into the stock
+export const PLAYER_COLORS = ['#e8c547', '#5fb3d9', '#d9675f', '#8bd96b', '#b69be0', '#e6a56f', '#6fd1c6', '#dca3c1'];
+// Everyday night-out clothes for the eight survivors, painted into the stock
 // human's 32px palette texture (rows: skin, eyes/brows, hair, shirt, trousers,
 // shoes). Muted tones: the warm street light already lifts them a lot.
 export const PLAYER_OUTFITS = [
@@ -77,6 +95,10 @@ export const PLAYER_OUTFITS = [
   { skin: '#bf8d66', hair: '#120f0d', shirt: '#59604a', trousers: '#6f624a', shoes: '#3b2b21' },
   { skin: '#deb38e', hair: '#231a14', shirt: '#73322e', trousers: '#1e1f23', shoes: '#cfcac0' },
   { skin: '#b48460', hair: '#0e0c0b', shirt: '#696b70', trousers: '#36435c', shoes: '#28282a' },
+  { skin: '#c69570', hair: '#262020', shirt: '#51405f', trousers: '#303034', shoes: '#bab6ae' },
+  { skin: '#e0b796', hair: '#251b14', shirt: '#8a593d', trousers: '#273348', shoes: '#2b2420' },
+  { skin: '#a87855', hair: '#131414', shirt: '#355d58', trousers: '#65605a', shoes: '#242626' },
+  { skin: '#cf9b78', hair: '#35271e', shirt: '#7c5266', trousers: '#272831', shoes: '#b4aa96' },
 ];
 
 // Dragon Bridge model ("SMS CAU RONG" by lenhnvl, CC BY 4.0), authored in centimetres

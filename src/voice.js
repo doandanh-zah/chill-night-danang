@@ -1,3 +1,5 @@
+import { MAX_PLAYERS, VOICE } from './config.js';
+
 // Proximity voice chat over PeerJS media calls (full mesh). Each remote stream is
 // routed through a HRTF panner placed at that player's head, plus an occlusion
 // low-pass when a wall is in the way.
@@ -12,16 +14,34 @@ export class Voice {
     this.level = 0;
     this.analyser = null;
     this.buf = null;
-    this.peer?.on('call', (call) => {
-      call.answer(this.stream || this.silentStream());
+    this.ids = new Set();
+    this.flatModes = new Map();
+    this.closed = false;
+    this.silence = null;
+    this.retryTimer = null;
+    this.onCall = (call) => {
+      if (this.closed || call.peer === this.myId || this.remotes.has(call.peer) || this.remotes.size >= MAX_PLAYERS - 1) {
+        call.close();
+        return;
+      }
+      // Register before answering: a fast stream event must not be missed.
       this.attach(call);
-    });
+      call.answer(this.stream || this.silentStream());
+    };
+    this.peer?.on('call', this.onCall);
   }
 
   async enableMic() {
+    if (this.closed) return false;
     if (this.stream) return true;
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (this.closed) {
+        this.stream.getTracks().forEach((t) => t.stop());
+        this.stream = null;
+        return false;
+      }
+      this.setMuted(this.muted);
       const ctx = this.audio.ctx;
       const src = ctx.createMediaStreamSource(this.stream);
       this.analyser = ctx.createAnalyser();
@@ -42,26 +62,78 @@ export class Voice {
 
   // Calls every peer with a larger ID than ours, so each pair connects exactly once.
   connectAll(ids) {
-    if (!this.peer) return;
-    for (const id of ids) {
-      if (id === this.myId || this.remotes.has(id) || !(this.myId < id)) continue;
+    if (!this.peer || this.closed) return;
+    this.ids = new Set(ids.filter((id) => id !== this.myId).slice(0, MAX_PLAYERS - 1));
+    for (const id of this.remotes.keys()) if (!this.ids.has(id)) this.drop(id);
+    this.dial();
+  }
+
+  dial() {
+    if (this.closed) return;
+    for (const id of this.ids) {
+      if (this.remotes.has(id) || !(this.myId < id)) continue;
       const call = this.peer.call(id, this.stream || this.silentStream());
       if (call) this.attach(call);
     }
   }
 
   silentStream() {
-    // PeerJS needs a stream to place a call; a silent track keeps listen-only peers in the mesh.
-    const ctx = this.audio.ctx;
-    const dst = ctx.createMediaStreamDestination();
-    return dst.stream;
+    // Reuse one silent track for all seven calls; release it on leaving the room.
+    if (!this.silence) this.silence = this.audio.ctx.createMediaStreamDestination();
+    return this.silence.stream;
+  }
+
+  async limitBitrate(call) {
+    for (const sender of call.peerConnection?.getSenders?.() || []) {
+      if (sender.track?.kind !== 'audio') continue;
+      try {
+        const params = sender.getParameters();
+        if (!params.encodings?.length) continue;
+        for (const encoding of params.encodings) encoding.maxBitrate = VOICE.bitrate;
+        await sender.setParameters(params);
+      } catch {
+        // Some browsers ignore/reject audio caps; diagnostics measures actual RTP.
+      }
+    }
+  }
+
+  // On-demand diagnostics, never polled by the render loop. Bytes are RTP
+  // payload counters, excluding ICE/DTLS/SRTP/UDP overhead and game data.
+  async diagnostics() {
+    return Promise.all([...this.remotes].map(async ([id, r]) => {
+      const pc = r.call.peerConnection;
+      const stats = pc ? await pc.getStats() : new Map();
+      let sent = 0, received = 0, packetsLost = 0, sentAt = 0, receivedAt = 0;
+      const codecs = new Set();
+      for (const stat of stats.values()) {
+        if (stat.type === 'outbound-rtp' && stat.kind === 'audio') {
+          sent += stat.bytesSent || 0;
+          sentAt = stat.timestamp;
+        }
+        if (stat.type === 'inbound-rtp' && stat.kind === 'audio') {
+          received += stat.bytesReceived || 0;
+          receivedAt = stat.timestamp;
+          packetsLost += stat.packetsLost || 0;
+        }
+        if (stat.type === 'codec' && stat.mimeType?.startsWith('audio/')) codecs.add(stat.mimeType);
+      }
+      return { id, state: pc?.connectionState, stream: !!r.src, sent, received, sentAt, receivedAt, packetsLost, codecs: [...codecs],
+        maxBitrates: (pc?.getSenders() || []).flatMap((s) => (s.getParameters().encodings || []).map((e) => e.maxBitrate)) };
+    }));
   }
 
   attach(call) {
     const id = call.peer;
+    const entry = { call };
+    this.remotes.set(id, entry);
+    // Peer-unavailable can be emitted on Peer rather than MediaConnection.
+    // Bound pending calls too, so a vanished ID cannot occupy a slot forever.
+    entry.pending = setTimeout(() => ended(), 15000);
     call.on('stream', (stream) => {
       const prev = this.remotes.get(id);
-      if (prev?.src) return;
+      if (this.closed || prev !== entry || prev.src) return;
+      clearTimeout(entry.pending);
+      this.limitBitrate(call);
       const ctx = this.audio.ctx;
       // Chrome only feeds WebRTC audio into Web Audio when an element is also playing it.
       const el = new Audio();
@@ -80,24 +152,41 @@ export class Voice {
       lp.connect(gain);
       gain.connect(panner);
       panner.connect(this.audio.voice);
-      this.remotes.set(id, { call, el, src, panner, lp, gain, flat: true });
-      this.setFlat(id, true);
+      Object.assign(entry, { el, src, panner, lp, gain, flat: true });
+      this.setFlat(id, this.flatModes.get(id) ?? true);
     });
-    call.on('close', () => this.drop(id));
-    call.on('error', () => this.drop(id));
-    this.remotes.set(id, { call });
+    const ended = () => {
+      if (this.remotes.get(id) !== entry) return;
+      clearTimeout(entry.pending);
+      this.drop(id, false);
+      if (!this.closed && this.ids.has(id) && !this.retryTimer) {
+        this.retryTimer = setTimeout(() => {
+          this.retryTimer = null;
+          this.dial();
+        }, VOICE.retryMs);
+      }
+    };
+    call.on('close', ended);
+    call.on('error', ended);
   }
 
-  drop(id) {
+  drop(id, forget = true) {
+    if (forget) {
+      this.ids.delete(id);
+      this.flatModes.delete(id);
+    }
     const r = this.remotes.get(id);
     if (!r) return;
+    clearTimeout(r.pending);
+    this.remotes.delete(id); // before close(), which can synchronously emit close
     try {
       r.src?.disconnect();
+      r.lp?.disconnect();
+      r.gain?.disconnect();
       r.panner?.disconnect();
       r.el && (r.el.srcObject = null);
       r.call?.close();
     } catch {}
-    this.remotes.delete(id);
   }
 
   setMuted(m) {
@@ -107,6 +196,7 @@ export class Voice {
 
   // Lobby / end screens: everyone at full volume, not spatialized.
   setFlat(id, flat) {
+    this.flatModes.set(id, flat);
     const r = this.remotes.get(id);
     if (!r?.panner) return;
     r.flat = flat;
@@ -141,8 +231,19 @@ export class Voice {
   }
 
   close() {
+    this.closed = true;
+    clearTimeout(this.retryTimer);
+    this.peer?.off('call', this.onCall);
+    this.ids.clear();
     for (const id of [...this.remotes.keys()]) this.drop(id);
+    this.flatModes.clear();
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
+    this.silence?.stream.getTracks().forEach((t) => t.stop());
+    this.silence?.disconnect();
+    this.silence = null;
+    this.analyser?.disconnect();
+    this.analyser = null;
+    this.buf = null;
   }
 }

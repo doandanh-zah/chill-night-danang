@@ -1,4 +1,4 @@
-import { MONSTER, GRACE_SECONDS, DIRECTOR } from './config.js';
+import { MONSTER, GRACE_SECONDS, DIRECTOR, difficultyFactor } from './config.js';
 import { LIGHT_OFF } from './level.js';
 
 // Host-only simulation of the entity. Pure logic: reads player snapshots and noise
@@ -83,28 +83,37 @@ export class MonsterAI {
 
   ctxSpeed(ctx) {
     const f = ctx.fuses;
-    const extra = Math.max(0, ctx.playerCount - 1);
+    const scale = this.speedScale(ctx);
     switch (this.state) {
       case 'chase':
-        return ctx.power ? MONSTER.huntChase : MONSTER.chase + MONSTER.chasePerFuse * f + MONSTER.chasePerPlayer * extra;
+        return (ctx.power ? MONSTER.huntChase : MONSTER.chase + MONSTER.chasePerFuse * f) * scale;
       case 'grab':
-        return MONSTER.chase;
+        return MONSTER.chase * scale;
       case 'investigate':
-        return ctx.power ? MONSTER.huntInvestigate : MONSTER.investigate + 0.08 * f;
+        return (ctx.power ? MONSTER.huntInvestigate : MONSTER.investigate + 0.08 * f) * scale;
       case 'search':
-        return MONSTER.search + 0.05 * f;
+        return (MONSTER.search + 0.05 * f) * scale;
       case 'wander':
-        return ctx.power ? MONSTER.huntInvestigate * 0.8 : MONSTER.wander + 0.06 * f;
+        return (ctx.power ? MONSTER.huntInvestigate * 0.8 : MONSTER.wander + 0.06 * f) * scale;
       default:
         return 0;
     }
+  }
+
+  speedScale(ctx) {
+    return 1 + (difficultyFactor(ctx.playerCount) - 1) * MONSTER.partySpeedScale;
+  }
+
+  encounterGap(ctx) {
+    const base = ctx.power ? DIRECTOR.huntGap : DIRECTOR.gap[Math.max(0, Math.min(6, ctx.fuses | 0))];
+    return base / difficultyFactor(ctx.playerCount);
   }
 
   // Noise heard from (x,z) with radius r. spotId set when it came from inside a hiding spot.
   hear(x, z, r, ctx, spotId = null) {
     if (!this.active || this.state === 'feed') return;
     const d = Math.hypot(x - this.x, z - this.z);
-    const reach = r * (1 + MONSTER.hearingPerFuse * ctx.fuses);
+    const reach = r * (1 + MONSTER.hearingPerFuse * ctx.fuses) * difficultyFactor(ctx.playerCount);
     if (d > reach) return;
     if (spotId !== null && spotId !== undefined) {
       if (this.state !== 'grab') {
@@ -146,7 +155,7 @@ export class MonsterAI {
       for (const p of live) {
         if (p.hidden !== null) continue;
         const d = Math.hypot(p.x - this.x, p.z - this.z);
-        let range = MONSTER.vision + (p.flash ? MONSTER.visionFlashBonus : 0);
+        let range = (MONSTER.vision + (p.flash ? MONSTER.visionFlashBonus : 0)) * difficultyFactor(ctx.playerCount);
         if (p.crouch) range *= 0.65;
         if (!p.flash && L.light[L.cellAt(p.x, p.z)] === LIGHT_OFF) range *= 0.5;
         if (d > range) continue;
@@ -177,7 +186,7 @@ export class MonsterAI {
     this.direct(dt, live, ctx);
     let speed = this.ctxSpeed(ctx);
     // A cyclist is not out of reach: she glides faster after riders (bike.js tuning).
-    if (this.state === 'chase' && players.find((p) => p.id === this.targetId)?.riding) speed = Math.max(speed, MONSTER.chaseBike);
+    if (this.state === 'chase' && players.find((p) => p.id === this.targetId)?.riding) speed = Math.max(speed, MONSTER.chaseBike * this.speedScale(ctx));
     switch (this.state) {
       case 'wander': {
         if (!this.goal || this.arrived()) this.goal = this.pickWanderGoal(live);
@@ -302,7 +311,7 @@ export class MonsterAI {
     }
     const near = live.some((p) => Math.hypot(p.x - this.x, p.z - this.z) < DIRECTOR.contactRange);
     this.contactT = near ? 0 : this.contactT + dt;
-    const gap = ctx.power ? DIRECTOR.huntGap : DIRECTOR.gap[Math.max(0, Math.min(6, ctx.fuses | 0))];
+    const gap = this.encounterGap(ctx);
     if (this.contactT < gap) return;
     this.contactT = 0;
     const visible = live.filter((p) => p.hidden === null);

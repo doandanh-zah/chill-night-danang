@@ -291,6 +291,11 @@ function enterLobby() {
 
 function renderLobby() {
   const ul = $('lobby-players');
+  ul.previousElementSibling.textContent = `${t('players')} (${roster.length}/${MAX_PLAYERS})`;
+  // Eight rows must fit short phone screens while leaving Start/Mic reachable.
+  ul.style.maxHeight = '30dvh';
+  ul.style.overflowY = 'auto';
+  ul.style.flexShrink = '0';
   ul.innerHTML = '';
   for (const r of roster) {
     const li = document.createElement('li');
@@ -301,6 +306,7 @@ function renderLobby() {
   }
   $('btn-start').classList.toggle('hidden', !net.isHost);
   $('lobby-wait').classList.toggle('hidden', net.isHost);
+  voice?.connectAll(roster.map((r) => r.id));
 }
 
 function updateMicButton() {
@@ -343,6 +349,11 @@ function wireNet() {
   net.on('message', (msg, from) => {
     if (net.isHost) {
       if (msg.t === 'hello') {
+        if (net.locked) {
+          net.sendTo(from, { t: 'reject', reason: 'started' });
+          setTimeout(() => net?.kick(from), 300);
+          return;
+        }
         if (msg.mapVersion !== MAP_VERSION) {
           net.sendTo(from, { t: 'reject', reason: 'map' });
           setTimeout(() => net?.kick(from), 300);

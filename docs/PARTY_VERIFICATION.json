@@ -1,0 +1,420 @@
+{
+  "contexts": 8,
+  "physicalDevices": false,
+  "fakeMicrophone": true,
+  "renderMode": "backdrop disposed; continuous 3D and shader precompile disabled in harness; game logic/HUD/PeerJS/WebRTC unchanged; no FPS claim",
+  "errors": [],
+  "nonfatalPeerError": {
+    "type": "peer-unavailable",
+    "peerAlive": true
+  },
+  "versionGate": true,
+  "sixMesh": {
+    "pairs": 15,
+    "perPeer": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "capRace": {
+    "accepted": 2,
+    "rejectedFull": 1,
+    "hostDataConnections": 7
+  },
+  "eightMesh": {
+    "pairs": 28,
+    "perPeer": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "uniqueRosterIndices": true,
+  "voiceReconnect": true,
+  "lobbyLeaveRejoin": true,
+  "lobbyLayout": {
+    "rows": 8,
+    "scrollHeight": 304,
+    "clientHeight": 117,
+    "lastRowVisible": true,
+    "buttons": [
+      {
+        "id": "btn-start",
+        "top": 358,
+        "bottom": 402
+      },
+      {
+        "id": "btn-mic",
+        "top": 306,
+        "bottom": 350
+      }
+    ],
+    "viewport": 390,
+    "controlsReachable": [
+      "btn-start",
+      "btn-mic"
+    ]
+  },
+  "voice": {
+    "seconds": 8.02,
+    "pairs": 28,
+    "peers": [
+      {
+        "connected": 7,
+        "uploadKbps": 124.22351412089347,
+        "downloadKbps": 122.55668742480358,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 123.10702161472146,
+        "downloadKbps": 122.71775838893052,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 122.65581715343286,
+        "downloadKbps": 122.76959203112372,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 122.82251882684804,
+        "downloadKbps": 122.72871654510463,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 122.8541248441374,
+        "downloadKbps": 122.80722826421345,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 122.66243245927616,
+        "downloadKbps": 122.82112646287771,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 123.0162037828884,
+        "downloadKbps": 122.76768822714686,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 121.35962029488972,
+        "downloadKbps": 123.00340515585529,
+        "packetsLost": 0,
+        "maxBitrates": [
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ],
+          [
+            24000
+          ]
+        ],
+        "codecs": [
+          "audio/opus"
+        ]
+      }
+    ]
+  },
+  "mute": true,
+  "roundContexts": 6,
+  "snapshotBytes": 463,
+  "spawnIntegration": {
+    "uniqueLocalPositions": 4,
+    "expectedBeforeE": 4,
+    "required": "Apply docs/PARTY_E_SPAWN.patch then run again; this PR preserves E ownership"
+  },
+  "spectator": {
+    "uniqueTargets": 5,
+    "wrap": true,
+    "text": "Watching: HostTap / click to switch"
+  },
+  "snapshotMovement": true,
+  "liveDifficulty": {
+    "six": {
+      "ctx": {
+        "fuses": 0,
+        "power": false,
+        "playerCount": 6,
+        "elapsed": 0.2546999999880791
+      },
+      "chase": 5.3999999999999995
+    },
+    "afterDeath": {
+      "ctx": {
+        "fuses": 0,
+        "power": false,
+        "playerCount": 5,
+        "elapsed": 0.3596999999880791
+      },
+      "chase": 5.220000000000001
+    },
+    "afterDisconnect": {
+      "fuses": 0,
+      "power": false,
+      "playerCount": 4,
+      "elapsed": 0.6879999999850991
+    }
+  },
+  "hostAuthority": true,
+  "round": [
+    {
+      "players": 6,
+      "seed": 852642269,
+      "ai": true,
+      "skins": 8,
+      "dataPCs": 5,
+      "mediaPCs": 5
+    },
+    {
+      "players": 6,
+      "seed": 852642269,
+      "ai": false,
+      "skins": 8,
+      "dataPCs": 1,
+      "mediaPCs": 5
+    },
+    {
+      "players": 6,
+      "seed": 852642269,
+      "ai": false,
+      "skins": 8,
+      "dataPCs": 1,
+      "mediaPCs": 5
+    },
+    {
+      "players": 6,
+      "seed": 852642269,
+      "ai": false,
+      "skins": 8,
+      "dataPCs": 1,
+      "mediaPCs": 5
+    },
+    {
+      "players": 6,
+      "seed": 852642269,
+      "ai": false,
+      "skins": 8,
+      "dataPCs": 1,
+      "mediaPCs": 5
+    },
+    {
+      "players": 6,
+      "seed": 852642269,
+      "ai": false,
+      "skins": 8,
+      "dataPCs": 1,
+      "mediaPCs": 5
+    }
+  ]
+}
