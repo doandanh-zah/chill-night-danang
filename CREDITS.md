@@ -42,7 +42,7 @@ Attribution is not required but given gladly.
 | Ghost Monster Voice Moaning & Growling | qubodup | https://opengameart.org/content/ghost-monster-voice-moaning-growling | Ghost moans |
 | Female High-pitched scream SFX | WuxiaScrub | https://opengameart.org/node/131040 | Jumpscare screams |
 | Scary High-pitched Ghost | Fupi | https://opengameart.org/content/scary-high-pitched-ghost | Ghost shriek |
-| Animated Human | Quaternius | https://opengameart.org/content/animated-human-low-poly | Survivors and the ghost (white áo dài and hair added in code) |
+| Animated Human | Quaternius | https://opengameart.org/content/animated-human-low-poly | Survivors and the ghost (white áo dài and hair added in code). Eight survivor looks are palette textures and height/build scales generated in code from this one model |
 
 Libraries: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [Vite](https://vite.dev) (MIT).
 Font: [VT323](https://fonts.google.com/specimen/VT323) (OFL), loaded from Google Fonts.
@@ -57,3 +57,11 @@ fictional single-bay miếu model (the larger hall is staged, not placed live).
 Roof/frame/ceramics/offerings/wear and local apparition geometry are generated
 in code. Architecture references were read only; no new image/model/audio/data
 was downloaded. Source distinctions and links: [docs/A_SHRINES.md](docs/A_SHRINES.md).
+
+Lighting/torch pass (09/10/2026) changed only code constants, the night grade and
+the torch beam shader; no asset was added. Replacement survivor models are proposed
+in [docs/CHARACTER_MODELS.md](docs/CHARACTER_MODELS.md) and **not downloaded**.
+Note: Quaternius now publishes its own Quaternius Asset License v1.0 (no
+redistribution of the assets); check the licence inside any new Quaternius
+download before committing it. The Animated Human above was obtained as CC0
+from OpenGameArt.

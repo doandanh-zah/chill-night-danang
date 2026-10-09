@@ -39,7 +39,7 @@ export function createLightmapUniforms(level) {
     uniforms: {
       uLightMap: { value: tex },
       uLMWorld: { value: new THREE.Vector2(level.size.x, level.size.z) },
-      uLMStrength: { value: 1.2 },
+      uLMStrength: { value: 0.95 },
     },
   };
 }
@@ -385,14 +385,14 @@ export class World {
         void main(){
           vec2 p = vW.xz;
           float r = n(p*0.35 + vec2(time*0.15, time*0.05)) * 0.6 + n(p*1.3 - vec2(0.0, time*0.4)) * 0.4;
-          vec3 col = vec3(0.012, 0.02, 0.035) + vec3(0.02, 0.03, 0.05) * r;
+          vec3 col = vec3(0.009, 0.015, 0.027) + vec3(0.015, 0.023, 0.04) * r;
           // Broken, wavering reflection of the bridge LEDs and the dragon's fire.
           float dz = abs(vW.z - uBridgeZ);
           float streak = exp(-dz * 0.06) * smoothstep(0.55, 0.95, n(vec2(p.x * 0.25, p.y * 2.2 + time * 1.5)));
           col += uLed * streak * 0.55;
           col += vec3(1.0, 0.45, 0.1) * uFire * exp(-dz * 0.04) * smoothstep(0.5, 0.9, n(vec2(p.x*0.3, p.y*1.8 - time)));
           // Sparkles from the far city.
-          col += vec3(0.9, 0.75, 0.5) * pow(n(p * 3.0 + time * 0.8), 18.0) * 0.6;
+          col += vec3(0.9, 0.75, 0.5) * pow(n(p * 3.0 + time * 0.8), 18.0) * 0.45;
           gl_FragColor = vec4(col, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>

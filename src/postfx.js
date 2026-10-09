@@ -32,12 +32,18 @@ const VHSShader = {
       col.r = texture2D(tDiffuse, uv + vec2(ab, 0.0)).r;
       col.g = texture2D(tDiffuse, uv).g;
       col.b = texture2D(tDiffuse, uv - vec2(ab, 0.0)).b;
+      // Night grade: drain some colour, open the shadow toe a little and tint the
+      // floor cold, so dark streets stay readable without the scene getting bright.
+      float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = mix(vec3(lum), col, 0.8);
+      col = pow(max(col, 0.0), vec3(0.94));
+      col += vec3(0.004, 0.007, 0.012) * (1.0 - lum);
       float n = rnd(uv * res + fract(time * 7.13));
       col += (n - 0.5) * (0.035 + fear * 0.04 + hit * 0.14);
       col *= 0.96 + 0.04 * sin(uv.y * res.y * 1.4);
       col *= mix(1.0, 0.82, 1.0 - band);
       float v = (1.0 - smoothstep(0.2, 0.85, length(cc) * (1.0 + fear * 0.35)));
-      col *= mix(0.52, 1.0, v);
+      col *= mix(0.4, 1.0, v);
       col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * vec3(1.0, 0.75, 0.7), dead * 0.85);
       col = mix(col, vec3(0.5, 0.0, 0.0), hit * 0.18);
       if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) col = vec3(0.0);

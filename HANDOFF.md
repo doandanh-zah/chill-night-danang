@@ -1,5 +1,15 @@
 # HANDOFF — Chill Night Danang
 
+## Ánh sáng đêm, đèn pin, 8 ngoại hình — 09/10/2026
+
+Branch `codex/lighting-characters` (PR). Map tối/mờ hơn (exposure 1,0, fog 0,0016,
+hemisphere 0,52, lightmap 0,95, grade đêm trong postfx); đèn pin 46/52 m/34°/decay 1,
+đèn người khác 42/46 m. `game.js` chỉ đổi hằng số đèn; luật ma `visionFlashBonus`
+**không đổi — bên F quyết định**. Model cũ có 8 ngoại hình; 4 model thay thế đề xuất
+trong [docs/CHARACTER_MODELS.md](docs/CHARACTER_MODELS.md), **chưa tải, chờ duyệt**
+(lưu ý Quaternius đổi sang QAL v1.0). Chi tiết/ảnh/số đo:
+[docs/LIGHTING_TORCH.md](docs/LIGHTING_TORCH.md). Test `tools/verify-visual-lighting.mjs`.
+
 ## Sửa ánh LED Cầu Rồng — 09/10/2026
 
 Theo phản hồi chủ dự án, bỏ nguồn LED phủ mọi ô mặt cầu, màu LED ở đèn đường
