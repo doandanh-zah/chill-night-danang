@@ -10,7 +10,7 @@ const URL = process.env.DANANG_URL || 'http://127.0.0.1:5179';
 const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
 const out = 'raw/verification';
 await mkdir(out, { recursive: true });
-const report = { url: URL, desktop: null, touch: null, errors: [] };
+const report = { seed: 42, url: URL, desktop: null, touch: null, errors: [] };
 
 async function open(opts, quality) {
   const ctx = await browser.newContext(opts);
@@ -19,6 +19,13 @@ async function open(opts, quality) {
     localStorage.setItem('cnd.lang', 'vi');
   }, quality);
   const page = await ctx.newPage();
+  // Reproducible physical-route fixture; other seeds/house counts are covered
+  // by the logic suite. Replace only the test-served randomSeed function.
+  await page.route('**/src/rng.js*', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('return (Math.random() * 0xffffffff) >>> 0;', 'return 42;');
+    await route.fulfill({ response, body });
+  });
   page.on('pageerror', (e) => report.errors.push(e.message));
   page.on('console', (m) => {
     if (m.type() === 'error') report.errors.push(m.text());
@@ -31,8 +38,9 @@ async function open(opts, quality) {
 async function startSolo(page) {
   await page.click('#btn-solo');
   await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 60000 });
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
     document.exitPointerLock?.();
+    await new Promise((r) => setTimeout(r, 150));
     document.querySelector('#lock-hint')?.classList.add('hidden');
     document.querySelectorAll('.screen').forEach((s) => s.classList.remove('show'));
   });
@@ -54,8 +62,16 @@ try {
     const shots = [];
     await page.exposeFunction('__shoot', async (name) => {
       const file = `${out}/B-solo-${name}.png`;
-      await page.screenshot({ path: file });
+      await page.screenshot({ timeout: 120000, path: file });
       shots.push(file);
+      if (name === 'puzzle') {
+        await page.locator('[data-choice="bell"]').focus();
+        for (const key of ['bell', 'depart', 'sink']) {
+          assert.equal(await page.evaluate(() => document.activeElement?.dataset?.choice), key, 'Puzzle keyboard focus follows event order');
+          await page.keyboard.press('Enter');
+          if (key !== 'sink') await page.keyboard.press('Tab');
+        }
+      }
     });
     const result = await page.evaluate(async () => {
       const { playFullRound } = await import('/tools/verify-gameplay-driver.js');
@@ -65,12 +81,17 @@ try {
         await window.__shoot(name);
       });
     });
-    const end = await page.evaluate(() => ({ over: __cnd.game.over, escaped: __cnd.game.local.escaped, stage: __cnd.game.quest.stage, power: __cnd.game.power }));
+    const end = await page.evaluate(() => ({
+      over: __cnd.game.over,
+      escaped: __cnd.game.local.escaped,
+      stage: __cnd.game.quest.stage,
+      power: __cnd.game.power,
+    }));
     assert(end.over && end.escaped && end.stage === 'dawn' && end.power);
     await page.waitForSelector('#end.show', { timeout: 15000 });
     const endTitle = await page.locator('#end-title').innerText();
     report.desktop = { ...result, end, endTitle, shots, journalOpenedByKey: true };
-    await page.screenshot({ path: `${out}/B-solo-end.png` });
+    await page.screenshot({ timeout: 120000, path: `${out}/B-solo-end.png` });
     await ctx.close();
   }
 
@@ -86,13 +107,23 @@ try {
     };
     // HUD controls must not overlap each other on a phone.
     const boxes = await page.evaluate(() =>
-      Object.fromEntries(['#btn-map', '#btn-journal', '#nav-guide', '#inv', '#objective', '.t-interact', '.t-sprint', '.t-menu', '.t-mic'].map((s) => {
-        const r = document.querySelector(s).getBoundingClientRect();
-        return [s, { x: r.x, y: r.y, w: r.width, h: r.height }];
-      })),
+      Object.fromEntries(
+        ['#btn-map', '#btn-journal', '#nav-guide', '#inv', '#objective', '.t-interact', '.t-sprint', '.t-menu', '.t-mic'].map((s) => {
+          const r = document.querySelector(s).getBoundingClientRect();
+          return [s, { x: r.x, y: r.y, w: r.width, h: r.height }];
+        }),
+      ),
     );
     const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-    for (const [a, b] of [['#btn-map', '#btn-journal'], ['#btn-journal', '#inv'], ['#nav-guide', '#btn-journal'], ['.t-interact', '.t-sprint'], ['#objective', '.t-menu'], ['#objective', '.t-mic'], ['#objective', '#btn-journal']])
+    for (const [a, b] of [
+      ['#btn-map', '#btn-journal'],
+      ['#btn-journal', '#inv'],
+      ['#nav-guide', '#btn-journal'],
+      ['.t-interact', '.t-sprint'],
+      ['#objective', '.t-menu'],
+      ['#objective', '.t-mic'],
+      ['#objective', '#btn-journal'],
+    ])
       assert(!overlap(boxes[a], boxes[b]), `${a} overlaps ${b} on a phone`);
     for (const b of Object.values(boxes)) assert(b.x >= 0 && b.x + b.w <= 844 && b.y >= 0 && b.y + b.h <= 390, 'HUD inside the screen');
     // Walk to the bag with the driver (setup), then open it by HOLDING the touch button.
@@ -141,10 +172,17 @@ try {
       await page.waitForTimeout(30);
     }
     await page.waitForFunction((s) => Math.hypot(__cnd.game.me.x - s.x, __cnd.game.me.z - s.z) > 8, start, { timeout: 30000 });
-    const ride = await page.evaluate((s) => ({ moved: Math.hypot(__cnd.game.me.x - s.x, __cnd.game.me.z - s.z), speed: __cnd.game.riding?.pose.speed, hud: document.querySelector('#bike-hud').innerText }), start);
+    const ride = await page.evaluate(
+      (s) => ({
+        moved: Math.hypot(__cnd.game.me.x - s.x, __cnd.game.me.z - s.z),
+        speed: __cnd.game.riding?.pose.speed,
+        hud: document.querySelector('#bike-hud').innerText,
+      }),
+      start,
+    );
     await touch('touchEnd', []);
     assert(ride.moved > 6 && ride.speed > 2, `Joystick pedals the bike (${ride.moved.toFixed(1)} m)`);
-    await page.screenshot({ path: `${out}/B-touch-riding.png` });
+    await page.screenshot({ timeout: 120000, path: `${out}/B-touch-riding.png` });
     // Brake: pull the stick back until the bike stops, then tap E to get off.
     await touch('touchStart', [{ x: 150, y: 250, id: 5 }]);
     for (let i = 0; i < 6; i++) {
@@ -162,7 +200,7 @@ try {
     const jb = await centre('#btn-journal');
     await page.touchscreen.tap(jb.x, jb.y);
     await page.waitForFunction(() => !document.querySelector('#journal').classList.contains('hidden'));
-    await page.screenshot({ path: `${out}/B-touch-journal.png` });
+    await page.screenshot({ timeout: 120000, path: `${out}/B-touch-journal.png` });
     const blocked = await page.evaluate(() => {
       const j = document.querySelector('#journal').getBoundingClientRect();
       return ['.t-interact', '.t-flash', '.t-crouch', '.t-sprint'].filter((s) => {
@@ -171,12 +209,19 @@ try {
       });
     });
     assert.deepEqual(blocked, [], 'Open journal leaves the action buttons reachable');
-    report.touch = { promptBag, ride: { moved: +ride.moved.toFixed(1), speed: +ride.speed.toFixed(2), hud: ride.hud, brakedTo: +braked.toFixed(2) }, journalByTouch: true, boxes };
+    report.touch = {
+      promptBag,
+      ride: { moved: +ride.moved.toFixed(1), speed: +ride.speed.toFixed(2), hud: ride.hud, brakedTo: +braked.toFixed(2) },
+      journalByTouch: true,
+      boxes,
+    };
     await ctx.close();
   }
   assert.equal(report.errors.length, 0, `Console/page errors: ${report.errors.join(' | ')}`);
   await writeFile(`${out}/B-gameplay-solo-report.json`, JSON.stringify(report, null, 2));
-  console.log(JSON.stringify({ desktop: { metrics: report.desktop.metrics, endTitle: report.desktop.endTitle }, touch: report.touch.ride, errors: report.errors.length }));
+  console.log(
+    JSON.stringify({ desktop: { metrics: report.desktop.metrics, endTitle: report.desktop.endTitle }, touch: report.touch.ride, errors: report.errors.length }),
+  );
   console.log('verify-gameplay-solo: OK');
 } catch (e) {
   await writeFile(`${out}/B-gameplay-solo-report.json`, JSON.stringify({ ...report, failure: e.message }, null, 2));

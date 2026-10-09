@@ -1,3 +1,4 @@
+import { placeInteriors, collideInteriors, interiorLOS } from './interiors.js';
 import { CELL, MAP } from './config.js';
 import { mulberry32 } from './rng.js';
 import { CITY, DRAGON_AXIS, dragonFrame, bounds, inside, closestSegment } from './geography.js';
@@ -139,6 +140,7 @@ export function generateLevel(seed) {
   // One story instead of six identical altars: bag, cash, rental rack, the old
   // ferry landing, the mother's shrine and river release points (quest-sites.js).
   L.quest = placeQuestSites(L, rng, used, spawnRoutes);
+  placeInteriors(L, used);
   const sh = L.quest.shrine;
   // World still renders ritual sites from L.fuses; keep that contract for A.
   L.fuses.push({ id: 0, cell: sh.cell, x: sh.x, z: sh.z, nx: sh.nx, nz: sh.nz, rot: sh.rot, style: 'shrine', role: 'mother-shrine' });
@@ -150,6 +152,7 @@ export function generateLevel(seed) {
   for (const c of rng.shuffle([...cand])) {
     if (used.has(c) || L.cellDist(c, L.spawnCell) < 3) continue;
     const sides = L.solidSides(c).filter(([nx, nz]) => L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) === BUILDING);
+    if (!sides.length) continue;
     const [nx, nz] = rng.pick(sides),
       [cx, cz] = L.center(c),
       r = rng();
@@ -227,21 +230,13 @@ export function generateLevel(seed) {
   L.props.push({ type: 'statue', ...L.statue, r: 1.6 });
   for (const c of L.walkable) {
     const k = K[c];
-    L.light[c] =
-      k === BRIDGE || k === PIER
-        ? LIGHT_ON
-        : lampCells.has(c)
-          ? rng() < 0.4
-            ? LIGHT_ON
-            : rng() < 0.3
-              ? LIGHT_FLICKER
-              : LIGHT_OFF
-          : LIGHT_OFF;
+    L.light[c] = k === BRIDGE || k === PIER ? LIGHT_ON : lampCells.has(c) ? (rng() < 0.4 ? LIGHT_ON : rng() < 0.3 ? LIGHT_FLICKER : LIGHT_OFF) : LIGHT_OFF;
     if (L.cellDist(c, L.spawnCell) < 3) L.light[c] = LIGHT_ON;
   }
   // The vending machine panel still glows; the ghostly landing has a weak lamp.
   L.light[L.quest.machine.cell] = LIGHT_ON;
   L.light[L.quest.ferry.cell] = LIGHT_FLICKER;
+  for (const h of L.interiors) for (const c of h.cells) L.light[c] = LIGHT_OFF;
   L.lampCells = [...lampCells];
   L.buildColliders();
   const dropSites = L.walkable.filter((c) => !used.has(c) && K[c] !== BRIDGE && K[c] !== PIER);
@@ -337,6 +332,8 @@ export class Level {
     this.cellColliders = [];
     // Moving/parkable obstacles (bikes): circles {x, z, r}. Ghosts drift through them.
     this.dynamic = [];
+    this.interiors = [];
+    this.interiorUnlocked = new Set();
     this.size = { x: W * CELL, z: H * CELL };
   }
 
@@ -377,7 +374,8 @@ export class Level {
     if (y < this.H - 1 && this.isOpen(c + W)) out.push(c + W);
     if (x > 0 && this.isOpen(c - 1)) out.push(c - 1);
     if (x < W - 1 && this.isOpen(c + 1)) out.push(c + 1);
-    return out;
+    const [cx, cz] = this.center(c);
+    return out.filter((n) => interiorLOS(this, cx, cz, ...this.center(n)));
   }
 
   // Directions (pointing into the cell) of solid neighbours (buildings or water).
@@ -438,8 +436,7 @@ export class Level {
       const hd = s.nx !== 0 ? P.w / 2 : P.d / 2;
       cols.push({ minx: s.x - hw, minz: s.z - hd, maxx: s.x + hw, maxz: s.z + hd, kind: s.type });
     }
-    for (const f of this.fuses)
-      cols.push({ minx: f.x - 0.35, minz: f.z - 0.35, maxx: f.x + 0.35, maxz: f.z + 0.35, kind: 'prop' });
+    for (const f of this.fuses) cols.push({ minx: f.x - 0.35, minz: f.z - 0.35, maxx: f.x + 0.35, maxz: f.z + 0.35, kind: 'prop' });
     for (const p of this.props) {
       const hw = p.w ? p.w / 2 : (p.r ?? 0.2);
       const hd = p.d ? p.d / 2 : (p.r ?? 0.2);
@@ -503,12 +500,14 @@ export class Level {
         }
       if (!moved) break;
     }
+    collideInteriors(this, pos, r);
     pos.x = Math.max(0.3, Math.min(this.size.x - 0.3, pos.x));
     pos.z = Math.max(0.3, Math.min(this.size.z - 0.3, pos.z));
   }
 
   // Horizontal line of sight. Only buildings and wardrobes block it; you can see across the river.
   los(ax, az, bx, bz) {
+    if (!interiorLOS(this, ax, az, bx, bz)) return false;
     const dx = bx - ax;
     const dz = bz - az;
     const len = Math.hypot(dx, dz);

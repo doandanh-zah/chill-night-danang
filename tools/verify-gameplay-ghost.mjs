@@ -14,7 +14,7 @@ async function tab(name) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   p.on('console', (m) => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
-  await p.goto(URL);
+  await p.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForSelector('#title.show', { timeout: 120000 });
   await p.fill('#name', name);
   return p;

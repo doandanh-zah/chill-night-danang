@@ -88,7 +88,7 @@ export class NavigationHud {
     const q = g.quest;
     // Only objectives the group already knows about (quest.targets()).
     const targets = q.targets();
-    const signature = getLang() + ':' + targets.map((p) => `${p.key}@${p.cell}`).join(',');
+    const signature = q.unlocked.join(',') + ':' + getLang() + ':' + targets.map((p) => `${p.key}@${p.cell}`).join(',');
     if (this.signature !== signature || !this.field) {
       this.signature = signature;
       this.field = targets.length ? objectiveField(this.L, targets) : null;
@@ -112,12 +112,9 @@ export class NavigationHud {
     const distance = Math.round(this.field.dist[cell] * CELL),
       bank = target.x < DRAGON_AXIS.cx ? t('navWest') : t('navEast');
     document.querySelector('#nav-target').textContent = this.labels.get(target);
-    document.querySelector('#nav-detail').textContent =
-      `${bank} · ${this.streets.get(target) || t('navRiverside')} · ${distance} m`;
+    document.querySelector('#nav-detail').textContent = `${bank} · ${this.streets.get(target) || t('navRiverside')} · ${distance} m`;
     const revealed = g.mapUntil > g.elapsed;
-    document.querySelector('#nav-status').textContent = revealed
-      ? t('mapActive', { s: Math.ceil(g.mapUntil - g.elapsed) })
-      : t('navHint');
+    document.querySelector('#nav-status').textContent = revealed ? t('mapActive', { s: Math.ceil(g.mapUntil - g.elapsed) }) : t('navHint');
     if (!this.open) return;
     const c = this.ctx,
       sx = 480 / this.L.size.x,
@@ -150,10 +147,11 @@ export class NavigationHud {
           c.fillStyle = '#7fb3c4';
           c.fillRect(h.x * sx - 2, h.z * sz - 2, 4, 4);
         }
-    for (const b of q.bikes) if (b.rider === null) {
-      c.fillStyle = b.locked ? '#4d8f86' : '#8fe0d2';
-      c.fillRect(b.x * sx - 3, b.z * sz - 3, 6, 6);
-    }
+    for (const b of q.bikes)
+      if (b.rider === null) {
+        c.fillStyle = b.locked ? '#4d8f86' : '#8fe0d2';
+        c.fillRect(b.x * sx - 3, b.z * sz - 3, 6, 6);
+      }
     for (const p of targets) mark(p.x, p.z, p === target ? '#f4c45e' : '#b99a52', '');
     c.save();
     c.translate(g.me.x * sx, g.me.z * sz);

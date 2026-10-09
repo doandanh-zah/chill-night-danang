@@ -1,6 +1,6 @@
 # Chill Night Danang
 
-Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–4 players, PC and phone, Vietnamese/English).
+Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–8 players, PC and phone, Vietnamese/English).
 On a Ghost Festival night the riverside loops back on itself: open a soaked bag, scrape together cash, rent a bicycle, cross the Dragon Bridge to a ferry landing that should not exist, learn who never came home and set her lantern on the river before the woman in white catches you. See [DESIGN.md](DESIGN.md); story and sources in [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md) and [docs/STORY_SOURCES.md](docs/STORY_SOURCES.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
 Current 1:1 OSM map and verification limits: [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
 

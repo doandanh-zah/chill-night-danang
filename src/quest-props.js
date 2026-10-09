@@ -1,3 +1,4 @@
+import { inFootprint } from './interiors.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MAP } from './config.js';
@@ -127,15 +128,114 @@ export class QuestProps {
     this.glow = new THREE.SpriteMaterial({ map: world.tex.glowWarm, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
     this.bikeParts = this.bikeGeometry();
     this.bikes = quest.bikes.map(() => this.buildBike());
+    this.buildInteriors();
     this.buildMachine(quest.sites.machine);
     this.buildStation(quest.sites.station);
     this.buildBag(quest.sites.bag);
     this.buildFerry(quest.sites.ferry);
     this.hairpin = this.buildHairpin();
+    this.brassKey = this.add(new THREE.Group());
+    this.brassKey.name = 'dropped-brass-key';
+    const keyMat = world.mat({ color: 0xd5b452, metalness: 0.65, roughness: 0.4, emissive: 0x342600, emissiveIntensity: 0.5 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 5, 12), keyMat);
+    ring.rotation.x = Math.PI / 2;
+    this.brassKey.add(ring);
+    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.25), keyMat);
+    stem.position.z = 0.18;
+    this.brassKey.add(stem);
+    for (const z of [0.23, 0.29]) {
+      const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.035, 0.03), keyMat);
+      tooth.position.set(0.04, 0, z);
+      this.brassKey.add(tooth);
+    }
+    this.brassKey.visible = false;
     this.lantern = this.buildLantern();
     this.floater = this.buildLantern(true);
     this.floater.visible = false;
     this.floatT = 0;
+  }
+
+  buildInteriors() {
+    const houses = this.L.interiors;
+    // Compatibility with main's merged OSM city meshes. C can skip these OSM
+    // IDs at source using level.interiors; only city chunks are filtered here.
+    this.carvedTriangles = 0;
+    for (const chunk of this.world.cityChunks || [])
+      chunk.group.traverse((o) => {
+        if (!o.isMesh || !o.geometry?.index) return;
+        const g = o.geometry,
+          p = g.attributes.position,
+          indices = g.index.array,
+          keep = [];
+        for (let i = 0; i < indices.length; i += 3) {
+          const a = indices[i],
+            b = indices[i + 1],
+            c = indices[i + 2];
+          const x = (p.getX(a) + p.getX(b) + p.getX(c)) / 3,
+            z = (p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3;
+          if (houses.some((h) => inFootprint(h, x, z, 0.35))) {
+            this.carvedTriangles++;
+            continue;
+          }
+          keep.push(a, b, c);
+        }
+        if (keep.length !== indices.length) {
+          g.setIndex(keep);
+          g.computeBoundingSphere();
+        }
+      });
+    const plaster = this.world.mat({ color: 0x716c5d, roughness: 1, side: THREE.DoubleSide });
+    const floor = this.world.mat({ color: 0x46403b, roughness: 1, side: THREE.DoubleSide });
+    const box = (x, y, z, w, h, d, mat, parent) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      mesh.position.set(x, y, z);
+      parent.add(mesh);
+      return mesh;
+    };
+    this.interiorViews = [];
+    for (const h of houses) {
+      const group = this.add(new THREE.Group());
+      group.name = `interior-${h.osmId}`;
+      const shape = new THREE.Shape(h.footprint.slice(0, -1).map(([x, z]) => new THREE.Vector2(x, -z)));
+      for (const y of [0.02, 3.2]) {
+        const geo = new THREE.ShapeGeometry(shape);
+        geo.rotateX(-Math.PI / 2);
+        const mesh = new THREE.Mesh(geo, floor);
+        mesh.position.y = y;
+        group.add(mesh);
+      }
+      for (const w of h.walls) {
+        const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]);
+        const mesh = box((w.a[0] + w.b[0]) / 2, 1.6, (w.a[1] + w.b[1]) / 2, len, 3.2, 0.2, plaster, group);
+        mesh.rotation.y = -Math.atan2(w.b[1] - w.a[1], w.b[0] - w.a[0]);
+      }
+      const d = h.door;
+      const door = box(d.x, 1.35, d.z, d.width, 2.7, 0.18, this.mats.oldWood, group);
+      door.rotation.y = -Math.atan2(d.uz, d.ux);
+      box(d.x, 2.95, d.z, d.width, 0.5, 0.22, plaster, group).rotation.y = door.rotation.y;
+      const sign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.3, 0.35),
+        new THREE.MeshBasicMaterial({ map: label([`NHÀ / HOUSE ${h.id + 1}`], 384, 96, '#25241e', '#dbc793'), side: THREE.DoubleSide }),
+      );
+      sign.position.set(d.x + d.nx * 0.25, 2.65, d.z + d.nz * 0.25);
+      sign.rotation.y = Math.atan2(d.nx, d.nz);
+      group.add(sign);
+      const cabinets = h.searches.map((p) => box(p.x, 0.43, p.z, 0.5, 0.85, 0.4, this.mats.wood, group));
+      for (const p of h.pads) {
+        const cord = box(p.x, 1.7, p.z, 0.06, 2.4, 0.06, this.mats.silver, group);
+        box(p.x, 0.55, p.z, 0.15, 0.15, 0.15, this.mats.lamp, group);
+        cord.name = 'bell-cord';
+      }
+      box(h.desk.x, 0.65, h.desk.z, 0.8, 0.12, 0.55, this.mats.paper, group);
+      group.remove(door);
+      door.geometry.dispose();
+      mergeStatic(group);
+      // Keep the door separate so its disappearance cannot remove other walls.
+      const movingDoor = box(d.x, 1.35, d.z, d.width, 2.7, 0.18, this.mats.oldWood, group);
+      movingDoor.rotation.y = -Math.atan2(d.uz, d.ux);
+      // Remove the duplicate before merging by avoiding the first door below.
+      this.interiorViews.push({ house: h, group, door: movingDoor, cabinets });
+    }
   }
 
   add(obj, parent = this.root) {
@@ -552,6 +652,7 @@ export class QuestProps {
   // players: Map id -> {x, z, yaw, alive, escaped, hidden}; me = local id, my = local
   // pose for the bike I ride. Called every frame after the quest state is current.
   update(time, dt, players, me, my) {
+    for (const v of this.interiorViews) v.door.visible = !this.quest.unlocked.includes(v.house.id);
     const q = this.quest,
       L = this.L;
     // Bikes: parked, ridden by me (local sim pose) or by others (interpolated pose).
@@ -601,6 +702,8 @@ export class QuestProps {
       c.t += (target - c.t) * Math.min(1, dt * 4);
       c.open(c.t);
     });
+    this.brassKey.visible = q.items.key.ground;
+    if (q.items.key.ground) this.brassKey.position.set(q.items.key.x, L.heightAt(q.items.key.x, q.items.key.z) + 0.05, q.items.key.z);
     // Hairpin: on the ground, on the altar, or with a carrier (hidden).
     const hp = q.items.hairpin;
     const anchor = this.world.questAnchors?.shrineOffering;
@@ -636,7 +739,11 @@ export class QuestProps {
       this.floatT += dt;
       const out = 1.5 + this.floatT * 0.45;
       this.floater.group.visible = true;
-      this.floater.group.position.set(r.x - r.nx * out + Math.sin(this.floatT * 0.7) * 0.4, MAP.waterY + 0.05 + Math.sin(this.floatT * 1.9) * 0.03, r.z - r.nz * out);
+      this.floater.group.position.set(
+        r.x - r.nx * out + Math.sin(this.floatT * 0.7) * 0.4,
+        MAP.waterY + 0.05 + Math.sin(this.floatT * 1.9) * 0.03,
+        r.z - r.nz * out,
+      );
       this.floater.group.rotation.y = this.floatT * 0.2;
     }
   }

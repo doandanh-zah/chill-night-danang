@@ -1,3 +1,4 @@
+import * as balance from '../src/config.js';
 // Node-only checks for B's quest/inventory/vehicle logic. No browser, no network.
 // Covers seeded placement, the host reducer (duplicates, ownership, death drops,
 // snapshot repair), ghost speed against cyclists and bike physics on real data.
@@ -19,7 +20,11 @@ const metres = (L, routes, p) => routes[L.cellAt(p.x, p.z)] * 4;
 for (const seed of [42, 20261008, 987654, 1, 7]) {
   const L = generateLevel(seed),
     copy = generateLevel(seed);
-  assert.equal(hash({ q: L.quest, d: L.drops, f: L.fuses, p: L.props }), hash({ q: copy.quest, d: copy.drops, f: copy.fuses, p: copy.props }), 'Quest placement is deterministic');
+  assert.equal(
+    hash({ q: L.quest, d: L.drops, f: L.fuses, p: L.props }),
+    hash({ q: copy.quest, d: copy.drops, f: copy.fuses, p: copy.props }),
+    'Quest placement is deterministic',
+  );
   const q = L.quest,
     routes = L.bfs(L.spawnCell);
   const r = {
@@ -39,7 +44,7 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
   assert(navigationClear(L, q.station.x, q.station.z, SITE_SIZE.station.w, SITE_SIZE.station.d, q.station.rot), 'Rack footprint clear');
   assert(navigationClear(L, q.ferry.x, q.ferry.z, SITE_SIZE.hut.w, SITE_SIZE.hut.d, q.ferry.rot), 'Shelter footprint clear');
   for (const c of q.ferry.containers) assert(navigationClear(L, c.x, c.z, SITE_SIZE.container.w, SITE_SIZE.container.d, c.rot), 'Container footprint clear');
-  assert.deepEqual([...q.ferry.containers.map((c) => c.holds)].sort(), ['cash', 'lantern', 'ledger'], 'Each container holds one thing');
+  assert.deepEqual([...q.ferry.containers.map((c) => c.holds)].sort(), ['cash', 'key', 'ledger'], 'Each container holds one thing');
   // Release points are at the water's edge and reachable from the shrine.
   const fromShrine = L.bfs(L.cellAt(q.shrine.x, q.shrine.z));
   assert(q.release.length >= 1, 'At least one release point');
@@ -62,9 +67,13 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
     }
   }
   L.dynamic = parkedColliders(quest.bikes);
-  assert(quest.bikes.every((b) => dismountSpot(L, b)), 'Every docked bike has a place to stand');
+  assert(
+    quest.bikes.every((b) => dismountSpot(L, b)),
+    'Every docked bike has a place to stand',
+  );
   L.dynamic = [];
-  for (const c of [q.machine, q.station, q.shrine, ...q.ferry.containers]) assert(L.isOpen(L.cellAt(c.x, c.z)) || L.kind[L.cellAt(c.x, c.z)] === BUILDING, 'site cell sane');
+  for (const c of [q.machine, q.station, q.shrine, ...q.ferry.containers])
+    assert(L.isOpen(L.cellAt(c.x, c.z)) || L.kind[L.cellAt(c.x, c.z)] === BUILDING, 'site cell sane');
   report.seeds[seed] = { routeMetres: r, release: q.release.length, cash, holds: q.ferry.containers.map((c) => c.holds).join(',') };
 }
 
@@ -117,8 +126,44 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
   assert(run({ k: 'park', x: parked.x, z: parked.z, yaw: 0 }, actor('B', parked)));
   for (const c of s.ferry.containers) run({ k: 'search', id: c.id }, actor('B', c));
   assert.equal(run({ k: 'search', id: 0 }, actor('B', s.ferry.containers[0])), null, 'Containers searched once');
-  assert.equal(host.stage, 'shrine');
+  assert.equal(host.stage, 'interiors');
+  assert(host.key && !host.holderOf('lantern'));
+  for (const h of L.interiors) {
+    assert.equal(run({ k: 'roomSearch', id: h.id, slot: 0 }, actor('B', h.searches[0])), null, 'Locked house cannot be searched');
+    assert.equal(run({ k: 'unlock', id: h.id }, actor('A', h.door.outside)), null, 'Pre-positioned teammate cannot use someone else’s key remotely');
+    if (h.id === 0) {
+      for (const d of host.dropsFor('B', h.door.outside.x, h.door.outside.z)) {
+        host.apply(d);
+        client.apply(d);
+      }
+      assert(host.items.key.ground, 'Brass key drops when carrier leaves');
+      assert(run({ k: 'take', item: 'key' }, actor('B', host.items.key)), 'Key can be recovered');
+    }
+    assert(run({ k: 'unlock', id: h.id }, actor('B', h.door.outside)));
+    assert.equal(run({ k: 'unlock', id: h.id }, actor('B', h.door.outside)), null, 'Unlock idempotent');
+    const routes = L.bfs(L.spawnCell);
+    for (const r of h.rooms) assert(routes[r.cell] < 1e8, 'Room reachable through door');
+    for (const slot of host.requiredSearches()) {
+      assert(run({ k: 'roomSearch', id: h.id, slot }, actor('B', h.searches[slot])));
+      assert.equal(run({ k: 'roomSearch', id: h.id, slot }, actor('B', h.searches[slot])), null, 'Evidence collected once');
+    }
+  }
+  assert.equal(host.stage, 'assemble');
+  assert(run({ k: 'assemble', order: 'sink,depart,bell' }, actor('B', L.interiors.at(-1).desk)));
+  assert.equal(host.stage, 'assemble', 'Wrong ordering cannot skip the puzzle');
+  assert(run({ k: 'assemble', order: 'bell,depart,sink' }, actor('B', L.interiors.at(-1).desk)));
   assert.equal(host.holderOf('lantern'), 'B');
+  const pad = L.interiors.at(-1).pads[0],
+    p = actor('B', pad);
+  for (let i = 0; i < 250 && host.stage === 'vigil'; i++) {
+    host.pulse(p, 0);
+    const ev = host.tick(0.05, [p]);
+    if (ev) {
+      host.apply(ev);
+      client.apply(ev);
+    }
+  }
+  assert.equal(host.stage, 'shrine');
   assert.equal(host.wallet, PRICE.ferryCash);
   // A (hairpin) dies: the hairpin falls where A was; B picks it up.
   const deathAt = { x: s.shrine.x + s.shrine.nx * 3, z: s.shrine.z + s.shrine.nz * 3 };
@@ -148,7 +193,7 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
   const late = new QuestState(L);
   late.restore(host.snapshot());
   assert.deepEqual(late.snapshot(), host.snapshot(), 'Snapshot restore converges');
-  assert.deepEqual(STAGES, ['arrive', 'bike', 'search', 'shrine', 'call', 'release', 'dawn']);
+  assert.deepEqual(STAGES, ['arrive', 'bike', 'search', 'interiors', 'assemble', 'vigil', 'shrine', 'call', 'release', 'dawn']);
   report.reducer = { events: log.length, finalStage: host.stage, journal: host.journal, wallet: host.wallet };
 }
 
@@ -270,10 +315,100 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
     stepBike(L, down, { throttle: 0, steer: 0 }, 1 / 60);
   }
   assert(down.speed > up.speed, `Coasting downhill keeps more speed (${down.speed.toFixed(2)} vs ${up.speed.toFixed(2)})`);
-  report.bike = { secondsToCruise: +t.toFixed(2), brakeSeconds: +stop.toFixed(2), crashesInWallTest: crashed, wheelsInsideSolid: inside, coastUp: +up.speed.toFixed(2), coastDown: +down.speed.toFixed(2), deckHeightAtTest: +L.heightAt(up.x, up.z).toFixed(2) };
+  report.bike = {
+    secondsToCruise: +t.toFixed(2),
+    brakeSeconds: +stop.toFixed(2),
+    crashesInWallTest: crashed,
+    wheelsInsideSolid: inside,
+    coastUp: +up.speed.toFixed(2),
+    coastDown: +down.speed.toFixed(2),
+    deckHeightAtTest: +L.heightAt(up.x, up.z).toFixed(2),
+  };
   assert(PLAYER.radius < BIKE.radius * 2, 'Bike footprint wider than a walker');
   void BIKE_SLOTS;
 }
 
 console.log(JSON.stringify(report, null, 1));
 console.log('verify-quest-logic: OK');
+
+// Interior/scaling contract: real footprints, seeded count, walls, quorum and recovery.
+{
+  const L = generateLevel(42);
+  const { CITY } = await import('../src/geography.js');
+  const { collideInteriors } = await import('../src/interiors.js');
+  for (const h of L.interiors) {
+    const source = CITY.buildings.find((b) => b.id === h.osmId);
+    assert(source && !source.infill && source.kind !== 'infill', 'Quest houses use real OSM footprints, never procedural infill');
+    assert.deepEqual(h.footprint, source.points);
+    assert.equal(h.rooms.length, 3);
+    const p = { x: h.door.x, z: h.door.z };
+    collideInteriors(L, p, 0.32);
+    assert(Math.hypot(p.x - h.door.x, p.z - h.door.z) > 0.3, 'Locked doorway collides');
+  }
+  const budgets = [];
+  for (let n = 1; n <= 4; n++) {
+    const q = new QuestState(L, { playerCount: n, difficultyFactor: (c) => 1 + (c - 1) * 0.08 });
+    budgets.push(q.evidenceBudget);
+    q.stage = 'vigil';
+    q.unlocked = L.interiors.map((h) => h.id);
+    q.syncInteriors();
+    const pads = L.interiors.at(-1).pads;
+    const players = Array.from({ length: n }, (_, i) => ({ id: `P${i}`, ...pads[i], alive: true, hidden: null, riding: null }));
+    // Everybody on one cord cannot count as different jobs.
+    for (let i = 0; i < 100; i++) {
+      for (const p of players) q.pulse({ ...p, ...pads[0] }, 0);
+      const ev = q.tick(
+        0.05,
+        players.map((p) => ({ ...p, ...pads[0] })),
+      );
+      if (ev) q.apply(ev);
+    }
+    if (n > 1) assert.equal(q.vigilProgress, 0);
+    q.vigilProgress = 0;
+    // A held lease expires, moving away cancels, dead/hidden/riding actors do not count.
+    for (const p of players) q.pulse(p, +p.id.slice(1));
+    for (let i = 0; i < 20; i++) {
+      const ev = q.tick(0.05, players);
+      if (ev) q.apply(ev);
+    }
+    assert.equal(q.vigilProgress, 0, 'Stale holds expire');
+    for (let i = 0; i < 80; i++) {
+      for (const p of players) q.pulse(p, +p.id.slice(1));
+      const ev = q.tick(0.05, players);
+      if (ev) q.apply(ev);
+    }
+    assert(q.vigilProgress > 3, 'Distinct simultaneous holds progress');
+    q.pulse(players[0], 0, false);
+    let ev = q.tick(0.05, players);
+    if (ev) q.apply(ev);
+    assert.equal(q.vigilProgress, 0, 'Releasing one cord resets');
+    if (n > 1) players.at(-1).alive = false;
+    for (let i = 0; i < 245 && q.stage === 'vigil'; i++) {
+      for (const p of players) q.pulse(p, +p.id.slice(1));
+      const ev = q.tick(0.05, players);
+      if (ev) q.apply(ev);
+    }
+    assert.equal(q.stage, 'shrine', 'Survivor quorum prevents softlock');
+    const repaired = new QuestState(L);
+    repaired.restore(q.snapshot());
+    assert.deepEqual(repaired.snapshot(), q.snapshot());
+  }
+  assert.deepEqual(budgets, [3, 4, 4, 5]);
+  if (balance.MAX_PLAYERS === 8) {
+    const rosterBudgets = Array.from({ length: 8 }, (_, i) => new QuestState(L, { playerCount: i + 1 }).evidenceBudget);
+    assert.deepEqual(rosterBudgets, [3, 4, 4, 5, 5, 6, 6, 6], 'All eight budgets use the actual F export');
+    const eight = new QuestState(L, { playerCount: 8 });
+    eight.stage = 'vigil'; eight.unlocked = L.interiors.map((h) => h.id); eight.syncInteriors();
+    const pads = L.interiors.at(-1).pads;
+    const roster = Array.from({ length: 8 }, (_, i) => ({ id: `R${i}`, ...pads[i % 4], alive: true, hidden: null, riding: null }));
+    assert.equal(eight.quorum(roster), 4);
+    for (let i = 0; i < 245 && eight.stage === 'vigil'; i++) {
+      roster.slice(0, 4).forEach((p, j) => eight.pulse(p, j));
+      const ev = eight.tick(0.05, roster); if (ev) eight.apply(ev);
+    }
+    assert.equal(eight.stage, 'shrine', 'Four distinct cords can finish an eight-player party gate');
+  }
+  const injected = new QuestState(L, { playerCount: 4, difficultyFactor: () => 1 });
+  assert.equal(injected.evidenceBudget, 3, 'F factor is injectable');
+  console.log('Interior contracts passed: budgets', budgets);
+}

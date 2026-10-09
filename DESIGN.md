@@ -1,6 +1,6 @@
 # Chill Night Danang
 
-Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) in Da Nang at 2 a.m. during a district-wide blackout. 1–4 players, 10–20 minute rounds, PC and phone, Vietnamese and English.
+Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) in Da Nang at 2 a.m. during a district-wide blackout. 1–8 players, 15–25 minute target rounds, PC and phone, Vietnamese and English.
 
 ## Map
 
@@ -34,7 +34,10 @@ called her name since her mother died.
 |---|---|---|
 | `arrive` | Hold E on a soaked bag near spawn | 1998 ferry ticket, note to her mother, silver hairpin (carried by the opener) |
 | `bike` | Pick up dropped cash, shake the vending machine (loud), pay 10.000đ into the rental box, ride | Phones are dead, so cash only; the landing is on the east bank, ~600–900 m by route over the Dragon Bridge |
-| `search` | Hold E to search a crate, an upturned basket boat and the ferryman's cabinet (loud) | Passenger ledger (identity, where her mother's shrine is), a paper lotus lantern, loose change |
+| `search` | Search the landing for the torn ledger and brass key | Reveals the first house, not the lantern |
+| `interiors` | Unlock 2–4 seeded OSM houses in sequence; search different rooms for 3–6 evidence pieces per house | Each completed house reveals the next key; budget grows with roster difficulty |
+| `assemble` | Reconstruct bell → departure → sinking at the last house's desk using journal clues | Wrong order rings loudly; correct order yields the lantern |
+| `vigil` | Hold separate bell cords simultaneously for 12 continuous seconds | Requires different living players; solo/survivor fallback needs one cord |
 | `shrine` | The hairpin carrier lays it on her mother's roadside shrine (west bank) | Return the keepsake |
 | `call` | The lantern carrier holds E for 4 s: incense, lantern lit, calling "Thu" | Calling a name at night is taboo because the dead hear it: she hunts everyone |
 | `release` | Carry the lit lantern to the river edge, hold E to release it | She follows the light home |
@@ -105,3 +108,5 @@ recipient's stamina; a paper map shows hiding places within 150 m for the whole 
 90 seconds (no story secrets). Cash goes to the team wallet; picking up street money is
 noisy (folk taboo, see the bible). Host validates range, visibility and living/unhidden,
 on-foot state, consumes each drop once and synchronises collection/timer.
+
+Enterable houses retain real OSM footprints; the rooms, doors and story addresses are fictional. See STORY_BIBLE section 4 for scaling, shared C/F contracts and timing validation limits.

@@ -30,7 +30,8 @@ for (const seed of [42, 20261008, 987654]) {
   // One ritual site (the mother's shrine); the rest of the story lives in L.quest.
   assert.equal(L.fuses.length, 1);
   assert.equal(L.fuses[0].role, 'mother-shrine');
-  assert.equal(L.hides.length, 50);
+  assert.equal(L.hides.filter((h) => h.house === undefined).length, 50);
+  assert.equal(L.hides.length, 50 + L.interiors.reduce((n, h) => n + h.rooms.length, 0));
   assert(L.isOpen(L.cellAt(...APEC_CENTER)), 'APEC pavilion is open underneath, not a solid box');
   for (const [x, z] of APEC_SUPPORTS) assert.equal(L.kind[L.cellAt(x, z)], BUILDING, 'Pavilion columns block movement');
   for (const [x, z] of MUSEUM_ROOMS) {
@@ -69,7 +70,11 @@ for (const seed of [42, 20261008, 987654]) {
     assert(Math.hypot(pos.x - before.x, pos.z - before.z) < 0.05, 'Shrine interaction approach must be clear');
   }
   for (const h of L.hides) {
-    assert(reachable[h.cell] < 1e9, 'Hiding spot reachable');
+    const hideRoutes = h.house === undefined ? reachable : (() => {
+      const old = L.interiorUnlocked; L.interiorUnlocked = new Set([h.house]);
+      const routes = L.bfs(L.spawnCell); L.interiorUnlocked = old; return routes;
+    })();
+    assert(hideRoutes[h.cell] < 1e9, 'Hiding spot reachable once its house is unlocked');
     const pos = { x: h.exitX, z: h.exitZ },
       before = { ...pos };
     L.collide(pos, 0.3);
@@ -100,7 +105,7 @@ for (const seed of [42, 20261008, 987654]) {
   const path = L.path(L.spawnCell, L.exit.cell);
   assert(path && path.every((c) => L.isOpen(c)));
   console.log(
-    `seed ${seed}: deterministic, reachable quest chain and shrine, 50 clear hiding exits, ${path.length * 4} m spawn→head route, ${(performance.now() - t).toFixed(0)} ms for two builds + checks`,
+    `seed ${seed}: deterministic, reachable quest chain and shrine, ${L.hides.length} clear hiding exits (including unlocked houses), ${path.length * 4} m spawn→head route, ${(performance.now() - t).toFixed(0)} ms for two builds + checks`,
   );
 }
 console.log('Map contracts passed. This does not prove physical phone performance or real-device voice.');
