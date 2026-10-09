@@ -2,3 +2,9 @@ raw
 node_modules
 dist
 .env*
+/android/
+scripts
+docs
+tools
+design
+*.apk.idsig

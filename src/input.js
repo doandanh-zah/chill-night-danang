@@ -217,6 +217,15 @@ export class Input {
 
   resetTouchState() {
     this.touchSprint = false;
+    this.touchHeld.clear();
+    this.joy.id = null;
+    this.joy.x = this.joy.y = 0;
+    this.lookTouch = null;
+    this.lookDX = this.lookDY = 0;
+    this.edges.clear();
+    document.querySelector('#joy')?.style.setProperty('display', 'none');
+    document.querySelector('#joy-knob')?.style.removeProperty('transform');
+    for (const button of document.querySelectorAll('[data-act].down')) button.classList.remove('down');
     document.querySelector('[data-act="sprint"]')?.classList.remove('on');
   }
 }

@@ -5,3 +5,10 @@ raw
 .vercel
 .env*
 tools/node_modules
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+*.pass
+*.apk.idsig

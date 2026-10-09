@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-10",
+  "baseMain": "a993990",
+  "branch": "codex/android-domain-release",
+  "pr": "https://github.com/doandanh-zah/chill-night-danang/pull/8",
+  "artifact": {
+    "name": "Chill Night Danang",
+    "version": "1.0.0",
+    "versionCode": 1,
+    "packageName": "space.thezah.chillnight",
+    "gameUrl": "https://chillnight.thezah.space/",
+    "minAndroid": "8.0",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "signing": "release",
+    "file": "chill-night-danang-1.0.0.apk",
+    "bytes": 476567,
+    "sha256": "b664a2ccc215e042641b2fa105b02d6f1e6f3d394e43ff070ec0bfa3fd79d7af"
+  },
+  "checks": [
+    {
+      "name": "Android assembleRelease + lintRelease",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-build.log",
+      "evidenceSha256": "4f6d3a590bd68cc19fe9874e9102e087518ea929f79715f734830e1971b1632b"
+    },
+    {
+      "name": "APK signature/package/hash/origin/mute/assets",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-release-check.log",
+      "evidenceSha256": "1a0ab43e542688a6b532e130ab76f631ac4fb8026c068222748f803c5e3b7572"
+    },
+    {
+      "name": "verify-map",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-map.log",
+      "evidenceSha256": "eadb04040884d72399f7514c8d5e9ddc163a87c190a1be1f788386b0bc851aa8"
+    },
+    {
+      "name": "verify-quest-logic",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-quest.log",
+      "evidenceSha256": "19b4e21f524bcc8082a47d32acc6c12ab94f4ff7c23632cfad7be048e0435f1f"
+    },
+    {
+      "name": "verify-browser low",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-browser.log",
+      "evidenceSha256": "6a1bfd07e4380b5250904efb65cb4da6ffaeed3bdab4f3ffd0ae21b7609d8dea"
+    },
+    {
+      "name": "verify-gameplay-solo",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-solo.log",
+      "evidenceSha256": "7aa6860ec5983f37de63d13c541117053ba45aa3f98dc4473ad1ce7b74b8a32f"
+    },
+    {
+      "name": "verify-gameplay-coop",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-coop.log",
+      "evidenceSha256": "52de051a77f6d353cbb16d1b2b166701e979afcf749ba93ee4b0ae3e46fc2cc1"
+    },
+    {
+      "name": "verify-gameplay-ghost",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-ghost.log",
+      "evidenceSha256": "866aceb3041c593a2c743a674686cc579cdd7d6e366ccfeee4c7b1a9a24dc973"
+    },
+    {
+      "name": "download UI + app foreground/background",
+      "status": "PASS",
+      "localEvidence": "/tmp/chillnight-android-ui.log",
+      "evidenceSha256": "1e9ffa18807462f89ff7c1f34587dd55f6e7615c2cd02a3768b2ac723472e18e"
+    }
+  ],
+  "fingerprints": {
+    "android/app/src/main/java/space/thezah/chillnight/MainActivity.java": "dbe83d1583b160be74d074a75f6e22c840213912c78af94239db40c8389f844a",
+    "android/app/src/main/java/space/thezah/chillnight/OriginPolicy.java": "4fa7bdef2eba4ed4f90d1b839acc0825667293a43dc3d5c5618cb95cdba95e65",
+    "android/app/src/main/AndroidManifest.xml": "503cadd69224822a5c09bbc784c3832d58b33bc0459ae837c51a43f6fbf4364e",
+    "src/input.js": "9e7ab56115f499b985d9bab6645178cb9c25e429c6f6a68e7efead434036f737",
+    "src/main.js": "67bc0df3d9d1d29a62d4adf7a19d44deb18e2d48ce088da0e2e293592c0ede11",
+    "src/voice.js": "fe3a8dc974dd6086b7653666d920b341dc0d9074b08726b5e856319bde62e220",
+    "src/style.css": "5d21477848483ff51487006552cb4481c320e37d4ad6f20eb74f75e5bcb7918c",
+    "index.html": "45d2a10f9154239d2d515a9902517d6467cf4aa06b668b483bd588c87e3ee10b",
+    "public/android/index.html": "b2d668c41a65ffb3003e2fde45ee28faddf822b1de4a36b95e4fff8d24d604b8",
+    "public/site.webmanifest": "758c20957d9a417aeb1119ab913ee04558fc68ff315f34b0879b7c71ef75540a",
+    "public/brand/share-chill-night.jpg": "5201d209026c020b78ccc65206259c1f4250316b18a39ab1b15a275b58f156ce",
+    "public/brand/icon-512.png": "c48493bfd812e611e01a1d9cfe149045d996b2922bf6766e0a674b03c5100233",
+    "vercel.json": "f32a725e0f7289bfb70f6d154bda7e8a06955ac9ea5424e4437bbe7713e6d7d8"
+  },
+  "boundaries": {
+    "physicalAndroid": false,
+    "androidEmulator": false,
+    "osPermissionDialog": false,
+    "realDeviceVoice": false,
+    "androidFps": false,
+    "browserEmulation": true,
+    "soloGhostFrozenByHarness": true,
+    "coopSetupUsesTeleports": true
+  }
+}

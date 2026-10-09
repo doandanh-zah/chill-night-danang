@@ -10,6 +10,7 @@ export class Voice {
     this.myId = myId;
     this.stream = null;
     this.muted = false;
+    this.foreground = true;
     this.remotes = new Map(); // id -> {call, el, src, panner, lp, gain}
     this.level = 0;
     this.analyser = null;
@@ -191,7 +192,12 @@ export class Voice {
 
   setMuted(m) {
     this.muted = m;
-    if (this.stream) for (const t of this.stream.getAudioTracks()) t.enabled = !m;
+    if (this.stream) for (const t of this.stream.getAudioTracks()) t.enabled = !m && this.foreground;
+  }
+
+  setForeground(active) {
+    this.foreground = active;
+    this.setMuted(this.muted);
   }
 
   // Lobby / end screens: everyone at full volume, not spatialized.
