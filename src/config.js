@@ -58,7 +58,15 @@ export const NOISE = {
 };
 
 export const PLAYER_COLORS = ['#e8c547', '#5fb3d9', '#d9675f', '#8bd96b'];
-export const PLAYER_SKINS = ['ClothedLightSkin.png', 'ClothedDarkSkin.png', 'ClothedLightSkin1.png', 'ClothedDarkSkin1.png'];
+// Everyday night-out clothes for the four survivors, painted into the stock
+// human's 32px palette texture (rows: skin, eyes/brows, hair, shirt, trousers,
+// shoes). Muted tones: the warm street light already lifts them a lot.
+export const PLAYER_OUTFITS = [
+  { skin: '#d6a47c', hair: '#17120f', shirt: '#2d3b57', trousers: '#2a2e38', shoes: '#1d1d1f' },
+  { skin: '#bf8d66', hair: '#120f0d', shirt: '#59604a', trousers: '#6f624a', shoes: '#3b2b21' },
+  { skin: '#deb38e', hair: '#231a14', shirt: '#73322e', trousers: '#1e1f23', shoes: '#cfcac0' },
+  { skin: '#b48460', hair: '#0e0c0b', shirt: '#696b70', trousers: '#36435c', shoes: '#28282a' },
+];
 
 // Dragon Bridge model ("SMS CAU RONG" by lenhnvl, CC BY 4.0), authored in centimetres
 // along +x with the dragon's head at +x. k scales length/height, kz scales width.

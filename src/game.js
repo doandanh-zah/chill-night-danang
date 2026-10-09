@@ -888,7 +888,6 @@ export class Game {
       }
     }
 
-    this.updateRemoteViews(dt);
     this.updateMonsterView(dt);
     if (!alive && !this.jumpscare) this.updateSpectator(dt);
     this.updateJumpscare(dt);
@@ -903,6 +902,8 @@ export class Game {
       this.world.setPower(true);
     }
     this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer } : null);
+    // After props.update so riders sit on this frame's bike pose.
+    this.updateRemoteViews(dt);
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;
     this.world.update(this.time, this.camera.position);
     const flashOn = alive && this.me.flash && !this.me.hidden && !this.jumpscare;
@@ -1079,35 +1080,16 @@ export class Game {
       const visible = p.alive && !p.escaped && p.hidden === null;
       v.root.visible = visible;
       if (!visible) continue;
-      const px = v.root.position.x;
-      const pz = v.root.position.z;
       const gy = this.level.heightAt(p.x, p.z);
-      const riding = !!(p.flags & F_BIKE);
-      // Placeholder rider pose: the walking rig stands over the saddle, idling.
-      v.root.position.set(p.x, gy + (riding ? 0.42 : 0), p.z);
-      const sp = Math.hypot(p.x - px, p.z - pz) / Math.max(dt, 1e-4);
-      p.spd = (p.spd ?? 0) * 0.85 + sp * 0.15;
-      v.root.rotation.y = (riding ? p.bikeYaw : p.yaw) + Math.PI;
       const crouch = p.flags & F_CROUCH;
-      v.model.scale.y = v.model.scale.x * (crouch ? 0.72 : 1);
-      if (riding) v.play('idle', 0.3);
-      else if (p.spd > 3.9) v.play('run', 0.2, 1);
-      else if (p.spd > 0.3) v.play('walk', 0.2, crouch ? 0.6 : Math.min(1.4, p.spd / 2.4));
-      else v.play('idle', 0.3);
-      v.update(dt);
-      const flash = !!(p.flags & F_FLASH);
-      v.beam.visible = flash;
-      v.beam.rotation.x = -p.pitch;
-      v.beam.position.y = crouch ? 1.05 : 1.45;
-      if (flash && li < this.remoteLights.length) {
+      // Riders sit on the rendered bike (posed by props.update this frame).
+      const bike = p.flags & F_BIKE ? this.props.bikeViewOf(p.id) : null;
+      const lit = v.pose({ dt, x: p.x, y: gy, z: p.z, yaw: p.yaw, pitch: p.pitch, bikeYaw: p.bikeYaw, crouch, flash: !!(p.flags & F_FLASH), bike, eye: this.camera.position });
+      if (lit && li < this.remoteLights.length) {
         const l = this.remoteLights[li++];
-        const fx = -Math.sin(p.yaw) * Math.cos(p.pitch);
-        const fz = -Math.cos(p.yaw) * Math.cos(p.pitch);
-        const fy = Math.sin(p.pitch);
-        const hy = (crouch ? 1.0 : 1.4) + gy;
-        l.position.set(p.x + fx * 0.3, hy, p.z + fz * 0.3);
-        l.target.position.set(p.x + fx * 5, hy + fy * 5, p.z + fz * 5);
-        l.intensity = 30;
+        l.position.copy(v.lightOrigin);
+        l.target.position.copy(v.lightOrigin).addScaledVector(v.lightDir, 5);
+        l.intensity = bike ? 22 : 30;
       }
       // Proximity voice placement.
       if (this.voice) {
