@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-09T17:56:02.658Z",
+  "domain": "https://chillnight.thezah.space",
+  "deployment": "https://chill-night-danang-ngimrfyr2-lilzahs-projects.vercel.app",
+  "deployedCommit": "6767cde45e68d20668a4ce3604f03fbf5ae42d1c",
+  "release": {
+    "name": "Chill Night Danang",
+    "version": "1.0.0",
+    "versionCode": 1,
+    "packageName": "space.thezah.chillnight",
+    "gameUrl": "https://chillnight.thezah.space/",
+    "minAndroid": "8.0",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "signing": "release",
+    "file": "chill-night-danang-1.0.0.apk",
+    "bytes": 476567,
+    "sha256": "b664a2ccc215e042641b2fa105b02d6f1e6f3d394e43ff070ec0bfa3fd79d7af"
+  },
+  "assets": [
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 7615,
+      "type": "image/vnd.microsoft.icon"
+    },
+    {
+      "path": "/site.webmanifest",
+      "status": 200,
+      "bytes": 676,
+      "type": "application/manifest+json; charset=utf-8"
+    },
+    {
+      "path": "/brand/icon-180.png",
+      "status": 200,
+      "bytes": 54714,
+      "type": "image/png"
+    },
+    {
+      "path": "/brand/icon-192.png",
+      "status": 200,
+      "bytes": 61984,
+      "type": "image/png"
+    },
+    {
+      "path": "/brand/icon-512.png",
+      "status": 200,
+      "bytes": 434687,
+      "type": "image/png"
+    },
+    {
+      "path": "/brand/icon-maskable-512.png",
+      "status": 200,
+      "bytes": 273502,
+      "type": "image/png"
+    },
+    {
+      "path": "/brand/share-chill-night.jpg",
+      "status": 200,
+      "bytes": 192167,
+      "type": "image/jpeg"
+    },
+    {
+      "path": "/assets/index-Dv3oJ6Tp.js",
+      "status": 200,
+      "bytes": 1149617,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/data/danang-map.json",
+      "status": 200,
+      "bytes": 3136831,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/assets/models/cau-rong.glb",
+      "status": 200,
+      "bytes": 3108692,
+      "type": "model/gltf-binary"
+    }
+  ],
+  "browser": "375px download + 844x390 game menu PASS; no page errors",
+  "apkDownloadHashAndSignature": "PASS",
+  "physicalAndroid": false,
+  "mainMerged": false
+}
