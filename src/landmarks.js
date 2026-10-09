@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS } from './landmark-data.js';
+import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
+import { GeoBuilder } from './world.js';
+import { adminGlassTexture, ledFlagTexture, skylineTexture, hotelGridTexture } from './textures.js';
 import { polygonGeometry } from './city.js';
-import { inside } from './geography.js';
+import { inside, bounds } from './geography.js';
 
 // Merge each material into a handful of draw calls, including curved lattice beams.
 class Parts {
@@ -60,6 +62,7 @@ export function buildLandmarks(w) {
   w.add(group);
   buildApec(w, group);
   buildMuseum(w, group);
+  buildHanTowers(w, group);
   w.landmarks = group;
 }
 function buildApec(w, parent) {
@@ -273,4 +276,226 @@ export function buildCarp(w) {
   g.position.set(s.x, w.level.heightAt(s.x, s.z), s.z);
   g.rotation.y = Math.PI / 2;
   w.add(g);
+}
+
+// ---------- Han River towers (outside the walkable box; seen from the banks) ----------
+const ring = (points) => {
+  const p = points.at(-1)[0] === points[0][0] && points.at(-1)[1] === points[0][1] ? points.slice(0, -1) : points;
+  // Positive shoelace area in (x, z): (dz, -dx) is then the outward normal.
+  let area = 0;
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i],
+      b = p[(i + 1) % p.length];
+    area += a[0] * b[1] - b[0] * a[1];
+  }
+  return area > 0 ? p : [...p].reverse();
+};
+const centroid = (p) => p.reduce((c, q) => [c[0] + q[0] / p.length, c[1] + q[1] / p.length], [0, 0]);
+// Wall band between two rings (same vertex count); uv u runs along the perimeter.
+function band(builder, lower, upper, y0, y1, uScale = 12, vScale = 12, v0 = 0) {
+  let u = 0;
+  for (let i = 0; i < lower.length; i++) {
+    const j = (i + 1) % lower.length,
+      a = lower[i],
+      b = lower[j],
+      c = upper[j],
+      d = upper[i],
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = [b[1] - a[1], 0, -(b[0] - a[0])].map((v) => v / (len || 1));
+    builder.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y1, c[1]], [d[0], y1, d[1]], n, [
+      [u / uScale, v0 + y0 / vScale],
+      [(u + len) / uScale, v0 + y0 / vScale],
+      [(u + len) / uScale, v0 + y1 / vScale],
+      [u / uScale, v0 + y1 / vScale],
+    ]);
+    u += len;
+  }
+}
+function cap(builder, points, y) {
+  const tris = THREE.ShapeUtils.triangulateShape(points.map(([x, z]) => new THREE.Vector2(x, z)), []);
+  for (const t of tris) {
+    const i = builder.pos.length / 3;
+    for (const k of t) {
+      builder.pos.push(points[k][0], y, points[k][1]);
+      builder.nor.push(0, 1, 0);
+      builder.uv.push(points[k][0] / 6, points[k][1] / 6);
+    }
+    builder.idx.push(i, i + 2, i + 1);
+  }
+}
+function buildHanTowers(w, parent) {
+  const low = w.quality === 'low';
+  // Administrative Centre: OSM podium outline and tower part, true heights.
+  const podium = ADMIN_CENTRE.podiumPoints,
+    towerPart = ADMIN_CENTRE.towerPoints;
+  if (podium && towerPart) {
+    const g = new THREE.Group();
+    g.name = 'Trung tâm Hành chính TP Đà Nẵng';
+    parent.add(g);
+    const pr = ring(podium),
+      base = new GeoBuilder(),
+      baseTop = new GeoBuilder();
+    band(base, pr, pr, 0, ADMIN_CENTRE.podiumHeight, 20, 40);
+    cap(baseTop, pr, ADMIN_CENTRE.podiumHeight);
+    const lit = skylineTexture();
+    g.add(new THREE.Mesh(base.build(), new THREE.MeshBasicMaterial({ map: lit, color: 0xb8c4d6, side: THREE.DoubleSide })));
+    g.add(new THREE.Mesh(baseTop.build(), w.mat({ color: 0x5c615f, roughness: 0.9, side: THREE.DoubleSide })));
+    // One continuous glass loft, as in photos: slight bulge low down, then a
+    // long taper to a rounded point that leans a little north (photo from the
+    // river, north on the right). Plan = OSM building:part; profile estimated.
+    const tr = ring(towerPart),
+      [cx, cz] = centroid(tr);
+    const y0 = ADMIN_CENTRE.podiumHeight,
+      H = ADMIN_CENTRE.height,
+      radius = Math.max(...tr.map(([x, z]) => Math.hypot(x - cx, z - cz)));
+    // Widest ~42 % up; ~73 % width at 80 %, ~43 % at 92 %, pointed tip (photo).
+    const profile = (t) => (t < 0.42 ? 0.9 + 0.1 * Math.sin((t / 0.42) * (Math.PI / 2)) : Math.max(0, 1 - ((t - 0.42) / 0.58) ** 2.4) ** 0.7);
+    const lean = (t) => radius * 0.22 * Math.max(0, (t - 0.42) / 0.58) ** 2;
+    const rings = [],
+      steps = low ? 24 : 44;
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps,
+        y = y0 + (H - y0) * t,
+        sc = Math.max(0.015, profile(t));
+      rings.push({ y, points: tr.map(([x, z]) => [cx + (x - cx) * sc, cz + (z - cz) * sc - lean(t)]) });
+    }
+    const shell = new GeoBuilder(),
+      perimeter = tr.reduce((s, p, i) => s + Math.hypot(tr[(i + 1) % tr.length][0] - p[0], tr[(i + 1) % tr.length][1] - p[1]), 0),
+      storey = (H - y0) / ADMIN_CENTRE.storeys;
+    for (let k = 1; k < rings.length; k++) {
+      const A = rings[k - 1],
+        B = rings[k];
+      let u = 0;
+      for (let i = 0; i < tr.length; i++) {
+        const j = (i + 1) % tr.length,
+          len = Math.hypot(tr[j][0] - tr[i][0], tr[j][1] - tr[i][1]);
+        const n = [tr[j][1] - tr[i][1], 0, -(tr[j][0] - tr[i][0])].map((v) => v / (len || 1));
+        shell.quad([A.points[i][0], A.y, A.points[i][1]], [A.points[j][0], A.y, A.points[j][1]], [B.points[j][0], B.y, B.points[j][1]], [B.points[i][0], B.y, B.points[i][1]], n, [
+          [u / perimeter, A.y / (storey * 8)],
+          [(u + len) / perimeter, A.y / (storey * 8)],
+          [(u + len) / perimeter, B.y / (storey * 8)],
+          [u / perimeter, B.y / (storey * 8)],
+        ]);
+        u += len;
+      }
+    }
+    g.add(new THREE.Mesh(shell.build(), new THREE.MeshBasicMaterial({ map: adminGlassTexture(), color: 0xb4c2d4, side: THREE.DoubleSide })));
+    g.userData = { osm: [ADMIN_CENTRE.podium, ADMIN_CENTRE.tower], height: ADMIN_CENTRE.height, center: [cx, cz] };
+  }
+  buildNovotel(w, parent);
+  // Courtyard by Marriott: LED body, flag on the faces seen from the Dragon Bridge.
+  const outline = FLAG_TOWER.points;
+  if (outline) {
+    const g = new THREE.Group();
+    g.name = 'Courtyard by Marriott Danang Han River';
+    parent.add(g);
+    const r = ring(outline),
+      box = bounds(r),
+      H = FLAG_TOWER.height;
+    // Owner's photo: LED field from above the podium to under a white-lit
+    // crown; the flag on the broad south face (seen from the Dragon Bridge
+    // side), the LED wrap continuing red round the east end. Heights of the
+    // podium (12 m) and crown band (6 m) are estimated from that photo.
+    const led0 = 12,
+      led1 = H - 6;
+    const flagFaces = new GeoBuilder(),
+      washFaces = new GeoBuilder(),
+      crownFaces = new GeoBuilder(),
+      roof = new GeoBuilder();
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i],
+        b = r[(i + 1) % r.length],
+        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len < 0.3) continue;
+      const nx = (b[1] - a[1]) / len,
+        nz = -(b[0] - a[0]) / len;
+      const n = [nx, 0, nz];
+      const wall = (builder, y0, y1, uv) => builder.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], n, uv);
+      const lit = (y0, y1) => [
+        [0, y0 / 40],
+        [len / 20, y0 / 40],
+        [len / 20, y1 / 40],
+        [0, y1 / 40],
+      ];
+      wall(washFaces, 0, led0, lit(0, led0));
+      wall(crownFaces, led1, H, lit(led1, H));
+      if (nz > 0.7) {
+        const u = (p) => (p[0] - box.x0) / (box.x1 - box.x0);
+        wall(flagFaces, led0, led1, [
+          [u(a), 0],
+          [u(b), 0],
+          [u(b), 1],
+          [u(a), 1],
+        ]);
+      } else if (nx > 0.7)
+        wall(flagFaces, led0, led1, [
+          [0.02, 0.05],
+          [0.06, 0.05],
+          [0.06, 0.2],
+          [0.02, 0.2],
+        ]);
+      else wall(washFaces, led0, led1, lit(led0, led1));
+    }
+    cap(roof, r, H);
+    const flagMat = new THREE.MeshBasicMaterial({ map: ledFlagTexture((box.x1 - box.x0) / (led1 - led0)), color: 0xd9d9d9, side: THREE.DoubleSide });
+    const flag = new THREE.Mesh(flagFaces.build(), flagMat);
+    // Slow LED breathing; no per-frame texture upload.
+    flag.onBeforeRender = () => flagMat.color.setScalar(0.78 + 0.07 * Math.sin(performance.now() / 1600));
+    g.add(flag);
+    g.add(new THREE.Mesh(washFaces.build(), new THREE.MeshBasicMaterial({ map: skylineTexture(), color: 0xe7d6b0, side: THREE.DoubleSide })));
+    g.add(new THREE.Mesh(crownFaces.build(), new THREE.MeshBasicMaterial({ color: 0xe9eef2, side: THREE.DoubleSide })));
+    g.add(new THREE.Mesh(roof.build(), w.mat({ color: 0x3d4247, roughness: 0.8, side: THREE.DoubleSide })));
+    // LED crown outline along the roof edge.
+    const crown = new Parts();
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i],
+        b = r[(i + 1) % r.length];
+      crown.beam([a[0], H + 0.4, a[1]], [b[0], H + 0.4, b[1]], 0.45, 0.45);
+    }
+    crown.add(g, new THREE.MeshBasicMaterial({ color: 0xf4f6f8 }));
+    g.userData = { osm: FLAG_TOWER.id, height: H, center: [(box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2] };
+  }
+}
+
+// Novotel: glazed podium, cream slab with balcony grid and a central glass
+// strip (owner's photo), rooftop frame with a lit sign band up to the OSM 166 m.
+function buildNovotel(w, parent) {
+  const podium = NOVOTEL.podiumPoints,
+    tower = NOVOTEL.towerPoints;
+  if (!podium || !tower) return;
+  const g = new THREE.Group();
+  g.name = 'Novotel Danang Premier Han River';
+  parent.add(g);
+  const pr = ring(podium),
+    tr = ring(tower),
+    y0 = NOVOTEL.podiumHeight,
+    H = NOVOTEL.height;
+  const base = new GeoBuilder(),
+    body = new GeoBuilder(),
+    tops = new GeoBuilder();
+  band(base, pr, pr, 0, y0, 20, 40);
+  cap(tops, pr, y0);
+  band(body, tr, tr, y0, H, 24, 24);
+  cap(tops, tr, H);
+  g.add(new THREE.Mesh(base.build(), new THREE.MeshBasicMaterial({ map: skylineTexture(), color: 0xc8d2dc, side: THREE.DoubleSide })));
+  g.add(new THREE.Mesh(body.build(), new THREE.MeshBasicMaterial({ map: hotelGridTexture(), color: 0xc9c1ad, side: THREE.DoubleSide })));
+  g.add(new THREE.Mesh(tops.build(), w.mat({ color: 0x4a4d50, roughness: 0.9, side: THREE.DoubleSide })));
+  // Rooftop frame: posts round the roof edge and a light sign band.
+  const frame = new Parts(),
+    sign = new Parts();
+  for (let i = 0; i < tr.length; i++) {
+    const a = tr[i],
+      b = tr[(i + 1) % tr.length],
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let d = 0; d < len; d += 4) {
+      const x = a[0] + ((b[0] - a[0]) * d) / len,
+        z = a[1] + ((b[1] - a[1]) * d) / len;
+      frame.beam([x, H, z], [x, NOVOTEL.crownTop - 0.25, z], 0.35, 0.35);
+    }
+    frame.beam([a[0], NOVOTEL.crownTop - 0.25, a[1]], [b[0], NOVOTEL.crownTop - 0.25, b[1]], 0.5, 0.5);
+    sign.beam([a[0], H + 2.5, a[1]], [b[0], H + 2.5, b[1]], 1.6, 0.3);
+  }
+  frame.add(g, w.mat({ color: 0xd8d3c6, roughness: 0.6, emissive: 0x3a3833, emissiveIntensity: 0.4 }));
+  sign.add(g, new THREE.MeshBasicMaterial({ color: 0xdfe8f2 }));
+  g.userData = { osm: [NOVOTEL.podium, NOVOTEL.tower], height: H, crownTop: NOVOTEL.crownTop, center: centroid(tr) };
 }

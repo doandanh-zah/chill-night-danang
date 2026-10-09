@@ -2,7 +2,8 @@ import data from './map-data.js';
 import { BRIDGE_MODEL } from './config.js';
 
 export const CITY = data;
-export const MAP_VERSION = `danang-3-${data.sourceSha256.slice(0, 16)}`;
+// Same raw OSM, but database v2 adds infill footprints that change collision.
+export const MAP_VERSION = `danang-3-${data.sourceSha256.slice(0, 16)}-db${data.version}`;
 export const project = (lat, lon) => {
   const r = (6378137 * Math.PI) / 180,
     o = data.origin;

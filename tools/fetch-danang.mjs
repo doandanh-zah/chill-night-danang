@@ -1,10 +1,11 @@
 // Owner authorised this OSM download on 2026-10-08. Never called by the game.
-// node tools/fetch-danang.mjs [--offline] — raw is local; derived database is ODbL.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// node tools/fetch-danang.mjs [--offline | --api [--refresh]] — raw is local; derived database is ODbL.
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { lookup } from 'node:dns/promises';
+import { buildInfill } from './infill.mjs';
 const run = promisify(execFile);
 const bbox = [16.035, 108.205, 16.085, 108.25];
 const query = `[out:json][timeout:180];(way[highway](${bbox});way[building](${bbox});relation[building](${bbox});way[natural=water](${bbox});relation[natural=water](${bbox});way[waterway=riverbank](${bbox});way[leisure=park](${bbox});way[landuse](${bbox});way[man_made=pier](${bbox});nwr[tourism](${bbox});nwr[amenity=place_of_worship](${bbox});nwr[man_made=bridge](${bbox}););out geom;`;
@@ -15,16 +16,25 @@ if (process.argv.includes('--api')) {
   // followed by the complete river relation (the bbox has incomplete members).
   let address;
   try {
-    address = (await lookup('api.openstreetmap.org')).address;
+    address = (await lookup('api.openstreetmap.org', { family: 4 })).address;
   } catch {
     const res = await fetch('https://dns.google/resolve?name=api.openstreetmap.org&type=A');
     address = (await res.json()).Answer?.find((a) => a.type === 1)?.data;
   }
   if (!address || !/^[\d.]+$/.test(address)) throw new Error('Cannot resolve the official OSM API');
-  for (const [path, file] of [
+  // Existing raw files are kept (pass --refresh to re-download them). The
+  // north strip was authorised on 2026-10-09 for the Novotel / Han towers area.
+  const files = [
     ['map?bbox=108.216,16.044,108.241,16.077', 'raw/danang-osm.xml'],
     ['relation/1891359/full', 'raw/han-river.xml'],
-  ]) {
+    ['map?bbox=108.216,16.077,108.241,16.085', 'raw/danang-osm-north.xml'],
+  ];
+  for (const [path, file] of files) {
+    const exists = await access(file).then(
+      () => true,
+      () => false,
+    );
+    if (exists && !process.argv.includes('--refresh')) continue;
     console.log(`Downloading https://api.openstreetmap.org/api/0.6/${path}`);
     await run('curl', [
       '--fail',
@@ -41,7 +51,7 @@ if (process.argv.includes('--api')) {
       file,
     ]);
   }
-  await run('python3', ['tools/osm-xml-to-json.py', 'raw/danang-osm.xml', 'raw/han-river.xml']);
+  await run('python3', ['tools/osm-xml-to-json.py', ...files.map(([, file]) => file)]);
 } else if (!process.argv.includes('--offline')) {
   const endpoint = process.env.DANANG_OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
   console.log(`Fetching OSM from ${endpoint} within ${bbox.join(', ')}…`);
@@ -99,7 +109,8 @@ const roads = [],
   landmarks = [],
   piers = [],
   streetNodes = [],
-  places = [];
+  places = [],
+  buildingParts = [];
 const highwayWidth = {
   motorway: 14,
   trunk: 14,
@@ -152,6 +163,20 @@ for (const e of osm.elements) {
         heightSource: height ? 'height' : levels ? 'building:levels' : 'estimated',
       });
     }
+  // Parts with their own height (e.g. the Administrative Centre tower over its podium).
+  if (t['building:part'] && t['building:part'] !== 'no' && (t.height || t['building:levels']))
+    for (const points of polygons(e)) {
+      const levels = Number.parseFloat(t['building:levels']);
+      const height = Number.parseFloat(t.height);
+      buildingParts.push({
+        id,
+        points,
+        height: height || levels * 3.3,
+        minHeight: Number.parseFloat(t.min_height) || 0,
+        levels: levels || null,
+        heightSource: height ? 'height' : 'building:levels',
+      });
+    }
   if (t.natural === 'water' || t.waterway === 'riverbank')
     for (const points of polygons(e))
       waters.push({ id, name: t.name || '', points, holes: e.type === 'relation' ? polygons(e, 'inner') : [] });
@@ -163,8 +188,24 @@ for (const e of osm.elements) {
     if (p) landmarks.push({ id, name: t.name, kind: t.tourism || t.amenity || t.man_made, point: p });
   }
 }
+// Curated scenery that must stay open: museum volumes (landmark-data.js MUSEUM)
+// and the carp statue plaza. Infill is generated last, from everything above.
+const carp = landmarks.find((l) => /Cá Chép|Ca Chep/i.test(l.name));
+const infill = buildInfill({
+  elements: osm.elements,
+  project,
+  ring,
+  polygons,
+  roads,
+  buildings,
+  waters,
+  parks,
+  piers,
+  bboxLatLon: osm.bbox || bbox,
+  keepOut: [{ x: 366, z: 675, r: 42 }, ...(carp ? [{ x: carp.point[0], z: carp.point[1], r: 14 }] : [])],
+});
 const data = {
-  version: 1,
+  version: 2,
   source: 'OpenStreetMap',
   sourceUrl: osm.sourceUrl || 'https://overpass-api.de/api/interpreter',
   licence: 'ODbL-1.0',
@@ -184,6 +225,9 @@ const data = {
   piers,
   streetNodes,
   places,
+  buildingParts,
+  // Invented tube-house rows for unmapped frontage; see tools/infill.mjs.
+  infill: { generator: 'tools/infill.mjs', note: 'procedural, not OSM survey data', rows: infill.rows },
 };
 await writeFile('public/assets/data/danang-map.json', JSON.stringify(data));
 console.log(
@@ -195,6 +239,8 @@ console.log(
       waters: waters.length,
       parks: parks.length,
       landmarks: landmarks.length,
+      buildingParts: buildingParts.length,
+      infill: infill.stats,
       rawMB: raw.length / 1e6,
       derivedMB: JSON.stringify(data).length / 1e6,
     },

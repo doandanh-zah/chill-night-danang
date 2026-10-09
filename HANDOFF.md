@@ -9,6 +9,40 @@ hemisphere 0,52, lightmap 0,95, grade đêm trong postfx); đèn pin 46/52 m/34�
 trong [docs/CHARACTER_MODELS.md](docs/CHARACTER_MODELS.md), **chưa tải, chờ duyệt**
 (lưu ý Quaternius đổi sang QAL v1.0). Chi tiết/ảnh/số đo:
 [docs/LIGHTING_TORCH.md](docs/LIGHTING_TORCH.md). Test `tools/verify-visual-lighting.mjs`.
+## Map: mật độ nhà, đường quanh cầu, landmark Cầu Sông Hàn — 09/10/2026
+
+Branch `codex/map-landmarks` từ `origin/main` `3a77510` (PR, không push `main`).
+Chi tiết, nguồn, số liệu: [docs/LANDMARKS_HAN.md](docs/LANDMARKS_HAN.md).
+
+- **Tòa “bắp ngô”** = Trung tâm Hành chính TP (24 Trần Phú), OSM way/295178275 +
+  part way/1101626174, 166,8 m / 34 tầng (OSM + báo). **Tòa chiếu cờ** = Courtyard
+  by Marriott Danang Han River (58 Bạch Đằng), OSM way/754677605, 45 tầng, OSM
+  150 m, mặt LED; báo 2024 ghi lá cờ phủ gần hết tòa nhìn từ phía Cầu Rồng.
+  Biệt danh “bắp ngô” và việc cờ là LED chưa có nguồn chính thức xác nhận.
+- Chủ dự án gửi 2 ảnh tham chiếu và duyệt tải thêm dải OSM phía bắc
+  (`16.077–16.085° N`, `raw/danang-osm-north.xml`, local): thêm **Novotel** (OSM
+  way/295178280 + part way/1101626317; thân 155 m theo Skyscraper Center, khung mái
+  tới 166 m theo OSM). Tháp hành chính dựng lại dạng loft “bắp ngô” liền khối;
+  cờ Courtyard chỉnh theo ảnh (sao ~42 % bề rộng, LED sọc dọc, vương miện trắng).
+  Footprint OSM 4.173 → 4.629; `tools/verify-built.mjs` cập nhật số đếm.
+- Cả ba nằm **ngoài khu đi bộ** (634 m và ~1.170–1.200 m phía bắc) → scenery đúng tọa độ
+  OSM, thấy từ bờ sông/cầu Rồng. Đề xuất mở rộng khu chơi ở LANDMARKS_HAN §2
+  (cần B sửa `level.js`/`config.js`), chưa làm.
+- **Mật độ:** khu đi bộ chỉ có 369 footprint OSM; thêm 30.663 lô nhà ống giả lập
+  (4.261 trong khu chơi), có collision qua `CITY.buildings`; 0 lô chạm đường/vỉa
+  hè/nước/footprint OSM (`tools/verify-visual-infill.mjs`). Là sáng tác, không
+  phải khảo sát; đề xuất dữ liệu footprint thật (chưa tải) ở §7.
+- **Đường/cầu:** cắt đường mặt đất ở mép ramp Cầu Rồng + tường chắn; kerb/vạch
+  dừng ở giao lộ; lấp khe khúc cua; Sông Hàn/Trần Thị Lý/Nguyễn Văn Trỗi có ramp
+  0 m → cao độ cầu thay vì hộp lơ lửng; 10 way cầu OSM chưa vẽ nay có mặt cầu.
+- **Cho E/B:** `level.interiors` (id OSM hoặc `infill/<row>/<lot>`, tùy chọn
+  `door`, `doorWidth`, `edge`) → lỗ cửa thật trên mặt phố; contract ở §5.
+- Kiểm chứng: build, `verify:map` 3 seed, `verify-browser` high+low (solo tới
+  dawn, 0 teleport, replay), `verify-quest-logic`, `verify-multiplayer`,
+  `verify-visual-infill`, `verify-visual-landmarks` high+low. Ảnh trước–sau cùng
+  camera ở `raw/verification/landmarks-{before,after,compare}/` (local, ignored).
+  Chưa thử điện thoại thật.
+- `MAP_VERSION` thêm `-db2` (collision khác) → peer bản cũ bị từ chối như thiết kế.
 
 ## Sửa ánh LED Cầu Rồng — 09/10/2026
 
