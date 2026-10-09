@@ -25,11 +25,16 @@ mô tả là “ngọn hải đăng”. Xác định tòa này dựa trên: tên
 Hàn (166,8 m), thân tròn ~40 m kính dày ô sáng, gần đầu tây Cầu Sông Hàn — khớp
 mô tả của chủ dự án. Nếu chủ dự án muốn chỉ tòa khác, báo lại tên/địa chỉ.
 
-Model (`landmarks.js::buildHanTowers`): đế đùn từ outline OSM, thân đùn từ
-`building:part` đến 140 m, đỉnh kính–thép thu nhỏ đến đúng 166,8 m. **Ước lượng,
-không có bản vẽ:** chiều cao đế 17 m (OSM không gắn tag), các bậc thu đỉnh
-(140→147→154→160→164,5→166,8 m), sườn đứng, họa tiết ô sáng “hạt bắp”
-(`cornTowerTexture`, diễn giải hình ảnh, không phải ảnh chụp).
+Chủ dự án gửi 2 ảnh tham chiếu ngày 09/10/2026 (ảnh đêm từ bờ đông qua sông Hàn;
+ảnh ngày tháp hành chính cạnh Novotel). Ảnh xác nhận dáng “bắp ngô” là **một khối
+kính liền**, phình nhẹ phía dưới rồi thon dần thành đỉnh nhọn hơi lệch về phía bắc,
+có các gân trắng cong theo thân; ban đêm kính tối, ít ô sáng.
+
+Model (`landmarks.js::buildHanTowers`): đế đùn từ outline OSM; thân là loft liên
+tục từ mặt bằng `building:part`, đỉnh đúng 166,8 m. **Ước lượng theo ảnh, không
+có bản vẽ:** chiều cao đế 17 m; profile rộng nhất ~42 % chiều cao, ~73 % bề rộng ở
+80 %, ~43 % ở 92 %, đỉnh nhọn; độ lệch đỉnh 0,22 bán kính; 4 gân trắng và kính
+xanh tối (`adminGlassTexture`).
 
 ### Tòa chiếu cờ = Courtyard by Marriott Danang Han River
 
@@ -42,11 +47,19 @@ không có bản vẽ:** chiều cao đế 17 m (OSM không gắn tag), các b�
 | Tọa độ (tâm outline) | 16.072185 N, 108.224234 E → game (466,6 ; −634,0) | Tính từ OSM |
 | Vị trí | 634 m phía bắc mép bắc khu đi bộ; ngay bắc đầu tây Cầu Sông Hàn | Tính từ OSM |
 
-**Chưa xác nhận:** lá cờ là màn LED hay vải (bài 2024 không nói rõ); mặt nào
-hiển thị; có hiển thị thường xuyên hay chỉ dịp lễ. Game dựng màn LED cố định trên
-mặt nam + mặt đông (hai mặt nhìn từ Cầu Rồng/khu chơi), lưới điểm LED, nhấp nháy
-nhẹ bằng màu vật liệu (không upload texture mỗi frame). Ba mặt còn lại là LED
-ánh vàng. Chiều cao 150 m lấy từ tag OSM; nguồn báo chỉ ghi số tầng.
+Ảnh của chủ dự án xác nhận lá cờ là **màn LED** (sọc LED dọc) phủ mặt rộng từ
+trên đế tới dưới vương miện sáng trắng; sao rộng ~42 % mặt, tâm ~37 % từ trên
+xuống. Game: cờ trên mặt nam (mặt rộng 85 m, nhìn từ phía Cầu Rồng), mặt đông
+đỏ nối tiếp (không sao), hai mặt còn lại ánh vàng; đế 12 m và dải vương miện 6 m
+ước lượng từ ảnh; nhấp nháy nhẹ bằng màu vật liệu. **Chưa xác nhận:** mặt bắc có
+cờ hay không, và cờ hiển thị thường xuyên hay theo dịp. Chiều cao 150 m lấy từ
+tag OSM; nguồn báo chỉ ghi số tầng.
+
+**Novotel Danang Premier Han River** (36 Bạch Đằng, cạnh tháp hành chính trong
+ảnh) **không có trong extract**: nằm ngay bắc bbox 16.077° N đã tải. Không dựng
+đoán. Muốn có cần chủ dự án duyệt tải thêm OSM (đề xuất: một lần gọi API OSM
+`map?bbox=108.216,16.077,108.241,16.085`, cùng licence ODbL, ước tính vài MB XML;
+dải phố phía bắc đó hiện cũng là đất trống khi nhìn từ sông).
 
 Kiểm chứng tự động (`tools/verify-visual-landmarks.mjs`): đỉnh tháp hành chính
 166,80 m, tâm lệch part OSM < 0,5 m; Courtyard cao 150 m (+0,65 m viền LED),

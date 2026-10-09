@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS, ADMIN_CENTRE, FLAG_TOWER } from './landmark-data.js';
 import { GeoBuilder } from './world.js';
-import { cornTowerTexture, ledFlagTexture, skylineTexture } from './textures.js';
+import { adminGlassTexture, ledFlagTexture, skylineTexture } from './textures.js';
 import { polygonGeometry } from './city.js';
 import { inside, bounds } from './geography.js';
 
@@ -340,40 +340,46 @@ function buildHanTowers(w, parent) {
     const lit = skylineTexture();
     g.add(new THREE.Mesh(base.build(), new THREE.MeshBasicMaterial({ map: lit, color: 0xb8c4d6, side: THREE.DoubleSide })));
     g.add(new THREE.Mesh(baseTop.build(), w.mat({ color: 0x5c615f, roughness: 0.9, side: THREE.DoubleSide })));
-    // Shaft to 140 m, then a steel-and-glass crown tapering to 166.8 m
-    // ("lighthouse" form per press descriptions; taper steps are estimated).
+    // One continuous glass loft, as in photos: slight bulge low down, then a
+    // long taper to a rounded point that leans a little north (photo from the
+    // river, north on the right). Plan = OSM building:part; profile estimated.
     const tr = ring(towerPart),
-      [cx, cz] = centroid(tr),
-      scaled = (k) => tr.map(([x, z]) => [cx + (x - cx) * k, cz + (z - cz) * k]);
-    const shaft = new GeoBuilder(),
-      crown = new GeoBuilder(),
-      roof = new GeoBuilder();
-    const shaftTop = 140;
-    band(shaft, tr, tr, ADMIN_CENTRE.podiumHeight, shaftTop, 14, 14);
-    const steps = [
-      [shaftTop, 1],
-      [147, 0.93],
-      [154, 0.78],
-      [160, 0.58],
-      [164.5, 0.34],
-      [ADMIN_CENTRE.height, 0.06],
-    ];
-    for (let i = 1; i < steps.length; i++) band(crown, scaled(steps[i - 1][1]), scaled(steps[i][1]), steps[i - 1][0], steps[i][0], 8, 6);
-    cap(roof, scaled(steps.at(-1)[1]), ADMIN_CENTRE.height);
-    const kernels = cornTowerTexture();
-    g.add(new THREE.Mesh(shaft.build(), new THREE.MeshBasicMaterial({ map: kernels, color: 0xc9d0dc, side: THREE.DoubleSide })));
-    const crownMat = new THREE.MeshStandardMaterial({ color: 0x9fb4c8, metalness: 0.7, roughness: 0.25, emissive: 0x6d93c2, emissiveIntensity: 0.55, side: THREE.DoubleSide });
-    g.add(new THREE.Mesh(crown.build(), crownMat));
-    g.add(new THREE.Mesh(roof.build(), crownMat));
-    // Vertical mullion ribs give the glazed shaft its banded silhouette.
-    if (!low) {
-      const ribs = new Parts();
-      for (let i = 0; i < tr.length; i += 2) {
-        const [x, z] = tr[i];
-        ribs.beam([x, ADMIN_CENTRE.podiumHeight, z], [x, shaftTop, z], 0.35, 0.35);
-      }
-      ribs.add(g, w.mat({ color: 0xd9dde0, metalness: 0.5, roughness: 0.4, emissive: 0x30363c, emissiveIntensity: 0.4 }));
+      [cx, cz] = centroid(tr);
+    const y0 = ADMIN_CENTRE.podiumHeight,
+      H = ADMIN_CENTRE.height,
+      radius = Math.max(...tr.map(([x, z]) => Math.hypot(x - cx, z - cz)));
+    // Widest ~42 % up; ~73 % width at 80 %, ~43 % at 92 %, pointed tip (photo).
+    const profile = (t) => (t < 0.42 ? 0.9 + 0.1 * Math.sin((t / 0.42) * (Math.PI / 2)) : Math.max(0, 1 - ((t - 0.42) / 0.58) ** 2.4) ** 0.7);
+    const lean = (t) => radius * 0.22 * Math.max(0, (t - 0.42) / 0.58) ** 2;
+    const rings = [],
+      steps = low ? 24 : 44;
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps,
+        y = y0 + (H - y0) * t,
+        sc = Math.max(0.015, profile(t));
+      rings.push({ y, points: tr.map(([x, z]) => [cx + (x - cx) * sc, cz + (z - cz) * sc - lean(t)]) });
     }
+    const shell = new GeoBuilder(),
+      perimeter = tr.reduce((s, p, i) => s + Math.hypot(tr[(i + 1) % tr.length][0] - p[0], tr[(i + 1) % tr.length][1] - p[1]), 0),
+      storey = (H - y0) / ADMIN_CENTRE.storeys;
+    for (let k = 1; k < rings.length; k++) {
+      const A = rings[k - 1],
+        B = rings[k];
+      let u = 0;
+      for (let i = 0; i < tr.length; i++) {
+        const j = (i + 1) % tr.length,
+          len = Math.hypot(tr[j][0] - tr[i][0], tr[j][1] - tr[i][1]);
+        const n = [tr[j][1] - tr[i][1], 0, -(tr[j][0] - tr[i][0])].map((v) => v / (len || 1));
+        shell.quad([A.points[i][0], A.y, A.points[i][1]], [A.points[j][0], A.y, A.points[j][1]], [B.points[j][0], B.y, B.points[j][1]], [B.points[i][0], B.y, B.points[i][1]], n, [
+          [u / perimeter, A.y / (storey * 8)],
+          [(u + len) / perimeter, A.y / (storey * 8)],
+          [(u + len) / perimeter, B.y / (storey * 8)],
+          [u / perimeter, B.y / (storey * 8)],
+        ]);
+        u += len;
+      }
+    }
+    g.add(new THREE.Mesh(shell.build(), new THREE.MeshBasicMaterial({ map: adminGlassTexture(), color: 0xb4c2d4, side: THREE.DoubleSide })));
     g.userData = { osm: [ADMIN_CENTRE.podium, ADMIN_CENTRE.tower], height: ADMIN_CENTRE.height, center: [cx, cz] };
   }
   // Courtyard by Marriott: LED body, flag on the faces seen from the Dragon Bridge.
@@ -385,8 +391,15 @@ function buildHanTowers(w, parent) {
     const r = ring(outline),
       box = bounds(r),
       H = FLAG_TOWER.height;
+    // Owner's photo: LED field from above the podium to under a white-lit
+    // crown; the flag on the broad south face (seen from the Dragon Bridge
+    // side), the LED wrap continuing red round the east end. Heights of the
+    // podium (12 m) and crown band (6 m) are estimated from that photo.
+    const led0 = 12,
+      led1 = H - 6;
     const flagFaces = new GeoBuilder(),
       washFaces = new GeoBuilder(),
+      crownFaces = new GeoBuilder(),
       roof = new GeoBuilder();
     for (let i = 0; i < r.length; i++) {
       const a = r[i],
@@ -396,36 +409,40 @@ function buildHanTowers(w, parent) {
       const nx = (b[1] - a[1]) / len,
         nz = -(b[0] - a[0]) / len;
       const n = [nx, 0, nz];
-      // South (+z) faces show the flag across the whole facade width;
-      // the narrow east face continues it. Exact faces are unverified.
-      const south = nz > 0.7,
-        east = nx > 0.7;
-      if (south || east) {
-        const span = south ? [box.x0, box.x1, 0] : [box.z0, box.z1, 1];
-        const u = (p) => (p[span[2]] - span[0]) / (span[1] - span[0]);
-        const ua = south ? u(a) : 1 - u(a),
-          ub = south ? u(b) : 1 - u(b);
-        flagFaces.quad([a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], H, b[1]], [a[0], H, a[1]], n, [
-          [ua, 0.02],
-          [ub, 0.02],
-          [ub, 1],
-          [ua, 1],
+      const wall = (builder, y0, y1, uv) => builder.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], n, uv);
+      const lit = (y0, y1) => [
+        [0, y0 / 40],
+        [len / 20, y0 / 40],
+        [len / 20, y1 / 40],
+        [0, y1 / 40],
+      ];
+      wall(washFaces, 0, led0, lit(0, led0));
+      wall(crownFaces, led1, H, lit(led1, H));
+      if (nz > 0.7) {
+        const u = (p) => (p[0] - box.x0) / (box.x1 - box.x0);
+        wall(flagFaces, led0, led1, [
+          [u(a), 0],
+          [u(b), 0],
+          [u(b), 1],
+          [u(a), 1],
         ]);
-      } else
-        washFaces.quad([a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], H, b[1]], [a[0], H, a[1]], n, [
-          [0, 0],
-          [len / 20, 0],
-          [len / 20, H / 40],
-          [0, H / 40],
+      } else if (nx > 0.7)
+        wall(flagFaces, led0, led1, [
+          [0.02, 0.05],
+          [0.06, 0.05],
+          [0.06, 0.2],
+          [0.02, 0.2],
         ]);
+      else wall(washFaces, led0, led1, lit(led0, led1));
     }
     cap(roof, r, H);
-    const flagMat = new THREE.MeshBasicMaterial({ map: ledFlagTexture(), color: 0xd9d9d9, side: THREE.DoubleSide });
+    const flagMat = new THREE.MeshBasicMaterial({ map: ledFlagTexture((box.x1 - box.x0) / (led1 - led0)), color: 0xd9d9d9, side: THREE.DoubleSide });
     const flag = new THREE.Mesh(flagFaces.build(), flagMat);
     // Slow LED breathing; no per-frame texture upload.
     flag.onBeforeRender = () => flagMat.color.setScalar(0.78 + 0.07 * Math.sin(performance.now() / 1600));
     g.add(flag);
     g.add(new THREE.Mesh(washFaces.build(), new THREE.MeshBasicMaterial({ map: skylineTexture(), color: 0xe7d6b0, side: THREE.DoubleSide })));
+    g.add(new THREE.Mesh(crownFaces.build(), new THREE.MeshBasicMaterial({ color: 0xe9eef2, side: THREE.DoubleSide })));
     g.add(new THREE.Mesh(roof.build(), w.mat({ color: 0x3d4247, roughness: 0.8, side: THREE.DoubleSide })));
     // LED crown outline along the roof edge.
     const crown = new Parts();
@@ -434,7 +451,7 @@ function buildHanTowers(w, parent) {
         b = r[(i + 1) % r.length];
       crown.beam([a[0], H + 0.4, a[1]], [b[0], H + 0.4, b[1]], 0.45, 0.45);
     }
-    crown.add(g, new THREE.MeshBasicMaterial({ color: 0xffe6a8 }));
+    crown.add(g, new THREE.MeshBasicMaterial({ color: 0xf4f6f8 }));
     g.userData = { osm: FLAG_TOWER.id, height: H, center: [(box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2] };
   }
 }

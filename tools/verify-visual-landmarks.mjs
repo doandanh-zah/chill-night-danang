@@ -26,6 +26,10 @@ const VIEWS = [
   { name: 'han-west-street', from: [492, 1.7, -596, 'ground'], to: [640, 8, -618] },
   { name: 'han-east-street', from: [1075, 1.7, -676, 'ground'], to: [930, 8, -660] },
   { name: 'admin-centre-river', from: [600, 40, -860], to: [325, 90, -1168] },
+  // Approximations of the owner's reference photos (09/10/2026): an 8th-floor
+  // view from the east bank towards the flag tower, and the river view west.
+  { name: 'photo-east-bank', from: [1010, 28, -330], to: [470, 75, -640] },
+  { name: 'photo-admin-from-river', from: [760, 12, -1060], to: [330, 75, -1170] },
   { name: 'han-from-west-bank', from: [535, 1.7, 30, 'ground'], to: [470, 60, -700] },
   { name: 'towers-from-east-bank', from: [1080, 1.7, 230, 'ground'], to: [420, 70, -800] },
   { name: 'towers-from-dragon-deck', from: [700, 1.7, 598, 'ground'], to: [400, 60, -900] },

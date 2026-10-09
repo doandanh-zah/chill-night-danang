@@ -387,17 +387,21 @@ export function tubeHouseTextures() {
   return { upper, ground };
 }
 
-// Pixel-mapped LED facade showing the national flag: red field, five-point
-// gold star, visible LED dot grid. Drawn once; brightness animates on the material.
-export function ledFlagTexture() {
-  return canvas(512, 768, (g, w, h) => {
-    g.fillStyle = '#da251d';
+// Pixel-mapped LED facade showing the national flag, drawn at the facade's own
+// aspect (width:height in metres) so the star is not stretched. Proportions
+// follow the owner's 2026 photo: star ~42 % of the face width, centred ~37 %
+// down from the top of the LED field; vertical LED strips with dark gaps.
+export function ledFlagTexture(aspect = 0.63) {
+  const h = 768,
+    w = Math.round(h * aspect);
+  return canvas(w, h, (g) => {
+    g.fillStyle = '#e3241b';
     g.fillRect(0, 0, w, h);
     const cx = w / 2,
-      cy = h / 2,
-      R = w * 0.36,
+      cy = h * 0.37,
+      R = w * 0.22,
       r = R * 0.382;
-    g.fillStyle = '#ffde00';
+    g.fillStyle = '#ffdc1e';
     g.beginPath();
     for (let i = 0; i < 10; i++) {
       const a = -Math.PI / 2 + (i * Math.PI) / 5,
@@ -406,29 +410,38 @@ export function ledFlagTexture() {
     }
     g.closePath();
     g.fill();
-    // LED grid: dark gaps between emitters, one per floor band.
-    g.fillStyle = 'rgba(0,0,0,0.42)';
-    for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 3);
-    for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 3, h);
+    // Vertical LED strips; faint floor lines between storeys.
+    g.fillStyle = 'rgba(40,0,0,0.5)';
+    for (let x = 0; x < w; x += 6) g.fillRect(x, 0, 2, h);
+    g.fillStyle = 'rgba(40,0,0,0.18)';
+    for (let y = 0; y < h; y += 17) g.fillRect(0, y, w, 2);
   });
 }
 
-// Dense glazed grid of the Administrative Centre tower ("bắp ngô" nickname):
-// small warm lit cells between pale mullions, tiled around the shaft.
-export function cornTowerTexture() {
-  const t = canvas(256, 256, (g, w, h) => {
-    g.fillStyle = '#0d1420';
+// Administrative Centre glazing: dark blue glass, storey lines, a few lit
+// offices and the white curved fins seen in photos. u runs once around the
+// tower (fins follow the taper), v covers 8 storeys.
+export function adminGlassTexture() {
+  const t = canvas(512, 512, (g, w, h) => {
+    const grd = g.createLinearGradient(0, 0, w, 0);
+    grd.addColorStop(0, '#0d1b2c');
+    grd.addColorStop(0.5, '#132b45');
+    grd.addColorStop(1, '#0d1b2c');
+    g.fillStyle = grd;
     g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 16)
-      for (let x = 0; x < w; x += 16) {
-        const lit = Math.random();
-        g.fillStyle = lit < 0.55 ? `rgba(255,${200 + Math.random() * 40},${130 + Math.random() * 60},${0.55 + Math.random() * 0.4})` : lit < 0.8 ? 'rgba(150,190,230,0.35)' : 'rgba(30,40,55,0.9)';
-        g.beginPath();
-        g.ellipse(x + 8, y + 8, 5.5, 6.5, 0, 0, Math.PI * 2);
-        g.fill();
+    for (let y = 0; y < h; y += 64)
+      for (let x = 0; x < w; x += 8) {
+        if (Math.random() < 0.12) {
+          g.fillStyle = `rgba(255,${205 + Math.random() * 35},${140 + Math.random() * 50},${0.45 + Math.random() * 0.4})`;
+          g.fillRect(x + 1, y + 10, 6, 44);
+        }
       }
-    g.fillStyle = 'rgba(210,220,230,0.55)';
-    for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 2, h);
+    g.fillStyle = 'rgba(150,175,200,0.35)';
+    for (let y = 0; y < h; y += 64) g.fillRect(0, y, w, 4);
+    g.fillStyle = 'rgba(120,150,180,0.12)';
+    for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 1, h);
+    g.fillStyle = 'rgba(230,236,240,0.85)';
+    for (const u of [0.1, 0.36, 0.6, 0.86]) g.fillRect(u * w, 0, 5, h);
   });
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
