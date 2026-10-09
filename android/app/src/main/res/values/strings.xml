@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Chill Night Danang</string>
+    <string name="brand_title" translatable="false">CHILL NIGHT · DANANG</string>
+    <string name="loading">Đang mở chuyến đò cuối…</string>
+    <string name="unavailable">Chưa kết nối được với game</string>
+    <string name="network_help">Kiểm tra Internet rồi thử lại. Game cần kết nối mạng.</string>
+    <string name="retry">Thử lại</string>
+    <string name="exit_title">Rời game?</string>
+    <string name="exit_message">Ván đang chơi sẽ kết thúc trên thiết bị này.</string>
+    <string name="exit">Thoát</string>
+    <string name="stay">Chơi tiếp</string>
+</resources>

@@ -7,13 +7,17 @@
     "dev": "vite --host",
     "build": "vite build",
     "verify:map": "node tools/verify-map.mjs",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "brand:generate": "node scripts/generate-brand-assets.mjs",
+    "android:apk": "bash scripts/build-android.sh",
+    "verify:android": "node tools/verify-android-release.mjs"
   },
   "dependencies": {
     "peerjs": "^1.5.5",
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "sharp": "0.34.5",
     "vite": "^8.3.3"
   }
 }

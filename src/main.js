@@ -503,6 +503,17 @@ function openPause() {
   show('pause');
 }
 $('btn-resume').onclick = () => enterPlay();
+// Preserve mute preference and networking while silencing a background app.
+function appForeground(active) {
+  input.resetTouchState();
+  input.keys.clear();
+  voice?.setForeground(active);
+  if (!active) audio.ctx?.suspend().catch(() => {});
+  else audio.resume();
+}
+document.addEventListener('visibilitychange', () => appForeground(!document.hidden));
+addEventListener('chillnight:background', () => appForeground(false));
+addEventListener('chillnight:foreground', () => appForeground(!document.hidden));
 $('btn-pause-settings').onclick = () => {
   returnTo = 'pause';
   openSettings();
