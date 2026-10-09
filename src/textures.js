@@ -223,3 +223,213 @@ export function skylineTexture() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
+
+// Tube-house (nhà ống) facade atlases: 8 variants side by side, one storey tall.
+// Light base so per-lot vertex paint shows; glass and openings stay dark.
+// `upper` repeats vertically, one tile per storey; `ground` is the 3.8 m shop floor.
+export const TUBE_VARIANTS = 8;
+export function tubeHouseTextures() {
+  const s = 128;
+  const frame = (g, x, y, w, h, glass = '#141a22') => {
+    g.fillStyle = '#e9e6dc';
+    g.fillRect(x - 4, y - 4, w + 8, h + 8);
+    g.fillStyle = glass;
+    g.fillRect(x, y, w, h);
+    const grd = g.createLinearGradient(x, y, x + w, y + h);
+    grd.addColorStop(0, 'rgba(90,110,140,0.35)');
+    grd.addColorStop(1, 'rgba(10,14,20,0)');
+    g.fillStyle = grd;
+    g.fillRect(x, y, w, h);
+  };
+  const grille = (g, x, y, w, h) => {
+    g.strokeStyle = '#2a2a28';
+    g.lineWidth = 2;
+    for (let i = x + 6; i < x + w; i += 9) g.strokeRect(i, y, 0.5, h);
+    g.strokeRect(x, y + h / 2, w, 0.5);
+  };
+  const railing = (g, x, y, w) => {
+    g.fillStyle = '#d7d3c8';
+    g.fillRect(x, y - 3, w, 22);
+    g.fillStyle = 'rgba(0,0,0,0.35)';
+    g.fillRect(x, y + 19, w, 3);
+    g.strokeStyle = '#3a3c3c';
+    g.lineWidth = 2;
+    for (let i = x + 4; i < x + w; i += 7) g.strokeRect(i, y - 18, 0.5, 15);
+    g.strokeRect(x, y - 18, w, 0.5);
+  };
+  const upper = canvas(s * TUBE_VARIANTS, s, (g) => {
+    for (let v = 0; v < TUBE_VARIANTS; v++) {
+      const x = v * s;
+      g.fillStyle = '#f2f0ea';
+      g.fillRect(x, 0, s, s);
+      // Floor slab line and a subtle stain under each sill.
+      g.fillStyle = 'rgba(0,0,0,0.18)';
+      g.fillRect(x, s - 6, s, 6);
+      if (v === 0) (frame(g, x + 22, 18, 84, 72), grille(g, x + 22, 18, 84, 72), railing(g, x + 6, 112, 116));
+      if (v === 1) (frame(g, x + 14, 22, 40, 66), frame(g, x + 74, 22, 40, 66), grille(g, x + 14, 22, 40, 66));
+      if (v === 2) {
+        frame(g, x + 16, 10, 96, 96, '#10161e');
+        g.fillStyle = 'rgba(200,200,190,0.25)';
+        g.fillRect(x + 62, 10, 3, 96);
+        railing(g, x + 6, 112, 116);
+        g.fillStyle = '#2f4a2c';
+        g.beginPath();
+        g.arc(x + 24, 98, 9, 0, Math.PI * 2);
+        g.fill();
+      }
+      if (v === 3) {
+        frame(g, x + 26, 18, 76, 76);
+        g.fillStyle = '#56704c';
+        g.fillRect(x + 26, 18, 37, 76);
+        g.fillRect(x + 65, 18, 37, 76);
+        g.fillStyle = 'rgba(0,0,0,0.35)';
+        for (let y = 24; y < 90; y += 7) g.fillRect(x + 28, y, 72, 2);
+      }
+      if (v === 4) {
+        // Mini-hotel curtain glass between white mullions.
+        frame(g, x + 4, 6, 120, 108, '#121b26');
+        g.fillStyle = '#e9e6dc';
+        for (let i = 4; i < s; i += 40) g.fillRect(x + i, 6, 4, 108);
+      }
+      if (v === 5) {
+        frame(g, x + 16, 20, 62, 70);
+        grille(g, x + 16, 20, 62, 70);
+        g.fillStyle = '#d9dad5';
+        g.fillRect(x + 88, 60, 30, 22);
+        g.fillStyle = '#7d817f';
+        for (let i = 0; i < 5; i++) g.fillRect(x + 91, 63 + i * 4, 24, 1.5);
+      }
+      if (v === 6) {
+        // Bông gió breeze-block panel, a common Da Nang stair-well screen.
+        g.fillStyle = '#d5d0c3';
+        g.fillRect(x + 10, 10, 50, 104);
+        g.fillStyle = '#20252b';
+        for (let yy = 14; yy < 110; yy += 12)
+          for (let xx = 14; xx < 58; xx += 12) {
+            g.beginPath();
+            g.arc(x + xx + 4, yy + 4, 3.5, 0, Math.PI * 2);
+            g.fill();
+          }
+        frame(g, x + 74, 26, 40, 62);
+      }
+      if (v === 7) {
+        frame(g, x + 28, 30, 72, 70);
+        g.fillStyle = '#e9e6dc';
+        g.beginPath();
+        g.arc(x + 64, 30, 40, Math.PI, 0);
+        g.fill();
+        g.fillStyle = '#141a22';
+        g.beginPath();
+        g.arc(x + 64, 30, 34, Math.PI, 0);
+        g.fill();
+        grille(g, x + 28, 30, 72, 70);
+      }
+      grime(g, s, s, 4, 0.12);
+    }
+  });
+  upper.wrapT = THREE.RepeatWrapping;
+  const ground = canvas(s * TUBE_VARIANTS, s, (g) => {
+    for (let v = 0; v < TUBE_VARIANTS; v++) {
+      const x = v * s;
+      g.fillStyle = '#ece9e1';
+      g.fillRect(x, 0, s, s);
+      // Sign band above the opening is left blank: names only come from OSM.
+      g.fillStyle = 'rgba(0,0,0,0.12)';
+      g.fillRect(x, 0, s, 18);
+      const shutter = (sx, w, tint) => {
+        g.fillStyle = tint;
+        g.fillRect(x + sx, 26, w, 102);
+        for (let y = 28; y < s; y += 6) {
+          g.fillStyle = 'rgba(255,255,255,0.12)';
+          g.fillRect(x + sx, y, w, 2);
+          g.fillStyle = 'rgba(0,0,0,0.28)';
+          g.fillRect(x + sx, y + 3, w, 2);
+        }
+      };
+      const tints = ['#7d8790', '#6d7f93', '#8a8a80', '#5f7a74'];
+      if (v === 0 || v === 5) shutter(6, 116, tints[v % 4]);
+      if (v === 1) (shutter(6, 74, tints[1]), frame(g, x + 90, 30, 30, 98, '#0b0e12'));
+      if (v === 2) {
+        // Folding iron gate (cửa xếp) in front of a dark room.
+        g.fillStyle = '#07090c';
+        g.fillRect(x + 6, 26, 116, 102);
+        g.strokeStyle = '#6c706e';
+        g.lineWidth = 2;
+        for (let i = 10; i < 122; i += 8) {
+          g.beginPath();
+          g.moveTo(x + i, 26);
+          g.lineTo(x + i + 4, 77);
+          g.lineTo(x + i, 128);
+          g.stroke();
+        }
+      }
+      if (v === 3) {
+        frame(g, x + 8, 28, 112, 100, '#0a0d12');
+        g.fillStyle = '#e9e6dc';
+        g.fillRect(x + 62, 28, 4, 100);
+      }
+      if (v === 4) {
+        // Home entrance: twin wooden doors and a grilled side window.
+        g.fillStyle = '#5b3b23';
+        g.fillRect(x + 14, 30, 54, 98);
+        g.fillStyle = 'rgba(0,0,0,0.35)';
+        g.fillRect(x + 40, 30, 2, 98);
+        g.fillRect(x + 20, 40, 16, 30);
+        g.fillRect(x + 46, 40, 16, 30);
+        frame(g, x + 82, 40, 34, 46);
+        grille(g, x + 82, 40, 34, 46);
+      }
+      if (v === 6) (shutter(6, 56, tints[2]), shutter(66, 56, tints[3]));
+      if (v === 7) shutter(4, 120, '#8b8f8c');
+      grime(g, s, s, 6, 0.18);
+    }
+  });
+  return { upper, ground };
+}
+
+// Pixel-mapped LED facade showing the national flag: red field, five-point
+// gold star, visible LED dot grid. Drawn once; brightness animates on the material.
+export function ledFlagTexture() {
+  return canvas(512, 768, (g, w, h) => {
+    g.fillStyle = '#da251d';
+    g.fillRect(0, 0, w, h);
+    const cx = w / 2,
+      cy = h / 2,
+      R = w * 0.36,
+      r = R * 0.382;
+    g.fillStyle = '#ffde00';
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5,
+        rad = i % 2 ? r : R;
+      g.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    }
+    g.closePath();
+    g.fill();
+    // LED grid: dark gaps between emitters, one per floor band.
+    g.fillStyle = 'rgba(0,0,0,0.42)';
+    for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 3);
+    for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 3, h);
+  });
+}
+
+// Dense glazed grid of the Administrative Centre tower ("bắp ngô" nickname):
+// small warm lit cells between pale mullions, tiled around the shaft.
+export function cornTowerTexture() {
+  const t = canvas(256, 256, (g, w, h) => {
+    g.fillStyle = '#0d1420';
+    g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16)
+      for (let x = 0; x < w; x += 16) {
+        const lit = Math.random();
+        g.fillStyle = lit < 0.55 ? `rgba(255,${200 + Math.random() * 40},${130 + Math.random() * 60},${0.55 + Math.random() * 0.4})` : lit < 0.8 ? 'rgba(150,190,230,0.35)' : 'rgba(30,40,55,0.9)';
+        g.beginPath();
+        g.ellipse(x + 8, y + 8, 5.5, 6.5, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+    g.fillStyle = 'rgba(210,220,230,0.55)';
+    for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 2, h);
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { glowTexture } from './textures.js';
 import { mulberry32 } from './rng.js';
-import { HAN_AXIS, LY_AXIS, CITY, project } from './geography.js';
+import { HAN_AXIS, LY_AXIS, CITY, project, inside } from './geography.js';
 import { GeoBuilder } from './world.js';
 
 // The skyline comes from OSM footprints/heights. Sky stays at astronomical distance.
@@ -89,9 +89,9 @@ function buildBridge(parent, axis, kind) {
     length = axis.length,
     width = ly ? 35.5 : 12.9,
     deck = ly ? 10 : 7;
-  const concrete = new THREE.MeshStandardMaterial({ color: 0x8c969f, roughness: 0.7 });
-  const asphalt = new THREE.MeshStandardMaterial({ color: 0x444b55, roughness: 0.85 });
-  const light = new THREE.MeshBasicMaterial({ color: ly ? 0xb8d9ff : 0xe7d5a6 });
+  const concrete = new THREE.MeshStandardMaterial({ color: 0x8c969f, roughness: 0.7, side: THREE.DoubleSide });
+  const asphalt = new THREE.MeshStandardMaterial({ color: 0x444b55, roughness: 0.85, side: THREE.DoubleSide });
+  const light = new THREE.MeshBasicMaterial({ color: ly ? 0xb8d9ff : 0xe7d5a6, side: THREE.DoubleSide });
   const steel = new THREE.MeshStandardMaterial({
     color: 0xc8d0d6,
     metalness: 0.6,
@@ -99,14 +99,11 @@ function buildBridge(parent, axis, kind) {
     emissive: 0x284962,
     emissiveIntensity: 0.4,
   });
-  const deckMesh = new THREE.Mesh(new THREE.BoxGeometry(length, 1.2, width), asphalt);
-  deckMesh.position.y = deck;
-  group.add(deckMesh);
-  for (const z of [-width / 2, width / 2]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.3, 0.25), light);
-    rail.position.set(0, deck + 1.2, z);
-    group.add(rail);
-  }
+  // The OSM bridge ways end where the street resumes at grade: ramp the deck
+  // from 0 m there to full height at the river bank, instead of a flat slab
+  // floating 7-10 m above the approach roads.
+  const h = deckProfile(axis, deck, ly ? 45 : 35);
+  buildDeck(group, length, width, h, asphalt, concrete, light);
   // OSM divides Han into approach + rotating span + approach. Use the
   // middle segment as its pivot, not the midpoint of the entire road.
   const centreRoad =
@@ -118,7 +115,7 @@ function buildBridge(parent, axis, kind) {
     ? ((centreRoad.points[0][0] + centreRoad.points.at(-1)[0]) / 2 - axis.cx) * axis.ux +
       ((centreRoad.points[0][1] + centreRoad.points.at(-1)[1]) / 2 - axis.cz) * axis.uz
     : 0;
-  group.userData = { kind, spanCount: 1, pivot };
+  group.userData = { kind, spanCount: 1, pivot, profile: h };
   const lines = [];
   const cable = (a, b) => lines.push(a[0] + pivot, a[1], a[2], b[0] + pivot, b[1], b[2]);
   const beam = (a, b, r, mat) => {
@@ -142,13 +139,15 @@ function buildBridge(parent, axis, kind) {
     for (let i = 0; i < 24; i++) {
       const y = 62 + i * 3.4,
         px = base - (lean * y) / height;
-      cable([px, y, 0], [base + 18 + i * ((length * 0.56) / 23), deck + 0.7, 0]);
+      const x = base + 18 + i * ((length * 0.56) / 23);
+      cable([px, y, 0], [x, h(x) + 0.7, 0]);
     }
     for (const z of [-width * 0.4, width * 0.4])
       for (let i = 0; i < 18; i++) {
         const y = 75 + i * 3.8,
           px = base - (lean * y) / height;
-        cable([px, y, 0], [base - 18 - i * ((length * 0.32) / 17), deck + 0.7, z]);
+        const x = base - 18 - i * ((length * 0.32) / 17);
+        cable([px, y, 0], [x, h(x) + 0.7, z]);
       }
   } else {
     const swingBeam = (a, b, r, mat) => beam([a[0] + pivot, a[1], a[2]], [b[0] + pivot, b[1], b[2]], r, mat);
@@ -184,12 +183,74 @@ function buildBridge(parent, axis, kind) {
   const cg = new THREE.BufferGeometry();
   cg.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
   group.add(new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: ly ? 0xc5e5ff : 0xffe8bb })));
-  for (let x = -length / 2 + 30; x < length / 2; x += 90) {
+  // Piers: 90 m in the river, 30 m under the raised land approaches.
+  const river = CITY.waters.find((w) => w.id === 'relation/1891359');
+  for (let x = -length / 2 + 15; x < length / 2 - 10; x += 15) {
     if (!ly && Math.abs(x - pivot) < 72) continue;
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(4, deck + 3, width * 0.65), concrete);
-    pier.position.set(x, (deck - 3) / 2, 0);
+    const wx = axis.cx + axis.ux * x,
+      wz = axis.cz + axis.uz * x,
+      wet = river && inside(wx, wz, river.points);
+    if (Math.round((x + length / 2 - 15) / 15) % (wet ? 6 : 2) || h(x) < 3) continue;
+    const top = h(x) - 1.2,
+      bottom = wet ? -4 : 0;
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(wet ? 4 : 2.2, top - bottom, width * 0.65), concrete);
+    pier.position.set(x, (top + bottom) / 2, 0);
     group.add(pier);
   }
+}
+// Deck height along the bridge's local x (-length/2 .. length/2).
+function deckProfile(axis, deck, minRamp) {
+  const river = CITY.waters.find((w) => w.id === 'relation/1891359');
+  let w0 = null,
+    w1 = null;
+  for (let s = 0; s <= axis.length; s += 2) {
+    const x = axis.a[0] + axis.ux * s,
+      z = axis.a[1] + axis.uz * s;
+    if (river && inside(x, z, river.points)) (w0 ??= s), (w1 = s);
+  }
+  const west = Math.max(minRamp, w0 ?? axis.length * 0.2),
+    east = Math.max(minRamp, axis.length - (w1 ?? axis.length * 0.8));
+  return (x) => {
+    const s = x + axis.length / 2,
+      e = Math.max(0, Math.min(1, s < west ? s / west : axis.length - s < east ? (axis.length - s) / east : 1));
+    return 0.15 + (deck - 0.15) * e * e * (3 - 2 * e);
+  };
+}
+function buildDeck(group, length, width, h, asphalt, concrete, light) {
+  const top = new GeoBuilder(),
+    sides = new GeoBuilder(),
+    rails = new GeoBuilder();
+  const uv = [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+  ];
+  for (let x = -length / 2; x < length / 2 - 0.01; x += 6) {
+    const e = Math.min(length / 2, x + 6),
+      ya = h(x),
+      yb = h(e);
+    top.quad([x, ya, width / 2], [e, yb, width / 2], [e, yb, -width / 2], [x, ya, -width / 2], [0, 1, 0], uv);
+    sides.quad([x, ya - 1.3, -width / 2], [e, yb - 1.3, -width / 2], [e, yb - 1.3, width / 2], [x, ya - 1.3, width / 2], [0, -1, 0], uv);
+    for (const z of [-width / 2, width / 2]) {
+      const n = [0, 0, Math.sign(z)];
+      sides.quad([x, ya - 1.3, z], [e, yb - 1.3, z], [e, yb, z], [x, ya, z], n, uv);
+      // Lit parapet rail follows the profile down to the street.
+      rails.quad([x, ya + 0.95, z], [e, yb + 0.95, z], [e, yb + 1.2, z], [x, ya + 1.2, z], n, uv);
+    }
+  }
+  group.add(new THREE.Mesh(top.build(), asphalt));
+  group.add(new THREE.Mesh(sides.build(), concrete));
+  group.add(new THREE.Mesh(rails.build(), light));
+  // Lamp heads every 30 m on both kerbs.
+  const heads = new GeoBuilder();
+  for (let x = -length / 2 + 12; x < length / 2 - 6; x += 30)
+    for (const z of [-width / 2 + 0.4, width / 2 - 0.4]) {
+      const y = h(x);
+      heads.box(x - 0.06, y, z - 0.06, x + 0.06, y + 6, z + 0.06);
+      heads.box(x - 0.35, y + 6, z - 0.2, x + 0.35, y + 6.25, z + 0.2);
+    }
+  group.add(new THREE.Mesh(heads.build(), new THREE.MeshBasicMaterial({ color: 0xf2dca6 })));
 }
 function buildOldBridge(parent, road) {
   const points = road.points,
@@ -201,9 +262,26 @@ function buildOldBridge(parent, road) {
   group.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
   parent.add(group);
   const geo = new GeoBuilder();
-  geo.box(-length / 2, 5, -3, length / 2, 6, 3);
+  const ux = (b[0] - a[0]) / length,
+    uz = (b[1] - a[1]) / length;
+  // Same at-grade ends as the other bridges; 6 m deck is an estimate.
+  const h = deckProfile({ a, ux, uz, length }, 6, 30);
+  for (let x = -length / 2; x < length / 2 - 0.01; x += 6) {
+    const e = Math.min(length / 2, x + 6),
+      ya = h(x),
+      yb = h(e);
+    const uv = [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ];
+    geo.quad([x, ya, 3], [e, yb, 3], [e, yb, -3], [x, ya, -3], [0, 1, 0], uv);
+    for (const z of [-3, 3]) geo.quad([x, ya - 1, z], [e, yb - 1, z], [e, yb, z], [x, ya, z], [0, 0, Math.sign(z)], uv);
+  }
   for (let x = -length / 2; x < length / 2; x += 42)
     for (const z of [-3, 3]) {
+      if (h(x) < 5.9 || h(Math.min(length / 2, x + 42)) < 5.9) continue;
       geo.quad(
         [x, 6, z],
         [x + 21, 12, z],
