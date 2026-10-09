@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { MONSTER, PLAYER_SKINS } from './config.js';
+import { MONSTER, PLAYER_OUTFITS } from './config.js';
 import { patchLightmap } from './world.js';
 
 const CLIP_PATTERNS = {
@@ -12,20 +12,53 @@ const CLIP_PATTERNS = {
   death: /death|die/i,
 };
 
+// Palette rows of the stock human texture (v measured from the top, 32 rows).
+const PALETTE_ROWS = { skin: [0, 6], brows: [6, 11], hair: [11, 17], shirt: [17, 23], trousers: [23, 29], shoes: [29, 32] };
+const FOOT_BONES = /^(Left|Right)(Foot|ToeBase|Toe_End|Leg)$/;
+
+function outfitTexture(o) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d');
+  const fill = { ...o, brows: '#151210' };
+  for (const [k, [a, b]] of Object.entries(PALETTE_ROWS)) {
+    g.fillStyle = fill[k];
+    g.fillRect(0, a, 32, b - a);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.magFilter = THREE.NearestFilter;
+  t.minFilter = THREE.NearestFilter;
+  t.generateMipmaps = false;
+  return t;
+}
+
+// The stock model is barefoot: its feet and ankles sample the skin row. Point
+// those vertices at the shoe row instead (shared geometry, done once).
+function shoeFeet(fbx) {
+  fbx.traverse((m) => {
+    if (!m.isSkinnedMesh) return;
+    const { uv, skinIndex, skinWeight } = m.geometry.attributes;
+    const bones = m.skeleton.bones;
+    const shoeV = 1 - (PALETTE_ROWS.shoes[0] + 1.5) / 32;
+    for (let i = 0; i < uv.count; i++) {
+      if ((1 - uv.getY(i)) * 32 >= PALETTE_ROWS.skin[1]) continue;
+      let best = 0, bw = -1;
+      for (let k = 0; k < 4; k++) {
+        const w = skinWeight.getComponent(i, k);
+        if (w > bw) (bw = w), (best = skinIndex.getComponent(i, k));
+      }
+      if (FOOT_BONES.test(bones[best]?.name ?? '')) uv.setY(i, shoeV);
+    }
+    uv.needsUpdate = true;
+  });
+}
+
 export async function loadHuman(onProgress) {
   const loader = new FBXLoader();
   const fbx = await loader.loadAsync('assets/models/human.fbx', (e) => e.total && onProgress?.(e.loaded / e.total));
-  const texLoader = new THREE.TextureLoader();
-  const skins = await Promise.all(
-    PLAYER_SKINS.map(async (f) => {
-      const t = await texLoader.loadAsync(`assets/models/${f}`);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.magFilter = THREE.NearestFilter;
-      t.minFilter = THREE.NearestFilter;
-      t.generateMipmaps = false;
-      return t;
-    })
-  );
+  shoeFeet(fbx);
+  const skins = PLAYER_OUTFITS.map(outfitTexture);
   const clips = {};
   for (const [k, re] of Object.entries(CLIP_PATTERNS)) clips[k] = fbx.animations.find((a) => re.test(a.name)) || null;
   fbx.updateMatrixWorld(true);
@@ -363,6 +396,119 @@ function nameTag(name, color) {
   return s;
 }
 
+// ---------------- procedural posing for survivors ----------------
+// All maths in world space on top of whatever clip just played, so the Mixamo
+// bind pose never matters. Survivor models are uniformly scaled; the crouch
+// squash is the one approximation.
+const _v = [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector3());
+const _r = [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()); // reach() only
+const _q = new THREE.Quaternion(),
+  _pq = new THREE.Quaternion(),
+  _wq = new THREE.Quaternion();
+const FLIP_Y = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+
+function setWorldQuat(bone, q) {
+  bone.parent.getWorldQuaternion(_pq);
+  bone.quaternion.copy(_pq.invert().multiply(q));
+  bone.updateMatrixWorld(true);
+}
+
+// Turn a bone (about its own origin) so world direction `from` becomes `to`.
+function turnBone(bone, from, to, amount = 1) {
+  _q.setFromUnitVectors(from, to);
+  if (amount < 1) _q.slerp(_wq.identity(), 1 - amount);
+  bone.getWorldQuaternion(_wq);
+  setWorldQuat(bone, _wq.premultiply(_q));
+}
+
+function spinBone(bone, axis, angle) {
+  _q.setFromAxisAngle(axis, angle);
+  bone.getWorldQuaternion(_wq);
+  setWorldQuat(bone, _wq.premultiply(_q));
+}
+
+// Analytic two-bone IK: put `end` on `target`, bending toward `pole`.
+function reach(upper, lower, end, target, pole) {
+  const [A, B, C, dir, perp, Bt] = _r;
+  upper.getWorldPosition(A);
+  lower.getWorldPosition(B);
+  end.getWorldPosition(C);
+  const l1 = A.distanceTo(B),
+    l2 = B.distanceTo(C);
+  dir.subVectors(target, A);
+  const d = Math.min(l1 + l2 - 1e-4, Math.max(Math.abs(l1 - l2) + 1e-3, dir.length()));
+  dir.normalize();
+  perp.subVectors(pole, A);
+  perp.addScaledVector(dir, -perp.dot(dir));
+  if (perp.lengthSq() < 1e-8) {
+    perp.subVectors(B, A);
+    perp.addScaledVector(dir, -perp.dot(dir));
+  }
+  perp.normalize();
+  const cosA = Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)));
+  Bt.copy(A).addScaledVector(dir, cosA * l1).addScaledVector(perp, Math.sqrt(1 - cosA * cosA) * l1);
+  turnBone(upper, B.sub(A).normalize(), Bt.sub(A).normalize());
+  lower.getWorldPosition(B);
+  end.getWorldPosition(C);
+  turnBone(lower, C.sub(B).normalize(), A.addScaledVector(dir, d).sub(B).normalize());
+}
+
+// Soft volumetric flashlight beam: bright near the lens, gone by the tip, and
+// faded at the silhouette so it reads as lit dust rather than a solid cone.
+const BEAM_LEN = 6;
+function beamMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(0xffe6bd) }, uStrength: { value: 0.16 }, uLen: { value: BEAM_LEN } },
+    vertexShader: /* glsl */ `
+      uniform float uLen;
+      varying float vT; varying vec3 vN; varying vec3 vV; varying float vDist;
+      void main() {
+        vT = position.z / uLen;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vN = normalize(mat3(modelMatrix) * normal);
+        vV = cameraPosition - wp.xyz;
+        vDist = length(vV);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor; uniform float uStrength;
+      varying float vT; varying vec3 vN; varying vec3 vV; varying float vDist;
+      void main() {
+        float facing = abs(dot(normalize(vN), vV / vDist));
+        float along = smoothstep(0.0, 0.05, vT) * pow(1.0 - vT, 2.2);
+        float far = 1.0 - smoothstep(16.0, 36.0, vDist);
+        // Close to the camera the cone wall fills the screen; let it thin out.
+        float near = smoothstep(0.4, 2.2, vDist);
+        gl_FragColor = vec4(uColor * uStrength * pow(facing, 2.5) * along * far * near, 1.0);
+      }`,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+  });
+}
+
+let glowTex = null;
+function lensGlow() {
+  if (!glowTex) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,246,225,1)');
+    r.addColorStop(0.18, 'rgba(255,226,170,0.55)');
+    r.addColorStop(1, 'rgba(255,200,120,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, 64, 64);
+    glowTex = new THREE.CanvasTexture(c);
+    glowTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return glowTex;
+}
+
+const HEAD_SCALE = 0.87; // the stock human is cartoon-proportioned (≈5.5 heads tall)
+
 export class PlayerView extends CharacterBase {
   constructor(human, index, name, color, lmUniforms) {
     super(human, 1.75, 1);
@@ -372,19 +518,217 @@ export class PlayerView extends CharacterBase {
       if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => mat) : mat;
     });
     this.bodyMaterial = mat;
+    this.bones = {};
+    this.model.traverse((o) => {
+      if (o.isBone) this.bones[o.name] = o;
+    });
     this.tag = nameTag(name, color);
     this.tag.position.y = 2.05;
     this.root.add(this.tag);
-    // Visible flashlight beam (cheap additive cone); the real SpotLight is pooled by the game.
-    const coneGeo = new THREE.ConeGeometry(1.4, 7, 20, 1, true);
-    coneGeo.translate(0, -3.5, 0);
+
+    // Hand torch: a short dark body with a warm lens and glow.
+    this.torch = new THREE.Group();
+    this.torchMats = [
+      new THREE.MeshStandardMaterial({ color: 0x2a2c2e, roughness: 0.45, metalness: 0.6 }),
+      new THREE.MeshBasicMaterial({ color: 0xfff3da }),
+      new THREE.SpriteMaterial({ map: lensGlow(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }),
+    ];
+    this.torchGeos = [new THREE.CylinderGeometry(0.019, 0.025, 0.17, 10).rotateX(Math.PI / 2), new THREE.CircleGeometry(0.021, 12)];
+    this.torch.add(new THREE.Mesh(this.torchGeos[0], this.torchMats[0]));
+    const lens = new THREE.Mesh(this.torchGeos[1], this.torchMats[1]);
+    lens.position.z = 0.086;
+    this.torch.add(lens);
+    this.root.add(this.torch);
+    this.glow = new THREE.Sprite(this.torchMats[2]);
+    this.root.add(this.glow);
+
+    // Visible beam (the real SpotLight is pooled by the game). Apex at the
+    // origin, opening along +z.
+    const coneGeo = new THREE.ConeGeometry(0.85, BEAM_LEN, 28, 1, true);
+    coneGeo.translate(0, -BEAM_LEN / 2, 0);
     coneGeo.rotateX(-Math.PI / 2);
-    this.beam = new THREE.Mesh(
-      coneGeo,
-      new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
-    );
-    this.beam.position.y = 1.45;
+    this.beam = new THREE.Mesh(coneGeo, beamMaterial());
+    this.beam.frustumCulled = false;
     this.root.add(this.beam);
+
+    this.hold = 0; // 0 = arm free with the clip, 1 = torch raised
+    this.last = null;
+    this.speed = 0;
+    this.lightOrigin = new THREE.Vector3();
+    this.lightDir = new THREE.Vector3();
+  }
+
+  // Per-frame pose. s = {x, y, z, yaw, pitch, crouch, flash, bike, eye, dt}.
+  // bike is QuestProps' bike view when riding. Returns true when a light shines
+  // from lightOrigin along lightDir.
+  pose(s) {
+    const dt = s.dt;
+    const b = this.bones;
+    if (this.last) {
+      const sp = Math.hypot(s.x - this.last.x, s.z - this.last.z) / Math.max(dt, 1e-4);
+      this.speed = this.speed * 0.85 + sp * 0.15;
+    } else this.last = new THREE.Vector3();
+    this.last.set(s.x, 0, s.z);
+    const riding = !!s.bike;
+    const k = riding ? 1 : s.crouch ? 0.72 : 1;
+    this.model.scale.y = this.model.scale.x * k;
+
+    if (riding) {
+      this.play('idle', 0.3);
+      super.update(dt);
+      this.ride(s);
+    } else {
+      this.root.position.set(s.x, s.y, s.z);
+      this.root.quaternion.setFromAxisAngle(this.root.up, s.yaw + Math.PI);
+      if (this.speed > 3.9) this.play('run', 0.2, 1);
+      else if (this.speed > 0.3) this.play('walk', 0.2, s.crouch ? 0.6 : Math.min(1.4, this.speed / 2.4));
+      else this.play('idle', 0.3);
+      super.update(dt);
+      this.root.updateMatrixWorld(true);
+      this.relaxArms();
+      this.lookAround(s.yaw, s.pitch, s.yaw);
+    }
+    b.Head?.scale.setScalar(HEAD_SCALE);
+
+    // The torch comes up when switched on and goes back down to swing.
+    this.hold += ((s.flash && !riding ? 1 : 0) - this.hold) * Math.min(1, dt * 6);
+    if (!riding && this.hold > 0.01) this.holdTorch(s);
+    this.torch.visible = !riding && this.hold > 0.3;
+    const lit = riding || (s.flash && this.hold > 0.6);
+    this.beam.visible = this.glow.visible = lit;
+    if (!lit) return false;
+
+    // Beam and glow in root space from the world origin/direction.
+    const o = _v[6].copy(this.lightOrigin),
+      d = _v[7].copy(this.lightDir);
+    this.root.worldToLocal(o);
+    this.root.getWorldQuaternion(_wq).invert();
+    d.applyQuaternion(_wq);
+    this.beam.position.copy(o);
+    this.beam.quaternion.setFromUnitVectors(Z_AXIS, d);
+    this.glow.position.copy(o).addScaledVector(d, 0.01);
+    // The lens only glares at people it points toward.
+    const toEye = _v[5].subVectors(s.eye, this.lightOrigin);
+    const dist = toEye.length();
+    const facing = Math.max(0, toEye.dot(this.lightDir) / Math.max(dist, 1e-3));
+    this.torchMats[2].opacity = 0.15 + facing * facing * 0.85;
+    this.glow.scale.setScalar((riding ? 0.32 : 0.22) * (0.6 + facing * 0.8));
+    this.beam.material.uniforms.uStrength.value = riding ? 0.13 : 0.16;
+    return true;
+  }
+
+  // Idle/walk clips hold the arms out like a wrestler; tuck them in a little.
+  relaxArms() {
+    const b = this.bones;
+    const fwd = _v[0].set(0, 0, 1).applyQuaternion(this.root.quaternion);
+    for (const [arm, sign] of [
+      [b.LeftArm, 1],
+      [b.RightArm, -1],
+    ])
+      if (arm) spinBone(arm, fwd, sign * 0.22);
+  }
+
+  // Head (and a little neck) follow where the player is looking.
+  lookAround(yaw, pitch, bodyYaw) {
+    const b = this.bones;
+    if (!b.Head || !b.Neck) return;
+    let dy = yaw - bodyYaw;
+    dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    dy = Math.max(-1.1, Math.min(1.1, dy));
+    const up = _v[0].set(0, 1, 0).applyQuaternion(this.root.quaternion);
+    spinBone(b.Neck, up, dy * 0.4);
+    spinBone(b.Head, up, dy * 0.6);
+    const right = _v[1].set(-1, 0, 0).applyQuaternion(this.root.quaternion);
+    spinBone(b.Head, right, Math.max(-0.6, Math.min(0.5, pitch)) * 0.7);
+  }
+
+  lookDir(yaw, pitch, out) {
+    return out.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+  }
+
+  // Right hand holds the torch out in front of the chest, aimed where the
+  // player looks; blended with the clip so it can come up and go down.
+  holdTorch(s) {
+    const b = this.bones;
+    if (!b.RightArm || !b.RightForeArm || !b.RightHand) return;
+    const look = this.lookDir(s.yaw, Math.max(-0.7, Math.min(0.7, s.pitch)), _v[2]);
+    const q = this.root.quaternion;
+    const right = _v[3].set(-1, 0, 0).applyQuaternion(q);
+    const down = _v[4].set(0, -1, 0);
+    const animArm = b.RightArm.quaternion.clone(),
+      animFore = b.RightForeArm.quaternion.clone();
+    const sh = b.RightArm.getWorldPosition(new THREE.Vector3());
+    const target = sh.clone().addScaledVector(look, 0.42).addScaledVector(right, -0.07).addScaledVector(down, 0.12);
+    const pole = sh.clone().addScaledVector(down, 0.6).addScaledVector(right, 0.5).addScaledVector(look, -0.2);
+    reach(b.RightArm, b.RightForeArm, b.RightHand, target, pole);
+    if (this.hold < 0.999) {
+      b.RightArm.quaternion.copy(animArm).slerp(b.RightArm.quaternion, this.hold);
+      b.RightForeArm.quaternion.copy(animFore).slerp(b.RightForeArm.quaternion, this.hold);
+      b.RightArm.updateMatrixWorld(true);
+    }
+    // Torch in the fist, pointing along the look direction.
+    const wrist = b.RightHand.getWorldPosition(_v[5]);
+    const elbow = b.RightForeArm.getWorldPosition(_v[6]);
+    const fist = wrist.clone().addScaledVector(wrist.clone().sub(elbow).normalize(), 0.07);
+    const lens = fist.clone().addScaledVector(look, 0.09);
+    this.lightOrigin.copy(lens);
+    this.lightDir.copy(look);
+    this.torch.position.copy(this.root.worldToLocal(fist));
+    this.torch.quaternion.setFromUnitVectors(Z_AXIS, look.clone().applyQuaternion(this.root.getWorldQuaternion(_wq).invert()));
+  }
+
+  // Seated on a QuestProps bike: hips on the saddle, hands on the grips, feet
+  // on the turning pedals, torso leaning in, head up toward the road.
+  ride(s) {
+    const bk = s.bike;
+    const b = this.bones;
+    bk.group.updateMatrixWorld(true);
+    bk.group.getWorldPosition(this.root.position);
+    bk.group.getWorldQuaternion(this.root.quaternion).multiply(FLIP_Y);
+    this.root.updateMatrixWorld(true);
+    if (!b.Hips || !b.Spine || !b.Neck) return;
+    const q = this.root.quaternion;
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+    const left = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
+    const m = bk.marks;
+    const P = (o) => o.getWorldPosition(new THREE.Vector3());
+
+    // Feet stay flat and the face level: keep the idle clip's world
+    // orientation for them through the lean and the IK.
+    const footQ = [b.LeftFoot, b.RightFoot].map((f) => f?.getWorldQuaternion(new THREE.Quaternion()));
+    const headQ = b.Head?.getWorldQuaternion(new THREE.Quaternion());
+
+    // Pelvis on the saddle, a touch behind its centre.
+    const seat = P(m.seat).addScaledVector(up, 0.07).addScaledVector(fwd, -0.03);
+    b.Hips.position.copy(b.Hips.parent.worldToLocal(seat));
+    b.Hips.updateMatrixWorld(true);
+    // Upright city-bike lean: spine tips forward, neck brings the face level.
+    const spineTop = P(b.Neck).sub(P(b.Spine)).normalize();
+    turnBone(b.Spine, spineTop, up.clone().multiplyScalar(Math.cos(0.32)).addScaledVector(fwd, Math.sin(0.32)));
+    if (b.Head) {
+      const neckDir = P(b.Head).sub(P(b.Neck)).normalize();
+      turnBone(b.Neck, neckDir, up.clone().multiplyScalar(Math.cos(0.2)).addScaledVector(fwd, Math.sin(0.2)));
+      setWorldQuat(b.Head, headQ);
+    }
+
+    // Hands to the grips: rider's left is the bike's -x grip.
+    const elbowOut = (side) => P(b.Spine2 || b.Spine).addScaledVector(left, side * 0.55).addScaledVector(fwd, -0.25).addScaledVector(up, -0.35);
+    if (b.LeftArm) reach(b.LeftArm, b.LeftForeArm, b.LeftHand, P(m.gripL).addScaledVector(fwd, -0.05), elbowOut(1));
+    if (b.RightArm) reach(b.RightArm, b.RightForeArm, b.RightHand, P(m.gripR).addScaledVector(fwd, -0.05), elbowOut(-1));
+    // Ankles just behind and above the pedals; knees forward and up.
+    const knee = (side) => P(b.Hips).addScaledVector(fwd, 1).addScaledVector(up, 0.2).addScaledVector(left, side * 0.08);
+    const ankle = (pedal) => P(pedal).addScaledVector(up, 0.075).addScaledVector(fwd, -0.06);
+    if (b.LeftUpLeg) reach(b.LeftUpLeg, b.LeftLeg, b.LeftFoot, ankle(m.pedalL), knee(1));
+    if (b.RightUpLeg) reach(b.RightUpLeg, b.RightLeg, b.RightFoot, ankle(m.pedalR), knee(-1));
+    if (footQ[0]) setWorldQuat(b.LeftFoot, footQ[0]);
+    if (footQ[1]) setWorldQuat(b.RightFoot, footQ[1]);
+
+    this.lookAround(s.yaw, s.pitch, s.bikeYaw);
+    // The bike's own lamp lights the way while someone rides it.
+    m.lamp.getWorldPosition(this.lightOrigin);
+    m.lamp.getWorldDirection(this.lightDir);
+    this.lightDir.addScaledVector(up, -0.12).normalize();
   }
 
   dispose() {
@@ -395,9 +739,10 @@ export class PlayerView extends CharacterBase {
     this.bodyMaterial.dispose();
     this.tag.material.map?.dispose();
     this.tag.material.dispose();
-    // Sprite geometry is shared inside Three.js; only the owned beam is freed.
+    // Sprite geometry is shared inside Three.js; the lens glow texture is module-wide.
     this.beam.geometry.dispose();
     this.beam.material.dispose();
+    for (const g of this.torchGeos) g.dispose();
+    for (const m of this.torchMats) m.dispose();
   }
-
 }

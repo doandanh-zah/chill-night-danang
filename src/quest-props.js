@@ -166,6 +166,9 @@ export class QuestProps {
       lamp: new THREE.CylinderGeometry(0.045, 0.04, 0.07, 10).rotateX(Math.PI / 2),
       fender: new THREE.CylinderGeometry(0.36, 0.36, 0.06, 12, 1, true, 0, Math.PI * 0.75).rotateZ(Math.PI / 2),
       plate: new THREE.BoxGeometry(0.16, 0.1, 0.01),
+      chainring: new THREE.TorusGeometry(0.09, 0.009, 4, seg).rotateY(Math.PI / 2),
+      crankArm: new THREE.BoxGeometry(0.018, 0.17, 0.028),
+      pedal: new THREE.BoxGeometry(0.1, 0.022, 0.065),
     };
   }
 
@@ -226,9 +229,53 @@ export class QuestProps {
     const plate = new THREE.Mesh(P.plate, M.paper);
     plate.position.set(0, 0.62, 0.74);
     g.add(plate);
+    // Cranks turn with the wheels; pedals stay level under the rider's feet.
+    const crank = new THREE.Group();
+    crank.position.copy(bb);
+    g.add(crank);
+    const ring = new THREE.Mesh(P.chainring, M.steel);
+    ring.position.x = 0.045;
+    crank.add(ring);
+    const pedals = [-1, 1].map((side) => {
+      const arm = new THREE.Group();
+      arm.rotation.x = side < 0 ? 0 : Math.PI;
+      crank.add(arm);
+      const rod = new THREE.Mesh(P.crankArm, M.steel);
+      rod.position.set(side * 0.07, -0.085, 0);
+      arm.add(rod);
+      const pedal = new THREE.Group();
+      pedal.position.set(side * 0.125, -0.17, 0);
+      pedal.add(new THREE.Mesh(P.pedal, M.rubber));
+      arm.add(pedal);
+      return { arm, pedal };
+    });
+    // Anchors for the rider pose (PlayerView.ride). Bike-left (-x) is the
+    // rider's left; the lamp anchor's +z looks down the road.
+    const mark = (parent, x, y, z) => {
+      const o = new THREE.Object3D();
+      o.position.set(x, y, z);
+      parent.add(o);
+      return o;
+    };
+    const lampMark = mark(steerGroup, 0, 0.92, -0.37);
+    lampMark.rotation.y = Math.PI;
+    const marks = {
+      seat: mark(g, 0, 0.99, 0.22),
+      gripL: mark(steerGroup, -0.29, 1.08, 0.2),
+      gripR: mark(steerGroup, 0.29, 1.08, 0.2),
+      pedalL: pedals[0].pedal,
+      pedalR: pedals[1].pedal,
+      lamp: lampMark,
+    };
     for (const part of [g, steerGroup, front, rear]) mergeStatic(part);
     this.add(g);
-    return { group: g, front, rear, steer: steerGroup, glow, spin: 0, lastX: 0, lastZ: 0, steerAngle: 0 };
+    return { group: g, front, rear, steer: steerGroup, glow, crank, pedals, marks, spin: 0, lastX: 0, lastZ: 0, steerAngle: 0 };
+  }
+
+  // Rendered bike of the given rider, for PlayerView.ride; null when on foot.
+  bikeViewOf(id) {
+    const i = this.quest.bikes.findIndex((b) => b.rider === id);
+    return i < 0 ? null : this.bikes[i];
   }
 
   buildMachine(s) {
@@ -535,6 +582,9 @@ export class QuestProps {
       v.steer.rotation.y = v.steerAngle;
       v.front.rotation.x = -v.spin;
       v.rear.rotation.x = -v.spin;
+      // City-bike gearing: the cranks turn a little under half as fast.
+      v.crank.rotation.x = -v.spin / 2.2;
+      for (const p of v.pedals) p.pedal.rotation.x = -(v.crank.rotation.x + p.arm.rotation.x);
       // The lamp glow would blind the rider's own first-person view.
       v.glow.visible = b.rider !== null && b.rider !== me;
     });
