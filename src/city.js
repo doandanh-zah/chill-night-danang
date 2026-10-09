@@ -5,7 +5,7 @@ import { mulberry32 } from './rng.js';
 import { skylineTexture, tubeHouseTextures, TUBE_VARIANTS } from './textures.js';
 import { FLOOR } from './map-data.js';
 import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
-import { APEC, ADMIN_CENTRE, FLAG_TOWER } from './landmark-data.js';
+import { APEC, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
@@ -692,7 +692,7 @@ export function buildCityBuildings(w) {
   const interiors = interiorDoors(w.level);
   w.cityStats = { osm: 0, infill: 0, interiorDoors: 0, infillSigns: 0 };
   for (const building of CITY.buildings) {
-    if (building.id === APEC.id || building.id === ADMIN_CENTRE.podium || building.id === FLAG_TOWER.id) continue;
+    if ([APEC.id, ADMIN_CENTRE.podium, FLAG_TOWER.id, NOVOTEL.podium].includes(building.id)) continue;
     if (building.infill) {
       buildTubeHouse(w, building, chunkAt, interiors);
       continue;

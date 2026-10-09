@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS, ADMIN_CENTRE, FLAG_TOWER } from './landmark-data.js';
+import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
 import { GeoBuilder } from './world.js';
-import { adminGlassTexture, ledFlagTexture, skylineTexture } from './textures.js';
+import { adminGlassTexture, ledFlagTexture, skylineTexture, hotelGridTexture } from './textures.js';
 import { polygonGeometry } from './city.js';
 import { inside, bounds } from './geography.js';
 
@@ -382,6 +382,7 @@ function buildHanTowers(w, parent) {
     g.add(new THREE.Mesh(shell.build(), new THREE.MeshBasicMaterial({ map: adminGlassTexture(), color: 0xb4c2d4, side: THREE.DoubleSide })));
     g.userData = { osm: [ADMIN_CENTRE.podium, ADMIN_CENTRE.tower], height: ADMIN_CENTRE.height, center: [cx, cz] };
   }
+  buildNovotel(w, parent);
   // Courtyard by Marriott: LED body, flag on the faces seen from the Dragon Bridge.
   const outline = FLAG_TOWER.points;
   if (outline) {
@@ -454,4 +455,47 @@ function buildHanTowers(w, parent) {
     crown.add(g, new THREE.MeshBasicMaterial({ color: 0xf4f6f8 }));
     g.userData = { osm: FLAG_TOWER.id, height: H, center: [(box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2] };
   }
+}
+
+// Novotel: glazed podium, cream slab with balcony grid and a central glass
+// strip (owner's photo), rooftop frame with a lit sign band up to the OSM 166 m.
+function buildNovotel(w, parent) {
+  const podium = NOVOTEL.podiumPoints,
+    tower = NOVOTEL.towerPoints;
+  if (!podium || !tower) return;
+  const g = new THREE.Group();
+  g.name = 'Novotel Danang Premier Han River';
+  parent.add(g);
+  const pr = ring(podium),
+    tr = ring(tower),
+    y0 = NOVOTEL.podiumHeight,
+    H = NOVOTEL.height;
+  const base = new GeoBuilder(),
+    body = new GeoBuilder(),
+    tops = new GeoBuilder();
+  band(base, pr, pr, 0, y0, 20, 40);
+  cap(tops, pr, y0);
+  band(body, tr, tr, y0, H, 24, 24);
+  cap(tops, tr, H);
+  g.add(new THREE.Mesh(base.build(), new THREE.MeshBasicMaterial({ map: skylineTexture(), color: 0xc8d2dc, side: THREE.DoubleSide })));
+  g.add(new THREE.Mesh(body.build(), new THREE.MeshBasicMaterial({ map: hotelGridTexture(), color: 0xc9c1ad, side: THREE.DoubleSide })));
+  g.add(new THREE.Mesh(tops.build(), w.mat({ color: 0x4a4d50, roughness: 0.9, side: THREE.DoubleSide })));
+  // Rooftop frame: posts round the roof edge and a light sign band.
+  const frame = new Parts(),
+    sign = new Parts();
+  for (let i = 0; i < tr.length; i++) {
+    const a = tr[i],
+      b = tr[(i + 1) % tr.length],
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let d = 0; d < len; d += 4) {
+      const x = a[0] + ((b[0] - a[0]) * d) / len,
+        z = a[1] + ((b[1] - a[1]) * d) / len;
+      frame.beam([x, H, z], [x, NOVOTEL.crownTop - 0.25, z], 0.35, 0.35);
+    }
+    frame.beam([a[0], NOVOTEL.crownTop - 0.25, a[1]], [b[0], NOVOTEL.crownTop - 0.25, b[1]], 0.5, 0.5);
+    sign.beam([a[0], H + 2.5, a[1]], [b[0], H + 2.5, b[1]], 1.6, 0.3);
+  }
+  frame.add(g, w.mat({ color: 0xd8d3c6, roughness: 0.6, emissive: 0x3a3833, emissiveIntensity: 0.4 }));
+  sign.add(g, new THREE.MeshBasicMaterial({ color: 0xdfe8f2 }));
+  g.userData = { osm: [NOVOTEL.podium, NOVOTEL.tower], height: H, crownTop: NOVOTEL.crownTop, center: centroid(tr) };
 }

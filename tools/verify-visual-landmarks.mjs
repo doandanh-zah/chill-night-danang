@@ -86,7 +86,7 @@ try {
         chunks: w.cityChunks?.length,
         cityStats: w.cityStats || null,
         roadStats: w.roadStats || null,
-        towers: ['Trung tâm Hành chính TP Đà Nẵng', 'Courtyard by Marriott Danang Han River'].map(named),
+        towers: ['Trung tâm Hành chính TP Đà Nẵng', 'Courtyard by Marriott Danang Han River', 'Novotel Danang Premier Han River'].map(named),
         hanBridge: named('Cầu Sông Hàn'),
       };
     });
@@ -148,7 +148,11 @@ try {
           flag = find('Courtyard by Marriott Danang Han River');
         const part = CITY.buildingParts.find((p) => p.id === 'way/1101626174'),
           court = CITY.buildings.find((b) => b.id === 'way/754677605');
+        const novotel = find('Novotel Danang Premier Han River'),
+          novPart = CITY.buildingParts.find((p) => p.id === 'way/1101626317');
         const towers = {
+          novotelTop: new THREE.Box3().setFromObject(novotel).max.y,
+          novotelOffset: Math.hypot(...novotel.userData.center.map((v, i) => v - mean(novPart.points)[i])),
           adminTop: new THREE.Box3().setFromObject(admin).max.y,
           adminOffset: Math.hypot(...admin.userData.center.map((v, i) => v - mean(part.points)[i])),
           flagTop: new THREE.Box3().setFromObject(flag).max.y,
@@ -179,6 +183,8 @@ try {
       assert(c.adminOffset < 0.5, 'Admin tower centred on its OSM building:part');
       assert(c.flagTop > 150 && c.flagTop < 151.5, `Courtyard top ${c.flagTop} m is the OSM 150 m (+LED crown)`);
       assert(Math.abs(c.flagBox.min.x - c.courtBounds[0]) < 0.6 && Math.abs(c.flagBox.max.z - c.courtBounds[3]) < 0.6, 'Courtyard on its OSM outline');
+      assert(Math.abs(c.novotelTop - 166) < 0.6, `Novotel frame top ${c.novotelTop} m is the OSM 166 m`);
+      assert(c.novotelOffset < 0.5, 'Novotel tower centred on its OSM building:part');
       assert.equal(c.interiorDoors, 3, 'OSM footprints (plain id and E-style osmId entry) and an infill lot get door openings');
       const [admin, flag] = stats.towers;
       assert(admin, 'Administrative Centre tower is in the scene');

@@ -68,3 +68,21 @@ export const FLAG_TOWER = {
     return CITY.buildings.find((b) => b.id === this.id)?.points;
   },
 };
+
+// Novotel Danang Premier Han River, 36 Bạch Đằng (OSM north strip, 2026-10-09):
+// podium outline + tower building:part. Body 155 m (Skyscraper Center); the OSM
+// part height 166 m is taken as the rooftop frame/sign seen in photos.
+export const NOVOTEL = {
+  podium: 'way/295178280',
+  tower: 'way/1101626317',
+  height: 155,
+  crownTop: 166,
+  // Podium height is an estimate from the owner's daytime photo.
+  podiumHeight: 16,
+  get podiumPoints() {
+    return CITY.buildings.find((b) => b.id === this.podium)?.points;
+  },
+  get towerPoints() {
+    return part(this.tower)?.points;
+  },
+};

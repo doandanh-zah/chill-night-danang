@@ -446,3 +446,24 @@ export function adminGlassTexture() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
+
+// Hotel slab facade: cream piers and slab edges, recessed balconies, a central
+// vertical glass strip; roughly a third of the rooms lit (district has power).
+export function hotelGridTexture() {
+  const t = canvas(256, 256, (g, w, h) => {
+    g.fillStyle = '#ddd5c2';
+    g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 32)
+      for (let x = 0; x < w; x += 32) {
+        const lit = Math.random() < 0.33;
+        g.fillStyle = lit ? `rgba(255,${200 + Math.random() * 40},${130 + Math.random() * 50},0.95)` : '#1a1f27';
+        g.fillRect(x + 5, y + 6, 22, 20);
+        g.fillStyle = 'rgba(70,64,55,0.45)';
+        g.fillRect(x + 3, y + 26, 26, 3);
+      }
+    g.fillStyle = '#21364a';
+    g.fillRect(w * 0.46, 0, w * 0.08, h);
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
