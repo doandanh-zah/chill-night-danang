@@ -1,5 +1,12 @@
 # Map Đà Nẵng 1:1 — 2026-10-08
 
+> **Cập nhật 09/10/2026 (`codex/map-landmarks`):** database v2 thêm nhà ống
+> infill giả lập (23.992 lô, tách khỏi 4.173 footprint OSM), `buildingParts`
+> (thân tháp Trung tâm Hành chính 166,8 m), sửa đường quanh cầu và hai landmark
+> Cầu Sông Hàn. `MAP_VERSION` có hậu tố `-db2`. Chi tiết, nguồn và giới hạn:
+> [LANDMARKS_HAN.md](LANDMARKS_HAN.md). Các mục “nhà theo footprint thật”,
+> “unmapped land là đất trống” bên dưới là trạng thái trước bản cập nhật này.
+
 Nhánh: `codex/danang-real-map`. Chủ dự án đã cho phép tải dữ liệu OSM và chọn
 tỷ lệ 1:1. Đây là bản dựng địa lý trung tâm quanh Cầu Rồng để xem local; chưa
 deploy. Không xem bản này là bản sao ảnh thực tế của toàn thành phố.
@@ -233,7 +240,9 @@ node tools/fetch-danang.mjs --api
 node tools/fetch-danang.mjs
 ```
 
-Output: `public/assets/data/danang-map.json`, ODbL 1.0. Game tải database local
+Output: `public/assets/data/danang-map.json`, ODbL 1.0. Từ v2, bước cuối chạy
+`tools/infill.mjs` (deterministic, không mạng) để sinh `infill.rows`; mảng
+`buildings` vẫn chỉ chứa OSM. Kiểm tra hình học: `node tools/verify-visual-infill.mjs`. Game tải database local
 này; không gọi OSM khi chơi. Database được tải trực tiếp trong How-to, có ghi công
 liên tục ở góc màn hình, đầy đủ ở CREDITS.md. Giữ CC BY 4.0 của model Cầu Rồng.
 Không tải thêm model 3D, không sửa bản gốc `raw/cau-rong/`, chưa deploy production.
