@@ -16,9 +16,11 @@ try {
   const response = await mapResponse;
   assert.equal(response.status(), 200);
   const database = await response.json();
-  assert.equal(database.buildings.length, 4173);
-  assert.equal(database.streetNodes.length, 1120);
-  assert.equal(database.places.length, 972);
+  // OSM footprints only (main extract + north strip, 2026-10-09); infill rows are separate.
+  assert.equal(database.buildings.length, 4629);
+  assert(database.infill?.rows?.length > 0, 'database v2 infill rows');
+  assert.equal(database.streetNodes.length, 1374);
+  assert.equal(database.places.length, 1071);
   await page.waitForSelector('#title.show', { timeout: 60000 });
   assert.equal(await page.evaluate(() => typeof window.__cnd), 'undefined');
   await page.click('#btn-solo');

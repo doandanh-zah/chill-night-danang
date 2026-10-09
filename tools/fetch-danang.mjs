@@ -1,6 +1,6 @@
 // Owner authorised this OSM download on 2026-10-08. Never called by the game.
-// node tools/fetch-danang.mjs [--offline] — raw is local; derived database is ODbL.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// node tools/fetch-danang.mjs [--offline | --api [--refresh]] — raw is local; derived database is ODbL.
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -16,16 +16,25 @@ if (process.argv.includes('--api')) {
   // followed by the complete river relation (the bbox has incomplete members).
   let address;
   try {
-    address = (await lookup('api.openstreetmap.org')).address;
+    address = (await lookup('api.openstreetmap.org', { family: 4 })).address;
   } catch {
     const res = await fetch('https://dns.google/resolve?name=api.openstreetmap.org&type=A');
     address = (await res.json()).Answer?.find((a) => a.type === 1)?.data;
   }
   if (!address || !/^[\d.]+$/.test(address)) throw new Error('Cannot resolve the official OSM API');
-  for (const [path, file] of [
+  // Existing raw files are kept (pass --refresh to re-download them). The
+  // north strip was authorised on 2026-10-09 for the Novotel / Han towers area.
+  const files = [
     ['map?bbox=108.216,16.044,108.241,16.077', 'raw/danang-osm.xml'],
     ['relation/1891359/full', 'raw/han-river.xml'],
-  ]) {
+    ['map?bbox=108.216,16.077,108.241,16.085', 'raw/danang-osm-north.xml'],
+  ];
+  for (const [path, file] of files) {
+    const exists = await access(file).then(
+      () => true,
+      () => false,
+    );
+    if (exists && !process.argv.includes('--refresh')) continue;
     console.log(`Downloading https://api.openstreetmap.org/api/0.6/${path}`);
     await run('curl', [
       '--fail',
@@ -42,7 +51,7 @@ if (process.argv.includes('--api')) {
       file,
     ]);
   }
-  await run('python3', ['tools/osm-xml-to-json.py', 'raw/danang-osm.xml', 'raw/han-river.xml']);
+  await run('python3', ['tools/osm-xml-to-json.py', ...files.map(([, file]) => file)]);
 } else if (!process.argv.includes('--offline')) {
   const endpoint = process.env.DANANG_OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
   console.log(`Fetching OSM from ${endpoint} within ${bbox.join(', ')}…`);

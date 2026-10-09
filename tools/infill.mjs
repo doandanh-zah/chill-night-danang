@@ -257,9 +257,14 @@ export function buildInfill({ elements, project, ring, polygons, roads, building
       }
     return true;
   };
+  // Every bucket the candidate's bounds touch (corners alone can miss an overlap).
   const near = (corners) => {
-    const out = new Set();
-    for (const [x, z] of corners) for (const item of placed.get(key(x, z)) || []) out.add(item);
+    const out = new Set(),
+      xs = corners.map((c) => c[0]),
+      zs = corners.map((c) => c[1]);
+    for (let x = Math.floor(Math.min(...xs) / 32); x <= Math.floor(Math.max(...xs) / 32); x++)
+      for (let z = Math.floor(Math.min(...zs) / 32); z <= Math.floor(Math.max(...zs) / 32); z++)
+        for (const item of placed.get(`${x},${z}`) || []) out.add(item);
     return out;
   };
   // Register the lot in every bucket its bounds touch, so queries by corner find it.

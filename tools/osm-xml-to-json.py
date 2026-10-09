@@ -8,6 +8,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 root=ET.parse(sys.argv[1]).getroot()
 seen={(e.tag,e.attrib.get('id')) for e in root}
+# Union of every map extract's <bounds> (relation/full files have none).
+boxes=[]
+for filename in sys.argv[1:]:
+    b=ET.parse(filename).getroot().find('bounds')
+    if b is not None: boxes.append([float(b.attrib[k]) for k in ('minlat','minlon','maxlat','maxlon')])
+bbox=[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)]
 for filename in sys.argv[2:]:
     for e in ET.parse(filename).getroot():
         key=(e.tag,e.attrib.get('id'))
@@ -26,6 +32,7 @@ for e in root:
         item['members']=[{'type':m.attrib['type'],'ref':int(m.attrib['ref']),'role':m.attrib['role'],'geometry':geometry(ways[m.attrib['ref']]) if m.attrib['type']=='way' and m.attrib['ref'] in ways else []} for m in e.findall('member')]
     elements.append(item)
 timestamp=max((e.attrib.get('timestamp','') for e in root),default='')
-data={'version':0.6,'generator':'OSM API 0.6 map extract converted offline','sourceUrl':'https://api.openstreetmap.org/api/0.6/map?bbox=108.216,16.044,108.241,16.077','bbox':[16.044,108.216,16.077,108.241],'downloadedAt':datetime.fromtimestamp(Path(sys.argv[1]).stat().st_mtime,timezone.utc).isoformat(),'osm3s':{'timestamp_osm_base':timestamp,'copyright':'© OpenStreetMap contributors, ODbL-1.0'},'elements':elements}
+sources=['https://api.openstreetmap.org/api/0.6/map?bbox=%g,%g,%g,%g'%(b[1],b[0],b[3],b[2]) for b in boxes]
+data={'version':0.6,'generator':'OSM API 0.6 map extract converted offline','sourceUrl':' + '.join(sources),'bbox':bbox,'downloadedFiles':{f:datetime.fromtimestamp(Path(f).stat().st_mtime,timezone.utc).isoformat() for f in sys.argv[1:]},'downloadedAt':datetime.fromtimestamp(Path(sys.argv[1]).stat().st_mtime,timezone.utc).isoformat(),'osm3s':{'timestamp_osm_base':timestamp,'copyright':'© OpenStreetMap contributors, ODbL-1.0'},'elements':elements}
 Path('raw/danang-osm.json').write_text(json.dumps(data,ensure_ascii=False))
 print(f'Converted {len(elements)} OSM objects, {len(nodes)} nodes, {len(ways)} ways')
