@@ -7,6 +7,7 @@
   --panel: rgba(8, 11, 20, 0.88);
   --line: rgba(242, 179, 61, 0.35);
   --font: 'VT323', ui-monospace, monospace;
+  --ui: 1; /* touch HUD scale, set from the viewport height in input.js */
 }
 
 * {
@@ -687,4 +688,69 @@ select:focus {
   #feed { top:calc(max(14px,env(safe-area-inset-top)) + 96px);font-size:16px; }
   #inv { font-size:17px;gap:6px; }
   #bike-hud small { display:none; }
+}
+
+/* ---------- compact touch HUD ----------
+   Everything on a touch screen scales with --ui (0.55–1 from the viewport
+   height), so a ~270 px tall in-app browser keeps most of the view clear.
+   Top row: MIC · II · Map · Journal, objective to its right. Right thumb:
+   E in the corner, Sprint to its left, Light above, Crouch on the diagonal. */
+@media (pointer: coarse) {
+  #hud,
+  #touch {
+    --L: max(12px, env(safe-area-inset-left));
+    --R: max(12px, env(safe-area-inset-right));
+    --T: max(6px, env(safe-area-inset-top));
+    --B: max(10px, env(safe-area-inset-bottom));
+    --row: calc(var(--T) + 30px * var(--ui));
+    --btn: calc(42px * var(--ui));
+    --e: calc(68px * var(--ui));
+    --s: calc(52px * var(--ui));
+    --gap: calc(8px * var(--ui));
+  }
+  #rec { top: var(--T); left: var(--L); font-size: max(15px, calc(22px * var(--ui))); }
+  #inv { top: var(--T); font-size: max(13px, calc(17px * var(--ui))); }
+  .t-mic,
+  .t-menu { top: var(--row); width: var(--btn); height: var(--btn); font-size: max(11px, calc(15px * var(--ui))); }
+  .t-mic { left: var(--L); }
+  .t-menu { left: calc(var(--L) + var(--btn) + var(--gap)); }
+  #btn-map,
+  #btn-journal { top: var(--row); min-height: var(--btn); min-width: 0; padding: 0; font-size: max(13px, calc(18px * var(--ui))); }
+  #btn-map { left: calc(var(--L) + 2 * (var(--btn) + var(--gap))); width: calc(80px * var(--ui)); }
+  #btn-journal { left: calc(var(--L) + 2 * (var(--btn) + var(--gap)) + 80px * var(--ui) + var(--gap)); width: calc(90px * var(--ui)); }
+  #objective { left: calc(var(--L) + 2 * (var(--btn) + var(--gap)) + 170px * var(--ui) + 2 * var(--gap)); right: var(--R); top: var(--row); font-size: max(12px, calc(15px * var(--ui))); max-height: var(--btn); overflow: hidden; }
+  #nav-guide { left: var(--L); top: calc(var(--row) + var(--btn) + var(--gap)); max-width: max(230px, calc(320px * var(--ui))); gap: calc(8px * var(--ui)); padding: calc(4px * var(--ui)) calc(8px * var(--ui)); font-size: max(13px, calc(16px * var(--ui))); line-height: 1.1; }
+  #nav-arrow { font-size: calc(26px * var(--ui)); }
+  #nav-status { font-size: max(11px, calc(14px * var(--ui))); }
+  #route-panel { top: calc(var(--row) + var(--btn) + var(--gap)); left: calc(50% - 90px * var(--ui)); width: calc(180px * var(--ui)); padding: calc(6px * var(--ui)); }
+  #route-panel small { font-size: calc(13px * var(--ui)); }
+  #journal { top: calc(var(--row) + var(--btn) + var(--gap)); max-height: calc(100% - var(--row) - var(--btn) - 2 * var(--gap) - var(--B)); width: min(360px, 50vw); font-size: max(13px, calc(16px * var(--ui))); }
+  #feed { top: calc(var(--row) + var(--btn) + var(--gap)); right: var(--R); font-size: max(12px, calc(15px * var(--ui))); max-width: 34vw; }
+  #prompt { top: 56%; font-size: max(16px, calc(22px * var(--ui))); }
+  #hold { top: calc(56% + 30px * var(--ui)); width: calc(180px * var(--ui)); }
+  #bike-hud { bottom: calc(var(--B) + 10px * var(--ui)); font-size: calc(15px * var(--ui)); }
+  #bike-hud b { font-size: max(15px, calc(20px * var(--ui))); }
+  #stamina { bottom: var(--B); width: calc(150px * var(--ui)); }
+  #breath { width: calc(220px * var(--ui)); font-size: calc(18px * var(--ui)); }
+  #mic-ind { bottom: var(--B); left: var(--L); font-size: calc(22px * var(--ui)); }
+
+  .tbtn { width: var(--s); height: var(--s); font-size: max(11px, calc(15px * var(--ui))); background: rgba(0, 0, 0, 0.22); border-color: rgba(239, 227, 184, 0.28); }
+  .tbtn.down,
+  .tbtn.on { background: rgba(232, 197, 71, 0.32); }
+  .t-interact { right: var(--R); bottom: var(--B); width: var(--e); height: var(--e); font-size: calc(26px * var(--ui)); }
+  .t-sprint { right: calc(var(--R) + var(--e) + var(--gap)); bottom: var(--B); }
+  .t-flash { right: var(--R); bottom: calc(var(--B) + var(--e) + var(--gap)); }
+  .t-crouch { right: calc(var(--R) + var(--e) - 2px); bottom: calc(var(--B) + var(--e) - 2px); width: calc(44px * var(--ui)); height: calc(44px * var(--ui)); font-size: max(10px, calc(13px * var(--ui))); }
+  .t-breath { right: calc(var(--R) + var(--e) + var(--s) + 2 * var(--gap)); bottom: var(--B); width: calc(76px * var(--ui)); height: calc(76px * var(--ui)); }
+  /* Crouching does nothing on a bike. */
+  body.riding .t-crouch { display: none; }
+  /* OSM attribution stays visible but off the thumb buttons. */
+  :root .map-credit { top: max(6px, env(safe-area-inset-top)); bottom: auto; right: max(12px, env(safe-area-inset-right)); font-size: 9px; }
+
+  #joy { width: calc(140px * var(--ui)); height: calc(140px * var(--ui)); }
+  #joy-knob { left: calc(45px * var(--ui)); top: calc(45px * var(--ui)); width: calc(50px * var(--ui)); height: calc(50px * var(--ui)); }
+}
+/* Very short screens: drop the secondary route line, it repeats the map hint. */
+@media (pointer: coarse) and (max-height: 340px) {
+  #nav-status { display: none; }
 }
