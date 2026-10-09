@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GRACE_SECONDS, NET_HZ, NOISE, PLAYER, PLAYER_COLORS } from './config.js';
+import { GRACE_SECONDS, NET_HZ, NOISE, PLAYER, PLAYER_COLORS, partySpawnOffset } from './config.js';
 import { generateLevel } from './level.js';
 import { World } from './world.js';
 import { MonsterAI } from './monsterAI.js';
@@ -99,9 +99,9 @@ export class Game {
     this.me.spawnOffset(meIdx);
     for (const p of this.players.values()) {
       const [sx, sz] = this.level.center(this.level.spawnCell);
-      const a = (p.index / 4) * Math.PI * 2;
-      p.x = p.tx = sx + Math.cos(a) * 0.9;
-      p.z = p.tz = sz + Math.sin(a) * 0.9;
+      const offset = partySpawnOffset(p.index);
+      p.x = p.tx = sx + offset.x;
+      p.z = p.tz = sz + offset.z;
       if (p.id !== this.myId) {
         p.view = new PlayerView(this.human, p.index, p.name, p.color, this.world.lm.uniforms);
         p.view.root.position.set(p.x, this.level.heightAt(p.x, p.z), p.z);

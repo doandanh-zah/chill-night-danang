@@ -2,11 +2,13 @@
 // Chromium fake microphone input: measures RTP, never physical microphones/NAT.
 // No repository source mutation: main.js route disables continuous 3D render
 // (eight simultaneous scenes overload the test machine) and appends test accessors. E's spawn
-// patch is deliberately NOT injected; duplicate baseline spawns are reported.
+// patch is in production source; the harness does not inject spawn changes.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const expectedSpawns = Number(process.env.PARTY_EXPECT_UNIQUE_SPAWNS || 4);
+const roundPlayers = Number(process.env.PARTY_ROUND_PLAYERS || 6);
+assert([6, 8].includes(roundPlayers));
+const expectedSpawns = Number(process.env.PARTY_EXPECT_UNIQUE_SPAWNS || roundPlayers);
 const url = process.env.DANANG_URL || 'http://127.0.0.1:5179';
 const browser = await chromium.launch({ headless: true,
   ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}),
@@ -31,7 +33,7 @@ async function tab(name, old = false) {
   });
   if (old) await p.route('**/src/config.js*', async (route) => {
     const r = await route.fetch();
-    await route.fulfill({ response: r, body: (await r.text()).replace(/'gameplay-\d+'/g, "'gameplay-0'") });
+    await route.fulfill({ response: r, body: (await r.text()).replace(/(export const GAMEPLAY_VERSION\s*=\s*)'[^']+'/, "$1'gameplay-0'") });
   });
   p.on('pageerror', (e) => report.errors.push(`${name}: ${e.message}`));
   await p.goto(url, { waitUntil: 'domcontentloaded' });
@@ -74,7 +76,7 @@ try {
     const p = await tab(`Player${i}`); pages.push(p); await join(p, code);
     await p.waitForFunction((n) => __party.roster.length === n, i + 1, { timeout: 30000 });
   }
-  report.sixMesh = await mesh(pages, 6); log('6-context mesh connected');
+  report.sixMesh = await mesh(pages, roundPlayers); log('6-context mesh connected');
   // Race three real handshakes for the last two slots.
   const race = [];
   for (let i = 6; i < 9; i++) race.push(await tab(`Race${i}`));
@@ -153,14 +155,14 @@ try {
   await ev(host, () => __party.voice.setMuted(true));
   assert(await ev(host, () => __party.voice.stream.getAudioTracks().every((t) => !t.enabled)));
   await ev(host, () => __party.voice.setMuted(false)); report.mute = true;
-  log('Voice bandwidth measured; reducing to six contexts for game-round checks');
-  for (let i = 0; i < 2; i++) {
+  log(`Voice bandwidth measured; checking a ${roundPlayers}-player round`);
+  for (let i = 0; i < 8 - roundPlayers; i++) {
     const p = pages.pop();
     await ev(p, () => __party.net.close()); await p.ctx.close();
   }
-  await waitAll(pages, () => __party.roster.length === 6);
-  await mesh(pages, 6);
-  report.roundContexts = 6;
+  await waitAll(pages, (n) => __party.roster.length === n, roundPlayers);
+  await mesh(pages, roundPlayers);
+  report.roundContexts = roundPlayers;
   // DOM click invokes the real start handler without waiting for a composited
   // pointer response while six worlds are being constructed on one machine.
   await ev(host, () => document.querySelector('#btn-start').click());
@@ -170,31 +172,37 @@ try {
     ai: !!__cnd.game.ai, skins: __cnd.game.human.skins.length, me: { x: __cnd.game.me.x, z: __cnd.game.me.z },
     dataPCs: Object.values(__party.net.peer.connections).flat().filter((c) => c.type === 'data').length,
     mediaPCs: Object.values(__party.net.peer.connections).flat().filter((c) => c.type === 'media').length }))));
-  assert(report.round.every((r) => r.players === 6 && r.seed === report.round[0].seed && r.skins === 8 && r.mediaPCs === 5));
-  assert.deepEqual(report.round.map((r) => r.dataPCs), [5, 1, 1, 1, 1, 1]);
+  assert(report.round.every((r) => r.players === roundPlayers && r.seed === report.round[0].seed && r.skins === 8 && r.mediaPCs === roundPlayers - 1));
+  assert.deepEqual(report.round.map((r) => r.dataPCs), Array.from({length:roundPlayers}, (_,i)=>i ? 1 : roundPlayers - 1));
   report.snapshotBytes = await ev(host, () => new TextEncoder().encode(JSON.stringify(__cnd.game.makeSnap())).length);
-  assert.deepEqual(report.round.map((r) => r.ai), [true, false, false, false, false, false]);
+  assert.deepEqual(report.round.map((r) => r.ai), Array.from({length:roundPlayers}, (_,i)=>i===0));
   report.spawnIntegration = { uniqueLocalPositions: new Set(report.round.map((r) => `${r.me.x.toFixed(2)},${r.me.z.toFixed(2)}`)).size,
-    expectedBeforeE: expectedSpawns, required: 'Apply docs/PARTY_E_SPAWN.patch then run again; this PR preserves E ownership' };
+    expected: expectedSpawns, integrated: 'game.js and player.js both use partySpawnOffset; no injected spawn patch' };
   assert.equal(report.spawnIntegration.uniqueLocalPositions, expectedSpawns);
+  report.questScaling = await ev(host, () => __cnd.game.quest.playerCount == null ? null : ({ count: __cnd.game.quest.playerCount, evidence: __cnd.game.quest.evidenceBudget, quorum: __cnd.game.quest.quorum([...__cnd.game.players.values()]) }));
+  if (report.questScaling) {
+    assert.equal(report.questScaling.count, roundPlayers);
+    assert.equal(report.questScaling.evidence, 6);
+    assert.equal(report.questScaling.quorum, 4);
+  }
   const victim = pages[1], victimId = await ev(victim, () => __cnd.game.myId);
   await ev(host, () => { const g = __cnd.game; g.ai.setState('chase'); g.ai.x = g.me.x + 40; g.ai.z = g.me.z + 40; g.ai.targetId = g.myId; });
   await waitAll(pages.slice(1), () => __cnd.game.mon.s === 'chase');
   const scale6 = await ev(host, () => ({ ctx: __cnd.game.aiCtx(), chase: __cnd.game.ai.ctxSpeed(__cnd.game.aiCtx()) }));
-  assert.equal(scale6.ctx.playerCount, 6);
+  assert.equal(scale6.ctx.playerCount, roundPlayers);
   await ev(host, (id) => __cnd.game.hostEvent({ k: 'kill', id }), victimId);
   await waitAll(pages, (id) => !__cnd.game.players.get(id).alive, victimId);
   await ev(victim, () => { __cnd.game.jumpscare = null; });
-  report.spectator = await ev(victim, () => {
+  report.spectator = await ev(victim, (n) => {
     const g = __cnd.game, ids = [];
-    for (let i = 0; i < 5; i++) { g.spectateIdx = i; g.updateSpectator(); ids.push(g.spectateTarget().id); }
-    g.spectateIdx = 5; g.updateSpectator();
+    for (let i = 0; i < n - 1; i++) { g.spectateIdx = i; g.updateSpectator(); ids.push(g.spectateTarget().id); }
+    g.spectateIdx = n - 1; g.updateSpectator();
     return { uniqueTargets: new Set(ids).size, wrap: g.spectateTarget().id === ids[0], text: document.querySelector('#spectate').textContent };
-  });
-  assert.equal(report.spectator.uniqueTargets, 5); assert(report.spectator.wrap && report.spectator.text);
-  await victim.screenshot({ path: 'raw/verification/party-spectator-6.png' });
+  }, roundPlayers);
+  assert.equal(report.spectator.uniqueTargets, roundPlayers - 1); assert(report.spectator.wrap && report.spectator.text);
+  await victim.screenshot({ path: `raw/verification/party-spectator-${roundPlayers}.png` });
   const scale5 = await ev(host, () => ({ ctx: __cnd.game.aiCtx(), chase: __cnd.game.ai.ctxSpeed(__cnd.game.aiCtx()) }));
-  assert.equal(scale5.ctx.playerCount, 5); assert(scale5.chase < scale6.chase);
+  assert.equal(scale5.ctx.playerCount, roundPlayers - 1); assert(scale5.chase < scale6.chase);
   // Peer state reaches host and all other clients through normal snapshots.
   const mover = pages[2], moverId = await ev(mover, () => __cnd.game.myId);
   const target = await ev(mover, () => { const g = __cnd.game; g.me.x += 0.5; return { x: g.me.x, z: g.me.z }; });
@@ -203,9 +211,9 @@ try {
   const disconnect = pages.pop(), disconnectId = await ev(disconnect, () => __cnd.game.myId);
   await ev(disconnect, () => __party.net.close()); await disconnect.ctx.close();
   await waitAll(pages, (id) => !__cnd.game.players.get(id).alive, disconnectId, 90000);
-  await mesh(pages, 5);
-  const scale4 = await ev(host, () => __cnd.game.aiCtx()); assert.equal(scale4.playerCount, 4);
-  report.liveDifficulty = { six: scale6, afterDeath: scale5, afterDisconnect: scale4 };
+  await mesh(pages, roundPlayers - 1);
+  const scale4 = await ev(host, () => __cnd.game.aiCtx()); assert.equal(scale4.playerCount, roundPlayers - 2);
+  report.liveDifficulty = { initial: scale6, afterDeath: scale5, afterDisconnect: scale4 };
   report.hostAuthority = true;
   assert.equal(report.errors.length, 0, report.errors.join('\n'));
   log('All party checks passed');

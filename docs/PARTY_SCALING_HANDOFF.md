@@ -1,5 +1,13 @@
 # Party scaling — bàn giao E
 
+## Cập nhật tích hợp 09/10/2026
+
+Đã áp dụng `partySpawnOffset` vào cả `game.js` và `player.js` trong PR F,
+để merge F trước E vẫn có vị trí riêng cho người 5–8. Không còn dependency spawn.
+Test PeerJS mặc định yêu cầu 6 vị trí riêng; có thể chạy thêm
+`PARTY_ROUND_PLAYERS=8 PARTY_EXPECT_UNIQUE_SPAWNS=8` để kiểm round đủ 8.
+Phần bàn giao ban đầu dưới đây mô tả checkpoint trước cập nhật này.
+
 Ngày 09/10/2026. Base mới nhất lúc bắt đầu: `origin/main` = `3a77510`.
 Branch giao PR: `codex/party-scaling`. Các thay đổi gameplay khác trong checkout
 chung được giữ nguyên và không đưa vào PR này. Code/test được tách sang worktree.

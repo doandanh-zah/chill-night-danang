@@ -106,7 +106,7 @@ for (const seed of [1, 7, 42, 48271, 20261008]) {
   assert(minDistance > PLAYER.radius * 2);
   spawns.push({ seed, minDistance });
 }
-const report = { base, soloComparisons, soloBehaviorComparisons, soloGrace: 30, oneGhost: true, balance, spawns, spawnIntegration: 'E patch only; not applied to game.js/player.js in this PR' };
+const report = { base, soloComparisons, soloBehaviorComparisons, soloGrace: 30, oneGhost: true, balance, spawns, spawnIntegration: 'helper geometry audited here; actual game.js/player.js wiring is asserted by verify-party-peerjs (six unique local positions)' };
 await mkdir('raw/verification', { recursive: true });
 await writeFile('raw/verification/party-balance.json', JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
