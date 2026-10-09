@@ -23,6 +23,15 @@ PR: [F #6](https://github.com/doandanh-zah/chill-night-danang/pull/6) →
   `/private/tmp/claude-501/integrate`. Vòng kiểm chứng mới ở
   `/private/tmp/backrooms-integration-20261009`.
 
+## Snapshot đã xác nhận
+
+Sau khi cập nhật các PR, đã dựng lại từ main theo đúng F → E → D → C, **không
+có xung đột**. Branch local `codex/release-four-pr-review`, commit `32fd554` tại
+`/private/tmp/backrooms-final-integration-20261009`; build lại PASS.
+104 file đầu vào ứng dụng/assets khớp SHA-256 với bản đã chạy toàn bộ test.
+Heads phần triển khai: F `435e3f0`, E `cc59d6e`, D `1d0f115`, C `96ad96c`.
+Commit bổ sung handoff sau đó chỉ thay tài liệu, không đổi nguồn ứng dụng.
+
 ## Kiểm chứng bản gộp
 
 Chromium 1234 / Playwright, Vite dev cổng 5197 và preview build cổng 5198.

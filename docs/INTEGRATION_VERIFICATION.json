@@ -365,5 +365,14 @@
     "Full route freezes AI; active-AI smoke is partial",
     "15-25 minute target requires human playtest across seeds and party sizes",
     "Eight-player transport harness disables continuous rendering/precompile; no FPS proof"
-  ]
+  ],
+  "integrationReviewCommit": "32fd5545ea2b7095b9e43249739f861ed8b0facd",
+  "reviewBranch": "codex/release-four-pr-review",
+  "sourceParity": "104 app/assets/build-input files match the fully tested trial",
+  "implementationHeads": {
+    "F": "435e3f0",
+    "E": "cc59d6e",
+    "D": "1d0f115",
+    "C": "96ad96c"
+  }
 }
