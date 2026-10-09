@@ -62,7 +62,20 @@ export class Input {
   bindTouch() {
     const joyEl = document.getElementById('joy');
     const knob = document.getElementById('joy-knob');
-    const R = 55;
+    // Touch HUD scale (--ui in style.css). Landscape phones, especially in-app
+    // browsers with their own toolbars, can be under 300 CSS px tall; the
+    // controls sized for ~440 px then covered most of the view.
+    let ui = 1;
+    const fit = () => {
+      const h = window.visualViewport?.height ?? innerHeight;
+      const w = window.visualViewport?.width ?? innerWidth;
+      ui = Math.max(0.55, Math.min(1, h / 440, w / 860));
+      document.documentElement.style.setProperty('--ui', ui.toFixed(3));
+    };
+    fit();
+    addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
+    let R = 55;
     const onStart = (e) => {
       if (!this.enabled) return;
       for (const t of e.changedTouches) {
@@ -72,9 +85,10 @@ export class Input {
           this.joy.id = t.identifier;
           this.joy.ox = t.clientX;
           this.joy.oy = t.clientY;
+          R = 55 * ui;
           joyEl.style.display = 'block';
-          joyEl.style.left = `${t.clientX - 70}px`;
-          joyEl.style.top = `${t.clientY - 70}px`;
+          joyEl.style.left = `${t.clientX - 70 * ui}px`;
+          joyEl.style.top = `${t.clientY - 70 * ui}px`;
           knob.style.transform = 'translate(0px,0px)';
         } else if (this.lookTouch === null) {
           this.lookTouch = { id: t.identifier, x: t.clientX, y: t.clientY, t0: performance.now(), moved: 0 };
