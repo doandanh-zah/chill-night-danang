@@ -619,6 +619,12 @@ export class Game {
       if (p) p.bikeYaw = yaw;
     }
     if (s.m) {
+      // She re-formed elsewhere (director warp): jump there instead of gliding through walls.
+      if (s.m.w !== undefined && s.m.w !== this.mon.w) {
+        this.mon.w = s.m.w;
+        this.mon.x = s.m.x;
+        this.mon.z = s.m.z;
+      }
       if (this.mon.s === 'dormant') {
         this.mon.x = s.m.x;
         this.mon.z = s.m.z;
@@ -901,6 +907,14 @@ export class Game {
     if (this.quest.stage === 'dawn' && !this.power) {
       this.power = true;
       this.world.setPower(true);
+    }
+    // The peripheral white figure (A's local apparition) gets a sting the moment
+    // it appears, positioned where it stands; fear jumps so the heartbeat answers.
+    const ap = this.world.apparitions;
+    if (ap?.active && ap.active !== this.seenApparition) {
+      this.seenApparition = ap.active;
+      const p = ap.root.position;
+      if (this.audio.event?.('apparition', { pos: [p.x, p.y + 1.5, p.z], ref: 10, maxDistance: 90 })) this.fear = Math.max(this.fear, 0.45);
     }
     this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer } : null);
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;

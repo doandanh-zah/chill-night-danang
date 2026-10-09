@@ -1,4 +1,4 @@
-import { MONSTER, GRACE_SECONDS } from './config.js';
+import { MONSTER, GRACE_SECONDS, DIRECTOR } from './config.js';
 import { LIGHT_OFF } from './level.js';
 
 // Host-only simulation of the entity. Pure logic: reads player snapshots and noise
@@ -32,6 +32,11 @@ export class MonsterAI {
     this.stuckT = 0;
     this.lastPos = { x: 0, z: 0 };
     this.huntT = 0;
+    // Director state: time since last contact, warp counter for client snapping,
+    // and the last positions seen so she can re-form ahead of a moving survivor.
+    this.contactT = 0;
+    this.warps = 0;
+    this.seenPos = new Map();
   }
 
   emit(e) {
@@ -169,6 +174,7 @@ export class MonsterAI {
       }
     }
 
+    this.direct(dt, live, ctx);
     let speed = this.ctxSpeed(ctx);
     // A cyclist is not out of reach: she glides faster after riders (bike.js tuning).
     if (this.state === 'chase' && players.find((p) => p.id === this.targetId)?.riding) speed = Math.max(speed, MONSTER.chaseBike);
@@ -275,6 +281,71 @@ export class MonsterAI {
     }
 
     this.move(dt, this.state === 'feed' ? 0 : speed);
+  }
+
+  // A ghost is not bound to walking between encounters. When nobody has been
+  // near her for a while she re-forms out of everyone's sight 28–50 m from a
+  // survivor, preferably ahead of where they are heading, and comes looking.
+  direct(dt, live, ctx) {
+    // Heading over ~0.6 s windows; remote positions only change at the net rate.
+    for (const p of live) {
+      const last = this.seenPos.get(p.id);
+      if (!last) this.seenPos.set(p.id, { x: p.x, z: p.z, t: this.time, vx: 0, vz: 0 });
+      else if (this.time - last.t > 0.6) {
+        const k = 1 / (this.time - last.t);
+        this.seenPos.set(p.id, { x: p.x, z: p.z, t: this.time, vx: (p.x - last.x) * k, vz: (p.z - last.z) * k });
+      }
+    }
+    if (!live.length || ['chase', 'grab', 'feed'].includes(this.state)) {
+      this.contactT = 0;
+      return;
+    }
+    const near = live.some((p) => Math.hypot(p.x - this.x, p.z - this.z) < DIRECTOR.contactRange);
+    this.contactT = near ? 0 : this.contactT + dt;
+    const gap = ctx.power ? DIRECTOR.huntGap : DIRECTOR.gap[Math.max(0, Math.min(6, ctx.fuses | 0))];
+    if (this.contactT < gap) return;
+    this.contactT = 0;
+    const visible = live.filter((p) => p.hidden === null);
+    const target = this.rng.pick(visible.length ? visible : live);
+    const seen = this.seenPos.get(target.id);
+    const v = { x: seen?.vx ?? 0, z: seen?.vz ?? 0 };
+    const speed = Math.hypot(v.x, v.z);
+    const L = this.L;
+    let best = null,
+      bestScore = -Infinity;
+    for (let i = 0; i < 40; i++) {
+      const a = this.rng() * Math.PI * 2,
+        d = DIRECTOR.near + this.rng() * (DIRECTOR.far - DIRECTOR.near);
+      const x = target.x + Math.sin(a) * d,
+        z = target.z + Math.cos(a) * d,
+        c = L.cellAt(x, z);
+      if (!L.isOpen(c) || !L.neighbours(c).length) continue;
+      if (live.some((p) => Math.hypot(p.x - x, p.z - z) < DIRECTOR.near - 2)) continue;
+      const [cx, cz] = L.center(c);
+      const ahead = speed > 0.5 ? ((cx - target.x) * v.x + (cz - target.z) * v.z) / (d * speed) : 0;
+      // Out of everyone's sight is best, ahead of a moving survivor better still.
+      // In open plazas without cover: behind their direction of travel, in the dark.
+      const seen = live.some((p) => L.los(p.x, p.z, cx, cz));
+      const dark = L.light[c] === LIGHT_OFF;
+      const score = seen ? (ahead < -0.5 ? -1 : -2) + (dark ? 0.6 : 0) + this.rng() * 0.3 : 2 + ahead + this.rng() * 0.3;
+      if (score > bestScore) {
+        bestScore = score;
+        best = { x: cx, z: cz };
+      }
+    }
+    if (!best) {
+      // Try again soon rather than waiting a whole gap.
+      this.contactT = gap - 3;
+      return;
+    }
+    this.x = best.x;
+    this.z = best.z;
+    this.yaw = Math.atan2(target.x - best.x, target.z - best.z);
+    this.warps++;
+    this.setState('investigate');
+    this.goal = { x: target.x + this.rng.range(-3, 3), z: target.z + this.rng.range(-3, 3) };
+    this.noise = { x: this.goal.x, z: this.goal.z, s: 1 };
+    this.emit({ type: 'sfx', name: 'growl', rate: 0.7 });
   }
 
   kill(id, spot) {
@@ -436,6 +507,6 @@ export class MonsterAI {
   }
 
   snapshot() {
-    return { x: +this.x.toFixed(2), z: +this.z.toFixed(2), yaw: +this.yaw.toFixed(2), s: this.state, a: this.anim, v: +this.speed.toFixed(2), t: this.targetId };
+    return { x: +this.x.toFixed(2), z: +this.z.toFixed(2), yaw: +this.yaw.toFixed(2), s: this.state, a: this.anim, v: +this.speed.toFixed(2), t: this.targetId, w: this.warps };
   }
 }

@@ -197,7 +197,7 @@ export class AudioEngine {
     this.eventTimes.set(kind, t);
     if (kind === 'ritual') this.ritual(opts);
     else if (kind === 'jumpscare') this.jumpscare(opts);
-    else if (kind === 'apparition') this.play('moan4', { ...opts, vol: 0.13, rate: 0.7, lowpass: 1100, reverb: 0.35, duration: 2.3, attack: 0.4, release: 0.7 });
+    else if (kind === 'apparition') this.apparition(opts);
     else if (kind === 'escape') this.play('latch', { ...opts, vol: 0.25, rate: 0.8, lowpass: 2400, duration: 1.1, reverb: 0.18 });
     else if (kind === 'failure') this.play('moan2', { ...opts, vol: 0.24, rate: 0.75, lowpass: 1200, duration: 2.4, attack: 0.25, reverb: 0.3 });
     else this.play('creak2', { ...opts, vol: 0.15, rate: 0.82, lowpass: 1400, duration: 1.3 });
@@ -210,6 +210,18 @@ export class AudioEngine {
     this.play('click', { ...opts, vol: 0.17, rate: 0.7, lowpass: 2200, duration: 0.6 });
     this.play('creak2', { ...opts, vol: 0.19, rate: 0.62, lowpass: 1500, delay: 0.16, duration: 1.6, attack: 0.1, reverb: 0.2 });
     this.play('moan3', { ...opts, vol: 0.22, rate: 0.72, lowpass: 1700, delay: 0.85, duration: 3.1, attack: 0.5, release: 1, reverb: 0.45 });
+  }
+
+  // The white figure at the edge of vision: a close breath right at your ear,
+  // a slowed wail and a scraping screech from where she stands, under a low
+  // body thump. Existing recordings only; quieter than the jumpscare.
+  apparition(opts = {}) {
+    const at = { pos: opts.pos, ref: opts.ref ?? 10, maxDistance: opts.maxDistance ?? 90 };
+    this.play('moan1', { vol: 0.42, rate: 1.55, lowpass: 3200, duration: 0.42, attack: 0.03, release: 0.2 });
+    this.play('metalhit', { vol: 0.5, rate: 0.38, lowpass: 320, delay: 0.04, duration: 1.1, release: 0.6 });
+    this.play('squeal', { ...at, vol: 0.34, rate: 0.46, lowpass: 2600, delay: 0.06, duration: 1.5, attack: 0.08, release: 0.7, reverb: 0.45 });
+    this.play('fscream3', { ...at, vol: 0.38, rate: 0.52, lowpass: 2000, delay: 0.22, duration: 2.2, attack: 0.25, release: 1.1, reverb: 0.6 });
+    this.play('creak1', { ...at, vol: 0.22, rate: 0.5, lowpass: 1500, delay: 1.0, duration: 1.4, attack: 0.2, reverb: 0.4 });
   }
 
   jumpscare(opts = {}) {

@@ -135,3 +135,25 @@ Chưa chạy test browser trên bản merge (đó là bước tích hợp của 
   (đồ chỉ rơi khi chết/rời). Ai cũng lấy được xe đã mở khóa, không “giữ chỗ” cho người trả tiền.
 - **Truyện:** một kết thúc; journal tĩnh; nguồn lời đồn đô thị Đà Nẵng còn mỏng (xem STORY_SOURCES mục 2).
 - Hold-action được host kiểm vị trí khi hoàn tất, không kiểm thời gian giữ (client sửa đổi có thể giữ ngắn hơn).
+
+## 5. Cập nhật sau playtest của chủ dự án (09/10/2026)
+
+Phản hồi: quá dễ, gặp ma quá ít, bóng trắng cần tiếng đáng sợ hơn.
+
+- **Đạo diễn chạm trán** (`src/monsterAI.js` `direct()`, hằng `DIRECTOR` trong `src/config.js`):
+  không ai trong 32 m quanh ma và ma không đuổi ⇒ sau `gap[threat]` giây (48 → 16; săn: 12)
+  ma hiện lại cách một người chơi 28–50 m, ưu tiên khuất tầm nhìn và phía trước hướng đi,
+  chỗ trống thì sau lưng/chỗ tối, rồi lần tới vị trí đó. Snapshot thêm `m.w` (số lần hiện
+  lại) để client nhảy thẳng tới chỗ mới thay vì lướt xuyên nhà.
+- **Khó hơn:** grace 45 → 30 s; wander 1,5 → 1,8, investigate 2,6 → 3,0, chase 4,3 → 4,5
+  (+0,15/threat), hunt 5,3 → 5,5 m/s; tầm nhìn 16 → 18 m; bám dấu 2,0 → 2,6 s; thính hơn theo threat.
+- **Tiếng bóng trắng:** `Game` phát `audio.event('apparition', {pos})` khi apparition của A
+  hiện (trước đây không ai gọi nên bóng im lặng); `audio.event('apparition')` trong
+  `src/audio.js` (file A) đổi thành `apparition()` nhiều lớp từ bản ghi sẵn có: hơi thở sát tai,
+  tiếng thịch trầm, tiếng rú chậm và tiếng rít tại chỗ bóng đứng. Sửa file A theo yêu cầu trực
+  tiếp của chủ dự án; A có thể thay bộ âm khác qua cùng tên event.
+- Kiểm tra: `verify-quest-logic` (ma hiện lại 48 s/20 s/34 s khi đứng yên giữa công viên, đúng
+  tầm, khuất hoặc sau lưng), `tools/verify-gameplay-ghost.mjs` (host + client: ma hiện cách
+  41 m, client lệch 0,26 m; bóng trắng phát tiếng tại vị trí nó), cộng `verify-map`,
+  `verify-multiplayer`, `verify-browser`, `verify-gameplay-solo` pass. **Chưa nghe bằng tai**
+  và chưa playtest lại độ khó; số liệu là điểm xuất phát để chỉnh tiếp.

@@ -74,6 +74,10 @@ White áo dài, long black hair hanging over her face, floating rather than walk
 | grab | Saw a player hide, or heard them breathing inside a hiding spot |
 | feed | Just caught someone |
 
+Encounter director (host): if nobody has been within 32 m of her and she is not chasing, she re-forms 28–50 m from a random survivor after 48 s at the start, shrinking to 16 s in the last stages and 12 s during the final hunt. She prefers a spot out of everyone's sight and ahead of where they are heading; in open ground, behind them in the dark. Then she investigates their position with a moan. Clients snap to the new spot. Riding away no longer leaves her a kilometre behind.
+
+The white figure at the edge of vision (local apparition) plays a sting when it appears: a close breath, a low thump, and a slowed wail and screech from where it stands. The heartbeat answers.
+
 Senses: vision (further with your flashlight on, shorter when crouching or in a dark cell; the river does not block sight) and hearing (sprinting, walking, lighting incense, hiding spot doors, voice chat loudness, breathing while hidden). She drifts through furniture but not buildings or water.
 
 ## Hiding

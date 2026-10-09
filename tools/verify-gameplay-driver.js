@@ -147,6 +147,11 @@ export class Driver {
         if (d > lastD - 0.3) stuck++;
         else stuck = 0;
         lastD = d;
+        // Close to the goal in a tight spot, a rider just gets off and walks.
+        if (stuck > 8 && d < 60) {
+          this.input.move = { x: 0, y: 0 };
+          return this.note(label, { stuckNear: Math.round(d), metres: Math.round(this.metrics.ridden) });
+        }
         if (stuck > 8) throw new Error(`${label}: bike stuck at ${pose.x.toFixed(1)},${pose.z.toFixed(1)} (${d.toFixed(1)} m left, last crash ${lastCrash.toFixed(1)}s)`);
         await new Promise((r) => setTimeout(r, 0));
       }

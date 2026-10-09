@@ -9,7 +9,7 @@ import { SITE_SIZE, BIKE_SLOTS } from '../src/quest-sites.js';
 import { navigationClear } from '../src/object-placement.js';
 import { BIKE, stepBike, dismountSpot, parkedColliders } from '../src/bike.js';
 import { MonsterAI } from '../src/monsterAI.js';
-import { MONSTER, PLAYER } from '../src/config.js';
+import { MONSTER, PLAYER, DIRECTOR } from '../src/config.js';
 import { mulberry32 } from '../src/rng.js';
 
 const report = { version: GAMEPLAY_VERSION, seeds: {}, reducer: {}, bike: {}, ghost: {} };
@@ -180,6 +180,51 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
   assert(cyclist > walker * 1.25, `She closes on cyclists faster (${cyclist.toFixed(2)} vs ${walker.toFixed(2)} m/s)`);
   assert(MONSTER.chaseBike < BIKE.sprint && MONSTER.chaseBike > BIKE.cruise - 0.3, 'Bike only escapes by pedalling hard');
   report.ghost = { walkerChase: +walker.toFixed(2), cyclistChase: +cyclist.toFixed(2), bikeCruise: BIKE.cruise, bikeSprint: BIKE.sprint };
+}
+
+// ---------- encounter director: she re-forms near survivors who outrun her ----------
+{
+  const L = generateLevel(42);
+  const firstWarp = (threat, still = false) => {
+    const ai = new MonsterAI(L, mulberry32(9 + threat));
+    // Start her in the far east; the survivor rides west along the river at bike speed.
+    const [sx, sz] = L.center(L.cellAt(L.quest.ferry.x, L.quest.ferry.z));
+    ai.x = sx;
+    ai.z = sz;
+    ai.setState('wander');
+    const [px0, pz0] = L.center(L.spawnCell);
+    const p = { id: 'p', x: px0, z: pz0, alive: true, escaped: false, hidden: null, crouch: false, flash: true, riding: true };
+    for (let t = 0; t < 90; t += 0.05) {
+      // Survivor moves north-west through open cells (a crude ride), so heading exists.
+      const nx = p.x - 2.5 * 0.05,
+        nz = p.z - 2.5 * 0.05;
+      if (!still && L.isOpen(L.cellAt(nx, nz))) {
+        p.x = nx;
+        p.z = nz;
+      }
+      ai.update(0.05, [p], { fuses: threat, power: false, playerCount: 1, elapsed: 100 });
+      if (ai.warps) {
+        const d = Math.hypot(ai.x - p.x, ai.z - p.z);
+        const behind = (ai.x - p.x) * -1 + (ai.z - p.z) * -1 < 0; // heading is (-1, -1)
+        return { t: +t.toFixed(1), d: +d.toFixed(1), hidden: !L.los(p.x, p.z, ai.x, ai.z), behind, state: ai.state, open: L.isOpen(L.cellAt(ai.x, ai.z)) };
+      }
+    }
+    return null;
+  };
+  const calm = firstWarp(0),
+    late = firstWarp(5),
+    idle = firstWarp(2, true);
+  // Standing still in the open spawn park (no cover, no heading) must still bring her.
+  assert(idle && idle.open && idle.d >= DIRECTOR.near - 4 && idle.d <= DIRECTOR.far + 4, 'Re-forms near a survivor standing in the open');
+  for (const w of [calm, late]) {
+    assert(w, 'A distant ghost re-forms near the survivor');
+    assert(w.d >= DIRECTOR.near - 4 && w.d <= DIRECTOR.far + 4, `Re-forms at encounter range (${w.d} m)`);
+    assert(w.open, 'Re-forms on open ground');
+    assert(w.hidden || w.behind, 'Re-forms out of sight, or behind a survivor in open ground');
+    assert.equal(w.state, 'investigate', 'Then comes looking');
+  }
+  assert(late.t < calm.t, `Later stages bring her back sooner (${late.t}s vs ${calm.t}s)`);
+  report.director = { calm, late, idle, gaps: DIRECTOR.gap, huntGap: DIRECTOR.huntGap };
 }
 
 // ---------- bike physics on real streets, a wall and the bridge ----------

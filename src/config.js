@@ -10,7 +10,7 @@ export const MAX_PLAYERS = 4;
 // Story/quest/inventory/vehicle network schema. Peers must match exactly, in
 // addition to MAP_VERSION (net.js gates hello/lobby/start on it).
 export const GAMEPLAY_VERSION = 'gameplay-1';
-export const GRACE_SECONDS = 45;
+export const GRACE_SECONDS = 30;
 export const NET_HZ = 15;
 
 export const PLAYER = {
@@ -30,22 +30,33 @@ export const PLAYER = {
 export const MONSTER = {
   radius: 0.38,
   height: 1.78,
-  wander: 1.5,
-  search: 1.9,
-  investigate: 2.6,
-  chase: 4.3,
+  wander: 1.8,
+  search: 2.1,
+  investigate: 3.0,
+  chase: 4.5,
   chaseBike: 6.3, // when the target rides a bike; bike cruise is 6.4, hard pedalling 8.2
-  chasePerFuse: 0.13,
+  chasePerFuse: 0.15,
   chasePerPlayer: 0.12,
-  huntChase: 5.3,
+  huntChase: 5.5,
   huntInvestigate: 3.4,
   fov: (150 * Math.PI) / 180,
-  vision: 16,
+  vision: 18,
   visionFlashBonus: 10,
-  trackSeconds: 2.0,
+  trackSeconds: 2.6,
   searchSeconds: 12,
   killRange: 1.15,
-  hearingPerFuse: 0.1,
+  hearingPerFuse: 0.12,
+};
+
+// Encounter director: seconds without contact (chase, or a survivor within
+// contactRange) before she re-forms out of sight near someone, by threat 0..6,
+// then while hunting. Distances are metres from the chosen survivor.
+export const DIRECTOR = {
+  contactRange: 32,
+  gap: [48, 40, 34, 28, 24, 20, 16],
+  huntGap: 12,
+  near: 28,
+  far: 50,
 };
 
 export const NOISE = {
