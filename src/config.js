@@ -9,7 +9,7 @@ export const MAP = {
 export const MAX_PLAYERS = 4;
 // Story/quest/inventory/vehicle network schema. Peers must match exactly, in
 // addition to MAP_VERSION (net.js gates hello/lobby/start on it).
-export const GAMEPLAY_VERSION = 'gameplay-1';
+export const GAMEPLAY_VERSION = 'gameplay-3-interiors';
 export const GRACE_SECONDS = 30;
 export const NET_HZ = 15;
 

@@ -754,3 +754,9 @@ select:focus {
 @media (pointer: coarse) and (max-height: 340px) {
   #nav-status { display: none; }
 }
+
+/* Evidence ordering is reachable with keyboard and touch inside the journal. */
+.quest-puzzle { border:1px solid #9b8458; padding:12px; margin:12px 0; }
+.quest-puzzle > div { display:flex; flex-wrap:wrap; gap:8px; }
+.quest-puzzle button { min-height:44px; padding:8px 12px; white-space:normal; }
+.quest-puzzle button:focus-visible { outline:2px solid #e6c781; outline-offset:3px; }

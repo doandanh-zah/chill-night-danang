@@ -1,4 +1,70 @@
-# Bàn giao nửa B — truyện, nhiệm vụ, tiền/vật phẩm, xe đạp, co-op, UI
+# B — Nội thất và chuỗi nhiệm vụ dài hơn (09/10/2026)
+
+Branch: **`codex/interiors-quests`**, base **`origin/main@3a77510`** lúc bắt đầu.
+Worktree riêng: `../backrooms-game-interiors`.
+PR: xem phần kết quả giao cuối tài liệu. Commit không có tên/co-author AI.
+
+## Đã làm trong đợt này
+
+- [Quest graph mới](QUEST_GRAPH.md), story bible cập nhật trước code.
+- Seeded 2–4 footprint OSM thật, luân phiên bờ Đông/Tây; một tầng, ba phòng,
+  cửa khóa/cửa phòng, collision chính xác, tủ trốn, góc tối. `src/interiors.js`
+  xuất dữ liệu qua `level.interiors` để C chừa đúng mặt tiền và đường tới cửa.
+- Sổ và chìa ở bến thay đèn. Đủ chứng cứ mỗi nhà mới mở chìa nhà sau; bàn nhà
+  cuối ghép sự kiện theo thư; ghép sai rung chuông để ma nghe. Đèn chỉ nhận sau
+  khi ghép đúng. Giữ dây chuông đồng thời do host xác nhận trước khi về am.
+- Dẫn đường, journal VI/EN, UI ghép thứ tự bằng chuột/touch/Enter+Tab; nhật ký
+  giải phóng pointer lock mà không mở menu pause. Đóng bằng J/Escape hoặc nút.
+- Schema `gameplay-3-interiors`; snapshot khôi phục cửa, key, budget, chứng cứ và
+  tiến độ. Tri thức chung không mất; chìa/kẹp/đèn có carrier và rơi khi chết/rời. Người đứng sẵn ở nhà kế không thể dùng chìa từ xa.
+- F contract đã nhận: `difficultyFactor(n)=1+0.08*(clamp(floor(n),1,8)-1)`.
+  QuestState dùng export của F khi tích hợp và có fallback cùng công thức trên
+  main hiện tại. Budget đóng băng theo roster; quorum tối đa 4 dây và giảm theo
+  người còn sống để không softlock. Config của PR này chỉ đổi version.
+- Không đưa WIP config/net/voice/main/monsterAI của F vào commit. Không sửa hằng
+  đèn pin của D hay file render/facade của C. Khi checkout chung bị chuyển sang
+  branch F, phần B đã được chuyển sang worktree riêng và gỡ đúng patch B khỏi
+  checkout chung, giữ nguyên WIP F.
+
+## Kiểm chứng mới
+
+Các bài dưới đây đều pass trên mã cuối, Chromium 1234 / Playwright,
+server riêng cổng 5193. Báo cáo và ảnh ở `raw/verification/B-*` (gitignored).
+
+| Kiểm tra | Kết quả |
+|---|---|
+| `npx vite build` | Pass, không warning; JS 1.120 kB / gzip 317,5 kB |
+| `node tools/verify-quest-logic.mjs` | Pass 5 seeds: placement deterministic, cửa/phòng reachable, host/client replay, key carrier/drop/recover, budget, cord lease/reset/quorum, xe và director |
+| `node tools/verify-gameplay-solo.mjs` | Pass seed 42, 3 nhà: 5.414 m đạp + 306 m đi bộ; 1.069,2 s simulation (~17,8 phút), dawn/escape/power, 0 teleport/error; 1 crash, 4 lần lùi xe bằng input thật |
+| `node tools/verify-gameplay-coop.mjs` | Pass 3 PeerJS contexts: 3 nhà × 4 mảnh, người không mang chìa bị từ chối, đồng bộ cửa, 3 người/3 dây đồng thời, buông tay reset; repair snapshot, chết/rời rơi đồ, gate schema cũ; 0 console error |
+| `node tools/verify-gameplay-ghost.mjs` | Pass host warp và client đồng bộ (sai lệch 0,1 m tại mẫu đo), apparition gọi audio/shown/fear; 0 console error |
+
+Solo đi qua collision thật và hoàn thành journal puzzle bằng Enter/Tab. Touch
+844×390 giữ E, đạp 8,1 m, phanh 0 km/h và mở journal pass. Ghost bị đóng băng
+trong route test; không teleport trong solo. Co-op có teleport setup được liệt kê
+trong report, không dùng nó để khẳng định thời lượng chạy thực tế. Ghost suite
+riêng kiểm AI/đồng bộ/apparition, không phải một ván đầy đủ có ma hoạt động.
+
+## Chưa xác nhận / tích hợp cần giữ rõ
+
+- Mục tiêu 15–25 phút cần playtest có ma thật với 1/2/4 người. Route 3 nhà đóng
+  băng ma đo 17,8 phút; seed 2 nhà trước đó gần 14 phút. Chưa có thống kê
+  playtest người thật hoặc cam kết mọi seed nằm trong khoảng này. Không dùng delay giả để khóa thời lượng.
+- F mở lobby 8 người trong PR riêng; B standalone vẫn theo giới hạn 4 của base.
+  Sau merge F giữ version `gameplay-3-interiors`; xem QUEST_GRAPH.md để ghép
+  factor và budget. LocalPlayer spawn 5–8 thuộc phần tích hợp của E/F, không sửa
+  player.js ngoài sở hữu của B ở PR này.
+- C cần bỏ dựng facade cho các OSM ID trong `level.interiors`; lớp tương thích
+  hiện lọc triangles ở city chunks để cửa không bị facade cũ che. Cần kiểm lại
+  sau khi C thêm ban công/chậu cây/collider. Các phòng/cửa là hư cấu, chỉ footprint
+  thật; chưa có tầng lầu.
+- Chưa điện thoại thật, hai máy/mạng khác nhau, voice hay FPS GPU. Kiểm tra
+  browser/headless trên máy đang đồng thời chạy test F 8 contexts rất nặng;
+  timeout tải trang tăng tới 120 s, các assertion gameplay giữ nguyên.
+
+---
+
+# Bàn giao cũ — đã được thay bằng graph ở trên
 
 Ngày 09/10/2026. Branch **`codex/danang-gameplay-story`** (worktree riêng
 `../backrooms-game-B`), tách từ mốc chung `296f569`. Không sửa file của A, không

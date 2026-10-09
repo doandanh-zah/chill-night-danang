@@ -13,7 +13,7 @@ export class Driver {
     this.g = g;
     this.dt = dt;
     this.log = [];
-    this.metrics = { walked: 0, ridden: 0, rideSeconds: 0, crashes: 0, bumps: 0, steps: 0, teleports: [] };
+    this.metrics = { walked: 0, ridden: 0, rideSeconds: 0, crashes: 0, bumps: 0, steps: 0, teleports: [], recoveries: 0 };
     this.input = { move: { x: 0, y: 0 }, sprint: false, interactHeld: false, holdBreath: false, takeLook: () => [0, 0], resetTouchState() {} };
     this.realInput = g.input;
     this.realUpdate = g.update;
@@ -152,7 +152,24 @@ export class Driver {
           this.input.move = { x: 0, y: 0 };
           return this.note(label, { stuckNear: Math.round(d), metres: Math.round(this.metrics.ridden) });
         }
-        if (stuck > 8) throw new Error(`${label}: bike stuck at ${pose.x.toFixed(1)},${pose.z.toFixed(1)} (${d.toFixed(1)} m left, last crash ${lastCrash.toFixed(1)}s)`);
+        if (stuck > 5 && this.metrics.recoveries < 10) {
+          this.note(`${label}-reverse`, { x: +pose.x.toFixed(1), z: +pose.z.toFixed(1) });
+          this.metrics.recoveries++;
+          this.input.sprint = false;
+          // Back out using the same brake/reverse control a player has, then
+          // swing the frame before following the street again. No pose writes.
+          for (let k = 0; k < 90; k++) {
+            this.input.move = { x: 0, y: 1 };
+            this.step();
+          }
+          for (let k = 0; k < 45; k++) {
+            this.input.move = { x: this.metrics.recoveries % 2 ? 1 : -1, y: 1 };
+            this.step();
+          }
+          stuck = 0;
+          lastD = Infinity;
+        } else if (stuck > 8)
+          throw new Error(`${label}: bike stuck at ${pose.x.toFixed(1)},${pose.z.toFixed(1)} (${d.toFixed(1)} m left, last crash ${lastCrash.toFixed(1)}s)`);
         await new Promise((r) => setTimeout(r, 0));
       }
     }
@@ -173,7 +190,15 @@ export class Driver {
     if (p) this.face(p);
     const it = g.interactTarget;
     if (!it || it.kind !== kind) throw new Error(`${label}: expected prompt ${kind}, got ${JSON.stringify(it)} at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)}`);
-    const need = { bag: HOLD.bag, search: HOLD.search, call: HOLD.call, release: HOLD.release }[kind];
+    const need = {
+      unlock: HOLD.unlock,
+      roomSearch: HOLD.roomSearch,
+      cord: HOLD.cord + 0.5,
+      bag: HOLD.bag,
+      search: HOLD.search,
+      call: HOLD.call,
+      release: HOLD.release,
+    }[kind];
     // A real key press is held down on the same frame its edge arrives.
     this.input.interactHeld = true;
     this.step({ interact: true });
@@ -251,7 +276,8 @@ export async function playFullRound(g, shoot = async () => {}) {
     await shoot('ferry');
     // Park on the promenade a few metres inland of the shelter, clear of the
     // containers, so the parked bike does not take over their prompts.
-    const park = [6, 8, 10, 4].map((k) => ({ x: s.ferry.x + s.ferry.nx * k, z: s.ferry.z + s.ferry.nz * k })).find((p) => L.isOpen(L.cellAt(p.x, p.z))) || s.ferry;
+    const park =
+      [6, 8, 10, 4].map((k) => ({ x: s.ferry.x + s.ferry.nx * k, z: s.ferry.z + s.ferry.nz * k })).find((p) => L.isOpen(L.cellAt(p.x, p.z))) || s.ferry;
     await D.rideTo(park, 2.5, 'ride-park');
     await D.use(null, 'dismount', 'dismount-ferry');
     for (let k = 0; k < 10 && g.riding; k++) D.step();
@@ -263,7 +289,41 @@ export async function playFullRound(g, shoot = async () => {}) {
       await D.walkTo(c, 1.9, `walk-${c.shape}`);
       await D.use(c, 'search', `search-${c.shape}`);
     }
-    expect(q.stage === 'shrine' && q.holderOf('lantern') === g.myId && q.wallet === 30000, 'Ledger + lantern found, cash added');
+    expect(q.stage === 'interiors' && q.key && q.wallet === 30000, 'Ledger + key found, cash added');
+    // Mandatory chain, with physical doorway/room traversal (no teleport).
+    for (const h of L.interiors) {
+      if (!g.riding) {
+        await D.walkTo(bike, 1.6, 'walk-house-bike');
+        await D.use(bike, 'mount');
+      }
+      await D.rideTo(h.door.outside, 8, `ride-house-${h.id}`, 500);
+      await D.use(null, 'dismount');
+      await D.walkTo(h.door.outside, 1.3, `walk-door-${h.id}`);
+      await D.use(h.door.outside, 'unlock');
+      await D.walkTo(h.door.inside, 0.6, `enter-house-${h.id}`);
+      for (const slot of q.requiredSearches()) {
+        const p = h.searches[slot];
+        await D.walkTo(p, 1.0, `room-${h.id}-${slot}`);
+        await D.use(p, 'roomSearch');
+      }
+      await shoot(`interior-${h.id}`);
+      if (q.stage === 'interiors') {
+        await D.walkTo(h.door.inside, 0.6, 'exit-house-inside');
+        await D.walkTo(h.door.outside, 0.6, 'exit-house');
+      }
+    }
+    expect(q.stage === 'assemble', 'All houses are mandatory');
+    const last = L.interiors.at(-1);
+    await D.walkTo(last.desk, 1, 'evidence-desk');
+    await D.use(last.desk, 'assemble');
+    await shoot('puzzle');
+    if (q.stage === 'assemble') for (const key of ['bell', 'depart', 'sink']) document.querySelector(`[data-choice="${key}"]`).click();
+    expect(q.stage === 'vigil', 'Journal ordering puzzle yields lantern');
+    await D.walkTo(last.pads[0], 0.4, 'bell-cord');
+    await D.use(last.pads[0], 'cord');
+    expect(q.stage === 'shrine', 'Host verified uninterrupted solo hold');
+    await D.walkTo(last.door.inside, 0.6, 'exit-last-inside');
+    await D.walkTo(last.door.outside, 0.6, 'exit-last');
     await shoot('search');
     // 6. Back on the bike and over to the mother's shrine on the west bank.
     await D.walkTo(bike, 1.6, 'walk-bike');
@@ -289,7 +349,14 @@ export async function playFullRound(g, shoot = async () => {}) {
     expect(q.stage === 'dawn', 'Lantern released');
     await D.idle(3);
     expect(g.local.escaped && g.over, 'Survivor goes home and the round ends in a win');
-    return { log: D.log, metrics: { ...D.metrics, walked: Math.round(D.metrics.walked), ridden: Math.round(D.metrics.ridden), rideSeconds: Math.round(D.metrics.rideSeconds) }, releaseRouteMetres: releaseDistance, ghostFrozen: true };
+    return {
+      seed: g.seed,
+      houses: L.interiors.map((h) => h.osmId),
+      log: D.log,
+      metrics: { ...D.metrics, walked: Math.round(D.metrics.walked), ridden: Math.round(D.metrics.ridden), rideSeconds: Math.round(D.metrics.rideSeconds) },
+      releaseRouteMetres: releaseDistance,
+      ghostFrozen: true,
+    };
   } finally {
     D.restore();
   }

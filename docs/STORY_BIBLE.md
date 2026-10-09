@@ -1,6 +1,6 @@
 # Story bible & quest graph — “Chuyến đò cuối”
 
-Phiên bản truyện: **gameplay-1** (08/10/2026). Toàn bộ nhân vật, sự kiện, bến đò và
+Phiên bản truyện: **gameplay-3-interiors** (09/10/2026). Toàn bộ nhân vật, sự kiện, bến đò và
 am thờ dưới đây là **hư cấu của game**. Nguồn cảm hứng và mức độ xác thực của từng
 chất liệu nằm trong [STORY_SOURCES.md](STORY_SOURCES.md) (mã S1–S14).
 
@@ -37,48 +37,57 @@ họ phải đưa người chủ chiếc túi — một cô gái chưa bao giờ
    xe; mỗi tờ phát tiếng xào xạc mà cô nghe được. Đây là kiêng kỵ được kể lại,
    không phải phép thuật được game khẳng định.
 
-## 4. Ba hồi và quest graph
+## 4. Quest graph mới — duyệt trước triển khai (09/10/2026)
 
-```
-            ┌────────── HỒI 1: LẠC ──────────┐
- [arrive] ──(mở túi vải)──▶ [bike] ─(một người tới bến đò cũ)─▶
-                             │  ├ nhặt tiền rơi quanh máy bán nước (tùy chọn)
-                             │  ├ lắc máy bán nước: +tiền, +lon nước, ồn (tùy chọn)
-                             │  └ bỏ 10.000 đ vào hộp tiền, lấy xe đạp (tùy chọn)
-            ┌────────── HỒI 2: TÌM ──────────┐
- [search] ── lục 3 chỗ: thùng gỗ · thuyền thúng úp · tủ người giữ bến
-             cần ĐỦ: sổ khách đò (tri thức chung) + đèn hoa đăng (vật mang theo)
-             chỗ thứ ba có tiền (seeded) ──▶
- [shrine] ── quay về bờ Tây, tìm am của má Thu;
-             người giữ kẹp tóc đặt kẹp lên am ──▶
-            ┌────────── HỒI 3: VỀ ──────────┐
- [call]  ── người cầm đèn hoa đăng giữ E 4 s: thắp nhang, châm đèn, gọi tên Thu
-             → nhang cháy, Thu nghe tên mình và SĂN cả nhóm ──▶
- [release] ─ mang đèn đang cháy ra mép nước bờ Tây, giữ E 2 s thả đèn ──▶
- [dawn]  ── Thu theo ánh đèn trôi về; có điện lại, Cầu Rồng sáng và phun lửa;
-             mọi người còn sống được về nhà (thắng). Ai đã bị bắt thì ở lại.
+```text
+arrive → bike → search (bến: sổ + chìa khóa đồng + tiền)
+ → interiors [2–4 nhà seeded, OSM ID/footprint giữ nguyên]
+   nhà 1 bờ Đông: phòng trước → kho tối → phòng ngủ: mảnh sổ + chìa nhà kế
+   nhà 2 bờ Tây: phòng trước → kho tối → phòng ngủ: thư má + chìa nhà kế
+   nhà 3–4 nếu seed chọn: đổi bờ, lần theo danh sách hành khách còn thiếu
+   mỗi nhà: mở khóa cửa → lục đủ chứng cứ ở các phòng → chìa kế mở
+ → assemble (bàn trong nhà cuối): ghép trình tự tiếng chuông → đò rời → đò lật
+ → vigil (nhà cuối): giữ đồng thời các dây chuông ở các phòng riêng trong 12 s
+ → shrine (mang kẹp tóc về am) → call → release → dawn
 ```
 
-| Stage (`game.quest.stage`) | Mục tiêu hiển thị | Hành động | Điều kiện qua | Hệ quả câu chuyện / thế giới |
-|---|---|---|---|---|
-| `arrive` | Kiểm tra chiếc túi vải ướt trên vỉa hè | Giữ E 1,2 s mở túi | Một người mở túi | Journal: vé đò 1998, mảnh giấy “Má ơi, con về chuyến đò cuối”. Người mở cầm **kẹp tóc** |
-| `bike` | Đến bến đò cũ bờ Đông; nên thuê xe | Nhặt tiền, lắc máy, trả tiền thuê, lên/xuống xe | Một người sống tới cách bến ≤ 10 m | Journal: bến đò lẽ ra đã biến mất từ năm 2000 |
-| `search` | Lục tìm quanh nhà chờ đò | Giữ E 2 s/chỗ, mỗi lần ồn | Đã có cả sổ và đèn | Journal: tên đầy đủ, “chưa lên bờ”, am của má ở bờ Tây; hiện vị trí am |
-| `shrine` | Đặt kẹp tóc lên am của má Thu | Người cầm kẹp tóc nhấn E | Kẹp tóc đã đặt | Journal: má thắp nhang mỗi Rằm; cần người gọi tên |
-| `call` | Người cầm đèn thắp nhang và gọi tên Thu | Giữ E 4 s (người cầm đèn) | Hoàn tất | Nhang sáng (`world.collectFuse(0)`), đèn được châm, chế độ săn (`power`) |
-| `release` | Mang đèn ra mép sông và thả | Giữ E 2 s tại điểm thả | Hoàn tất | `world.setPower(true)`: có điện lại/Rồng phun lửa; người còn sống thoát |
-| `dawn` | — | — | — | Màn kết |
+**Câu chuyện thêm:** sổ bến bị xé, chỉ còn địa chỉ nhà người giữ bến. Chìa khóa đồng
+mở nhà đầu. Những căn nhà giữ các phiên bản khác nhau của đêm đò lật: chuông gọi
+khách, chuyến đò rời bến, rồi tiếng nước. Thư của má Thu ghi đúng thứ tự. Ghép sai
+làm chuông vang, báo vị trí cho ma. Ghép đúng mới tìm được đèn hoa đăng và mở dây
+chuông. Nhóm giữ các dây ở phòng khác nhau để tiếng gọi không bị nuốt mất.
 
-**Vì sao cần xe:** bến đò ở bờ Đông, chỉ qua được bằng Cầu Rồng; đường đi bộ một
-chiều khoảng 650–900 m tùy seed, rồi phải quay về bờ Tây. Xe nhanh hơn nhưng ồn,
-đèn xe giúp cô thấy bạn, và khi đuổi người đi xe cô lướt nhanh hơn (6,3 m/s) — chỉ
-đạp gắng sức (Shift, tốn thể lực) mới bỏ xa được. Xe không bắt buộc: đi bộ vẫn hoàn
-thành được để tránh kẹt khi hết tiền/mất xe.
+| Stage | Điều kiện bắt buộc | Nhịp / threat |
+|---|---|---|
+| arrive / bike / search | Túi, hành trình qua cầu, đọc sổ và lấy chìa đồng | 0 / 1 / 2 |
+| interiors | Mở từng nhà bằng chìa đã tìm; mỗi nhà có 3–6 mảnh ở phòng khác nhau; chỉ đủ mảnh mới có chìa nhà tiếp | 3 |
+| assemble | Tại bàn nhà cuối, chọn đúng 3 sự kiện theo nhật ký; sai thì xóa lựa chọn và gây tiếng động | 4 |
+| vigil | 1 người/điểm khác nhau, cùng giữ liên tục 12 s. Đổi phòng, buông tay, chết hoặc rời thì tiến độ reset. Một người còn sống vẫn có thể hoàn thành | 4 |
+| shrine / call / release / dawn | Giữ chuỗi kẹp tóc, gọi tên và thả đèn cũ | 4 / 5 / 6 / 0 |
 
-**Bản đồ chỉ dẫn điều đã biết:** trước khi mở túi chỉ chỉ túi; sau khi mở túi chỉ
-máy bán nước/trạm xe/bến đò; am chỉ hiện sau khi đọc sổ; điểm thả đèn chỉ hiện sau
-nghi lễ. Mảnh bản đồ du lịch giấy đánh dấu chỗ trốn trong 150 m trong 90 s, không lộ
-vị trí vật phẩm hay bí mật truyện.
+**Scaling:** khóa theo roster lúc bắt đầu, không giảm số mảnh khi ai chết/rời.
+`difficultyFactor(playerCount)` của F điều khiển số chứng cứ mỗi nhà:
+`min(6, 3 + ceil((factor - 1) * 6))`. Nếu F chưa cung cấp trên main, dùng fallback
+công khai `1 + 0.08 × (players - 1)` qua điểm tiêm của `QuestState`; công thức này đã được F bàn giao.
+Khi tích hợp, export của F là nguồn chính. Quorum dây chuông = min(roster ban đầu, người còn sống,
+số dây), tối đa 4; giảm quorum khi chết/rời để tránh softlock, vẫn phải giữ lại đủ
+12 s. Các peer lấy budget từ snapshot host.
+
+**15–25 phút là mục tiêu playtest, chưa phải số đã đo:** 2–4 nhà đổi bờ khiến chia
+nhóm không thể lấy chìa sớm; 6–24 lượt khám phòng, quay lại lấy đồ, ghép thư và
+chặng đồng thời cộng thời gian trốn ma. Không thêm bộ đếm chờ giả để kéo dài ván.
+Test route không ma chỉ đo lower bound; cần chơi thật 1/2/4 người để cân lại.
+
+**Nội thất:** một tầng, ít nhất 3 phòng có vách/cửa phòng, tủ trốn, góc tối.
+Không suy diễn sơ đồ nhà thực: chỉ footprint là dữ liệu OSM, cửa/phòng là hư cấu.
+`level.interiors[]` xuất `{id, osmId, footprint, door, rooms, walls, searches, pads}`
+cho C bỏ facade/chướng ngại tại cửa. B dựng shell tương thích khi C chưa tích hợp.
+Ma dùng cùng collision và lối cửa, không có phòng an toàn miễn nhiễm.
+
+**Dẫn đường:** ngoài nhà chỉ biết cửa; trong nhà chỉ biết các phòng chưa khám,
+không công khai vật nằm trong ngăn nào. Nhật ký lưu mảnh/nhà đã khám và thứ tự sự
+kiện VI/EN. Tiền/xe vẫn tùy chọn, xe không vào nhà. Tri thức là của nhóm; chìa có người mang và phải tới đúng cửa, rơi khi chết/rời;
+kẹp tóc/đèn có carrier và vẫn rơi khi chết/rời, snapshot sửa trạng thái như cũ.
 
 ## 5. Tài liệu trong game (journal)
 
@@ -91,7 +100,7 @@ Journal (J / nút NHẬT KÝ) lưu các mục đã mở cho cả nhóm, VI/EN tr
 - **Bến đò cũ** — “Cầu Sông Hàn thông xe năm 2000, đò ngang không còn chạy. Vậy mà
   nhà chờ vẫn ở đây, ướt như vừa có người ngồi.”
 - **Sổ khách đò** — “Thu, 17 tuổi, bờ Tây. Chuyến cuối. Bên cạnh tên, ai đó viết:
-  *chưa lên bờ.* Trang sau có địa chỉ am thờ của má cô.”
+  *chưa lên bờ.* Trang sau bị xé, chỉ còn địa chỉ nhà người giữ bến.”
 - **Đèn hoa đăng** — “Đèn giấy cũ, bấc còn khô. Má Thu thả một chiếc mỗi năm.”
 - **Am của má** — “Bát nhang nguội. Ảnh cô gái mặc áo dài trắng đã mờ.”
 - **Gọi tên** — “Người ta kiêng gọi tên ai giữa đêm tháng Bảy. Lần này phải gọi.”
@@ -105,6 +114,7 @@ phục mọi mục đã mở; mục tiêu luôn nêu việc cần làm tiếp v�
 | Vật | Loại | Ai giữ | Khi người giữ chết/thoát mạng |
 |---|---|---|---|
 | Tiền (đ) | Ví chung của nhóm | Host | Không mất |
+| Chìa khóa đồng (từng nhà) | Vật nhiệm vụ | Người tìm ở bến / người tìm mảnh cuối | Rơi tại vị trí cuối; phải mang tới cửa nhà kế, ai cũng nhặt lại được |
 | Kẹp tóc bạc | Vật nhiệm vụ | Người mở túi | Rơi tại vị trí cuối, ai cũng nhặt lại được |
 | Đèn hoa đăng | Vật nhiệm vụ (chưa/đã châm) | Người lục được | Rơi tại vị trí cuối, giữ trạng thái châm |
 | Sổ khách đò, vé đò | Tri thức chung | Journal | Không mất |
