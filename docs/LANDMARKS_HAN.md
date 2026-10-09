@@ -128,16 +128,23 @@ thoại. Database 1,77 → 2,65 MB (gzip 0,31 → ~0,49 MB).
 `city.js` đọc `level.interiors` (nếu có) khi dựng World. Mỗi phần tử:
 
 ```js
-'way/123456'                                   // id footprint OSM hoặc 'infill/<row>/<lot>'
-{ id, door: { x, z } | [x, z], doorWidth: 1.6, edge: 2 }   // tùy chọn
+'way/123456'                                    // id footprint OSM hoặc 'infill/<row>/<lot>'
+{ id: 'way/…', door: { x, z } | [x, z], doorWidth: 1.6, edge: 2 }
+{ id: 0, osmId: 'way/…', door: { x, z, edge, width } }   // dạng interiors.js của E
 ```
+
+Id lấy theo thứ tự `osmId` → `buildingId` → `id` (nếu là chuỗi); `edge`/`width`
+lấy ở cấp ngoài hoặc trong `door`. Lưu ý cho E: `CITY.buildings` giờ có thêm
+~24k lô infill (`b.infill`, `kind: 'infill'`); vòng lặp toàn mảng theo từng ô
+(vd. `CITY.buildings.some(...)` trong `interiors.js`) nên dùng spatial hash hoặc
+lọc `!b.infill` nếu chỉ muốn nhà OSM.
 
 Footprint trong danh sách có **lỗ cửa thật** (rộng mặc định 1,6 m, cao 2,6 m) trên
 cạnh mặt phố (hoặc cạnh gần `door` nhất / `edge`); không vẽ cửa cuốn, cửa sổ tầng
 trệt hay biển tên qua lỗ đó. Phần còn lại của mặt tiền giữ nguyên. Nội thất, sàn,
 collision bên trong và việc mở ô BUILDING trong `level.js` là việc của bên E/B.
-Kiểm chứng: `verify-visual-landmarks` dựng World với 1 footprint OSM + 1 lô infill
-trong `interiors` → 2 lỗ cửa; ảnh `raw/verification/landmarks-after/interior-door-check.png`.
+Kiểm chứng: `verify-visual-landmarks` dựng World với 2 footprint OSM (id thường và
+dạng `osmId` của E) + 1 lô infill trong `interiors` → 3 lỗ cửa; ảnh `raw/verification/landmarks-after/interior-door-check.png`.
 
 ## 6. Kiểm chứng và giới hạn
 

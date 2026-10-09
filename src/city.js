@@ -369,18 +369,19 @@ export function buildCityGround(w) {
 
 
 // ---------- B's enterable buildings ----------
-// `level.interiors` (owned by level.js) lists enterable footprints. Accepted
-// entries: 'way/123' | { id | buildingId, door?: {x,z}|[x,z], doorWidth?, edge? }.
+// `level.interiors` (owned by B/E) lists enterable footprints. Accepted entries:
+// 'way/123' | { osmId | buildingId | id (string), door?: {x, z, edge?, width?} | [x, z],
+// doorWidth?, edge? } — the shape E's interiors.js emits ({ id: n, osmId, door }).
 // Each listed footprint keeps a real opening in its street wall: no facade,
 // shutter or sign is drawn across it. Interiors themselves are not built here.
 export const DOOR_HEIGHT = 2.6;
 export function interiorDoors(level) {
   const doors = new Map();
   for (const entry of level?.interiors || []) {
-    const id = typeof entry === 'string' ? entry : entry?.id ?? entry?.buildingId;
+    const id = typeof entry === 'string' ? entry : entry?.osmId ?? entry?.buildingId ?? (typeof entry?.id === 'string' ? entry.id : null);
     if (!id) continue;
     const d = (typeof entry === 'object' && (entry.door || entry.entrance)) || {};
-    doors.set(id, { x: d.x ?? d[0], z: d.z ?? d[1], width: entry.doorWidth ?? d.width, edge: entry.edge });
+    doors.set(id, { x: d.x ?? d[0], z: d.z ?? d[1], width: entry.doorWidth ?? d.width, edge: entry.edge ?? d.edge });
   }
   return doors;
 }

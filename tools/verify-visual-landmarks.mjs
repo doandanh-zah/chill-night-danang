@@ -154,8 +154,15 @@ try {
         const inPlay = (b) => b.points.every(([x, z]) => x > 150 && x < 1450 && z > 150 && z < 1050);
         const osm = CITY.buildings.find((b) => !b.infill && inPlay(b) && b.points.length === 5 && b.height == null);
         const lot = CITY.infillLots.find(inPlay);
+        const other = CITY.buildings.find((b) => !b.infill && b !== osm && inPlay(b) && b.points.length >= 5);
         const saved = L.interiors;
-        L.interiors = [osm.id, { id: lot.id, door: { x: (lot.points[0][0] + lot.points[1][0]) / 2, z: (lot.points[0][1] + lot.points[1][1]) / 2 }, doorWidth: 1.8 }];
+        // Three entry shapes: plain id, { id, door }, and E's { id: n, osmId, door: { x, z, edge, width } }.
+        const a = other.points[0], b = other.points[1];
+        L.interiors = [
+          osm.id,
+          { id: lot.id, door: { x: (lot.points[0][0] + lot.points[1][0]) / 2, z: (lot.points[0][1] + lot.points[1][1]) / 2 }, doorWidth: 1.8 },
+          { id: 0, osmId: other.id, door: { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, edge: 0, width: 1.2 } },
+        ];
         const World = g.world.constructor,
           w2 = new World(new THREE.Scene(), L, g.tex, 'low');
         const doors = w2.cityStats.interiorDoors;
@@ -168,7 +175,7 @@ try {
       assert(c.adminOffset < 0.5, 'Admin tower centred on its OSM building:part');
       assert(c.flagTop > 150 && c.flagTop < 151.5, `Courtyard top ${c.flagTop} m is the OSM 150 m (+LED crown)`);
       assert(Math.abs(c.flagBox.min.x - c.courtBounds[0]) < 0.6 && Math.abs(c.flagBox.max.z - c.courtBounds[3]) < 0.6, 'Courtyard on its OSM outline');
-      assert.equal(c.interiorDoors, 2, 'Both an OSM footprint and an infill lot listed in level.interiors get a door opening');
+      assert.equal(c.interiorDoors, 3, 'OSM footprints (plain id and E-style osmId entry) and an infill lot get door openings');
       const [admin, flag] = stats.towers;
       assert(admin, 'Administrative Centre tower is in the scene');
       assert(flag, 'Courtyard flag tower is in the scene');
