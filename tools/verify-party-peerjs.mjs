@@ -76,7 +76,7 @@ try {
     const p = await tab(`Player${i}`); pages.push(p); await join(p, code);
     await p.waitForFunction((n) => __party.roster.length === n, i + 1, { timeout: 30000 });
   }
-  report.sixMesh = await mesh(pages, roundPlayers); log('6-context mesh connected');
+  report.sixMesh = await mesh(pages, 6); log('6-context mesh connected');
   // Race three real handshakes for the last two slots.
   const race = [];
   for (let i = 6; i < 9; i++) race.push(await tab(`Race${i}`));
