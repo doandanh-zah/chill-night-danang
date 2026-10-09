@@ -10,10 +10,16 @@ Chi tiết, nguồn, số liệu: [docs/LANDMARKS_HAN.md](docs/LANDMARKS_HAN.md)
   by Marriott Danang Han River (58 Bạch Đằng), OSM way/754677605, 45 tầng, OSM
   150 m, mặt LED; báo 2024 ghi lá cờ phủ gần hết tòa nhìn từ phía Cầu Rồng.
   Biệt danh “bắp ngô” và việc cờ là LED chưa có nguồn chính thức xác nhận.
-- Cả hai nằm **ngoài khu đi bộ** (634 m và 1.168 m phía bắc) → scenery đúng tọa độ
+- Chủ dự án gửi 2 ảnh tham chiếu và duyệt tải thêm dải OSM phía bắc
+  (`16.077–16.085° N`, `raw/danang-osm-north.xml`, local): thêm **Novotel** (OSM
+  way/295178280 + part way/1101626317; thân 155 m theo Skyscraper Center, khung mái
+  tới 166 m theo OSM). Tháp hành chính dựng lại dạng loft “bắp ngô” liền khối;
+  cờ Courtyard chỉnh theo ảnh (sao ~42 % bề rộng, LED sọc dọc, vương miện trắng).
+  Footprint OSM 4.173 → 4.629; `tools/verify-built.mjs` cập nhật số đếm.
+- Cả ba nằm **ngoài khu đi bộ** (634 m và ~1.170–1.200 m phía bắc) → scenery đúng tọa độ
   OSM, thấy từ bờ sông/cầu Rồng. Đề xuất mở rộng khu chơi ở LANDMARKS_HAN §2
   (cần B sửa `level.js`/`config.js`), chưa làm.
-- **Mật độ:** khu đi bộ chỉ có 369 footprint OSM; thêm 23.992 lô nhà ống giả lập
+- **Mật độ:** khu đi bộ chỉ có 369 footprint OSM; thêm 30.663 lô nhà ống giả lập
   (4.261 trong khu chơi), có collision qua `CITY.buildings`; 0 lô chạm đường/vỉa
   hè/nước/footprint OSM (`tools/verify-visual-infill.mjs`). Là sáng tác, không
   phải khảo sát; đề xuất dữ liệu footprint thật (chưa tải) ở §7.

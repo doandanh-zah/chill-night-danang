@@ -1,7 +1,8 @@
 # Map Đà Nẵng 1:1 — 2026-10-08
 
-> **Cập nhật 09/10/2026 (`codex/map-landmarks`):** database v2 thêm nhà ống
-> infill giả lập (23.992 lô, tách khỏi 4.173 footprint OSM), `buildingParts`
+> **Cập nhật 09/10/2026 (`codex/map-landmarks`):** bbox mở về bắc tới 16.085° N
+> (dải OSM thứ hai, đã duyệt; 4.629 footprint, 2.430 đường); database v2 thêm nhà
+> ống infill giả lập (30.663 lô, tách khỏi footprint OSM), Novotel, `buildingParts`
 > (thân tháp Trung tâm Hành chính 166,8 m), sửa đường quanh cầu và hai landmark
 > Cầu Sông Hàn. `MAP_VERSION` có hậu tố `-db2`. Chi tiết, nguồn và giới hạn:
 > [LANDMARKS_HAN.md](LANDMARKS_HAN.md). Các mục “nhà theo footprint thật”,

@@ -55,15 +55,29 @@ xuống. Game: cờ trên mặt nam (mặt rộng 85 m, nhìn từ phía Cầu R
 cờ hay không, và cờ hiển thị thường xuyên hay theo dịp. Chiều cao 150 m lấy từ
 tag OSM; nguồn báo chỉ ghi số tầng.
 
-**Novotel Danang Premier Han River** (36 Bạch Đằng, cạnh tháp hành chính trong
-ảnh) **không có trong extract**: nằm ngay bắc bbox 16.077° N đã tải. Không dựng
-đoán. Muốn có cần chủ dự án duyệt tải thêm OSM (đề xuất: một lần gọi API OSM
-`map?bbox=108.216,16.077,108.241,16.085`, cùng licence ODbL, ước tính vài MB XML;
-dải phố phía bắc đó hiện cũng là đất trống khi nhìn từ sông).
+### Novotel Danang Premier Han River (thêm 09/10/2026)
+
+Chủ dự án duyệt tải thêm dải OSM phía bắc ngày 09/10/2026:
+`https://api.openstreetmap.org/api/0.6/map?bbox=108.216,16.077,108.241,16.085`
+→ `raw/danang-osm-north.xml` (1,79 MB, ODbL, local/ignored). Database gộp bằng
+`tools/osm-xml-to-json.py` (loại phần tử trùng, bbox là hợp các `<bounds>`);
+footprint OSM 4.173 → 4.629, đường 2.021 → 2.430. Bản gốc phía nam vẫn là bản
+tải 08/10, nên hai dải có mốc thời gian khác nhau một ngày.
+
+| Mục | Giá trị | Nguồn |
+|---|---|---|
+| Footprint | đế OSM [way/295178280](https://www.openstreetmap.org/way/295178280) (`name=Novotel`), thân [way/1101626317](https://www.openstreetmap.org/way/1101626317) (`building:part`, `building:levels=36`, `height=166`) | OSM |
+| Chiều cao | 155 m | [Skyscraper Center](https://skyscrapercenter.com/city/da-nang) |
+| Hình khối | Khối tấm màu kem, lưới ban công, dải kính đứng giữa, đế kính, khung + biển trên mái | Ảnh chủ dự án |
+
+Game dựng thân tới 155 m (Skyscraper Center) và khung mái + dải biển sáng tới
+166 m (tag OSM), cho khớp cả hai nguồn và ảnh (đỉnh khung thấp hơn đỉnh tháp hành
+chính một chút). Không dùng chữ thương hiệu. Đế 16 m ước lượng từ ảnh. Số tầng
+nguồn không thống nhất (31/36/37) nên không dùng để suy chiều cao.
 
 Kiểm chứng tự động (`tools/verify-visual-landmarks.mjs`): đỉnh tháp hành chính
 166,80 m, tâm lệch part OSM < 0,5 m; Courtyard cao 150 m (+0,65 m viền LED),
-bao đúng outline OSM. Cả hai **không bị dời**; group đặt ở gốc tọa độ thế giới.
+bao đúng outline OSM; Novotel đỉnh khung 166 m, tâm trùng part OSM. Cả ba **không bị dời**; group đặt ở gốc tọa độ thế giới.
 
 ## 2. Ngoài vùng chơi: scenery, và đề xuất mở rộng (chưa làm)
 
@@ -91,7 +105,7 @@ khách sạn mini 7–11 tầng trên phố lớn), chừa kiệt 2,5–3,5 m sa
   ghi rõ “procedural, not OSM survey data”. `map-data.js` mở rộng thành lô
   (`kind: 'infill'`, `heightSource: 'infill'`, id `infill/<row>/<lot>`) và nối vào
   `CITY.buildings` lúc tải để collision/minimap/kiểm tra chỗ đặt đồ thấy chúng.
-- Kết quả hiện tại: **23.992 lô**, 4.261 lô trong khu đi bộ. Ô đi được giảm
+- Kết quả hiện tại (sau dải phía bắc): **30.663 lô**, 4.261 lô trong khu đi bộ. Ô đi được giảm
   67.661 → ~50.300 (khối phố không còn là bãi trống đi xuyên được).
 - Không đặt lô lên: hành lang đường + vỉa hè 3 m (kiểm tra hình học chính xác),
   nước, công viên, bến, footprint OSM (chính xác), bãi xe/trường/bệnh viện/nơi thờ
