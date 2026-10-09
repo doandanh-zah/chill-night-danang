@@ -1,0 +1,369 @@
+{
+  "date": "2026-10-09",
+  "base": "3a77510eeea9afaf959c0a974f4adf6c7731845d",
+  "gameplayVersion": "gameplay-4-party-interiors",
+  "tests": [
+    {
+      "test": "verify-visual-infill",
+      "exitCode": 0,
+      "seconds": 3.5
+    },
+    {
+      "test": "verify-horror-apparitions",
+      "exitCode": 0,
+      "seconds": 1.3
+    },
+    {
+      "test": "verify-visual-lighting",
+      "exitCode": 0,
+      "seconds": 22.8
+    },
+    {
+      "test": "verify-visual-landmarks",
+      "exitCode": 0,
+      "seconds": 30.3
+    },
+    {
+      "test": "verify-gameplay-solo",
+      "exitCode": 0,
+      "seconds": 42.8
+    },
+    {
+      "test": "verify-gameplay-coop",
+      "exitCode": 0,
+      "seconds": 34.6
+    },
+    {
+      "test": "verify-gameplay-ghost",
+      "exitCode": 0,
+      "seconds": 11.1
+    },
+    {
+      "test": "verify-quest-logic",
+      "exitCode": 0,
+      "seconds": 16.7
+    },
+    {
+      "test": "verify-party-scaling",
+      "exitCode": 0,
+      "seconds": 4.9
+    },
+    {
+      "test": "verify-built-built",
+      "exitCode": 0,
+      "seconds": 9.8
+    },
+    {
+      "test": "verify-horror-audio",
+      "exitCode": 0,
+      "seconds": 3.1
+    },
+    {
+      "test": "verify-horror-jumpscare",
+      "exitCode": 0,
+      "seconds": 13.5
+    },
+    {
+      "test": "verify-visual-lifecycle",
+      "exitCode": 0,
+      "seconds": 12.0
+    },
+    {
+      "test": "verify-browser",
+      "exitCode": 0,
+      "seconds": 33.4
+    },
+    {
+      "test": "verify-browser-low",
+      "exitCode": 0,
+      "seconds": 29.3
+    },
+    {
+      "test": "verify-multiplayer",
+      "exitCode": 0,
+      "seconds": 15.3
+    },
+    {
+      "test": "verify-party-peerjs",
+      "exitCode": 0,
+      "seconds": 65.9
+    },
+    {
+      "test": "verify-gameplay-live-smoke",
+      "exitCode": 0,
+      "seconds": 9.7
+    }
+  ],
+  "additionalChecks": [
+    "npm run build: pass, no warnings",
+    "verify-map: pass three seeds",
+    "F standalone build and party-scaling: pass"
+  ],
+  "solo": {
+    "seed": 42,
+    "houses": [
+      "way/1331324653",
+      "way/1421133116",
+      "way/1331324655"
+    ],
+    "metrics": {
+      "walked": 372,
+      "ridden": 4672,
+      "rideSeconds": 778,
+      "crashes": 2,
+      "bumps": 0,
+      "steps": 29779,
+      "teleports": [],
+      "recoveries": 2
+    },
+    "elapsed": 989.7,
+    "errors": []
+  },
+  "party": {
+    "roundContexts": 8,
+    "spawnIntegration": {
+      "uniqueLocalPositions": 8,
+      "expected": 8,
+      "integrated": "game.js and player.js both use partySpawnOffset; no injected spawn patch"
+    },
+    "questScaling": {
+      "count": 8,
+      "evidence": 6,
+      "quorum": 4
+    },
+    "spectator": {
+      "uniqueTargets": 7,
+      "wrap": true,
+      "text": "Watching: HostTap / click to switch"
+    },
+    "hostAuthority": true,
+    "errors": []
+  },
+  "voice": {
+    "pairs": 28,
+    "fakeMicrophone": true,
+    "uploadKbps": [
+      123.64,
+      122.68,
+      122.62,
+      122.75,
+      122.01,
+      123.52,
+      122.39,
+      123.19
+    ],
+    "downloadKbps": [
+      105.03,
+      105.42,
+      105.2,
+      105.12,
+      105.5,
+      105.01,
+      105.28,
+      123.13
+    ],
+    "packetsLostDelta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "activeAI": {
+    "seed": 42,
+    "stage": "search",
+    "alive": false,
+    "elapsed": 144.42986666666403,
+    "states": [
+      "dormant",
+      "wander",
+      "investigate",
+      "chase",
+      "feed"
+    ],
+    "warps": 2,
+    "metrics": {
+      "walked": 43.48963459196697,
+      "ridden": 751.2193020143874,
+      "rideSeconds": 128.13333333332864,
+      "crashes": 0,
+      "bumps": 0,
+      "steps": 4325,
+      "teleports": [],
+      "recoveries": 0
+    },
+    "outcome": "natural-death",
+    "aiFrozen": false,
+    "errors": [],
+    "limits": "Automated partial ride with active AI; not a full human playtest."
+  },
+  "replay": {
+    "group": "A",
+    "quality": "low",
+    "touchEmulation": true,
+    "rounds": [
+      {
+        "memory": {
+          "geometries": 766,
+          "textures": 69
+        },
+        "seed": 48271,
+        "apparitionAttached": true,
+        "disposal": {
+          "world": true,
+          "detached": true,
+          "apparition": true,
+          "monster": true,
+          "memory": {
+            "geometries": 25,
+            "textures": 18
+          }
+        }
+      },
+      {
+        "memory": {
+          "geometries": 532,
+          "textures": 58
+        },
+        "seed": 48271,
+        "apparitionAttached": true,
+        "disposal": {
+          "world": true,
+          "detached": true,
+          "apparition": true,
+          "monster": true,
+          "memory": {
+            "geometries": 25,
+            "textures": 18
+          }
+        }
+      },
+      {
+        "memory": {
+          "geometries": 532,
+          "textures": 58
+        },
+        "seed": 48271,
+        "apparitionAttached": true
+      }
+    ],
+    "errors": [],
+    "limits": "Headless Chromium resource counters, not physical mobile GPU/voice or new quest proof"
+  },
+  "sourceManifest": {
+    "src/apparitions.js": "2d271eb93f94d6c3e895211768910288fd292ab38a2dd1b32e3c401260b102e8",
+    "src/audio.js": "47e16500abf6c02c1078c36e437be6eb85944d687356f5abb54df00fcbfc5b0d",
+    "src/bike.js": "e6ca1213e7bad7ea6441d1dab10b3b94d699d464c290dd426f1176bae0324430",
+    "src/characters.js": "5ebd06c35c616b0d4f17a6897e05cc7aef2dd5537bb3c6efe8d7bf0653a8706d",
+    "src/city.js": "799415e540c6859bb38ada2e45ea55959196089ce6dbf923d090878de3f4d205",
+    "src/config.js": "eef12b016855673d34767148c631b4d4dadef4375e5d38de8de57042c1c593f1",
+    "src/dragon.js": "d6757e51de151fd09e074cc22005647da11029188010d1ca9755e52f30a37153",
+    "src/drops.js": "1680206089a105eef375c0bc9e224bc9fcc98c106415204f5e5f5715a7d51973",
+    "src/frontages.js": "60b03f34f4b0cf3c98e498c68e403df67ae91b80852f6bedb68f58f55039094c",
+    "src/game.js": "369046e73fd3f000a62ebff32b6976edfc90ad5011c601fc4743b32f9efbf2df",
+    "src/geography.js": "ff4b0285ca7b52d18b879df8fe713aa0127bb3018baf0b39d044a282096bdaa6",
+    "src/i18n.js": "b314f8d42ea01f0d7f3cd2cf9b6e3f9d1f67e9889860a35782da10affa11aa2b",
+    "src/input.js": "7172baa3707a615512265c035bcab12ccaa14bb6a4258209588a1080c5d318a4",
+    "src/interiors.js": "482c3e14ceacd98f72782c0a93831438b1611ec2ab21a6c3eca8f915e9a3bc17",
+    "src/landmark-data.js": "2186643ab0822f58a8fe039228d9fde90bd4b3ecebcca4da3dec487927da20f8",
+    "src/landmarks.js": "11db20ea8613cf6d560cc1b00424d2e1fb7c235d720955b7a3cfdf6e0f77481d",
+    "src/level.js": "c7217a3612d8d809ede6e54030524be29d6930fa37e836f5e92327d8d7c43c08",
+    "src/main.js": "8a54ad300d91e9d2b06997c5cb51f462251f146c2d4e26d8fa70f049a320069e",
+    "src/map-data.js": "dd3942880774c4df4847144614fde13b31797876868d4cf5179acd1bf419885e",
+    "src/monsterAI.js": "cc8c8a9269c97638025af585ae4c97c4b860f839c7c42f1c8405955a6b966b4a",
+    "src/navigation.js": "fd57f8b18846a505de04a701efc3ea0ac859c13d764dcf3738d6ec05d70ffe9d",
+    "src/net.js": "68c2711b4a6dc2fe6228a7fa5bf253bcc637dfcd6b8b25aed1e35cd73e696da7",
+    "src/object-placement.js": "d16da1f2ba4631a84fa58a4f1f27692eaf04daf2fc592d97d1a1c68f93750cbc",
+    "src/player.js": "bf5fb7fa7ce9ff7aae949102eb26593c1357766685336f3f8adfd4e845f68f33",
+    "src/postfx.js": "28a8348647424e5fb6e1836a8fe33cd327f9714ea0d8b31e6e8afeb3673e383c",
+    "src/quest-props.js": "f575a318a102fb5134fe500fe4a25b1989de7246efdf0255a21166418c713373",
+    "src/quest-sites.js": "3159fda567a90cc59f235c16ffad1f7d8af3391e082aada797a1cc5c181e8aff",
+    "src/quest.js": "7f15004cdb483f28ee1b9a2e2723fbcfd521a9b4cb9730e9e7683a4012ff8fc7",
+    "src/rng.js": "be6ecc03432acc80d57a83ce03a50ed86f37f5929e5431932d6eccc1692018a5",
+    "src/scooter.js": "537adc1b5fddbba379a7d02562f70fe7de91f0d995891ced35f710d5ea980a86",
+    "src/shrines.js": "920d8f09b051e6a4bfaaca20e755e3182764de38e47216753fb3b2ad6e0b781d",
+    "src/sky.js": "eb265ffbcfce0c0c6b5e078f16d7ca3acdfdcdce4e7c86d606f469b23fc2aa56",
+    "src/street-layout.js": "7ea338cf54640910669f163f3ca4aee0c444f3eaed8e8ca937b9524b5abe132a",
+    "src/style.css": "a9a5949c530e56f32e3d959d7f757d70bf24c19b2a54fada15e384292d31b803",
+    "src/textures.js": "3841e9e4f1397e87239668905d5047444e7f1eea5a1a65fc1cc1ce2f7003c2b8",
+    "src/voice.js": "168fac85396bc60cacc53a2ee81174bf05c248da378bbf51611aa794c608402e",
+    "src/world.js": "552d3d47c0f5ae0a5c69db8d0928f839c2afd607278a0aaeab7a3ab4f2bc6edc",
+    "public/assets/data/danang-map.json": "9e3e78bcb188aa37dd43f6b9a78b6cdc91a8537a8a00865231e214c1c55314ac",
+    "public/assets/models/ClothedDarkSkin.png": "9a8e7595c414a42b3d8a65d71428c6291bd36cb8274919cc79d2a016f8e1287c",
+    "public/assets/models/ClothedDarkSkin1.png": "41b9987bca46de1feb6ac73921d22517f8a86a24d0f122c3884fab5750869810",
+    "public/assets/models/ClothedDarkSkin2.png": "a1729d709ac16eed5433d420e73e138251972e3509aa2dcb4778321b8659fffd",
+    "public/assets/models/ClothedLightSkin.png": "c8a975424739500699e27618f1e57ece309dff5ffeff657f4ae3c3c7a309eb57",
+    "public/assets/models/ClothedLightSkin1.png": "2c9e13a77685aace180edc74586485da4eb46d382034346f8d7918e30b13215d",
+    "public/assets/models/ClothedLightSkin2.png": "be8736c012f6d8ebc9570ddfa5a2405092b738e2f4b10a9978af950cce666c73",
+    "public/assets/models/cau-rong.glb": "cc87af944985426973d02748d92321f9f585154e47bf1688babe5c7d57eab089",
+    "public/assets/models/human.fbx": "edd4fde3a73afe2a22ddb5a10a215373a0880d9a4ee32a0815879a260b8e8445",
+    "public/assets/sfx/bark1.mp3": "1bde62def9e9c85eebc2b5bde6f8bdec8eb30aa1781bbcb1bd9be9ce64c311fa",
+    "public/assets/sfx/bark2.mp3": "cf68b634695764f58eae7e56f0c36340ef21a24b1c925a3a89097a5111e69854",
+    "public/assets/sfx/bell.mp3": "4bff58d8596b6b2a6153593e3cd4089db44166c49399479deedbf2299b7e89be",
+    "public/assets/sfx/click.mp3": "b47b3a87cdb67b1a0083967f1070a724318622e3234b622d2511e8939eafc1ac",
+    "public/assets/sfx/creak1.mp3": "eec0947521e9dd2204096c421fb67d814b96435f0a5a2847a920b04514aec1b6",
+    "public/assets/sfx/creak2.mp3": "619375bb30765a9d3eced02aa5761034e2f1e534e960e4e10bd3bd70c4ce4b90",
+    "public/assets/sfx/doorclose.mp3": "bd369ea769c8dbcb59f686a5416333c326b51735a3337f9ac69e233e038cbdb9",
+    "public/assets/sfx/dooropen.mp3": "b2ecdf6e79b70feb0a57082a76338aac0f00088b06b29ff351bcb3139ee7f0e4",
+    "public/assets/sfx/fscream1.mp3": "4000632157f3a87d99bddd2e35e029e06da2264a1ac7a358faf485f4b5ae6e7e",
+    "public/assets/sfx/fscream2.mp3": "85a7eaa45d022a976cce9ecde78a51a83061ebd823080e39f6e82a387ac9efdd",
+    "public/assets/sfx/fscream3.mp3": "32433398ec01217e49cb2a2dc63b2d37f7d2846825594006996ff4b067e3069c",
+    "public/assets/sfx/glitch1.mp3": "ecbd043d3b0c12b683c456f133eed93283a0920d9cd2fdfbf1ade366872f71db",
+    "public/assets/sfx/glitch2.mp3": "6e2a98a78faa768ebb0edc642931f486501b9bcab0f39dc2e50dfc5df067d001",
+    "public/assets/sfx/glitch3.mp3": "7191b30cc17b05627d49eec159d92bb576e62c816376047866efea037c6848f5",
+    "public/assets/sfx/glitch4.mp3": "27e68bd608ad5934ec511812bed45f54a5b71532c2dd410876b1da83ee310762",
+    "public/assets/sfx/howl.mp3": "710d7f91545b4dc0bf9b5f27c39b299a10463d0a211f0dbdc85c3d11c48bdde0",
+    "public/assets/sfx/latch.mp3": "e520cc331077c49a540bfab5aee10f929a78f1dff182e5c077f126ec434afe16",
+    "public/assets/sfx/metalhit.mp3": "e8b49d137ddb3786ac4b49e185a25f6b1997be6fdfc22a5064eb3040bea59f6d",
+    "public/assets/sfx/metallight.mp3": "2ec868aaf508fb35caa6ba40a1fb1b2498d12264f36245060a50ddec46943a24",
+    "public/assets/sfx/moan1.mp3": "7aa9c17e23049bc0d4f212c9cb2f4624dae8befbd343d0750ea0720f46c1d724",
+    "public/assets/sfx/moan2.mp3": "762be588b1a7e615504c256994a7e47c3b8b64ea6f92a74c6c64d758538141cc",
+    "public/assets/sfx/moan3.mp3": "9d510ed44028f7db2db79abed9ff354ce47379bddef85b2cc6480e2a386ad73d",
+    "public/assets/sfx/moan4.mp3": "ca1507a894f0caff3a43416db523d5fe3c899b405bf8fcbe7151ad0c9b88acc9",
+    "public/assets/sfx/moan5.mp3": "b4c009f8fc69d854bd6b9f802a11296994089e5b7d2d1140cda8a1ceb8e4a2d3",
+    "public/assets/sfx/pickup.mp3": "d651c7c7dbc7ae784cf0f9dd4b827e7ae2fdfa4195add87aaa572432f28aba08",
+    "public/assets/sfx/squeal.mp3": "4b6602f6747374454640e9c0c13aa8b4e6d96521d926fe9d00f35b8dfb82b016",
+    "public/assets/sfx/step0.mp3": "6bc7c4d2d81d641af5f1e4789eb50422e31d1700faa17f3e754574addd3022f5",
+    "public/assets/sfx/step1.mp3": "decaf88faf2175340231cde1d236f644203354779f2e95c4e6f069c0d2e0c6b6",
+    "public/assets/sfx/step2.mp3": "decaf88faf2175340231cde1d236f644203354779f2e95c4e6f069c0d2e0c6b6",
+    "public/assets/sfx/step3.mp3": "98f099b72d5cdd7c02e6af6398c2f7746879559c434cb46c868705702de7bab5",
+    "public/assets/sfx/step4.mp3": "98f099b72d5cdd7c02e6af6398c2f7746879559c434cb46c868705702de7bab5",
+    "public/assets/sfx/uiclick.mp3": "bf324389670f00b537b6ddf2308abdb3c99af9e7d64deea7dfad053829ded699",
+    "public/assets/sfx/uierror.mp3": "eef1202534c7972d3b31ec5f44809c2a14d56f427902e745d8dcd08713e227b6",
+    "public/assets/sfx/uiselect.mp3": "e01dfdc259348b36b21481fe1e5246bafbcca13ae6930059ed7516e323fbfd6c",
+    "public/assets/sfx/weird1.mp3": "49357e6dc2d17a7f155a1dbe98959d38ab5991414dde2edcdf664041f198bce9",
+    "public/assets/sfx/weird2.mp3": "879ecbb9213182c71cd692aee75859e08a9b32eedb7fee9c724ec6a8955f321b",
+    "public/assets/sfx/weird3.mp3": "ab4e8ea3abc6de2743ca064c608d4025f5267304a67a939256027fb1247eb902",
+    "public/assets/sfx/weird4.mp3": "730e2b13d7cabd8278ddb5cc86c9542d6641570d8142b39756fd50d87dd6558b",
+    "public/assets/sfx/weird5.mp3": "0d0f75949c23263ef1f79aea0c81201f127c23087c79cf891423d584ed77427c",
+    "public/assets/tex/concrete_color.jpg": "4469c6470909d11be199888a952ae8b8c2642f74bbc72cb4e07073330fcbe490",
+    "public/assets/tex/concrete_normal.jpg": "a26c4b207c1c1fa7ac9d409b83a4d3f1f0d3a7be62a94c0f36536558a0dd4ce7",
+    "public/assets/tex/concrete_rough.jpg": "e6a0f6d75d78488caf9682a2bc523051423aed7a2bdddbaea8d2403cfca924f7",
+    "public/assets/tex/paving_color.jpg": "f7f3802b58315f0509383c1409d806458a7a9adfc4ee03eeb38ef08a0acf9a54",
+    "public/assets/tex/paving_normal.jpg": "af8e05008448e71aaaf59bce760eb5ee496bd9bf9320abba63395720ec86f552",
+    "public/assets/tex/paving_rough.jpg": "17e3c468f0d0e153248864b02a883e5fb1ebaf9d1c0d0f18a1b236321259a766",
+    "public/assets/tex/plaster_color.jpg": "20a1251cd822531f5f43ba5080e298825c6baecf3fbb75e1fa38df9faae95b67",
+    "public/assets/tex/plaster_normal.jpg": "f945c10424907110ad5e43509d90751d17dd5e18f6935952ae80a461317adf55",
+    "public/assets/tex/plaster_rough.jpg": "558629b662546bcf745ac3aa30b4131f409508e021f6c41c639cd137a6082744",
+    "public/assets/tex/road_color.jpg": "dfa3f16c11216d5f90ab47d7d0e7080247d0450f70b51aca6a1ff1a363d373c9",
+    "public/assets/tex/road_normal.jpg": "4076268aa95826aa11a9deb0dbdc09d694d07cc81f81c0157209bce7d31a035d",
+    "public/assets/tex/road_rough.jpg": "83ec50487022ca6569a0ce703d45d906cc0124aa698e0e3164c098345fa9132f",
+    "public/assets/tex/steel_color.jpg": "f5dc8642935d0539e8e7999885ce2a9617542bd2edbd42701675b899e26a755d",
+    "public/assets/tex/steel_normal.jpg": "01b6644ba686e3784326405ce8543606e1013d59a0a92b8a877b1d337d215c0e",
+    "public/assets/tex/steel_rough.jpg": "5c8a8d60fb99fff973f7582c5370e3c87072c474b3c2d17ca439bc3425db16d5",
+    "index.html": "9b0dc463af3dc580b5ba52c70594f3eedb5bce9b5bb5ced6146b929e7a96b293",
+    "package.json": "f51d4b1073e42e00d384faaf04631e0b51cb8e1143233c23119a2af30162bee0",
+    "package-lock.json": "d73a94202e1756ee393c534a1b52bf024c479c600dbda523a9885499fc4c88c8",
+    "vite.config.js": "c44fdb0d2396f33fbb2771ea50c3bd33608cbb5d946f830405298a35d7565bc7"
+  },
+  "limits": [
+    "Headless and same-machine tests; not physical devices or real human voice",
+    "Full route freezes AI; active-AI smoke is partial",
+    "15-25 minute target requires human playtest across seeds and party sizes",
+    "Eight-player transport harness disables continuous rendering/precompile; no FPS proof"
+  ]
+}

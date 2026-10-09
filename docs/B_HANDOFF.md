@@ -5,6 +5,18 @@ Worktree riêng: `../backrooms-game-interiors`.
 PR: [#5 — OSM interiors + cooperative ferry quest](https://github.com/doandanh-zah/chill-night-danang/pull/5).
 Implementation commit: `44be5e5`. Commit không có tên/co-author AI.
 
+## Cập nhật tích hợp F/E/D/C — 09/10/2026
+
+PR #5 nay bao gồm F + patch spawn qua merge commit; schema chung là
+`gameplay-4-party-interiors`, `MAX_PLAYERS=8`. Cả LocalPlayer và remote placeholder
+đã dùng `partySpawnOffset`; đèn pin giữ 46 và các hằng của D để D merge sạch.
+Interiors chỉ chọn OSM thật, dùng spatial index cho các vật cản infill của C.
+README/DESIGN/story bible cập nhật 1–8 người. Các test schema không khóa vào tên
+version cũ; map kiểm cả tủ nhà sau khi mở cửa. Chi tiết bản thử gộp và giới hạn ở
+[INTEGRATION_HANDOFF.md](INTEGRATION_HANDOFF.md).
+
+Phần kết quả dưới đây mô tả checkpoint PR E ban đầu, trước lần tích hợp này.
+
 ## Đã làm trong đợt này
 
 - [Quest graph mới](QUEST_GRAPH.md), story bible cập nhật trước code.

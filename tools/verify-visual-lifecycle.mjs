@@ -23,6 +23,10 @@ try {
       const g=__cnd.game;
       const data={memory:{...g.renderer.info.memory},seed:g.seed,apparitionAttached:g.world.apparitions.root.parent===g.world.group};
       window.__A_previous=g;
+      // Capture residual GPU resources at the end of actual round disposal,
+      // before startRound constructs the next World.
+      const disposeMonster = g.mview.dispose.bind(g.mview);
+      g.mview.dispose = () => { disposeMonster(); window.__A_disposalMemory = { ...g.renderer.info.memory }; };
       return data;
     });
     assert.equal(result.seed,48271);
@@ -33,14 +37,18 @@ try {
     await page.waitForFunction(()=>__cnd.game!==window.__A_previous&&__cnd.game?.started);
     const disposal=await page.evaluate(()=>{
       const old=window.__A_previous;
-      return {world:old.world.disposed,detached:old.world.group.parent===null,apparition:old.world.apparitions.disposed,monster:old.mview.disposed};
+      return {world:old.world.disposed,detached:old.world.group.parent===null,apparition:old.world.apparitions.disposed,monster:old.mview.disposed,memory:window.__A_disposalMemory};
     });
-    assert(Object.values(disposal).every(Boolean),'Replay disposes World, apparition and character through main');
+    assert(['world','detached','apparition','monster'].every(k=>disposal[k]),'Replay disposes World, apparition and character through main');
     rounds.at(-1).disposal=disposal;
   }
-  const minGeo=Math.min(...rounds.map(r=>r.memory.geometries)), maxGeo=Math.max(...rounds.map(r=>r.memory.geometries));
-  const minTex=Math.min(...rounds.map(r=>r.memory.textures)), maxTex=Math.max(...rounds.map(r=>r.memory.textures));
-  assert(maxGeo-minGeo<=3 && maxTex-minTex<=3,'Same-seed resources remain bounded across three real replays');
+  console.log('Replay resource samples', JSON.stringify(rounds));
+  // Residency can decrease after the menu/first render. Leaks are growth:
+  // check both live-round upper bounds and resources left between Worlds.
+  const baseline=rounds[0].memory;
+  assert(rounds.every(r=>r.memory.geometries<=baseline.geometries+3 && r.memory.textures<=baseline.textures+3), 'Active resources do not grow over real replays');
+  const disposed=rounds.filter(r=>r.disposal).map(r=>r.disposal.memory);
+  assert(disposed.every(r=>r.geometries<=disposed[0].geometries+3 && r.textures<=disposed[0].textures+3), 'Disposed resource baseline does not grow');
   assert.deepEqual(errors,[]);
   await mkdir('raw/verification',{recursive:true});
   const report={group:'A',quality:'low',touchEmulation:true,rounds,errors,limits:'Headless Chromium resource counters, not physical mobile GPU/voice or new quest proof'};

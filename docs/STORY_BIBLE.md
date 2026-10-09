@@ -1,6 +1,6 @@
 # Story bible & quest graph — “Chuyến đò cuối”
 
-Phiên bản truyện: **gameplay-3-interiors** (09/10/2026). Toàn bộ nhân vật, sự kiện, bến đò và
+Phiên bản truyện: **gameplay-4-party-interiors** (09/10/2026). Toàn bộ nhân vật, sự kiện, bến đò và
 am thờ dưới đây là **hư cấu của game**. Nguồn cảm hứng và mức độ xác thực của từng
 chất liệu nằm trong [STORY_SOURCES.md](STORY_SOURCES.md) (mã S1–S14).
 
@@ -15,7 +15,7 @@ họ phải đưa người chủ chiếc túi — một cô gái chưa bao giờ
 
 | Nhân vật | Vai trò | Ghi chú |
 |---|---|---|
-| Nhóm người chơi (1–4) | Bạn bè làm ca đêm ở một quán ven sông | Không có tên cố định; dùng tên người chơi. Điện thoại tắt cùng lúc nên không thể trả tiền bằng QR/gọi xe |
+| Nhóm người chơi (1–8) | Bạn bè làm ca đêm ở một quán ven sông | Không có tên cố định; dùng tên người chơi. Điện thoại tắt cùng lúc nên không thể trả tiền bằng QR/gọi xe |
 | **Thu** (hư cấu) | Ma nữ áo trắng | 17 tuổi, nhà bên bờ Tây. Đêm Rằm tháng Bảy 1998 đi chuyến đò ngang cuối từ bờ Đông về; đò lật giữa sông, không tìm thấy xác (S1, S3, S10) |
 | Má của Thu (hư cấu, đã mất) | Người giữ lửa | Lập am nhỏ ven đường gần bờ sông, nơi Thu hay đứng đợi đò (S9). Mỗi Rằm tháng Bảy thắp nhang, gọi tên con và thả một chiếc đèn giấy xuống sông (hư cấu, cảm hứng S8, S11). Từ khi bà mất, không còn ai gọi tên Thu |
 | Người giữ bến (hư cấu, không xuất hiện) | Người ghi sổ khách đò | Sổ của ông ghi Thu “chưa lên bờ” |

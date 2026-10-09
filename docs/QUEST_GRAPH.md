@@ -1,6 +1,6 @@
 # B — Quest graph / integration contract
 
-09/10/2026 · `codex/interiors-quests` · schema `gameplay-3-interiors`.
+09/10/2026 · `codex/interiors-quests` · schema `gameplay-4-party-interiors`.
 
 ```mermaid
 flowchart TD
@@ -51,8 +51,8 @@ same current F contract as fallback: `1 + 0.08 * (count - 1)`.
 
 Evidence per house: `min(6, 3 + ceil((factor - 1) * 6))`. Initial roster freezes
 the evidence budget. With F's 8-player integration this gives 3/4/4/5/5/6/6/6
-pieces for 1…8 players. B's base main supports four players; this PR does not
-change lobby capacity. Snapshots carry the budget, unlocked IDs, evidence IDs,
+pieces for 1…8 players. F is now included in this PR; MAX_PLAYERS is 8 and both
+LocalPlayer and remote placeholders use partySpawnOffset. Snapshots carry the budget, unlocked IDs, evidence IDs,
 current house, carried/dropped key and vigil progress. Missing events repair doors too.
 
 Concurrent cords require `min(initialRoster, livingSurvivors, 4)` distinct actors
@@ -62,8 +62,7 @@ alive, on foot, unhidden, range and line of sight each tick. Leases expire after
 must then be held again. One survivor can finish without dead teammates. No
 client-provided duration is trusted for this cooperation gate.
 
-Use schema **`gameplay-3-interiors`** after merging F's `gameplay-2`; resolve the
-single config version conflict to this value. Peers with old schemas are rejected.
+Use schema **`gameplay-4-party-interiors`** for the integrated F/E changes. Peers with old schemas are rejected.
 
 ## A/E: state and integration
 

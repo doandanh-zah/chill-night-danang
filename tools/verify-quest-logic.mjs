@@ -1,3 +1,4 @@
+import * as balance from '../src/config.js';
 // Node-only checks for B's quest/inventory/vehicle logic. No browser, no network.
 // Covers seeded placement, the host reducer (duplicates, ownership, death drops,
 // snapshot repair), ghost speed against cyclists and bike physics on real data.
@@ -336,7 +337,9 @@ console.log('verify-quest-logic: OK');
   const { CITY } = await import('../src/geography.js');
   const { collideInteriors } = await import('../src/interiors.js');
   for (const h of L.interiors) {
-    assert.deepEqual(h.footprint, CITY.buildings.find((b) => b.id === h.osmId).points);
+    const source = CITY.buildings.find((b) => b.id === h.osmId);
+    assert(source && !source.infill && source.kind !== 'infill', 'Quest houses use real OSM footprints, never procedural infill');
+    assert.deepEqual(h.footprint, source.points);
     assert.equal(h.rooms.length, 3);
     const p = { x: h.door.x, z: h.door.z };
     collideInteriors(L, p, 0.32);
@@ -391,6 +394,20 @@ console.log('verify-quest-logic: OK');
     assert.deepEqual(repaired.snapshot(), q.snapshot());
   }
   assert.deepEqual(budgets, [3, 4, 4, 5]);
+  if (balance.MAX_PLAYERS === 8) {
+    const rosterBudgets = Array.from({ length: 8 }, (_, i) => new QuestState(L, { playerCount: i + 1 }).evidenceBudget);
+    assert.deepEqual(rosterBudgets, [3, 4, 4, 5, 5, 6, 6, 6], 'All eight budgets use the actual F export');
+    const eight = new QuestState(L, { playerCount: 8 });
+    eight.stage = 'vigil'; eight.unlocked = L.interiors.map((h) => h.id); eight.syncInteriors();
+    const pads = L.interiors.at(-1).pads;
+    const roster = Array.from({ length: 8 }, (_, i) => ({ id: `R${i}`, ...pads[i % 4], alive: true, hidden: null, riding: null }));
+    assert.equal(eight.quorum(roster), 4);
+    for (let i = 0; i < 245 && eight.stage === 'vigil'; i++) {
+      roster.slice(0, 4).forEach((p, j) => eight.pulse(p, j));
+      const ev = eight.tick(0.05, roster); if (ev) eight.apply(ev);
+    }
+    assert.equal(eight.stage, 'shrine', 'Four distinct cords can finish an eight-player party gate');
+  }
   const injected = new QuestState(L, { playerCount: 4, difficultyFactor: () => 1 });
   assert.equal(injected.evidenceBudget, 3, 'F factor is injectable');
   console.log('Interior contracts passed: budgets', budgets);

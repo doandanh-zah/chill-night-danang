@@ -4,6 +4,27 @@ import { mulberry32 } from './rng.js';
 
 // OSM supplies only the footprint. Doorways and all room layouts are fiction.
 export const DOOR_WIDTH = 2.4;
+// C adds procedural infill to CITY.buildings. Keep those as obstacles, but
+// only real OSM footprints may become quest houses. Reuse a spatial index across
+// seeded rounds instead of scanning every building for every room/cell.
+const BUILDING_GRID = 32;
+const buildingCells = new Map();
+for (const building of CITY.buildings) {
+  const entry = { ...building, bounds: bounds(building.points) }, b = entry.bounds;
+  for (let z = Math.floor(b.z0 / BUILDING_GRID); z <= Math.floor(b.z1 / BUILDING_GRID); z++)
+    for (let x = Math.floor(b.x0 / BUILDING_GRID); x <= Math.floor(b.x1 / BUILDING_GRID); x++) {
+      const key = `${x},${z}`;
+      if (!buildingCells.has(key)) buildingCells.set(key, []);
+      buildingCells.get(key).push(entry);
+    }
+}
+function nearbyBuildings(box, padding = 8) {
+  const found = new Set();
+  for (let z = Math.floor((box.z0 - padding) / BUILDING_GRID); z <= Math.floor((box.z1 + padding) / BUILDING_GRID); z++)
+    for (let x = Math.floor((box.x0 - padding) / BUILDING_GRID); x <= Math.floor((box.x1 + padding) / BUILDING_GRID); x++)
+      for (const entry of buildingCells.get(`${x},${z}`) || []) found.add(entry);
+  return [...found].filter((o) => o.bounds.x1 >= box.x0 - padding && o.bounds.x0 <= box.x1 + padding && o.bounds.z1 >= box.z0 - padding && o.bounds.z0 <= box.z1 + padding);
+}
 const point = (L, c) => {
   const [x, z] = L.center(c);
   return { x, z };
@@ -53,16 +74,14 @@ export function placeInteriors(L, used) {
   const rng = mulberry32(L.seed ^ 0x1a7e2102),
     routes = L.bfs(L.spawnCell);
   const candidates = [];
-  const indexedBuildings = CITY.buildings.map((b) => ({ ...b, bounds: bounds(b.points) }));
   for (const b of CITY.buildings) {
+    if (b.infill || b.kind === 'infill') continue;
     const box = bounds(b.points),
       w = box.x1 - box.x0,
       d = box.z1 - box.z0;
     if (b.name || w < 14 || d < 16 || Math.max(w, d) < 24 || w > 40 || d > 50 || box.x0 < 40 || box.z0 < 40 || box.x1 > L.size.x - 40 || box.z1 > L.size.z - 40)
       continue;
-    const nearby = indexedBuildings.filter(
-      (o) => o.id !== b.id && o.bounds.x1 >= box.x0 - 8 && o.bounds.x0 <= box.x1 + 8 && o.bounds.z1 >= box.z0 - 8 && o.bounds.z0 <= box.z1 + 8,
-    );
+    const nearby = nearbyBuildings(box).filter((o) => o.id !== b.id);
     const cells = [];
     for (let iz = Math.floor(box.z0 / CELL); iz <= Math.floor(box.z1 / CELL); iz++)
       for (let ix = Math.floor(box.x0 / CELL); ix <= Math.floor(box.x1 / CELL); ix++) {
@@ -176,6 +195,7 @@ export function placeInteriors(L, used) {
   }
   L.interiors = selected.map((h, id) => {
     const walls = layoutWalls(h);
+    const neighbours = nearbyBuildings(h.bounds).filter((b) => b.id !== h.osmId);
     const searches = h.rooms.flatMap((r, i) =>
       [0, 1].map((j) => ({ id: i * 2 + j, house: id, room: i, x: r.x + (j ? 1 : -1) * 0.75, z: r.z + 0.6, shape: 'cabinet' })),
     );
@@ -191,7 +211,7 @@ export function placeInteriors(L, used) {
       for (let x = Math.floor(h.bounds.x0 / CELL); x <= Math.floor(h.bounds.x1 / CELL); x++) {
         const c = z * L.W + x,
           p = point(L, c);
-        if (inFootprint(h, p.x, p.z, 2.9) && !CITY.buildings.some((b) => b.id !== h.osmId && inside(p.x, p.z, b.points))) {
+        if (inFootprint(h, p.x, p.z, 2.9) && !neighbours.some((b) => inside(p.x, p.z, b.points))) {
           L.kind[c] = 2;
           used.add(c);
         }

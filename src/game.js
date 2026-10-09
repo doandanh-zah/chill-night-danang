@@ -141,16 +141,16 @@ export class Game {
     this.me.yaw = this.bestSpawnYaw();
 
     // Lights that follow the camera / remote survivors.
-    this.flashlight = new THREE.SpotLight(0xfff1d6, 0, 26, 0.5, 0.55, 1.4);
+    this.flashlight = new THREE.SpotLight(0xfff1d6, 0, 52, 0.6, 0.3, 1);
     this.flashlight.position.set(0.25, -0.2, 0);
     this.camera.add(this.flashlight);
-    this.flashlight.target.position.set(0.1, -0.15, -1);
+    this.flashlight.target.position.set(0.08, -0.1, -1);
     this.camera.add(this.flashlight.target);
     if (!this.camera.parent) this.scene.add(this.camera);
     this.remoteLights = [];
     if (this.quality !== 'low') {
       for (let i = 0; i < 3; i++) {
-        const l = new THREE.SpotLight(0xfff1d6, 0, 20, 0.5, 0.6, 1.4);
+        const l = new THREE.SpotLight(0xfff1d6, 0, 46, 0.55, 0.32, 1);
         this.scene.add(l, l.target);
         this.remoteLights.push(l);
       }
@@ -995,10 +995,8 @@ export class Game {
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;
     this.world.update(this.time, this.camera.position);
     const flashOn = alive && this.me.flash && !this.me.hidden && !this.jumpscare;
-    this.flashlight.intensity = flashOn ? 24 * (0.92 + Math.random() * 0.08) : 0;
-    const riverX = this.level.bridge
-      ? Math.min(Math.abs(this.camera.position.x - this.level.bridge.x0), Math.abs(this.camera.position.x - this.level.bridge.x1))
-      : 99;
+    this.flashlight.intensity = flashOn ? 46 * (0.94 + Math.random() * 0.06) : 0;
+    const riverX = this.level.bridge ? Math.min(Math.abs(this.camera.position.x - this.level.bridge.x0), Math.abs(this.camera.position.x - this.level.bridge.x1)) : 99;
     const onRiver = this.camera.position.x > this.level.bridge.x0 && this.camera.position.x < this.level.bridge.x1;
     this.audio.setRiver(onRiver ? 1 : Math.max(0, 1 - riverX / 14));
 
@@ -1233,7 +1231,7 @@ export class Game {
         const l = this.remoteLights[li++];
         l.position.copy(v.lightOrigin);
         l.target.position.copy(v.lightOrigin).addScaledVector(v.lightDir, 5);
-        l.intensity = bike ? 22 : 30;
+        l.intensity = bike ? 34 : 42;
       }
       // Proximity voice placement.
       if (this.voice) {

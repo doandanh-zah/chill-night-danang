@@ -1,6 +1,6 @@
 # Chill Night Danang
 
-Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) in Da Nang at 2 a.m. during a district-wide blackout. 1–4 players, 15–25 minute target rounds, PC and phone, Vietnamese and English.
+Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) in Da Nang at 2 a.m. during a district-wide blackout. 1–8 players, 15–25 minute target rounds, PC and phone, Vietnamese and English.
 
 ## Map
 
