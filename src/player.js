@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { PLAYER, NOISE } from './config.js';
+import { PLAYER, NOISE, partySpawnOffset } from './config.js';
 import { PROPS } from './level.js';
 
 // First-person controller for the local survivor.
@@ -36,9 +36,9 @@ export class LocalPlayer {
   }
 
   spawnOffset(index) {
-    const a = (index / 4) * Math.PI * 2;
-    this.x += Math.cos(a) * 0.9;
-    this.z += Math.sin(a) * 0.9;
+    const offset = partySpawnOffset(index);
+    this.x += offset.x;
+    this.z += offset.z;
     this.L.collide(this, PLAYER.radius);
   }
 

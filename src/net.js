@@ -17,16 +17,23 @@ export function makeCode() {
 function openPeer(id) {
   return new Promise((resolve, reject) => {
     const peer = id ? new Peer(id, { debug: 1 }) : new Peer({ debug: 1 });
-    const t = setTimeout(() => reject(new Error('timeout')), 15000);
-    peer.once('open', () => {
-      clearTimeout(t);
-      resolve(peer);
-    });
-    peer.once('error', (e) => {
+    const failed = (e) => {
       clearTimeout(t);
       peer.destroy();
       reject(e);
+    };
+    const t = setTimeout(() => {
+      peer.destroy();
+      reject(new Error('timeout'));
+    }, 15000);
+    peer.once('open', () => {
+      clearTimeout(t);
+      // Setup errors are fatal only BEFORE open. A later peer-unavailable
+      // (e.g. voice retry racing a departure) must not destroy the whole room.
+      peer.off('error', failed);
+      resolve(peer);
     });
+    peer.once('error', failed);
   });
 }
 
@@ -42,6 +49,8 @@ export class Net {
     this.id = null;
     this.code = null;
     this.solo = false;
+    this.lastHeard = new Map();
+    this.heartbeat = null;
   }
 
   on(type, fn) {
@@ -81,22 +90,41 @@ export class Net {
         });
         return;
       }
+      // Reserve immediately, including handshakes: simultaneous joins must not
+      // all see the same vacant eighth slot while waiting for WebRTC to open.
+      this.conns.set(conn.peer, conn);
+      let rejected = false;
+      const helloTimer = setTimeout(() => this.kick(conn.peer), 15000);
       conn.on('open', () => {
-        this.conns.set(conn.peer, conn);
+        this.lastHeard.set(conn.peer, performance.now());
+        if (this.locked) {
+          rejected = true;
+          conn.send({ t: 'reject', reason: 'started' });
+          setTimeout(() => conn.close(), 300);
+        }
       });
       conn.on('data', (msg) => {
+        if (rejected || !msg || typeof msg !== 'object') return;
+        this.lastHeard.set(conn.peer, performance.now());
+        if (msg.t === 'net-pong') return;
         if (msg?.t === 'hello' && msg.gameplay !== GAMEPLAY_VERSION) {
+          rejected = true;
           conn.send({ t: 'reject', reason: 'map' });
           setTimeout(() => conn.close(), 300);
           return;
         }
+        if (msg.t === 'hello') clearTimeout(helloTimer);
         this.emit('message', msg, conn.peer);
       });
       conn.on('close', () => {
-        this.conns.delete(conn.peer);
-        this.emit('leave', conn.peer);
+        clearTimeout(helloTimer);
+        if (this.conns.get(conn.peer) === conn) {
+          this.conns.delete(conn.peer);
+          this.lastHeard.delete(conn.peer);
+          this.emit('leave', conn.peer);
+        }
       });
-      conn.on('error', () => {});
+      conn.on('error', () => this.kick(conn.peer));
     });
     this.watchPeer();
     return this.code;
@@ -109,18 +137,27 @@ export class Net {
     this.code = code;
     await new Promise((resolve, reject) => {
       const conn = this.peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
-      const t = setTimeout(() => reject(new Error('timeout')), 12000);
-      this.peer.once('error', (e) => {
+      const t = setTimeout(() => {
+        conn.close();
+        reject(new Error('timeout'));
+      }, 12000);
+      const failed = (e) => {
         clearTimeout(t);
         reject(e);
-      });
+      };
+      this.peer.once('error', failed);
       conn.on('open', () => {
         clearTimeout(t);
+        this.peer.off('error', failed);
         this.hostConn = conn;
         conn.send({ ...hello, gameplay: GAMEPLAY_VERSION });
         resolve();
       });
       conn.on('data', (msg) => {
+        if (msg?.t === 'net-ping') {
+          if (conn.open) conn.send({ t: 'net-pong' });
+          return;
+        }
         if (STAMPED.has(msg?.t) && msg.gameplay !== GAMEPLAY_VERSION) msg = { t: 'reject', reason: 'map' };
         this.emit('message', msg, conn.peer);
       });
@@ -131,6 +168,17 @@ export class Net {
   }
 
   watchPeer() {
+    this.peer.on('error', (e) => this.emit('error', e));
+    if (this.isHost) this.heartbeat = setInterval(() => {
+      const now = performance.now();
+      for (const [id, conn] of this.conns) {
+        if (!conn.open) continue;
+        // PeerJS close is not guaranteed after a tab/network disappears. Keep
+        // lobby slots fresh; loading/round silence remains Game's authority.
+        if (!this.locked && now - (this.lastHeard.get(id) ?? now) > 12000) this.kick(id);
+        else conn.send({ t: 'net-ping' });
+      }
+    }, 2000);
     this.peer.on('disconnected', () => {
       // Lost the signalling server only; existing P2P links keep working.
       try {
@@ -156,15 +204,23 @@ export class Net {
   }
 
   kick(id) {
-    this.conns.get(id)?.close();
+    const conn = this.conns.get(id);
+    if (!conn) return;
+    this.conns.delete(id);
+    this.lastHeard.delete(id);
+    this.emit('leave', id);
+    conn.close();
   }
 
   close() {
+    this.handlers = {};
+    clearInterval(this.heartbeat);
     try {
       for (const c of this.conns.values()) c.close();
       this.hostConn?.close();
       this.peer?.destroy();
     } catch {}
-    this.handlers = {};
+    this.conns.clear();
+    this.lastHeard.clear();
   }
 }
