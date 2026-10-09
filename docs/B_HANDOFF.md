@@ -2,7 +2,8 @@
 
 Branch: **`codex/interiors-quests`**, base **`origin/main@3a77510`** lúc bắt đầu.
 Worktree riêng: `../backrooms-game-interiors`.
-PR: xem phần kết quả giao cuối tài liệu. Commit không có tên/co-author AI.
+PR: [#5 — OSM interiors + cooperative ferry quest](https://github.com/doandanh-zah/chill-night-danang/pull/5).
+Implementation commit: `44be5e5`. Commit không có tên/co-author AI.
 
 ## Đã làm trong đợt này
 
