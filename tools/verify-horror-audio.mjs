@@ -19,6 +19,17 @@ try {
     ensure(buffers.femalecry.duration > 25 && buffers.femalelaugh.duration > 6, 'Restored sobbing and approved laughter must decode in full');
     await loaded.ctx.close();
     const reports = [], wavs = [];
+    // Drive real audio-time frame updates, rather than testing one isolated beat.
+    function heartbeatFrames(a, seconds, fear = 1) {
+      const dt = 1 / 60;
+      a.heartbeat(dt, fear);
+      for (let frame = 1; frame < seconds * 60; frame++) {
+        a.ctx.suspend(frame * dt).then(() => {
+          a.heartbeat(dt, fear);
+          return a.ctx.resume();
+        });
+      }
+    }
     async function render(name, seconds, action, capture = false) {
       const ctx = new OfflineAudioContext(2, seconds * 48000, 48000), Original = window.AudioContext;
       let a;
@@ -50,7 +61,7 @@ try {
     const ambient = await render('ambient', 3, a => a.startAmbience());
     const replay = await render('replay', 3, a => { a.startAmbience(); a.stopAmbience(); a.startAmbience(); });
     ensure(replay.rms / ambient.rms > 0.3, 'Round replay lost ambience');
-    const mute = await render('master-mute', 5, a => { a.setVolume(0); a.startAmbience(); a.jumpscare(); a.ritual(); a.setTension(1, true); });
+    const mute = await render('master-mute', 5, a => { a.setVolume(0); a.startAmbience(); a.jumpscare(); a.ritual(); a.setTension(1, true); heartbeatFrames(a, 5); });
     ensure(mute.peak < 1e-7, 'Master mute must silence all horror events');
     const backgroundMuted = await render('background-mute', 3, a => { a.startAmbience(); a.setAmbientVolume(0); });
     const cry = await render('A-female-cry', 12, a => {
@@ -68,6 +79,8 @@ try {
       ensure(a.chaseLaugh.src.buffer.getChannelData(0).slice(-6 * 48000).every(x => x === 0), 'Laughter must leave at least six quiet seconds between phrases');
     });
     ensure(laugh.rms > 0.001, 'Chase with recorded laughter is inaudible');
+    const heart = await render('A-heartbeat', 6, a => heartbeatFrames(a, 6), true);
+    ensure(heart.rms > 0.03, 'Heartbeat is inaudible across repeated panic beats');
     // A smoothed slider has a brief transition; check the existing full-tail test below.
     const chase = await render('A-chase', 13, a => { a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true); }, true);
     ensure(chase.rms > backgroundMuted.rms * 1.2, 'Chase warning lost with background muted');
@@ -81,7 +94,8 @@ try {
     ensure(stopped.tailRms < 0.00001, 'Chase soundtrack keeps playing after losing its target');
     await render('A-jumpscare', 3, a => a.jumpscare(), true);
     await render('A-ritual', 5, a => a.ritual(), true);
-    await render('A-coincident-events', 6, a => { a.startAmbience(); a.setTension(1, true); a.ritual(); a.jumpscare(); a.fireWhoosh(0, 0, 0); a.heartbeat(0.1, 1); });
+    await render('A-chase-heartbeat', 6, a => { a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true); heartbeatFrames(a, 6); }, true);
+    await render('A-coincident-events', 6, a => { a.startAmbience(); a.setTension(1, true); a.ritual(); a.jumpscare(); a.fireWhoosh(0, 0, 0); heartbeatFrames(a, 6); });
     const ctx = new OfflineAudioContext(2, 48000, 48000), Original = window.AudioContext;
     let a;
     try { window.AudioContext = function () { return ctx; }; a = new AudioEngine(); } finally { window.AudioContext = Original; }

@@ -23,7 +23,7 @@ Repro trước sửa: host tải chậm hơn client để ép ready đến sớm
 - `tools/verify-gameplay-round-replay.mjs`: PASS 3 ván PeerJS liên tiếp cùng seed 42, ID khác nhau; ready đến sớm, gói ready/go của ván cũ, fullscreen treo, hủy lúc loading, timer cũ, spectator PC/touch (cả hướng nhìn khi trốn và độ cao mắt khi đạp xe), đổi người một lần mỗi thao tác và fallback khi người đang xem rời.
 - Toàn bộ B `verify-gameplay-solo`, `verify-gameplay-coop`, `verify-gameplay-ghost`: PASS, không có console/page error. Solo đi bộ 372 m + đạp xe 4.672 m đến dawn, không teleport; touch nhặt đồ, thuê/đạp/phanh xe và journal. Co-op 3 context kiểm unlock/chứng cứ/dây đồng thời, sync/repair, vật phẩm rơi khi chết/rời. Ghost kiểm director và apparition thật.
 - `PARTY_ROUND_PLAYERS=8 PARTY_EXPECT_UNIQUE_SPAWNS=8 ... tools/verify-party-peerjs.mjs`: PASS 8 context vào trận, 8 vị trí spawn riêng, 7 spectator targets, 28 cặp voice, version gate, người thứ 9 bị từ chối, chết/rời/snapshot và live difficulty. Dùng microphone giả.
-- `tools/verify-horror-audio.mjs`: PASS. Nhạc truy đuổi cùng giọng cười nữ RMS 0,040; sau khi tắt, RMS giây cuối 0. Master mute 0, ambient mute giữ cảnh báo; peak khi các hiệu ứng đồng thời 0,784 (<0,9). Dedupe, teardown, replay, reset/dispose nhân vật đều pass.
+- `tools/verify-horror-audio.mjs`: PASS. Nhạc truy đuổi cùng giọng cười nữ RMS 0,040; sau khi tắt, RMS giây cuối 0. Master mute 0, ambient mute giữ cảnh báo; peak khi các hiệu ứng đồng thời 0,834 (<0,9; chạy tim đập liên tục cùng các hiệu ứng). Dedupe, teardown, replay, reset/dispose nhân vật đều pass.
 
 Browser scripts chạy với `DANANG_URL=http://127.0.0.1:5204`, `PLAYWRIGHT_MODULE` và `DANANG_CHROMIUM` chỉ định Chromium có sẵn. Dev không có TURN env: đặt `DANANG_TEST_ICE_URL=https://chillnight.thezah.space/api/ice` để fixture lấy credential tạm qua endpoint công khai; không đọc/lưu API token nhà cung cấp. Bỏ biến này để test endpoint local. Bản replay/party bỏ continuous render/precompile trong harness, dùng render thật cho screenshot; không phải bằng chứng FPS. Solo/co-op/ghost giữ render thực.
 
@@ -36,3 +36,10 @@ Theo phản hồi mới, tiếng khóc bên sông và tiếng cười khi ma đu
 ## Chưa kiểm chứng
 
 Điện thoại vật lý/APK, Wi-Fi↔4G/5G, mic thật, FPS và chất âm bằng loa/tai nghe thật. Các browser context ở cùng một máy; không ép TURN-only trong đợt này. Chưa thử cân bằng bằng một nhóm người chơi thật. Không tự merge/deploy production trong đợt sửa.
+
+## Tăng tiếng tim theo phản hồi chủ dự án
+
+- Nhịp đổi từ `70 + 90 × fear` thành `90 + 110 × fear` BPM; tối đa 160 → 200 BPM. Gain đổi từ `0,15 + 0,55 × fear` thành `0,25 + 0,75 × fear`; tại fear 1 tăng 0,7 → 1,0 (khoảng 43%). Khoảng cách giữa hai tiếng đập đổi 170 → 120 ms. Giữ ngưỡng kích hoạt fear 0,15 và main volume.
+- Chỉ đổi heartbeat trong AudioEngine; giữ nguyên tiếng khóc/cười, AI, quest, network và đèn pin.
+- Build và `verify-horror-audio` PASS. Harness cập nhật heartbeat mỗi frame audio-time trong clip 6 giây, thay cho một nhịp đơn: tim RMS 0,185, tim + chase RMS 0,186; peak khi đồng thời nhiều hiệu ứng 0,834 (<0,9). Master mute peak 0, teardown/replay pass. Các nguồn còn phát ở cuối clip liên tục là do clip kết thúc giữa nhịp; kiểm tra teardown riêng xác nhận dọn nguồn.
+- Nghe thử: `raw/verification/A-heartbeat.wav`, `A-chase-heartbeat.wav`. Không chạy lại B/PeerJS vì không đổi gameplay/network. Chưa nghe trên loa/tai nghe/Android vật lý.

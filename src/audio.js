@@ -489,13 +489,13 @@ export class AudioEngine {
     if (fear < 0.15) return;
     this.heartTimer -= dt;
     if (this.heartTimer > 0) return;
-    const bpm = 70 + fear * 90;
+    const bpm = 90 + fear * 110;
     this.heartTimer = 60 / bpm;
     const c = this.ctx;
-    const vol = 0.15 + fear * 0.55;
+    const vol = 0.25 + fear * 0.75;
     for (const [delay, f] of [
       [0, 58],
-      [0.17, 48],
+      [0.12, 48],
     ]) {
       const o = c.createOscillator();
       o.type = 'sine';
