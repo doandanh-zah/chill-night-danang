@@ -495,3 +495,18 @@ nếu preview bị ẩn. Giữ dev server đang dùng; không tự tắt server 
   `noclip`), domain `chillnight.thezah.space`; `noclip.thezah.space` redirect 308 về đó.
   Project nối Git: **push lên `main` tự deploy production**, push branch khác tạo preview.
   Vì vậy merge/push vào `main` cần chủ dự án cho phép như một lần deploy. `.vercelignore` loại `raw/`.
+
+## 10. Tích hợp PR #11 — replay, ma và âm thanh
+
+`gameplay-8-dream-round-lifecycle` giữ gameplay giấc mơ/direct start/text ending và
+party voice của main, thêm round ID duy nhất cho start/ready/go. Host giữ ready tới
+sớm; fullscreen không chặn loading; callback/loading/timer cũ bị hủy khi về phòng.
+Ma cảnh báo 1,6 s, rượt tối đa 22 s (cuối ván 18 s), nghỉ ít nhất 32/18 s.
+Spectator xem từ mắt đồng đội với đèn pin, hướng nhìn khi trốn/đạp xe, nút đổi người.
+Tiếng khóc là bản phụ nữ nức nở đầu tiên; tiếng cười horror đã chọn và nhịp tim
+nhanh/to hơn giữ nguyên. Giữ các thay đổi main về phố/công viên/landmark, terrain
+interpolation, voice cả nhóm và đèn pin. Không gọi API voice.setFlat đã bị bỏ.
+
+Ghép với main `364d673`; build/map/logic/encounter, toàn bộ B solo/co-op/ghost,
+replay ba ván, dream direct và audio đều PASS. Chi tiết, giới hạn browser/mic/thiết bị
+trong docs/ROUND_REPLAY_CHASE_SPECTATOR.md; nguồn giọng trong docs/GHOST_VOICES.md.

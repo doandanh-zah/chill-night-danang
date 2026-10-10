@@ -1,3 +1,4 @@
+import { installIceFixture } from './verify-gameplay-ice-fixture.mjs';
 // B: real PeerJS co-op in three browser contexts (host + two clients) on one
 // machine. Checks quest/cash/item/bike sync, duplicate and racing requests,
 // snapshot repair, a death and a disconnect while carrying items/riding, and
@@ -27,6 +28,7 @@ async function tab(name, { oldGameplay = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: 400 } });
   await ctx.addInitScript(() => localStorage.setItem('cnd.settings', JSON.stringify({ quality: 'low' })));
   const p = await ctx.newPage();
+  await installIceFixture(p);
   if (oldGameplay)
     await p.route('**/src/config.js*', async (route) => {
       const response = await route.fetch();

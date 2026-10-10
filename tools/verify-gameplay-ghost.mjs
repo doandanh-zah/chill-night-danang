@@ -1,5 +1,7 @@
+import { installIceFixture } from './verify-gameplay-ice-fixture.mjs';
 // B: encounter director and apparition sting in real browsers (host + client
 // PeerJS). The ghost is placed far away on the host to force a re-form; the
+// dream begins through the bag interaction (fixture placement), and the
 // apparition is forced by clearing its schedule. Audio is checked by call, not
 // by listening.
 import assert from 'node:assert/strict';
@@ -12,6 +14,7 @@ async function tab(name) {
   const ctx = await browser.newContext({ viewport: { width: 960, height: 600 } });
   await ctx.addInitScript(() => localStorage.setItem('cnd.settings', JSON.stringify({ quality: 'low' })));
   const p = await ctx.newPage();
+  await installIceFixture(p);
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   p.on('console', (m) => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
   await p.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
@@ -34,7 +37,13 @@ try {
     const g = __cnd.game,
       ai = g.ai,
       L = g.level;
-    g.elapsed = 40;
+    const saved = { x: g.me.x, z: g.me.z };
+    const bag = { x: g.quest.sites.bag.x, z: g.quest.sites.bag.z };
+    Object.assign(g.me, bag);
+    Object.assign(g.local, bag);
+    g.request({ k: 'bag' });
+    Object.assign(g.me, saved); Object.assign(g.local, saved);
+    g.elapsed = (g.quest.dreamAt ?? 0) + 40;
     ai.wake([...g.players.values()].map((p) => ({ x: p.x, z: p.z })));
     const [x, z] = L.center(L.cellAt(g.quest.sites.ferry.x, g.quest.sites.ferry.z));
     ai.x = x;

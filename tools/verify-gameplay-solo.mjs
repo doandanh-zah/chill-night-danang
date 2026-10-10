@@ -1,3 +1,4 @@
+import { installIceFixture } from './verify-gameplay-ice-fixture.mjs';
 // B: full solo round in a real browser, plus touch controls on a phone-sized viewport.
 // Needs the dev server (DANANG_URL, default http://127.0.0.1:5179) and Playwright
 // (PLAYWRIGHT_MODULE / DANANG_CHROMIUM as in docs/DANANG_MAP.md).
@@ -19,6 +20,7 @@ async function open(opts, quality) {
     localStorage.setItem('cnd.lang', 'vi');
   }, quality);
   const page = await ctx.newPage();
+  await installIceFixture(page);
   // Reproducible physical-route fixture; other seeds/house counts are covered
   // by the logic suite. Replace only the test-served randomSeed function.
   await page.route('**/src/rng.js*', async (route) => {
@@ -30,8 +32,8 @@ async function open(opts, quality) {
   page.on('console', (m) => {
     if (m.type() === 'error') report.errors.push(m.text());
   });
-  await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('#title.show', { timeout: 60000 });
+  await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await page.waitForSelector('#title.show', { timeout: 120000 });
   return { ctx, page };
 }
 

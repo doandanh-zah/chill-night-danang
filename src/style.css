@@ -441,7 +441,7 @@ select:focus {
 }
 #spectate {
   position: absolute;
-  bottom: 18%;
+  bottom: max(132px, calc(env(safe-area-inset-bottom) + 132px));
   width: 100%;
   text-align: center;
   font-size: 26px;
@@ -451,6 +451,24 @@ select:focus {
   color: var(--dim);
   font-size: 18px;
 }
+
+#btn-spectate-next {
+  position: absolute;
+  bottom: max(76px, calc(env(safe-area-inset-bottom) + 76px));
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  background: #101a25ed;
+  color: var(--fg);
+  font: 20px var(--font);
+  cursor: pointer;
+  pointer-events: auto;
+}
+body.spectating #touch .tbtn:not(.t-menu):not(.t-mic) { display: none; }
+body.spectating #joy { display: none !important; }
+body.spectating :is(#objective, #nav-guide, #inv, #btn-map, #btn-journal) { display: none; }
 
 #hide-overlay {
   position: fixed;

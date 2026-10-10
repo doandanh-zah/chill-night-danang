@@ -1,10 +1,11 @@
 // Web Audio engine: positional one-shots, synthesized night ambience (river,
-// wind, distant motorbikes, drone, heartbeat, recorded chase/breath),
+// wind, distant motorbikes, drone, heartbeat, recorded female ghost voices),
 // and a shared reverb send for the echo between the buildings.
 
 const SFX = [
   'step0', 'step1', 'step2', 'step3', 'step4',
   'moan1', 'moan2', 'moan3', 'moan4', 'moan5', 'squeal', 'fscream1', 'fscream2', 'fscream3',
+  'femalecry', 'femalelaugh',
   'howl', 'weird1', 'weird2', 'weird3', 'weird4', 'weird5', 'bark1', 'bark2',
   'latch', 'click', 'creak1', 'creak2', 'dooropen', 'doorclose',
   'metalhit', 'metallight', 'bell', 'glitch1', 'glitch2', 'glitch3', 'glitch4',
@@ -234,32 +235,51 @@ export class AudioEngine {
     this.play('fscream3', { ...opts, vol: 0.22, rate: 0.64, delay: 0.34, duration: 1.3, attack: 0.15, reverb: 0.3, lowpass: 3200 });
   }
 
-  // Bake a sparse non-musical breath montage from shipped vocal/wood recordings.
-  // Gaps and unequal attacks avoid a metronomic loop; grain edges fade to zero.
-  organicBuffer(seconds, chase = false) {
+  // Play the prepared female performance, then leave silence between phrases.
+  // No lowered monster moans, animal howls or synthetic replacement voice.
+  vocalPhrase(name, seconds, at = 0.15) {
+    const source = this.buffers[name];
+    if (!source) return null;
     const rate = this.ctx.sampleRate;
     const buf = this.ctx.createBuffer(1, Math.floor(seconds * rate), rate);
     const out = buf.getChannelData(0);
-    const grains = chase
-      ? [['moan1', 0.2, 1.4, 0.83, 0.42], ['creak1', 1.8, 0.8, 0.73, 0.18], ['moan3', 3.1, 2.1, 0.74, 0.52], ['howl', 6.2, 1.7, 0.64, 0.23], ['moan2', 9.1, 2.2, 0.89, 0.47]]
-      : [['moan3', 0.8, 2.8, 0.65, 0.4], ['moan1', 5.9, 2.4, 0.75, 0.32], ['moan4', 11, 3, 0.68, 0.3]];
-    for (const [name, at, dur, pitch, gain] of grains) {
-      const source = this.buffers[name];
-      if (!source) continue;
-      const data = source.getChannelData(0);
-      for (let i = 0; i < dur * rate; i++) {
-        const dst = Math.floor(at * rate) + i;
-        const read = i * pitch * source.sampleRate / rate;
-        const k = Math.floor(read);
-        if (dst >= out.length || k + 1 >= data.length) break;
-        const phase = i / (dur * rate);
-        const fade = Math.min(1, phase * 8, (1 - phase) * 5);
-        out[dst] += (data[k] + (data[k + 1] - data[k]) * (read - k)) * fade * gain;
-      }
+    const data = source.getChannelData(0), length = Math.min(source.duration, seconds - at) * rate;
+    for (let i = 0; i < length; i++) {
+      const read = i * source.sampleRate / rate, k = Math.floor(read);
+      if (k + 1 >= data.length) break;
+      const fade = Math.min(1, i / (rate * 0.08), (length - i) / (rate * 0.15));
+      out[Math.floor(at * rate) + i] = (data[k] + (data[k + 1] - data[k]) * (read - k)) * fade;
     }
-    // The fallback preserves an audible warning if an asset failed to decode.
-    if (!grains.some(([name]) => this.buffers[name])) return this.noiseBuffer(seconds, true);
     return buf;
+  }
+
+  startChaseLaugh() {
+    this.stopChaseLaugh();
+    const buffer = this.buffers._chaseLaugh ||= this.vocalPhrase('femalelaugh', 13);
+    if (!buffer) return;
+    const c = this.ctx, src = c.createBufferSource(), gain = c.createGain();
+    src.buffer = buffer;
+    src.loop = true;
+    gain.gain.setValueAtTime(0, c.currentTime);
+    gain.gain.linearRampToValueAtTime(0.55, c.currentTime + 0.1);
+    src.connect(gain);
+    gain.connect(this.chase);
+    const voice = this.chaseLaugh = { src, gain };
+    src.onended = () => {
+      src.disconnect(); gain.disconnect();
+      if (this.chaseLaugh === voice) this.chaseLaugh = null;
+    };
+    src.start();
+  }
+
+  stopChaseLaugh() {
+    const voice = this.chaseLaugh;
+    if (!voice) return;
+    this.chaseLaugh = null;
+    const t = this.ctx.currentTime;
+    voice.gain.gain.cancelScheduledValues(t);
+    voice.gain.gain.setTargetAtTime(0, t, 0.035);
+    voice.src.stop(t + 0.25);
   }
 
   noiseBuffer(seconds, brown = false) {
@@ -278,6 +298,24 @@ export class AudioEngine {
   }
 
   // Continuous synthesized ambience, started once per round.
+  chaseScoreBuffer() {
+    const rate = this.ctx.sampleRate, seconds = 10;
+    const buffer = this.ctx.createBuffer(1, seconds * rate, rate);
+    const samples = buffer.getChannelData(0);
+    // Bowed low strings a semitone apart, with an uneven low pulse. This is
+    // an original score; it needs no downloaded recording or timer scheduler.
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / rate;
+      const bow = 0.68 + 0.22 * Math.sin(t * 2 * Math.PI * 6.4);
+      const pulse = Math.exp(-((t % 0.625) / 0.10));
+      const swell = 0.65 + 0.25 * Math.sin(t * Math.PI * 0.4);
+      const strings = Math.sin(2 * Math.PI * 110 * t + 0.025 * Math.sin(t * 29)) + 0.65 * Math.sin(2 * Math.PI * 116.54 * t) + 0.25 * Math.sin(2 * Math.PI * 220 * t);
+      const seam = Math.min(1, t / 0.02, (seconds - t) / 0.02);
+      samples[i] = seam * (strings * bow * swell * 0.13 + Math.sin(2 * Math.PI * 55 * t) * pulse * 0.24);
+    }
+    return buffer;
+  }
+
   startAmbience() {
     this.eventIds.clear();
     this.eventTimes.clear();
@@ -340,25 +378,22 @@ export class AudioEngine {
     this.droneGain.connect(this.amb);
     drone.start();
 
-    // Recorded breath/throat/wood with uneven phrasing replaces the detuned
-    // sawtooth pulse and narrow electronic screech. Quiet when not pursuing.
+    // Score and recorded female laughter share the targeted chase gate.
     this.chase = c.createGain();
     this.chase.gain.value = 0;
     this.chase.connect(this.sfx);
-    const breath = c.createBufferSource();
-    breath.buffer = this.organicBuffer(13, true);
-    breath.loop = true;
-    const throat = c.createBiquadFilter();
-    throat.type = 'lowpass';
-    throat.frequency.value = 2300;
-    breath.connect(throat);
-    throat.connect(this.chase);
-    breath.start();
+    const score = c.createBufferSource();
+    score.buffer = this.chaseScoreBuffer();
+    score.loop = true;
+    score.connect(this.chase);
+    score.start();
 
     this.amb.gain.setTargetAtTime(1, c.currentTime, 1.5);
   }
 
   stopAmbience() {
+    this.chaseActive = false;
+    this.stopChaseLaugh();
     for (const src of this.oneShots) {
       try { src.stop(); } catch {}
     }
@@ -403,14 +438,14 @@ export class AudioEngine {
     o.stop(t + dur + 0.1);
   }
 
-  // Compatibility name for the old Game hook. A sparse recorded exhalation
-  // replaces the synthetic pentatonic vowel; it is not a documented folk chant.
+  // Compatibility name for Game's positional ghost voice hook. The recording
+  // is a woman sobbing; the 35 s phrase leaves breathing room before repeat.
   lullaby() {
-    this.buffers._ghostBreath = this.organicBuffer(17);
-    const handle = this.loop('_ghostBreath', 1.5);
+    this.buffers._ghostCry ||= this.vocalPhrase('femalecry', 35);
+    const handle = this.loop('_ghostCry', 3);
     if (!handle) return null;
     const setVol = handle.setVol;
-    handle.setVol = (v) => setVol(Math.max(0, Math.min(1, v)) * 0.23);
+    handle.setVol = (v) => setVol(Math.max(0, Math.min(1, v)) * 0.42);
     return handle;
   }
 
@@ -453,7 +488,13 @@ export class AudioEngine {
   setTension(fear, chasing) {
     if (!this.chase) return;
     const t = this.ctx.currentTime;
-    this.chase.gain.setTargetAtTime(chasing ? 0.48 : 0, t, chasing ? 0.18 : 0.7);
+    if (!!chasing !== !!this.chaseActive) {
+      this.chaseActive = !!chasing;
+      this.chase.gain.cancelScheduledValues(t);
+      this.chase.gain.setTargetAtTime(chasing ? 0.65 : 0, t, chasing ? 0.08 : 0.2);
+      if (chasing) this.startChaseLaugh();
+      else this.stopChaseLaugh();
+    }
     this.droneGain.gain.setTargetAtTime(0.22 + fear * 0.32, t, 0.8);
   }
 
@@ -462,13 +503,13 @@ export class AudioEngine {
     if (fear < 0.15) return;
     this.heartTimer -= dt;
     if (this.heartTimer > 0) return;
-    const bpm = 70 + fear * 90;
+    const bpm = 90 + fear * 110;
     this.heartTimer = 60 / bpm;
     const c = this.ctx;
-    const vol = 0.15 + fear * 0.55;
+    const vol = 0.25 + fear * 0.75;
     for (const [delay, f] of [
       [0, 58],
-      [0.17, 48],
+      [0.12, 48],
     ]) {
       const o = c.createOscillator();
       o.type = 'sine';
