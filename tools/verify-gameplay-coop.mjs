@@ -15,6 +15,13 @@ const errors = [],
   teleports = [],
   report = { url: URL };
 await mkdir('raw/verification', { recursive: true });
+// Local development may intentionally have no TURN secret. Exercise the real
+// STUN/direct fallback and report that boundary rather than masking other 503s.
+const iceResponse = await fetch(`${URL}/api/ice`);
+const iceBody = await iceResponse.json();
+const localRelayUnconfigured = iceResponse.status === 503 && iceBody.error === 'relay-not-configured';
+assert(iceResponse.ok || localRelayUnconfigured, 'Unexpected ICE service failure');
+report.relay = { configured: !localRelayUnconfigured, localFallback: localRelayUnconfigured, expectedConsoleWarnings: [] };
 
 async function tab(name, { oldGameplay = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: 400 } });
@@ -27,7 +34,11 @@ async function tab(name, { oldGameplay = false } = {}) {
     });
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   p.on('console', (m) => {
-    if (m.type() === 'error') errors.push(`${name}: ${m.text()}`);
+    if (m.type() !== 'error') return;
+    const location = m.location().url;
+    if (localRelayUnconfigured && location === `${URL}/api/ice` && /503/.test(m.text())) {
+      report.relay.expectedConsoleWarnings.push(`${name}: local TURN not configured; STUN/direct path used`);
+    } else errors.push(`${name}: ${m.text()} (${location})`);
   });
   await p.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForSelector('#title.show', { timeout: 120000 });
@@ -158,7 +169,7 @@ try {
   const wallets = await Promise.all(all.map((p) => ev(p, () => __cnd.game.quest.wallet)));
   assert.deepEqual(wallets, [30000, 30000, 30000], 'Water pickup leaves the brought wallet unchanged');
 
-  // --- Host shakes the machine; then three people try to pay for two bikes ---
+  // --- Host buys water; then three people try to pay for two bikes ---
   await place(host, 'host@machine', S.machineFront.x, S.machineFront.z);
   await ev(host, () => __cnd.game.request({ k: 'machine' }));
   const expected = 25000;
