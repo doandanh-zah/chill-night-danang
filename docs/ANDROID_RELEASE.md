@@ -4,8 +4,8 @@
 
 - Game production: https://chillnight.thezah.space/
 - Trang tải: https://chillnight.thezah.space/android/
-- APK: https://chillnight.thezah.space/android/chill-night-danang-1.0.0.apk
-- Package `space.thezah.chillnight`, v1.0.0 / code 1, Android 8.0+ (min SDK 26, target 36).
+- APK: https://chillnight.thezah.space/android/chill-night-danang-1.0.1.apk
+- Package `space.thezah.chillnight`, v1.0.1 / code 2, Android 8.0+ (min SDK 26, target 36).
 - Đây là Android WebView shell mở production qua HTTPS. Gameplay/assets tải từ domain; cập nhật web có hiệu lực khi mở lại app. Cần Internet, không phải bản offline.
 - Release signing certificate SHA-256: `24cb1bdda6bbffcfe46490ed80f7b93a9447efc7773510f1d9955bad82eb16aa`.
 - Dung lượng và hash APK lấy trực tiếp từ `public/android/release.json`; `npm run verify:android` xác nhận lại bằng file thực tế.
@@ -15,7 +15,7 @@
 - Favicon ICO (16/32/48), PNG, Apple touch 180, PWA 192/512 và maskable.
 - Android launcher 5 mật độ, adaptive/round/monochrome; splash Android 12+ và loading/offline screen.
 - Open Graph/Twitter dùng ảnh JPEG 1200×630 và URL tuyệt đối ở HTML ban đầu, trên cả game và trang Android.
-- Master/prompts: `design/brand/README.md`. Dùng built-in imagegen, không tải ảnh bên thứ ba; đây là illustration quảng bá, không phải screenshot gameplay.
+- Master và nguồn chụp: `design/brand/README.md` + `capture.json`. Ảnh share chụp cảnh Cầu Rồng/nhân vật ma thật với hậu kỳ của game; icon render đúng hoa đăng trong quest. Camera/nhân vật được dàn để chụp, icon dùng ánh sáng studio. Không dùng ảnh AI.
 
 ## Native behavior
 
@@ -45,11 +45,12 @@ Signing key nằm ngoài Git tại `~/.local/share/chill-night-danang/android-si
 - `assembleRelease lintRelease`: pass; lint còn cảnh báo về phiên bản Gradle mới, backup Android 12, orientation và folder qualifier. Không có lint error.
 - `verify:android`: chữ ký v2, package/version/SDK, không debuggable/camera, SHA-256/size, allowlist origin (bao gồm URL giả mạo), lifecycle mute, kích thước favicon/OG/manifest.
 - Web build + verify-map + verify-quest-logic; browser low-quality full win/replay; solo (physical route + touch), coop và ghost đều pass trên branch này.
-- UI trang tải kiểm tra ở 375 px và desktop; game menu ở 844×390; kiểm tra file tải thực và metadata.
+- UI trang tải kiểm tra ở 375 px và desktop; game menu ở 844×390. Harness mới thực sự bấm nút, nhận download event, lưu file rồi kiểm size/SHA-256: Android Chrome emulation, desktop, link dự phòng, không JavaScript, release.json lỗi.
+- Trang hiển thị phản hồi sau khi bấm, tên APK và hướng dẫn Downloads/mở Chrome từ app chat. Phản hồi chỉ xác nhận yêu cầu tải, không đoán rằng file đã được lưu.
 - Browser harness dùng Chromium desktop emulation. Không có Android device/Android emulator kết nối; chưa chứng minh cài/chạy WebView, OS permission dialog, FPS hoặc voice nhiều máy Android thật.
 
 Nguồn API: [Android WebView](https://developer.android.com/develop/ui/views/layout/webapps/webview), [PermissionRequest](https://developer.android.com/reference/android/webkit/PermissionRequest), [Android 16 orientation và ngoại lệ game](https://developer.android.com/about/versions/16/behavior-changes-16).
 
 ## Git / deployment
 
-Branch `codex/android-domain-release`, dựa trên `origin/main` commit `a993990` (bốn PR F/E/D/C đã merge). Không sửa WIP ở checkout chung. Phát hành production từ branch này qua project Vercel có sẵn; PR giữ mở để chủ dự án review/merge. Cần merge PR để những lần auto-deploy từ main sau này tiếp tục chứa icon và trang tải APK.
+PR #8 đã merge ở `c803e13`. Bản sửa branding/download ở branch `codex/gameplay-branding-download` dựa trên commit này, không sửa WIP ở checkout chung. Xem `ANDROID_DOWNLOAD_FIX.md` cho kiểm chứng riêng của bản sửa. Các JSON verification v1.0.0 là snapshot lịch sử, không phải bản phát hành hiện tại.

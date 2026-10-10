@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-10",
+  "baseMain": "c803e13",
+  "branch": "codex/gameplay-branding-download",
+  "artifact": {
+    "name": "Chill Night Danang",
+    "version": "1.0.1",
+    "versionCode": 2,
+    "packageName": "space.thezah.chillnight",
+    "gameUrl": "https://chillnight.thezah.space/",
+    "minAndroid": "8.0",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "signing": "release",
+    "file": "chill-night-danang-1.0.1.apk",
+    "bytes": 234903,
+    "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+  },
+  "checks": {
+    "androidBuild": "PASS; assembleRelease lintRelease; 0 errors, 4 inherited warnings",
+    "releaseVerification": "PASS; signature/origin/mute/assets",
+    "webBuild": "PASS",
+    "devBrowser": "PASS; 5 saved downloads + input/audio lifecycle",
+    "builtBrowser": {
+      "url": "http://127.0.0.1:5202",
+      "downloads": [
+        {
+          "label": "android-chrome",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "direct-fallback",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "desktop",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "no-javascript",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "metadata-unavailable",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        }
+      ],
+      "mobileWidth": 375,
+      "menuLandscape": [
+        844,
+        390
+      ],
+      "lifecycleChecked": false,
+      "errors": [],
+      "limits": "Actual saved files in Chromium desktop and Android browser emulation; no physical Android device."
+    }
+  },
+  "production": {
+    "status": "pending"
+  },
+  "limits": [
+    "No physical Android installation/WebView/OS dialog/FPS/voice proof",
+    "Reported failure not reproduced on user device; existing IAB click saved v1.0.0, new UX provides feedback and fallback"
+  ],
+  "pr": "https://github.com/doandanh-zah/chill-night-danang/pull/9",
+  "preview": {
+    "deployment": "https://chill-night-danang-jel1z8des-lilzahs-projects.vercel.app",
+    "status": "READY",
+    "apkHttpStatus": 200,
+    "contentType": "application/vnd.android.package-archive",
+    "contentDisposition": "attachment; filename=\"chill-night-danang-1.0.1.apk\"",
+    "bytes": 234903,
+    "releaseMetadataMatches": true
+  }
+}
