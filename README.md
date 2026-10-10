@@ -19,7 +19,7 @@ Open the printed URL. To test multiplayer on one machine, open a second browser 
 npm run build
 ```
 
-`dist/` is a static site (relative paths), deployable to Vercel, Netlify, GitHub Pages or any static host. Multiplayer uses the free public PeerJS signalling server and Google STUN; players behind strict NATs may fail to connect without a TURN server.
+`dist/` is a static site (relative paths), deployable to any static host. Multiplayer uses public PeerJS signalling and STUN, plus `/api/ice` on Vercel for short-lived TURN credentials. Cross-network connections require server-side `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` (Cloudflare Realtime); static-only hosting needs an equivalent endpoint. Direct/LAN connections remain available when TURN is unconfigured. Setup and verification: [docs/ROOM_JOIN_FIX.md](docs/ROOM_JOIN_FIX.md).
 
 ## Code map
 

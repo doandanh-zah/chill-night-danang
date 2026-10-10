@@ -10,6 +10,7 @@ const roundPlayers = Number(process.env.PARTY_ROUND_PLAYERS || 6);
 assert([6, 8].includes(roundPlayers));
 const expectedSpawns = Number(process.env.PARTY_EXPECT_UNIQUE_SPAWNS || roundPlayers);
 const url = process.env.DANANG_URL || 'http://127.0.0.1:5179';
+const relayOnly = process.env.RELAY_ONLY === '1';
 const browser = await chromium.launch({ headless: true,
   ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}),
   args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required',
@@ -17,7 +18,7 @@ const browser = await chromium.launch({ headless: true,
     ...(process.env.PARTY_AUDIO_FILE ? [`--use-file-for-fake-audio-capture=${process.env.PARTY_AUDIO_FILE}`] : [])] });
 // Derive each link's bitrate from its own RTCStats timestamps, so staggered
 // getStats calls under CPU load cannot inflate the measured upload.
-const report = { url, contexts: 8, physicalDevices: false, fakeMicrophone: true, renderMode: 'backdrop disposed; continuous 3D and shader precompile disabled in harness; game logic/HUD/PeerJS/WebRTC unchanged; no FPS claim', errors: [] };
+const report = { url, relayOnly, contexts: 8, physicalDevices: false, fakeMicrophone: true, renderMode: 'backdrop disposed; continuous 3D and shader precompile disabled in harness; game logic/HUD/PeerJS/WebRTC unchanged; no FPS claim', errors: [] };
 const pages = [];
 const ev = (p, fn, arg) => p.evaluate(fn, arg);
 const waitAll = (all, fn, arg, timeout = 60000) => Promise.all(all.map((p) => p.waitForFunction(fn, arg, { timeout })));
@@ -25,7 +26,15 @@ const log = (s) => console.log(new Date().toISOString(), s);
 await mkdir('raw/verification', { recursive: true });
 async function tab(name, old = false) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: 400 }, permissions: ['microphone'] });
-  await ctx.addInitScript(() => localStorage.setItem('cnd.settings', JSON.stringify({ quality: 'low' })));
+  await ctx.addInitScript(({relayOnly}) => {
+    localStorage.setItem('cnd.settings', JSON.stringify({ quality: 'low' }));
+    if (relayOnly) {
+      const Original = window.RTCPeerConnection;
+      window.RTCPeerConnection = class extends Original {
+        constructor(config, ...args) { super({...config, iceTransportPolicy:'relay'}, ...args); }
+      };
+    }
+  }, {relayOnly});
   const p = await ctx.newPage(); p.ctx = ctx;
   await p.route('**/src/main.js*', async (route) => {
     const r = await route.fetch();
@@ -48,7 +57,22 @@ async function mesh(all, n) {
   await waitAll(all, (n) => __party.voice?.remotes.size === n && [...__party.voice.remotes.values()].every((r) => r.src && r.call.peerConnection?.connectionState === 'connected'), n - 1, 90000);
   const stats = await Promise.all(all.map((p) => ev(p, () => __party.voice.diagnostics())));
   assert(stats.every((s) => s.length === n - 1));
-  return { pairs: stats.reduce((s, r) => s + r.length, 0) / 2, perPeer: stats.map((s) => s.length) };
+  const result = { pairs: stats.reduce((s, r) => s + r.length, 0) / 2, perPeer: stats.map((s) => s.length) };
+  if (relayOnly) {
+    const candidates = await Promise.all(all.map(p => ev(p, async () => {
+      const connections = Object.values(__party.net.peer.connections).flat().filter(c => c.peerConnection?.connectionState === 'connected');
+      return Promise.all(connections.map(async c => {
+        const rows = await c.peerConnection.getStats();
+        return [...rows.values()].filter(s => s.type === 'candidate-pair' && s.state === 'succeeded' && s.nominated).map(s => ({type:c.type, local:rows.get(s.localCandidateId)?.candidateType, remote:rows.get(s.remoteCandidateId)?.candidateType}));
+      }));
+    })));
+    const pairs = candidates.flat(2);
+    assert(pairs.length && pairs.every(s => s.local === 'relay' && s.remote === 'relay'));
+    assert(pairs.filter(s => s.type === 'media').length >= n * (n - 1));
+    assert(pairs.filter(s => s.type === 'data').length >= 2 * (n - 1));
+    result.allDataAndVoiceRelay = true;
+  }
+  return result;
 }
 try {
   const host = await tab('Host'); pages.push(host);
@@ -228,6 +252,6 @@ try {
   console.error(e);
   throw e;
 } finally {
-  await writeFile('raw/verification/party-peerjs.json', JSON.stringify(report, null, 2));
+  await writeFile(`raw/verification/party-peerjs${relayOnly ? '-relay' : ''}.json`, JSON.stringify(report, null, 2));
   await browser.close();
 }

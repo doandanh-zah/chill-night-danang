@@ -1,0 +1,731 @@
+{
+  "date": "2026-10-10",
+  "baseMain": "5206a22",
+  "branch": "codex/fix-room-join",
+  "productionDeployed": false,
+  "relayConfigured": true,
+  "crossNetworkFixed": false,
+  "checks": {
+    "webBuild": "PASS",
+    "serverCredentialUnitChecks": "PASS (mock provider)",
+    "roomDirect": {
+      "url": "http://127.0.0.1:5203",
+      "relayOnly": false,
+      "errors": [],
+      "limits": "Independent Chromium contexts, real signalling/WebRTC; no physical Wi-Fi/cellular device proof.",
+      "accepted": true,
+      "pairs": [
+        {
+          "local": "host",
+          "remote": "host"
+        }
+      ],
+      "missingRoom": "Room not found. Ask the host to resend the code and keep the lobby open.",
+      "retryAfterFailure": true,
+      "startedReject": true,
+      "cancelAndRetry": true
+    },
+    "partyRegression": {
+      "url": "http://127.0.0.1:5203",
+      "contexts": 8,
+      "physicalDevices": false,
+      "fakeMicrophone": true,
+      "renderMode": "backdrop disposed; continuous 3D and shader precompile disabled in harness; game logic/HUD/PeerJS/WebRTC unchanged; no FPS claim",
+      "errors": [],
+      "nonfatalPeerError": {
+        "type": "peer-unavailable",
+        "peerAlive": true
+      },
+      "versionGate": true,
+      "sixMesh": {
+        "pairs": 15,
+        "perPeer": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "capRace": {
+        "accepted": 2,
+        "rejectedFull": 1,
+        "hostDataConnections": 7
+      },
+      "eightMesh": {
+        "pairs": 28,
+        "perPeer": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "uniqueRosterIndices": true,
+      "voiceReconnect": true,
+      "lobbyLeaveRejoin": true,
+      "lobbyLayout": {
+        "rows": 8,
+        "scrollHeight": 304,
+        "clientHeight": 117,
+        "lastRowVisible": true,
+        "buttons": [
+          {
+            "id": "btn-start",
+            "top": 358,
+            "bottom": 402
+          },
+          {
+            "id": "btn-mic",
+            "top": 306,
+            "bottom": 350
+          }
+        ],
+        "viewport": 390,
+        "controlsReachable": [
+          "btn-start",
+          "btn-mic"
+        ]
+      },
+      "voice": {
+        "seconds": 8.022,
+        "pairs": 28,
+        "peers": [
+          {
+            "connected": 7,
+            "uploadKbps": 124.81958855850002,
+            "downloadKbps": 122.83312461184195,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 123.6987436901574,
+            "downloadKbps": 123.0106157194778,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 123.71768462653941,
+            "downloadKbps": 123.00566737246288,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 122.79869129774794,
+            "downloadKbps": 123.13028651795007,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 122.71655071432694,
+            "downloadKbps": 123.14374577063913,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 122.96392433673239,
+            "downloadKbps": 123.12027981734296,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 122.38494322547427,
+            "downloadKbps": 123.24585254390875,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          },
+          {
+            "connected": 7,
+            "uploadKbps": 121.71178672790087,
+            "downloadKbps": 123.3145829972155,
+            "packetsLost": 0,
+            "maxBitrates": [
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ],
+              [
+                24000
+              ]
+            ],
+            "codecs": [
+              "audio/opus"
+            ]
+          }
+        ]
+      },
+      "mute": true,
+      "roundContexts": 6,
+      "round": [
+        {
+          "players": 6,
+          "seed": 4036780219,
+          "ai": true,
+          "skins": 8,
+          "me": {
+            "x": 502.9,
+            "z": 662
+          },
+          "dataPCs": 5,
+          "mediaPCs": 5
+        },
+        {
+          "players": 6,
+          "seed": 4036780219,
+          "ai": false,
+          "skins": 8,
+          "me": {
+            "x": 502,
+            "z": 662.9
+          },
+          "dataPCs": 1,
+          "mediaPCs": 5
+        },
+        {
+          "players": 6,
+          "seed": 4036780219,
+          "ai": false,
+          "skins": 8,
+          "me": {
+            "x": 501.1,
+            "z": 662
+          },
+          "dataPCs": 1,
+          "mediaPCs": 5
+        },
+        {
+          "players": 6,
+          "seed": 4036780219,
+          "ai": false,
+          "skins": 8,
+          "me": {
+            "x": 502,
+            "z": 661.1
+          },
+          "dataPCs": 1,
+          "mediaPCs": 5
+        },
+        {
+          "players": 6,
+          "seed": 4036780219,
+          "ai": false,
+          "skins": 8,
+          "me": {
+            "x": 502.84852813742384,
+            "z": 662.8485281374238
+          },
+          "dataPCs": 1,
+          "mediaPCs": 5
+        },
+        {
+          "players": 6,
+          "seed": 4036780219,
+          "ai": false,
+          "skins": 8,
+          "me": {
+            "x": 501.15147186257616,
+            "z": 662.8485281374238
+          },
+          "dataPCs": 1,
+          "mediaPCs": 5
+        }
+      ],
+      "snapshotBytes": 471,
+      "spawnIntegration": {
+        "uniqueLocalPositions": 6,
+        "expected": 6,
+        "integrated": "game.js and player.js both use partySpawnOffset; no injected spawn patch"
+      },
+      "questScaling": {
+        "count": 6,
+        "evidence": 6,
+        "quorum": 4
+      },
+      "spectator": {
+        "uniqueTargets": 5,
+        "wrap": true,
+        "text": "Watching: HostTap / click to switch"
+      },
+      "snapshotMovement": true,
+      "liveDifficulty": {
+        "initial": {
+          "ctx": {
+            "fuses": 0,
+            "power": false,
+            "playerCount": 6,
+            "elapsed": 0.37239999997615825
+          },
+          "chase": 5.3999999999999995
+        },
+        "afterDeath": {
+          "ctx": {
+            "fuses": 0,
+            "power": false,
+            "playerCount": 5,
+            "elapsed": 0.5218999999761583
+          },
+          "chase": 5.220000000000001
+        },
+        "afterDisconnect": {
+          "fuses": 0,
+          "power": false,
+          "playerCount": 4,
+          "elapsed": 0.9709000000059602
+        }
+      },
+      "hostAuthority": true
+    },
+    "missingRelayUI": {
+      "url": "http://127.0.0.1:5203",
+      "relayOnly": true,
+      "errors": [],
+      "limits": "Independent Chromium contexts, real signalling/WebRTC; no physical Wi-Fi/cellular device proof.",
+      "missingRelayError": "Cross-network connections are not configured on the server yet. Try the same Wi-Fi while this is being fixed."
+    },
+    "androidDownloadAndLifecycle": {
+      "url": "http://127.0.0.1:5203",
+      "downloads": [
+        {
+          "label": "android-chrome",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "direct-fallback",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "desktop",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "no-javascript",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        },
+        {
+          "label": "metadata-unavailable",
+          "file": "chill-night-danang-1.0.1.apk",
+          "bytes": 234903,
+          "sha256": "b5a0a6592d289458255d3cf1274dfb9dbbfd0849cd367f562a7cf27dd0f11a73"
+        }
+      ],
+      "mobileWidth": 375,
+      "menuLandscape": [
+        844,
+        390
+      ],
+      "lifecycleChecked": true,
+      "errors": [],
+      "limits": "Actual saved files in Chromium desktop and Android browser emulation; no physical Android device."
+    },
+    "roomRelay": {
+      "url": "http://127.0.0.1:5203",
+      "relayOnly": true,
+      "errors": [],
+      "limits": "Independent Chromium contexts, real signalling/WebRTC; no physical Wi-Fi/cellular device proof.",
+      "accepted": true,
+      "pairs": [
+        {
+          "local": "relay",
+          "remote": "relay"
+        }
+      ],
+      "missingRoom": "Room not found. Ask the host to resend the code and keep the lobby open.",
+      "retryAfterFailure": true,
+      "startedReject": true,
+      "cancelAndRetry": true,
+      "voiceRelay": [
+        {
+          "sentBytes": 3754,
+          "receivedBytes": 3692,
+          "pairs": [
+            {
+              "local": "relay",
+              "remote": "relay"
+            }
+          ]
+        },
+        {
+          "sentBytes": 3802,
+          "receivedBytes": 3748,
+          "pairs": [
+            {
+              "local": "relay",
+              "remote": "relay"
+            },
+            {
+              "local": "relay",
+              "remote": "relay"
+            }
+          ]
+        }
+      ],
+      "relayRound": {
+        "players": 2,
+        "sameSeed": true,
+        "snapshotMovement": true
+      }
+    },
+    "previewEndpoint": {
+      "status": 200,
+      "credentialTtlMinutes": 120,
+      "providerSecretsAbsentFromResponse": true,
+      "providerSecretsAbsentFromBuild": true,
+      "deploymentProtectionRetained": true
+    },
+    "partyRelay": {
+      "relayOnly": true,
+      "contexts": 8,
+      "physicalDevices": false,
+      "fakeMicrophone": true,
+      "sixMesh": {
+        "pairs": 15,
+        "perPeer": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "allDataAndVoiceRelay": true
+      },
+      "eightMesh": {
+        "pairs": 28,
+        "perPeer": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "allDataAndVoiceRelay": true
+      },
+      "capRace": {
+        "accepted": 2,
+        "rejectedFull": 1,
+        "hostDataConnections": 7
+      },
+      "voiceReconnect": true,
+      "lobbyLeaveRejoin": true,
+      "roundContexts": 6,
+      "snapshotMovement": true,
+      "hostAuthority": true,
+      "errors": [],
+      "voice": {
+        "pairs": 28,
+        "sampleSeconds": 8.016,
+        "uploadKbps": [
+          123.13711801883359,
+          123.4528946705678,
+          122.01319285994425,
+          122.17903798677965,
+          121.77046106376503,
+          122.0372279246507,
+          122.03327380217578,
+          122.5335157772331
+        ],
+        "downloadKbps": [
+          34.887601392781654,
+          17.539380038061058,
+          34.81928711632269,
+          52.3924985973423,
+          69.83930188395209,
+          87.17638054681483,
+          87.25910936132796,
+          87.11760360260139
+        ],
+        "packetsLostDuringSample": [
+          8,
+          8,
+          9,
+          4,
+          11,
+          13,
+          9,
+          8
+        ],
+        "limits": "Fake microphones; connectivity/RTP proof only, no physical speech/audio-quality claim."
+      }
+    }
+  },
+  "beforeTurnDiagnostics": [
+    {
+      "name": "peerjs-default",
+      "candidates": [],
+      "errors": [
+        {
+          "url": "stun:eu-0.turn.peerjs.com:3478",
+          "code": 701,
+          "message": "STUN host lookup received error."
+        },
+        {
+          "url": "stun:us-0.turn.peerjs.com:3478",
+          "code": 701,
+          "message": "STUN host lookup received error."
+        },
+        {
+          "url": "stun:eu-0.turn.peerjs.com:3478",
+          "code": 701,
+          "message": "STUN host lookup received error."
+        },
+        {
+          "url": "stun:us-0.turn.peerjs.com:3478",
+          "code": 701,
+          "message": "STUN host lookup received error."
+        },
+        {
+          "url": "turn:eu-0.turn.peerjs.com:3478?transport=udp",
+          "code": 701,
+          "message": "TURN host lookup received error."
+        },
+        {
+          "url": "turn:us-0.turn.peerjs.com:3478?transport=udp",
+          "code": 701,
+          "message": "TURN host lookup received error."
+        },
+        {
+          "url": "turn:us-0.turn.peerjs.com:3478?transport=udp",
+          "code": 701,
+          "message": "TURN host lookup received error."
+        },
+        {
+          "url": "turn:eu-0.turn.peerjs.com:3478?transport=udp",
+          "code": 701,
+          "message": "TURN host lookup received error."
+        }
+      ]
+    },
+    {
+      "name": "published-openrelay-static-auth",
+      "candidates": [],
+      "errors": [
+        {
+          "url": "stun:staticauth.openrelay.metered.ca:80",
+          "code": 701,
+          "message": "STUN host lookup received error."
+        },
+        {
+          "url": "turn:staticauth.openrelay.metered.ca:80?transport=udp",
+          "code": 701,
+          "message": "TURN host lookup received error."
+        }
+      ]
+    }
+  ],
+  "remaining": "TURN provider key required; forced-relay data/voice and production checks pending",
+  "physicalDevices": false,
+  "preview": "https://chill-night-danang-1max5ypmr-lilzahs-projects.vercel.app",
+  "relayVerified": true,
+  "physicalCrossNetworkVerified": false
+}
