@@ -55,5 +55,29 @@ version mới chặn peer cũ không có schema này.
 Báo cáo/ảnh nằm trong `raw/verification/` (ignored) của worktree tích hợp,
 bao gồm `dream-direct/report.json`, `B-gameplay-solo-report.json`,
 `B-gameplay-coop-report.json`, `production-report.json`.
+Co-op local trả 503 `relay-not-configured` từ `/api/ice` do worktree không có
+TURN secret. Các context nối PeerJS/WebRTC qua STUN/direct thật; bài kiểm tra
+ghi cảnh báo riêng và vẫn kiểm lỗi console khác. Không chứng minh relay/NAT.
+
 Browser chạy Chromium trên một máy; chưa chứng minh voice, nhiệt/FPS hoặc
 kết nối qua điện thoại/hai máy thật. Playtest độ khó vẫn cần người chơi thật.
+
+## Kết quả bản ghép cuối, 10/10/2026
+
+- Build production PASS, 97 modules. Map PASS 3 seed; quest logic PASS 5 seed,
+  giữ cả budget/quorum/interior contracts.
+- Direct-start/replay/ending/menu PASS, không lỗi JavaScript; lần chạy local
+  vào ván khoảng 2,95 s, replay 4,07 s (không phải cam kết thời gian tải thiết bị khác).
+- Solo desktop PASS đến thả đèn: đi bộ 739 m, đạp xe 5.153 m, không teleport,
+  không crash; AI đóng băng, hai lần driver tự vòng tránh bằng input thật.
+  Touch PASS: joystick, phanh về 0, giữ E, nhật ký và các vùng HUD.
+- Co-op PASS 3 context: 3 nhà, 4 chứng cứ/nhà, ba người giữ dây đồng thời;
+  wallet/rent race, snapshot repair, chết/rời mạng và nhặt lại đồ hội tụ.
+  Không lỗi console ngoài cảnh báo TURN chưa cấu hình được ghi riêng.
+- Production browser PASS: map baked 4.629 buildings, chỉ đường/minimap,
+  không dev hook/cinematic UI, lỗi tải map được hiển thị. Không lỗi JavaScript.
+
+Các lần browser chạy đồng thời từng quá thời gian tải/chụp ảnh; các kết quả PASS
+trên là chạy lại lần lượt trên bản ghép cuối. Lỗi route của driver tại một ô lưới
+chứa tường đã được sửa bằng `openCellAt`, cùng quy tắc với chỉ đường trong game;
+không nới collision hay dịch chuyển nhân vật để vượt bài kiểm tra solo.

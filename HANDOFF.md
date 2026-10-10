@@ -4,7 +4,7 @@
 
 `gameplay-7-dream-direct`: vào thẳng ngoài nhà số 17, túi bờ sông mới gây
 blackout/grace, quay lại cửa khóa; ví tiền mang theo, 3 máy/3 trạm/12 xe.
-Hai kết kể bằng chữ. Tích hợp từ `main` 9509ffe, giữ khám nhà, ghép thư, dây
+Hai kết kể bằng chữ. Tích hợp trên `main` 25adb9b, giữ khám nhà, ghép thư, dây
 chuông, TURN, Android/download, voice và các bản sửa playtest hiện có. WIP bản
 đồ/cinematic ở checkout chung không đưa vào commit. Kiểm chứng và phạm vi:
 [docs/DREAM_GAMEPLAY_DIRECT.md](docs/DREAM_GAMEPLAY_DIRECT.md).
