@@ -1,6 +1,8 @@
 import { MONSTER, GRACE_SECONDS, DIRECTOR, difficultyFactor } from './config.js';
 import { LIGHT_OFF } from './level.js';
 
+const wrapAngle = (a) => a - Math.PI * 2 * Math.floor((a + Math.PI) / (Math.PI * 2));
+
 // Host-only simulation of the entity. Pure logic: reads player snapshots and noise
 // events, writes its own position/state and emits events for the host to broadcast.
 export class MonsterAI {
@@ -61,7 +63,7 @@ export class MonsterAI {
     let bestD = -1;
     for (const c of L.walkable) {
       let m = Infinity;
-      for (const p of players) m = Math.min(m, L.cellDist(c, L.cellAt(p.x, p.z)));
+      for (const p of players) m = Math.min(m, L.cellDist(c, L.openCellAt(p.x, p.z)));
       if (m > 45) continue; // 180 m, instead of the outer edge of a 1.6 km district.
       if (L.neighbours(c).length && m > bestD) {
         bestD = m;
@@ -171,10 +173,10 @@ export class MonsterAI {
         const d = Math.hypot(p.x - this.x, p.z - this.z);
         let range = (MONSTER.vision + (p.flash ? MONSTER.visionFlashBonus : 0)) * difficultyFactor(ctx.playerCount);
         if (p.crouch) range *= 0.65;
-        if (!p.flash && L.light[L.cellAt(p.x, p.z)] === LIGHT_OFF) range *= 0.5;
+        if (!p.flash && L.light[L.openCellAt(p.x, p.z)] === LIGHT_OFF) range *= 0.5;
         if (d > range) continue;
         const ang = Math.atan2(p.x - this.x, p.z - this.z);
-        let diff = Math.abs(((ang - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+        let diff = Math.abs(wrapAngle(ang - this.yaw));
         if (d > 2.2 && diff > MONSTER.fov / 2) continue;
         if (!L.los(this.x, this.z, p.x, p.z)) continue;
         this.seenAt[p.id] = this.time;
@@ -434,16 +436,16 @@ export class MonsterAI {
     if (live.length && this.rng() < 0.45) {
       // Drift toward survivors without homing in exactly.
       const p = this.rng.pick(live);
-      const pc = L.cellAt(p.x, p.z);
+      const pc = L.openCellAt(p.x, p.z);
       for (let i = 0; i < 10; i++) {
         c = this.randomCellNear(pc, 5);
         if (L.cellDist(c, pc) >= 2.5) break;
       }
     } else {
-      c = this.randomCellNear(L.cellAt(this.x, this.z), 30);
+      c = this.randomCellNear(L.openCellAt(this.x, this.z), 30);
       if (this.avoid) {
         const ac = L.cellAt(this.avoid.x, this.avoid.z);
-        for (let i = 0; i < 8 && L.cellDist(c, ac) < 6; i++) c = this.randomCellNear(L.cellAt(this.x, this.z), 30);
+        for (let i = 0; i < 8 && L.cellDist(c, ac) < 6; i++) c = this.randomCellNear(L.openCellAt(this.x, this.z), 30);
       }
     }
     const [x, z] = L.center(c);
@@ -482,10 +484,10 @@ export class MonsterAI {
     const direct = Math.hypot(gx - this.x, gz - this.z) < 14 && L.los(this.x, this.z, gx, gz) && this.clearCorridor(gx, gz);
     if (!direct) {
       this.repathT -= dt;
-      const goalCell = L.cellAt(gx, gz);
+      const goalCell = L.openCellAt(gx, gz);
       if (!this.path || this.repathT <= 0 || this.path[this.path.length - 1] !== goalCell) {
         this.repathT = 0.6;
-        this.path = L.path(L.cellAt(this.x, this.z), goalCell);
+        this.path = L.path(L.openCellAt(this.x, this.z), goalCell);
         this.pathI = 1;
       }
       if (this.path && this.pathI < this.path.length) {
@@ -515,7 +517,7 @@ export class MonsterAI {
     this.z = pos.z;
     this.speed = moved / Math.max(dt, 1e-4);
     const targetYaw = Math.atan2(dx, dz);
-    let diff = ((targetYaw - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    let diff = wrapAngle(targetYaw - this.yaw);
     this.yaw += diff * Math.min(1, dt * 8);
     this.anim = speed > 3.2 ? 'run' : 'walk';
     // Unstick: if barely moving for a while, re-path.

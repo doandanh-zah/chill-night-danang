@@ -12,7 +12,8 @@ import { NavigationHud } from './navigation.js';
 import { MAP_REVEAL_SECONDS } from './drops.js';
 import { QuestState, HOLD, PRICE, RANGE } from './quest.js';
 import { QuestProps } from './quest-props.js';
-import { BIKE, stepBike, dismountSpot, parkedColliders } from './bike.js';
+import { BIKE, stepBike, dismountSpot, parkedColliders, wrapAngle } from './bike.js';
+import { PoseTrack } from './interp.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,6 +27,7 @@ const QUEST_REQUESTS = new Set([
   'roomSearch',
   'assemble',
   'bag',
+  'home',
   'machine',
   'rent',
   'mount',
@@ -43,12 +45,13 @@ const HOLD_KINDS = {
   roomSearch: HOLD.roomSearch,
   cord: HOLD.cord,
   bag: HOLD.bag,
+  home: HOLD.home,
   search: HOLD.search,
   call: HOLD.call,
   release: HOLD.release,
 };
 // Prompts that only explain why something is not possible yet.
-const INFO_KINDS = new Set(['doorNeed', 'stationPoor', 'stationEmpty', 'shrineNeed', 'callNeed', 'releaseNeed']);
+const INFO_KINDS = new Set(['doorNeed', 'machinePoor', 'machineEmpty', 'stationPoor', 'stationEmpty', 'shrineNeed', 'callNeed', 'releaseNeed']);
 
 // One round of "Chuyến đò cuối". The host runs the authoritative simulation
 // (ghost, quest, wallet, items, bike ownership, deaths); everyone renders and
@@ -119,6 +122,7 @@ export class Game {
         tz: 0,
         tyaw: 0,
         bikeYaw: 0,
+        track: new PoseTrack(),
         view: null,
       };
       this.players.set(r.id, p);
@@ -163,7 +167,7 @@ export class Game {
     this.mview = new MonsterView(this.human);
     this.mview.root.visible = false;
     this.scene.add(this.mview.root);
-    this.mon = { x: 0, z: 0, yaw: 0, s: 'dormant', a: 'idle', v: 0, t: null, tx: 0, tz: 0, tyaw: 0 };
+    this.mon = { x: 0, z: 0, yaw: 0, s: 'dormant', a: 'idle', v: 0, t: null, tx: 0, tz: 0, tyaw: 0, track: new PoseTrack() };
     this.mbreath = this.audio.lullaby();
 
     this.bikeT = 8 + Math.random() * 10;
@@ -204,7 +208,6 @@ export class Game {
     document.body.classList.add('ingame');
     $('hud').classList.remove('hidden');
     if (isTouch) $('touch').classList.remove('hidden');
-    for (const id of this.players.keys()) this.voice?.setFlat(id, false);
   }
 
   destroy() {
@@ -236,7 +239,6 @@ export class Game {
     $('fade').style.background = '#000';
     $('fade').style.transition = 'none';
     document.body.classList.remove('ingame', 'riding', 'spectating');
-    for (const id of this.players.keys()) this.voice?.setFlat(id, true);
     this.scene.traverse((o) => {
       if (o.isMesh && o.parent === null) o.geometry?.dispose();
     });
@@ -270,13 +272,15 @@ export class Game {
         p.pitch = msg.pitch;
         p.flags = msg.f;
         p.talk = msg.v;
+        p.ts = msg.ts;
+        p.rawBy = msg.b !== undefined ? msg.by : undefined;
+        p.track.push(msg.ts, msg.x, msg.z, msg.yaw, p.rawBy);
         // Only the rider the host assigned may move a bike.
         const b = this.quest.bikeOf(from);
         if (b && msg.b === b.id) {
           b.x = msg.x;
           b.z = msg.z;
           b.yaw = msg.by;
-          p.bikeYaw = msg.by;
         }
       } else if (msg.t === 'noise') {
         if (this.ai) this.ai.hear(msg.x, msg.z, msg.r, this.aiCtx(), msg.spot);
@@ -322,7 +326,8 @@ export class Game {
     for (const p of this.players.values()) if (p.alive && !p.escaped) n++;
     const hunting = this.quest.hunting;
     // Calling her name wakes her even if the group raced through the quiet start.
-    return { fuses: this.quest.threat, power: hunting, playerCount: n, elapsed: hunting ? Math.max(this.elapsed, GRACE_SECONDS) : this.elapsed };
+    const dreamElapsed = this.quest.dreamAt === null ? 0 : Math.max(0, this.elapsed - this.quest.dreamAt);
+    return { fuses: this.quest.threat, power: hunting, playerCount: n, elapsed: hunting ? Math.max(dreamElapsed, GRACE_SECONDS) : dreamElapsed };
   }
 
   // Where the host believes a player is: its own simulation, or the latest report.
@@ -345,6 +350,7 @@ export class Game {
     }
     if (QUEST_REQUESTS.has(req.k)) {
       const ev = this.quest.validate(req, this.actor(p));
+      if (ev?.a === 'bag') ev.at = this.elapsed;
       if (ev) this.hostEvent({ k: 'q', ...ev });
       return;
     }
@@ -445,6 +451,7 @@ export class Game {
             this.audio.play(s.type === 'locker' ? 'dooropen' : 'creak2', { pos: [s.x, this.level.heightAt(s.x, s.z) + 1, s.z], vol: 0.8, reverb: 0.3 });
             p.x = p.tx = s.exitX;
             p.z = p.tz = s.exitZ;
+            p.track.reset();
           }
         }
         break;
@@ -552,13 +559,19 @@ export class Game {
         break;
       }
       case 'bag':
+        L.enterDream();
         play('creak2', { vol: 0.5, rate: 1.4, pos: at(s.bag, 0.3) });
         this.showFeed(t('gotBag', { n: who }));
         break;
+      case 'home':
+        play('latch', { vol: 0.4, pos: at(s.home) });
+        play('creak1', { vol: 0.2, rate: 0.7, pos: at(s.home) });
+        this.showFeed(t('gotHome'));
+        break;
       case 'machine':
-        play('metalhit', { vol: 0.9, rate: 1.1, pos: at(s.machine), reverb: 0.4 });
-        play('metallight', { vol: 0.6, rate: 1.5, pos: at(s.machine, 0.2) });
-        if (this.isHost) this.ai?.hear(s.machine.x, s.machine.z, 12, this.aiCtx(), null);
+        { const machine = s.machines[ev.id ?? 0];
+        play('metallight', { vol: 0.35, rate: 1.5, pos: at(machine, 0.2) });
+        if (this.isHost) this.ai?.hear(machine.x, machine.z, 3, this.aiCtx(), null); }
         if (mine) {
           this.me.stamina = 1;
           this.me.exhausted = false;
@@ -566,7 +579,7 @@ export class Game {
         this.showFeed(t('gotMachine', { n: who, v: money(PRICE.machine), w: money(q.wallet) }));
         break;
       case 'rent':
-        play('latch', { vol: 0.7, pos: at(s.station) });
+        play('latch', { vol: 0.7, pos: at(q.bikes[ev.bike]) });
         this.showFeed(t('rented', { n: who, w: money(q.wallet) }));
         if (mine) this.startRidingLocal(ev.bike);
         break;
@@ -578,7 +591,7 @@ export class Game {
         if (mine) this.finishDismount(q.bikes[ev.bike]);
         break;
       case 'dock':
-        play('latch', { vol: 0.7, pos: at(s.station) });
+        play('latch', { vol: 0.7, pos: at(q.bikes[ev.bike]) });
         this.showFeed(t('docked', { n: who, v: money(PRICE.deposit), w: money(q.wallet) }));
         if (mine) this.finishDismount(q.bikes[ev.bike], true);
         break;
@@ -664,9 +677,13 @@ export class Game {
   // Host -> clients state, ~15 Hz. The quest snapshot is resent whenever it
   // changed and once a second, so a dropped/reordered event self-repairs.
   makeSnap() {
-    const ps = [];
+    const ps = [],
+      ts = Math.round(performance.now());
     for (const p of this.players.values()) {
       const local = p.id === this.myId;
+      // Each pose keeps its author's timestamp (and bike yaw) so receivers can
+      // replay it evenly, even though the host re-samples clients here.
+      const by = local ? this.riding?.pose.yaw : p.rawBy;
       ps.push([
         p.id,
         +(local ? p.x : p.tx).toFixed(2),
@@ -678,10 +695,13 @@ export class Game {
         p.alive ? 1 : 0,
         p.escaped ? 1 : 0,
         p.talk ? 1 : 0,
+        local ? ts : (p.ts ?? 0),
+        by === undefined ? null : +by.toFixed(3),
       ]);
     }
     const snap = {
       t: 'snap',
+      ts,
       e: +this.elapsed.toFixed(2),
       m: this.ai.active ? this.ai.snapshot() : null,
       p: ps,
@@ -707,6 +727,7 @@ export class Game {
     this.mapUntil = Math.max(this.mapUntil, s.mapUntil || 0);
     if (s.q && s.q.seq > this.quest.seq) {
       this.quest.restore(s.q);
+      if (this.quest.stage !== 'arrive') this.level.enterDream();
       this.reconcileRiding();
       this.lastStage = this.quest.stage;
     }
@@ -714,8 +735,6 @@ export class Game {
       if (rider === this.myId) continue;
       const b = this.quest.bikes[id];
       if (b && b.rider === rider) Object.assign(b, { x, z, yaw });
-      const p = this.players.get(rider);
-      if (p) p.bikeYaw = yaw;
     }
     if (s.m) {
       // She re-formed elsewhere (director warp): jump there instead of gliding through walls.
@@ -723,11 +742,14 @@ export class Game {
         this.mon.w = s.m.w;
         this.mon.x = s.m.x;
         this.mon.z = s.m.z;
+        this.mon.track.reset();
       }
       if (this.mon.s === 'dormant') {
         this.mon.x = s.m.x;
         this.mon.z = s.m.z;
+        this.mon.track.reset();
       }
+      this.mon.track.push(s.ts, s.m.x, s.m.z, s.m.yaw);
       this.mon.tx = s.m.x;
       this.mon.tz = s.m.z;
       this.mon.tyaw = s.m.yaw;
@@ -737,12 +759,13 @@ export class Game {
       this.mon.t = s.m.t;
       this.mon.h = s.m.h;
     }
-    for (const [id, x, z, yaw, pitch, flags, hidden, alive, escaped, talk] of s.p) {
+    for (const [id, x, z, yaw, pitch, flags, hidden, alive, escaped, talk, ts, by] of s.p) {
       const p = this.players.get(id);
       if (!p || id === this.myId) continue;
       p.tx = x;
       p.tz = z;
       p.tyaw = yaw;
+      p.track.push(ts, x, z, yaw, by ?? undefined);
       p.pitch = pitch;
       p.flags = flags;
       p.talk = talk;
@@ -793,6 +816,7 @@ export class Game {
     }
     this.riding = null;
     this.me.eye = PLAYER.eye;
+    this.me.lean = 0;
     this.me.speed = 0;
     this.me.vx = this.me.vz = 0;
     document.body.classList.remove('riding');
@@ -830,13 +854,19 @@ export class Game {
     }
     const before = r.pose.yaw;
     r.steer += ((frozen ? 0 : mv.x) - r.steer) * Math.min(1, dt * 10);
+    r.pose.y = this.me.groundY;
     const res = stepBike(this.level, r.pose, { throttle: frozen ? -1 : -mv.y, steer: r.steer, sprint: wantSprint }, dt);
     // Keep the view relative to the handlebars, with a limited free look.
-    this.me.yaw += r.pose.yaw - before;
-    const off = ((this.me.yaw - r.pose.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    if (Math.abs(off) > 2.1) this.me.yaw = r.pose.yaw + Math.sign(off) * 2.1;
+    // (stepBike keeps the bike yaw wrapped, so take the short way round.)
+    this.me.yaw += wrapAngle(r.pose.yaw - before);
+    const off = wrapAngle(this.me.yaw - r.pose.yaw);
+    if (Math.abs(off) > 2.1) this.me.yaw -= off - Math.sign(off) * 2.1;
+    // Lean the view a touch into the turn, more the faster we carve it.
+    const lean = Math.max(-0.07, Math.min(0.07, -(r.pose.turn || 0) * Math.abs(r.pose.speed) * 0.011));
+    this.me.lean += (lean - this.me.lean) * Math.min(1, dt * 4);
     this.me.x = r.pose.x;
     this.me.z = r.pose.z;
+    this.me.settle(dt);
     this.me.eye += (BIKE.eye - this.me.eye) * Math.min(1, dt * 6);
     this.me.speed = 0;
     this.me.sprinting = wantSprint;
@@ -894,6 +924,7 @@ export class Game {
       }
       if (actions.flash) this.me.toggleFlash();
       me.x = this.me.x;
+      me.gy = this.me.groundY;
       me.z = this.me.z;
       me.yaw = this.me.yaw;
       me.pitch = this.me.pitch;
@@ -918,10 +949,13 @@ export class Game {
       } else this.voiceNoiseT = 0.1;
     }
 
-    // Smooth remote survivors toward their latest reported state.
-    const k = 1 - Math.exp(-dt * 10);
+    // Replay remote survivors slightly in the past (interp.js), so their
+    // walking and riding stays even when network packets arrive bunched.
+    const k = 1 - Math.exp(-dt * 10),
+      nowMs = performance.now();
     for (const p of this.players.values()) {
       if (p.id === this.myId) continue;
+      if (p.track.sample(p, nowMs, dt)) continue;
       p.x += (p.tx - p.x) * k;
       p.z += (p.tz - p.z) * k;
       p.yaw += angleDiff(p.tyaw, p.yaw) * k;
@@ -975,7 +1009,7 @@ export class Game {
         Object.assign(this.mon, { x: sn.x, z: sn.z, yaw: sn.yaw, s: sn.s, a: sn.a, v: sn.v, t: sn.t, h: sn.h });
       }
     } else {
-      if (this.mon.s !== 'dormant') {
+      if (this.mon.s !== 'dormant' && !this.mon.track.sample(this.mon, nowMs, dt)) {
         this.mon.x += (this.mon.tx - this.mon.x) * k;
         this.mon.z += (this.mon.tz - this.mon.z) * k;
         this.mon.yaw += angleDiff(this.mon.tyaw, this.mon.yaw) * k;
@@ -988,7 +1022,7 @@ export class Game {
       this.netT = 1 / NET_HZ;
       if (this.isHost) this.net.broadcast(this.makeSnap());
       else if (alive) {
-        const st = { t: 'st', x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
+        const st = { t: 'st', ts: Math.round(performance.now()), x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
         if (this.riding) {
           st.b = this.riding.id;
           st.by = +this.riding.pose.yaw.toFixed(3);
@@ -1018,7 +1052,7 @@ export class Game {
       const p = ap.root.position;
       if (this.audio.event?.('apparition', { pos: [p.x, p.y + 1.5, p.z], ref: 10, maxDistance: 90 })) this.fear = Math.max(this.fear, 0.45);
     }
-    this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer } : null);
+    this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer, y: this.me.groundY } : null);
     // After props.update so riders sit on this frame's bike pose.
     this.updateRemoteViews(dt);
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;
@@ -1057,9 +1091,9 @@ export class Game {
       case 'unhide':
         return this.request({ k: 'unhide' });
       case 'machine':
-        return this.request({ k: 'machine' });
+        return this.request({ k: 'machine', id: target.id });
       case 'rent':
-        return this.request({ k: 'rent' });
+        return this.request({ k: 'rent', station: target.id });
       case 'mount':
         return this.request({ k: 'mount', bike: target.id });
       case 'take':
@@ -1113,6 +1147,7 @@ export class Game {
       if (h.kind === 'unlock') this.request({ k: 'unlock', id: h.id });
       else if (h.kind === 'roomSearch') this.request({ k: 'roomSearch', id: this.quest.house, slot: h.id });
       else if (h.kind === 'bag') this.request({ k: 'bag' });
+      else if (h.kind === 'home') this.request({ k: 'home' });
       else if (h.kind === 'search') this.request({ k: 'search', id: h.id });
       else if (h.kind === 'call') this.request({ k: 'call' });
       else if (h.kind === 'release') this.request({ k: 'release', spot: h.id });
@@ -1124,9 +1159,9 @@ export class Game {
     const q = this.quest,
       s = q.sites;
     if (this.riding) {
-      const front = q.stationFront();
+      const station = q.nearestStation(this.me), front = q.stationFront(station);
       // Offer the return only after a ride, so E right after renting means "get off".
-      if (this.riding.travel > 8 && Math.hypot(front.x - this.me.x, front.z - this.me.z) < RANGE.station && q.freeSlot() >= 0) return { kind: 'dock' };
+      if (this.riding.travel > 8 && Math.hypot(front.x - this.me.x, front.z - this.me.z) < RANGE.station && q.freeSlot(station) >= 0) return { kind: 'dock' };
       return { kind: 'dismount' };
     }
     const fx = -Math.sin(this.me.yaw);
@@ -1150,14 +1185,17 @@ export class Game {
     for (const d of this.level.drops) if (!this.collectedDrops.has(d.id)) consider('drop', d.id, d.x, d.z, R + 0.3);
     for (const h of this.level.hides) if (!this.occupied.has(h.id)) consider('hide', h.id, h.x, h.z, R + 0.4);
     if (q.stage === 'arrive') consider('bag', 0, s.bag.x, s.bag.z, RANGE.bag - 0.2);
-    if (!q.shaken) consider('machine', 0, s.machine.x, s.machine.z, RANGE.machine + 0.3);
-    if (q.bikes.some((b) => b.locked)) {
+    if (q.stage === 'home') { const h = q.homeFront(); consider('home', 0, h.x, h.z, RANGE.home - 0.2); }
+    s.machines.forEach((m, i) => {
+      const kind = q.shakenMachines.includes(i) ? 'machineEmpty' : q.wallet >= PRICE.machine ? 'machine' : 'machinePoor';
+      consider(kind, i, m.x, m.z, RANGE.machine + 0.3);
+    });
+    s.stations.forEach((station, i) => { if (q.bikes.some((b) => b.locked && q.slots[b.slot].station === i)) {
       const kind = q.wallet >= PRICE.bike ? 'rent' : 'stationPoor';
-      consider(kind, 0, s.station.x, s.station.z, RANGE.station);
-    }
+      consider(kind, i, station.x, station.z, RANGE.station);
+    } });
     for (const b of q.bikes) if (!b.locked && b.rider === null) consider('mount', b.id, b.x, b.z, RANGE.mount - 0.2);
-    if (!['arrive', 'bike'].includes(q.stage))
-      for (const c of s.ferry.containers) if (!q.searched.includes(c.id)) consider('search', c.id, c.x, c.z, RANGE.search);
+    if (!['arrive', 'home', 'bike'].includes(q.stage)) for (const c of s.ferry.containers) if (!q.searched.includes(c.id)) consider('search', c.id, c.x, c.z, RANGE.search);
     for (const [name, it] of Object.entries(q.items)) if (it.ground) consider('take', name, it.x, it.z, RANGE.item - 0.2);
     if (q.stage === 'interiors') {
       const h = this.level.interiors[q.house];
@@ -1240,7 +1278,7 @@ export class Game {
       const visible = p.alive && !p.escaped && p.hidden === null;
       v.root.visible = visible;
       if (!visible) continue;
-      const gy = this.level.heightAt(p.x, p.z);
+      const gy = (p.gy = this.level.surfaceAt(p.x, p.z, p.gy));
       const crouch = p.flags & F_CROUCH;
       // Riders sit on the rendered bike (posed by props.update this frame).
       const bike = p.flags & F_BIKE ? this.props.bikeViewOf(p.id) : null;
@@ -1265,26 +1303,8 @@ export class Game {
         l.target.position.copy(v.lightOrigin).addScaledVector(v.lightDir, 5);
         l.intensity = bike ? 34 : 42;
       }
-      // Proximity voice placement.
-      if (this.voice) {
-        const head = { x: p.x, y: (crouch ? 1.0 : 1.6) + gy, z: p.z };
-        const occ = !this.level.los(this.camera.position.x, this.camera.position.z, p.x, p.z);
-        this.voice.position(p.id, head, null, 1, occ);
-      }
     }
     for (; li < this.remoteLights.length; li++) this.remoteLights[li].intensity = 0;
-    // Voice gain for dead/escaped speakers.
-    if (this.voice) {
-      const meAlive = this.local.alive && !this.local.escaped;
-      for (const p of this.players.values()) {
-        if (p.id === this.myId) continue;
-        const pAlive = p.alive && !p.escaped;
-        if (pAlive) continue;
-        // The dead can talk among themselves; survivors cannot hear them.
-        if (!meAlive) this.voice.position(p.id, null, this.camera.position, 1, false);
-        else this.voice.position(p.id, null, this.camera.position, 0, false);
-      }
-    }
   }
 
   updateMonsterView(dt) {
@@ -1296,7 +1316,8 @@ export class Game {
     }
     if (this.jumpscare) return;
     mv.root.visible = true;
-    mv.root.position.set(m.x, this.level.heightAt(m.x, m.z), m.z);
+    m.gy = this.level.surfaceAt(m.x, m.z, m.gy);
+    mv.root.position.set(m.x, m.gy, m.z);
     mv.root.rotation.y = m.yaw;
     // She glides: one hanging idle pose, leaning further into faster movement.
     const target = m.a === 'run' ? 1 : m.a === 'walk' ? 0.3 : 0;
@@ -1332,7 +1353,7 @@ export class Game {
       // Follow their eyes: a trailing camera could land behind a wall in a
       // narrow room, while the dead player's flashlight was always disabled.
       const eye = p.flags & F_BIKE ? BIKE.eye : crouch ? PLAYER.crouchEye : PLAYER.eye;
-      this.camera.position.set(p.x, eye + this.level.heightAt(p.x, p.z), p.z);
+      this.camera.position.set(p.x, eye + (p.gy ?? this.level.heightAt(p.x, p.z)), p.z);
       $('hide-overlay').className = 'hidden';
     }
     this.camera.rotation.set(p.pitch, p.yaw, 0, 'YXZ');
@@ -1405,19 +1426,9 @@ export class Game {
 
   localEscaped() {
     this.me.hidden = null;
-    $('fade').style.transition = 'opacity 1.2s';
-    $('fade').style.background = '#fff';
-    $('fade').style.opacity = 1;
-    const big = $('big');
-    this.defer(() => {
-      big.textContent = t('youEscaped');
-      big.className = 'good';
-      $('fade').style.background = '#000';
-    }, 1400);
-    this.defer(() => {
-      big.className = 'hidden';
-      $('fade').style.opacity = 0;
-    }, 4200);
+    this.cancelHold();
+    // The result panel owns the conclusion. No delayed DOM writes from this
+    // round may cover the result or a replay started from its menu.
   }
 
   updateAudio(dt) {
@@ -1481,7 +1492,7 @@ export class Game {
       }
     }
     this.bikeT -= dt;
-    if (this.bikeT <= 0) {
+    if (this.bikeT <= 0 && this.quest.stage === 'arrive') {
       this.bikeT = 15 + Math.random() * 25;
       const a = Math.random() * Math.PI * 2;
       const r = 60 + Math.random() * 40;
@@ -1614,7 +1625,8 @@ export class Game {
   updateObjective() {
     const o = $('objective');
     let text = this.objectiveText();
-    if (this.elapsed < GRACE_SECONDS && this.quest.stage !== 'dawn') text += ` · ${t('graceLeft', { s: Math.ceil(GRACE_SECONDS - this.elapsed) })}`;
+    const grace = this.aiCtx().elapsed;
+    if (this.quest.stage !== 'arrive' && grace < GRACE_SECONDS && this.quest.stage !== 'dawn') text += ` · ${t('graceLeft', { s: Math.ceil(GRACE_SECONDS - grace) })}`;
     if (o.textContent !== text) o.textContent = text;
   }
 
@@ -1635,9 +1647,14 @@ export class Game {
   }
 
   updateHud() {
-    this.navigation.update(this);
     const me = this.local;
     const alive = me.alive && !me.escaped;
+    // The E target stays per-frame (presses act on it); only the DOM text and
+    // bars are refreshed at 20 Hz, since per-frame DOM writes cost phones heat.
+    this.interactTarget = alive && !this.jumpscare ? this.findInteractTarget() : null;
+    if (this.time < (this.hudNext || 0)) return;
+    this.hudNext = this.time + 0.05;
+    this.navigation.update(this);
     const sec = Math.floor(this.elapsed);
     $('clock').textContent = `${String((sec / 60) | 0).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     this.updateObjective();
@@ -1649,7 +1666,6 @@ export class Game {
     const prompt = $('prompt');
     const breathBtn = $('touch').querySelector('.t-breath');
     if (alive && !this.jumpscare) {
-      this.interactTarget = this.findInteractTarget();
       const it = this.interactTarget;
       const label = it ? this.promptText(it) : '';
       const holdable = it && HOLD_KINDS[it.kind];
@@ -1690,7 +1706,7 @@ const SILENT_SECONDS = 10;
 const MONSTER_FACE_Y = 1.72;
 
 function angleDiff(a, b) {
-  return ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  return wrapAngle(a - b);
 }
 
 export function money(v) {

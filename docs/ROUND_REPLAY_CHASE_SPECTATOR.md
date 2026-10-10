@@ -43,3 +43,13 @@ Theo phản hồi mới, tiếng khóc bên sông và tiếng cười khi ma đu
 - Chỉ đổi heartbeat trong AudioEngine; giữ nguyên tiếng khóc/cười, AI, quest, network và đèn pin.
 - Build và `verify-horror-audio` PASS. Harness cập nhật heartbeat mỗi frame audio-time trong clip 6 giây, thay cho một nhịp đơn: tim RMS 0,185, tim + chase RMS 0,186; peak khi đồng thời nhiều hiệu ứng 0,834 (<0,9). Master mute peak 0, teardown/replay pass. Các nguồn còn phát ở cuối clip liên tục là do clip kết thúc giữa nhịp; kiểm tra teardown riêng xác nhận dọn nguồn.
 - Nghe thử: `raw/verification/A-heartbeat.wav`, `A-chase-heartbeat.wav`. Không chạy lại B/PeerJS vì không đổi gameplay/network. Chưa nghe trên loa/tai nghe/Android vật lý.
+
+## Ghép main mới trước merge PR #11
+
+Tích hợp `origin/main` tại `364d673` (PR #17, bao gồm các thay đổi bản đồ/Cầu Rồng/voice). Giữ start trực tiếp tại nhà 17, mở túi mới bắt đầu grace, kết bằng chữ đứng yên sau result, không cinematic; voice cả nhóm gồm người bị bắt tiếp tục nói.
+
+Round ID thay seed-only ready/go; callback kết và phần tải chậm kiểm đúng đối tượng round, không xóa ready tới sớm. Kết quả hiện ngay theo contract mới, không phục hồi timer/fade cinematic cũ. Spectator vẫn xem từ mắt đồng đội, dùng độ cao terrain đã nội suy của main, giữ nút đổi và hướng nhìn khi trốn. Bỏ lời gọi `voice.setFlat` vì party voice mới không có phương thức đó.
+
+GAMEPLAY_VERSION mới: `gameplay-8-dream-round-lifecycle`, giữ cả schema giấc mơ và handshake round ID. Harness ghost mở túi qua request host với fixture đặt vị trí, rồi mới ép director/apparition; không giả định đồng hồ nguy hiểm bắt đầu từ lúc load.
+
+Build (97 modules), map 3 seed, quest logic 5 seed và encounter 1/8 người đều PASS. Browser integration chạy lần lượt trên cổng 5204: replay 3 ván, dream direct, solo, co-op, ghost và audio đều PASS, không page error. Solo đi bộ 739 m + xe 5.153 m, không teleport/crash; co-op 4 nhà/4 chứng cứ, 3 người giữ dây, drop/death/disconnect hội tụ; ghost sync lệch 0,21 m và apparition có sting. Audio peak đồng thời 0,839 (<0,9), master mute 0, chase-stop tail 0. Dev server cũ đã dừng trước lượt chạy đầu (connection refused); khởi động lại rồi chạy trọn bộ như trên.

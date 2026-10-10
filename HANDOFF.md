@@ -1,5 +1,78 @@
 # HANDOFF — Chill Night Danang
 
+## Gameplay giấc mơ, tạm bỏ cinematic — 10/10/2026
+
+`gameplay-7-dream-direct`: vào thẳng ngoài nhà số 17, túi bờ sông mới gây
+blackout/grace, quay lại cửa khóa; ví tiền mang theo, 3 máy/3 trạm/12 xe.
+Hai kết kể bằng chữ. Tích hợp trên `main` 25adb9b, giữ khám nhà, ghép thư, dây
+chuông, TURN, Android/download, voice và các bản sửa playtest hiện có. WIP bản
+đồ/cinematic ở checkout chung không đưa vào commit. Kiểm chứng và phạm vi:
+[docs/DREAM_GAMEPLAY_DIRECT.md](docs/DREAM_GAMEPLAY_DIRECT.md).
+
+## Cầu Rồng và M Landmark — tích hợp 10/10/2026
+
+Đầu rồng nhiều lớp theo ảnh đã duyệt, cổ nghiêng với sáu chân ống riêng,
+đầu/đuôi cao nửa cung thân; sửa đỉnh lượng tử tràn gây dải thẳng xuyên cầu.
+LED nhẹ vàng → xanh lá → xanh biển chỉ phía trên đường. Mỗi show có ba
+đợt lửa rồi ba đợt nước, bắt đầu sau 45 giây và lặp 3 phút. M Landmark có
+một sao ở giữa mặt chính (75 m). Giữ model Novotel/Trung tâm Hành chính
+đã có trên main, không chồng model ước lượng từ nhánh cũ. Không đưa WIP
+opening/gameplay ở checkout dùng chung vào lần tích hợp này; công viên
+ven sông đã được merge riêng vào main được giữ nguyên.
+Build, map, quest logic và visual harness High/Low đều PASS trên bản tích hợp.
+Chi tiết: [landmark lighting](docs/LANDMARK_LIGHTING_2026-10-10.md).
+
+## Công viên ven sông bờ Tây và phố đi bộ Bạch Đằng — 10/10/2026
+
+`GAMEPLAY_VERSION` → `gameplay-6-riverside-park` (thêm prop có va chạm).
+`src/street-space.js` lập chỉ mục lòng đường (OSM + dốc Cầu Rồng) và dải đất
+giữa đường ven sông (Bạch Đằng, 2 Tháng 9, phố đi bộ) với sông Hàn. Dải này
+thành công viên: cỏ, lối đi OSM vẽ đè, lối lát 4,5 m dọc lan can, cọ/cây tán,
+ghế đá quay ra sông, đèn thấp (`addRiversidePark` trong level.js, mô hình ở
+`src/park-props.js`). Bạch Đằng nối dài (`way/641397122`, `1391330071`,
+`1391330070`) lát gạch như phố đi bộ, không vạch làn; cọc chặn + biển
+"Phố đi bộ Bạch Đằng" ở đầu phía cầu Rồng, ki-ốt đóng cửa, xe hàng rong.
+Footway bị cắt ở miệng cầu vẽ thành vạch qua đường. Đèn/cây ven đường không
+còn đứng trong lòng đường khác. OSM không có polygon công viên cho dải này;
+ranh giới suy từ đường + bờ sông, vị trí cây/ghế là bố trí, không đo thực địa.
+Kiểm: verify-map, verify-quest-logic, build; ảnh High/Low local.
+
+## Sửa phản hồi playtest: voice, giật, nhà/đường, xe, nhiệt — 10/10/2026
+
+Branch `codex/playtest-fixes` từ `main` `2b9764e`. `GAMEPLAY_VERSION` →
+`gameplay-5-playtest` (collision và gói `st`/`snap` đổi).
+
+- **Voice:** phát thẳng qua `<audio>` ở mức cố định (`src/voice.js`): bỏ âm theo
+  khoảng cách/HRTF/lọc tường và compressor tổng (nguyên nhân rè/bóp tiếng). Trần
+  Opus 24 → 40 kbps. Người chết vẫn nói/nghe với cả nhóm khi xem.
+- **Đồng đội/ma giật:** `src/interp.js` phát lại vị trí theo đồng hồ người gửi
+  (`ts` trong `st` và mỗi dòng `snap.p`), trễ tự thích nghi. Đo 2 context: lệch
+  0,7 cm RMS (cách cũ 3,7 cm, đỉnh 29 cm).
+- **Nhà "lỗi":** cửa sổ/biển/gờ cách tường 1–4 cm bị z-fighting từ ~30 m (trông
+  như cửa sổ méo, nhấp nháy) → polygonOffset; bỏ tường chung trùng giữa 2 nhà
+  OSM; near plane 0,08 → 0,12. Thêm chân tường tối, gờ tầng cho nhà OSM gần.
+- **Kẹt/lên xuống sai:** va chạm & tầm nhìn theo đúng đa giác nhà (OSM + infill),
+  không còn khối 4 m (`Level.indexSolids/pushOutOfSolids/solidAt`; lưới 4 m chỉ
+  để tìm đường, `openCellAt` cho người đứng sát tường; nhà vào được dùng tường
+  riêng của interiors.js). `src/building-fit.js` đẩy mặt tiền OSM ra khỏi lòng
+  đường. Hai bên phần cầu Rồng cao > 0,45 m là khối đặc (khớp tường kè đã vẽ),
+  trước đây đi ngang từ phố ven sông Đông bị nhấc lên mặt cầu cao 7 m. Camera có
+  độ cao làm mượt. Xe máy đỗ dùng hộp xoay; không đặt đồ trên mặt cầu.
+- **Xe đạp khựng:** (phiên "lái xe đạp") công thức gói góc cũ sai khi yaw vượt
+  ~3π → camera giật mỗi khung khi rẽ trái liên tục; nay `wrapAngle`, rẽ có quán
+  tính, nghiêng nhẹ camera. Sượt cột/tường chỉ giảm tốc và trượt; "đâm" chỉ khi
+  gần như thẳng ở tốc độ cao.
+- **Nhiệt/lag:** giới hạn 30/60 FPS (Settings; điện thoại mặc định 30), độ phân
+  giải động, High dùng MSAA 4× ở pixel ratio ≤1,5 thay vì 2, tone map gộp vào
+  pass VHS (bỏ OutputPass), Low dùng Lambert + panner equal-power, đèn/xe máy/
+  cây instanced theo ô 160 m có cắt xa (1,07 triệu → ~0,54 triệu tam giác ở
+  spawn), HUD DOM 20 Hz, mô phỏng tách 2 bước khi khung > 50 ms.
+- **Đồ hoạ High:** lightmap lọc B-spline, 7 đèn point, nhám mặt đường,
+  anisotropy 16, nhiễu VHS mịn hơn.
+
+Kiểm chứng local (Chromium headless, 1 máy) ghi trong PR. Chưa đo nhiệt/FPS trên
+điện thoại thật, chưa nghe voice trên 2 máy thật.
+
 ## Ánh sáng đêm, đèn pin, 8 ngoại hình — 09/10/2026
 
 Branch `codex/lighting-characters` (PR). Map tối/mờ hơn (exposure 1,0, fog 0,0016,
@@ -422,3 +495,18 @@ nếu preview bị ẩn. Giữ dev server đang dùng; không tự tắt server 
   `noclip`), domain `chillnight.thezah.space`; `noclip.thezah.space` redirect 308 về đó.
   Project nối Git: **push lên `main` tự deploy production**, push branch khác tạo preview.
   Vì vậy merge/push vào `main` cần chủ dự án cho phép như một lần deploy. `.vercelignore` loại `raw/`.
+
+## 10. Tích hợp PR #11 — replay, ma và âm thanh
+
+`gameplay-8-dream-round-lifecycle` giữ gameplay giấc mơ/direct start/text ending và
+party voice của main, thêm round ID duy nhất cho start/ready/go. Host giữ ready tới
+sớm; fullscreen không chặn loading; callback/loading/timer cũ bị hủy khi về phòng.
+Ma cảnh báo 1,6 s, rượt tối đa 22 s (cuối ván 18 s), nghỉ ít nhất 32/18 s.
+Spectator xem từ mắt đồng đội với đèn pin, hướng nhìn khi trốn/đạp xe, nút đổi người.
+Tiếng khóc là bản phụ nữ nức nở đầu tiên; tiếng cười horror đã chọn và nhịp tim
+nhanh/to hơn giữ nguyên. Giữ các thay đổi main về phố/công viên/landmark, terrain
+interpolation, voice cả nhóm và đèn pin. Không gọi API voice.setFlat đã bị bỏ.
+
+Ghép với main `364d673`; build/map/logic/encounter, toàn bộ B solo/co-op/ghost,
+replay ba ván, dream direct và audio đều PASS. Chi tiết, giới hạn browser/mic/thiết bị
+trong docs/ROUND_REPLAY_CHASE_SPECTATOR.md; nguồn giọng trong docs/GHOST_VOICES.md.

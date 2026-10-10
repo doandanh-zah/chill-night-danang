@@ -1,7 +1,7 @@
 # Chill Night Danang
 
 Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–8 players, PC and phone, Vietnamese/English).
-On a Ghost Festival night the riverside loops back on itself: open a soaked bag, scrape together cash, rent a bicycle, cross the Dragon Bridge to a ferry landing that should not exist, learn who never came home and set her lantern on the river before the woman in white catches you. See [DESIGN.md](DESIGN.md); story and sources in [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md) and [docs/STORY_SOURCES.md](docs/STORY_SOURCES.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
+Friends staying in riverside house 17 hear a voice at 02:17. Start directly outside the house, investigate the wet bag, then return to a locked door with your own voices behind it. Opening the bag starts the blackout and shared dream. Bring cash, rent a bicycle, cross the Dragon Bridge, investigate the houses, reconstruct Thu's last crossing and float her lantern home. Opening and ending cinematics are temporarily disabled; the two waking outcomes remain in the result text. See [DESIGN.md](DESIGN.md), [story and sources](docs/STORY_BIBLE.md), and [gameplay integration evidence](docs/DREAM_GAMEPLAY_DIRECT.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
 Current 1:1 OSM map and verification limits: [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
 
 ## Run
@@ -30,11 +30,11 @@ npm run build
 | `src/landmark-data.js`, `src/landmarks.js` | APEC open roof, approximate Cham museum and carp sculpture; shared landmark collision footprints |
 | `src/object-placement.js`, `src/scooter.js` | Complete footprint clearance and instanced scooter geometry |
 | `src/frontages.js` | OSM business names matched to nearby building frontages |
-| `src/navigation.js`, `src/drops.js` | Route guidance to known objectives, minimap; water/map/cash pickups |
+| `src/navigation.js`, `src/drops.js` | Route guidance to known objectives, minimap; water/map pickups |
 | `src/quest.js`, `src/quest-sites.js` | Story stages, host validation, wallet/items/bike ownership, snapshots; seeded quest locations |
 | `src/bike.js`, `src/quest-props.js` | Bicycle physics/collision/dismount; procedural bikes, rental rack, vending machine, ferry landing, keepsakes |
 | `src/street-layout.js` | OSM crossing/signal nodes aligned with carriageways |
-| `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
+| `src/level.js`, `src/building-fit.js` | Seeded city/river generation, bridge deck height and solid sides, outline-accurate building collision and line of sight (4 m grid only for A*); OSM façades moved out of carriageways |
 | `src/world.js` | Streets, tube houses, river, lamps and wires, props, ritual shrine, RGB grid lightmap |
 | `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
 | `src/sky.js`, `src/textures.js` | Night sky and skyline; procedural shutters, signs, windows |
@@ -42,7 +42,7 @@ npm run build
 | `src/monsterAI.js` | Host-only ghost brain (wander / investigate / chase / search / grab / feed) |
 | `src/player.js` | First-person controller, stamina, hiding, breath |
 | `src/game.js` | Round state, host authority, quest/bike events and snapshots, riding, hold actions, journal, spectating, jumpscare, HUD |
-| `src/net.js`, `src/voice.js` | PeerJS rooms and proximity voice chat |
+| `src/net.js`, `src/voice.js`, `src/interp.js` | PeerJS rooms, party voice chat, timestamped replay of remote poses |
 | `src/audio.js` | Positional SFX, reverb, synthesized night ambience and lullaby |
 | `src/postfx.js` | VHS post-processing |
 | `src/main.js` | Boot, menus, lobby, render loop |
@@ -63,4 +63,4 @@ A fresh external data/model download and production deployment need owner approv
 
 Settings → Ambience controls continuous river/wind/drone separately from chase warnings and interactions. Repeating locator bells and the old electronic cricket chirps are removed.
 
-M / Map opens the walking route. Pick up water for stamina or a map fragment to mark all altars for the team for 90 seconds. The first altar and a starter map are close to spawn.
+M / Map opens the walking route. Water restores stamina; a paper map reveals nearby hiding places for 90 seconds. Each player brings 10.000đ to the shared wallet. Three water machines and three racks with 12 bicycles are spread across both banks. Story objectives follow discovered clues.

@@ -115,7 +115,9 @@ export class AudioEngine {
 
   panner(x, y, z, refDistance = 2, maxDistance = 40) {
     const p = this.ctx.createPanner();
-    p.panningModel = 'HRTF';
+    // HRTF convolves every footstep and moan; on low quality (phones) the cheap
+    // equal-power pan keeps direction without the CPU (and heat) cost.
+    p.panningModel = this.panModel || 'HRTF';
     p.distanceModel = 'inverse';
     p.refDistance = refDistance;
     p.maxDistance = maxDistance;
@@ -445,6 +447,18 @@ export class AudioEngine {
     const setVol = handle.setVol;
     handle.setVol = (v) => setVol(Math.max(0, Math.min(1, v)) * 0.42);
     return handle;
+  }
+
+  // Pressurised spray: softer and higher than the fire roar, spatial at nozzle.
+  waterWhoosh(x,y,z) {
+    const c=this.ctx,t=c.currentTime,src=c.createBufferSource();
+    src.buffer=this.noiseBuffer(5.4,true);
+    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4800;
+    const gain=c.createGain();gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(.65,t+.35);gain.gain.setValueAtTime(.55,t+4.5);gain.gain.linearRampToValueAtTime(0,t+5.4);
+    const p=this.panner(x,y,z,8,200);src.connect(hp);hp.connect(lp);lp.connect(gain);gain.connect(p);p.connect(this.sfx);
+    this.trackSource(src,[src,hp,lp,gain,p]);src.start(t);src.stop(t+5.5);
   }
 
   // Short roaring whoosh for the dragon's fire bursts.

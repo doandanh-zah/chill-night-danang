@@ -275,6 +275,8 @@ select:focus {
   list-style: none;
   margin: 0;
   padding: 0;
+  /* A scrolling flex child may shrink to nothing on short landscape phones. */
+  min-height: 76px;
 }
 #lobby-players li {
   padding: 6px 10px;
