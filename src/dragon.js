@@ -5,6 +5,7 @@ import { BRIDGE_MODEL } from './config.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { DRAGON_SHOW, dragonShowAt } from './dragon-show.js';
 import { DragonWater } from './dragon-water.js';
+import { DragonJet, flamePlumeTexture } from './dragon-jet.js';
 import { DRAGON_AXIS } from './geography.js';
 import { buildDragonHead, DRAGON_HEAD_START, maskDragonEmissionAboveDeck } from './dragon-head.js';
 
@@ -197,6 +198,7 @@ export class DragonBridge {
     neckGeometry.setAttribute('dragonDeckClearance',new THREE.BufferAttribute(neckClearance,1));
     const neck=new THREE.Mesh(neckGeometry,this.mat);neck.name='Cổ rồng nâng — nối bệ cũ';this.group.add(neck);
     this.water=new DragonWater(this.group,world.quality);
+    this.fireJet=new DragonJet(this.group);
 
     // Fire: pooled additive sprites + a light that only burns when lit.
     this.fireLight = new THREE.PointLight(0xff7a20, 0, 30, 1.4);
@@ -204,13 +206,13 @@ export class DragonBridge {
     this.group.add(this.fireLight);
     this.particles = [];
     this.fireBudget=0;
-    this.fireRate=world.quality==='low'?50:80;
-    const fireMat = new THREE.SpriteMaterial({ map: t.glowWarm, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
-    for (let i = 0; i < 120; i++) {
+    this.fireRate=world.quality==='low'?70:105;
+    const fireMat = new THREE.SpriteMaterial({ map: flamePlumeTexture(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
+    for (let i = 0; i < (world.quality==='low'?128:180); i++) {
       const s = new THREE.Sprite(fireMat.clone());
       s.visible = false;
       this.group.add(s);
-      this.particles.push({ s, life: 0, v: new THREE.Vector3() });
+      this.particles.push({ s, life: 0, total: 1, v: new THREE.Vector3() });
     }
     this.lastT = 0;
   }
@@ -243,16 +245,18 @@ export class DragonBridge {
     this.waterLevel+=((water?1:0)-this.waterLevel)*Math.min(1,dt*6);
     this.water.update(dt,water,this.mouth);
     this.fireLevel += ((burst ? 1 : 0) - this.fireLevel) * Math.min(1, dt * 6);
-    this.fireLight.intensity = this.fireLevel * (90 + Math.random() * 40);
+    this.fireLight.intensity = this.fireLevel * (140 + Math.random() * 45);
+    this.fireJet.update(t,this.fireLevel,this.mouth);
     this.fireBudget=burst?Math.min(4,this.fireBudget+dt*this.fireRate):0;
     for (const p of this.particles) {
       if (p.life <= 0) {
         if (this.fireBudget>=1) {
           this.fireBudget--;
-          p.life = 0.9 + Math.random() * 0.4;
+          p.life = p.total = 1.15 + Math.random() * 0.4;
           p.s.position.copy(this.mouth);
-          const speed = 13 + Math.random() * 7, spread = (Math.random() - 0.5) * 2.2;
-          p.v.set(DRAGON_AXIS.ux * speed - DRAGON_AXIS.uz * spread, 0.5 + Math.random() * 1.5, DRAGON_AXIS.uz * speed + DRAGON_AXIS.ux * spread);
+          const speed = 24 + Math.random() * 8, spread = (Math.random() - 0.5) * 4.8;
+          p.v.set(DRAGON_AXIS.ux * speed - DRAGON_AXIS.uz * spread, 1.2 + Math.random() * 2.2, DRAGON_AXIS.uz * speed + DRAGON_AXIS.ux * spread);
+          p.s.material.rotation=Math.random()*Math.PI*2;
           p.s.visible = true;
         } else {
           p.s.visible = false;
@@ -262,10 +266,10 @@ export class DragonBridge {
       p.life -= dt;
       p.s.position.addScaledVector(p.v, dt);
       p.v.y += dt * 2.5;
-      const k = 1 - p.life / 1.3;
-      p.s.scale.setScalar(0.35 + k * 2.6);
-      p.s.material.opacity = Math.max(0, 1 - k) * 0.9;
-      p.s.material.color.setRGB(1, 0.85 - k * 0.6, 0.4 - k * 0.4);
+      const k = THREE.MathUtils.clamp(1 - p.life / p.total,0,1);
+      p.s.scale.setScalar(0.8 + k * 7.2);
+      p.s.material.opacity = Math.max(0, 1 - k) * 0.32;
+      p.s.material.color.setRGB(1, 0.65 - k * 0.48, 0.15 - k * 0.15);
     }
   }
 }
