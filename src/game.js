@@ -27,6 +27,7 @@ const QUEST_REQUESTS = new Set([
   'roomSearch',
   'assemble',
   'bag',
+  'home',
   'machine',
   'rent',
   'mount',
@@ -44,12 +45,13 @@ const HOLD_KINDS = {
   roomSearch: HOLD.roomSearch,
   cord: HOLD.cord,
   bag: HOLD.bag,
+  home: HOLD.home,
   search: HOLD.search,
   call: HOLD.call,
   release: HOLD.release,
 };
 // Prompts that only explain why something is not possible yet.
-const INFO_KINDS = new Set(['doorNeed', 'stationPoor', 'stationEmpty', 'shrineNeed', 'callNeed', 'releaseNeed']);
+const INFO_KINDS = new Set(['doorNeed', 'machinePoor', 'machineEmpty', 'stationPoor', 'stationEmpty', 'shrineNeed', 'callNeed', 'releaseNeed']);
 
 // One round of "Chuyến đò cuối". The host runs the authoritative simulation
 // (ghost, quest, wallet, items, bike ownership, deaths); everyone renders and
@@ -302,7 +304,8 @@ export class Game {
     for (const p of this.players.values()) if (p.alive && !p.escaped) n++;
     const hunting = this.quest.hunting;
     // Calling her name wakes her even if the group raced through the quiet start.
-    return { fuses: this.quest.threat, power: hunting, playerCount: n, elapsed: hunting ? Math.max(this.elapsed, GRACE_SECONDS) : this.elapsed };
+    const dreamElapsed = this.quest.dreamAt === null ? 0 : Math.max(0, this.elapsed - this.quest.dreamAt);
+    return { fuses: this.quest.threat, power: hunting, playerCount: n, elapsed: hunting ? Math.max(dreamElapsed, GRACE_SECONDS) : dreamElapsed };
   }
 
   // Where the host believes a player is: its own simulation, or the latest report.
@@ -325,6 +328,7 @@ export class Game {
     }
     if (QUEST_REQUESTS.has(req.k)) {
       const ev = this.quest.validate(req, this.actor(p));
+      if (ev?.a === 'bag') ev.at = this.elapsed;
       if (ev) this.hostEvent({ k: 'q', ...ev });
       return;
     }
@@ -528,13 +532,19 @@ export class Game {
         break;
       }
       case 'bag':
+        L.enterDream();
         play('creak2', { vol: 0.5, rate: 1.4, pos: at(s.bag, 0.3) });
         this.showFeed(t('gotBag', { n: who }));
         break;
+      case 'home':
+        play('latch', { vol: 0.4, pos: at(s.home) });
+        play('creak1', { vol: 0.2, rate: 0.7, pos: at(s.home) });
+        this.showFeed(t('gotHome'));
+        break;
       case 'machine':
-        play('metalhit', { vol: 0.9, rate: 1.1, pos: at(s.machine), reverb: 0.4 });
-        play('metallight', { vol: 0.6, rate: 1.5, pos: at(s.machine, 0.2) });
-        if (this.isHost) this.ai?.hear(s.machine.x, s.machine.z, 12, this.aiCtx(), null);
+        { const machine = s.machines[ev.id ?? 0];
+        play('metallight', { vol: 0.35, rate: 1.5, pos: at(machine, 0.2) });
+        if (this.isHost) this.ai?.hear(machine.x, machine.z, 3, this.aiCtx(), null); }
         if (mine) {
           this.me.stamina = 1;
           this.me.exhausted = false;
@@ -542,7 +552,7 @@ export class Game {
         this.showFeed(t('gotMachine', { n: who, v: money(PRICE.machine), w: money(q.wallet) }));
         break;
       case 'rent':
-        play('latch', { vol: 0.7, pos: at(s.station) });
+        play('latch', { vol: 0.7, pos: at(q.bikes[ev.bike]) });
         this.showFeed(t('rented', { n: who, w: money(q.wallet) }));
         if (mine) this.startRidingLocal(ev.bike);
         break;
@@ -554,7 +564,7 @@ export class Game {
         if (mine) this.finishDismount(q.bikes[ev.bike]);
         break;
       case 'dock':
-        play('latch', { vol: 0.7, pos: at(s.station) });
+        play('latch', { vol: 0.7, pos: at(q.bikes[ev.bike]) });
         this.showFeed(t('docked', { n: who, v: money(PRICE.deposit), w: money(q.wallet) }));
         if (mine) this.finishDismount(q.bikes[ev.bike], true);
         break;
@@ -689,6 +699,7 @@ export class Game {
     this.mapUntil = Math.max(this.mapUntil, s.mapUntil || 0);
     if (s.q && s.q.seq > this.quest.seq) {
       this.quest.restore(s.q);
+      if (this.quest.stage !== 'arrive') this.level.enterDream();
       this.reconcileRiding();
       this.lastStage = this.quest.stage;
     }
@@ -1050,9 +1061,9 @@ export class Game {
       case 'unhide':
         return this.request({ k: 'unhide' });
       case 'machine':
-        return this.request({ k: 'machine' });
+        return this.request({ k: 'machine', id: target.id });
       case 'rent':
-        return this.request({ k: 'rent' });
+        return this.request({ k: 'rent', station: target.id });
       case 'mount':
         return this.request({ k: 'mount', bike: target.id });
       case 'take':
@@ -1106,6 +1117,7 @@ export class Game {
       if (h.kind === 'unlock') this.request({ k: 'unlock', id: h.id });
       else if (h.kind === 'roomSearch') this.request({ k: 'roomSearch', id: this.quest.house, slot: h.id });
       else if (h.kind === 'bag') this.request({ k: 'bag' });
+      else if (h.kind === 'home') this.request({ k: 'home' });
       else if (h.kind === 'search') this.request({ k: 'search', id: h.id });
       else if (h.kind === 'call') this.request({ k: 'call' });
       else if (h.kind === 'release') this.request({ k: 'release', spot: h.id });
@@ -1117,9 +1129,9 @@ export class Game {
     const q = this.quest,
       s = q.sites;
     if (this.riding) {
-      const front = q.stationFront();
+      const station = q.nearestStation(this.me), front = q.stationFront(station);
       // Offer the return only after a ride, so E right after renting means "get off".
-      if (this.riding.travel > 8 && Math.hypot(front.x - this.me.x, front.z - this.me.z) < RANGE.station && q.freeSlot() >= 0) return { kind: 'dock' };
+      if (this.riding.travel > 8 && Math.hypot(front.x - this.me.x, front.z - this.me.z) < RANGE.station && q.freeSlot(station) >= 0) return { kind: 'dock' };
       return { kind: 'dismount' };
     }
     const fx = -Math.sin(this.me.yaw);
@@ -1143,14 +1155,17 @@ export class Game {
     for (const d of this.level.drops) if (!this.collectedDrops.has(d.id)) consider('drop', d.id, d.x, d.z, R + 0.3);
     for (const h of this.level.hides) if (!this.occupied.has(h.id)) consider('hide', h.id, h.x, h.z, R + 0.4);
     if (q.stage === 'arrive') consider('bag', 0, s.bag.x, s.bag.z, RANGE.bag - 0.2);
-    if (!q.shaken) consider('machine', 0, s.machine.x, s.machine.z, RANGE.machine + 0.3);
-    if (q.bikes.some((b) => b.locked)) {
+    if (q.stage === 'home') { const h = q.homeFront(); consider('home', 0, h.x, h.z, RANGE.home - 0.2); }
+    s.machines.forEach((m, i) => {
+      const kind = q.shakenMachines.includes(i) ? 'machineEmpty' : q.wallet >= PRICE.machine ? 'machine' : 'machinePoor';
+      consider(kind, i, m.x, m.z, RANGE.machine + 0.3);
+    });
+    s.stations.forEach((station, i) => { if (q.bikes.some((b) => b.locked && q.slots[b.slot].station === i)) {
       const kind = q.wallet >= PRICE.bike ? 'rent' : 'stationPoor';
-      consider(kind, 0, s.station.x, s.station.z, RANGE.station);
-    }
+      consider(kind, i, station.x, station.z, RANGE.station);
+    } });
     for (const b of q.bikes) if (!b.locked && b.rider === null) consider('mount', b.id, b.x, b.z, RANGE.mount - 0.2);
-    if (!['arrive', 'bike'].includes(q.stage))
-      for (const c of s.ferry.containers) if (!q.searched.includes(c.id)) consider('search', c.id, c.x, c.z, RANGE.search);
+    if (!['arrive', 'home', 'bike'].includes(q.stage)) for (const c of s.ferry.containers) if (!q.searched.includes(c.id)) consider('search', c.id, c.x, c.z, RANGE.search);
     for (const [name, it] of Object.entries(q.items)) if (it.ground) consider('take', name, it.x, it.z, RANGE.item - 0.2);
     if (q.stage === 'interiors') {
       const h = this.level.interiors[q.house];
@@ -1378,19 +1393,9 @@ export class Game {
 
   localEscaped() {
     this.me.hidden = null;
-    $('fade').style.transition = 'opacity 1.2s';
-    $('fade').style.background = '#fff';
-    $('fade').style.opacity = 1;
-    const big = $('big');
-    setTimeout(() => {
-      big.textContent = t('youEscaped');
-      big.className = 'good';
-      $('fade').style.background = '#000';
-    }, 1400);
-    setTimeout(() => {
-      big.className = 'hidden';
-      $('fade').style.opacity = 0;
-    }, 4200);
+    this.cancelHold();
+    // The result panel owns the conclusion. No delayed DOM writes from this
+    // round may cover the result or a replay started from its menu.
   }
 
   updateAudio(dt) {
@@ -1445,7 +1450,7 @@ export class Game {
       });
     }
     this.bikeT -= dt;
-    if (this.bikeT <= 0) {
+    if (this.bikeT <= 0 && this.quest.stage === 'arrive') {
       this.bikeT = 15 + Math.random() * 25;
       const a = Math.random() * Math.PI * 2;
       const r = 60 + Math.random() * 40;
@@ -1572,7 +1577,8 @@ export class Game {
   updateObjective() {
     const o = $('objective');
     let text = this.objectiveText();
-    if (this.elapsed < GRACE_SECONDS && this.quest.stage !== 'dawn') text += ` · ${t('graceLeft', { s: Math.ceil(GRACE_SECONDS - this.elapsed) })}`;
+    const grace = this.aiCtx().elapsed;
+    if (this.quest.stage !== 'arrive' && grace < GRACE_SECONDS && this.quest.stage !== 'dawn') text += ` · ${t('graceLeft', { s: Math.ceil(GRACE_SECONDS - grace) })}`;
     if (o.textContent !== text) o.textContent = text;
   }
 

@@ -24,6 +24,7 @@ try {
   await page.waitForSelector('#title.show', { timeout: 60000 });
   assert.equal(await page.evaluate(() => typeof window.__cnd), 'undefined');
   await page.click('#btn-solo');
+  assert.equal(await page.locator('#opening').count(), 0, 'Cinematic UI is absent from the gameplay build');
   await page.waitForSelector('#hud:not(.hidden)', { timeout: 60000 });
   await page.waitForSelector('#loading.show', { state: 'hidden', timeout: 60000 });
   await page.waitForTimeout(1000);
@@ -45,6 +46,7 @@ try {
     buildings: database.buildings.length,
     streetNodes: database.streetNodes.length,
     soloLoaded: true,
+    cinematicsAbsent: true,
     routeHudAndMapLoaded:true,
     noDevelopmentHook: true,
     mapFailureDisplayed: true,

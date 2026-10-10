@@ -61,7 +61,9 @@ export class Driver {
   aim(field, target, ahead) {
     const L = this.g.level,
       g = this.g;
-    const path = routeFrom(field, L.cellAt(g.me.x, g.me.z));
+    // Real frontage can share a coarse cell with a building; route from
+    // the nearest open cell, just like the in-game navigation HUD.
+    const path = routeFrom(field, L.openCellAt(g.me.x, g.me.z));
     if (path.length <= 2) return target;
     const c = path[Math.min(ahead, path.length - 1)];
     const [x, z] = L.center(c);
@@ -101,9 +103,13 @@ export class Driver {
       this.input.sprint = false;
       this.step();
       if (this.metrics.steps % 60 === 0) {
-        if (d > lastD - 0.2) stuck++;
+        // A valid route may first go away from the destination to get around a
+        // building. Measure route progress, as the bicycle driver does below.
+        const routeLeft = field.dist[g.level.openCellAt(g.me.x, g.me.z)];
+        const left = routeLeft >= 0 ? routeLeft * 4 : d;
+        if (left > lastD - 0.2) stuck++;
         else stuck = 0;
-        lastD = d;
+        lastD = left;
         if (stuck > 6) throw new Error(`${label}: walking stuck at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)} (${d.toFixed(1)} m left)`);
         await new Promise((r) => setTimeout(r, 0));
       }
@@ -199,6 +205,7 @@ export class Driver {
       roomSearch: HOLD.roomSearch,
       cord: HOLD.cord + 0.5,
       bag: HOLD.bag,
+      home: HOLD.home,
       search: HOLD.search,
       call: HOLD.call,
       release: HOLD.release,
@@ -239,31 +246,21 @@ export async function playFullRound(g, shoot = async () => {}) {
     await D.walkTo(s.bag, 1.3, 'walk-bag');
     await shoot('bag');
     await D.use(s.bag, 'bag', 'open-bag');
-    expect(q.stage === 'bike' && q.holderOf('hairpin') === g.myId, 'Bag gives the hairpin and starts the bike stage');
+    expect(q.stage === 'home' && q.holderOf('hairpin') === g.myId && L.dream, 'Opening the bag starts the blackout and sends us home');
+    await D.walkTo(q.homeFront(), 1, 'return-house');
+    await D.use(q.homeFront(), 'home', 'try-locked-door');
+    expect(q.stage === 'bike', 'The locked house leads to the ferry clue');
     // Duplicate request is ignored.
     const seq = q.seq;
     g.request({ k: 'bag' });
     expect(q.seq === seq, 'Duplicate bag request ignored');
-    // 2. Cash in front of the vending machine, then shake it.
-    const notes = L.drops.filter((d) => d.type === 'cash' && Math.hypot(d.x - s.machine.x, d.z - s.machine.z) < 6);
-    expect(notes.length === 3, 'Three notes at the machine');
-    for (const d of notes) {
-      await D.walkTo(d, 1.0, `walk-cash-${d.id}`);
-      await D.use(d, 'drop', `pick-cash-${d.id}`);
-    }
-    expect(q.wallet === 20000, `Machine notes total 20.000đ (got ${q.wallet})`);
-    const front = q.machineFront();
-    await D.walkTo(front, 1.0, 'walk-machine');
-    await D.use(s.machine, 'machine', 'shake-machine');
-    expect(q.shaken && q.wallet === 30000, 'Shaking the machine pays once');
-    g.request({ k: 'machine' });
-    expect(q.wallet === 30000, 'Machine cannot be shaken twice');
-    await shoot('machine');
+    expect(!L.drops.some((d) => d.type === 'cash'), 'No contrived cash pile');
+    const startingCash = q.wallet;
     // 3. Rent at the rack.
     await D.walkTo(q.stationFront(), 1.2, 'walk-station');
     await shoot('station');
     await D.use(s.station, 'rent', 'rent-bike');
-    expect(g.riding && q.wallet === 20000, 'Renting costs 10.000đ and mounts the payer');
+    expect(g.riding && q.wallet === startingCash - 10000, 'Rental uses brought cash and mounts the payer');
     // 4. Ride to the old landing on the east bank, across the Dragon Bridge.
     let bridgeShot = false;
     const origStep = D.step.bind(D);
@@ -293,7 +290,7 @@ export async function playFullRound(g, shoot = async () => {}) {
       await D.walkTo(c, 1.9, `walk-${c.shape}`);
       await D.use(c, 'search', `search-${c.shape}`);
     }
-    expect(q.stage === 'interiors' && q.key && q.wallet === 30000, 'Ledger + key found, cash added');
+    expect(q.stage === 'interiors' && q.key && q.wallet === startingCash, 'Ledger + key found, cash added');
     // Mandatory chain, with physical doorway/room traversal (no teleport).
     for (const h of L.interiors) {
       if (!g.riding) {

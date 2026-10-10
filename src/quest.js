@@ -5,21 +5,22 @@ export { GAMEPLAY_VERSION } from './config.js';
 
 // "Chuyến đò cuối" — see docs/STORY_BIBLE.md. Stage ids are the public contract
 // read by A (game.quest.stage) for apparition/audio pacing.
-export const STAGES = ['arrive', 'bike', 'search', 'interiors', 'assemble', 'vigil', 'shrine', 'call', 'release', 'dawn'];
+export const STAGES = ['arrive', 'home', 'bike', 'search', 'interiors', 'assemble', 'vigil', 'shrine', 'call', 'release', 'dawn'];
 // 0..6 drives the ghost exactly like the old incense count did.
-export const THREAT = { arrive: 0, bike: 1, search: 2, interiors: 3, assemble: 4, vigil: 4, shrine: 4, call: 5, release: 6, dawn: 0 };
-export const PRICE = { bike: 10000, deposit: 5000, machine: 10000, ferryCash: 10000 };
+export const THREAT = { arrive: 0, home: 1, bike: 1, search: 2, interiors: 3, assemble: 4, vigil: 4, shrine: 4, call: 5, release: 6, dawn: 0 };
+export const PRICE = { bike: 10000, deposit: 5000, machine: 5000, ferryCash: 10000 };
 // Seconds a player must keep interacting for hold actions.
-export const HOLD = { bag: 1.2, search: 2.0, call: 4.0, release: 2.0, unlock: 2.5, roomSearch: 5, cord: 12 };
+export const HOLD = { bag: 1.2, home: 1.2, search: 2.0, call: 4.0, release: 2.0, unlock: 2.5, roomSearch: 5, cord: 12 };
 // Interaction ranges in metres, checked by the host against the latest report.
-export const RANGE = { bag: 2.4, machine: 2.4, station: 4.2, mount: 2.6, search: 2.4, item: 2.4, shrine: 2.8, release: 3.2, ferry: 10 };
+export const RANGE = { bag: 2.4, home: 3, machine: 2.4, station: 4.2, mount: 2.6, search: 2.4, item: 2.4, shrine: 2.8, release: 3.2, ferry: 10 };
 
 const near = (a, b, r) => Math.hypot(a.x - b.x, a.z - b.z) <= r;
 
 // Host-authoritative state, applied identically on every peer from host events.
 // Never reads Math.random(); positions only come from static level data or host events.
 export class QuestState {
-  constructor(level, { playerCount = 1, difficultyFactor = Reflect.get(balance, 'difficultyFactor') ?? ((n) => 1 + 0.08 * (n - 1)) } = {}) {
+  constructor(level, options = {}) {
+    const { playerCount = 1, difficultyFactor = Reflect.get(balance, 'difficultyFactor') ?? ((n) => 1 + 0.08 * (n - 1)) } = typeof options === 'number' ? { playerCount: options } : options;
     this.playerCount = Math.max(1, Math.min(balance.MAX_PLAYERS, Number.isFinite(playerCount) ? Math.floor(playerCount) : 1));
     const factor = Number(difficultyFactor(this.playerCount));
     this.evidenceBudget = Math.min(6, 3 + Math.ceil((Math.max(1, Number.isFinite(factor) ? factor : 1) - 1) * 6));
@@ -35,10 +36,12 @@ export class QuestState {
     const q = level.quest;
     this.sites = q;
     this.stage = 'arrive';
+    this.dreamAt = null;
     this.seq = 0;
-    this.wallet = 0;
+    this.wallet = PRICE.bike * this.playerCount;
     this.journal = ['intro'];
     this.shaken = false;
+    this.shakenMachines = [];
     this.searched = [];
     this.placed = false;
     this.incense = false;
@@ -48,12 +51,14 @@ export class QuestState {
       hairpin: { holder: null, ground: false, x: q.bag.x, z: q.bag.z },
       lantern: { holder: null, ground: false, x: 0, z: 0, lit: false },
     };
-    const { ax, az } = sideOf(q.station);
-    this.slots = BIKE_SLOTS.map((o) => ({
-      x: q.station.x + ax * o + q.station.nx * 0.55,
-      z: q.station.z + az * o + q.station.nz * 0.55,
-      yaw: Math.atan2(q.station.nx, q.station.nz),
-    }));
+    this.slots = q.stations.flatMap((station, stationId) => {
+      const { ax, az } = sideOf(station);
+      return BIKE_SLOTS.map((o) => ({
+        x: station.x + ax * o + station.nx * 0.55,
+        z: station.z + az * o + station.nz * 0.55,
+        yaw: Math.atan2(station.nx, station.nz), station: stationId,
+      }));
+    });
     // yaw follows the camera convention: forward = (-sin, -cos). Bikes face away from the rack.
     this.bikes = this.slots.map((s, i) => ({ id: i, x: s.x, z: s.z, yaw: s.yaw + Math.PI, locked: true, rider: null, slot: i }));
   }
@@ -73,17 +78,26 @@ export class QuestState {
   bikeOf(id) {
     return this.bikes.find((b) => b.rider === id) || null;
   }
-  machineFront() {
-    const m = this.sites.machine;
+  homeFront() {
+    const h = this.sites.home;
+    return { x: h.x + h.nx, z: h.z + h.nz };
+  }
+  machineFront(id = 0) {
+    const m = this.sites.machines[id];
     return { x: m.x + m.nx * 0.95, z: m.z + m.nz * 0.95 };
   }
-  stationFront() {
-    const s = this.sites.station;
+  stationFront(id = 0) {
+    const s = this.sites.stations[id];
     return { x: s.x + s.nx * 1.4, z: s.z + s.nz * 1.4 };
   }
-  freeSlot() {
+  nearestStation(actor) {
+    let best = 0, dist = Infinity;
+    this.sites.stations.forEach((_, i) => { const p = this.stationFront(i), d = Math.hypot(p.x - actor.x, p.z - actor.z); if (d < dist) { best = i; dist = d; } });
+    return best;
+  }
+  freeSlot(station = 0) {
     const used = new Set(this.bikes.filter((b) => b.locked).map((b) => b.slot));
-    return this.slots.findIndex((_, i) => !used.has(i));
+    return this.slots.findIndex((s, i) => s.station === station && !used.has(i));
   }
   addJournal(id) {
     if (!this.journal.includes(id)) this.journal.push(id);
@@ -137,12 +151,18 @@ export class QuestState {
       case 'bag':
         if (this.stage !== 'arrive' || !onFoot || !near(actor, s.bag, RANGE.bag)) return null;
         return { a: 'bag', by: actor.id };
-      case 'machine':
-        if (this.shaken || !onFoot || !near(actor, this.machineFront(), RANGE.machine)) return null;
-        return { a: 'machine', by: actor.id };
+      case 'home':
+        if (this.stage !== 'home' || !onFoot || !near(actor, this.homeFront(), RANGE.home)) return null;
+        return { a: 'home', by: actor.id };
+      case 'machine': {
+        const id = req.id ?? 0;
+        if (!Number.isInteger(id) || !s.machines[id] || this.shakenMachines.includes(id) || this.wallet < PRICE.machine || !onFoot || !near(actor, this.machineFront(id), RANGE.machine)) return null;
+        return { a: 'machine', id, by: actor.id };
+      }
       case 'rent': {
-        if (!onFoot || this.wallet < PRICE.bike || !near(actor, this.stationFront(), RANGE.station)) return null;
-        const locked = this.bikes.filter((b) => b.locked).sort((a, b) => Math.hypot(a.x - actor.x, a.z - actor.z) - Math.hypot(b.x - actor.x, b.z - actor.z));
+        const station = req.station ?? this.nearestStation(actor);
+        if (!Number.isInteger(station) || !s.stations[station] || !onFoot || this.wallet < PRICE.bike || !near(actor, this.stationFront(station), RANGE.station)) return null;
+        const locked = this.bikes.filter((b) => b.locked && this.slots[b.slot].station === station).sort((a, b) => Math.hypot(a.x - actor.x, a.z - actor.z) - Math.hypot(b.x - actor.x, b.z - actor.z));
         if (!locked.length) return null;
         return { a: 'rent', bike: locked[0].id, by: actor.id };
       }
@@ -159,14 +179,15 @@ export class QuestState {
         return { a: 'park', bike: b.id, x: +req.x.toFixed(2), z: +req.z.toFixed(2), yaw: +req.yaw.toFixed(3), by: actor.id };
       }
       case 'dock': {
+        const station = this.nearestStation(actor);
         const b = this.bikeOf(actor.id),
-          slot = this.freeSlot();
-        if (!b || slot < 0 || !near(actor, this.stationFront(), RANGE.station + 1)) return null;
+          slot = this.freeSlot(station);
+        if (!b || slot < 0 || !near(actor, this.stationFront(station), RANGE.station + 1)) return null;
         return { a: 'dock', bike: b.id, slot, by: actor.id };
       }
       case 'search': {
         const c = s.ferry.containers[req.id];
-        if (!c || ['arrive', 'bike'].includes(this.stage) || this.searched.includes(c.id) || !onFoot || !near(actor, c, RANGE.search)) return null;
+        if (!c || ['arrive', 'home', 'bike'].includes(this.stage) || this.searched.includes(c.id) || !onFoot || !near(actor, c, RANGE.search)) return null;
         return { a: 'search', id: c.id, holds: c.holds, by: actor.id };
       }
       case 'take': {
@@ -279,22 +300,31 @@ export class QuestState {
         return true;
       case 'bag':
         if (this.stage !== 'arrive') return false;
-        this.stage = 'bike';
+        this.stage = 'home';
+        this.dreamAt = ev.at ?? 0;
         it.hairpin.holder = ev.by;
         it.hairpin.ground = false;
         this.addJournal('bag');
+        return true;
+      case 'home':
+        if (this.stage !== 'home') return false;
+        this.stage = 'bike';
+        this.addJournal('home');
         return true;
       case 'money':
         // Cash drops; the drop id makes it idempotent at the Game layer.
         this.wallet += ev.value;
         this.addJournal('money');
         return true;
-      case 'machine':
-        if (this.shaken) return false;
-        this.shaken = true;
-        this.wallet += PRICE.machine;
+      case 'machine': {
+        const id = ev.id ?? 0;
+        if (!this.sites.machines[id] || this.shakenMachines.includes(id) || this.wallet < PRICE.machine) return false;
+        this.shakenMachines.push(id);
+        this.shaken = this.shakenMachines.includes(0);
+        this.wallet -= PRICE.machine;
         this.addJournal('money');
         return true;
+      }
       case 'rent': {
         const b = this.bikes[ev.bike];
         if (!b || !b.locked || this.wallet < PRICE.bike) return false;
@@ -339,7 +369,7 @@ export class QuestState {
         this.addJournal('ferry');
         return true;
       case 'search': {
-        if (this.searched.includes(ev.id) || ['arrive', 'bike'].includes(this.stage)) return false;
+        if (this.searched.includes(ev.id) || ['arrive', 'home', 'bike'].includes(this.stage)) return false;
         this.searched.push(ev.id);
         if (ev.holds === 'ledger') this.addJournal('ledger');
         else if (ev.holds === 'key') {
@@ -467,9 +497,11 @@ export class QuestState {
       vigilProgress: this.vigilProgress,
       seq: this.seq,
       stage: this.stage,
+      dreamAt: this.dreamAt,
       wallet: this.wallet,
       journal: [...this.journal],
       shaken: this.shaken,
+      shakenMachines: [...this.shakenMachines],
       searched: [...this.searched],
       placed: this.placed,
       incense: this.incense,
@@ -485,15 +517,16 @@ export class QuestState {
     this.unlocked = [...s.unlocked];
     this.evidence = [...s.evidence];
     this.syncInteriors();
-    for (const k of ['seq', 'stage', 'wallet', 'shaken', 'placed', 'incense', 'releasedAt']) this[k] = s[k];
+    for (const k of ['seq', 'stage', 'dreamAt', 'wallet', 'shaken', 'placed', 'incense', 'releasedAt']) this[k] = s[k];
     this.journal = [...s.journal];
     this.searched = [...s.searched];
+    this.shakenMachines = [...s.shakenMachines];
     this.items = JSON.parse(JSON.stringify(s.items));
     for (const [id, x, z, yaw, locked, rider, slot] of s.bikes) Object.assign(this.bikes[id], { x, z, yaw, locked: !!locked, rider, slot });
   }
 
   // Navigation only points at what the group already knows.
-  targets() {
+  targets(playerId) {
     const s = this.sites,
       out = [];
     const add = (key, p) => out.push({ key, x: p.x, z: p.z, cell: this.L.cellAt(p.x, p.z) });
@@ -502,11 +535,13 @@ export class QuestState {
       case 'arrive':
         add('bag', s.bag);
         break;
+      case 'home':
+        add('home', this.homeFront());
+        break;
       case 'bike':
-        if (this.bikes.every((b) => b.locked)) {
-          if (this.wallet < PRICE.bike && !this.shaken) add('machine', this.machineFront());
-          else if (this.wallet >= PRICE.bike) add('station', this.stationFront());
-        }
+        if (!this.bikeOf(playerId) && this.wallet >= PRICE.bike) this.sites.stations.forEach((_, i) => {
+          if (this.bikes.some((b) => b.locked && this.slots[b.slot].station === i)) add(`station:${i}`, this.stationFront(i));
+        });
         add('ferry', s.ferry);
         break;
       case 'search':
