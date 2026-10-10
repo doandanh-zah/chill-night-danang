@@ -8,6 +8,9 @@
       { "key": "Content-Disposition", "value": "attachment" },
       { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
     ] },
+    { "source": "/android/chill-night-danang-1.0.1.apk", "headers": [
+      { "key": "Content-Disposition", "value": "attachment; filename=\"chill-night-danang-1.0.1.apk\"" }
+    ] },
     { "source": "/android/release.json", "headers": [
       { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
     ] },

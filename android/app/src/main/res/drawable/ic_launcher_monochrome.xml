@@ -1,3 +1,4 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M52,18h4v11h-4z M42,29h24v5h-24z M54,35C36,35 31,44 31,55C31,66 37,75 54,75C71,75 77,66 77,55C77,44 72,35 54,35z M43,77h22v5h-22z M52,83h4v8h-4z" />
+    <!-- Simplified silhouette of the game's lotus paper lantern (not a hanging lantern). -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M27,53L34,63L33,43L45,58L54,32L63,58L75,43L74,63L81,53L76,73L65,80L43,80L32,73Z M38,80L70,80L65,85L43,85Z" />
 </vector>

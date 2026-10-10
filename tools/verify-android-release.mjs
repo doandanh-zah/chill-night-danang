@@ -16,16 +16,20 @@ for (const size of [16, 32, 48, 180, 192, 512]) {
   const info = await sharp(`public/brand/icon-${size}.png`).metadata();
   assert.equal(info.width, size); assert.equal(info.height, size);
 }
-const cover = await sharp('public/brand/share-chill-night.jpg').metadata();
+const capture = JSON.parse(await readFile('design/brand/capture.json', 'utf8'));
+assert.equal(capture.icon.source, 'QuestProps.buildLantern()');
+assert.equal(capture.share.seed, 48271);
+assert.deepEqual(capture.errors, []);
+const cover = await sharp('public/brand/share-gameplay-v2.jpg').metadata();
 assert.equal(cover.width, 1200); assert.equal(cover.height, 630);
 const ico = await readFile('public/favicon.ico');
 assert.equal(ico.readUInt16LE(2), 1); assert.equal(ico.readUInt16LE(4), 3);
 const manifest = JSON.parse(await readFile('public/site.webmanifest', 'utf8'));
 assert(manifest.icons.some(icon => icon.purpose === 'maskable'));
-for (const icon of manifest.icons) await readFile(`public${icon.src}`);
+for (const icon of manifest.icons) await readFile(`public${icon.src.split("?")[0]}`);
 for (const file of ['index.html', 'public/android/index.html']) {
   const html = await readFile(file, 'utf8');
-  assert(html.includes('https://chillnight.thezah.space/brand/share-chill-night.jpg'));
+  assert(html.includes('https://chillnight.thezah.space/brand/share-gameplay-v2.jpg'));
   assert(html.includes('summary_large_image'));
   assert(!html.includes('data:,'));
 }

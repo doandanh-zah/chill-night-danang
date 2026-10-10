@@ -12,11 +12,13 @@ await mkdir(output, { recursive: true });
 for (const size of [16, 32, 48, 180, 192, 512]) {
   await sharp(icon).resize(size, size).png().toFile(path.join(output, `icon-${size}.png`));
 }
-// Keep the entire lantern comfortably inside launcher mask safe zones.
+// Keep the actual quest lantern comfortably inside launcher mask safe zones.
 await sharp(icon).resize(400, 400).extend({ top: 56, bottom: 56, left: 56, right: 56, background: '#070a12' })
   .png().toFile(path.join(output, 'icon-maskable-512.png'));
-await sharp(share).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 90, mozjpeg: true })
-  .toFile(path.join(output, 'share-chill-night.jpg'));
+const cover = await sharp(share).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+await writeFile(path.join(output, 'share-gameplay-v2.jpg'), cover);
+// Old shared URLs should also resolve to real game artwork.
+await writeFile(path.join(output, 'share-chill-night.jpg'), cover);
 
 // ICO embeds standard PNG frames; no platform-specific icon encoder needed.
 const frames = await Promise.all([16, 32, 48].map(size => sharp(icon).resize(size, size).png().toBuffer()));
