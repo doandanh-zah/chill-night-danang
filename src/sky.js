@@ -63,6 +63,7 @@ export function buildSky(parent, level) {
   buildBridge(g, LY_AXIS, 'ly');
   const old = CITY.roads.find((r) => r.bridge && /Nguyễn Văn Trỗi/.test(r.name));
   if (old) buildOldBridge(g, old);
+  buildSunWheel(g);
   // Approximate mountain silhouettes at real GPS bearings; no invented lit towers.
   const mountain = new THREE.MeshBasicMaterial({ color: 0x080e17, fog: false });
   for (const [lat, lon, r, h] of [
@@ -91,7 +92,7 @@ function buildBridge(parent, axis, kind) {
     deck = ly ? 10 : 7;
   const concrete = new THREE.MeshStandardMaterial({ color: 0x8c969f, roughness: 0.7, side: THREE.DoubleSide });
   const asphalt = new THREE.MeshStandardMaterial({ color: 0x444b55, roughness: 0.85, side: THREE.DoubleSide });
-  const light = new THREE.MeshBasicMaterial({ color: ly ? 0xb8d9ff : 0xe7d5a6, side: THREE.DoubleSide });
+  const light = new THREE.MeshBasicMaterial({ color: ly ? 0xd8ecff : 0xe7d5a6, side: THREE.DoubleSide, fog: !ly });
   const steel = new THREE.MeshStandardMaterial({
     color: 0xc8d0d6,
     metalness: 0.6,
@@ -129,25 +130,49 @@ function buildBridge(parent, axis, kind) {
   };
   if (ly) {
     // City engineering description: 145 m, 12° westward lean, three stay planes.
+    // Spans and anchor heights are read off a night photo taken from Dragon
+    // Bridge (near side-on): the east fan reaches ~255 m, the west fan lands
+    // 85–240 m out and only grips the upper pylon, leaving an open triangle
+    // under it. Lighting follows the same photo: red stays, orange pylon.
     const base = -length * 0.12,
       height = 145,
       lean = Math.tan((12 * Math.PI) / 180) * height,
-      top = base - lean;
-    beam([base, 0, 0], [top, height, 0], 2.6, steel);
-    beam([base - 2, deck, 0], [top - 1, height, 0], 0.25, light);
+      top = base - lean,
+      at = (y) => base - (lean * y) / height;
+    const pylonLit = new THREE.MeshBasicMaterial({ color: 0xff4a1a, fog: false });
+    const pylon = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 4.6, (height - deck) / Math.cos((12 * Math.PI) / 180), 4), pylonLit);
+    pylon.rotation.y = Math.PI / 4;
+    pylon.scale.set(1, 1, 0.7);
+    const wrap = new THREE.Group();
+    wrap.position.set(at((height + deck) / 2), (height + deck) / 2, 0);
+    wrap.rotation.z = (12 * Math.PI) / 180;
+    wrap.add(pylon);
+    group.add(wrap);
+    beam([base, 0, 0], [at(deck), deck, 0], 3.4, concrete);
+    const beacon = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: glowTexture('90,120,255'), fog: false, depthWrite: false, transparent: true }),
+    );
+    beacon.scale.setScalar(9);
+    beacon.position.set(top, height + 1, 0);
+    group.add(beacon);
     // East: a single plane on the deck centreline. West: two splayed planes.
-    for (let i = 0; i < 24; i++) {
-      const y = 62 + i * 3.4,
-        px = base - (lean * y) / height;
-      const x = base + 18 + i * ((length * 0.56) / 23);
-      cable([px, y, 0], [x, h(x) + 0.7, 0]);
+    for (let i = 0; i < 22; i++) {
+      const x = base + 255 - i * ((255 - 14) / 21);
+      cable([at(55 + i * 3.9), 55 + i * 3.9, 0], [x, h(x) + 0.7, 0]);
     }
     for (const z of [-width * 0.4, width * 0.4])
-      for (let i = 0; i < 18; i++) {
-        const y = 75 + i * 3.8,
-          px = base - (lean * y) / height;
-        const x = base - 18 - i * ((length * 0.32) / 17);
-        cable([px, y, 0], [x, h(x) + 0.7, z]);
+      for (let i = 0; i < 12; i++) {
+        const x = base - 85 - i * ((240 - 85) / 11);
+        cable([at(95 + i * 3.8), 95 + i * 3.8, 0], [x, h(x) + 0.7, z]);
+      }
+    // Orange glare halos on the deck lamp heads (buildDeck spacing).
+    const lampMat = new THREE.SpriteMaterial({ map: glowTexture('255,170,80'), fog: false, depthWrite: false, transparent: true });
+    for (let x = -length / 2 + 12; x < length / 2 - 6; x += 30)
+      for (const z of [-width / 2 + 0.4, width / 2 - 0.4]) {
+        const lamp = new THREE.Sprite(lampMat);
+        lamp.scale.setScalar(5);
+        lamp.position.set(x, h(x) + 6.1, z);
+        group.add(lamp);
       }
   } else {
     const swingBeam = (a, b, r, mat) => beam([a[0] + pivot, a[1], a[2]], [b[0] + pivot, b[1], b[2]], r, mat);
@@ -182,7 +207,14 @@ function buildBridge(parent, axis, kind) {
 
   const cg = new THREE.BufferGeometry();
   cg.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
-  group.add(new THREE.LineSegments(cg, new THREE.LineBasicMaterial({ color: ly ? 0xc5e5ff : 0xffe8bb })));
+  group.add(
+    new THREE.LineSegments(
+      cg,
+      ly
+        ? new THREE.LineBasicMaterial({ color: 0xff3020, fog: false, transparent: true, opacity: 0.8 })
+        : new THREE.LineBasicMaterial({ color: 0xffe8bb }),
+    ),
+  );
   // Piers: 90 m in the river, 30 m under the raised land approaches.
   const river = CITY.waters.find((w) => w.id === 'relation/1891359');
   for (let x = -length / 2 + 15; x < length / 2 - 10; x += 15) {
@@ -251,6 +283,72 @@ function buildDeck(group, length, width, h, asphalt, concrete, light) {
       heads.box(x - 0.35, y + 6, z - 0.2, x + 0.35, y + 6.25, z + 0.2);
     }
   group.add(new THREE.Mesh(heads.build(), new THREE.MeshBasicMaterial({ color: 0xf2dca6 })));
+}
+// Sun Wheel, Asia Park: OSM node/12319954780, 115 m tall, 64 cabins (city
+// portal). Rim diameter and frame are estimates. Seen from Dragon Bridge the
+// wheel reads as a near-perfect circle, so its face points north.
+function buildSunWheel(parent) {
+  const [x, z] = project(16.0404681, 108.2284712);
+  const g = new THREE.Group();
+  g.name = 'Vòng quay Sun Wheel';
+  g.position.set(x, 0, z);
+  parent.add(g);
+  const radius = 50,
+    hubY = 64,
+    segments = 64;
+  const frame = new THREE.MeshStandardMaterial({ color: 0x59606a, roughness: 0.6, metalness: 0.4 });
+  const lit = (color) => new THREE.LineBasicMaterial({ color, fog: false, transparent: true, opacity: 0.9 });
+  const ring = (r, y = hubY) => {
+    const pts = [];
+    for (let i = 0; i <= segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, y + Math.sin(a) * r, 0));
+    }
+    return new THREE.BufferGeometry().setFromPoints(pts);
+  };
+  // Red/pink outer rim, white cabin ring, blue spokes, white hub.
+  for (const dz of [-1.5, 1.5]) {
+    const rim = new THREE.Line(ring(radius), lit(0xff3858));
+    rim.position.z = dz;
+    g.add(rim);
+  }
+  const tube = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.9, 6, 96), new THREE.MeshBasicMaterial({ color: 0xff3a5a, fog: false }));
+  tube.position.y = hubY;
+  g.add(tube);
+  g.add(new THREE.Line(ring(radius * 0.93), lit(0xf2f4ff)));
+  g.add(new THREE.Line(ring(radius * 0.22), lit(0x8fb0ff)));
+  const spokes = [];
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2,
+      b = a;
+    for (const dz of [-1.5, 1.5])
+      spokes.push(Math.cos(a) * 3, hubY + Math.sin(a) * 3, dz, Math.cos(b) * radius, hubY + Math.sin(b) * radius, dz);
+  }
+  const spokeGeo = new THREE.BufferGeometry();
+  spokeGeo.setAttribute('position', new THREE.Float32BufferAttribute(spokes, 3));
+  g.add(new THREE.LineSegments(spokeGeo, lit(0x5f86ff)));
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 5, 24), new THREE.MeshBasicMaterial({ color: 0xe8ecff, fog: false }));
+  hub.rotation.x = Math.PI / 2;
+  hub.position.y = hubY;
+  g.add(hub);
+  // 64 cabins hang just outside the rim.
+  const cabin = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshBasicMaterial({ color: 0xcfe0ff, fog: false }), 64);
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < 64; i++) {
+    const a = (i / 64) * Math.PI * 2;
+    cabin.setMatrixAt(i, m.makeTranslation(Math.cos(a) * (radius + 2), hubY + Math.sin(a) * (radius + 2), 0));
+  }
+  g.add(cabin);
+  // Unlit A-frame legs either side of the wheel plane.
+  const leg = (from, to) => {
+    const a = new THREE.Vector3(...from),
+      d = new THREE.Vector3(...to).sub(a);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.2, d.length(), 8), frame);
+    mesh.position.copy(a).addScaledVector(d, 0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    g.add(mesh);
+  };
+  for (const side of [-1, 1]) for (const lx of [-22, 22]) leg([lx, 0, side * 16], [0, hubY, side * 3]);
 }
 function buildOldBridge(parent, road) {
   const points = road.points,
