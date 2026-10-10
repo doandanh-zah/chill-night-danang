@@ -8,9 +8,25 @@ LED nhẹ vàng → xanh lá → xanh biển chỉ phía trên đường. Mỗi 
 đợt lửa rồi ba đợt nước, bắt đầu sau 45 giây và lặp 3 phút. M Landmark có
 một sao ở giữa mặt chính (75 m). Giữ model Novotel/Trung tâm Hành chính
 đã có trên main, không chồng model ước lượng từ nhánh cũ. Không đưa WIP
-opening/gameplay/công viên ở checkout dùng chung vào lần tích hợp này.
+opening/gameplay ở checkout dùng chung vào lần tích hợp này; công viên
+ven sông đã được merge riêng vào main được giữ nguyên.
 Build, map, quest logic và visual harness High/Low đều PASS trên bản tích hợp.
 Chi tiết: [landmark lighting](docs/LANDMARK_LIGHTING_2026-10-10.md).
+
+## Công viên ven sông bờ Tây và phố đi bộ Bạch Đằng — 10/10/2026
+
+`GAMEPLAY_VERSION` → `gameplay-6-riverside-park` (thêm prop có va chạm).
+`src/street-space.js` lập chỉ mục lòng đường (OSM + dốc Cầu Rồng) và dải đất
+giữa đường ven sông (Bạch Đằng, 2 Tháng 9, phố đi bộ) với sông Hàn. Dải này
+thành công viên: cỏ, lối đi OSM vẽ đè, lối lát 4,5 m dọc lan can, cọ/cây tán,
+ghế đá quay ra sông, đèn thấp (`addRiversidePark` trong level.js, mô hình ở
+`src/park-props.js`). Bạch Đằng nối dài (`way/641397122`, `1391330071`,
+`1391330070`) lát gạch như phố đi bộ, không vạch làn; cọc chặn + biển
+"Phố đi bộ Bạch Đằng" ở đầu phía cầu Rồng, ki-ốt đóng cửa, xe hàng rong.
+Footway bị cắt ở miệng cầu vẽ thành vạch qua đường. Đèn/cây ven đường không
+còn đứng trong lòng đường khác. OSM không có polygon công viên cho dải này;
+ranh giới suy từ đường + bờ sông, vị trí cây/ghế là bố trí, không đo thực địa.
+Kiểm: verify-map, verify-quest-logic, build; ảnh High/Low local.
 
 ## Sửa phản hồi playtest: voice, giật, nhà/đường, xe, nhiệt — 10/10/2026
 

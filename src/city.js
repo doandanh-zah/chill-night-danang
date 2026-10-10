@@ -2,11 +2,12 @@ import * as THREE from 'three';
 import { CITY, DRAGON_AXIS, HAN_AXIS, LY_AXIS, bounds, roadDistance, inside, closestSegment } from './geography.js';
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
-import { skylineTexture, tubeHouseTextures, TUBE_VARIANTS } from './textures.js';
+import { skylineTexture, tubeHouseTextures, TUBE_VARIANTS, grassTexture } from './textures.js';
 import { FLOOR } from './map-data.js';
 import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
 import { APEC, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
+import { onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
 export function polygonGeometry(points, holes = []) {
@@ -181,6 +182,25 @@ function buildMinorBridges(w) {
   w.add(new THREE.Mesh(rails.build(), w.mat({ color: 0xb9bdb8, metalness: 0.5, roughness: 0.5, side: THREE.DoubleSide })));
   w.minorBridgeCount = count;
 }
+// Rows of [x0, x1] spans (one per metre of z) as one smooth surface: matching
+// spans of neighbouring rows are joined by trapezoids instead of 1 m steps.
+function spanSurface(builder, rows, spansOf, y, uvScale) {
+  const uv = (x, z) => [x / uvScale, -z / uvScale];
+  const quad = (a0, a1, z0, b0, b1, z1) =>
+    builder.quad([b0, y, z1], [b1, y, z1], [a1, y, z0], [a0, y, z0], [0, 1, 0], [uv(b0, z1), uv(b1, z1), uv(a1, z0), uv(a0, z0)]);
+  const match = (span, row) => row && spansOf(row).find(([a, b]) => a < span[1] && b > span[0]);
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row) continue;
+    const zc = (row.z0 + row.z1) / 2;
+    for (const span of spansOf(row)) {
+      const next = match(span, rows[i + 1]);
+      if (next) quad(span[0], span[1], zc, next[0], next[1], (rows[i + 1].z0 + rows[i + 1].z1) / 2);
+      else quad(span[0], span[1], zc, span[0], span[1], row.z1);
+      if (!match(span, rows[i - 1])) quad(span[0], span[1], row.z0, span[0], span[1], zc);
+    }
+  }
+}
 export function buildCityGround(w) {
   const t = w.tex,
     L = w.level;
@@ -198,12 +218,14 @@ export function buildCityGround(w) {
   const islandMat = w.mat({ map: t.concrete_color, color: 0x535450, roughness: 1 });
   for (const water of CITY.waters)
     for (const island of water.holes || []) w.add(new THREE.Mesh(polygonGeometry(island), islandMat)).position.y = -0.04;
-  const parkMat = w.mat({ color: 0x26372a, roughness: 1 });
+  const parkMat = w.mat({ map: grassTexture(), color: 0x8a9a84, roughness: 1 });
   for (const p of CITY.parks) w.add(new THREE.Mesh(polygonGeometry(p.points), parkMat)).position.y = 0.015;
   const road = new GeoBuilder(),
+    walking = new GeoBuilder(),
     sidewalk = new GeoBuilder(),
     markings = new GeoBuilder(),
-    kerb = new GeoBuilder();
+    kerb = new GeoBuilder(),
+    zebra = new GeoBuilder();
   const f = L.frame;
   // Ground pieces never pass through the Dragon Bridge ramps/deck footprint,
   // which collision already treats as one raised 38 m carriageway.
@@ -244,6 +266,10 @@ export function buildCityGround(w) {
       if (len < 0.1) continue;
       const ramp = nearDragon(a, b);
       const open = ramp ? pieces(a, b, 1, (m) => !underRamp(...m)) : [[a, b]];
+      // A footway cut at the bridge mouth is a zebra crossing on the ramp.
+      if (ramp && foot(r)) zebraOnApproach(zebra, a, b, f);
+      // Bạch Đằng walking street: paved like a plaza, no lane markings.
+      const walk = isWalkingStreet(r);
       if (ramp && (open.length !== 1 || open[0][0] !== a || open[0][1] !== b)) stats.clippedUnderRamp++;
       const nx = -(b[1] - a[1]) / len,
         nz = (b[0] - a[0]) / len;
@@ -253,7 +279,7 @@ export function buildCityGround(w) {
         // OSM footpaths remain paths; each carriageway gets its own widths.
         strip(sidewalk, p, q, r.width + (foot(r) ? 0 : 6), 0.1, 0.1, 2.2);
         if (foot(r)) continue;
-        strip(road, p, q, r.width, 0.115, 0.115);
+        strip(walk ? walking : road, p, q, r.width, 0.115, 0.115, walk ? 2.6 : 5);
         for (const sign of [-1, 1]) {
           const d = (r.width / 2 + 0.12) * sign,
             ka = [p[0] + nx * d, p[1] + nz * d],
@@ -263,7 +289,7 @@ export function buildCityGround(w) {
           for (const [ka2, kb2] of kept) strip(kerb, ka2, kb2, 0.18, 0.17, 0.17);
         }
         const plen = Math.hypot(q[0] - p[0], q[1] - p[1]);
-        if (r.width >= 8) {
+        if (r.width >= 8 && !walk) {
           const dx = (q[0] - p[0]) / plen,
             dz = (q[1] - p[1]) / plen;
           for (let d = 2; d < plen - 1; d += 9) {
@@ -283,7 +309,7 @@ export function buildCityGround(w) {
       if (!d1 || !d2 || d1[0] * d2[0] + d1[1] * d2[1] > 0.985) continue;
       stats.joints++;
       wedge(sidewalk, p, d1, d2, (r.width + (foot(r) ? 0 : 6)) / 2, 0.1);
-      if (!foot(r)) wedge(road, p, d1, d2, r.width / 2, 0.115);
+      if (!foot(r)) wedge(isWalkingStreet(r) ? walking : road, p, d1, d2, r.width / 2, 0.115);
     }
   }
   // Angled junctions where separate OSM ways meet end to end get a round cap.
@@ -293,16 +319,21 @@ export function buildCityGround(w) {
       if (underRamp(...p)) continue;
       stats.joints++;
       disc(sidewalk, p, (r.width + (foot(r) ? 0 : 6)) / 2, 0.1);
-      if (!foot(r)) disc(road, p, r.width / 2, 0.115);
+      if (!foot(r)) disc(isWalkingStreet(r) ? walking : road, p, r.width / 2, 0.115);
     }
   }
   w.roadStats = stats;
+  const pavingMat = w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 });
+  w.add(new THREE.Mesh(sidewalk.build(), pavingMat));
+  // Warm granite setts for the walking street, distinct from grey sidewalks.
   w.add(
     new THREE.Mesh(
-      sidewalk.build(),
-      w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 }),
+      walking.build(),
+      w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xc29a7a, roughness: 0.95 }),
     ),
   );
+  w.add(new THREE.Mesh(zebra.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })));
+  buildRiversidePark(w, parkMat, pavingMat);
   // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
   w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 })));
   w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9 })));
@@ -633,6 +664,35 @@ function buildTubeHouse(w, lot, chunkAt, interiors) {
     ], undefined, 0.06);
     w.cityStats.infillSigns++;
   }
+}
+
+// A footway crossing the Dragon Bridge mouth: zebra bars on the ramp surface.
+function zebraOnApproach(builder, a, b, f) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const ux = (b[0] - a[0]) / len,
+    uz = (b[1] - a[1]) / len;
+  // Bars lie along the traffic (bridge axis), spaced along the walking line.
+  const tx = Math.cos(-f.angle),
+    tz = Math.sin(-f.angle);
+  for (let d = 0.4; d < len; d += 0.8) {
+    const x = a[0] + ux * d,
+      z = a[1] + uz * d;
+    if (!onDragonApproach(x, z, -0.6)) continue;
+    const y = f.heightAt(x, z) + 0.02;
+    strip(builder, [x - tx * 1.4, z - tz * 1.4], [x + tx * 1.4, z + tz * 1.4], 0.4, y, y, 2);
+  }
+}
+
+// West-bank riverside park (street-space.js): lawns between the riverside
+// street and the walk, and the paved walk along the railing.
+function buildRiversidePark(w, grassMat, pavingMat) {
+  const rows = riversidePark(),
+    lawn = new GeoBuilder(),
+    walk = new GeoBuilder();
+  spanSurface(lawn, rows, (r) => r.runs, 0.06, 4);
+  spanSurface(walk, rows, (r) => (r.xr - r.inland > 0.5 ? [[r.runs.length ? r.runs.at(-1)[1] : r.inland, r.xr]] : []), 0.08, 2.2);
+  w.add(new THREE.Mesh(lawn.build(), grassMat));
+  w.add(new THREE.Mesh(walk.build(), pavingMat));
 }
 
 // Facades use their real outlines. Untagged heights are explicitly estimates.
