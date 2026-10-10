@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
 import { GeoBuilder } from './world.js';
-import { adminGlassTexture, ledFlagTexture, skylineTexture, hotelGridTexture } from './textures.js';
+import { adminGlassTexture, landmarkFlagTexture, skylineTexture, hotelGridTexture } from './textures.js';
 import { polygonGeometry } from './city.js';
 import { inside, bounds } from './geography.js';
 
@@ -383,21 +383,21 @@ function buildHanTowers(w, parent) {
     g.userData = { osm: [ADMIN_CENTRE.podium, ADMIN_CENTRE.tower], height: ADMIN_CENTRE.height, center: [cx, cz] };
   }
   buildNovotel(w, parent);
-  // Courtyard by Marriott: LED body, flag on the faces seen from the Dragon Bridge.
+  // M Landmark: one centered star on the broad south facade; red LEDs on all other sides.
   const outline = FLAG_TOWER.points;
   if (outline) {
     const g = new THREE.Group();
-    g.name = 'Courtyard by Marriott Danang Han River';
+    g.name = 'M Landmark / Courtyard Danang Han River';
     parent.add(g);
     const r = ring(outline),
       box = bounds(r),
       H = FLAG_TOWER.height;
     // Owner's photo: LED field from above the podium to under a white-lit
-    // crown; the flag on the broad south face (seen from the Dragon Bridge
-    // side), the LED wrap continuing red round the east end. Heights of the
-    // podium (12 m) and crown band (6 m) are estimated from that photo.
-    const led0 = 12,
-      led1 = H - 6;
+    // crown; one shared star projection across the broad south face, with
+    // UV height referenced to the full 150 m tower so its centre is at 75 m.
+    // Podium (10 m) and crown band (4 m) are estimated from the owner photo.
+    const led0 = 10,
+      led1 = H - 4;
     const flagFaces = new GeoBuilder(),
       washFaces = new GeoBuilder(),
       crownFaces = new GeoBuilder(),
@@ -422,29 +422,22 @@ function buildHanTowers(w, parent) {
       if (nz > 0.7) {
         const u = (p) => (p[0] - box.x0) / (box.x1 - box.x0);
         wall(flagFaces, led0, led1, [
-          [u(a), 0],
-          [u(b), 0],
-          [u(b), 1],
-          [u(a), 1],
+          [u(a), led0/H],
+          [u(b), led0/H],
+          [u(b), led1/H],
+          [u(a), led1/H],
         ]);
-      } else if (nx > 0.7)
-        wall(flagFaces, led0, led1, [
-          [0.02, 0.05],
-          [0.06, 0.05],
-          [0.06, 0.2],
-          [0.02, 0.2],
-        ]);
-      else wall(washFaces, led0, led1, lit(led0, led1));
+      } else wall(washFaces, led0, led1, [[0,led0/H],[1,led0/H],[1,led1/H],[0,led1/H]]);
     }
     cap(roof, r, H);
-    const flagMat = new THREE.MeshBasicMaterial({ map: ledFlagTexture((box.x1 - box.x0) / (led1 - led0)), color: 0xd9d9d9, side: THREE.DoubleSide });
+    const flagMat = new THREE.MeshBasicMaterial({ map: landmarkFlagTexture(), color: 0xd8d8d8, side: THREE.DoubleSide });
     const flag = new THREE.Mesh(flagFaces.build(), flagMat);
-    // Slow LED breathing; no per-frame texture upload.
-    flag.onBeforeRender = () => flagMat.color.setScalar(0.78 + 0.07 * Math.sin(performance.now() / 1600));
+    flag.name='M Landmark flagFront';
     g.add(flag);
-    g.add(new THREE.Mesh(washFaces.build(), new THREE.MeshBasicMaterial({ map: skylineTexture(), color: 0xe7d6b0, side: THREE.DoubleSide })));
-    g.add(new THREE.Mesh(crownFaces.build(), new THREE.MeshBasicMaterial({ color: 0xe9eef2, side: THREE.DoubleSide })));
-    g.add(new THREE.Mesh(roof.build(), w.mat({ color: 0x3d4247, roughness: 0.8, side: THREE.DoubleSide })));
+    const red=new THREE.Mesh(washFaces.build(),new THREE.MeshBasicMaterial({map:landmarkFlagTexture(false),color:0xd8d8d8,side:THREE.DoubleSide}));red.name='M Landmark flagRed';g.add(red);
+    const crownMesh=new THREE.Mesh(crownFaces.build(),new THREE.MeshBasicMaterial({color:0xe9eef2,side:THREE.DoubleSide}));crownMesh.name='M Landmark flagCrown';g.add(crownMesh);
+    roof.box((box.x0+box.x1)/2-17,H,(box.z0+box.z1)/2-6,(box.x0+box.x1)/2+17,H+4,(box.z0+box.z1)/2+6);
+    const roofMesh=new THREE.Mesh(roof.build(),w.mat({color:0x3d4247,roughness:0.8,side:THREE.DoubleSide}));roofMesh.name='M Landmark flagRoof';g.add(roofMesh);
     // LED crown outline along the roof edge.
     const crown = new Parts();
     for (let i = 0; i < r.length; i++) {
