@@ -299,10 +299,11 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
     for (const s of [-1, 1]) {
       const x = c.x - Math.sin(c.yaw) * BIKE.half * s,
         z = c.z - Math.cos(c.yaw) * BIKE.half * s;
-      if (!L.isOpen(L.cellAt(x, z))) inside++;
+      // Buildings collide with their real outlines now, not whole 4 m cells.
+      if (L.solidAt(x, z) || L.kind[L.cellAt(x, z)] === WATER) inside++;
     }
   }
-  assert.equal(inside, 0, 'Wheels never enter building/water cells');
+  assert.equal(inside, 0, 'Wheels never enter buildings or water');
   // Up the bridge deck vs down it: gravity matters, heightAt is followed.
   const f = L.frame;
   const mid = f.world(f.start + 60, 8),

@@ -34,7 +34,7 @@ npm run build
 | `src/quest.js`, `src/quest-sites.js` | Story stages, host validation, wallet/items/bike ownership, snapshots; seeded quest locations |
 | `src/bike.js`, `src/quest-props.js` | Bicycle physics/collision/dismount; procedural bikes, rental rack, vending machine, ferry landing, keepsakes |
 | `src/street-layout.js` | OSM crossing/signal nodes aligned with carriageways |
-| `src/level.js` | Seeded city/river generation, bridge placement and deck height, collision, line of sight, A* |
+| `src/level.js`, `src/building-fit.js` | Seeded city/river generation, bridge deck height and solid sides, outline-accurate building collision and line of sight (4 m grid only for A*); OSM façades moved out of carriageways |
 | `src/world.js` | Streets, tube houses, river, lamps and wires, props, ritual shrine, RGB grid lightmap |
 | `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
 | `src/sky.js`, `src/textures.js` | Night sky and skyline; procedural shutters, signs, windows |
@@ -42,7 +42,7 @@ npm run build
 | `src/monsterAI.js` | Host-only ghost brain (wander / investigate / chase / search / grab / feed) |
 | `src/player.js` | First-person controller, stamina, hiding, breath |
 | `src/game.js` | Round state, host authority, quest/bike events and snapshots, riding, hold actions, journal, spectating, jumpscare, HUD |
-| `src/net.js`, `src/voice.js` | PeerJS rooms and proximity voice chat |
+| `src/net.js`, `src/voice.js`, `src/interp.js` | PeerJS rooms, party voice chat, timestamped replay of remote poses |
 | `src/audio.js` | Positional SFX, reverb, synthesized night ambience and lullaby |
 | `src/postfx.js` | VHS post-processing |
 | `src/main.js` | Boot, menus, lobby, render loop |

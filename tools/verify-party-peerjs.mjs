@@ -54,7 +54,7 @@ async function tab(name, old = false) {
 }
 async function join(p, code) { await p.fill('#code', code); await p.click('#btn-join'); }
 async function mesh(all, n) {
-  await waitAll(all, (n) => __party.voice?.remotes.size === n && [...__party.voice.remotes.values()].every((r) => r.src && r.call.peerConnection?.connectionState === 'connected'), n - 1, 90000);
+  await waitAll(all, (n) => __party.voice?.remotes.size === n && [...__party.voice.remotes.values()].every((r) => r.el && r.call.peerConnection?.connectionState === 'connected'), n - 1, 90000);
   const stats = await Promise.all(all.map((p) => ev(p, () => __party.voice.diagnostics())));
   assert(stats.every((s) => s.length === n - 1));
   const result = { pairs: stats.reduce((s, r) => s + r.length, 0) / 2, perPeer: stats.map((s) => s.length) };
@@ -175,7 +175,7 @@ try {
     packetsLost: rows.reduce((s, r) => s + r.packetsLost - before[i].find((b) => b.id === r.id).packetsLost, 0), maxBitrates: rows.map((r) => r.maxBitrates), codecs: rows[0].codecs,
   })) };
   assert(report.voice.peers.every((p) => p.uploadKbps > 0 && p.downloadKbps > 0));
-  assert(report.voice.peers.every((p) => p.maxBitrates.every((b) => b.length === 1 && b[0] === 24000)));
+  assert(report.voice.peers.every((p) => p.maxBitrates.every((b) => b.length === 1 && b[0] === 40000)));
   await ev(host, () => __party.voice.setMuted(true));
   assert(await ev(host, () => __party.voice.stream.getAudioTracks().every((t) => !t.enabled)));
   await ev(host, () => __party.voice.setMuted(false)); report.mute = true;
@@ -246,7 +246,7 @@ try {
   report.failure = e.stack;
   report.failureStates = await Promise.all(pages.filter((p) => !p.isClosed()).map((p) => ev(p, () => ({
     roster: window.__party?.roster?.length,
-    media: [...(window.__party?.voice?.remotes || [])].map(([id, r]) => ({ id, stream: !!r.src, state: r.call.peerConnection?.connectionState })),
+    media: [...(window.__party?.voice?.remotes || [])].map(([id, r]) => ({ id, stream: !!r.el, state: r.call.peerConnection?.connectionState })),
     started: window.__cnd?.game?.started,
   })).catch(() => null)));
   console.error(e);

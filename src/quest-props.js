@@ -671,11 +671,13 @@ export class QuestProps {
           yaw = p.bikeYaw ?? b.yaw;
         }
       }
+      // Ground by continuity (level.surfaceAt): odd placements under the deck stay on the street.
+      v.y = b.rider === me && my?.y !== undefined ? my.y : L.surfaceAt(x, z, v.y);
       const dist = Math.hypot(x - v.lastX, z - v.lastZ);
       if (dist < 3) v.spin += dist / 0.33;
       v.lastX = x;
       v.lastZ = z;
-      v.group.position.set(x, L.heightAt(x, z), z);
+      v.group.position.set(x, v.y, z);
       v.group.rotation.y = yaw;
       // Lean into a turn when ridden; parked bikes stand on their kickstand.
       v.steerAngle += ((b.rider === null ? 0.35 : steer * 0.35) - v.steerAngle) * Math.min(1, dt * 8);
@@ -731,7 +733,7 @@ export class QuestProps {
       this.lantern.group.visible = true;
       const fx = -Math.sin(holder.yaw),
         fz = -Math.cos(holder.yaw);
-      this.lantern.group.position.set(holder.x + fx * 0.45, L.heightAt(holder.x, holder.z) + 1.0, holder.z + fz * 0.45);
+      this.lantern.group.position.set(holder.x + fx * 0.45, (holder.gy ?? L.heightAt(holder.x, holder.z)) + 1.0, holder.z + fz * 0.45);
     } else this.lantern.group.visible = false;
     if (ln.lit) this.lantern.flame.material.opacity = 0.75 + Math.sin(time * 13) * 0.15;
     if (q.stage === 'dawn' && q.releasedAt >= 0) {
