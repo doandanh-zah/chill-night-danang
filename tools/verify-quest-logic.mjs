@@ -10,7 +10,7 @@ import { SITE_SIZE, BIKE_SLOTS } from '../src/quest-sites.js';
 import { navigationClear } from '../src/object-placement.js';
 import { BIKE, stepBike, dismountSpot, parkedColliders } from '../src/bike.js';
 import { MonsterAI } from '../src/monsterAI.js';
-import { MONSTER, PLAYER, DIRECTOR } from '../src/config.js';
+import { MONSTER, PLAYER, DIRECTOR, partySpawnOffset } from '../src/config.js';
 import { mulberry32 } from '../src/rng.js';
 
 const report = { version: GAMEPLAY_VERSION, seeds: {}, reducer: {}, bike: {}, ghost: {} };
@@ -35,7 +35,19 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
     shrine: metres(L, routes, q.shrine),
   };
   for (const [k, v] of Object.entries(r)) assert(v < 1e8, `${k} reachable from spawn (seed ${seed})`);
-  assert(r.bag <= 22 && r.machine <= 80 && r.station <= 120, 'Tutorial chain stays near spawn');
+  assert(r.bag >= 40 && r.bag <= 260 && r.machine >= 130 && r.station >= 150, 'Discoveries and amenities are spread away from the house');
+  assert.equal(q.machines.length, 3);
+  assert.equal(q.stations.length, 3);
+  assert(!L.drops.some((d) => d.type === 'cash'), 'Cash is brought in wallets, not scattered on streets');
+  assert(metres(L, routes, q.home) <= 40, 'Spawn belongs to a house frontage');
+  const [sx, sz] = L.center(L.spawnCell);
+  const spawns = Array.from({ length: 8 }, (_, i) => {
+    const offset = partySpawnOffset(i), p = { x: sx + offset.x, z: sz + offset.z };
+    L.collide(p, PLAYER.radius);
+    return p;
+  });
+  for (let i = 0; i < spawns.length; i++) for (let j = i + 1; j < spawns.length; j++)
+    assert(Math.hypot(spawns[i].x - spawns[j].x, spawns[i].z - spawns[j].z) >= 0.6, 'Eight players have distinct clear spawn positions');
   assert(r.ferry >= 600, 'Far objective is a real ride away');
   assert(q.ferry.x > L.frame.deckX1 - 50, 'Ferry landing is on the east bank');
   assert(q.shrine.x < q.ferry.x, 'Shrine is back on the west bank');
@@ -53,9 +65,8 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
     assert(fromShrine[c] * 4 <= 240, 'Release point within a short run of the shrine');
     assert(L.kindAt((c % L.W) - p.nx, Math.floor(c / L.W) - p.nz) === WATER, 'Release point faces the river');
   }
-  // Cash available: enough for at least three rentals plus a return.
-  const cash = L.drops.filter((d) => d.type === 'cash').reduce((a, d) => a + d.value, 0) + PRICE.machine + PRICE.ferryCash;
-  assert(cash >= 3 * PRICE.bike, 'Enough cash in the world for three bikes');
+  const cash = new QuestState(L, 8).wallet;
+  assert.equal(cash, 8 * PRICE.bike, 'Every teammate brought enough cash for a rental');
   // Bike slots: parked bikes clear of walls; each has a dismount spot.
   const quest = new QuestState(L);
   for (const b of quest.bikes) {
@@ -97,10 +108,15 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
   assert(run({ k: 'bag' }, actor('A', s.bag)), 'Bag opens');
   assert.equal(run({ k: 'bag' }, actor('B', s.bag)), null, 'Bag cannot be opened twice');
   assert.equal(host.holderOf('hairpin'), 'A');
-  assert.equal(run({ k: 'rent' }, actor('A', host.stationFront())), null, 'Cannot rent without cash');
+  assert.equal(host.stage, 'home');
+  assert.equal(host.ferryReached([{ id: 'A', ...s.ferry, alive: true }]), null, 'Cannot skip the locked house');
+  assert(run({ k: 'home' }, actor('A', host.homeFront())));
+  assert.equal(run({ k: 'home' }, actor('A', host.homeFront())), null, 'House interaction is idempotent');
   assert(run({ k: 'machine' }, actor('B', host.machineFront())));
-  assert.equal(run({ k: 'machine' }, actor('A', host.machineFront())), null, 'Machine pays out once');
-  assert.equal(host.wallet, PRICE.machine);
+  assert.equal(run({ k: 'machine' }, actor('A', host.machineFront())), null, 'Water is dispensed once per machine');
+  assert.equal(host.wallet, PRICE.bike - PRICE.machine, 'Water costs money');
+  assert.equal(run({ k: 'rent' }, actor('A', host.stationFront())), null, 'Not enough cash after buying water');
+  for (const q of [host, client]) q.apply({ a: 'money', value: PRICE.machine, by: 'A' });
   // Two riders race for the last 10.000đ: exactly one rental.
   const r1 = run({ k: 'rent' }, actor('A', host.stationFront()));
   const r2 = run({ k: 'rent' }, actor('B', host.stationFront()));
@@ -193,8 +209,38 @@ for (const seed of [42, 20261008, 987654, 1, 7]) {
   const late = new QuestState(L);
   late.restore(host.snapshot());
   assert.deepEqual(late.snapshot(), host.snapshot(), 'Snapshot restore converges');
-  assert.deepEqual(STAGES, ['arrive', 'bike', 'search', 'interiors', 'assemble', 'vigil', 'shrine', 'call', 'release', 'dawn']);
+  assert.deepEqual(STAGES, ['arrive', 'home', 'bike', 'search', 'interiors', 'assemble', 'vigil', 'shrine', 'call', 'release', 'dawn']);
   report.reducer = { events: log.length, finalStage: host.stage, journal: host.journal, wallet: host.wallet };
+}
+
+// ---------- distributed amenities: stock, strict IDs and cross-rack returns ----------
+{
+  const L = generateLevel(7), q = new QuestState(L, 8);
+  const actor = (id, point) => ({ id, ...point, alive: true, hidden: null, riding: q.bikeOf(id)?.id ?? null });
+  for (let id = 0; id < 3; id++) {
+    const p = actor('A', q.machineFront(id));
+    assert.equal(q.validate({ k: 'machine', id: String(id) }, p), null);
+    const ev = q.validate({ k: 'machine', id }, p);
+    assert(ev, 'Each vending machine has its own working stock');
+    q.apply(ev);
+    assert.equal(q.validate({ k: 'machine', id }, p), null, 'Stock cannot be purchased twice');
+  }
+  assert.equal(q.wallet, 80000 - 3 * PRICE.machine);
+  const rent = (id, station) => {
+    const ev = q.validate({ k: 'rent', station }, actor(id, q.stationFront(station)));
+    assert(ev); q.apply(ev); return ev;
+  };
+  rent('A', 1);
+  assert.equal(q.validate({ k: 'rent', station: 2 }, actor('B', q.stationFront(0))), null, 'Cannot rent from a remote rack');
+  rent('B', 0);
+  const dock = q.validate({ k: 'dock' }, actor('A', q.stationFront(0)));
+  assert(dock, 'Unlocked bicycles can be returned to another rack with a free slot');
+  q.apply(dock);
+  assert.equal(q.slots[q.bikes[dock.bike].slot].station, 0);
+  const repaired = new QuestState(L, 1);
+  repaired.restore(q.snapshot());
+  assert.deepEqual(repaired.snapshot(), q.snapshot());
+  report.amenities = { machines: 3, stations: 3, bikes: 12, crossRackReturn: true, snapshotRepair: true };
 }
 
 // ---------- ghost speed against a cyclist ----------

@@ -15,6 +15,13 @@ const errors = [],
   teleports = [],
   report = { url: URL };
 await mkdir('raw/verification', { recursive: true });
+// Local development may intentionally have no TURN secret. Exercise the real
+// STUN/direct fallback and report that boundary rather than masking other 503s.
+const iceResponse = await fetch(`${URL}/api/ice`);
+const iceBody = await iceResponse.json();
+const localRelayUnconfigured = iceResponse.status === 503 && iceBody.error === 'relay-not-configured';
+assert(iceResponse.ok || localRelayUnconfigured, 'Unexpected ICE service failure');
+report.relay = { configured: !localRelayUnconfigured, localFallback: localRelayUnconfigured, expectedConsoleWarnings: [] };
 
 async function tab(name, { oldGameplay = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: 400 } });
@@ -27,7 +34,11 @@ async function tab(name, { oldGameplay = false } = {}) {
     });
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   p.on('console', (m) => {
-    if (m.type() === 'error') errors.push(`${name}: ${m.text()}`);
+    if (m.type() !== 'error') return;
+    const location = m.location().url;
+    if (localRelayUnconfigured && location === `${URL}/api/ice` && /503/.test(m.text())) {
+      report.relay.expectedConsoleWarnings.push(`${name}: local TURN not configured; STUN/direct path used`);
+    } else errors.push(`${name}: ${m.text()} (${location})`);
   });
   await p.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForSelector('#title.show', { timeout: 120000 });
@@ -133,7 +144,7 @@ try {
   await place(a, 'a@bag', S.bag.x, S.bag.z + 0.9);
   await hostSees(host, ids.a, S.bag.x, S.bag.z + 0.9);
   await ev(a, () => __cnd.game.request({ k: 'bag' }));
-  await waitAll(all, (id) => __cnd.game.quest.stage === 'bike' && __cnd.game.quest.holderOf('hairpin') === id, ids.a);
+  await waitAll(all, (id) => __cnd.game.quest.stage === 'home' && __cnd.game.quest.holderOf('hairpin') === id, ids.a);
   const seqAfterBag = (await qstate(host)).seq;
   await place(b, 'b@bag', S.bag.x + 0.8, S.bag.z);
   await hostSees(host, ids.b, S.bag.x + 0.8, S.bag.z);
@@ -141,8 +152,13 @@ try {
   await host.waitForTimeout(500);
   assert.equal((await qstate(host)).seq, seqAfterBag, 'Repeated bag requests change nothing');
 
-  // --- Cash race: A and B grab the same note at the same moment ---
-  const note = await ev(host, () => __cnd.game.level.drops.find((d) => d.type === 'cash'));
+  const homeFront = await ev(host, () => __cnd.game.quest.homeFront());
+  await place(host, 'host@home', homeFront.x, homeFront.z);
+  await ev(host, () => __cnd.game.request({ k: 'home' }));
+  await waitAll(all, () => __cnd.game.quest.stage === 'bike');
+
+  // --- Pickup race: A and B take the same water at the same moment ---
+  const note = await ev(host, () => __cnd.game.level.drops.find((d) => d.type === 'water'));
   await place(a, 'a@note', note.x, note.z + 0.7);
   await place(b, 'b@note', note.x + 0.7, note.z);
   await hostSees(host, ids.a, note.x, note.z + 0.7);
@@ -151,12 +167,12 @@ try {
   await waitAll(all, (id) => __cnd.game.collectedDrops.has(id), note.id);
   await host.waitForTimeout(400);
   const wallets = await Promise.all(all.map((p) => ev(p, () => __cnd.game.quest.wallet)));
-  assert.deepEqual(wallets, [note.value, note.value, note.value], 'One note, one credit, same wallet everywhere');
+  assert.deepEqual(wallets, [30000, 30000, 30000], 'Water pickup leaves the brought wallet unchanged');
 
-  // --- Host shakes the machine; then three people try to pay for two bikes ---
+  // --- Host buys water; then three people try to pay for two bikes ---
   await place(host, 'host@machine', S.machineFront.x, S.machineFront.z);
   await ev(host, () => __cnd.game.request({ k: 'machine' }));
-  const expected = note.value + 10000;
+  const expected = 25000;
   await waitAll(all, (w) => __cnd.game.quest.wallet === w && __cnd.game.quest.shaken, expected);
   const bikesAffordable = Math.floor(expected / 10000);
   const sf = S.stationFront;

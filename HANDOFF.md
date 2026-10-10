@@ -1,5 +1,14 @@
 # HANDOFF — Chill Night Danang
 
+## Gameplay giấc mơ, tạm bỏ cinematic — 10/10/2026
+
+`gameplay-7-dream-direct`: vào thẳng ngoài nhà số 17, túi bờ sông mới gây
+blackout/grace, quay lại cửa khóa; ví tiền mang theo, 3 máy/3 trạm/12 xe.
+Hai kết kể bằng chữ. Tích hợp trên `main` 25adb9b, giữ khám nhà, ghép thư, dây
+chuông, TURN, Android/download, voice và các bản sửa playtest hiện có. WIP bản
+đồ/cinematic ở checkout chung không đưa vào commit. Kiểm chứng và phạm vi:
+[docs/DREAM_GAMEPLAY_DIRECT.md](docs/DREAM_GAMEPLAY_DIRECT.md).
+
 ## Cầu Rồng và M Landmark — tích hợp 10/10/2026
 
 Đầu rồng nhiều lớp theo ảnh đã duyệt, cổ nghiêng với sáu chân ống riêng,

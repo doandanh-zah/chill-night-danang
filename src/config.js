@@ -9,7 +9,7 @@ export const MAP = {
 export const MAX_PLAYERS = 8;
 // Party capacity and story/quest/inventory/vehicle protocol. Peers match exactly, in
 // addition to MAP_VERSION (net.js gates hello/lobby/start on it).
-export const GAMEPLAY_VERSION = 'gameplay-6-riverside-park';
+export const GAMEPLAY_VERSION = 'gameplay-7-dream-direct';
 export const GRACE_SECONDS = 30;
 export const NET_HZ = 15;
 

@@ -129,8 +129,10 @@ export class QuestProps {
     this.bikeParts = this.bikeGeometry();
     this.bikes = quest.bikes.map(() => this.buildBike());
     this.buildInteriors();
-    this.buildMachine(quest.sites.machine);
-    this.buildStation(quest.sites.station);
+    this.machines = [];
+    quest.sites.machines.forEach((s) => this.buildMachine(s));
+    quest.sites.stations.forEach((s) => this.buildStation(s));
+    this.buildHome(quest.sites.home);
     this.buildBag(quest.sites.bag);
     this.buildFerry(quest.sites.ferry);
     this.hairpin = this.buildHairpin();
@@ -396,7 +398,6 @@ export class QuestProps {
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, d + 0.12), this.mats.steel);
     roof.position.y = 1.9;
     g.add(roof);
-    this.machineFace = face;
     // Scattered coins appear in front once it has been shaken.
     const coins = new THREE.Group();
     const coinGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.006, 10);
@@ -408,10 +409,29 @@ export class QuestProps {
     mergeStatic(coins);
     coins.visible = false;
     g.add(coins);
-    this.coins = coins;
     g.position.set(s.x, this.L.heightAt(s.x, s.z), s.z);
     g.rotation.y = s.rot;
-    this.machine = g;
+    this.machines.push({ group: g, face, coins });
+    this.add(g);
+  }
+
+  buildHome(s) {
+    const g = new THREE.Group();
+    g.name = 'rented-house-door';
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.25, 0.08), this.mats.oldWood);
+    door.position.y = 1.125;
+    g.add(door);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.45), new THREE.MeshBasicMaterial({ map: label([
+      { text: 'NHÀ VEN SÔNG', font: 'bold 40px Arial' },
+      { text: '17', font: 'bold 38px Arial' },
+    ], 512, 192, '#d5ccb5', '#252820') }));
+    sign.position.set(0, 2.55, 0.08);
+    g.add(sign);
+    const lock = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.1), this.mats.steel);
+    lock.position.set(0.4, 1, 0.1);
+    g.add(lock);
+    g.position.set(s.x, this.L.heightAt(s.x, s.z), s.z);
+    g.rotation.y = s.rot;
     this.add(g);
   }
 
@@ -696,8 +716,10 @@ export class QuestProps {
     this.bag.flap.rotation.x = opened ? -2.4 : 0;
     this.bag.flap.position.y = opened ? 0.25 : 0.22;
     this.bag.ticket.visible = !opened;
-    this.coins.visible = q.shaken;
-    this.machineFace.material.emissiveIntensity = 0.5 + Math.sin(time * 23) * 0.04 + (Math.sin(time * 1.7) > 0.96 ? -0.35 : 0);
+    this.machines.forEach((m, i) => {
+      m.coins.visible = false;
+      m.face.material.emissiveIntensity = q.shakenMachines.includes(i) ? 0.12 : 0.5;
+    });
     this.ferryLamp.material.opacity = 0.65 + Math.sin(time * 9 + Math.sin(time * 3.1)) * 0.25;
     this.containers.forEach((c, i) => {
       const target = q.searched.includes(i) ? 1 : 0;

@@ -110,6 +110,10 @@ let net = null;
 let voice = null;
 let roster = [];
 let readySet = new Set();
+let localReady = false;
+let roundGeneration = 0;
+let activeRoundSeed = null;
+let endingFrozen = false;
 
 // ---------- screens ----------
 const SCREENS = ['boot', 'title', 'howto', 'settings', 'lobby', 'loading', 'pause', 'end'];
@@ -455,6 +459,7 @@ function wireNet() {
         return;
       }
       if (msg.t === 'ready') {
+        if (msg.seed !== activeRoundSeed || !roster.some((r) => r.id === from)) return;
         readySet.add(from);
         maybeGo();
         return;
@@ -477,8 +482,7 @@ function wireNet() {
         return;
       }
       if (msg.t === 'go') {
-        game?.begin();
-        enterPlay();
+        if (game && msg.seed === activeRoundSeed && localReady) beginRound();
         return;
       }
       if (msg.t === 'lobbyback') {
@@ -486,7 +490,8 @@ function wireNet() {
         return;
       }
     }
-    game?.onMessage(msg, from);
+    // Only loading readiness is accepted before the round begins.
+    if (game?.started) game.onMessage(msg, from);
   });
   net.on('leave', (id) => {
     if (net !== active) return;
@@ -505,6 +510,10 @@ function wireNet() {
 
 // ---------- round ----------
 function disposeRound() {
+  endingFrozen = false;
+  roundGeneration++;
+  activeRoundSeed = null;
+  localReady = false;
   if (!game) return;
   game.destroy();
   game.mview.dispose();
@@ -517,7 +526,16 @@ async function startRound(seed) {
   setBar('load-bar', 0.2);
   stopAttract();
   disposeRound();
+  const generation = roundGeneration;
+  activeRoundSeed = seed;
+  readySet = new Set();
+  input.enabled = false;
+  input.releaseLock();
+  input.keys.clear();
+  input.edges.clear();
+  input.resetTouchState();
   await new Promise((r) => setTimeout(r, 30));
+  if (generation !== roundGeneration || !net) return;
   setBar('load-bar', 0.6);
   game = new Game({
     renderer,
@@ -533,7 +551,7 @@ async function startRound(seed) {
     roster,
     seed,
     myId: net.id,
-    onEnd: onRoundEnd,
+    onEnd: (ev) => { if (generation === roundGeneration) onRoundEnd(ev); },
   });
   // Compile shaders up front so the first frames don't hitch.
   renderer.compile(scene, camera);
@@ -545,22 +563,25 @@ async function startRound(seed) {
       await screen.orientation?.lock?.('landscape');
     } catch {}
   }
-  if (net.solo) {
-    game.begin();
-    enterPlay();
-  } else if (net.isHost) {
-    readySet = new Set([net.id]);
-    maybeGo();
-  } else net.send({ t: 'ready' });
+  if (generation !== roundGeneration || !game) return;
+  localReady = true;
+  if (net.solo) beginRound();
+  else if (net.isHost) { readySet.add(net.id); maybeGo(); }
+  else net.send({ t: 'ready', seed });
 }
 
 function maybeGo() {
-  if (!net?.isHost || !game || game.started) return;
+  if (!net?.isHost || !game || game.started || !localReady) return;
   if (roster.every((r) => readySet.has(r.id))) {
-    net.broadcast({ t: 'go' });
-    game.begin();
-    enterPlay();
+    net.broadcast({ t: 'go', seed: activeRoundSeed });
+    beginRound();
   }
+}
+
+function beginRound() {
+  if (!game || game.started) return;
+  game.begin();
+  enterPlay();
 }
 
 function enterPlay() {
@@ -606,17 +627,32 @@ $('btn-pause-settings').onclick = () => {
 $('btn-quit').onclick = () => leaveAll();
 
 function onRoundEnd(ev) {
-  setTimeout(() => {
-    input.enabled = false;
-    input.releaseLock();
+  if (!game) return;
+  endingFrozen = true;
+  const generation = roundGeneration;
+  const showResult = () => {
+    if (generation !== roundGeneration || !game) return;
     $('end-title').textContent = ev.win ? t('win') : t('lose');
     $('end-title').style.color = ev.win ? 'var(--accent)' : 'var(--danger)';
     const mm = String((ev.time / 60) | 0).padStart(2, '0');
     const ss = String(ev.time % 60).padStart(2, '0');
-    $('end-stats').innerHTML = `<p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
+    $('end-stats').innerHTML = `<p>${t(ev.win ? 'ending_saved' : 'ending_trapped')}</p><p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
     show('end');
-    audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game?.seed}:${ev.win}` });
-  }, 1800);
+  };
+  input.enabled = false;
+  input.releaseLock();
+  $('hud').classList.add('hidden');
+  $('touch').classList.add('hidden');
+  $('lock-hint').classList.add('hidden');
+  $('big').className = 'hidden';
+  $('hide-overlay').className = 'hidden';
+  $('journal').classList.add('hidden');
+  $('fade').style.opacity = 0;
+  audio.stopAmbience();
+  audio.setTension(0, false);
+  game.mbreath?.setVol(0);
+  audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.seed}:${ev.win}` });
+  showResult();
 }
 
 $('btn-again').onclick = () => {
@@ -673,6 +709,8 @@ function step(render) {
   const dt = raw / steps;
   last = now;
   elapsed += raw;
+  // Keep the finished round frozen behind the result panel.
+  if (endingFrozen) { input.takeActions(); return; }
   if (game && game.started) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
@@ -687,7 +725,7 @@ function step(render) {
       alive: game.local.alive && !game.local.escaped && !game.jumpscare,
       chasing: game.mon.s === 'chase' || game.mon.s === 'grab',
       hidden: !!game.me.hidden,
-      enabled: render && current === null && !document.hidden && !game.over,
+      enabled: render && current === null && !document.hidden && !game.over && game.quest.stage !== 'arrive',
       realMonster: game.mon.s === 'dormant' ? null : game.mon,
       questStage: game.quest?.stage ?? null,
     });

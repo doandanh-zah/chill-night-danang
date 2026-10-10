@@ -87,7 +87,7 @@ export class NavigationHud {
     this.nextUpdate = g.time + 0.15;
     const q = g.quest;
     // Only objectives the group already knows about (quest.targets()).
-    const targets = q.targets();
+    const targets = q.targets(g.myId);
     const signature = q.unlocked.join(',') + ':' + getLang() + ':' + targets.map((p) => `${p.key}@${p.cell}`).join(',');
     if (this.signature !== signature || !this.field) {
       this.signature = signature;
