@@ -71,5 +71,15 @@
   "limits": [
     "No physical Android installation/WebView/OS dialog/FPS/voice proof",
     "Reported failure not reproduced on user device; existing IAB click saved v1.0.0, new UX provides feedback and fallback"
-  ]
+  ],
+  "pr": "https://github.com/doandanh-zah/chill-night-danang/pull/9",
+  "preview": {
+    "deployment": "https://chill-night-danang-jel1z8des-lilzahs-projects.vercel.app",
+    "status": "READY",
+    "apkHttpStatus": 200,
+    "contentType": "application/vnd.android.package-archive",
+    "contentDisposition": "attachment; filename=\"chill-night-danang-1.0.1.apk\"",
+    "bytes": 234903,
+    "releaseMetadataMatches": true
+  }
 }

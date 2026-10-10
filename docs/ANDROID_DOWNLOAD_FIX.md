@@ -26,3 +26,5 @@ Người dùng báo bấm tải nhưng không thấy file. Trên tab production 
 ## Giới hạn
 
 Chưa có điện thoại/emulator Android để xác nhận cài APK, native WebView, hộp thoại OS, FPS hoặc voice thật. Chromium emulation không phải bằng chứng Android vật lý. Không đảm bảo mọi trình duyệt nhúng trong ứng dụng chat hỗ trợ download; trang hướng dẫn mở Chrome và cung cấp URL APK.
+
+Preview Vercel READY; APK HTTP 200, đúng MIME/attachment filename/size/release metadata. PR: https://github.com/doandanh-zah/chill-night-danang/pull/9.
