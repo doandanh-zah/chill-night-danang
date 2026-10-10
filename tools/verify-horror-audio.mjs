@@ -1,5 +1,5 @@
 // Group A: real Chromium Web Audio rendering; no assertion claims subjective fear.
-// Evidence WAV files combine shipped recordings and an original generated chase score; no downloaded assets.
+// Evidence WAV files combine credited actor recordings and an original chase score.
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
@@ -15,7 +15,8 @@ try {
     await loaded.load();
     const ensure = (ok, msg) => { if (!ok) throw new Error(msg); };
     const buffers = loaded.buffers;
-    ensure(['moan1', 'moan2', 'moan3', 'fscream2', 'fscream3', 'creak2'].every(n => buffers[n]), 'Required shipped recordings decode');
+    ensure(['femalecry', 'femalelaugh', 'fscream2', 'fscream3', 'creak2'].every(n => buffers[n]), 'Required actor recordings decode');
+    ensure(buffers.femalecry.duration > 25 && buffers.femalelaugh.duration > 4, 'Vocal recordings must not be empty/truncated');
     await loaded.ctx.close();
     const reports = [], wavs = [];
     async function render(name, seconds, action, capture = false) {
@@ -52,12 +53,30 @@ try {
     const mute = await render('master-mute', 5, a => { a.setVolume(0); a.startAmbience(); a.jumpscare(); a.ritual(); a.setTension(1, true); });
     ensure(mute.peak < 1e-7, 'Master mute must silence all horror events');
     const backgroundMuted = await render('background-mute', 3, a => { a.startAmbience(); a.setAmbientVolume(0); });
+    const cry = await render('A-female-cry', 12, a => {
+      const voice = a.lullaby(); ensure(voice, 'Female crying voice failed to start');
+      ensure(voice.src.playbackRate.value === 1, 'Female crying pitch must stay natural');
+      voice.setPos(0, 0, -2); voice.setVol(1);
+    }, true);
+    ensure(cry.rms > 0.001, 'Female crying is inaudible');
+    await render('A-female-laugh', 6, a => a.play('femalelaugh', { vol: 0.55, rate: 1 }), true);
+    const laugh = await render('A-chase-laugh', 7, a => {
+      a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true);
+      ensure(a.chaseLaugh?.src.playbackRate.value === 1, 'Chase must start the recorded female laugh at natural pitch');
+      const first = a.chaseLaugh;
+      a.setTension(1, true); ensure(a.chaseLaugh === first, 'Frame updates must not restart laughter');
+      ensure(a.chaseLaugh.src.buffer.getChannelData(0).slice(-48000).every(x => x === 0), 'Laughter loop lacks a silent gap');
+    });
+    ensure(laugh.rms > 0.001, 'Chase with recorded laughter is inaudible');
     // A smoothed slider has a brief transition; check the existing full-tail test below.
     const chase = await render('A-chase', 13, a => { a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true); }, true);
     ensure(chase.rms > backgroundMuted.rms * 1.2, 'Chase warning lost with background muted');
     const stopped = await render('A-chase-stop', 6, a => {
       a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true);
-      a.ctx.suspend(2).then(() => { a.setTension(0, false); return a.ctx.resume(); });
+      a.ctx.suspend(2).then(() => {
+        a.setTension(0, false); ensure(!a.chaseLaugh, 'Laughter stays attached after losing target');
+        return a.ctx.resume();
+      });
     }, true);
     ensure(stopped.tailRms < 0.00001, 'Chase soundtrack keeps playing after losing its target');
     await render('A-jumpscare', 3, a => a.jumpscare(), true);
@@ -72,7 +91,8 @@ try {
     ensure(!a.event('ritual', { id: 'q-2' }), 'Ritual cooldown bypassed');
     ensure(!a.event('unknown'), 'Unknown event was accepted');
     a.motorbike(0, 0, 1, 0); a.fireWhoosh(0, 0, 0); a.heartbeat(0.1, 1);
-    a.stopAmbience(); ensure(a.oneShots.size === 0, 'Round teardown leaves queued one-shots');
+    a.setTension(1, true); ensure(a.chaseLaugh, 'Chase laugh did not start before teardown');
+    a.stopAmbience(); ensure(a.oneShots.size === 0 && !a.chaseLaugh, 'Round teardown leaves queued vocal sources');
     a.startAmbience(); ensure(a.event('ritual', { id: 'q-1' }), 'Replay retains old quest dedupe');
     a.stopAmbience(); await ctx.startRendering();
     const { verifyAmbienceSpectrum } = await import('/tools/browser-audio-checks.js');

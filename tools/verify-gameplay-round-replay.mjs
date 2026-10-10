@@ -64,10 +64,20 @@ try{
  // Only the selected player gets the warning/score; it stops when target changes.
  const id=await touch.evaluate(()=>__cnd.game.myId);
  await host.evaluate(id=>{const g=__cnd.game;g.ai.setState('alert');g.ai.targetId=id;g.ai.x=g.me.x+5;g.ai.z=g.me.z;},id);
- await touch.waitForFunction(()=>__cnd.audio.chaseActive===true);
+ await touch.waitForFunction(()=>__cnd.audio.chaseActive===true&&!!__cnd.audio.chaseLaugh);
  assert.equal(await desktop.evaluate(()=>!!__cnd.audio.chaseActive),false);
  await host.evaluate(()=>__cnd.game.ai.setState('retreat'));
- await waitAll(pages,()=>!__cnd.audio.chaseActive);report.targetedMusic=true;
+ await waitAll(pages,()=>!__cnd.audio.chaseActive&&!__cnd.audio.chaseLaugh);report.targetedMusic=true;report.targetedFemaleLaugh=true;
+ report.riverCry=await host.evaluate(()=>{
+  const g=__cnd.game,original=g.audio.play,plays=[],timer=g.ambientT,mon={...g.mon},pos=g.camera.position.clone();
+  g.audio.play=(name,opts)=>plays.push({name,opts});g.ambientT=0;
+  g.camera.position.x=g.level.bridge.x0-3;
+  Object.assign(g.mon,{s:'dormant',t:null});g.updateAudio(0.1);
+  Object.assign(g.mon,{s:'chase',x:g.camera.position.x+3,z:g.camera.position.z,t:g.myId});g.ambientT=0;g.updateAudio(0.1);
+  const cries=plays.filter(p=>p.name==='femalecry');
+  const result=cries.length===1&&cries[0].opts.rate===1&&cries[0].opts.pos[0]===g.level.bridge.x0&&!plays.some(p=>p.name==='howl'||p.name.startsWith('weird'));
+  g.audio.play=original;g.ambientT=timer;g.mon=mon;g.camera.position.copy(pos);g.audio.setTension(0,false);return result;
+ });assert(report.riverCry,'River uses natural-pitch female crying and suppresses ambience during pursuit');
  await desktop.evaluate(()=>__cnd.game.setJournalOpen(true));
  await kill(host,desktop);report.desktopSpectator=await spectator(desktop,false);
  await finish(host,pages);await lobby(host,pages);console.log('Round returned to lobby');

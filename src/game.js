@@ -494,19 +494,24 @@ export class Game {
       }
       case 'wake': {
         this.world.disturb = 1;
-        this.audio.play('moan2', { vol: 0.8, rate: 0.85, reverb: 1, muffled: true });
-        this.audio.play('glitch2', { vol: 0.3 });
+        this.audio.play('femalecry', { vol: 0.4, rate: 1, duration: 5, attack: 0.3, release: 0.8, reverb: 0.35 });
         this.showFeed(t('awake'), true);
         this.awakeShown = true;
         break;
       }
       case 'msfx': {
+        // The target already hears the gated laugh with its chase score.
+        if (ev.name === 'femalelaugh' && ev.target === this.myId) break;
         const muffled = !this.level.los(this.camera.position.x, this.camera.position.z, this.mon.x, this.mon.z);
+        const female = ev.name === 'femalecry' || ev.name === 'femalelaugh';
         this.audio.play(ev.name, {
           pos: [this.mon.x, this.level.heightAt(this.mon.x, this.mon.z) + 2.2, this.mon.z],
-          vol: ev.vol ?? 1,
-          rate: ev.rate ?? 1,
-          reverb: 0.8,
+          vol: ev.vol ?? (female ? 0.4 : 1),
+          rate: female ? 1 : ev.rate ?? 1,
+          duration: female ? 4.5 : undefined,
+          attack: female ? 0.15 : undefined,
+          release: female ? 0.5 : undefined,
+          reverb: female ? 0.3 : 0.8,
           muffled,
           ref: 3,
         });
@@ -961,9 +966,9 @@ export class Game {
           else if (e.type === 'wake') this.hostEvent({ k: 'wake' });
           else if (e.type === 'open') this.hostEvent({ k: 'open', spot: e.spot });
           else if (e.type === 'sfx') {
-            // The AI speaks in generic cues; the ghost answers with moans and a shriek.
-            const n = e.name === 'growl' ? `moan${1 + ((this.rng() * 5) | 0)}` : e.name === 'roar' ? 'squeal' : e.name;
-            this.hostEvent({ k: 'msfx', name: n, rate: e.rate });
+            // Generic AI cues use an actual female performance at natural pitch.
+            const n = e.name === 'growl' ? 'femalecry' : e.name === 'roar' ? 'femalelaugh' : e.name;
+            this.hostEvent({ k: 'msfx', name: n, rate: e.rate, target: this.ai.targetId });
           }
         }
         const sn = this.ai.snapshot();
@@ -1420,11 +1425,12 @@ export class Game {
     const d = this.monsterDistance();
     const m = this.mon;
     const meAlive = this.local.alive && !this.local.escaped;
-    // Monster breathing loop
+    // Positional crying while she is calm; laughter takes over in pursuit.
+    const pursuing = ['alert', 'chase', 'grab', 'feed'].includes(m.s);
     if (this.mbreath) {
-      if (d < 20 && !this.jumpscare) {
+      if (d < 32 && meAlive && !this.over && !this.jumpscare && !pursuing) {
         this.mbreath.setPos(m.x, this.level.heightAt(m.x, m.z) + 1.6, m.z);
-        this.mbreath.setVol(1 - d / 20);
+        this.mbreath.setVol(1 - d / 32);
         this.mbreath.setMuffled(!this.level.los(this.camera.position.x, this.camera.position.z, m.x, m.z));
       } else this.mbreath.setVol(0);
     }
@@ -1457,16 +1463,22 @@ export class Game {
       this.ambientT = 20 + Math.random() * 35;
       const a = Math.random() * Math.PI * 2;
       const r = 20 + Math.random() * 15;
-      const roll = Math.random();
-      const name = roll < 0.4 ? `bark${1 + ((Math.random() * 2) | 0)}` : roll < 0.6 ? 'howl' : `weird${1 + ((Math.random() * 5) | 0)}`;
-      this.audio.play(name, {
-        pos: [this.camera.position.x + Math.cos(a) * r, 2, this.camera.position.z + Math.sin(a) * r],
-        vol: 0.6,
-        rate: 0.45 + Math.random() * 0.3,
-        reverb: 1,
-        muffled: true,
-        ref: 8,
-      });
+      const bridge = this.level.bridge;
+      const bankX = Math.abs(this.camera.position.x - bridge.x0) < Math.abs(this.camera.position.x - bridge.x1) ? bridge.x0 : bridge.x1;
+      const nearRiver = this.camera.position.x > bridge.x0 - 45 && this.camera.position.x < bridge.x1 + 45;
+      if (meAlive && !this.over && !pursuing && nearRiver && d > 32) {
+        const z = this.camera.position.z + Math.sin(a) * 12;
+        this.audio.play('femalecry', {
+          pos: [bankX, this.level.heightAt(bankX, z) + 1.6, z],
+          vol: 0.4, rate: 1, duration: 9, attack: 0.5, release: 1.2,
+          reverb: 0.35, ref: 8, maxDistance: 90,
+        });
+      } else if (meAlive && !this.over && !pursuing && !nearRiver) {
+        this.audio.play(`bark${1 + ((Math.random() * 2) | 0)}`, {
+          pos: [this.camera.position.x + Math.cos(a) * r, 2, this.camera.position.z + Math.sin(a) * r],
+          vol: 0.4, rate: 0.85 + Math.random() * 0.2, reverb: 0.3, muffled: true, ref: 8,
+        });
+      }
     }
     this.bikeT -= dt;
     if (this.bikeT <= 0) {
