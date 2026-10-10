@@ -1,6 +1,6 @@
 # Story bible & quest graph — “Chuyến đò cuối”
 
-Phiên bản truyện: **gameplay-6-dream-direct** (10/10/2026). Toàn bộ nhân vật, sự kiện, bến đò và
+Phiên bản truyện: **gameplay-7-dream-direct** (10/10/2026). Toàn bộ nhân vật, sự kiện, bến đò và
 am thờ dưới đây là **hư cấu của game**. Nguồn cảm hứng và mức độ xác thực của từng
 chất liệu nằm trong [STORY_SOURCES.md](STORY_SOURCES.md) (mã S1–S14).
 

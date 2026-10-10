@@ -1,6 +1,6 @@
 # Gameplay giấc mơ — tạm bỏ cinematic
 
-10/10/2026 · `gameplay-6-dream-direct`. Tích hợp trên `main` tại `9509ffe`.
+10/10/2026 · `gameplay-7-dream-direct`. Tích hợp trên `main` tại `25adb9b` (giữ cả công viên và các bản sửa landmark mới).
 
 ## Hành vi hiện tại
 
@@ -24,7 +24,8 @@
 
 Giữ TURN `/api/ice`, Android/download, foreground audio/voice, đồ họa và collision,
 steering, khám nội thất hiện có trên main. Không chép nguyên checkout cũ đè main.
-Không gộp WIP công viên/skyline/đầu rồng từ phiên map khác. Source cinematic cũ
+Giữ công viên, phố đi bộ và các landmark đã merge trên main; không gộp WIP
+chưa commit từ checkout chung. Source cinematic cũ
 vẫn giữ trong checkout làm việc ban đầu để có thể tiếp tục sau; không được import,
 đóng gói hoặc đưa vào commit gameplay này.
 

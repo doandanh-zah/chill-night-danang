@@ -6,6 +6,7 @@ import { APEC, APEC_SUPPORTS, MUSEUM_FOOTPRINTS, rectangle } from './landmark-da
 import { STREET_DETAILS } from './street-layout.js';
 import { BIKE_SIZE, navigationClear, wallSite } from './object-placement.js';
 import { placeQuestSites, SITE_SIZE } from './quest-sites.js';
+import { inCarriageway, onFootway, isWalkingStreet, riversidePark, inParkLawn, bankDistance, PARK_WALK } from './street-space.js';
 
 export const BUILDING = 0,
   STREET = 1,
@@ -264,12 +265,16 @@ export function generateLevel(seed) {
           if (x < 12 || z < 12 || x > L.size.x - 12 || z > L.size.z - 12) continue;
           const c = L.cellAt(x, z);
           if (!L.isOpen(c) || used.has(c) || lampCells.has(c)) continue;
+          // At junctions the kerb line of one road runs through the next one:
+          // nothing stands in another carriageway or on the bridge approach.
+          if (inCarriageway(x, z, 0.5)) continue;
           lampCells.add(c);
           L.props.push({ type: 'lamp', x, z, rot: Math.atan2(uz * side, -ux * side), r: 0.12 });
           if (riverside) {
             const tx = x - uz * 3 * side,
               tz = z + ux * 3 * side;
-            if (L.isOpen(L.cellAt(tx, tz))) L.props.push({ type: 'tree', x: tx, z: tz, r: 0.28 });
+            if (L.isOpen(L.cellAt(tx, tz)) && !inCarriageway(tx, tz, 1) && !onFootway(tx, tz, 0.8) && !inParkLawn(tx, tz))
+              L.props.push({ type: 'tree', x: tx, z: tz, r: 0.28 });
           }
         }
     }
@@ -281,6 +286,7 @@ export function generateLevel(seed) {
       L.props.push({ type: 'lamp', ...p, rot: 0, r: 0.12 });
       lampCells.add(L.cellAt(p.x, p.z));
     }
+  addRiversidePark(L, used, lampCells);
   L.props.push({ type: 'statue', ...L.statue, r: 1.6 });
   for (const c of L.walkable) {
     const k = K[c];
@@ -329,6 +335,134 @@ export function generateLevel(seed) {
     }
   }
   return L;
+}
+
+// West-bank riverside park and the Bạch Đằng walking street (street-space.js):
+// lawns with shade trees and palms, benches facing the river and low lamps on
+// the riverside walk, bollards and food kiosks on the walking street. The
+// geography is static, so the layout is too (a fixed rng); quest sites, hiding
+// exits and the spawn keep their clearance.
+const PARK_SEED = 0x5ba7d4;
+// Every placed story object (house, bag, machines, racks, ferry containers,
+// release points, ...), however the quest schema nests them.
+function questPoints(o, out = []) {
+  if (Array.isArray(o)) for (const v of o) questPoints(v, out);
+  else if (o && typeof o === 'object') {
+    if (Number.isFinite(o.x) && Number.isFinite(o.z)) out.push(o);
+    for (const v of Object.values(o)) if (v && typeof v === 'object') questPoints(v, out);
+  }
+  return out;
+}
+function addRiversidePark(L, used, lampCells) {
+  const rng = mulberry32(PARK_SEED);
+  const [sx, sz] = L.center(L.spawnCell);
+  const q = L.quest;
+  const keep = [
+    [sx, sz, 4],
+    ...questPoints(q).map((p) => [p.x, p.z, 3.2]),
+    ...L.hides.flatMap((h) => [
+      [h.x, h.z, 2],
+      [h.exitX, h.exitZ, 1.6],
+    ]),
+    ...L.fuses.map((f) => [f.x, f.z, 3]),
+  ];
+  // Existing props by 8 m bucket; nothing here is wider than 3 m.
+  const buckets = new Map(),
+    key = (x, z) => Math.floor(x / 8) * 4096 + Math.floor(z / 8);
+  const index = (p) => {
+    const k = key(p.x, p.z);
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k).push(p);
+  };
+  L.props.forEach(index);
+  const crowded = (x, z, r) => {
+    for (let dz = -8; dz <= 8; dz += 8)
+      for (let dx = -8; dx <= 8; dx += 8)
+        for (const p of buckets.get(key(x + dx, z + dz)) || []) if (Math.hypot(p.x - x, p.z - z) < (p.r ?? 0.6) + r + 0.9) return true;
+    return false;
+  };
+  const clear = (x, z, r, w = r * 2, d = w, rot = 0) => {
+    const c = L.cellAt(x, z);
+    if (!L.isOpen(c) || used.has(c)) return false;
+    if (keep.some(([kx, kz, kr]) => Math.hypot(kx - x, kz - z) < kr + r)) return false;
+    if (crowded(x, z, r)) return false;
+    return navigationClear(L, x, z, w, d, rot);
+  };
+  const add = (p, r) => {
+    if (!clear(p.x, p.z, r, p.w, p.d, p.rot)) return false;
+    L.props.push({ ...p, r });
+    index(L.props.at(-1));
+    return true;
+  };
+  const rows = riversidePark();
+  // Trees: a loose double row through the lawns, never on a path.
+  for (let i = 0; i < rows.length; i += 7) {
+    const row = rows[i];
+    if (!row) continue;
+    for (const [a, b] of row.runs) {
+      const width = b - a;
+      if (width < 3) continue;
+      const n = Math.max(1, Math.round(width / 9));
+      for (let k = 0; k < n; k++) {
+        const x = a + ((k + 0.5) / n) * width + (rng() - 0.5) * 2.4,
+          z = row.z0 + 0.5 + (rng() - 0.5) * 3;
+        if (!inParkLawn(x, z, 1.1) || onFootway(x, z, 1) || inCarriageway(x, z, 1.5)) continue;
+        // Palms along the river, broad shade trees further inland.
+        const palm = row.xr - x < 14 ? rng() < 0.75 : rng() < 0.3;
+        add({ type: palm ? 'palm' : 'tree', x, z }, palm ? 0.2 : 0.28);
+      }
+    }
+  }
+  // Riverside walk: benches facing the water with their backs to the lawn,
+  // low lamps between them. (The walk is often an OSM path as well.)
+  for (let i = 0, n = 0; i < rows.length; i += 8) {
+    const row = rows[i];
+    if (!row || !row.runs.length || row.xr - row.inland < PARK_WALK + 2) continue;
+    const z = row.z0 + 0.5;
+    let x = row.runs.at(-1)[1];
+    while (x < row.xr && bankDistance(x, z) > PARK_WALK - 0.6) x += 0.1;
+    if (inCarriageway(x, z, 1) || onFootway(x, z, 0.2)) continue;
+    n++;
+    if (n % 3 === 0) {
+      const c = L.cellAt(x, z);
+      if (!lampCells.has(c) && add({ type: 'lamp', x, z, rot: 0 }, 0.12)) lampCells.add(c);
+    } else add({ type: 'bench', x: x + 0.1, z, rot: 0, w: 0.5, d: 1.6 }, 0.4);
+  }
+  // Walking street: bollards across each end inside the play area, kiosks and
+  // food carts along alternate edges.
+  for (const road of CITY.roads.filter(isWalkingStreet)) {
+    const pts = road.points;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1],
+        b = pts[i],
+        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len < 1) continue;
+      const ux = (b[0] - a[0]) / len,
+        uz = (b[1] - a[1]) / len;
+      const rot = Math.atan2(ux, uz);
+      for (let d = 18; d < len - 10; d += 46) {
+        const side = Math.round(d / 46) % 2 ? 1 : -1,
+          off = road.width / 2 - 1.6,
+          x = a[0] + ux * d - uz * off * side,
+          z = a[1] + uz * d + ux * off * side;
+        if (x < 14 || z < 14 || x > L.size.x - 14 || z > L.size.z - 14) continue;
+        const cart = Math.round(d / 46) % 3 === 2;
+        add({ type: cart ? 'cart' : 'kiosk', x, z, rot, side, w: cart ? 1.1 : 1.8, d: cart ? 1.9 : 2.6 }, 1.1);
+      }
+    }
+    // Entrance: the north end, where the walking street leaves 2 Tháng 9.
+    const [a, b] = [pts.at(-1), pts.at(-2)],
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      ux = (b[0] - a[0]) / len,
+      uz = (b[1] - a[1]) / len;
+    if (a[1] > L.size.z - 14) continue;
+    for (let o = -road.width / 2 + 0.8; o <= road.width / 2 - 0.7; o += 1.9) {
+      const x = a[0] + ux * 9 - uz * o,
+        z = a[1] + uz * 9 + ux * o;
+      add({ type: 'bollard', x, z }, 0.11);
+    }
+    L.walkingStreet = { x: a[0] + ux * 7, z: a[1] + uz * 7, ux, uz, width: road.width };
+  }
 }
 
 // Static quest furniture becomes ordinary prop colliders. Normals are grid-aligned,
@@ -607,6 +741,10 @@ export class Level {
       // axis-aligned box around it that used to snag riders on diagonal streets.
       if (p.type === 'bike') {
         this.addSolid(rectangle(p.x, p.z, BIKE_SIZE.width, BIKE_SIZE.depth, p.rot), { sight: false });
+        continue;
+      }
+      if (p.type === 'kiosk' || p.type === 'cart' || p.type === 'bench') {
+        this.addSolid(rectangle(p.x, p.z, p.w, p.d, p.rot), { sight: p.type === 'kiosk' });
         continue;
       }
       const hw = p.w ? p.w / 2 : (p.r ?? 0.2);
