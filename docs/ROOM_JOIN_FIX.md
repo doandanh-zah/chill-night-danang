@@ -22,14 +22,16 @@ Base main 5206a22, branch codex/fix-room-join. Không sửa WIP checkout chung.
 
 ## Cấu hình còn cần cho khác mạng
 
-Project Vercel hiện chưa có TURN env. Cần chủ tài khoản tạo Cloudflare Realtime TURN key và lưu **hai biến server-side** ở Vercel project chill-night-danang:
+Đã cấu hình Cloudflare TURN bằng **hai biến server-side dạng Secret**, áp dụng cho Preview và Production của Vercel project chill-night-danang:
 
 - TURN_KEY_ID
 - TURN_KEY_API_TOKEN
 
 Không đưa token vào chat/Git/frontend. Có thể nhập trực tiếp bằng `vercel env add <NAME> production --scope lilzahs-projects` hoặc Vercel Dashboard → Settings → Environment Variables. Cấu hình preview riêng để test trước. Local dev dùng .env.local (ignored), restart Vite. Không bật gói trả phí hay tạo billing tự động.
 
-Sau khi có key: deploy preview, chạy verify-room-join với RELAY_ONLY=1; bắt buộc selected candidate-pair local=relay và remote=relay. Test real voice relay và round/start, rồi deploy/merge và test lại domain. Chưa có key thì không được báo lỗi khác mạng đã sửa xong.
+Đã chạy verify-room-join với RELAY_ONLY=1: data và voice đều có selected candidate-pair local=relay, remote=relay. Hai chiều RTP có bytes thực; bắt đầu ván 2 người cùng seed và đồng bộ vị trí thành công. Chưa merge/deploy production; cần kiểm tra lại domain sau triển khai. Chưa có bằng chứng hai thiết bị vật lý Wi-Fi/cellular.
+
+Provider token được người dùng cung cấp trong chat; nên thu hồi/thay bằng khóa mới và cập nhật Vercel sau khi kiểm chứng. Không ghi giá trị token/key vào Git, tài liệu, báo cáo hoặc log.
 
 ## Kiểm chứng
 
@@ -40,4 +42,6 @@ Sau khi có key: deploy preview, chạy verify-room-join với RELAY_ONLY=1; b�
 
 Nguồn: [PeerJS NAT/TURN](https://peerjs.com/client/faq), [Cloudflare TURN credentials](https://developers.cloudflare.com/realtime/turn/generate-credentials/), [OpenRelay](https://www.metered.ca/tools/openrelay/).
 
-Local checks PASS: web build, server credential unit checks, direct join/retry/cancel/started, missing-relay UI (forced relay), 8-context party/voice regression, APK download/menu/lifecycle. Preview endpoint deployed and correctly returns HTTP 503 relay-not-configured until server env is supplied. No production deploy or cross-network-success claim.
+Local checks PASS: web build, server credential unit checks, direct join/retry/cancel/started, missing-relay UI (forced relay), 8-context party/voice regression, APK download/menu/lifecycle. Preview mới https://chill-night-danang-1max5ypmr-lilzahs-projects.vercel.app: /api/ice trả HTTP 200 với credential TTL 120 phút. Đã kiểm tra provider secrets không có trong response hoặc build output. Deployment Protection vẫn bật. Chưa deploy production; không gọi đây là thử nghiệm Wi-Fi/cellular bằng thiết bị thật.
+
+TURN thật, 8 browser context: đủ 28 cặp voice, 7 data link ở host; mọi selected pair data/voice đều relay↔relay. Người thứ 9 bị từ chối, rời/vào lại và voice reconnect pass, bắt đầu ván 6 người/snapshot/host authority pass. Mẫu RTP 8 giây có 4–13 packet mất mỗi peer; fake mic và cùng máy, không kết luận chất lượng giọng nói hay thiết bị thật. Báo cáo tóm tắt trong ROOM_JOIN_VERIFICATION.json; raw local raw/verification/party-peerjs-relay.json.

@@ -3,7 +3,7 @@
   "baseMain": "5206a22",
   "branch": "codex/fix-room-join",
   "productionDeployed": false,
-  "relayConfigured": false,
+  "relayConfigured": true,
   "crossNetworkFixed": false,
   "checks": {
     "webBuild": "PASS",
@@ -524,6 +524,139 @@
       "lifecycleChecked": true,
       "errors": [],
       "limits": "Actual saved files in Chromium desktop and Android browser emulation; no physical Android device."
+    },
+    "roomRelay": {
+      "url": "http://127.0.0.1:5203",
+      "relayOnly": true,
+      "errors": [],
+      "limits": "Independent Chromium contexts, real signalling/WebRTC; no physical Wi-Fi/cellular device proof.",
+      "accepted": true,
+      "pairs": [
+        {
+          "local": "relay",
+          "remote": "relay"
+        }
+      ],
+      "missingRoom": "Room not found. Ask the host to resend the code and keep the lobby open.",
+      "retryAfterFailure": true,
+      "startedReject": true,
+      "cancelAndRetry": true,
+      "voiceRelay": [
+        {
+          "sentBytes": 3754,
+          "receivedBytes": 3692,
+          "pairs": [
+            {
+              "local": "relay",
+              "remote": "relay"
+            }
+          ]
+        },
+        {
+          "sentBytes": 3802,
+          "receivedBytes": 3748,
+          "pairs": [
+            {
+              "local": "relay",
+              "remote": "relay"
+            },
+            {
+              "local": "relay",
+              "remote": "relay"
+            }
+          ]
+        }
+      ],
+      "relayRound": {
+        "players": 2,
+        "sameSeed": true,
+        "snapshotMovement": true
+      }
+    },
+    "previewEndpoint": {
+      "status": 200,
+      "credentialTtlMinutes": 120,
+      "providerSecretsAbsentFromResponse": true,
+      "providerSecretsAbsentFromBuild": true,
+      "deploymentProtectionRetained": true
+    },
+    "partyRelay": {
+      "relayOnly": true,
+      "contexts": 8,
+      "physicalDevices": false,
+      "fakeMicrophone": true,
+      "sixMesh": {
+        "pairs": 15,
+        "perPeer": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "allDataAndVoiceRelay": true
+      },
+      "eightMesh": {
+        "pairs": 28,
+        "perPeer": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "allDataAndVoiceRelay": true
+      },
+      "capRace": {
+        "accepted": 2,
+        "rejectedFull": 1,
+        "hostDataConnections": 7
+      },
+      "voiceReconnect": true,
+      "lobbyLeaveRejoin": true,
+      "roundContexts": 6,
+      "snapshotMovement": true,
+      "hostAuthority": true,
+      "errors": [],
+      "voice": {
+        "pairs": 28,
+        "sampleSeconds": 8.016,
+        "uploadKbps": [
+          123.13711801883359,
+          123.4528946705678,
+          122.01319285994425,
+          122.17903798677965,
+          121.77046106376503,
+          122.0372279246507,
+          122.03327380217578,
+          122.5335157772331
+        ],
+        "downloadKbps": [
+          34.887601392781654,
+          17.539380038061058,
+          34.81928711632269,
+          52.3924985973423,
+          69.83930188395209,
+          87.17638054681483,
+          87.25910936132796,
+          87.11760360260139
+        ],
+        "packetsLostDuringSample": [
+          8,
+          8,
+          9,
+          4,
+          11,
+          13,
+          9,
+          8
+        ],
+        "limits": "Fake microphones; connectivity/RTP proof only, no physical speech/audio-quality claim."
+      }
     }
   },
   "beforeTurnDiagnostics": [
@@ -592,13 +725,7 @@
   ],
   "remaining": "TURN provider key required; forced-relay data/voice and production checks pending",
   "physicalDevices": false,
-  "preview": {
-    "url": "https://chill-night-danang-qht8qbkdk-lilzahs-projects.vercel.app",
-    "status": "READY",
-    "iceHttpStatus": 503,
-    "iceBody": {
-      "error": "relay-not-configured"
-    },
-    "note": "Expected until provider credentials are supplied; later client-only validation/layout changes covered by final build"
-  }
+  "preview": "https://chill-night-danang-1max5ypmr-lilzahs-projects.vercel.app",
+  "relayVerified": true,
+  "physicalCrossNetworkVerified": false
 }
