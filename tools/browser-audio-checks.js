@@ -66,7 +66,7 @@ export function verifyRoundAudio(game) {
     alive: game.local.alive,
     escaped: game.local.escaped,
   };
-  for (const name of ['play', 'heartbeat', 'motorbike', 'fireWhoosh', 'setTension']) {
+  for (const name of ['play', 'heartbeat', 'motorbike', 'fireWhoosh', 'setTension', 'updateMusic']) {
     saved[name] = audio[name];
     audio[name] = (...args) => {
       calls.push({ name, args });
@@ -94,7 +94,13 @@ export function verifyRoundAudio(game) {
       calls.some((c) => c.name === 'setTension' && c.args[1] === true),
       'Chase audio still engages',
     );
-    return { simulatedSeconds: 240, repeatingBells: 0, chaseLayerPreserved: true };
+    ensure(calls.findLast(c => c.name === 'updateMusic')?.args[0] === true,
+      'Targeted chase must suppress exploration music');
+    calls.length = 0;
+    game.local.alive = false;
+    game.updateAudio(0.1);
+    ensure(calls.some(c => c.name === 'updateMusic' && c.args[0] === true), 'Caught spectators must not start gentle music');
+    return { simulatedSeconds: 240, repeatingBells: 0, chaseLayerPreserved: true, musicYieldsToChaseAndDeath: true };
   } finally {
     Object.assign(audio, saved);
     game.started = wasStarted;

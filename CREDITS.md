@@ -50,6 +50,8 @@ Attribution is not required but given gladly.
 Libraries: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [Vite](https://vite.dev) (MIT).
 Font: [VT323](https://fonts.google.com/specimen/VT323) (OFL), loaded from Google Fonts.
 
+The three occasional exploration pieces are original compositions and synthesized soft keys/pads in `src/ambient-music.js`. No third-party music or Minecraft recording/melody is used.
+
 River, wind, distant motorbikes, the dragon's fire, heartbeat and low string/pulse chase score are synthesized at runtime with the Web Audio API. Positional/riverside crying uses the credited female sobbing recording at natural pitch. Chase laughter layers credited female cackles with uneven reflections and a quiet detuned shadow; the main performance retains its source pitch. Both have spaced phrases. No animal/monster vocal layers or generated voices. Event scream and ritual APIs also edit shipped recordings. These are fictional sound design, not recorded liturgy. Source files, hashes and preparation: [docs/GHOST_VOICES.md](docs/GHOST_VOICES.md) and `scripts/prepare-female-ghost-voices.py`. Business signboards (names from OSM), shutters, window grilles and other street textures are drawn procedurally.
 
 APEC pavilion, Cham museum, Han/Tran Thi Ly bridges and the carp sculpture are procedural approximations created in code. Architectural references (viewed only, not copied into assets) are linked in [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
