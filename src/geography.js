@@ -1,6 +1,9 @@
 import data from './map-data.js';
 import { BRIDGE_MODEL } from './config.js';
+import { fitBuildingsToRoads } from './building-fit.js';
 
+// APEC's open lattice roof legitimately spans the plaza paths.
+export const BUILDING_FIT = fitBuildingsToRoads(data, new Set(['way/1247733893']));
 export const CITY = data;
 // Same raw OSM, but database v2 adds infill footprints that change collision.
 export const MAP_VERSION = `danang-3-${data.sourceSha256.slice(0, 16)}-db${data.version}`;
@@ -94,7 +97,8 @@ export function dragonFrame() {
   const rampEast = Math.max(12, (DRAGON_AXIS.b[0] - world(end).x) / ux);
   const heightAt = (x, z) => {
     const { s, d } = local(x, z);
-    if (Math.abs(d) > 19 * kz + 2) return 0;
+    // Just past the parapet line (level.js), so walkers beside it stay at street level.
+    if (Math.abs(d) > 19 * kz + 0.3) return 0;
     if (s < start - rampWest || s > end + rampEast) return 0;
     if (s < start) return (yStart * (s - start + rampWest)) / rampWest;
     if (s > end) return yEnd * (1 - (s - end) / rampEast);

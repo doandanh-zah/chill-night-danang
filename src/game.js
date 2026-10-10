@@ -13,6 +13,7 @@ import { MAP_REVEAL_SECONDS } from './drops.js';
 import { QuestState, HOLD, PRICE, RANGE } from './quest.js';
 import { QuestProps } from './quest-props.js';
 import { BIKE, stepBike, dismountSpot, parkedColliders, wrapAngle } from './bike.js';
+import { PoseTrack } from './interp.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -117,6 +118,7 @@ export class Game {
         tz: 0,
         tyaw: 0,
         bikeYaw: 0,
+        track: new PoseTrack(),
         view: null,
       };
       this.players.set(r.id, p);
@@ -161,7 +163,7 @@ export class Game {
     this.mview = new MonsterView(this.human);
     this.mview.root.visible = false;
     this.scene.add(this.mview.root);
-    this.mon = { x: 0, z: 0, yaw: 0, s: 'dormant', a: 'idle', v: 0, t: null, tx: 0, tz: 0, tyaw: 0 };
+    this.mon = { x: 0, z: 0, yaw: 0, s: 'dormant', a: 'idle', v: 0, t: null, tx: 0, tz: 0, tyaw: 0, track: new PoseTrack() };
     this.mbreath = this.audio.lullaby();
 
     this.bikeT = 8 + Math.random() * 10;
@@ -201,7 +203,6 @@ export class Game {
     document.body.classList.add('ingame');
     $('hud').classList.remove('hidden');
     if (isTouch) $('touch').classList.remove('hidden');
-    for (const id of this.players.keys()) this.voice?.setFlat(id, false);
   }
 
   destroy() {
@@ -223,7 +224,6 @@ export class Game {
     $('btn-journal').onclick = null;
     $('fade').style.opacity = 0;
     document.body.classList.remove('ingame', 'riding');
-    for (const id of this.players.keys()) this.voice?.setFlat(id, true);
     this.scene.traverse((o) => {
       if (o.isMesh && o.parent === null) o.geometry?.dispose();
     });
@@ -248,13 +248,15 @@ export class Game {
         p.pitch = msg.pitch;
         p.flags = msg.f;
         p.talk = msg.v;
+        p.ts = msg.ts;
+        p.rawBy = msg.b !== undefined ? msg.by : undefined;
+        p.track.push(msg.ts, msg.x, msg.z, msg.yaw, p.rawBy);
         // Only the rider the host assigned may move a bike.
         const b = this.quest.bikeOf(from);
         if (b && msg.b === b.id) {
           b.x = msg.x;
           b.z = msg.z;
           b.yaw = msg.by;
-          p.bikeYaw = msg.by;
         }
       } else if (msg.t === 'noise') {
         if (this.ai) this.ai.hear(msg.x, msg.z, msg.r, this.aiCtx(), msg.spot);
@@ -423,6 +425,7 @@ export class Game {
             this.audio.play(s.type === 'locker' ? 'dooropen' : 'creak2', { pos: [s.x, this.level.heightAt(s.x, s.z) + 1, s.z], vol: 0.8, reverb: 0.3 });
             p.x = p.tx = s.exitX;
             p.z = p.tz = s.exitZ;
+            p.track.reset();
           }
         }
         break;
@@ -636,9 +639,13 @@ export class Game {
   // Host -> clients state, ~15 Hz. The quest snapshot is resent whenever it
   // changed and once a second, so a dropped/reordered event self-repairs.
   makeSnap() {
-    const ps = [];
+    const ps = [],
+      ts = Math.round(performance.now());
     for (const p of this.players.values()) {
       const local = p.id === this.myId;
+      // Each pose keeps its author's timestamp (and bike yaw) so receivers can
+      // replay it evenly, even though the host re-samples clients here.
+      const by = local ? this.riding?.pose.yaw : p.rawBy;
       ps.push([
         p.id,
         +(local ? p.x : p.tx).toFixed(2),
@@ -650,10 +657,13 @@ export class Game {
         p.alive ? 1 : 0,
         p.escaped ? 1 : 0,
         p.talk ? 1 : 0,
+        local ? ts : (p.ts ?? 0),
+        by === undefined ? null : +by.toFixed(3),
       ]);
     }
     const snap = {
       t: 'snap',
+      ts,
       e: +this.elapsed.toFixed(2),
       m: this.ai.active ? this.ai.snapshot() : null,
       p: ps,
@@ -686,8 +696,6 @@ export class Game {
       if (rider === this.myId) continue;
       const b = this.quest.bikes[id];
       if (b && b.rider === rider) Object.assign(b, { x, z, yaw });
-      const p = this.players.get(rider);
-      if (p) p.bikeYaw = yaw;
     }
     if (s.m) {
       // She re-formed elsewhere (director warp): jump there instead of gliding through walls.
@@ -695,11 +703,14 @@ export class Game {
         this.mon.w = s.m.w;
         this.mon.x = s.m.x;
         this.mon.z = s.m.z;
+        this.mon.track.reset();
       }
       if (this.mon.s === 'dormant') {
         this.mon.x = s.m.x;
         this.mon.z = s.m.z;
+        this.mon.track.reset();
       }
+      this.mon.track.push(s.ts, s.m.x, s.m.z, s.m.yaw);
       this.mon.tx = s.m.x;
       this.mon.tz = s.m.z;
       this.mon.tyaw = s.m.yaw;
@@ -708,12 +719,13 @@ export class Game {
       this.mon.v = s.m.v;
       this.mon.t = s.m.t;
     }
-    for (const [id, x, z, yaw, pitch, flags, hidden, alive, escaped, talk] of s.p) {
+    for (const [id, x, z, yaw, pitch, flags, hidden, alive, escaped, talk, ts, by] of s.p) {
       const p = this.players.get(id);
       if (!p || id === this.myId) continue;
       p.tx = x;
       p.tz = z;
       p.tyaw = yaw;
+      p.track.push(ts, x, z, yaw, by ?? undefined);
       p.pitch = pitch;
       p.flags = flags;
       p.talk = talk;
@@ -802,6 +814,7 @@ export class Game {
     }
     const before = r.pose.yaw;
     r.steer += ((frozen ? 0 : mv.x) - r.steer) * Math.min(1, dt * 10);
+    r.pose.y = this.me.groundY;
     const res = stepBike(this.level, r.pose, { throttle: frozen ? -1 : -mv.y, steer: r.steer, sprint: wantSprint }, dt);
     // Keep the view relative to the handlebars, with a limited free look.
     // (stepBike keeps the bike yaw wrapped, so take the short way round.)
@@ -813,6 +826,7 @@ export class Game {
     this.me.lean += (lean - this.me.lean) * Math.min(1, dt * 4);
     this.me.x = r.pose.x;
     this.me.z = r.pose.z;
+    this.me.settle(dt);
     this.me.eye += (BIKE.eye - this.me.eye) * Math.min(1, dt * 6);
     this.me.speed = 0;
     this.me.sprinting = wantSprint;
@@ -870,6 +884,7 @@ export class Game {
       }
       if (actions.flash) this.me.toggleFlash();
       me.x = this.me.x;
+      me.gy = this.me.groundY;
       me.z = this.me.z;
       me.yaw = this.me.yaw;
       me.pitch = this.me.pitch;
@@ -894,10 +909,13 @@ export class Game {
       } else this.voiceNoiseT = 0.1;
     }
 
-    // Smooth remote survivors toward their latest reported state.
-    const k = 1 - Math.exp(-dt * 10);
+    // Replay remote survivors slightly in the past (interp.js), so their
+    // walking and riding stays even when network packets arrive bunched.
+    const k = 1 - Math.exp(-dt * 10),
+      nowMs = performance.now();
     for (const p of this.players.values()) {
       if (p.id === this.myId) continue;
+      if (p.track.sample(p, nowMs, dt)) continue;
       p.x += (p.tx - p.x) * k;
       p.z += (p.tz - p.z) * k;
       p.yaw += angleDiff(p.tyaw, p.yaw) * k;
@@ -951,7 +969,7 @@ export class Game {
         Object.assign(this.mon, { x: sn.x, z: sn.z, yaw: sn.yaw, s: sn.s, a: sn.a, v: sn.v, t: sn.t });
       }
     } else {
-      if (this.mon.s !== 'dormant') {
+      if (this.mon.s !== 'dormant' && !this.mon.track.sample(this.mon, nowMs, dt)) {
         this.mon.x += (this.mon.tx - this.mon.x) * k;
         this.mon.z += (this.mon.tz - this.mon.z) * k;
         this.mon.yaw += angleDiff(this.mon.tyaw, this.mon.yaw) * k;
@@ -964,7 +982,7 @@ export class Game {
       this.netT = 1 / NET_HZ;
       if (this.isHost) this.net.broadcast(this.makeSnap());
       else if (alive) {
-        const st = { t: 'st', x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
+        const st = { t: 'st', ts: Math.round(performance.now()), x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
         if (this.riding) {
           st.b = this.riding.id;
           st.by = +this.riding.pose.yaw.toFixed(3);
@@ -994,7 +1012,7 @@ export class Game {
       const p = ap.root.position;
       if (this.audio.event?.('apparition', { pos: [p.x, p.y + 1.5, p.z], ref: 10, maxDistance: 90 })) this.fear = Math.max(this.fear, 0.45);
     }
-    this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer } : null);
+    this.props.update(this.time, dt, this.players, this.myId, this.riding ? { ...this.riding.pose, steer: this.riding.steer, y: this.me.groundY } : null);
     // After props.update so riders sit on this frame's bike pose.
     this.updateRemoteViews(dt);
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;
@@ -1215,7 +1233,7 @@ export class Game {
       const visible = p.alive && !p.escaped && p.hidden === null;
       v.root.visible = visible;
       if (!visible) continue;
-      const gy = this.level.heightAt(p.x, p.z);
+      const gy = (p.gy = this.level.surfaceAt(p.x, p.z, p.gy));
       const crouch = p.flags & F_CROUCH;
       // Riders sit on the rendered bike (posed by props.update this frame).
       const bike = p.flags & F_BIKE ? this.props.bikeViewOf(p.id) : null;
@@ -1238,26 +1256,8 @@ export class Game {
         l.target.position.copy(v.lightOrigin).addScaledVector(v.lightDir, 5);
         l.intensity = bike ? 34 : 42;
       }
-      // Proximity voice placement.
-      if (this.voice) {
-        const head = { x: p.x, y: (crouch ? 1.0 : 1.6) + gy, z: p.z };
-        const occ = !this.level.los(this.camera.position.x, this.camera.position.z, p.x, p.z);
-        this.voice.position(p.id, head, null, 1, occ);
-      }
     }
     for (; li < this.remoteLights.length; li++) this.remoteLights[li].intensity = 0;
-    // Voice gain for dead/escaped speakers.
-    if (this.voice) {
-      const meAlive = this.local.alive && !this.local.escaped;
-      for (const p of this.players.values()) {
-        if (p.id === this.myId) continue;
-        const pAlive = p.alive && !p.escaped;
-        if (pAlive) continue;
-        // The dead can talk among themselves; survivors cannot hear them.
-        if (!meAlive) this.voice.position(p.id, null, this.camera.position, 1, false);
-        else this.voice.position(p.id, null, this.camera.position, 0, false);
-      }
-    }
   }
 
   updateMonsterView(dt) {
@@ -1269,7 +1269,8 @@ export class Game {
     }
     if (this.jumpscare) return;
     mv.root.visible = true;
-    mv.root.position.set(m.x, this.level.heightAt(m.x, m.z), m.z);
+    m.gy = this.level.surfaceAt(m.x, m.z, m.gy);
+    mv.root.position.set(m.x, m.gy, m.z);
     mv.root.rotation.y = m.yaw;
     // She glides: one hanging idle pose, leaning further into faster movement.
     const target = m.a === 'run' ? 1 : m.a === 'walk' ? 0.3 : 0;
@@ -1306,7 +1307,7 @@ export class Game {
       const fz = -Math.cos(p.yaw);
       const target = { x: p.x - fx * back, z: p.z - fz * back };
       this.level.collide(target, 0.25);
-      this.camera.position.set(target.x, (crouch ? 1.4 : 2.0) + this.level.heightAt(p.x, p.z), target.z);
+      this.camera.position.set(target.x, (crouch ? 1.4 : 2.0) + (p.gy ?? this.level.heightAt(p.x, p.z)), target.z);
       this.camera.rotation.set(p.pitch * 0.6 - 0.18, p.yaw, 0, 'YXZ');
       $('hide-overlay').className = 'hidden';
     }
@@ -1592,9 +1593,14 @@ export class Game {
   }
 
   updateHud() {
-    this.navigation.update(this);
     const me = this.local;
     const alive = me.alive && !me.escaped;
+    // The E target stays per-frame (presses act on it); only the DOM text and
+    // bars are refreshed at 20 Hz, since per-frame DOM writes cost phones heat.
+    this.interactTarget = alive && !this.jumpscare ? this.findInteractTarget() : null;
+    if (this.time < (this.hudNext || 0)) return;
+    this.hudNext = this.time + 0.05;
+    this.navigation.update(this);
     const sec = Math.floor(this.elapsed);
     $('clock').textContent = `${String((sec / 60) | 0).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     this.updateObjective();
@@ -1606,7 +1612,6 @@ export class Game {
     const prompt = $('prompt');
     const breathBtn = $('touch').querySelector('.t-breath');
     if (alive && !this.jumpscare) {
-      this.interactTarget = this.findInteractTarget();
       const it = this.interactTarget;
       const label = it ? this.promptText(it) : '';
       const holdable = it && HOLD_KINDS[it.kind];

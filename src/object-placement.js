@@ -55,6 +55,16 @@ export function navigationClear(L, x, z, width, depth, angle = 0) {
       if (!L.isOpen(L.cellAt(px, pz))) return false;
     }
   }
+  // Nothing is placed on the raised deck or the fenced-off ground beneath it.
+  if (L.heightAt && L.heightAt(x, z) > 0.3) return false;
+  if (L.bridgeSolidAt) {
+    // Keep a body's width clear of the bridge embankment walls as well.
+    const q = rectangle(x, z, width + 0.8, depth + 0.8, angle);
+    for (let i = 0; i < 4; i++)
+      for (let t = 0; t < 1; t += 0.25)
+        if (L.bridgeSolidAt(q[i][0] * (1 - t) + q[i + 1][0] * t, q[i][1] * (1 - t) + q[i + 1][1] * t)) return false;
+    if (L.bridgeSolidAt(x, z)) return false;
+  }
   return L.isOpen(L.cellAt(x, z)) && footprintClear(x, z, width, depth, angle);
 }
 export function wallSite(L, cell, nx, nz, width, depth) {

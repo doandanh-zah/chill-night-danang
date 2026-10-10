@@ -144,9 +144,13 @@ export class Driver {
       if (Math.abs(sp) > 4.6 && Math.abs(g.riding?.pose.speed ?? 0) < 0.01) this.metrics.crashes++;
       if (this.metrics.crashes > crashBefore) lastCrash = t;
       if (this.metrics.steps % 60 === 0) {
-        if (d > lastD - 0.3) stuck++;
+        // Progress along the route, not straight-line distance: leaving the
+        // Dragon Bridge means riding on to the end of its ramp and turning back.
+        const routeLeft = field.dist[g.level.openCellAt(pose.x, pose.z)];
+        const left = routeLeft >= 0 ? routeLeft * 4 : d;
+        if (left > lastD - 0.3) stuck++;
         else stuck = 0;
-        lastD = d;
+        lastD = left;
         // Close to the goal in a tight spot, a rider just gets off and walks.
         if (stuck > 8 && d < 60) {
           this.input.move = { x: 0, y: 0 };

@@ -9,7 +9,7 @@ export const MAP = {
 export const MAX_PLAYERS = 8;
 // Party capacity and story/quest/inventory/vehicle protocol. Peers match exactly, in
 // addition to MAP_VERSION (net.js gates hello/lobby/start on it).
-export const GAMEPLAY_VERSION = 'gameplay-4-party-interiors';
+export const GAMEPLAY_VERSION = 'gameplay-5-playtest';
 export const GRACE_SECONDS = 30;
 export const NET_HZ = 15;
 
@@ -20,7 +20,8 @@ export function difficultyFactor(playerCount) {
   return 1 + (count - 1) * 0.08;
 }
 
-export const VOICE = { bitrate: 24000, retryMs: 2000 };
+// Opus ceiling per outgoing call; 24 kbps sounded rough in playtests.
+export const VOICE = { bitrate: 40000, retryMs: 2000 };
 
 // E's spawn integration uses this for BOTH LocalPlayer and remote placeholders.
 // Keep the original four positions (including solo); add four diagonals.

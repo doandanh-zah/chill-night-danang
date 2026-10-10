@@ -18,6 +18,7 @@ const { MonsterAI: OriginalAI } = await import(dataURL(oldSource));
 const mockLevel = {
   W: 100, H: 100, light: new Uint8Array(10000).fill(LIGHT_ON),
   cellAt: (x, z) => Math.floor(z + 50) * 100 + Math.floor(x + 50),
+  openCellAt: (x, z) => Math.floor(z + 50) * 100 + Math.floor(x + 50),
   center: (c) => [(c % 100) - 49.5, Math.floor(c / 100) - 49.5],
   isOpen: () => true, neighbours: () => [1], los: () => true,
 };

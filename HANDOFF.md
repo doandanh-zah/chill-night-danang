@@ -1,5 +1,41 @@
 # HANDOFF — Chill Night Danang
 
+## Sửa phản hồi playtest: voice, giật, nhà/đường, xe, nhiệt — 10/10/2026
+
+Branch `codex/playtest-fixes` từ `main` `2b9764e`. `GAMEPLAY_VERSION` →
+`gameplay-5-playtest` (collision và gói `st`/`snap` đổi).
+
+- **Voice:** phát thẳng qua `<audio>` ở mức cố định (`src/voice.js`): bỏ âm theo
+  khoảng cách/HRTF/lọc tường và compressor tổng (nguyên nhân rè/bóp tiếng). Trần
+  Opus 24 → 40 kbps. Người chết vẫn nói/nghe với cả nhóm khi xem.
+- **Đồng đội/ma giật:** `src/interp.js` phát lại vị trí theo đồng hồ người gửi
+  (`ts` trong `st` và mỗi dòng `snap.p`), trễ tự thích nghi. Đo 2 context: lệch
+  0,7 cm RMS (cách cũ 3,7 cm, đỉnh 29 cm).
+- **Nhà "lỗi":** cửa sổ/biển/gờ cách tường 1–4 cm bị z-fighting từ ~30 m (trông
+  như cửa sổ méo, nhấp nháy) → polygonOffset; bỏ tường chung trùng giữa 2 nhà
+  OSM; near plane 0,08 → 0,12. Thêm chân tường tối, gờ tầng cho nhà OSM gần.
+- **Kẹt/lên xuống sai:** va chạm & tầm nhìn theo đúng đa giác nhà (OSM + infill),
+  không còn khối 4 m (`Level.indexSolids/pushOutOfSolids/solidAt`; lưới 4 m chỉ
+  để tìm đường, `openCellAt` cho người đứng sát tường; nhà vào được dùng tường
+  riêng của interiors.js). `src/building-fit.js` đẩy mặt tiền OSM ra khỏi lòng
+  đường. Hai bên phần cầu Rồng cao > 0,45 m là khối đặc (khớp tường kè đã vẽ),
+  trước đây đi ngang từ phố ven sông Đông bị nhấc lên mặt cầu cao 7 m. Camera có
+  độ cao làm mượt. Xe máy đỗ dùng hộp xoay; không đặt đồ trên mặt cầu.
+- **Xe đạp khựng:** (phiên "lái xe đạp") công thức gói góc cũ sai khi yaw vượt
+  ~3π → camera giật mỗi khung khi rẽ trái liên tục; nay `wrapAngle`, rẽ có quán
+  tính, nghiêng nhẹ camera. Sượt cột/tường chỉ giảm tốc và trượt; "đâm" chỉ khi
+  gần như thẳng ở tốc độ cao.
+- **Nhiệt/lag:** giới hạn 30/60 FPS (Settings; điện thoại mặc định 30), độ phân
+  giải động, High dùng MSAA 4× ở pixel ratio ≤1,5 thay vì 2, tone map gộp vào
+  pass VHS (bỏ OutputPass), Low dùng Lambert + panner equal-power, đèn/xe máy/
+  cây instanced theo ô 160 m có cắt xa (1,07 triệu → ~0,54 triệu tam giác ở
+  spawn), HUD DOM 20 Hz, mô phỏng tách 2 bước khi khung > 50 ms.
+- **Đồ hoạ High:** lightmap lọc B-spline, 7 đèn point, nhám mặt đường,
+  anisotropy 16, nhiễu VHS mịn hơn.
+
+Kiểm chứng local (Chromium headless, 1 máy) ghi trong PR. Chưa đo nhiệt/FPS trên
+điện thoại thật, chưa nghe voice trên 2 máy thật.
+
 ## Ánh sáng đêm, đèn pin, 8 ngoại hình — 09/10/2026
 
 Branch `codex/lighting-characters` (PR). Map tối/mờ hơn (exposure 1,0, fog 0,0016,
