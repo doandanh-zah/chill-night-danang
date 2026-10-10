@@ -20,3 +20,13 @@ multiplayer. Không tăng GAMEPLAY_VERSION vì dữ liệu ván/phòng không đ
 Kiểm tra bằng `tools/verify-ambient-music.mjs`: render âm thanh thật trong
 Chromium, đo khoảng lặng/các đoạn, ngắt khi nguy hiểm, mute, kết thúc và chơi lại.
 File nghe thử và báo cáo nằm trong `raw/verification/` (không commit).
+
+## Kết quả kiểm tra 11/10/2026
+
+- Build, diff check, render nhạc và kiểm tra âm thanh kinh dị: đạt.
+- Trong game thật: chặn nhạc khi bị rượt/chết, giữ lớp cảnh báo: đạt.
+- Bài test 3 context PeerJS: cảnh báo, tiếng ma và spectator desktop đạt;
+  hai client mất kết nối ở lần đầu quay lại lobby, nên chưa đạt replay đầy đủ.
+  Thử bỏ chụp/render spectator vẫn gặp lại. Đối chứng tắt riêng module nhạc
+  bị ngắt bởi `route.fetch ECONNRESET` ở dev server, chưa kết luận nguyên nhân.
+  PR để nháp; chưa merge/deploy. Đây không phải bằng chứng chơi trên thiết bị thật.
