@@ -1,5 +1,6 @@
 import Peer from 'peerjs';
 import { MAX_PLAYERS, GAMEPLAY_VERSION } from './config.js';
+import { rtcConfig } from './rtc-config.js';
 
 // Lobby/start messages carry the gameplay schema; a peer with another quest or
 // vehicle protocol is refused like a map mismatch (main.js shows errMap).
@@ -14,23 +15,26 @@ export function makeCode() {
   return s;
 }
 
-function openPeer(id) {
+const netError = (type, reason) => Object.assign(new Error(type), { type, reason });
+
+function openPeer(id, config, signal) {
   return new Promise((resolve, reject) => {
-    const peer = id ? new Peer(id, { debug: 1 }) : new Peer({ debug: 1 });
+    if (signal.aborted) return reject(netError('cancelled'));
+    const options = { debug: 1, config };
+    const peer = id ? new Peer(id, options) : new Peer(options);
+    const abort = () => failed(netError('cancelled'));
+    const cleanup = () => { clearTimeout(t); signal.removeEventListener('abort', abort); peer.off('error', failed); };
     const failed = (e) => {
-      clearTimeout(t);
+      cleanup();
       peer.destroy();
       reject(e);
     };
-    const t = setTimeout(() => {
-      peer.destroy();
-      reject(new Error('timeout'));
-    }, 15000);
+    const t = setTimeout(() => failed(netError('signalling-timeout')), 15000);
+    signal.addEventListener('abort', abort, { once: true });
     peer.once('open', () => {
-      clearTimeout(t);
+      cleanup();
       // Setup errors are fatal only BEFORE open. A later peer-unavailable
       // (e.g. voice retry racing a departure) must not destroy the whole room.
-      peer.off('error', failed);
       resolve(peer);
     });
     peer.once('error', failed);
@@ -51,6 +55,9 @@ export class Net {
     this.solo = false;
     this.lastHeard = new Map();
     this.heartbeat = null;
+    this.abort = new AbortController();
+    this.relay = false;
+    this.relayIssue = null;
   }
 
   on(type, fn) {
@@ -71,10 +78,13 @@ export class Net {
 
   async host() {
     this.isHost = true;
+    const rtc = await rtcConfig(this.abort.signal);
+    this.relay = rtc.relay;
+    this.relayIssue = rtc.issue;
     for (let attempt = 0; attempt < 4; attempt++) {
       const code = makeCode();
       try {
-        this.peer = await openPeer(PREFIX + code);
+        this.peer = await openPeer(PREFIX + code, rtc.config, this.abort.signal);
         this.code = code;
         break;
       } catch (e) {
@@ -132,37 +142,53 @@ export class Net {
 
   async join(code, hello) {
     this.isHost = false;
-    this.peer = await openPeer(null);
+    this.emit('progress', 'findingRoom');
+    const rtc = await rtcConfig(this.abort.signal);
+    this.relay = rtc.relay;
+    this.relayIssue = rtc.issue;
+    this.peer = await openPeer(null, rtc.config, this.abort.signal);
     this.id = this.peer.id;
     this.code = code;
     await new Promise((resolve, reject) => {
       const conn = this.peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
-      const t = setTimeout(() => {
-        conn.close();
-        reject(new Error('timeout'));
-      }, 12000);
-      const failed = (e) => {
+      this.hostConn = conn;
+      this.emit('progress', 'connectingRoom');
+      let settled = false, accepted = false;
+      const abort = () => finish(netError('cancelled'));
+      const finish = (error) => {
+        if (settled) return;
+        settled = true;
         clearTimeout(t);
-        reject(e);
+        this.abort.signal.removeEventListener('abort', abort);
+        this.peer.off('error', failed);
+        if (error) { conn.close(); reject(error); }
+        else { accepted = true; resolve(); }
       };
+      const failed = (e) => finish(e);
+      const t = setTimeout(() => finish(netError('connection-timeout')), 30000);
+      this.abort.signal.addEventListener('abort', abort, { once: true });
       this.peer.once('error', failed);
       conn.on('open', () => {
-        clearTimeout(t);
-        this.peer.off('error', failed);
-        this.hostConn = conn;
+        this.emit('progress', 'waitingRoom');
         conn.send({ ...hello, gameplay: GAMEPLAY_VERSION });
-        resolve();
       });
       conn.on('data', (msg) => {
+        if (!msg || typeof msg !== 'object' || (settled && !accepted)) return;
         if (msg?.t === 'net-ping') {
           if (conn.open) conn.send({ t: 'net-pong' });
           return;
         }
         if (STAMPED.has(msg?.t) && msg.gameplay !== GAMEPLAY_VERSION) msg = { t: 'reject', reason: 'map' };
+        if (!accepted) {
+          if (msg.t === 'reject') return finish(netError('room-rejected', msg.reason));
+          if (msg.t !== 'lobby') return;
+          if (msg.mapVersion !== hello.mapVersion) return finish(netError('room-rejected', 'map'));
+          finish();
+        }
         this.emit('message', msg, conn.peer);
       });
-      conn.on('close', () => this.emit('hostlost'));
-      conn.on('error', () => {});
+      conn.on('close', () => accepted ? this.emit('hostlost') : finish(netError('connection-closed')));
+      conn.on('error', (e) => accepted ? this.emit('error', e) : finish(netError('connection-failed')));
     });
     this.watchPeer();
   }
@@ -214,6 +240,7 @@ export class Net {
 
   close() {
     this.handlers = {};
+    this.abort.abort();
     clearInterval(this.heartbeat);
     try {
       for (const c of this.conns.values()) c.close();

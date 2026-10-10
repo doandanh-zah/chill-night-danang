@@ -80,6 +80,12 @@ canvas#game {
   gap: 10px;
   text-align: center;
 }
+.title-wrap:has(#title-msg:not(:empty)) {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.title-wrap:has(#title-msg:not(:empty)) > * { flex-shrink: 0; }
 
 .logo {
   font-size: clamp(52px, 12vw, 108px);

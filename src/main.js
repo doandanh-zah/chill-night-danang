@@ -172,6 +172,27 @@ function updateAttract(dt) {
 }
 
 // ---------- title ----------
+let connectingNet = null;
+function connectingControls(busy) {
+  for (const id of ['btn-host', 'btn-join', 'btn-solo', 'code']) $(id).disabled = busy;
+  $('btn-cancel-connect').classList.toggle('hidden', !busy);
+}
+function connectionError(error, attempt) {
+  if (error.type === 'peer-unavailable') return t('errRoomMissing');
+  if (error.type === 'room-rejected') return t(error.reason === 'map' ? 'errMap' : error.reason === 'full' ? 'errFull' : 'errStarted');
+  if (['network', 'socket-error', 'socket-closed', 'server-error', 'signalling-timeout'].includes(error.type)) return t('errSignalling');
+  if (error.type === 'browser-incompatible') return t('errBrowser');
+  if (!attempt.relay) return t(attempt.relayIssue === 'unconfigured' ? 'errRelayMissing' : 'errRelayUnavailable');
+  return t('errConnectNetwork');
+}
+$('btn-cancel-connect').onclick = () => {
+  const attempt = connectingNet;
+  connectingNet = null;
+  if (net === attempt) net = null;
+  attempt?.close();
+  connectingControls(false);
+  $('title-msg').textContent = '';
+};
 function playerName() {
   const n = $('name').value.trim().slice(0, 14) || `Wanderer${(Math.random() * 90 + 10) | 0}`;
   settings.name = $('name').value.trim();
@@ -235,18 +256,25 @@ $('btn-solo').onclick = () => {
 };
 
 $('btn-host').onclick = async () => {
+  if (connectingNet) return;
   const name = playerName();
+  const attempt = new Net();
+  connectingNet = net = attempt;
+  connectingControls(true);
   $('title-msg').textContent = t('creating');
   try {
-    net = new Net();
-    await net.host();
+    await attempt.host();
   } catch (e) {
+    if (net !== attempt) return;
     console.warn(e);
-    $('title-msg').textContent = t('errHost');
-    net?.close();
+    $('title-msg').textContent = connectionError(e, attempt);
+    attempt.close();
     net = null;
     return;
+  } finally {
+    if (connectingNet === attempt) { connectingNet = null; connectingControls(false); }
   }
+  if (net !== attempt) return;
   $('title-msg').textContent = '';
   roster = [{ id: net.id, name, index: 0, host: true }];
   wireNet();
@@ -254,6 +282,7 @@ $('btn-host').onclick = async () => {
 };
 
 $('btn-join').onclick = async () => {
+  if (connectingNet) return;
   const code = $('code').value.trim().toUpperCase();
   if (code.length !== 5) {
     $('code').focus();
@@ -261,19 +290,25 @@ $('btn-join').onclick = async () => {
   }
   const name = playerName();
   $('title-msg').textContent = t('connecting');
-  net = new Net();
+  const attempt = new Net();
+  connectingNet = net = attempt;
+  connectingControls(true);
+  attempt.on('progress', key => { if (net === attempt) $('title-msg').textContent = t(key); });
   wireNet();
   try {
-    await net.join(code, { t: 'hello', name, mapVersion: MAP_VERSION });
+    await attempt.join(code, { t: 'hello', name, mapVersion: MAP_VERSION });
   } catch (e) {
+    if (net !== attempt) return;
     console.warn(e);
-    $('title-msg').textContent = t('errJoin');
-    net?.close();
+    $('title-msg').textContent = connectionError(e, attempt);
+    attempt.close();
     net = null;
     return;
+  } finally {
+    if (connectingNet === attempt) { connectingNet = null; connectingControls(false); }
   }
+  if (net !== attempt) return;
   $('title-msg').textContent = '';
-  roster = [];
   enterLobby();
 };
 $('code').addEventListener('keydown', (e) => {
@@ -347,7 +382,9 @@ function broadcastLobby() {
 }
 
 function wireNet() {
+  const active = net;
   net.on('message', (msg, from) => {
+    if (net !== active) return;
     if (net.isHost) {
       if (msg.t === 'hello') {
         if (net.locked) {
@@ -405,6 +442,7 @@ function wireNet() {
     game?.onMessage(msg, from);
   });
   net.on('leave', (id) => {
+    if (net !== active) return;
     const r = roster.find((x) => x.id === id);
     roster = roster.filter((x) => x.id !== id);
     voice?.drop(id);
@@ -415,7 +453,7 @@ function wireNet() {
     } else if (r && current === 'lobby') broadcastLobby();
     if (!game && net.isHost) net.locked = false;
   });
-  net.on('hostlost', () => leaveAll(t('hostLost')));
+  net.on('hostlost', () => { if (net === active) leaveAll(t('hostLost')); });
 }
 
 // ---------- round ----------
