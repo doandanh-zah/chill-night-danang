@@ -104,7 +104,7 @@ export class QuestState {
         const b = this.bikeOf(actor.id);
         if (!b || !Number.isFinite(req.x) || !Number.isFinite(req.z) || !Number.isFinite(req.yaw)) return null;
         // The rider reports its own pose; it must be on an open cell near where we last saw it.
-        if (!this.L.isOpen(this.L.cellAt(req.x, req.z)) || Math.hypot(req.x - actor.x, req.z - actor.z) > 4) return null;
+        if (!this.L.isOpen(this.L.openCellAt(req.x, req.z)) || Math.hypot(req.x - actor.x, req.z - actor.z) > 4) return null;
         return { a: 'park', bike: b.id, x: +req.x.toFixed(2), z: +req.z.toFixed(2), yaw: +req.yaw.toFixed(3), by: actor.id };
       }
       case 'dock': {

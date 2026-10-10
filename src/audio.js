@@ -114,7 +114,9 @@ export class AudioEngine {
 
   panner(x, y, z, refDistance = 2, maxDistance = 40) {
     const p = this.ctx.createPanner();
-    p.panningModel = 'HRTF';
+    // HRTF convolves every footstep and moan; on low quality (phones) the cheap
+    // equal-power pan keeps direction without the CPU (and heat) cost.
+    p.panningModel = this.panModel || 'HRTF';
     p.distanceModel = 'inverse';
     p.refDistance = refDistance;
     p.maxDistance = maxDistance;

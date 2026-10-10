@@ -144,9 +144,13 @@ export class Driver {
       if (Math.abs(sp) > 4.6 && Math.abs(g.riding?.pose.speed ?? 0) < 0.01) this.metrics.crashes++;
       if (this.metrics.crashes > crashBefore) lastCrash = t;
       if (this.metrics.steps % 60 === 0) {
-        if (d > lastD - 0.3) stuck++;
+        // Progress along the route, not straight-line distance: leaving the
+        // Dragon Bridge means riding on to the end of its ramp and turning back.
+        const routeLeft = field.dist[g.level.openCellAt(pose.x, pose.z)];
+        const left = routeLeft >= 0 ? routeLeft * 4 : d;
+        if (left > lastD - 0.3) stuck++;
         else stuck = 0;
-        lastD = d;
+        lastD = left;
         // Close to the goal in a tight spot, a rider just gets off and walks.
         if (stuck > 8 && d < 60) {
           this.input.move = { x: 0, y: 0 };
@@ -251,7 +255,10 @@ export async function playFullRound(g, shoot = async () => {}) {
     await shoot('ferry');
     // Park on the promenade a few metres inland of the shelter, clear of the
     // containers, so the parked bike does not take over their prompts.
-    const park = [6, 8, 10, 4].map((k) => ({ x: s.ferry.x + s.ferry.nx * k, z: s.ferry.z + s.ferry.nz * k })).find((p) => L.isOpen(L.cellAt(p.x, p.z))) || s.ferry;
+    const park =
+      [6, 8, 10, 12, 4]
+        .flatMap((k) => [0, 3, -3].map((a) => ({ x: s.ferry.x + s.ferry.nx * k + s.ferry.nz * a, z: s.ferry.z + s.ferry.nz * k - s.ferry.nx * a })))
+        .find((p) => L.isOpen(L.cellAt(p.x, p.z)) && L.heightAt(p.x, p.z) === 0 && s.ferry.containers.every((c) => Math.hypot(c.x - p.x, c.z - p.z) > 3.5)) || s.ferry;
     await D.rideTo(park, 2.5, 'ride-park');
     await D.use(null, 'dismount', 'dismount-ferry');
     for (let k = 0; k < 10 && g.riding; k++) D.step();

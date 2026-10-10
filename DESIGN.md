@@ -86,7 +86,7 @@ Wooden wardrobes (tủ gỗ) against shopfronts, and stainless tables at street-
 
 ## Co-op
 
-Peer-to-peer through PeerJS with a 5-character room code; the host simulates the ghost and the round. Caught players die and spectate. Proximity voice chat with mute; survivors cannot hear the dead.
+Peer-to-peer through PeerJS with a 5-character room code; the host simulates the ghost and the round. Caught players die and spectate. Party voice chat with mute at a constant, normal level (no distance fade); caught players keep talking to the whole group while they spectate.
 
 ## Controls
 

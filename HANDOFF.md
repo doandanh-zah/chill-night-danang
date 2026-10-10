@@ -1,5 +1,58 @@
 # HANDOFF — Chill Night Danang
 
+## Sửa phản hồi playtest: voice, giật, nhà/đường, nhiệt — 10/10/2026
+
+Làm trên `codex/party-scaling` cùng WIP 8 người và phần ánh sáng/M Landmark bên dưới; gộp vào `main` trong một PR.
+`GAMEPLAY_VERSION` → `gameplay-3` vì layout/collision và gói `st`/`snap` đổi.
+
+- **Voice:** bỏ âm thanh theo khoảng cách/HRTF/lọc tường và không qua compressor
+  tổng; mỗi luồng phát thẳng qua `<audio>` (`src/voice.js`), âm lượng theo Settings.
+  Trần Opus 24 → 40 kbps. Người chết vẫn nói/nghe với cả nhóm khi xem.
+- **Đồng đội giật:** `src/interp.js` phát lại vị trí theo đồng hồ người gửi
+  (`ts` trong `st` và từng dòng `snap.p`), trễ tự thích nghi ~80–150 ms; áp cho
+  người chơi, yaw xe và ma ở client. Đo 2 context: lệch 0,7 cm RMS (cũ 3,7 cm).
+- **Nhà/đường:** `src/building-fit.js` đẩy mặt tiền OSM ra khỏi lòng đường + 0,6 m
+  (trong vùng chơi 64/383 nhà từng lấn tới 3 m; còn 0). Va chạm và tầm nhìn dùng
+  đúng đa giác nhà (`Level.indexSolids/pushOutOfSolids/solidAt`), lưới 4 m chỉ
+  còn để tìm đường (`openCellAt` cho người đứng sát tường). Xe máy đỗ là hộp xoay.
+  Cửa sổ/biển/gờ có polygonOffset; tường chung giữa 2 nhà bị bỏ (hết nhấp nháy).
+- **Cầu Rồng:** mặt cầu phía Đông cao ~7 m trên phố ven sông; trước đây đi ngang
+  là bị nhấc lên/rơi xuống. Hai bên phần cầu cao > 0,45 m giờ là lan can/kè, đất
+  dưới gầm được rào (có vẽ hàng rào), tim cầu là đa giác chính xác. Camera có
+  độ cao làm mượt (`LocalPlayer.settle`).
+- **Xe đạp:** chạm nhẹ cột/tường chỉ giảm tốc và trượt theo; "đâm" chỉ khi gần
+  như đâm thẳng ở tốc độ cao (trước đây sượt nhẹ cũng dừng hẳn + rung).
+- **Nhiệt/lag:** giới hạn 30/60 FPS (Settings; mặc định điện thoại 30), độ phân
+  giải động theo thời gian khung, High dùng MSAA 4× ở pixel ratio ≤1,5 thay vì 2,
+  bỏ OutputPass (tone map trong VHS), Low dùng Lambert + panner equal-power, đèn/
+  xe máy/cây instanced theo ô 160 m có cắt xa (~946k → ~431k tam giác ở spawn),
+  HUD DOM 20 Hz, mô phỏng tách 2 bước khi khung > 50 ms thay vì chạy chậm.
+- **Đồ hoạ High:** lightmap lọc B-spline (vũng sáng mềm), 7 đèn point thật, nhám
+  mặt đường, anisotropy 16, nhiễu VHS mịn hơn, chân tường tối, gờ tầng, tường mái.
+
+Kiểm chứng local (Chromium headless, 1 máy): verify:map 3 seed, quest-logic,
+party-scaling, solo đầy đủ (đi + ~2 km xe, touch 844×390) 4/4 lần sau sửa cuối,
+co-op 3 context, party 8 context + voice giả lập đạt 1 lượt trọn vẹn (các lượt
+khác dừng ở bước kết nối PeerJS công cộng/click khi 9 trình duyệt chạy cùng lúc),
+build pass. Chưa đo nhiệt/FPS trên điện thoại thật, chưa nghe voice trên 2 máy thật.
+Test đã chỉnh theo hành vi mới: driver đo tiến độ theo quãng đường, coop đổi cách
+giả lập bản cũ, party mong đợi 40 kbps/`r.el`, lobby list có `min-height`.
+
+## Ánh sáng Cầu Rồng và M Landmark — 10/10/2026
+
+Cầu Rồng giữ sơn vàng, LED nhẹ vàng → xanh lá → xanh biển (giữ 12 giây,
+chuyển 3 giây); shader chỉ cho phần trên mặt đường phát sáng. M Landmark
+(`Courtyard Danang Han River`, OSM `way/754677605`) có LED đỏ dọc thân, sao vàng
+lớn duy nhất ở chính giữa mặt chính rộng hướng về cầu Sông Hàn (tâm cao 75 m
+trên tòa 150 m); các mặt khác chỉ đỏ.
+Viền mái trắng và mặt cờ tự sáng để không lệ thuộc hướng đèn. Đầu rồng được
+dựng lại bằng các lớp thép vàng theo ảnh cận cảnh, có sừng cuộn/mắt nhạt/hốc
+miệng/râu tấm cong tách lớp theo ảnh góc rộng mới; điểm phun lửa gắn vào miệng
+mới. Kích thước và cả cao độ đáy/đỉnh khớp bounding box đầu CAD gốc trong sai
+số dưới 1 cm; giữ thân, cổ và kết cấu cầu gốc.
+Giữ footprint/collision; không thêm Novotel. Build và regression High/Low pass.
+Xem [chi tiết và giới hạn](docs/LANDMARK_LIGHTING_2026-10-10.md).
+
 ## Sửa ánh LED Cầu Rồng — 09/10/2026
 
 Theo phản hồi chủ dự án, bỏ nguồn LED phủ mọi ô mặt cầu, màu LED ở đèn đường

@@ -17,7 +17,10 @@ export function makeCode() {
 function openPeer(id) {
   return new Promise((resolve, reject) => {
     const peer = id ? new Peer(id, { debug: 1 }) : new Peer({ debug: 1 });
-    const t = setTimeout(() => reject(new Error('timeout')), 15000);
+    const t = setTimeout(() => {
+      peer.destroy();
+      reject(new Error('timeout'));
+    }, 15000);
     peer.once('open', () => {
       clearTimeout(t);
       resolve(peer);
@@ -81,22 +84,37 @@ export class Net {
         });
         return;
       }
+      // Reserve immediately, including handshakes: simultaneous joins must not
+      // all see the same vacant eighth slot while waiting for WebRTC to open.
+      this.conns.set(conn.peer, conn);
+      let rejected = false;
+      const helloTimer = setTimeout(() => conn.close(), 15000);
       conn.on('open', () => {
-        this.conns.set(conn.peer, conn);
+        if (this.locked) {
+          rejected = true;
+          conn.send({ t: 'reject', reason: 'started' });
+          setTimeout(() => conn.close(), 300);
+        }
       });
       conn.on('data', (msg) => {
+        if (rejected || !msg || typeof msg !== 'object') return;
         if (msg?.t === 'hello' && msg.gameplay !== GAMEPLAY_VERSION) {
+          rejected = true;
           conn.send({ t: 'reject', reason: 'map' });
           setTimeout(() => conn.close(), 300);
           return;
         }
+        if (msg.t === 'hello') clearTimeout(helloTimer);
         this.emit('message', msg, conn.peer);
       });
       conn.on('close', () => {
-        this.conns.delete(conn.peer);
-        this.emit('leave', conn.peer);
+        clearTimeout(helloTimer);
+        if (this.conns.get(conn.peer) === conn) {
+          this.conns.delete(conn.peer);
+          this.emit('leave', conn.peer);
+        }
       });
-      conn.on('error', () => {});
+      conn.on('error', () => conn.close());
     });
     this.watchPeer();
     return this.code;
@@ -109,7 +127,10 @@ export class Net {
     this.code = code;
     await new Promise((resolve, reject) => {
       const conn = this.peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
-      const t = setTimeout(() => reject(new Error('timeout')), 12000);
+      const t = setTimeout(() => {
+        conn.close();
+        reject(new Error('timeout'));
+      }, 12000);
       this.peer.once('error', (e) => {
         clearTimeout(t);
         reject(e);
@@ -160,11 +181,12 @@ export class Net {
   }
 
   close() {
+    this.handlers = {};
     try {
       for (const c of this.conns.values()) c.close();
       this.hostConn?.close();
       this.peer?.destroy();
     } catch {}
-    this.handlers = {};
+    this.conns.clear();
   }
 }

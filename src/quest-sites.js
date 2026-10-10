@@ -142,39 +142,43 @@ export function placeQuestSites(L, rng, used, spawnRoutes) {
     for (const o of BIKE_SLOTS) claim(station.x + ax * o, station.z + az * o, 0);
   }
 
-  // 4. Old ferry landing on the east promenade, at the water's edge.
-  const east = L.walkable.filter((c) => bank(L, c) === 'e' && free(c) && within(c, ROUTE.ferry) && waterSides(L, c).length);
+  // 4. Old ferry landing on the east promenade, at the water's edge. The route
+  // window widens if a seed leaves no clear spot inside the preferred one.
   let ferry = null;
-  for (const c of rng.shuffle([...east]).sort((a, b) => Math.abs(metres(a) - 760) - Math.abs(metres(b) - 760))) {
-    const [nx, nz] = waterSides(L, c)[0]; // points away from the water, into the promenade
-    const [cx, cz] = L.center(c);
-    const rot = Math.atan2(nx, nz),
-      ax = nz,
-      az = -nx;
-    const hx = cx + nx * 2.2,
-      hz = cz + nz * 2.2;
-    if (!navigationClear(L, hx, hz, SITE_SIZE.hut.w, SITE_SIZE.hut.d, rot)) continue;
-    const slots = [
-      [-3.4, 1.0],
-      [3.4, 0.6],
-      [0.2, 3.6],
-    ].map(([a, n]) => ({ x: hx + ax * a + nx * n, z: hz + az * a + nz * n }));
-    if (!slots.every((p) => navigationClear(L, p.x, p.z, SITE_SIZE.container.w, SITE_SIZE.container.d, rot))) continue;
-    // Somewhere to stand beside each container while searching.
-    if (!slots.every((p) => navigationClear(L, p.x + nx * 1.1, p.z + nz * 1.1, 0.6, 0.6) || navigationClear(L, p.x - ax * 1.2, p.z - az * 1.2, 0.6, 0.6)))
-      continue;
-    const kinds = rng.shuffle(['ledger', 'lantern', 'cash']);
-    const shapes = ['crate', 'boat', 'cabinet'];
-    ferry = {
-      cell: c,
-      x: hx,
-      z: hz,
-      nx,
-      nz,
-      rot,
-      containers: slots.map((p, i) => ({ id: i, ...p, rot, shape: shapes[i], holds: kinds[i] })),
-    };
-    break;
+  for (const range of [ROUTE.ferry, [450, 1300], [0, 1e9]]) {
+    if (ferry) break;
+    const east = L.walkable.filter((c) => bank(L, c) === 'e' && free(c) && within(c, range) && waterSides(L, c).length);
+    for (const c of rng.shuffle([...east]).sort((a, b) => Math.abs(metres(a) - 760) - Math.abs(metres(b) - 760))) {
+      const [nx, nz] = waterSides(L, c)[0]; // points away from the water, into the promenade
+      const [cx, cz] = L.center(c);
+      const rot = Math.atan2(nx, nz),
+        ax = nz,
+        az = -nx;
+      const hx = cx + nx * 2.2,
+        hz = cz + nz * 2.2;
+      if (!navigationClear(L, hx, hz, SITE_SIZE.hut.w, SITE_SIZE.hut.d, rot)) continue;
+      const slots = [
+        [-3.4, 1.0],
+        [3.4, 0.6],
+        [0.2, 3.6],
+      ].map(([a, n]) => ({ x: hx + ax * a + nx * n, z: hz + az * a + nz * n }));
+      if (!slots.every((p) => navigationClear(L, p.x, p.z, SITE_SIZE.container.w, SITE_SIZE.container.d, rot))) continue;
+      // Somewhere to stand beside each container while searching.
+      if (!slots.every((p) => navigationClear(L, p.x + nx * 1.1, p.z + nz * 1.1, 0.6, 0.6) || navigationClear(L, p.x - ax * 1.2, p.z - az * 1.2, 0.6, 0.6)))
+        continue;
+      const kinds = rng.shuffle(['ledger', 'lantern', 'cash']);
+      const shapes = ['crate', 'boat', 'cabinet'];
+      ferry = {
+        cell: c,
+        x: hx,
+        z: hz,
+        nx,
+        nz,
+        rot,
+        containers: slots.map((p, i) => ({ id: i, ...p, rot, shape: shapes[i], holds: kinds[i] })),
+      };
+      break;
+    }
   }
   if (!ferry) throw new Error('No east-bank water edge for the ferry landing');
   sites.ferry = ferry;

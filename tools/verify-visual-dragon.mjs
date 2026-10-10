@@ -13,10 +13,11 @@ try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error' && /shader|WebGLProgram|mergeGeometries/.test(m.text())) errors.push(m.text()); });
     await page.addInitScript(q => localStorage.setItem('cnd.settings', JSON.stringify({ quality: q, vol: 0, ambVol: 0 })), quality);
     await page.route('**/src/main.js*', async route => {
       const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replaceAll('randomSeed()', '48271').replace('elapsed += dt;', 'elapsed = 4;') });
+      await route.fulfill({ response, body: (await response.text()).replaceAll('randomSeed()', '48271').replace(/elapsed \+= (?:dt|raw);/, 'elapsed = 4;') });
     });
     await page.goto(process.env.DANANG_URL || 'http://127.0.0.1:5179');
     await page.waitForSelector('#title.show', { timeout: 90000 });
@@ -37,14 +38,14 @@ try {
       return { materials, frame: { start: g.level.frame.start, end: g.level.frame.end } };
     });
     const captures = [];
-    for (const view of ['side', 'deck']) for (const flashlight of [false, true]) {
+    for (const view of ['side', 'deck', 'under']) for (const flashlight of [false, true]) {
       const result = await page.evaluate(({ view, flashlight }) => {
         const g = __cnd.game, w = g.world, L = g.level, f = L.frame, mid = (f.start + f.end) / 2;
-        const p = f.world(view === 'side' ? mid : mid - 65, view === 'side' ? -360 : -11);
+        const p = f.world(view === 'side' ? mid : mid - 65, view === 'side' ? -360 : view === 'under' ? -25 : -11);
         const target = f.world(view === 'side' ? mid : mid + 120);
         const y = L.heightAt(p.x, p.z);
-        g.camera.position.set(p.x, view === 'side' ? 17 : y + 1.7, p.z);
-        g.camera.lookAt(target.x, view === 'side' ? 17 : y + 7, target.z);
+        g.camera.position.set(p.x, view === 'side' ? 17 : view === 'under' ? 1.7 : y + 1.7, p.z);
+        g.camera.lookAt(target.x, view === 'side' ? 17 : view === 'under' ? 5 : y + 7, target.z);
         g.flashlight.intensity = flashlight ? 24 : 0;
         w.nextLightUpdate = -1; w.update(4, g.camera.position); __cnd.renderNow();
         let bridgeEmitters = 0;
@@ -69,13 +70,145 @@ try {
         const p = f.world(mid), cell = L.cellAt(p.x, p.z);
         w.nextLightUpdate = -1; w.update(4, __cnd.game.camera.position);
         const a = [...w.lm.data.slice(cell * 4, cell * 4 + 3)], dragonGold = w.dragon.mat.emissive.toArray();
-        w.nextLightUpdate = -1; w.update(8, __cnd.game.camera.position);
+        w.nextLightUpdate = -1; w.update(30, __cnd.game.camera.position);
         const b = [...w.lm.data.slice(cell * 4, cell * 4 + 3)], dragonBlue = w.dragon.mat.emissive.toArray();
         return { gold: a, blue: b, dragonGold, dragonBlue };
       });
       assert.deepEqual(bridgeCheck.gold, [0, 0, 0]); assert.deepEqual(bridgeCheck.blue, [0, 0, 0]);
       assert.notDeepEqual(bridgeCheck.dragonGold, bridgeCheck.dragonBlue, 'Dragon LED color still cycles');
       setup.colorCheck = bridgeCheck;
+      const leds = await page.evaluate(async () => {
+        const { LED_PALETTE } = await import('/src/dragon.js');
+        const d = __cnd.game.world.dragon, paint = d.mat.color.getHex();
+        const samples = [0, 11, 13.5, 15, 26, 30, 41, 45].map(time => {
+          d.update(time); return { time, color: d.ledColor.toArray(), paint: d.mat.color.getHex() };
+        });
+        d.setFire(true); d.update(15); const fireColor = d.ledColor.toArray(); d.setFire(false);
+        const clearance = [], sourceUnmodified = [];
+        d.group.traverse(o => {
+          if (!o.isMesh || o.material !== d.mat) return;
+          const a = o.geometry.getAttribute('dragonDeckClearance').array;
+          clearance.push({ mesh: o.name, below: a.filter(v => v <= 0).length, above: a.filter(v => v >= 0.7).length });
+        });
+        d.world.tex.bridgeModel.traverse(o => { if (o.isMesh) sourceUnmodified.push(!o.geometry.hasAttribute('dragonDeckClearance')); });
+        return { palette: LED_PALETTE, samples, fireColor, paint, clearance, sourceUnmodified, strength: d.mat.emissiveIntensity };
+      });
+      assert.equal(leds.palette.length, 3);
+      assert.deepEqual(leds.samples[0].color, leds.palette[0]);
+      assert.deepEqual(leds.samples[1].color, leds.palette[0]);
+      assert.notDeepEqual(leds.samples[2].color, leds.palette[0]);
+      assert.deepEqual(leds.samples[3].color, leds.palette[1]);
+      assert.deepEqual(leds.samples[4].color, leds.palette[1]);
+      assert.deepEqual(leds.samples[5].color, leds.palette[2]);
+      assert.deepEqual(leds.samples[6].color, leds.palette[2]);
+      assert.deepEqual(leds.samples[7].color, leds.palette[0]);
+      assert(leds.samples.every(s => s.paint === leds.paint));
+      assert.deepEqual(leds.fireColor, leds.palette[1], 'Fire does not introduce a red LED mode');
+      assert(leds.clearance.some(c => c.below > 0) && leds.clearance.some(c => c.above > 0));
+      assert(leds.sourceUnmodified.every(Boolean), 'Replay keeps the source model unchanged');
+      assert(leds.strength < 0.2, 'LED emission stays subtle');
+      setup.leds = leds;
+      for (const time of [15, 30]) {
+        await page.evaluate(time => {
+          const g = __cnd.game, f = g.level.frame, p = f.world(30, -360), target = f.world(30);
+          g.camera.position.set(p.x, 17, p.z); g.camera.lookAt(target.x, 17, target.z);
+          g.flashlight.intensity = 0; g.world.update(time, g.camera.position); __cnd.renderNow();
+        }, time);
+        await page.screenshot({ path: `${out}/${quality}-side-${time === 15 ? 'green' : 'blue'}.png` });
+      }
+      setup.head = await page.evaluate(async () => {
+        const THREE = await import('/node_modules/.vite/deps/three.js');
+        const d = __cnd.game.world.dragon, f = d.world.level.frame;
+        const mouth = f.local(d.mouth.x, d.mouth.z);
+        const bounds = new THREE.Box3(), vertex = new THREE.Vector3();
+        d.head.group.updateMatrixWorld(true);
+        d.head.group.traverse(o => {
+          if (!o.isMesh) return;
+          const p=o.geometry.attributes.position;
+          for(let i=0;i<p.count;i++) {
+            vertex.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);
+            const local=f.local(vertex.x,vertex.z);
+            bounds.expandByPoint(new THREE.Vector3(local.s,vertex.y,local.d));
+          }
+        });
+        let removed = 0;
+        d.group.traverse(o => { removed += o.geometry?.userData.replacedHeadTriangles || 0; });
+        const ledColors = [0, 15, 30].map(t => { d.update(t); return d.head.ledMaterial.emissive.toArray(); });
+        const painted = d.head.group.children.filter(o => o.name.endsWith('thép vàng')).map(o => o.material.color.getHex());
+        const masked = d.head.group.children.filter(o => o.material.emissiveIntensity > 0).map(o => {
+          const a = o.geometry.getAttribute('dragonDeckClearance');
+          return { mesh: o.name, count: a?.count, vertices: o.geometry.attributes.position.count };
+        });
+        d.setFire(true); d.lastT = 0;
+        for (let i = 1; i <= 60; i++) d.update(i / 60);
+        const particles = d.particles.filter(p => p.s.visible).map(p => ({
+          forward: f.local(p.s.position.x, p.s.position.z).s - mouth.s,
+          rise: p.s.position.y - d.mouth.y,
+        }));
+        d.setFire(false);
+        return { removed, meshes: d.head.group.children.length, mouth: d.mouth.toArray(), along: mouth.s, ledColors, painted, masked, particles,
+          bounds:[bounds.min.toArray(),bounds.max.toArray()], originalBounds:[d.head.originalBounds.min.toArray(),d.head.originalBounds.max.toArray()] };
+      });
+      assert(setup.head.removed > 0, 'Original CAD head triangles are replaced');
+      assert.equal(setup.head.meshes, 5, 'Head details merge into five material draws');
+      for (let end=0;end<2;end++) for(let axis=0;axis<3;axis++) assert(Math.abs(setup.head.bounds[end][axis]-setup.head.originalBounds[end][axis])<0.01, 'Head preserves the source length, width, height and absolute placement within 1 cm');
+      const [min,max]=setup.head.originalBounds;
+      assert(setup.head.along > min[0]+(max[0]-min[0])*0.9 && setup.head.along < max[0], 'Fire starts inside the front of the modeled mouth');
+      assert.deepEqual(setup.head.ledColors, leds.palette);
+      assert.equal(setup.head.masked.length, 4);
+      assert(setup.head.masked.every(m => m.count === m.vertices), 'Every emissive head surface is masked below the roadway');
+      assert(setup.head.particles.length > 0 && setup.head.particles.every(p => p.forward >= 0 && p.rise >= 0), 'Fire exits forward from the mouth');
+      setup.head.views = [];
+      for (const [view, s, offset, y, targetY] of [['profile',282,-37,17,17], ['oblique',309,-24,19,16], ['front',323,0.2,17,16], ['road',308,-10,9,17], ['fire',309,-24,19,16]]) {
+        const camera = await page.evaluate(({view,s,offset,y,targetY}) => {
+          const g = __cnd.game, d = g.world.dragon, f = g.level.frame, p = f.world(s,offset), target = f.world(281);
+          g.camera.position.set(p.x,y,p.z); g.camera.lookAt(target.x,targetY,target.z);
+          g.flashlight.intensity=0;
+          for (const p of d.particles) { p.life=0; p.s.visible=false; }
+          d.setFire(view === 'fire'); d.lastT=0;
+          for(let i=1;i<=60;i++) d.update(i/60);
+          g.world.update(1,g.camera.position); __cnd.renderNow();
+          return g.camera.position.toArray();
+        }, {view,s,offset,y,targetY});
+        const path = `${out}/${quality}-head-${view}.png`;
+        await page.screenshot({path});
+        setup.head.views.push({view,camera,path});
+      }
+      await page.evaluate(() => __cnd.game.world.dragon.setFire(false));
+      setup.flags = [];
+      for (const [view, x, z, y] of [['west-bank', 570, 20, 1.7], ['east-bank', 1120, 20, 1.7], ['bridge', 790, 595, null], ['north', 700, -1100, 1.7], ['reference', 900, -260, 110]]) {
+        const flags = await page.evaluate(({x, z, y}) => {
+          const g = __cnd.game;
+          g.camera.position.set(x, y ?? g.level.heightAt(x, z) + 1.7, z); g.camera.lookAt(490, 95, -635);
+          g.world.update(4, g.camera.position); __cnd.renderNow();
+          const meshes = [];
+          g.world.group.traverse(o => {
+            if (!o.isMesh || !o.name.startsWith('M Landmark')) return;
+            const item={ name:o.name,basic:!!o.material.isMeshBasicMaterial,depthTest:o.material.depthTest,visible:o.parent.visible,vertices:o.geometry.attributes.position.count,normalZ:o.geometry.attributes.normal.getZ(0) };
+            if(o.name.endsWith('flagFront')) {
+              const p=o.geometry.attributes.position, uv=o.geometry.attributes.uv;
+              item.starWorldCenterY=p.getY(0)+(0.5-uv.getY(0))*(p.getY(2)-p.getY(0))/(uv.getY(2)-uv.getY(0));
+              const canvas=o.material.map.image, data=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+              let count=0,totalY=0;
+              for(let i=0;i<data.length;i+=4) if(data[i]>120&&data[i+1]>80&&data[i+1]/data[i]>.6&&data[i+2]<130) {count++;totalY+=Math.floor(i/4/canvas.width);}
+              item.starTextureCentroidY=totalY/count/canvas.height;
+            }
+            meshes.push(item);
+          });
+          return meshes;
+        }, { x, z, y });
+        assert.equal(flags.length, 4);
+        const front = flags.filter(m => m.name.endsWith('flagFront'));
+        assert.equal(front.length, 1, 'Only one facade carries a star');
+        assert.equal(front[0].vertices, 8, 'The front is two OSM edges with a single shared star projection');
+        assert(front[0].normalZ > 0.8, 'The broad front faces Han Bridge');
+        assert(Math.abs(front[0].starWorldCenterY-75)<0.01, 'Star is centered halfway up the 150 m building');
+        assert(Math.abs(front[0].starTextureCentroidY-0.5)<0.003, 'Star artwork is centered in its texture');
+        assert(flags.every(m => m.depthTest && m.visible && m.vertices > 0));
+        assert(flags.filter(m => !m.name.endsWith('flagRoof')).every(m => m.basic));
+        await page.screenshot({path: `${out}/${quality}-flag-${view}.png`});
+        setup.flags.push({view, meshes: flags});
+      }
     }
     assert.deepEqual(errors, []);
     report.qualities[quality] = { ...setup, captures, errors };

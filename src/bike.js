@@ -46,8 +46,8 @@ export function stepBike(L, b, ctl, dt) {
   }
   // Slope along the frame from the deck/ramp height field.
   const [fx, fz] = forward(b.yaw);
-  const hf = L.heightAt(b.x + fx * BIKE.half, b.z + fz * BIKE.half),
-    hr = L.heightAt(b.x - fx * BIKE.half, b.z - fz * BIKE.half);
+  const hf = L.surfaceAt(b.x + fx * BIKE.half, b.z + fz * BIKE.half, b.y),
+    hr = L.surfaceAt(b.x - fx * BIKE.half, b.z - fz * BIKE.half, b.y);
   let slope = (hf - hr) / (BIKE.half * 2);
   // heightAt() is discontinuous along the sides of the Dragon Bridge ramps (a
   // walker snaps up there too). Treat such steps like the walker does instead of
@@ -86,12 +86,13 @@ export function stepBike(L, b, ctl, dt) {
   let crashed = false,
     bumped = false;
   if (Math.abs(want) > 1e-4) {
-    const along = ((cx - ox) * nx + (cz - oz) * nz) / want;
-    if (along < 0.55) {
-      // Blocked: lose speed in proportion; a hard hit stops the bike dead.
-      if (Math.abs(v) > BIKE.crash) crashed = true;
-      else if (Math.abs(v) > 1.5) bumped = true;
-      v *= crashed ? 0 : Math.max(0, along);
+    const along = Math.max(0, ((cx - ox) * nx + (cz - oz) * nz) / want);
+    if (along < 0.9) {
+      // Grazing a kerb post or wall scrubs a little speed and slides along it;
+      // only riding nearly straight into something fast is a crash.
+      if (along < 0.25 && Math.abs(v) > BIKE.crash) crashed = true;
+      else if (along < 0.6 && Math.abs(v) > 1.5) bumped = true;
+      v *= crashed ? 0 : 0.4 + 0.6 * along;
     }
   }
   b.x = cx;
@@ -117,7 +118,8 @@ export function dismountSpot(L, b) {
   for (const [dx, dz] of tries) {
     const p = { x: b.x + dx, z: b.z + dz };
     if (!L.isOpen(L.cellAt(p.x, p.z))) continue;
-    if (Math.abs(L.heightAt(p.x, p.z) - L.heightAt(b.x, b.z)) > 0.5) continue;
+    const by = b.y ?? L.heightAt(b.x, b.z);
+    if (Math.abs(L.surfaceAt(p.x, p.z, by) - by) > 0.5) continue;
     const q = { ...p };
     L.collide(q, PLAYER.radius);
     if (Math.hypot(q.x - p.x, q.z - p.z) < 0.05 && L.los(b.x, b.z, p.x, p.z)) return p;

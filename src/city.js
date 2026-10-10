@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { CITY, DRAGON_AXIS, bounds, roadDistance, inside } from './geography.js';
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
-import { skylineTexture } from './textures.js';
+import { skylineTexture, landmarkFlagTexture } from './textures.js';
 import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
 import { APEC } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
@@ -100,10 +100,11 @@ export function buildCityGround(w) {
   w.add(
     new THREE.Mesh(
       sidewalk.build(),
-      w.mat({ map: t.paving_color, normalMap: t.paving_normal, color: 0xaaa39a, roughness: 0.95 }),
+      w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 }),
     ),
   );
-  w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, color: 0x72767c, roughness: 0.9 })));
+  // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
+  w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 })));
   w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9 })));
   w.add(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })));
   // Ramps follow the same profile as collision/players, and meet the street.
@@ -150,6 +151,29 @@ export function buildCityGround(w) {
     for (let z = 8; z < L.size.z - 8; z += 4) {
       if (landAt(x, z + 2)) fence.box(x, 0, z, x + 1, 1.3, Math.min(z + 4, L.size.z - 8), 'xXY');
     }
+  // The ground under the raised east end of the Dragon Bridge is fenced off,
+  // matching the solid sides in level.js (no walking under, then up, the deck).
+  for (let s = f.start - f.rampWest; s < f.end + f.rampEast; s += 2)
+    for (const side of [-1, 1]) {
+      const d = side * (f.halfW + 0.3),
+        a = f.world(s, d),
+        b = f.world(s + 2, d);
+      const ha = f.heightAt(f.world(s).x, f.world(s).z),
+        hb = f.heightAt(f.world(s + 2).x, f.world(s + 2).z);
+      if (Math.max(ha, hb) < 0.45 || (!landAt(a.x, a.z) && !landAt(b.x, b.z))) continue;
+      // Low on the ramp it is the embankment's side; higher up a 1.4 m fence.
+      const ya = Math.min(1.4, ha),
+        yb = Math.min(1.4, hb);
+      const n = [-(b.z - a.z) / 2, 0, (b.x - a.x) / 2];
+      const uv = [
+        [0, 0],
+        [0.5, 0],
+        [0.5, yb / 4],
+        [0, ya / 4],
+      ];
+      fence.quad([a.x, 0, a.z], [b.x, 0, b.z], [b.x, yb, b.z], [a.x, ya, a.z], n, uv);
+      fence.quad([b.x, 0, b.z], [a.x, 0, a.z], [a.x, ya, a.z], [b.x, yb, b.z], [-n[0], 0, -n[2]], uv);
+    }
   w.add(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })));
   buildStreetNames(w);
   buildStreetDetails(w);
@@ -168,13 +192,23 @@ export function buildCityBuildings(w) {
     roughness: 0.87,
     side: THREE.DoubleSide,
   });
-  const winMat = w.mat({ map: t.window, roughness: 0.28, metalness: 0.25, side: THREE.DoubleSide });
-  const litMat = new THREE.MeshBasicMaterial({ map: skyline, color: 0xa7b5ca, side: THREE.DoubleSide });
-  const shutterMat = w.mat({ map: t.shutter, roughness: 0.65, side: THREE.DoubleSide });
-  const signMat = w.mat({ map: t.sign, roughness: 0.7, side: THREE.DoubleSide });
+  // Windows, shutters, signs and trim sit 2–4 cm off the wall: far away that is
+  // below depth precision and they flickered through the plaster (z-fighting).
+  // A depth bias keeps every façade layer in front of its wall at any distance.
+  const decal = (m, k = 1) => Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1 * k, polygonOffsetUnits: -2 * k });
+  const winMat = decal(w.mat({ map: t.window, roughness: 0.28, metalness: 0.25, side: THREE.DoubleSide }));
+  const litMat = decal(new THREE.MeshBasicMaterial({ map: skyline, color: 0xa7b5ca, side: THREE.DoubleSide }));
+  // M Landmark / Courtyard at 58 Bạch Đằng, beside the west end of Han Bridge.
+  // Self-lit facade colours keep the flag readable regardless of light direction.
+  const flagRedMat = decal(new THREE.MeshBasicMaterial({ map: landmarkFlagTexture(false), color: 0xd8d8d8, side: THREE.DoubleSide }), 3);
+  const flagFrontMat = decal(new THREE.MeshBasicMaterial({ map: landmarkFlagTexture(), color: 0xd8d8d8, side: THREE.DoubleSide }), 3);
+  const flagCrownMat = new THREE.MeshBasicMaterial({ color: 0xdde8f3, side: THREE.DoubleSide });
+  const flagRoofMat = w.mat({ color: 0x343b43, roughness: 0.8 });
+  const shutterMat = decal(w.mat({ map: t.shutter, roughness: 0.65, side: THREE.DoubleSide }));
+  const signMat = decal(w.mat({ map: t.sign, roughness: 0.7, side: THREE.DoubleSide }), 2);
   const roofMat = w.mat({ color: 0x555852, roughness: 1, side: THREE.DoubleSide });
-  const metalMat = w.mat({ color: 0x7f8584, metalness: 0.65, roughness: 0.5, side: THREE.DoubleSide });
-  const awningMat = w.mat({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide });
+  const metalMat = decal(w.mat({ color: 0x7f8584, metalness: 0.65, roughness: 0.5, side: THREE.DoubleSide }), 2);
+  const awningMat = decal(w.mat({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), 2);
   const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
   w.cityChunks = [];
   w.facadeDetailCounts = { decorated: 0, grilles: 0, roofUtilities: 0 };
@@ -183,6 +217,22 @@ export function buildCityBuildings(w) {
     for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
     return h >>> 0;
   };
+  // Party walls: an edge two outlines share is inside the block, and drawing
+  // it twice in different colours flickered. Skip both copies.
+  const edgeKey = (a, b) => {
+    const ka = `${Math.round(a[0] * 10)},${Math.round(a[1] * 10)}`,
+      kb = `${Math.round(b[0] * 10)},${Math.round(b[1] * 10)}`;
+    return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+  };
+  const edgeUse = new Map();
+  for (const building of CITY.buildings) {
+    if (building.id === APEC.id) continue;
+    const p = building.points.slice(0, -1);
+    for (let i = 0; i < p.length; i++) {
+      const k = edgeKey(p[i], p[(i + 1) % p.length]);
+      edgeUse.set(k, (edgeUse.get(k) || 0) + 1);
+    }
+  }
   for (const building of CITY.buildings) {
     if (building.id === APEC.id) continue;
     const p = building.points.slice(0, -1);
@@ -201,6 +251,10 @@ export function buildCityBuildings(w) {
           walls: new GeoBuilder(true),
           windows: new GeoBuilder(),
           lit: new GeoBuilder(),
+          flagRed: new GeoBuilder(),
+          flagFront: new GeoBuilder(),
+          flagCrown: new GeoBuilder(),
+          flagRoof: new GeoBuilder(),
           shutters: new GeoBuilder(),
           signs: new GeoBuilder(),
           metal: new GeoBuilder(),
@@ -209,6 +263,8 @@ export function buildCityBuildings(w) {
           fineMetal: new GeoBuilder(),
         }),
       );
+    const bLandmarkWidth = b.x1 - b.x0, bLandmarkDepth = b.z1 - b.z0;
+    if (building.id === 'way/754677605') chunk.flagRoof.box(cx - 17, 150, cz - 6, cx + 17, 154, cz + 6);
     const frontage = FRONTAGES.get(building.id);
     const seed = hash(building.id),
       rng = mulberry32(seed);
@@ -222,7 +278,7 @@ export function buildCityBuildings(w) {
       const a = p[i],
         b = p[(i + 1) % p.length],
         len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (len < 0.2) continue;
+      if (len < 0.2 || edgeUse.get(edgeKey(a, b)) > 1) continue;
       const dx = (b[0] - a[0]) / len,
         dz = (b[1] - a[1]) / len,
         n = [-dz, 0, dx];
@@ -232,20 +288,62 @@ export function buildCityBuildings(w) {
         n[0] *= -1;
         n[2] *= -1;
       }
+      // Street-level grime/contact shadow: the bottom 1.4 m darkens toward the
+      // pavement, which grounds the boxes. Nearby low-rises get a roof parapet
+      // and a concrete ledge at each floor line, so façades read with depth.
+      const detailed = near && h <= 45;
+      const top = detailed ? h + 0.8 : h,
+        base = Math.min(1.4, h),
+        foot = col.clone().multiplyScalar(0.5);
+      chunk.walls.quad([a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
+        [0, 0],
+        [len / 3, 0],
+        [len / 3, base / 3],
+        [0, base / 3],
+      ], [foot, foot, col, col]);
       chunk.walls.quad(
-        [a[0], 0, a[1]],
-        [b[0], 0, b[1]],
-        [b[0], h, b[1]],
-        [a[0], h, a[1]],
+        [a[0], base, a[1]],
+        [b[0], base, b[1]],
+        [b[0], top, b[1]],
+        [a[0], top, a[1]],
         n,
         [
-          [0, 0],
-          [len / 3, 0],
-          [len / 3, h / 3],
-          [0, h / 3],
+          [0, base / 3],
+          [len / 3, base / 3],
+          [len / 3, top / 3],
+          [0, top / 3],
         ],
         col,
       );
+      if (detailed) {
+        const inner = col.clone().multiplyScalar(0.72),
+          ix = -n[0] * 0.2,
+          iz = -n[2] * 0.2;
+        chunk.walls.quad([b[0] + ix, h, b[1] + iz], [a[0] + ix, h, a[1] + iz], [a[0] + ix, top, a[1] + iz], [b[0] + ix, top, b[1] + iz], [-n[0], 0, -n[2]], [
+          [0, 0],
+          [len / 3, 0],
+          [len / 3, 0.27],
+          [0, 0.27],
+        ], inner);
+        chunk.walls.quad([a[0], top, a[1]], [b[0], top, b[1]], [b[0] + ix, top, b[1] + iz], [a[0] + ix, top, a[1] + iz], [0, 1, 0], [
+          [0, 0],
+          [len / 3, 0],
+          [len / 3, 0.07],
+          [0, 0.07],
+        ], col);
+        const ledge = col.clone().multiplyScalar(0.86),
+          under = col.clone().multiplyScalar(0.55),
+          o = 0.12;
+        for (let floor = 1; floor < floors; floor++) {
+          // The shop sign hangs across the first floor line of a named frontage.
+          if (floor === 1 && i === frontage.edge && frontage.name) continue;
+          const y = floor * 3.3;
+          const at = (u, yy, out) => [a[0] + dx * u + n[0] * out, yy, a[1] + dz * u + n[2] * out];
+          chunk.awnings.quad(at(0, y - 0.07, o), at(len, y - 0.07, o), at(len, y + 0.09, o), at(0, y + 0.09, o), n, [[0, 0], [1, 0], [1, 1], [0, 1]], ledge);
+          chunk.awnings.quad(at(0, y + 0.09, o), at(len, y + 0.09, o), at(len, y + 0.09, 0), at(0, y + 0.09, 0), [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], ledge);
+          chunk.awnings.quad(at(0, y - 0.07, 0), at(len, y - 0.07, 0), at(len, y - 0.07, o), at(0, y - 0.07, o), [0, -1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], under);
+        }
+      }
       const quad = (g, u0, u1, y0, y1, uv, out = 0.025) =>
         g.quad(
           [a[0] + dx * u0 + n[0] * out, y0, a[1] + dz * u0 + n[2] * out],
@@ -255,7 +353,16 @@ export function buildCityBuildings(w) {
           n,
           uv,
         );
-      if (h > 45 || !near) {
+      if (building.id === 'way/754677605') {
+        // The broad south-facing front overlooks Han Bridge. OSM divides it
+        // into two edges: shared UV projection keeps one star across both.
+        const centerAlong = (cx - a[0]) * dx + (cz - a[1]) * dz;
+        const faceWidth = Math.abs(dx) > 0.8 ? bLandmarkWidth : bLandmarkDepth;
+        const uv = (u, y) => [0.5 + (u - centerAlong) / faceWidth, 0.5 + (y - h / 2) / (h - 14)];
+        const field = n[2] > 0.8 && len > 30 ? chunk.flagFront : chunk.flagRed;
+        quad(field, 0, len, 10, h - 4, [uv(0, 10), uv(len, 10), uv(len, h - 4), uv(0, h - 4)], 0.08);
+        quad(chunk.flagCrown, 0, len, h - 4, h - 2.7, [[0, 0], [1, 0], [1, 1], [0, 1]], 0.09);
+      } else if (h > 45 || !near) {
         // One tiled window surface per wall, not thousands of separate windows.
         quad(chunk.lit, 0.6, len - 0.6, 3.4, h - 0.4, [
           [0, 0],
@@ -482,6 +589,10 @@ export function buildCityBuildings(w) {
       ['walls', wallMat, false],
       ['roof', roofMat, false],
       ['lit', litMat, false],
+      ['flagRed', flagRedMat, false],
+      ['flagFront', flagFrontMat, false],
+      ['flagCrown', flagCrownMat, false],
+      ['flagRoof', flagRoofMat, false],
       ['windows', winMat, true],
       ['shutters', shutterMat, true],
       ['signs', signMat, true],
@@ -490,7 +601,9 @@ export function buildCityBuildings(w) {
       ['fineMetal', metalMat, true],
     ]) {
       if (c[key].empty) continue;
-      (key === 'fineMetal' ? fine : isDetail ? detail : group).add(new THREE.Mesh(c[key].build(), mat));
+      const mesh = new THREE.Mesh(c[key].build(), mat);
+      if (key.startsWith('flag')) mesh.name = `M Landmark ${key}`;
+      (key === 'fineMetal' ? fine : isDetail ? detail : group).add(mesh);
     }
     w.add(group);
     w.cityChunks.push({ group, detail, fine, cx: c.cx, cz: c.cz });

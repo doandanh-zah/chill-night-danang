@@ -2,11 +2,12 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // Worn VHS look: grain, vignette, chromatic fringe, rolling band, tracking glitches.
 // `fear` and `hit` are driven by the game (monster proximity, jumpscares).
+// It also does the tone mapping and sRGB output that OutputPass used to do, which
+// saves one full-screen pass per frame (noticeable heat on phones).
 const VHSShader = {
   uniforms: {
     tDiffuse: { value: null },
@@ -14,11 +15,12 @@ const VHSShader = {
     fear: { value: 0 },
     hit: { value: 0 },
     dead: { value: 0 },
+    clean: { value: 0 },
     res: { value: new THREE.Vector2(1, 1) },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float time, fear, hit, dead; uniform vec2 res; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float time, fear, hit, dead, clean; uniform vec2 res; varying vec2 vUv;
     float rnd(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233))) * 43758.5453); }
     void main(){
       vec2 uv = vUv;
@@ -32,9 +34,14 @@ const VHSShader = {
       col.r = texture2D(tDiffuse, uv + vec2(ab, 0.0)).r;
       col.g = texture2D(tDiffuse, uv).g;
       col.b = texture2D(tDiffuse, uv - vec2(ab, 0.0)).b;
+      #ifdef TONE_MAPPING
+        col = toneMapping(col);
+      #endif
+      col = sRGBTransferOETF(vec4(clamp(col, 0.0, 1.0), 1.0)).rgb;
       float n = rnd(uv * res + fract(time * 7.13));
-      col += (n - 0.5) * (0.035 + fear * 0.04 + hit * 0.14);
-      col *= 0.96 + 0.04 * sin(uv.y * res.y * 1.4);
+      // High quality keeps the tape look but with finer grain and scanlines.
+      col += (n - 0.5) * (0.035 * (1.0 - clean * 0.45) + fear * 0.04 + hit * 0.14);
+      col *= 1.0 - 0.04 * (1.0 - clean * 0.6) + 0.04 * (1.0 - clean * 0.6) * sin(uv.y * res.y * 1.4);
       col *= mix(1.0, 0.82, 1.0 - band);
       float v = (1.0 - smoothstep(0.2, 0.85, length(cc) * (1.0 + fear * 0.35)));
       col *= mix(0.52, 1.0, v);
@@ -48,16 +55,20 @@ const VHSShader = {
 export class PostFX {
   constructor(renderer, scene, camera, quality) {
     this.renderer = renderer;
-    this.composer = new EffectComposer(renderer);
+    // High: 4× MSAA on the scene target (WebGL2) instead of a 2× pixel ratio;
+    // smoother edges for far fewer shaded pixels.
+    const samples = quality === 'high' ? Math.min(4, renderer.capabilities.maxSamples || 0) : 0;
+    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples });
+    this.composer = new EffectComposer(renderer, target);
     this.composer.addPass(new RenderPass(scene, camera));
     if (quality === 'high') {
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.23, 0.45, 0.92);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 0.86);
       this.composer.addPass(this.bloom);
     }
-    this.composer.addPass(new OutputPass());
     this.vhs = new ShaderPass(VHSShader);
     this.composer.addPass(this.vhs);
     this.u = this.vhs.uniforms;
+    this.u.clean.value = quality === 'high' ? 1 : 0;
   }
 
   dispose() {

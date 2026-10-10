@@ -39,7 +39,11 @@ export function createLightmapUniforms(level) {
     uniforms: {
       uLightMap: { value: tex },
       uLMWorld: { value: new THREE.Vector2(level.size.x, level.size.z) },
+      uLMSize: { value: new THREE.Vector2(level.W, level.H) },
       uLMStrength: { value: 1.2 },
+      // 1: B-spline filtered (4 taps) so 4 m light cells read as soft pools
+      // instead of diamond-shaped bilinear blocks; 0 on low quality.
+      uLMSmooth: { value: 1 },
     },
   };
 }
@@ -59,17 +63,37 @@ export function patchLightmap(mat, uniforms) {
         vLMPos = (modelMatrix * lmw).xyz;`,
       );
     shader.fragmentShader =
-      'uniform sampler2D uLightMap; uniform vec2 uLMWorld; uniform float uLMStrength; varying vec3 vLMPos;\n' +
+      `uniform sampler2D uLightMap; uniform vec2 uLMWorld; uniform vec2 uLMSize; uniform float uLMStrength; uniform float uLMSmooth; varying vec3 vLMPos;
+      vec4 lmCubic(float v) {
+        vec4 n = vec4(1.0, 2.0, 3.0, 4.0) - v;
+        vec4 c = n * n * n;
+        float x = c.x, y = c.y - 4.0 * c.x, z = c.z - 4.0 * c.y + 6.0 * c.x;
+        return vec4(x, y, z, 6.0 - x - y - z) * (1.0 / 6.0);
+      }
+      vec4 lmSample(vec2 uv) {
+        if (uLMSmooth < 0.5) return texture2D(uLightMap, uv);
+        vec2 tc = uv * uLMSize - 0.5;
+        vec2 f = fract(tc);
+        tc -= f;
+        vec4 xc = lmCubic(f.x), yc = lmCubic(f.y);
+        vec4 c = tc.xxyy + vec2(-0.5, 1.5).xyxy;
+        vec4 w = vec4(xc.xz + xc.yw, yc.xz + yc.yw);
+        vec4 o = (c + vec4(xc.yw, yc.yw) / w) / uLMSize.xxyy;
+        vec4 s0 = texture2D(uLightMap, o.xz), s1 = texture2D(uLightMap, o.yz), s2 = texture2D(uLightMap, o.xw), s3 = texture2D(uLightMap, o.yw);
+        float sx = w.x / (w.x + w.y), sy = w.z / (w.z + w.w);
+        return mix(mix(s3, s2, sx), mix(s1, s0, sx), sy);
+      }
+` +
       shader.fragmentShader.replace(
         '#include <lights_fragment_end>',
         `#include <lights_fragment_end>
-        vec4 lm = texture2D(uLightMap, vLMPos.xz / uLMWorld);
+        vec4 lm = lmSample(vLMPos.xz / uLMWorld);
         vec3 lmc = lm.rgb;
         float lmh = clamp(1.1 - max(0.0, vLMPos.y - lm.a * 64.0 - 4.0) / 6.0, 0.08, 1.1);
         reflectedLight.indirectDiffuse += diffuseColor.rgb * lmc * lmc * lmh * uLMStrength;`,
       );
   };
-  mat.customProgramCacheKey = () => 'lightmap-height-v2';
+  mat.customProgramCacheKey = () => 'lightmap-height-v3';
   return mat;
 }
 
@@ -87,7 +111,12 @@ export class GeoBuilder {
     for (const p of [bl, br, tr, tl]) this.pos.push(p[0], p[1], p[2]);
     for (let k = 0; k < 4; k++) this.nor.push(n[0], n[1], n[2]);
     for (const t of uvs) this.uv.push(t[0], t[1]);
-    if (this.col) for (let k = 0; k < 4; k++) this.col.push(color.r, color.g, color.b);
+    // color: one THREE.Color, or four (bl, br, tr, tl) for a gradient.
+    if (this.col)
+      for (let k = 0; k < 4; k++) {
+        const c = Array.isArray(color) ? color[k] : color;
+        this.col.push(c.r, c.g, c.b);
+      }
     this.idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }
   // Axis-aligned box; faces: any of 'xXzZyY' (lower = negative side). s = metres per UV unit.
@@ -246,7 +275,7 @@ const M = (x, y, z, ry = 0, rx = 0, rz = 0, s = 1) =>
 // ---------- textures ----------
 export async function loadTextures(renderer, onProgress) {
   const loader = new THREE.TextureLoader();
-  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const aniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
   const names = ['road', 'paving', 'plaster', 'concrete', 'steel'];
   const maps = ['color', 'normal', 'rough'];
   const out = {};
@@ -287,6 +316,7 @@ export class World {
     this.tex = tex;
     this.quality = quality;
     this.lm = createLightmapUniforms(level);
+    this.lm.uniforms.uLMSmooth.value = quality === 'low' ? 0 : 1;
     const N = level.W * level.H;
     this.emit = new Float32Array(N * 3);
     this.lightValue = new Float32Array(N);
@@ -316,12 +346,41 @@ export class World {
   }
 
   mat(params) {
+    if (this.quality === 'low') {
+      // Phones: Lambert skips the per-light GGX specular of every street pixel,
+      // the single largest GPU cost; the lightmap pools look the same.
+      const { roughness, metalness, roughnessMap, metalnessMap, envMapIntensity, ...rest } = params;
+      return patchLightmap(new THREE.MeshLambertMaterial(rest), this.lm.uniforms);
+    }
     return patchLightmap(new THREE.MeshStandardMaterial(params), this.lm.uniforms);
   }
 
   add(obj) {
     this.group.add(obj);
     return obj;
+  }
+
+  // Street furniture instanced per 160 m tile instead of one mesh for the whole
+  // district: tiles behind the camera are frustum-culled and distant ones
+  // skipped (world.update), where one InstancedMesh drew all 1,600 lamps and
+  // 120 scooters every frame. fn(item, index) returns the instance matrix.
+  instTiles(geo, list, mat, fn, far) {
+    const tiles = new Map();
+    list.forEach((p, i) => {
+      const k = `${Math.floor(p.x / 160)},${Math.floor(p.z / 160)}`;
+      if (!tiles.has(k)) tiles.set(k, []);
+      tiles.get(k).push(i);
+    });
+    const out = [];
+    for (const idx of tiles.values()) {
+      const mesh = new THREE.InstancedMesh(geo, mat, idx.length);
+      idx.forEach((i, j) => mesh.setMatrixAt(j, fn(list[i], i)));
+      mesh.computeBoundingSphere();
+      this.add(mesh);
+      (this.propTiles ||= []).push({ mesh, far: this.quality === 'low' ? far * 0.6 : far });
+      out.push({ mesh, idx });
+    }
+    return out;
   }
 
   build() {
@@ -338,9 +397,9 @@ export class World {
     this.sky = buildSky(this.group, this.level, this.tex);
     // Real point lights near the camera add falloff and specular on top of the lightmap.
     this.pool = [];
-    const count = this.quality === 'low' ? 0 : this.quality === 'medium' ? 3 : 5;
+    const count = this.quality === 'low' ? 0 : this.quality === 'medium' ? 3 : 7;
     for (let i = 0; i < count; i++) {
-      const l = new THREE.PointLight(0xffa850, 0, 11, 1.5);
+      const l = new THREE.PointLight(0xffa850, 0, this.quality === 'high' ? 15 : 11, 1.5);
       this.scene.add(l);
       this.pool.push(l);
     }
@@ -444,23 +503,19 @@ export class World {
       (k === STREET ? tall : short).push(p);
     }
     const poleMat = this.mat({ color: 0x3a3c3e, metalness: 0.6, roughness: 0.5 });
-    const inst = (geo, list, mat, fn) => {
-      if (!list.length) return null;
-      const m = new THREE.InstancedMesh(geo, mat, list.length);
-      list.forEach((p, i) => m.setMatrixAt(i, fn(p)));
-      return this.add(m);
-    };
-    inst(mergeParts(tallParts), tall, poleMat, (p) => M(p.x, L.heightAt(p.x, p.z), p.z, p.rot));
-    inst(mergeParts(shortParts), short, poleMat, (p) => M(p.x, L.heightAt(p.x, p.z), p.z));
-    // Lamp heads glow per their cell's light value (updated each frame).
+    const inst = (geo, list, mat, fn, far = 700) => (list.length ? this.instTiles(geo, list, mat, fn, far) : []);
+    inst(mergeParts(tallParts), tall, poleMat, (p) => M(p.x, L.heightAt(p.x, p.z), p.z, p.rot), 500);
+    inst(mergeParts(shortParts), short, poleMat, (p) => M(p.x, L.heightAt(p.x, p.z), p.z), 500);
+    // Lamp heads glow per their cell's light value (updated each frame). They
+    // stay visible further than the posts: distant lights draw the city.
     this.lampHeads = [];
     const headGeo = new THREE.BoxGeometry(0.42, 0.12, 0.26);
-    const globeGeo = new THREE.SphereGeometry(0.22, 12, 8);
+    const globeGeo = new THREE.SphereGeometry(0.22, 10, 6);
     const headMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const th = inst(headGeo, tall, headMat, (p) => M(p.x + Math.sin(p.rot) * 1.5, L.heightAt(p.x, p.z) + 6.35, p.z + Math.cos(p.rot) * 1.5, p.rot));
-    const sh = inst(globeGeo, short, headMat, (p) => M(p.x, L.heightAt(p.x, p.z) + 3.75, p.z));
-    if (th) this.lampHeads.push({ mesh: th, cells: tall.map((p) => L.cellAt(p.x, p.z)) });
-    if (sh) this.lampHeads.push({ mesh: sh, cells: short.map((p) => L.cellAt(p.x, p.z)) });
+    const th = inst(headGeo, tall, headMat, (p) => M(p.x + Math.sin(p.rot) * 1.5, L.heightAt(p.x, p.z) + 6.35, p.z + Math.cos(p.rot) * 1.5, p.rot), 1400);
+    const sh = inst(globeGeo, short, headMat, (p) => M(p.x, L.heightAt(p.x, p.z) + 3.75, p.z), 1400);
+    for (const { mesh, idx } of th) this.lampHeads.push({ mesh, cells: idx.map((i) => L.cellAt(tall[i].x, tall[i].z)) });
+    for (const { mesh, idx } of sh) this.lampHeads.push({ mesh, cells: idx.map((i) => L.cellAt(short[i].x, short[i].z)) });
     for (const h of this.lampHeads) h.cells.forEach((_, i) => h.mesh.setColorAt(i, new THREE.Color(0.1, 0.1, 0.1)));
 
     // Concrete power poles + tangled wires between poles, lamps and facades.
@@ -510,22 +565,12 @@ export class World {
     const by = (t) => L.props.filter((p) => p.type === t);
     const trees = by('tree');
     if (trees.length) {
-      const trunk = new THREE.InstancedMesh(
-        new THREE.CylinderGeometry(0.12, 0.2, 3.2, 7).translate(0, 1.6, 0),
-        this.mat({ color: 0x3b2f24, roughness: 1 }),
-        trees.length,
-      );
-      const leafGeo = new THREE.IcosahedronGeometry(1, 1);
-      const leaves = new THREE.InstancedMesh(leafGeo, this.mat({ color: 0x1f3a1c, roughness: 1, flatShading: true }), trees.length * 3);
-      trees.forEach((p, i) => {
-        trunk.setMatrixAt(i, M(p.x, L.heightAt(p.x, p.z), p.z));
-        for (let k = 0; k < 3; k++) {
-          const a = (k / 3) * Math.PI * 2 + i;
-          leaves.setMatrixAt(i * 3 + k, M(p.x + Math.cos(a) * 0.6, L.heightAt(p.x, p.z) + 3.4 + k * 0.5, p.z + Math.sin(a) * 0.6, a, 0, 0, 1.1 + ((i * 7 + k) % 5) * 0.12));
-        }
-      });
-      this.add(trunk);
-      this.add(leaves);
+      this.instTiles(new THREE.CylinderGeometry(0.12, 0.2, 3.2, 7).translate(0, 1.6, 0), trees, this.mat({ color: 0x3b2f24, roughness: 1 }), (p) => M(p.x, L.heightAt(p.x, p.z), p.z), 600);
+      const clumps = trees.flatMap((p, i) => [0, 1, 2].map((k) => ({ x: p.x, z: p.z, i, k })));
+      this.instTiles(new THREE.IcosahedronGeometry(1, 1), clumps, this.mat({ color: 0x1f3a1c, roughness: 1, flatShading: true }), ({ x, z, i, k }) => {
+        const a = (k / 3) * Math.PI * 2 + i;
+        return M(x + Math.cos(a) * 0.6, L.heightAt(x, z) + 3.4 + k * 0.5, z + Math.sin(a) * 0.6, a, 0, 0, 1.1 + ((i * 7 + k) % 5) * 0.12);
+      }, 600);
     }
     const benches = by('bench');
     if (benches.length) {
@@ -541,15 +586,13 @@ export class World {
     const bikes = by('bike');
     if (bikes.length) {
       const geometries=scooterGeometry();
-      const meshes=Object.entries(geometries).map(([kind,geometry])=>{
-        const colors={body:0xffffff,dark:0x151a20,metal:0x9da7af,lens:0xc4c8b1};
-        const mesh=new THREE.InstancedMesh(geometry,this.mat({color:colors[kind],metalness:kind==='metal'?0.8:0.2,roughness:kind==='dark'?0.85:0.4}),bikes.length);
-        this.add(mesh);return {kind,mesh};
-      });
-      bikes.forEach((p, i) => {
-        const m = M(p.x, L.heightAt(p.x, p.z)+0.13, p.z, p.rot);
-        for(const {kind,mesh} of meshes){mesh.setMatrixAt(i,m);if(kind==='body')mesh.setColorAt(i,BIKE_COLORS[p.color%BIKE_COLORS.length]);}
-      });
+      const colors={body:0xffffff,dark:0x151a20,metal:0x9da7af,lens:0xc4c8b1};
+      for (const [kind, geometry] of Object.entries(geometries)) {
+        const mat = this.mat({color:colors[kind],metalness:kind==='metal'?0.8:0.2,roughness:kind==='dark'?0.85:0.4});
+        // ~800 triangles each: only the scooters near the camera are drawn.
+        const tiles = this.instTiles(geometry, bikes, mat, (p) => M(p.x, L.heightAt(p.x, p.z) + 0.13, p.z, p.rot), 260);
+        if (kind === 'body') for (const { mesh, idx } of tiles) idx.forEach((i, j) => mesh.setColorAt(j, BIKE_COLORS[bikes[i].color % BIKE_COLORS.length]));
+      }
     }
     buildCarp(this);
   }
@@ -685,6 +728,11 @@ export class World {
     this.waterU.uLed.value.copy(led);
     this.waterU.uFire.value = this.dragon.fireLevel;
 
+    if (camPos)
+      for (const t of this.propTiles || []) {
+        const c = t.mesh.boundingSphere.center;
+        t.mesh.visible = Math.hypot(c.x - camPos.x, c.z - camPos.z) < t.far + t.mesh.boundingSphere.radius;
+      }
     for (const chunk of this.cityChunks || []) {
       const distance = camPos ? Math.hypot(chunk.cx - camPos.x, chunk.cz - camPos.z) : 0;
       chunk.group.visible = distance < (this.quality === 'low' ? 1800 : 3300);
@@ -692,7 +740,7 @@ export class World {
       if (chunk.fine) chunk.fine.visible = distance < (this.quality === 'low' ? 210 : 380);
     }
     if (t >= this.nextLightUpdate) {
-      this.nextLightUpdate = t + 1 / 15;
+      this.nextLightUpdate = t + (this.quality === 'low' ? 1 / 10 : 1 / 15);
       // 1. Emitters per cell.
       for (const c of this.lightSources) {
         const k = L.kind[c];
@@ -784,8 +832,9 @@ export class World {
         const cc = L.cellAt(camPos.x, camPos.z);
         const cx0 = cc % L.W;
         const cz0 = (cc / L.W) | 0;
-        for (let dz = -2; dz <= 2; dz++)
-          for (let dx = -2; dx <= 2; dx++) {
+        const R = this.pool.length > 5 ? 3 : 2;
+        for (let dz = -R; dz <= R; dz++)
+          for (let dx = -R; dx <= R; dx++) {
             const x = cx0 + dx;
             const z = cz0 + dz;
             if (x < 0 || z < 0 || x >= L.W || z >= L.H) continue;

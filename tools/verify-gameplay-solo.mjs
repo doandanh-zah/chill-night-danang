@@ -31,8 +31,12 @@ async function open(opts, quality) {
 async function startSolo(page) {
   await page.click('#btn-solo');
   await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 60000 });
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
+    // Headless lock grants are asynchronous: let the release (which opens Pause)
+    // land before clearing the screens, or Pause covers the HUD afterwards.
     document.exitPointerLock?.();
+    for (let i = 0; i < 20 && document.pointerLockElement; i++) await new Promise((r) => setTimeout(r, 50));
+    await new Promise((r) => setTimeout(r, 300));
     document.querySelector('#lock-hint')?.classList.add('hidden');
     document.querySelectorAll('.screen').forEach((s) => s.classList.remove('show'));
   });

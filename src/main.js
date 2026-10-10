@@ -18,7 +18,7 @@ import { MAP_VERSION } from './geography.js';
 const $ = (id) => document.getElementById(id);
 
 // ---------- settings ----------
-const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', name: '' };
+const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', fps: isTouch ? 30 : 60, name: '' };
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem('cnd.settings') || '{}'));
 } catch {}
@@ -37,13 +37,45 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070a12);
 scene.fog = new THREE.FogExp2(0x101624, 0.00054);
 scene.add(new THREE.AmbientLight(0x8b9aba, 0.14));
-const camera = new THREE.PerspectiveCamera(72, 1, 0.08, 18000);
+// Near plane 0.12 (was 0.08): 50% more depth precision for distant façades.
+const camera = new THREE.PerspectiveCamera(72, 1, 0.12, 18000);
 scene.add(camera);
 
 let post = null;
+// Dynamic resolution: the render scale drops when frames miss the budget and
+// creeps back when there is headroom, so weak or throttling (hot) devices keep
+// a steady frame rate instead of stuttering. Base ratios are per quality tier.
+const dyn = { scale: 1, acc: 0, n: 0, slow: 0, fast: 0 };
 function pixelRatio() {
   const dpr = window.devicePixelRatio || 1;
-  return settings.quality === 'low' ? Math.min(dpr, 1.25) * 0.75 : settings.quality === 'medium' ? Math.min(dpr, 1.25) : Math.min(dpr, 2);
+  const base = settings.quality === 'low' ? Math.min(dpr, 1.25) * 0.75 : settings.quality === 'medium' ? Math.min(dpr, 1.25) : Math.min(dpr, 1.5);
+  return Math.max(0.5, base * dyn.scale);
+}
+function adaptResolution(interval) {
+  const budget = 1000 / settings.fps;
+  dyn.acc += interval;
+  if (++dyn.n < 30) return;
+  const avg = dyn.acc / dyn.n;
+  dyn.acc = dyn.n = 0;
+  const min = settings.quality === 'low' ? 0.6 : 0.55;
+  let next = dyn.scale;
+  if (avg > budget * 1.2) {
+    dyn.fast = 0;
+    if (++dyn.slow >= 2) {
+      dyn.slow = 0;
+      next = Math.max(min, dyn.scale - 0.1);
+    }
+  } else if (avg < budget * 1.06) {
+    dyn.slow = 0;
+    if (++dyn.fast >= 6) {
+      dyn.fast = 0;
+      next = Math.min(1, dyn.scale + 0.05);
+    }
+  } else dyn.slow = dyn.fast = 0;
+  if (next !== dyn.scale) {
+    dyn.scale = next;
+    resize();
+  }
 }
 function resize() {
   const w = innerWidth;
@@ -63,6 +95,7 @@ function rebuildPost() {
 addEventListener('resize', resize);
 
 const audio = new AudioEngine();
+audio.panModel = settings.quality === 'low' ? 'equalpower' : 'HRTF';
 audio.setVolume(settings.vol);
 audio.setAmbientVolume(settings.ambVol);
 const input = new Input(canvas);
@@ -202,6 +235,7 @@ function openSettings() {
   $('set-vol').value = settings.vol;
   $('set-amb-vol').value = settings.ambVol;
   $('set-quality').value = settings.quality;
+  $('set-fps').value = String(settings.fps);
   show('settings');
 }
 $('set-sens').oninput = (e) => {
@@ -212,6 +246,7 @@ $('set-sens').oninput = (e) => {
 $('set-vol').oninput = (e) => {
   settings.vol = +e.target.value;
   audio.setVolume(settings.vol);
+  voice?.setVolume(settings.vol);
   saveSettings();
 };
 $('set-amb-vol').oninput = (e) => {
@@ -221,8 +256,16 @@ $('set-amb-vol').oninput = (e) => {
 };
 $('set-quality').onchange = (e) => {
   settings.quality = e.target.value;
+  audio.panModel = settings.quality === 'low' ? 'equalpower' : 'HRTF';
+  dyn.scale = 1;
   saveSettings();
   rebuildPost();
+};
+$('set-fps').onchange = (e) => {
+  settings.fps = +e.target.value === 30 ? 30 : 60;
+  dyn.scale = 1;
+  saveSettings();
+  resize();
 };
 
 $('btn-solo').onclick = () => {
@@ -284,13 +327,20 @@ function enterLobby() {
   show('lobby');
   $('lobby-code').textContent = net.code;
   $('lobby-msg').textContent = '';
-  if (!voice) voice = new Voice(audio, net.peer, net.id);
+  if (!voice) {
+    voice = new Voice(audio, net.peer, net.id);
+    voice.setVolume(settings.vol);
+  }
   updateMicButton();
   renderLobby();
 }
 
 function renderLobby() {
   const ul = $('lobby-players');
+  ul.previousElementSibling.textContent = `${t('players')} (${roster.length}/${MAX_PLAYERS})`;
+  // Eight rows must fit short phone screens while leaving Start/Mic reachable.
+  ul.style.maxHeight = '30dvh';
+  ul.style.overflowY = 'auto';
   ul.innerHTML = '';
   for (const r of roster) {
     const li = document.createElement('li');
@@ -301,6 +351,7 @@ function renderLobby() {
   }
   $('btn-start').classList.toggle('hidden', !net.isHost);
   $('lobby-wait').classList.toggle('hidden', net.isHost);
+  voice?.connectAll(roster.map((r) => r.id));
 }
 
 function updateMicButton() {
@@ -343,6 +394,11 @@ function wireNet() {
   net.on('message', (msg, from) => {
     if (net.isHost) {
       if (msg.t === 'hello') {
+        if (net.locked) {
+          net.sendTo(from, { t: 'reject', reason: 'started' });
+          setTimeout(() => net?.kick(from), 300);
+          return;
+        }
         if (msg.mapVersion !== MAP_VERSION) {
           net.sendTo(from, { t: 'reject', reason: 'map' });
           setTimeout(() => net?.kick(from), 300);
@@ -555,15 +611,20 @@ if (import.meta.env.DEV) window.__cnd = { get game() { return game; }, input, au
 // the host's simulation for the whole room, so a worker timer keeps ticking logic.
 let last = performance.now();
 let elapsed = 0;
+const NO_ACTIONS = {};
 function step(render) {
   const now = performance.now();
-  const dt = Math.min(0.05, (now - last) / 1000);
+  // A slow frame is simulated in two halves rather than in slow motion, so
+  // timers, riding and hold actions behave the same on a struggling phone.
+  const raw = Math.min(0.1, (now - last) / 1000);
+  const steps = raw > 0.05 ? 2 : 1;
+  const dt = raw / steps;
   last = now;
-  elapsed += dt;
+  elapsed += raw;
   if (game && game.started) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
-    game.update(dt, actions);
+    for (let i = 0; i < steps; i++) game.update(dt, i === 0 ? actions : NO_ACTIONS);
     game.world.updateHorror(dt, camera, {
       viewerId: game.myId,
       alive: game.local.alive && !game.local.escaped && !game.jumpscare,
@@ -580,17 +641,30 @@ function step(render) {
     if (render) post?.render(elapsed, 0.08, 0, 0);
   }
 }
-function frame() {
+// Frame cap (30/60 in Settings): uncapped 90–144 Hz displays doubled the GPU
+// work and made laptops and phones run hot for no visible gain.
+let nextFrame = 0,
+  lastFrame = 0;
+let lastRaf = 0;
+function frame(now) {
   requestAnimationFrame(frame);
+  lastRaf = performance.now();
+  const budget = 1000 / settings.fps;
+  if (now < nextFrame - 1.5) return;
+  nextFrame = Math.max(nextFrame + budget, now - budget);
+  if (lastFrame && !document.hidden) adaptResolution(Math.min(250, now - lastFrame));
+  lastFrame = now;
   step(true);
 }
 const ticker = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 50);'], { type: 'text/javascript' })));
 ticker.onmessage = () => {
-  if (document.hidden) step(false);
+  // Only while rAF is really stalled; some embedded views report hidden but keep
+  // painting, and stepping from both doubled the simulation rate.
+  if (document.hidden && performance.now() - lastRaf > 200) step(false);
 };
 
 boot()
-  .then(() => frame())
+  .then(() => requestAnimationFrame(frame))
   .catch((e) => {
     console.error(e);
     $('boot').querySelector('.dim').textContent = `Error: ${e.message}`;

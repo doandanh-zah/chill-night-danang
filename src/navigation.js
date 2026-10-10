@@ -95,7 +95,7 @@ export class NavigationHud {
       this.labels = new Map(targets.map((p) => [p, t(`nav_${p.key.split(':')[0]}`)]));
       this.streets = new Map(targets.map((p) => [p, nearbyStreet(p.x, p.z)]));
     }
-    const cell = this.L.cellAt(g.me.x, g.me.z),
+    const cell = this.L.openCellAt(g.me.x, g.me.z),
       index = this.field ? this.field.owner[cell] : -1,
       target = index >= 0 ? this.field.targets[index] : null;
     const guide = document.querySelector('#nav-guide');

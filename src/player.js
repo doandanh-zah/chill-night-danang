@@ -33,6 +33,16 @@ export class LocalPlayer {
     this.shake = 0;
     this.speed = 0;
     this.camOverride = false;
+    // Ground under us (level.surfaceAt) and a smoothed camera base, so ramps
+    // and steps never snap the view.
+    this.groundY = level.heightAt(sx, sz);
+    this.camY = this.groundY;
+  }
+
+  settle(dt) {
+    this.groundY = this.L.surfaceAt(this.x, this.z, this.groundY);
+    const d = this.groundY - this.camY;
+    this.camY = Math.abs(d) > 2.5 ? this.groundY : this.camY + d * (1 - Math.exp(-dt * 16));
   }
 
   spawnOffset(index) {
@@ -81,6 +91,7 @@ export class LocalPlayer {
     this.x = s.exitX;
     this.z = s.exitZ;
     this.L.collide(this, PLAYER.radius);
+    this.groundY = this.camY = this.L.surfaceAt(this.x, this.z, this.groundY);
     this.holding = false;
     this.audio.play(s.type === 'locker' ? 'dooropen' : 'creak2', { vol: 0.6, reverb: 0.3 });
   }
@@ -120,6 +131,7 @@ export class LocalPlayer {
     this.x += this.vx * dt;
     this.z += this.vz * dt;
     this.L.collide(this, PLAYER.radius);
+    this.settle(dt);
     const moved = Math.hypot(this.x - ox, this.z - oz);
     this.speed = moved / Math.max(dt, 1e-4);
 
@@ -172,7 +184,7 @@ export class LocalPlayer {
     } else {
       const amp = this.crouch ? 0.02 : this.sprinting ? 0.07 : 0.04;
       const bobY = Math.sin(this.bob * 2) * amp * Math.min(1, this.speed / 2);
-      c.position.set(this.x, this.eye + bobY + this.L.heightAt(this.x, this.z), this.z);
+      c.position.set(this.x, this.eye + bobY + this.camY, this.z);
     }
     let sx = 0;
     let sy = 0;

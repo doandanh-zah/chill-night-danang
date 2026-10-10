@@ -23,7 +23,7 @@ async function tab(name, { oldGameplay = false } = {}) {
   if (oldGameplay)
     await p.route('**/src/config.js*', async (route) => {
       const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace("'gameplay-1'", "'gameplay-0'") });
+      await route.fulfill({ response, body: (await response.text()).replace(/GAMEPLAY_VERSION = '[^']+'/, "GAMEPLAY_VERSION = 'gameplay-old'") });
     });
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   p.on('console', (m) => {
