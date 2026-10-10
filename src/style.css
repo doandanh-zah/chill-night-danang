@@ -93,7 +93,6 @@ canvas#game {
   letter-spacing: 0.08em;
   color: var(--fg);
   text-shadow: 3px 0 rgba(255, 40, 40, 0.55), -3px 0 rgba(40, 200, 255, 0.45), 0 0 28px rgba(242, 179, 61, 0.45);
-  animation: jitter 3.2s infinite steps(1);
   position: relative;
 }
 .logo.small {
@@ -631,14 +630,6 @@ body.spectating :is(#objective, #nav-guide, #inv, #btn-map, #btn-journal) { disp
   }
 }
 
-#scan {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
-  mix-blend-mode: multiply;
-}
 
 @media (max-height: 480px) {
   .title-wrap {

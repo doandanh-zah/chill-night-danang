@@ -145,3 +145,23 @@ Nguồn bổ sung: [Novotel: tọa độ chính thức](https://www.novotel-dana
   `high-flag-reference.png`, `high-flag-west-bank.png`, `high-flag-bridge.png`.
 
 Đây là kiểm chứng Chromium local; chưa kiểm tra điện thoại thật hoặc bản online.
+
+## Tăng lực phun — 11/10/2026
+
+Theo phản hồi bản xem trước: lửa/nước quá nhỏ và thiếu lực. Thêm
+`src/dragon-jet.js`: lõi luồng phun liền gồm ba ribbon giao nhau, noise chuyển
+động và mép mềm; lửa cuộn lên, nước cong xuống theo quỹ đạo áp lực. Lõi lửa
+dài tối đa 36 m, nước 54 m trong game — đây là cân chỉnh hình ảnh, không phải
+số đo thực địa. Mỗi lõi thêm một draw, dùng lại geometry/uniform trong update.
+
+Lửa tăng tốc hạt từ 13–20 lên 24–32 m/s; hạt có thời gian sống riêng, nở lớn
+hơn và texture alpha nhiều thùy thay cho quầng đèn tròn. Tăng sáng cục bộ ở
+miệng nhưng giảm opacity hạt để tránh cháy trắng cả luồng. Nước có lõi đặc,
+giọt lớn và sương cuối luồng rộng hơn; vẫn không phát sáng như lửa. Pool
+High/Low có giới hạn riêng và tái sử dụng hạt, không sinh object mỗi frame.
+
+Không đổi đầu/cổ/đuôi/LED hoặc timeline ba đợt lửa rồi ba đợt nước.
+Kiểm chứng bản cập nhật: build PASS; xem trực tiếp lửa/nước ở góc ngang và
+góc chéo trong browser local. Chưa đo FPS hay nhiệt trên điện thoại thật.
+Bản xem nhanh nằm ở `raw/previews/dragon-fire.html` (ignored/local), có nút
+Xem lửa, Xem nước và chạy toàn bộ show.
