@@ -2,6 +2,8 @@
 // wind, distant motorbikes, drone, heartbeat, recorded female ghost voices),
 // and a shared reverb send for the echo between the buildings.
 
+import { AmbientMusic } from './ambient-music.js';
+
 const SFX = [
   'step0', 'step1', 'step2', 'step3', 'step4',
   'moan1', 'moan2', 'moan3', 'moan4', 'moan5', 'squeal', 'fscream1', 'fscream2', 'fscream3',
@@ -37,6 +39,7 @@ export class AudioEngine {
     this.ambLevel.gain.value = 0.6;
     this.amb.connect(this.ambLevel);
     this.ambLevel.connect(this.master);
+    this.music = new AmbientMusic(this.ctx, this.amb);
     this.voice = this.ctx.createGain();
     this.voice.connect(this.master);
     this.reverb = this.ctx.createConvolver();
@@ -317,6 +320,7 @@ export class AudioEngine {
   }
 
   startAmbience() {
+    this.music.start();
     this.eventIds.clear();
     this.eventTimes.clear();
     this.heartTimer = 0;
@@ -392,6 +396,7 @@ export class AudioEngine {
   }
 
   stopAmbience() {
+    this.music.stop();
     this.chaseActive = false;
     this.stopChaseLaugh();
     for (const src of this.oneShots) {
@@ -405,6 +410,10 @@ export class AudioEngine {
   // Louder river near the water.
   setRiver(v) {
     if (this.riverGain) this.riverGain.gain.setTargetAtTime(0.015 + v * 0.06, this.ctx.currentTime, 0.3);
+  }
+
+  updateMusic(blocked) {
+    this.music.update(blocked || this.chaseActive);
   }
 
   // A motorbike passing somewhere far off: a buzzing two-stroke whine with a Doppler sweep.
@@ -486,6 +495,7 @@ export class AudioEngine {
   }
 
   setTension(fear, chasing) {
+    if (chasing) this.music.update(true);
     if (!this.chase) return;
     const t = this.ctx.currentTime;
     if (!!chasing !== !!this.chaseActive) {

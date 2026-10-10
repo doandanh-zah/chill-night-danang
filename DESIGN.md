@@ -102,6 +102,8 @@ Touch: left joystick (on a bike: up pedal, down brake, sideways steer; full push
 
 ## Audio
 
+Exploration occasionally gets an original soft-key melody over warm sustained chords. Three pieces last 68–76 seconds, with a first entrance after 35–65 quiet seconds and 110–200 seconds of silence between pieces. A nearby threat, detection, capture, death or the end of a round fades the music; it waits at least 65 seconds after danger subsides and respects any longer scheduled rest. Music follows the existing Ambience and master controls. Audio time pauses with the app in the background; replay starts a fresh schedule. See [docs/AMBIENT_MUSIC.md](docs/AMBIENT_MUSIC.md).
+
 Quiet continuous river, wind and low drone have their own Ambience setting (default 60%). Chase warnings, heartbeat, ghost sounds and interaction feedback follow the main volume. A sharp female cackle with an answering ghost laugh and a low string-and-pulse score start for the detected player during the warning/chase, or while the ghost investigates their hiding spot; both fade out when pursuit ends, on death or round exit. Heartbeat tempo follows fear with `90 + 110 × fear` BPM (up to 200); peak beat gain is 1.0, with the second thump 120 ms later. High-frequency synthetic cricket tones and repeating altar/exit bells have been removed. Ambience resumes when starting another round.
 
 ## Pickups

@@ -1458,6 +1458,7 @@ export class Game {
     const targeted = (m.s === 'alert' || m.s === 'chase') && m.t === this.myId;
     const grabbed = m.s === 'grab' && this.local.hidden !== null && m.h === this.local.hidden;
     this.audio.setTension(this.fear, meAlive && !this.over && !this.jumpscare && (targeted || grabbed));
+    this.audio.updateMusic(!meAlive || this.over || !!this.jumpscare || targeted || grabbed || this.fear > 0.28);
     if (meAlive) this.audio.heartbeat(dt, this.fear);
 
     // Objective bells are one-shot event feedback, never a repeating locator.
