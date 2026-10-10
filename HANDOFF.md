@@ -1,5 +1,18 @@
 # HANDOFF — Chill Night Danang
 
+## Cầu Rồng và M Landmark — tích hợp 10/10/2026
+
+Đầu rồng nhiều lớp theo ảnh đã duyệt, cổ nghiêng với sáu chân ống riêng,
+đầu/đuôi cao nửa cung thân; sửa đỉnh lượng tử tràn gây dải thẳng xuyên cầu.
+LED nhẹ vàng → xanh lá → xanh biển chỉ phía trên đường. Mỗi show có ba
+đợt lửa rồi ba đợt nước, bắt đầu sau 45 giây và lặp 3 phút. M Landmark có
+một sao ở giữa mặt chính (75 m). Giữ model Novotel/Trung tâm Hành chính
+đã có trên main, không chồng model ước lượng từ nhánh cũ. Không đưa WIP
+opening/gameplay ở checkout dùng chung vào lần tích hợp này; công viên
+ven sông đã được merge riêng vào main được giữ nguyên.
+Build, map, quest logic và visual harness High/Low đều PASS trên bản tích hợp.
+Chi tiết: [landmark lighting](docs/LANDMARK_LIGHTING_2026-10-10.md).
+
 ## Công viên ven sông bờ Tây và phố đi bộ Bạch Đằng — 10/10/2026
 
 `GAMEPLAY_VERSION` → `gameplay-6-riverside-park` (thêm prop có va chạm).

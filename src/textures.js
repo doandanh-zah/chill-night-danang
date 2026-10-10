@@ -493,3 +493,26 @@ export function grassTexture() {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
+
+// M Landmark: one centered star; red-only texture for the remaining faces.
+export function landmarkFlagTexture(showStar = true) {
+  return canvas(512, 1024, (g, w, h) => {
+    g.fillStyle = '#ec0920';
+    g.fillRect(0, 0, w, h);
+    if (showStar) {
+      g.fillStyle = '#ffe35a';
+      g.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 0.381966 : 1;
+        const x = w * (0.5 + Math.cos(a) * r * 0.32);
+        const y = h * (0.5 - Math.sin(a) * r * 0.28);
+        if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.closePath(); g.fill();
+    }
+    g.fillStyle = 'rgba(18,2,5,0.38)';
+    for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 2, h);
+    g.fillStyle = 'rgba(18,2,5,0.12)';
+    for (let y = 0; y < h; y += h / 45) g.fillRect(0, y, w, 1.5);
+  });
+}

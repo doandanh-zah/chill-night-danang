@@ -677,6 +677,11 @@ function step(render) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
     for (let i = 0; i < steps; i++) game.update(dt, i === 0 ? actions : NO_ACTIONS);
+    const dragon=game.world.dragon;
+    if(dragon.show.mode==='water'&&dragon.lastWaterAudioKey!==dragon.show.key){
+      dragon.lastWaterAudioKey=dragon.show.key;
+      audio.waterWhoosh(dragon.mouth.x,dragon.mouth.y,dragon.mouth.z);
+    }
     game.world.updateHorror(dt, camera, {
       viewerId: game.myId,
       alive: game.local.alive && !game.local.escaped && !game.jumpscare,
