@@ -33,6 +33,7 @@ export class LocalPlayer {
     this.shake = 0;
     this.speed = 0;
     this.camOverride = false;
+    this.lean = 0; // camera roll into bike turns
   }
 
   spawnOffset(index) {
@@ -47,7 +48,8 @@ export class LocalPlayer {
     this.pitch = THREE.MathUtils.clamp(this.pitch - dy, -1.45, 1.45);
     if (this.hidden) {
       const lim = this.hidden.type === 'locker' ? 0.55 : 0.8;
-      let d = ((this.yaw - this.hideYaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      let d = this.yaw - this.hideYaw;
+      d -= Math.PI * 2 * Math.floor((d + Math.PI) / (Math.PI * 2));
       d = THREE.MathUtils.clamp(d, -lim, lim);
       this.yaw = this.hideYaw + d;
       this.pitch = THREE.MathUtils.clamp(this.pitch, -0.35, 0.3);
@@ -181,7 +183,7 @@ export class LocalPlayer {
       sy = (Math.random() - 0.5) * this.shake * 0.06;
     }
     const roll = this.hidden ? 0 : Math.sin(this.bob) * 0.006 * Math.min(1, this.speed / 3);
-    c.rotation.set(this.pitch + sy, this.yaw + sx, roll, 'YXZ');
+    c.rotation.set(this.pitch + sy, this.yaw + sx, roll + this.lean, 'YXZ');
   }
 
   get flags() {

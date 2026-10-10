@@ -12,7 +12,7 @@ import { NavigationHud } from './navigation.js';
 import { MAP_REVEAL_SECONDS } from './drops.js';
 import { QuestState, HOLD, PRICE, RANGE } from './quest.js';
 import { QuestProps } from './quest-props.js';
-import { BIKE, stepBike, dismountSpot, parkedColliders } from './bike.js';
+import { BIKE, stepBike, dismountSpot, parkedColliders, wrapAngle } from './bike.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -764,6 +764,7 @@ export class Game {
     }
     this.riding = null;
     this.me.eye = PLAYER.eye;
+    this.me.lean = 0;
     this.me.speed = 0;
     this.me.vx = this.me.vz = 0;
     document.body.classList.remove('riding');
@@ -803,9 +804,13 @@ export class Game {
     r.steer += ((frozen ? 0 : mv.x) - r.steer) * Math.min(1, dt * 10);
     const res = stepBike(this.level, r.pose, { throttle: frozen ? -1 : -mv.y, steer: r.steer, sprint: wantSprint }, dt);
     // Keep the view relative to the handlebars, with a limited free look.
-    this.me.yaw += r.pose.yaw - before;
-    const off = ((this.me.yaw - r.pose.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    if (Math.abs(off) > 2.1) this.me.yaw = r.pose.yaw + Math.sign(off) * 2.1;
+    // (stepBike keeps the bike yaw wrapped, so take the short way round.)
+    this.me.yaw += wrapAngle(r.pose.yaw - before);
+    const off = wrapAngle(this.me.yaw - r.pose.yaw);
+    if (Math.abs(off) > 2.1) this.me.yaw -= off - Math.sign(off) * 2.1;
+    // Lean the view a touch into the turn, more the faster we carve it.
+    const lean = Math.max(-0.07, Math.min(0.07, -(r.pose.turn || 0) * Math.abs(r.pose.speed) * 0.011));
+    this.me.lean += (lean - this.me.lean) * Math.min(1, dt * 4);
     this.me.x = r.pose.x;
     this.me.z = r.pose.z;
     this.me.eye += (BIKE.eye - this.me.eye) * Math.min(1, dt * 6);
@@ -1642,7 +1647,7 @@ const SILENT_SECONDS = 10;
 const MONSTER_FACE_Y = 1.72;
 
 function angleDiff(a, b) {
-  return ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  return wrapAngle(a - b);
 }
 
 export function money(v) {

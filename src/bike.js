@@ -16,12 +16,18 @@ export const BIKE = {
   gravity: 9.8 * 0.4, // effective slope pull, includes rider effort
   steerLow: 2.4, // rad/s when slow
   steerHigh: 1.05, // rad/s at cruise speed
+  turnIn: 7, // 1/s: how fast the turn rate follows the handlebars
   eye: 1.78,
   crash: 4.6, // impact speed that stops the bike dead
   noiseEvery: 3.2, // metres between chain/tyre noise events
 };
 
 const forward = (yaw) => [-Math.sin(yaw), -Math.cos(yaw)];
+const TAU = Math.PI * 2;
+
+// Any angle into [-PI, PI). The old `(a + 3PI) % 2PI - PI` breaks for a < -3PI
+// (JS % keeps the sign), which is exactly what a yaw that keeps growing produces.
+export const wrapAngle = (a) => a - TAU * Math.floor((a + Math.PI) / TAU);
 
 // Advances one bike in place. b = {x, z, yaw, speed}; ctl = {throttle -1..1,
 // steer -1..1, sprint}. Uses level collision (both wheels) and heightAt for slopes.
@@ -58,7 +64,10 @@ export function stepBike(L, b, ctl, dt) {
   // Steering authority drops with speed; nothing turns a stationary bike.
   const k = Math.min(1, Math.abs(v) / 1.2);
   const rate = BIKE.steerLow + (BIKE.steerHigh - BIKE.steerLow) * Math.min(1, Math.abs(v) / BIKE.cruise);
-  b.yaw -= steer * rate * k * Math.sign(v || 1) * dt;
+  // The frame swings into a turn rather than snapping to the new rate.
+  const turn = steer * rate * k * Math.sign(v || 1);
+  b.turn = (b.turn || 0) + (turn - (b.turn || 0)) * Math.min(1, dt * BIKE.turnIn);
+  b.yaw -= b.turn * dt;
   const [nx, nz] = forward(b.yaw);
   const want = v * dt;
   const ox = b.x,
@@ -74,8 +83,8 @@ export function stepBike(L, b, ctl, dt) {
   if (len > 0.4) {
     // Grazing a wall swings the frame instead of locking it.
     const yaw = Math.atan2(-(front.x - rear.x), -(front.z - rear.z));
-    const d = ((yaw - b.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    b.yaw += Math.max(-0.25, Math.min(0.25, d)) * 0.5;
+    const d = wrapAngle(yaw - b.yaw);
+    if (Math.abs(d) > 1e-3) b.yaw += Math.max(-0.25, Math.min(0.25, d)) * Math.min(1, dt * 30);
   }
   // Keep the centre itself legal too (narrow gaps between wheel probes).
   const centre = { x: cx, z: cz, vehicle: true, ignore: b.dyn };
@@ -96,6 +105,7 @@ export function stepBike(L, b, ctl, dt) {
   }
   b.x = cx;
   b.z = cz;
+  b.yaw = wrapAngle(b.yaw);
   b.speed = v;
   return { moved, crashed, bumped };
 }
