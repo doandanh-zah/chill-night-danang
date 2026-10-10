@@ -110,6 +110,9 @@ let net = null;
 let voice = null;
 let roster = [];
 let readySet = new Set();
+let round = null;
+let roundSerial = 0;
+let endingFrozen = false;
 
 // ---------- screens ----------
 const SCREENS = ['boot', 'title', 'howto', 'settings', 'lobby', 'loading', 'pause', 'end'];
@@ -416,11 +419,12 @@ $('btn-copy').onclick = async () => {
 $('btn-leave').onclick = () => leaveAll();
 
 $('btn-start').onclick = () => {
-  if (!net?.isHost) return;
+  if (!net?.isHost || current !== 'lobby' || round) return;
   net.locked = true;
   const seed = randomSeed();
-  net.broadcast({ t: 'start', seed, roster, mapVersion: MAP_VERSION });
-  startRound(seed);
+  const id = `${net.id}:${++roundSerial}`;
+  net.broadcast({ t: 'start', seed, round: id, roster, mapVersion: MAP_VERSION });
+  startRound(seed, id);
 };
 
 function broadcastLobby() {
@@ -455,6 +459,7 @@ function wireNet() {
         return;
       }
       if (msg.t === 'ready') {
+        if (!round || msg.round !== round.id || !roster.some(r => r.id === from)) return;
         readySet.add(from);
         maybeGo();
         return;
@@ -472,13 +477,14 @@ function wireNet() {
       }
       if (msg.t === 'start') {
         if (msg.mapVersion !== MAP_VERSION) return leaveAll(t('errMap'));
+        if (typeof msg.round !== 'string' || msg.round === round?.id) return;
         roster = msg.roster;
-        startRound(msg.seed);
+        startRound(msg.seed, msg.round);
         return;
       }
       if (msg.t === 'go') {
-        game?.begin();
-        enterPlay();
+        if (!round?.loaded || msg.round !== round.id || !game || game.started) return;
+        beginRound();
         return;
       }
       if (msg.t === 'lobbyback') {
@@ -486,7 +492,8 @@ function wireNet() {
         return;
       }
     }
-    game?.onMessage(msg, from);
+    // Only loading readiness is accepted before the round begins.
+    if (game?.started) game.onMessage(msg, from);
   });
   net.on('leave', (id) => {
     if (net !== active) return;
@@ -505,6 +512,9 @@ function wireNet() {
 
 // ---------- round ----------
 function disposeRound() {
+  round = null;
+  readySet.clear();
+  endingFrozen = false;
   if (!game) return;
   game.destroy();
   game.mview.dispose();
@@ -512,12 +522,19 @@ function disposeRound() {
   game = null;
 }
 
-async function startRound(seed) {
+async function startRound(seed, id = `${net.id}:${++roundSerial}`) {
   show('loading');
+  input.enabled = false;
+  input.resetTouchState();
+  input.keys.clear();
+  input.releaseLock();
   setBar('load-bar', 0.2);
   stopAttract();
   disposeRound();
+  const active = round = { id, net, loaded: false };
+  input.edges.clear();
   await new Promise((r) => setTimeout(r, 30));
+  if (round !== active || net !== active.net) return;
   setBar('load-bar', 0.6);
   game = new Game({
     renderer,
@@ -533,34 +550,43 @@ async function startRound(seed) {
     roster,
     seed,
     myId: net.id,
-    onEnd: onRoundEnd,
+    onEnd: (ev) => { if (round === active) onRoundEnd(ev); },
   });
   // Compile shaders up front so the first frames don't hitch.
   renderer.compile(scene, camera);
   setBar('load-bar', 1);
   if (voice && !net.solo) voice.connectAll(roster.map((r) => r.id));
   if (isTouch) {
-    try {
-      await document.documentElement.requestFullscreen?.();
-      await screen.orientation?.lock?.('landscape');
-    } catch {}
+    // Native WebViews may leave these promises pending. They must never hold
+    // up the network loading barrier or resume an abandoned round.
+    void (async () => {
+      try {
+        await document.documentElement.requestFullscreen?.();
+        if (round === active) await screen.orientation?.lock?.('landscape');
+      } catch {}
+    })();
   }
+  active.loaded = true;
   if (net.solo) {
-    game.begin();
-    enterPlay();
+    beginRound();
   } else if (net.isHost) {
-    readySet = new Set([net.id]);
+    readySet.add(net.id);
     maybeGo();
-  } else net.send({ t: 'ready' });
+  } else net.send({ t: 'ready', round: id });
 }
 
 function maybeGo() {
-  if (!net?.isHost || !game || game.started) return;
+  if (!net?.isHost || !round?.loaded || !game || game.started) return;
   if (roster.every((r) => readySet.has(r.id))) {
-    net.broadcast({ t: 'go' });
-    game.begin();
-    enterPlay();
+    net.broadcast({ t: 'go', round: round.id });
+    beginRound();
   }
+}
+
+function beginRound() {
+  if (!game || game.started) return;
+  game.begin();
+  enterPlay();
 }
 
 function enterPlay() {
@@ -606,17 +632,32 @@ $('btn-pause-settings').onclick = () => {
 $('btn-quit').onclick = () => leaveAll();
 
 function onRoundEnd(ev) {
-  setTimeout(() => {
-    input.enabled = false;
-    input.releaseLock();
+  if (!game || game.destroyed) return;
+  endingFrozen = true;
+  const ended = game;
+  const showResult = () => {
+    if (game !== ended || ended.destroyed) return;
     $('end-title').textContent = ev.win ? t('win') : t('lose');
     $('end-title').style.color = ev.win ? 'var(--accent)' : 'var(--danger)';
     const mm = String((ev.time / 60) | 0).padStart(2, '0');
     const ss = String(ev.time % 60).padStart(2, '0');
-    $('end-stats').innerHTML = `<p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
+    $('end-stats').innerHTML = `<p>${t(ev.win ? 'ending_saved' : 'ending_trapped')}</p><p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
     show('end');
-    audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game?.seed}:${ev.win}` });
-  }, 1800);
+  };
+  input.enabled = false;
+  input.releaseLock();
+  $('hud').classList.add('hidden');
+  $('touch').classList.add('hidden');
+  $('lock-hint').classList.add('hidden');
+  $('big').className = 'hidden';
+  $('hide-overlay').className = 'hidden';
+  $('journal').classList.add('hidden');
+  $('fade').style.opacity = 0;
+  audio.stopAmbience();
+  audio.setTension(0, false);
+  game.mbreath?.setVol(0);
+  audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.seed}:${ev.win}` });
+  showResult();
 }
 
 $('btn-again').onclick = () => {
@@ -673,6 +714,8 @@ function step(render) {
   const dt = raw / steps;
   last = now;
   elapsed += raw;
+  // Keep the finished round frozen behind the result panel.
+  if (endingFrozen) { input.takeActions(); return; }
   if (game && game.started) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
@@ -685,9 +728,9 @@ function step(render) {
     game.world.updateHorror(dt, camera, {
       viewerId: game.myId,
       alive: game.local.alive && !game.local.escaped && !game.jumpscare,
-      chasing: game.mon.s === 'chase' || game.mon.s === 'grab',
+      chasing: ['alert', 'chase', 'grab'].includes(game.mon.s),
       hidden: !!game.me.hidden,
-      enabled: render && current === null && !document.hidden && !game.over,
+      enabled: render && current === null && !document.hidden && !game.over && game.quest.stage !== 'arrive',
       realMonster: game.mon.s === 'dormant' ? null : game.mon,
       questStage: game.quest?.stage ?? null,
     });

@@ -155,13 +155,15 @@ export function generateLevel(seed) {
     }
   const bank = (c) => (L.center(c)[0] < DRAGON_AXIS.cx ? 'w' : 'e');
   const anchor = f.world(f.start - f.rampWest + 35, 55);
-  const spawn = L.walkable
+  let spawn = L.walkable
     .filter((c) => bank(c) === 'w' && K[c] !== BRIDGE)
     .sort((a, b) => {
       const da = L.center(a),
         db = L.center(b);
       return Math.hypot(da[0] - anchor.x, da[1] - anchor.z) - Math.hypot(db[0] - anchor.x, db[1] - anchor.z);
     });
+  const doorsteps = spawn.filter((c) => L.solidSides(c).some(([nx, nz]) => L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) === BUILDING) && navigationClear(L, ...L.center(c), 2.8, 2.8));
+  if (doorsteps.length) spawn = doorsteps;
   L.spawnCell = spawn[rng.int(Math.min(8, spawn.length))];
   const used = new Set([L.spawnCell, L.exit.cell]);
   const signals = new Set();
@@ -292,10 +294,12 @@ export function generateLevel(seed) {
     if (L.cellDist(c, L.spawnCell) < 3) L.light[c] = LIGHT_ON;
   }
   // The vending machine panel still glows; the ghostly landing has a weak lamp.
-  L.light[L.quest.machine.cell] = LIGHT_ON;
+  for (const m of L.quest.machines) L.light[m.cell] = LIGHT_ON;
   L.light[L.quest.ferry.cell] = LIGHT_FLICKER;
   for (const h of L.interiors) for (const c of h.cells) L.light[c] = LIGHT_OFF;
   L.lampCells = [...lampCells];
+  // A normal night first. Opening the bag, not loading the map, starts the blackout.
+  for (const c of L.lampCells) L.light[c] = LIGHT_ON;
   L.buildColliders();
   // Keep pickups off the lantern release points: their prompt would win there.
   for (const r of L.quest.release)
@@ -313,34 +317,8 @@ export function generateLevel(seed) {
     L.drops.push({ id: L.drops.length, cell, x, z, type, ...(value ? { value } : {}) });
     used.add(cell);
   };
-  // Notes scattered in front of the vending machine: the first cash of the round.
-  {
-    const m = L.quest.machine,
-      ax = m.nz,
-      az = -m.nx,
-      values = [10000, 5000, 5000];
-    const offsets = [
-      [-1.6, 1.7],
-      [1.2, 2.3],
-      [0.1, 3.4],
-      [-2.4, 3.0],
-      [2.6, 1.4],
-      [0.9, 4.4],
-    ];
-    for (const [a, n] of offsets) {
-      if (L.drops.filter((d) => d.type === 'cash').length >= values.length) break;
-      const x = m.x + ax * a + m.nx * n,
-        z = m.z + az * a + m.nz * n,
-        p = { x, z };
-      if (!navigationClear(L, x, z, 0.5, 0.5)) continue;
-      L.collide(p, 0.35);
-      if (Math.hypot(p.x - x, p.z - z) > 0.01 || L.drops.some((d) => Math.hypot(d.x - x, d.z - z) < 0.9)) continue;
-      const v = values[L.drops.filter((d) => d.type === 'cash').length];
-      L.drops.push({ id: L.drops.length, cell: L.cellAt(x, z), x, z, type: 'cash', value: v });
-    }
-    if (L.drops.filter((d) => d.type === 'cash').length < values.length) throw new Error('No room for cash at the vending machine');
-  }
-  const anchors = [L.quest.bag, L.quest.machine, L.quest.station, L.quest.ferry, L.quest.shrine, ...L.quest.release].map((q) => L.cellAt(q.x, q.z));
+  // The group brought cash in their wallets; no money pile around the spawn.
+  const anchors = [L.quest.home, L.quest.bag, ...L.quest.machines, ...L.quest.stations, L.quest.ferry, L.quest.shrine, ...L.quest.release].map((q) => L.cellAt(q.x, q.z));
   // A first map is close to spawn, not hidden randomly hundreds of metres away.
   const first = dropSites
     .filter((c) => L.cellDist(c, L.spawnCell) >= 2 && L.cellDist(c, L.spawnCell) < 6 && clearDrop(c))
@@ -352,9 +330,7 @@ export function generateLevel(seed) {
       if (n >= 8) break;
       if (used.has(c) || !clearDrop(c) || L.drops.some((d) => L.cellDist(d.cell, c) < 14)) continue;
       if (!anchors.some((a) => L.cellDist(a, c) < 45)) continue;
-      // Loose change keeps a second chance to rent if a bike is abandoned.
-      if (n % 4 === 1) drop(c, 'cash', 5000);
-      else drop(c, n % 4 === 3 ? 'map' : 'water');
+      drop(c, n % 4 === 3 ? 'map' : 'water');
       n++;
     }
   }
@@ -497,10 +473,11 @@ function addQuestProps(L) {
     L.props.push({ type, x, z, w: across ? d : w, d: across ? w : d, ...extra });
   };
   const q = L.quest;
-  box('quest-machine', q.machine.x, q.machine.z, SITE_SIZE.machine.w, SITE_SIZE.machine.d, q.machine.nx);
+  for (const m of q.machines) box('quest-machine', m.x, m.z, SITE_SIZE.machine.w, SITE_SIZE.machine.d, m.nx);
   // Only the rail against the wall is solid; parked bikes are dynamic colliders.
-  const s = q.station;
-  box('quest-rack', s.x - s.nx * (SITE_SIZE.station.d / 2 - 0.2), s.z - s.nz * (SITE_SIZE.station.d / 2 - 0.2), SITE_SIZE.station.w, 0.35, s.nx);
+  for (const s of q.stations) {
+    box('quest-rack', s.x - s.nx * (SITE_SIZE.station.d / 2 - 0.2), s.z - s.nz * (SITE_SIZE.station.d / 2 - 0.2), SITE_SIZE.station.w, 0.35, s.nx);
+  }
   for (const c of q.ferry.containers) box('quest-container', c.x, c.z, SITE_SIZE.container.w, SITE_SIZE.container.d, q.ferry.nx, { id: c.id });
 }
 
@@ -906,6 +883,14 @@ export class Level {
       if (kind === BRIDGE || kind === PIER || this.cellDist(c, this.spawnCell) < 2) continue;
       if (this.light[c] === LIGHT_ON) this.light[c] = rng() < 0.4 ? LIGHT_FLICKER : LIGHT_OFF;
     }
+  }
+
+  enterDream() {
+    if (this.dream) return;
+    this.dream = true;
+    this.light.fill(LIGHT_OFF);
+    for (const m of this.quest.machines) this.light[m.cell] = LIGHT_ON;
+    this.light[this.quest.ferry.cell] = LIGHT_FLICKER;
   }
 }
 

@@ -1,3 +1,4 @@
+import { installIceFixture } from './verify-gameplay-ice-fixture.mjs';
 // B: full solo round in a real browser, plus touch controls on a phone-sized viewport.
 // Needs the dev server (DANANG_URL, default http://127.0.0.1:5179) and Playwright
 // (PLAYWRIGHT_MODULE / DANANG_CHROMIUM as in docs/DANANG_MAP.md).
@@ -19,6 +20,7 @@ async function open(opts, quality) {
     localStorage.setItem('cnd.lang', 'vi');
   }, quality);
   const page = await ctx.newPage();
+  await installIceFixture(page);
   // Reproducible physical-route fixture; other seeds/house counts are covered
   // by the logic suite. Replace only the test-served randomSeed function.
   await page.route('**/src/rng.js*', async (route) => {
@@ -30,8 +32,8 @@ async function open(opts, quality) {
   page.on('console', (m) => {
     if (m.type() === 'error') report.errors.push(m.text());
   });
-  await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('#title.show', { timeout: 60000 });
+  await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await page.waitForSelector('#title.show', { timeout: 120000 });
   return { ctx, page };
 }
 
@@ -91,7 +93,7 @@ try {
       power: __cnd.game.power,
     }));
     assert(end.over && end.escaped && end.stage === 'dawn' && end.power);
-    await page.waitForSelector('#end.show', { timeout: 15000 });
+    await page.waitForSelector('#end.show', { timeout: 35000 });
     const endTitle = await page.locator('#end-title').innerText();
     report.desktop = { ...result, end, endTitle, shots, journalOpenedByKey: true };
     await page.screenshot({ timeout: 120000, path: `${out}/B-solo-end.png` });
@@ -145,7 +147,7 @@ try {
     // Headless software GL runs ~7 FPS here and main.js clamps dt to 0.05 s, so game
     // time is slower than wall time: hold until the action completes (max 20 s).
     await touch('touchStart', [{ x: btn.x, y: btn.y, id: 1 }]);
-    await page.waitForFunction(() => __cnd.game.quest.stage === 'bike', null, { timeout: 20000 });
+    await page.waitForFunction(() => __cnd.game.quest.stage === 'home', null, { timeout: 20000 });
     await touch('touchEnd', []);
     // Cash + rent setup by driver, then mount via the touch interact button.
     await page.evaluate(async () => {
@@ -153,10 +155,8 @@ try {
       const g = __cnd.game,
         q = g.quest;
       const D = new Driver(g);
-      for (const d of g.level.drops.filter((d) => d.type === 'cash' && Math.hypot(d.x - q.sites.machine.x, d.z - q.sites.machine.z) < 6)) {
-        await D.walkTo(d, 1.0);
-        await D.use(d, 'drop');
-      }
+      await D.walkTo(q.homeFront(), 1);
+      await D.use(q.homeFront(), 'home');
       await D.walkTo(q.stationFront(), 1.2);
       D.face(q.sites.station);
       D.restore();

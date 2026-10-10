@@ -5,6 +5,18 @@ Worktree riêng: `../backrooms-game-interiors`.
 PR: [#5 — OSM interiors + cooperative ferry quest](https://github.com/doandanh-zah/chill-night-danang/pull/5).
 Implementation commit: `44be5e5`. Commit không có tên/co-author AI.
 
+## Sửa replay, nhịp ma và spectator — 10/10/2026
+
+Branch `codex/round-replay-chase-spectator`, base `origin/main@2b9764e`.
+Schema hiện tại `gameplay-5-round-lifecycle`: start/ready/go phải có round ID.
+Giữ ready đến sớm, hủy phần tải/timer ván cũ, không để fullscreen chặn loading.
+Ma cảnh báo 1,6 giây; chase tối đa 22 giây (cuối ván 18), rồi nghỉ tối thiểu
+32 giây (cuối ván 18). Nhạc bật/tắt theo đúng người bị nhắm. Spectator xem qua
+mắt/đèn pin đồng đội, có nút chuyển người và bỏ qua người đã chết/rời.
+Quest graph không đổi; không sửa hằng số đèn pin của D.
+Chi tiết repro, thông số và kiểm chứng ở
+[ROUND_REPLAY_CHASE_SPECTATOR.md](ROUND_REPLAY_CHASE_SPECTATOR.md).
+
 ## Cập nhật tích hợp F/E/D/C — 09/10/2026
 
 PR #5 nay bao gồm F + patch spawn qua merge commit; schema chung là

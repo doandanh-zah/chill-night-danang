@@ -1,5 +1,14 @@
 # HANDOFF — Chill Night Danang
 
+## Gameplay giấc mơ, tạm bỏ cinematic — 10/10/2026
+
+`gameplay-7-dream-direct`: vào thẳng ngoài nhà số 17, túi bờ sông mới gây
+blackout/grace, quay lại cửa khóa; ví tiền mang theo, 3 máy/3 trạm/12 xe.
+Hai kết kể bằng chữ. Tích hợp trên `main` 25adb9b, giữ khám nhà, ghép thư, dây
+chuông, TURN, Android/download, voice và các bản sửa playtest hiện có. WIP bản
+đồ/cinematic ở checkout chung không đưa vào commit. Kiểm chứng và phạm vi:
+[docs/DREAM_GAMEPLAY_DIRECT.md](docs/DREAM_GAMEPLAY_DIRECT.md).
+
 ## Cầu Rồng và M Landmark — tích hợp 10/10/2026
 
 Đầu rồng nhiều lớp theo ảnh đã duyệt, cổ nghiêng với sáu chân ống riêng,
@@ -486,3 +495,18 @@ nếu preview bị ẩn. Giữ dev server đang dùng; không tự tắt server 
   `noclip`), domain `chillnight.thezah.space`; `noclip.thezah.space` redirect 308 về đó.
   Project nối Git: **push lên `main` tự deploy production**, push branch khác tạo preview.
   Vì vậy merge/push vào `main` cần chủ dự án cho phép như một lần deploy. `.vercelignore` loại `raw/`.
+
+## 10. Tích hợp PR #11 — replay, ma và âm thanh
+
+`gameplay-8-dream-round-lifecycle` giữ gameplay giấc mơ/direct start/text ending và
+party voice của main, thêm round ID duy nhất cho start/ready/go. Host giữ ready tới
+sớm; fullscreen không chặn loading; callback/loading/timer cũ bị hủy khi về phòng.
+Ma cảnh báo 1,6 s, rượt tối đa 22 s (cuối ván 18 s), nghỉ ít nhất 32/18 s.
+Spectator xem từ mắt đồng đội với đèn pin, hướng nhìn khi trốn/đạp xe, nút đổi người.
+Tiếng khóc là bản phụ nữ nức nở đầu tiên; tiếng cười horror đã chọn và nhịp tim
+nhanh/to hơn giữ nguyên. Giữ các thay đổi main về phố/công viên/landmark, terrain
+interpolation, voice cả nhóm và đèn pin. Không gọi API voice.setFlat đã bị bỏ.
+
+Ghép với main `364d673`; build/map/logic/encounter, toàn bộ B solo/co-op/ghost,
+replay ba ván, dream direct và audio đều PASS. Chi tiết, giới hạn browser/mic/thiết bị
+trong docs/ROUND_REPLAY_CHASE_SPECTATOR.md; nguồn giọng trong docs/GHOST_VOICES.md.
