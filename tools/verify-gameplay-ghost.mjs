@@ -1,3 +1,4 @@
+import { installIceFixture } from './verify-gameplay-ice-fixture.mjs';
 // B: encounter director and apparition sting in real browsers (host + client
 // PeerJS). The ghost is placed far away on the host to force a re-form; the
 // apparition is forced by clearing its schedule. Audio is checked by call, not
@@ -12,6 +13,7 @@ async function tab(name) {
   const ctx = await browser.newContext({ viewport: { width: 960, height: 600 } });
   await ctx.addInitScript(() => localStorage.setItem('cnd.settings', JSON.stringify({ quality: 'low' })));
   const p = await ctx.newPage();
+  await installIceFixture(p);
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   p.on('console', (m) => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
   await p.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120000 });

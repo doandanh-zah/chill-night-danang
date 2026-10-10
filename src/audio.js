@@ -276,6 +276,24 @@ export class AudioEngine {
   }
 
   // Continuous synthesized ambience, started once per round.
+  chaseScoreBuffer() {
+    const rate = this.ctx.sampleRate, seconds = 10;
+    const buffer = this.ctx.createBuffer(1, seconds * rate, rate);
+    const samples = buffer.getChannelData(0);
+    // Bowed low strings a semitone apart, with an uneven low pulse. This is
+    // an original score; it needs no downloaded recording or timer scheduler.
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / rate;
+      const bow = 0.68 + 0.22 * Math.sin(t * 2 * Math.PI * 6.4);
+      const pulse = Math.exp(-((t % 0.625) / 0.10));
+      const swell = 0.65 + 0.25 * Math.sin(t * Math.PI * 0.4);
+      const strings = Math.sin(2 * Math.PI * 110 * t + 0.025 * Math.sin(t * 29)) + 0.65 * Math.sin(2 * Math.PI * 116.54 * t) + 0.25 * Math.sin(2 * Math.PI * 220 * t);
+      const seam = Math.min(1, t / 0.02, (seconds - t) / 0.02);
+      samples[i] = seam * (strings * bow * swell * 0.13 + Math.sin(2 * Math.PI * 55 * t) * pulse * 0.24);
+    }
+    return buffer;
+  }
+
   startAmbience() {
     this.eventIds.clear();
     this.eventTimes.clear();
@@ -352,11 +370,17 @@ export class AudioEngine {
     breath.connect(throat);
     throat.connect(this.chase);
     breath.start();
+    const score = c.createBufferSource();
+    score.buffer = this.chaseScoreBuffer();
+    score.loop = true;
+    score.connect(this.chase);
+    score.start();
 
     this.amb.gain.setTargetAtTime(1, c.currentTime, 1.5);
   }
 
   stopAmbience() {
+    this.chaseActive = false;
     for (const src of this.oneShots) {
       try { src.stop(); } catch {}
     }
@@ -439,7 +463,11 @@ export class AudioEngine {
   setTension(fear, chasing) {
     if (!this.chase) return;
     const t = this.ctx.currentTime;
-    this.chase.gain.setTargetAtTime(chasing ? 0.48 : 0, t, chasing ? 0.18 : 0.7);
+    if (!!chasing !== !!this.chaseActive) {
+      this.chaseActive = !!chasing;
+      this.chase.gain.cancelScheduledValues(t);
+      this.chase.gain.setTargetAtTime(chasing ? 0.65 : 0, t, chasing ? 0.08 : 0.2);
+    }
     this.droneGain.gain.setTargetAtTime(0.22 + fear * 0.32, t, 0.8);
   }
 

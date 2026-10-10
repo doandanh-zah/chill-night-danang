@@ -3,6 +3,7 @@
 // No repository source mutation: main.js route disables continuous 3D render
 // (eight simultaneous scenes overload the test machine) and appends test accessors. E's spawn
 // patch is in production source; the harness does not inject spawn changes.
+import { installIceFixture } from './verify-gameplay-ice-fixture.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -36,6 +37,7 @@ async function tab(name, old = false) {
     }
   }, {relayOnly});
   const p = await ctx.newPage(); p.ctx = ctx;
+  await installIceFixture(p);
   await p.route('**/src/main.js*', async (route) => {
     const r = await route.fetch();
     await route.fulfill({ response: r, body: (await r.text()).replace('  step(true);\n}\nconst ticker', '  step(false);\n}\nconst ticker').replace('  renderer.compile(scene, camera);', '  /* shader precompile skipped by transport harness */') + '\nwindow.__party = {stopBackdrop: stopAttract, get net(){return net}, get voice(){return voice}, get roster(){return roster}};\n' });

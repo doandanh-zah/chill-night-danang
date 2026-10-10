@@ -64,6 +64,8 @@ export class Game {
     this.rng = mulberry32(this.seed ^ 0x9e3779b9);
     this.elapsed = 0;
     this.started = false;
+    this.destroyed = false;
+    this.timers = new Set();
     this.over = false;
     this.collectedDrops = new Set();
     this.mapUntil = 0;
@@ -194,6 +196,7 @@ export class Game {
   // ---------------- lifecycle ----------------
 
   begin() {
+    if (this.started || this.destroyed) return;
     this.started = true;
     for (const p of this.players.values()) p.heard = performance.now() / 1000;
     this.audio.startAmbience();
@@ -205,6 +208,10 @@ export class Game {
   }
 
   destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    for (const timer of this.timers) clearTimeout(timer);
+    this.timers.clear();
     if (this.input.onLockChange === this.journalLockChange) this.input.onLockChange = this.baseLockChange;
     this.world.dispose();
     this.level.dynamic = [];
@@ -221,12 +228,27 @@ export class Game {
     $('big').className = 'hidden';
     $('journal').classList.add('hidden');
     $('btn-journal').onclick = null;
+    $('btn-spectate-next').onclick = null;
+    $('btn-spectate-next').onmousedown = null;
+    $('btn-spectate-next').classList.add('hidden');
+    $('spectate').classList.add('hidden');
     $('fade').style.opacity = 0;
-    document.body.classList.remove('ingame', 'riding');
+    $('fade').style.background = '#000';
+    $('fade').style.transition = 'none';
+    document.body.classList.remove('ingame', 'riding', 'spectating');
     for (const id of this.players.keys()) this.voice?.setFlat(id, true);
     this.scene.traverse((o) => {
       if (o.isMesh && o.parent === null) o.geometry?.dispose();
     });
+  }
+
+  defer(fn, delay) {
+    const timer = setTimeout(() => {
+      this.timers.delete(timer);
+      if (!this.destroyed) fn();
+    }, delay);
+    this.timers.add(timer);
+    return timer;
   }
 
   get local() {
@@ -588,7 +610,7 @@ export class Game {
         play('squeal', { vol: 0.7, rate: 0.7, reverb: 1 });
         if (this.isHost) this.ai?.hear(s.shrine.x, s.shrine.z, 80, this.aiCtx(), null);
         this.showFeed(t('called', { n: who }), true);
-        setTimeout(() => this.showFeed(t('hunt')), 2500);
+        this.defer(() => this.showFeed(t('hunt')), 2500);
         break;
       case 'release':
         this.power = true;
@@ -603,7 +625,7 @@ export class Game {
     if (q.stage !== this.lastStage) {
       this.lastStage = q.stage;
       L.drainLights(q.threat);
-      if (q.stage !== 'dawn') setTimeout(() => this.showFeed(`→ ${this.objectiveText()}`), 900);
+      if (q.stage !== 'dawn') this.defer(() => this.showFeed(`→ ${this.objectiveText()}`), 900);
     }
     if (q.journal.length > this.journalSeen) this.journalPing();
   }
@@ -620,7 +642,7 @@ export class Game {
     this.over = true;
     const names = [...this.players.values()].filter((p) => p.escaped).map((p) => p.name);
     const ev = { t: 'ev', k: 'over', win: escaped > 0, time: Math.round(this.elapsed), escaped: names, total: this.players.size };
-    setTimeout(() => {
+    this.defer(() => {
       this.net.broadcast(ev);
       this.finish(ev);
     }, 2500);
@@ -630,6 +652,7 @@ export class Game {
     this.over = true;
     if (this.finished) return;
     this.finished = true;
+    this.audio.setTension(0, false);
     this.onEnd?.(ev);
   }
 
@@ -707,6 +730,7 @@ export class Game {
       this.mon.a = s.m.a;
       this.mon.v = s.m.v;
       this.mon.t = s.m.t;
+      this.mon.h = s.m.h;
     }
     for (const [id, x, z, yaw, pitch, flags, hidden, alive, escaped, talk] of s.p) {
       const p = this.players.get(id);
@@ -843,7 +867,7 @@ export class Game {
     else if (!this.isHost) this.elapsed += dt;
     const me = this.local;
     const alive = me.alive && !me.escaped;
-    if (actions.map) this.navigation.open = !this.navigation.open;
+    if (alive && !this.jumpscare && actions.map) this.navigation.open = !this.navigation.open;
     if (actions.journal) this.toggleJournal();
     // Parked bikes are solid for people and other bikes; the ridden one is not.
     this.level.dynamic = parkedColliders(this.quest.bikes);
@@ -943,7 +967,7 @@ export class Game {
           }
         }
         const sn = this.ai.snapshot();
-        Object.assign(this.mon, { x: sn.x, z: sn.z, yaw: sn.yaw, s: sn.s, a: sn.a, v: sn.v, t: sn.t });
+        Object.assign(this.mon, { x: sn.x, z: sn.z, yaw: sn.yaw, s: sn.s, a: sn.a, v: sn.v, t: sn.t, h: sn.h });
       }
     } else {
       if (this.mon.s !== 'dormant') {
@@ -994,7 +1018,8 @@ export class Game {
     this.updateRemoteViews(dt);
     this.world.monsterPos = this.mon.s !== 'dormant' ? this.mon : null;
     this.world.update(this.time, this.camera.position);
-    const flashOn = alive && this.me.flash && !this.me.hidden && !this.jumpscare;
+    const watched = !alive && !this.jumpscare ? this.spectateTarget() : null;
+    const flashOn = !this.jumpscare && (alive ? this.me.flash && !this.me.hidden : watched && watched.hidden === null && !!(watched.flags & F_FLASH));
     this.flashlight.intensity = flashOn ? 46 * (0.94 + Math.random() * 0.06) : 0;
     const riverX = this.level.bridge ? Math.min(Math.abs(this.camera.position.x - this.level.bridge.x0), Math.abs(this.camera.position.x - this.level.bridge.x1)) : 99;
     const onRiver = this.camera.position.x > this.level.bridge.x0 && this.camera.position.x < this.level.bridge.x1;
@@ -1227,7 +1252,9 @@ export class Game {
         bike,
         eye: this.camera.position,
       });
-      if (lit && li < this.remoteLights.length) {
+      const watched = (!this.local.alive || this.local.escaped) && this.spectateTarget()?.id === p.id && !this.jumpscare;
+      if (watched) v.root.visible = false;
+      if (lit && !watched && li < this.remoteLights.length) {
         const l = this.remoteLights[li++];
         l.position.copy(v.lightOrigin);
         l.target.position.copy(v.lightOrigin).addScaledVector(v.lightDir, 5);
@@ -1283,31 +1310,32 @@ export class Game {
     const p = this.spectateTarget();
     const lbl = $('spectate');
     lbl.classList.remove('hidden');
+    document.body.classList.add('spectating');
+    $('btn-spectate-next').classList.toggle('hidden', !p);
     if (!p) {
-      lbl.innerHTML = '';
+      lbl.textContent = t('spectateWaiting');
       return;
     }
     lbl.innerHTML = `${t('spectating', { n: escapeHtml(p.name) })}<small>${t('nextHint')}</small>`;
     const crouch = p.flags & F_CROUCH;
-    if (p.hidden !== null) {
+    if (p.hidden !== null && this.level.hides[p.hidden]) {
       const s = this.level.hides[p.hidden];
-      this.camera.position.set(s.x + s.nx * 0.05, this.level.heightAt(s.x, s.z) + (s.type === 'locker' ? 1.55 : 0.42), s.z + s.nz * 0.05);
-      this.camera.rotation.set(0, Math.atan2(-s.nx, -s.nz), 0, 'YXZ');
+      const back = s.type === 'locker' ? 0.05 : -0.15;
+      this.camera.position.set(s.x + s.nx * back, this.level.heightAt(s.x, s.z) + (s.type === 'locker' ? 1.55 : 0.42), s.z + s.nz * back);
       $('hide-overlay').className = s.type;
     } else {
-      // Over-the-shoulder follow.
-      const back = 1.6;
-      const fx = -Math.sin(p.yaw);
-      const fz = -Math.cos(p.yaw);
-      const target = { x: p.x - fx * back, z: p.z - fz * back };
-      this.level.collide(target, 0.25);
-      this.camera.position.set(target.x, (crouch ? 1.4 : 2.0) + this.level.heightAt(p.x, p.z), target.z);
-      this.camera.rotation.set(p.pitch * 0.6 - 0.18, p.yaw, 0, 'YXZ');
+      // Follow their eyes: a trailing camera could land behind a wall in a
+      // narrow room, while the dead player's flashlight was always disabled.
+      const eye = p.flags & F_BIKE ? BIKE.eye : crouch ? PLAYER.crouchEye : PLAYER.eye;
+      this.camera.position.set(p.x, eye + this.level.heightAt(p.x, p.z), p.z);
       $('hide-overlay').className = 'hidden';
     }
+    this.camera.rotation.set(p.pitch, p.yaw, 0, 'YXZ');
   }
 
   startJumpscare() {
+    if (this.journalOpen) this.setJournalOpen(false);
+    this.navigation.open = false;
     this.me.hidden = null;
     this.jumpscare = { t: 0 };
     this.input.resetTouchState();
@@ -1376,12 +1404,12 @@ export class Game {
     $('fade').style.background = '#fff';
     $('fade').style.opacity = 1;
     const big = $('big');
-    setTimeout(() => {
+    this.defer(() => {
       big.textContent = t('youEscaped');
       big.className = 'good';
       $('fade').style.background = '#000';
     }, 1400);
-    setTimeout(() => {
+    this.defer(() => {
       big.className = 'hidden';
       $('fade').style.opacity = 0;
     }, 4200);
@@ -1410,7 +1438,9 @@ export class Game {
     if (chasingMe) fear = Math.max(fear, 0.65);
     if (meAlive && this.quest.hunting) fear = Math.max(fear, 0.3);
     this.fear += (fear - this.fear) * Math.min(1, dt * 2);
-    this.audio.setTension(this.fear, meAlive && (chasingMe || (m.s === 'chase' && d < 14)));
+    const targeted = (m.s === 'alert' || m.s === 'chase') && m.t === this.myId;
+    const grabbed = m.s === 'grab' && this.local.hidden !== null && m.h === this.local.hidden;
+    this.audio.setTension(this.fear, meAlive && !this.over && !this.jumpscare && (targeted || grabbed));
     if (meAlive) this.audio.heartbeat(dt, this.fear);
 
     // Objective bells are one-shot event feedback, never a repeating locator.
@@ -1452,6 +1482,11 @@ export class Game {
   // ---------------- HUD ----------------
 
   buildHud() {
+    const next = $('btn-spectate-next');
+    next.onmousedown = e => e.stopPropagation();
+    next.onclick = () => {
+      if (!isTouch && this.input.enabled && !this.jumpscare && (!this.local.alive || this.local.escaped)) this.spectateIdx++;
+    };
     $('feed').innerHTML = '';
     $('spectate').classList.add('hidden');
     $('mic-ind').classList.toggle('hidden', !this.voice?.stream);
@@ -1482,6 +1517,7 @@ export class Game {
   }
 
   toggleJournal() {
+    if (!this.local.alive || this.local.escaped || this.jumpscare) return;
     this.setJournalOpen(!this.journalOpen);
   }
 
@@ -1583,7 +1619,7 @@ export class Game {
     d.textContent = text;
     if (danger) d.style.color = 'var(--danger)';
     this.msgFeed.appendChild(d);
-    setTimeout(() => d.remove(), 6000);
+    this.defer(() => d.remove(), 6000);
   }
 
   updateHud() {

@@ -94,6 +94,7 @@ export class MonsterAI {
       case 'search':
         return (MONSTER.search + 0.05 * f) * scale;
       case 'wander':
+      case 'retreat':
         return (ctx.power ? MONSTER.huntInvestigate * 0.8 : MONSTER.wander + 0.06 * f) * scale;
       default:
         return 0;
@@ -106,12 +107,25 @@ export class MonsterAI {
 
   encounterGap(ctx) {
     const base = ctx.power ? DIRECTOR.huntGap : DIRECTOR.gap[Math.max(0, Math.min(6, ctx.fuses | 0))];
-    return base / difficultyFactor(ctx.playerCount);
+    return Math.max(ctx.power ? 18 : 30, base / difficultyFactor(ctx.playerCount));
+  }
+
+  retreat(ctx, from = this.lastSeen || { x: this.x, z: this.z }) {
+    const seconds = ctx.power ? DIRECTOR.huntRecoverySeconds : DIRECTOR.recoverySeconds;
+    const minimum = ctx.power ? DIRECTOR.huntMinRecoverySeconds : DIRECTOR.minRecoverySeconds;
+    this.recoveryUntil = this.time + Math.max(minimum, seconds / difficultyFactor(ctx.playerCount));
+    this.targetId = null;
+    this.lastSeen = null;
+    this.grabSpot = null;
+    this.contactT = 0;
+    this.avoid = { ...from };
+    this.setState('retreat');
+    this.goal = this.pickFarGoal(from);
   }
 
   // Noise heard from (x,z) with radius r. spotId set when it came from inside a hiding spot.
   hear(x, z, r, ctx, spotId = null) {
-    if (!this.active || this.state === 'feed') return;
+    if (!this.active || ['feed', 'retreat', 'alert'].includes(this.state)) return;
     const d = Math.hypot(x - this.x, z - this.z);
     const reach = r * (1 + MONSTER.hearingPerFuse * ctx.fuses) * difficultyFactor(ctx.playerCount);
     if (d > reach) return;
@@ -148,7 +162,7 @@ export class MonsterAI {
 
     // --- perception (~8 Hz) ---
     this.visionT -= dt;
-    if (this.visionT <= 0) {
+    if (this.visionT <= 0 && this.state !== 'retreat') {
       this.visionT = 0.12;
       let seen = null;
       let seenD = Infinity;
@@ -170,14 +184,12 @@ export class MonsterAI {
         }
       }
       if (seen && this.state !== 'feed' && this.state !== 'grab') {
-        if (this.state !== 'chase') {
+        if (this.state !== 'chase' && this.state !== 'alert') {
           this.emit({ type: 'sfx', name: 'roar', rate: 0.75 });
           this.emit({ type: 'spotted', id: seen.id });
+          this.setState('alert');
         }
-        if (this.state !== 'chase' || this.targetId !== seen.id) {
-          this.setState('chase');
-          this.targetId = seen.id;
-        }
+        this.targetId = seen.id;
         this.lastSeen = { x: seen.x, z: seen.z };
         this.lastSeenT = this.time;
       }
@@ -188,6 +200,17 @@ export class MonsterAI {
     // A cyclist is not out of reach: she glides faster after riders (bike.js tuning).
     if (this.state === 'chase' && players.find((p) => p.id === this.targetId)?.riding) speed = Math.max(speed, MONSTER.chaseBike * this.speedScale(ctx));
     switch (this.state) {
+      case 'retreat': {
+        if (this.time >= this.recoveryUntil) this.setState('wander');
+        else if (!this.goal || this.arrived()) this.goal = this.pickFarGoal(this.avoid);
+        break;
+      }
+      case 'alert': {
+        const target = live.find(p => p.id === this.targetId);
+        if (!target || target.hidden !== null || this.time - this.lastSeenT >= MONSTER.trackSeconds) this.retreat(ctx);
+        else if (this.stateT >= MONSTER.alertSeconds) this.setState('chase');
+        break;
+      }
       case 'wander': {
         if (!this.goal || this.arrived()) this.goal = this.pickWanderGoal(live);
         if (ctx.power) {
@@ -212,9 +235,13 @@ export class MonsterAI {
         break;
       }
       case 'chase': {
+        if (this.stateT >= (ctx.power ? MONSTER.huntChaseSeconds : MONSTER.chaseSeconds)) {
+          this.retreat(ctx);
+          break;
+        }
         const tp = players.find((p) => p.id === this.targetId);
         if (!tp || !tp.alive || tp.escaped) {
-          this.toSearch(this.lastSeen || { x: this.x, z: this.z });
+          this.retreat(ctx);
           break;
         }
         const since = this.time - this.lastSeenT;
@@ -223,17 +250,17 @@ export class MonsterAI {
           if (this.time - (this.seenAt[tp.id] ?? -99) < 0.9) {
             this.grabSpot = tp.hidden;
             this.setState('grab');
-          } else this.toSearch(this.lastSeen);
+          } else this.retreat(ctx);
           break;
         }
         if (since < MONSTER.trackSeconds) {
           // Short-term tracking: still knows roughly where they are.
           this.lastSeen = { x: tp.x, z: tp.z };
           this.goal = { x: tp.x, z: tp.z };
-        } else if (this.arrivedAt(this.lastSeen, 0.8)) {
-          this.toSearch(this.lastSeen);
+        } else {
+          this.retreat(ctx);
           break;
-        } else this.goal = { ...this.lastSeen };
+        }
         const d = Math.hypot(tp.x - this.x, tp.z - this.z);
         if (d < MONSTER.killRange && L.los(this.x, this.z, tp.x, tp.z)) {
           this.kill(tp.id, null);
@@ -263,27 +290,24 @@ export class MonsterAI {
       }
       case 'grab': {
         const s = L.hides[this.grabSpot];
-        if (!s) {
-          this.setState('wander');
+        if (!s || this.stateT >= MONSTER.chaseSeconds) {
+          this.retreat(ctx);
           break;
         }
         this.goal = { x: s.exitX, z: s.exitZ };
-        if (this.arrivedAt(this.goal, 0.7)) {
+        if (this.stateT >= MONSTER.alertSeconds && this.arrivedAt(this.goal, 0.7)) {
           const victim = players.find((p) => p.hidden === this.grabSpot && p.alive);
           this.emit({ type: 'open', spot: this.grabSpot });
           if (victim) this.kill(victim.id, this.grabSpot);
           else {
-            this.searchCenter = { x: this.x, z: this.z };
-            this.setState('search');
-            this.searchDuration = 6;
+            this.retreat(ctx);
           }
         }
         break;
       }
       case 'feed': {
         if (this.stateT > 3.5) {
-          this.setState('wander');
-          this.goal = this.pickFarGoal({ x: this.x, z: this.z });
+          this.retreat(ctx);
         }
         break;
       }
@@ -305,7 +329,7 @@ export class MonsterAI {
         this.seenPos.set(p.id, { x: p.x, z: p.z, t: this.time, vx: (p.x - last.x) * k, vz: (p.z - last.z) * k });
       }
     }
-    if (!live.length || ['chase', 'grab', 'feed'].includes(this.state)) {
+    if (!live.length || ['alert', 'chase', 'grab', 'feed', 'retreat'].includes(this.state)) {
       this.contactT = 0;
       return;
     }
@@ -516,6 +540,6 @@ export class MonsterAI {
   }
 
   snapshot() {
-    return { x: +this.x.toFixed(2), z: +this.z.toFixed(2), yaw: +this.yaw.toFixed(2), s: this.state, a: this.anim, v: +this.speed.toFixed(2), t: this.targetId, w: this.warps };
+    return { x: +this.x.toFixed(2), z: +this.z.toFixed(2), yaw: +this.yaw.toFixed(2), s: this.state, a: this.anim, v: +this.speed.toFixed(2), t: this.targetId, h: this.grabSpot, w: this.warps };
   }
 }

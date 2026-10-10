@@ -1,5 +1,5 @@
 // Group A: real Chromium Web Audio rendering; no assertion claims subjective fear.
-// Evidence WAV files are procedural edits of shipped recordings, never new assets.
+// Evidence WAV files combine shipped recordings and an original generated chase score; no downloaded assets.
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
@@ -30,7 +30,9 @@ try {
       let peak = 0, sum = 0;
       for (const x of d) { peak = Math.max(peak, Math.abs(x)); sum += x * x; }
       const rms = Math.sqrt(sum / d.length);
-      reports.push({ name, seconds, peak, rms, dBFS: 20 * Math.log10(Math.max(1e-10, rms)), sourcesAfterRender: a.oneShots.size });
+      const tail = d.slice(-48000);
+      const tailRms = Math.sqrt(tail.reduce((n,x) => n+x*x, 0) / tail.length);
+      reports.push({ name, seconds, peak, rms, tailRms, dBFS: 20 * Math.log10(Math.max(1e-10, rms)), sourcesAfterRender: a.oneShots.size });
       ensure(peak < 0.9, `${name} clips or exceeds output headroom`);
       if (capture) {
         const out = new Uint8Array(44 + d.length * 2), view = new DataView(out.buffer);
@@ -42,7 +44,7 @@ try {
         let binary = ''; for (let i = 0; i < out.length; i += 8192) binary += String.fromCharCode(...out.subarray(i, i + 8192));
         wavs.push({ name, base64: btoa(binary) });
       }
-      return { peak, rms };
+      return { peak, rms, tailRms };
     }
     const ambient = await render('ambient', 3, a => a.startAmbience());
     const replay = await render('replay', 3, a => { a.startAmbience(); a.stopAmbience(); a.startAmbience(); });
@@ -53,6 +55,11 @@ try {
     // A smoothed slider has a brief transition; check the existing full-tail test below.
     const chase = await render('A-chase', 13, a => { a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true); }, true);
     ensure(chase.rms > backgroundMuted.rms * 1.2, 'Chase warning lost with background muted');
+    const stopped = await render('A-chase-stop', 6, a => {
+      a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true);
+      a.ctx.suspend(2).then(() => { a.setTension(0, false); return a.ctx.resume(); });
+    }, true);
+    ensure(stopped.tailRms < 0.00001, 'Chase soundtrack keeps playing after losing its target');
     await render('A-jumpscare', 3, a => a.jumpscare(), true);
     await render('A-ritual', 5, a => a.ritual(), true);
     await render('A-coincident-events', 6, a => { a.startAmbience(); a.setTension(1, true); a.ritual(); a.jumpscare(); a.fireWhoosh(0, 0, 0); a.heartbeat(0.1, 1); });
