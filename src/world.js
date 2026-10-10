@@ -11,6 +11,7 @@ import { buildLandmarks, buildCarp } from './landmarks.js';
 import { SIGN_NAMES, SIGN_COLUMNS } from './frontages.js';
 import { buildDrops } from './drops.js';
 import { scooterGeometry } from './scooter.js';
+import { buildParkProps } from './park-props.js';
 import { Apparitions } from './apparitions.js';
 import { buildShrine, updateShrine } from './shrines.js';
 
@@ -572,17 +573,7 @@ export class World {
         return M(x + Math.cos(a) * 0.6, L.heightAt(x, z) + 3.4 + k * 0.5, z + Math.sin(a) * 0.6, a, 0, 0, 1.1 + ((i * 7 + k) % 5) * 0.12);
       }, 600);
     }
-    const benches = by('bench');
-    if (benches.length) {
-      const g = mergeParts([
-        { geo: new THREE.BoxGeometry(1.5, 0.08, 0.45), matrix: M(0, 0.45, 0) },
-        { geo: new THREE.BoxGeometry(0.12, 0.45, 0.4), matrix: M(-0.6, 0.22, 0) },
-        { geo: new THREE.BoxGeometry(0.12, 0.45, 0.4), matrix: M(0.6, 0.22, 0) },
-      ]);
-      const m = new THREE.InstancedMesh(g, this.mat({ map: this.tex.concrete_color, color: 0xa8a49a }), benches.length);
-      benches.forEach((p, i) => m.setMatrixAt(i, M(p.x, 0, p.z, p.rot + Math.PI / 2)));
-      this.add(m);
-    }
+    buildParkProps(this);
     const bikes = by('bike');
     if (bikes.length) {
       const geometries=scooterGeometry();
