@@ -437,7 +437,7 @@ export class AudioEngine {
   }
 
   // Compatibility name for Game's positional ghost voice hook. The recording
-  // is a ghostly female cry; the 35 s phrase leaves long quiet gaps.
+  // is a woman sobbing; the 35 s phrase leaves breathing room before repeat.
   lullaby() {
     this.buffers._ghostCry ||= this.vocalPhrase('femalecry', 35);
     const handle = this.loop('_ghostCry', 3);

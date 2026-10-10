@@ -23,7 +23,7 @@ Repro trước sửa: host tải chậm hơn client để ép ready đến sớm
 - `tools/verify-gameplay-round-replay.mjs`: PASS 3 ván PeerJS liên tiếp cùng seed 42, ID khác nhau; ready đến sớm, gói ready/go của ván cũ, fullscreen treo, hủy lúc loading, timer cũ, spectator PC/touch (cả hướng nhìn khi trốn và độ cao mắt khi đạp xe), đổi người một lần mỗi thao tác và fallback khi người đang xem rời.
 - Toàn bộ B `verify-gameplay-solo`, `verify-gameplay-coop`, `verify-gameplay-ghost`: PASS, không có console/page error. Solo đi bộ 372 m + đạp xe 4.672 m đến dawn, không teleport; touch nhặt đồ, thuê/đạp/phanh xe và journal. Co-op 3 context kiểm unlock/chứng cứ/dây đồng thời, sync/repair, vật phẩm rơi khi chết/rời. Ghost kiểm director và apparition thật.
 - `PARTY_ROUND_PLAYERS=8 PARTY_EXPECT_UNIQUE_SPAWNS=8 ... tools/verify-party-peerjs.mjs`: PASS 8 context vào trận, 8 vị trí spawn riêng, 7 spectator targets, 28 cặp voice, version gate, người thứ 9 bị từ chối, chết/rời/snapshot và live difficulty. Dùng microphone giả.
-- `tools/verify-horror-audio.mjs`: PASS. Nhạc truy đuổi cùng giọng cười nữ RMS 0,040; sau khi tắt, RMS giây cuối 0. Master mute 0, ambient mute giữ cảnh báo; peak khi các hiệu ứng đồng thời 0,782 (<0,9). Dedupe, teardown, replay, reset/dispose nhân vật đều pass.
+- `tools/verify-horror-audio.mjs`: PASS. Nhạc truy đuổi cùng giọng cười nữ RMS 0,040; sau khi tắt, RMS giây cuối 0. Master mute 0, ambient mute giữ cảnh báo; peak khi các hiệu ứng đồng thời 0,784 (<0,9). Dedupe, teardown, replay, reset/dispose nhân vật đều pass.
 
 Browser scripts chạy với `DANANG_URL=http://127.0.0.1:5204`, `PLAYWRIGHT_MODULE` và `DANANG_CHROMIUM` chỉ định Chromium có sẵn. Dev không có TURN env: đặt `DANANG_TEST_ICE_URL=https://chillnight.thezah.space/api/ice` để fixture lấy credential tạm qua endpoint công khai; không đọc/lưu API token nhà cung cấp. Bỏ biến này để test endpoint local. Bản replay/party bỏ continuous render/precompile trong harness, dùng render thật cho screenshot; không phải bằng chứng FPS. Solo/co-op/ghost giữ render thực.
 
@@ -31,7 +31,7 @@ Reports và screenshot/WAV nằm trong `raw/verification/` (ignored), gồm `rou
 
 ## Bổ sung giọng ma nữ
 
-Theo phản hồi mới, tiếng khóc bên sông và tiếng cười khi ma đuổi dùng bản thu diễn viên nữ CC0, giữ cao độ tự nhiên. Lớp cười bắt đầu cùng nhạc truy đuổi và dừng theo mục tiêu; bỏ montage moan/howl cũ ở các lớp này. Theo phản hồi “chưa đủ ghê”, bản thứ hai dùng diễn xuất Female Ghost Crying, tiếng Evil Cackle và lớp cười đáp; thêm reverse echo/giọng bóng nhỏ, chu kỳ cười 13 giây có hơn 6 giây yên. Nguồn, xử lý, nhịp phát và bằng chứng audio trong [GHOST_VOICES.md](GHOST_VOICES.md). Bản thu đầu đã chạy lại build, audio, replay và toàn bộ B solo/co-op/ghost, đều PASS. Đợt xử lý horror thứ hai chạy lại build/audio/replay; không đổi logic AI/quest/network.
+Theo phản hồi mới, tiếng khóc bên sông và tiếng cười khi ma đuổi dùng bản thu diễn viên nữ CC0, giữ cao độ tự nhiên. Lớp cười bắt đầu cùng nhạc truy đuổi và dừng theo mục tiêu; bỏ montage moan/howl cũ ở các lớp này. Bản cuối giữ tiếng phụ nữ khóc của bản đầu theo phản hồi chủ dự án; tiếng cười dùng Evil Cackle và lớp cười đáp, chu kỳ 13 giây có hơn 6 giây yên. File khóc khôi phục byte-for-byte, file cười không đổi. Nguồn, xử lý, nhịp phát và bằng chứng audio trong [GHOST_VOICES.md](GHOST_VOICES.md). Bản thu đầu đã chạy lại build, audio, replay và toàn bộ B solo/co-op/ghost, đều PASS. Đợt xử lý horror thứ hai chạy lại build/audio/replay; không đổi logic AI/quest/network.
 
 ## Chưa kiểm chứng
 

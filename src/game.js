@@ -1470,7 +1470,7 @@ export class Game {
         const z = this.camera.position.z + Math.sin(a) * 12;
         this.audio.play('femalecry', {
           pos: [bankX, this.level.heightAt(bankX, z) + 1.6, z],
-          vol: 0.4, rate: 1, duration: 10.6, attack: 0.5, release: 1.2,
+          vol: 0.4, rate: 1, duration: 9, attack: 0.5, release: 1.2,
           reverb: 0.35, ref: 8, maxDistance: 90,
         });
       } else if (meAlive && !this.over && !pursuing && !nearRiver) {

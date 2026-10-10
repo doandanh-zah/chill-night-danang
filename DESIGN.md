@@ -65,7 +65,7 @@ failing) rises with the stage, 0–6, like the old incense count did.
 
 ## The ghost (ma nữ áo trắng)
 
-White áo dài, long black hair hanging over her face, floating rather than walking, head tilted, sudden twitches. Lamps flicker around her and a female ghost cry with reverse reflections carries from where she is. Jumpscare: she rushes in and the hair parts to show her face.
+White áo dài, long black hair hanging over her face, floating rather than walking, head tilted, sudden twitches. Lamps flicker around her and recorded female sobbing carries from where she is. Jumpscare: she rushes in and the hair parts to show her face.
 
 | State | Behaviour |
 |---|---|

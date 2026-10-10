@@ -14,9 +14,9 @@ RAW = ROOT / 'raw/female-ghost-voices'
 RAW.mkdir(parents=True, exist_ok=True)
 
 SOURCES = [
-    ('cry-ghost.mp3',
-     'https://cdn.freesound.org/previews/238/238501_3298571-hq.mp3',
-     'fa734cd3632f788072029aff242638d53c220df1927e85931147f914aa3a702f'),
+    ('cry-source.mp3',
+     'https://cdn.freesound.org/previews/172/172738_3223507-hq.mp3',
+     'f199c9b1365730331e82d60c465a41ecfb3c7674754ab0cb7138f3c285a9589b'),
     ('laugh-evil.ogg',
      'https://opengameart.org/sites/default/files/evil_cackle_laugh_2.ogg',
      '215caebb11ca96d22eea36a68e16ffcfa7479c835e3927a21fe90a7880c8bc9c'),
@@ -33,19 +33,11 @@ for filename, url, digest in SOURCES:
     if not source.exists():
         source.write_bytes(data)
 
-# Reverse echo draws into the first sob; sparse reflections recede afterwards.
-# A quiet, slightly sharp double trembles around the original woman's voice.
+# Restore the first female sobbing performance requested by the owner.
+# Keep the natural pitch and the same filtering/level/fades as the first pass.
 CRY = (
-    '[0:a]aformat=channel_layouts=mono,aresample=44100,'
-    'highpass=f=150,lowpass=f=6800,equalizer=f=2600:t=q:w=1:g=2,asplit=4[d][r][s][w];'
-    '[d]adelay=900,volume=1[dry];'
-    '[r]areverse,aecho=0.8:0.7:180|460|900:0.24|0.16|0.10,areverse,volume=0.22[pre];'
-    '[s]asetrate=45202.5,aresample=44100,tremolo=f=4.3:d=0.28,'
-    'adelay=957,volume=0.14[shadow];'
-    '[w]aecho=0.8:0.7:173|461|971:0.28|0.17|0.10,adelay=900,volume=0.24[wet];'
-    '[dry][pre][shadow][wet]amix=inputs=4:normalize=0,'
-    'loudnorm=I=-19:TP=-3.5:LRA=10,apad,atrim=duration=10.6,'
-    'afade=t=in:d=0.12,afade=t=out:st=9.4:d=1.2[out]'
+    '[0:a]highpass=f=100,lowpass=f=6500,loudnorm=I=-23:TP=-3:LRA=9,'
+    'afade=t=in:d=0.15,afade=t=out:st=26:d=0.5[out]'
 )
 
 # A sharper cackle answers a delayed second female performance. Short unequal
@@ -65,7 +57,7 @@ LAUGH = (
 )
 
 for output, inputs, graph in [
-    ('femalecry.mp3', ['cry-ghost.mp3'], CRY),
+    ('femalecry.mp3', ['cry-source.mp3'], CRY),
     ('femalelaugh.mp3', ['laugh-evil.ogg', 'laugh-source.ogg'], LAUGH),
 ]:
     target = ROOT / 'public/assets/sfx' / output

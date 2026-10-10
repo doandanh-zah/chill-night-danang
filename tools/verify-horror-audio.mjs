@@ -16,7 +16,7 @@ try {
     const ensure = (ok, msg) => { if (!ok) throw new Error(msg); };
     const buffers = loaded.buffers;
     ensure(['femalecry', 'femalelaugh', 'fscream2', 'fscream3', 'creak2'].every(n => buffers[n]), 'Required actor recordings decode');
-    ensure(buffers.femalecry.duration > 10 && buffers.femalelaugh.duration > 6, 'Horror performances must include their reflection tails');
+    ensure(buffers.femalecry.duration > 25 && buffers.femalelaugh.duration > 6, 'Restored sobbing and approved laughter must decode in full');
     await loaded.ctx.close();
     const reports = [], wavs = [];
     async function render(name, seconds, action, capture = false) {
