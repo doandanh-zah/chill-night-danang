@@ -16,7 +16,7 @@ try {
     const ensure = (ok, msg) => { if (!ok) throw new Error(msg); };
     const buffers = loaded.buffers;
     ensure(['femalecry', 'femalelaugh', 'fscream2', 'fscream3', 'creak2'].every(n => buffers[n]), 'Required actor recordings decode');
-    ensure(buffers.femalecry.duration > 25 && buffers.femalelaugh.duration > 4, 'Vocal recordings must not be empty/truncated');
+    ensure(buffers.femalecry.duration > 10 && buffers.femalelaugh.duration > 6, 'Horror performances must include their reflection tails');
     await loaded.ctx.close();
     const reports = [], wavs = [];
     async function render(name, seconds, action, capture = false) {
@@ -55,17 +55,17 @@ try {
     const backgroundMuted = await render('background-mute', 3, a => { a.startAmbience(); a.setAmbientVolume(0); });
     const cry = await render('A-female-cry', 12, a => {
       const voice = a.lullaby(); ensure(voice, 'Female crying voice failed to start');
-      ensure(voice.src.playbackRate.value === 1, 'Female crying pitch must stay natural');
+      ensure(voice.src.playbackRate.value === 1, 'Prepared female crying must play at its intended speed');
       voice.setPos(0, 0, -2); voice.setVol(1);
     }, true);
     ensure(cry.rms > 0.001, 'Female crying is inaudible');
-    await render('A-female-laugh', 6, a => a.play('femalelaugh', { vol: 0.55, rate: 1 }), true);
+    await render('A-female-laugh', 8, a => a.play('femalelaugh', { vol: 0.55, rate: 1 }), true);
     const laugh = await render('A-chase-laugh', 7, a => {
       a.startAmbience(); a.setAmbientVolume(0); a.setTension(1, true);
-      ensure(a.chaseLaugh?.src.playbackRate.value === 1, 'Chase must start the recorded female laugh at natural pitch');
+      ensure(a.chaseLaugh?.src.playbackRate.value === 1, 'Chase must play the prepared female laugh at its intended speed');
       const first = a.chaseLaugh;
       a.setTension(1, true); ensure(a.chaseLaugh === first, 'Frame updates must not restart laughter');
-      ensure(a.chaseLaugh.src.buffer.getChannelData(0).slice(-48000).every(x => x === 0), 'Laughter loop lacks a silent gap');
+      ensure(a.chaseLaugh.src.buffer.getChannelData(0).slice(-6 * 48000).every(x => x === 0), 'Laughter must leave at least six quiet seconds between phrases');
     });
     ensure(laugh.rms > 0.001, 'Chase with recorded laughter is inaudible');
     // A smoothed slider has a brief transition; check the existing full-tail test below.

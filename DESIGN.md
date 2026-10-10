@@ -65,7 +65,7 @@ failing) rises with the stage, 0–6, like the old incense count did.
 
 ## The ghost (ma nữ áo trắng)
 
-White áo dài, long black hair hanging over her face, floating rather than walking, head tilted, sudden twitches. Lamps flicker around her and recorded female sobbing carries from where she is. Jumpscare: she rushes in and the hair parts to show her face.
+White áo dài, long black hair hanging over her face, floating rather than walking, head tilted, sudden twitches. Lamps flicker around her and a female ghost cry with reverse reflections carries from where she is. Jumpscare: she rushes in and the hair parts to show her face.
 
 | State | Behaviour |
 |---|---|
@@ -100,7 +100,7 @@ Touch: left joystick (on a bike: up pedal, down brake, sideways steer; full push
 
 ## Audio
 
-Quiet continuous river, wind and low drone have their own Ambience setting (default 60%). Chase warnings, heartbeat, ghost sounds and interaction feedback follow the main volume. Recorded female laughter and a low string-and-pulse score start for the detected player during the warning/chase, or while the ghost investigates their hiding spot; both fade out when pursuit ends, on death or round exit. High-frequency synthetic cricket tones and repeating altar/exit bells have been removed. Ambience resumes when starting another round.
+Quiet continuous river, wind and low drone have their own Ambience setting (default 60%). Chase warnings, heartbeat, ghost sounds and interaction feedback follow the main volume. A sharp female cackle with an answering ghost laugh and a low string-and-pulse score start for the detected player during the warning/chase, or while the ghost investigates their hiding spot; both fade out when pursuit ends, on death or round exit. High-frequency synthetic cricket tones and repeating altar/exit bells have been removed. Ambience resumes when starting another round.
 
 ## Pickups
 

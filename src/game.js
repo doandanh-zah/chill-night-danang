@@ -508,7 +508,7 @@ export class Game {
           pos: [this.mon.x, this.level.heightAt(this.mon.x, this.mon.z) + 2.2, this.mon.z],
           vol: ev.vol ?? (female ? 0.4 : 1),
           rate: female ? 1 : ev.rate ?? 1,
-          duration: female ? 4.5 : undefined,
+          duration: female ? (ev.name === 'femalelaugh' ? 6.3 : 5) : undefined,
           attack: female ? 0.15 : undefined,
           release: female ? 0.5 : undefined,
           reverb: female ? 0.3 : 0.8,
@@ -966,7 +966,7 @@ export class Game {
           else if (e.type === 'wake') this.hostEvent({ k: 'wake' });
           else if (e.type === 'open') this.hostEvent({ k: 'open', spot: e.spot });
           else if (e.type === 'sfx') {
-            // Generic AI cues use an actual female performance at natural pitch.
+            // Generic AI cues use the prepared female horror performances.
             const n = e.name === 'growl' ? 'femalecry' : e.name === 'roar' ? 'femalelaugh' : e.name;
             this.hostEvent({ k: 'msfx', name: n, rate: e.rate, target: this.ai.targetId });
           }
@@ -1470,7 +1470,7 @@ export class Game {
         const z = this.camera.position.z + Math.sin(a) * 12;
         this.audio.play('femalecry', {
           pos: [bankX, this.level.heightAt(bankX, z) + 1.6, z],
-          vol: 0.4, rate: 1, duration: 9, attack: 0.5, release: 1.2,
+          vol: 0.4, rate: 1, duration: 10.6, attack: 0.5, release: 1.2,
           reverb: 0.35, ref: 8, maxDistance: 90,
         });
       } else if (meAlive && !this.over && !pursuing && !nearRiver) {

@@ -1,29 +1,32 @@
 # Giọng ma nữ — 10/10/2026
 
-PR #11 bổ sung bản thu giọng nữ theo yêu cầu chủ dự án. Giữ cao độ/tốc độ nói tự nhiên; tiếng khóc/cười không còn ghép từ monster moan, tiếng sói hay gỗ cót két.
+PR #11 bổ sung bản thu giọng nữ. Sau phản hồi “chưa đủ ghê”, bản thứ hai thay tiếng nức nở mềm bằng diễn xuất Female Ghost Crying và dùng Evil Cackle Laugh 2 làm tiếng cười chính, thêm sound design kinh dị. Không dùng moan quái vật, tiếng sói hay giọng AI.
 
-## Nguồn và xử lý
+## Nguồn
 
-| File game | Bản thu / tác giả | Giấy phép | Dung lượng |
+| Bản thu / tác giả | Giấy phép | Nguồn dùng | Vai trò |
 |---|---|---|---|
-| `public/assets/sfx/femalecry.mp3` | [crying woman.wav — AlucardsBride](https://freesound.org/people/AlucardsBride/sounds/172738/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 319.156 byte |
-| `public/assets/sfx/femalelaugh.mp3` | [Ghostly Cackle Laugh 1 — AuraVoice / Nocturnal_Vanguard](https://opengameart.org/content/ghostly-cackle-laugh-1) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 51.140 byte |
+| [Female Ghost Crying — mvVoiceActing](https://freesound.org/people/mvVoiceActing/sounds/238501/) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | MP3 HQ công khai của trình nghe Freesound, 194.816 byte, 8,28 giây | Giọng khóc chính |
+| [Evil Cackle Laugh 2 — AuraVoice / Nocturnal_Vanguard](https://opengameart.org/content/evil-cackle-laugh-2) | CC0 | OGG tác giả phát hành, 71.692 byte, 2,78 giây | Cười độc ác chính |
+| [Ghostly Cackle Laugh 1 — AuraVoice / Nocturnal_Vanguard](https://opengameart.org/content/ghostly-cackle-laugh-1) | CC0 | OGG tác giả phát hành, 102.354 byte, 4,20 giây | Lớp cười đáp nhỏ phía sau |
 
-Nguồn khóc: bản MP3 HQ công khai mà trình nghe Freesound sử dụng (627.781 byte, 26,54 giây); không đăng nhập/tải WAV gốc. Nguồn cười: OGG tác giả phát hành trên OpenGameArt (102.354 byte, 4,20 giây), đã có vang từ bản thu. Bản nguồn giữ trong `raw/female-ghost-voices/` (ignored). Script `python3 scripts/prepare-female-ghost-voices.py` kiểm SHA-256 nguồn, cắt tần thấp thừa, cân mức âm, fade mép, xuất MP3 mono 44,1 kHz/96 kbps. Không đổi cao độ, không tạo giọng AI. Credit cũng ghi trong CREDITS.md.
+Không đăng nhập/tải WAV Freesound gốc. Bản nguồn và phiên bản đầu để đối chiếu nằm trong `raw/female-ghost-voices/` (ignored). Credit ghi trong CREDITS.md.
 
-## Trong game
+## Xử lý và nhịp phát
 
-- Ma bình tĩnh: tiếng phụ nữ khóc định vị theo vị trí ma, nghe trong 32 m, có khoảng lặng trong chu kỳ 35 giây. Tắt lớp khóc gần khi ma cảnh báo/rượt/bắt người.
-- Âm xa bên sông: đoạn khóc 9 giây ở phía bờ gần người chơi, giữ nhịp thưa của ambient cue; không dùng `howl`/`weird*` hay phát khi đang truy đuổi. Nếu đang nghe ma gần thì không phát thêm tiếng khóc bờ sông.
-- Phát hiện người chơi: bắt đầu tiếng cười nữ ngay cùng nhạc cảnh báo, lặp sau 11 giây (hơn 6 giây khoảng lặng mỗi vòng). Cùng main volume, vẫn nghe khi tắt ambience. Khi mất mục tiêu/chết/kết thúc/về phòng, nguồn cười fade và dừng; mỗi frame không tạo thêm nguồn.
-- Đồng đội gần ma nghe tiếng cười định vị của lần phát hiện. Người bị nhắm không bị chồng thêm bản cười đó lên lớp chase của mình. Growl/wake của ma cũng dùng đoạn khóc tự nhiên, không hạ giọng thành quái vật.
+`python3 scripts/prepare-female-ghost-voices.py` kiểm SHA-256 nguồn và chạy ffmpeg với graph cố định:
 
-Không đổi AI, quest graph, độ khó, phiên bản handshake hay đèn pin. Chưa nghe bằng loa/tai nghe hoặc thử Android vật lý; file nghe thử và kết quả Web Audio nằm trong `raw/verification/`.
+- Khóc: giọng chính giữ cao độ nguồn; reverse echo kéo vào tiếng khóc, phản xạ rời ở 173/461/971 ms. Lớp bóng nhỏ lệch cao độ +2,5%, rung nhẹ, không hạ thành giọng quái vật. EQ làm rõ giọng, cân mức -19 LUFS/true peak -3,5 dB trước fade.
+- Cười: Evil Cackle làm giọng chính; một lớp bóng nhỏ lệch +3%, lớp Ghostly Cackle đáp sau 1,05 giây, phản xạ không đều ở 127/373/811 ms. Cân mức -18 LUFS/true peak -3,5 dB trước fade.
+- Xuất mono MP3 44,1 kHz/96 kbps để spatialize trong game. Khóc 10,6 giây/127.313 byte; cười 6,3 giây/75.904 byte. Tổng 203.217 byte (khoảng 198 KiB).
+- Khi bình tĩnh, ma khóc định vị trong 32 m, chu kỳ 35 giây có hơn 24 giây khoảng lặng. Bên sông, đoạn khóc ở bờ gần người chơi chỉ phát khi không có ma gần/không truy đuổi, giữ timer ambient thưa 20–55 giây.
+- Khi bị phát hiện, người bị nhắm nghe tiếng cười cùng nhạc cảnh báo. Chu kỳ 13 giây có hơn 6 giây yên giữa các câu cười; frame mới không tạo nguồn chồng. Cả hai fade/dừng khi mất mục tiêu, chết, kết thúc hoặc về phòng.
+- Đồng đội gần ma nghe cue cười định vị; người bị nhắm không nghe thêm cue trùng. Giọng chính trong asset đã xử lý phát ở rate 1. Main volume điều khiển cả hai; tắt ambience vẫn giữ cảnh báo.
+
+Không đổi AI, quest graph, độ khó, phiên bản handshake hay đèn pin. Mức độ gây sợ cần chủ dự án nghe đánh giá; kiểm tra kỹ thuật không chứng minh cảm giác kinh dị. Chưa thử loa/tai nghe hoặc Android vật lý.
 
 ## Kiểm chứng
 
-- Production build: PASS. Hai asset mới tổng cộng 370.296 byte (khoảng 362 KiB).
-- `verify-horror-audio`: PASS decode bản khóc >25 giây/bản cười >4 giây; cả hai giữ playbackRate 1. Render tiếng khóc RMS 0,0153, tiếng cười 0,0239. Lớp cười chase chỉ có một nguồn, có khoảng lặng, dừng khi mất mục tiêu; RMS phần đuôi sau fade bằng 0. Master mute, ambient mute, teardown/replay và headroom đều pass (peak đồng thời 0,773 <0,9).
-- `verify-gameplay-round-replay`: PASS thêm tiếng cười chỉ bật cho người bị nhắm; tiếng khóc ở bờ sông dùng giọng nữ rate 1, không phát tiếp khi đang truy đuổi. Giữ nguyên các kiểm tra 3 ván PeerJS và spectator PC/touch.
-- Chạy lại toàn bộ B browser với asset mới: solo/co-op/ghost đều PASS, không có console/page error. Logic B và party 8 người đã pass ở commit sửa lifecycle trước; đợt thêm audio không đổi các logic đó.
-- File nghe thử thực qua Web Audio: `raw/verification/A-female-cry.wav`, `A-female-laugh.wav`; báo cáo `A-audio-report.json` và `round-replay-spectator.json`.
+Bản đầu đã pass build, audio, replay và toàn bộ B logic/solo/co-op/ghost; party 8 người đã pass ở commit sửa lifecycle trước. Bản thứ hai chạy lại build, Web Audio và 3 ván PeerJS/spectator vì chỉ đổi asset âm thanh, nhịp phát và độ dài cue. Build và Web Audio: PASS. Khóc RMS 0,0225, cười 0,0313; peak các hiệu ứng đồng thời 0,782 (<0,9). Khi mất mục tiêu, RMS giây cuối bằng 0. Master mute, ambient mute, khoảng lặng ≥6 giây, dedupe và teardown/replay đều pass. Replay: PASS 3 ván liên tiếp, tiếng cười theo mục tiêu, khóc bờ sông, spectator PC/touch và cleanup. Lượt đầu timeout 30 giây ở thao tác click bắt đầu ván thứ ba; giữ lại báo cáo lỗi và chạy lại nguyên script, không thay product/harness, đã pass. Nguyên nhân timeout chưa xác định.
+
+Bản render qua Web Audio: `raw/verification/A-female-cry.wav`, `A-female-laugh.wav`. Báo cáo: `A-audio-report.json`, `round-replay-spectator.json`.

@@ -1,5 +1,5 @@
 // Web Audio engine: positional one-shots, synthesized night ambience (river,
-// wind, distant motorbikes, drone, heartbeat, recorded chase/breath),
+// wind, distant motorbikes, drone, heartbeat, recorded female ghost voices),
 // and a shared reverb send for the echo between the buildings.
 
 const SFX = [
@@ -233,7 +233,7 @@ export class AudioEngine {
     this.play('fscream3', { ...opts, vol: 0.22, rate: 0.64, delay: 0.34, duration: 1.3, attack: 0.15, reverb: 0.3, lowpass: 3200 });
   }
 
-  // Preserve the actor's natural voice, then leave silence between phrases.
+  // Play the prepared female performance, then leave silence between phrases.
   // No lowered monster moans, animal howls or synthetic replacement voice.
   vocalPhrase(name, seconds, at = 0.15) {
     const source = this.buffers[name];
@@ -253,7 +253,7 @@ export class AudioEngine {
 
   startChaseLaugh() {
     this.stopChaseLaugh();
-    const buffer = this.buffers._chaseLaugh ||= this.vocalPhrase('femalelaugh', 11);
+    const buffer = this.buffers._chaseLaugh ||= this.vocalPhrase('femalelaugh', 13);
     if (!buffer) return;
     const c = this.ctx, src = c.createBufferSource(), gain = c.createGain();
     src.buffer = buffer;
@@ -437,7 +437,7 @@ export class AudioEngine {
   }
 
   // Compatibility name for Game's positional ghost voice hook. The recording
-  // is a woman sobbing; the 35 s phrase includes breathing room before repeat.
+  // is a ghostly female cry; the 35 s phrase leaves long quiet gaps.
   lullaby() {
     this.buffers._ghostCry ||= this.vocalPhrase('femalecry', 35);
     const handle = this.loop('_ghostCry', 3);
