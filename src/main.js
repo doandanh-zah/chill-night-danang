@@ -738,7 +738,7 @@ function step(render) {
   } else {
     input.takeActions();
     if (attract && render) updateAttract(dt);
-    if (render) post?.render(elapsed, 0.08, 0, 0);
+    if (render) post?.render(elapsed, 0, 0, 0);
   }
 }
 // Frame cap (30/60 in Settings): uncapped 90–144 Hz displays doubled the GPU
