@@ -1,11 +1,16 @@
-// Fetch the baked local database once; keep its 2.7 MB out of the JS parser.
+// Fetch the baked local database once; keep the source and street layout out of the JS parser.
 // Node verification reads the same file, without making a network request.
 async function loadMap() {
   if (typeof document === 'undefined') {
     const nodeModule = 'node:fs/promises';
     const { readFile } = await import(/* @vite-ignore */ nodeModule);
     const path = '../public/assets/data/danang-map.json';
-    return JSON.parse(await readFile(new URL(/* @vite-ignore */ path, import.meta.url), 'utf8'));
+    const streetsPath = '../public/assets/data/danang-streets.json';
+    const [data, streets] = await Promise.all([
+      readFile(new URL(/* @vite-ignore */ path, import.meta.url), 'utf8').then(JSON.parse),
+      readFile(new URL(/* @vite-ignore */ streetsPath, import.meta.url), 'utf8').then(JSON.parse),
+    ]);
+    return withStreets(data, streets);
   }
   const url = `${import.meta.env.BASE_URL}assets/data/danang-map.json`;
   try {
@@ -13,7 +18,9 @@ async function loadMap() {
     if (!response.ok) throw new Error(`Map HTTP ${response.status}`);
     const data = await response.json();
     if (!data.roads?.length || !data.buildings?.length || !data.streetNodes || !data.places) throw new Error('Invalid Da Nang database');
-    return data;
+    const streetsResponse = await fetch(`${import.meta.env.BASE_URL}assets/data/danang-streets.json`);
+    if (!streetsResponse.ok) throw new Error(`Street layout HTTP ${streetsResponse.status}`);
+    return withStreets(data, await streetsResponse.json());
   } catch (error) {
     const boot = document.querySelector('#boot');
     if (boot) {
@@ -24,9 +31,17 @@ async function loadMap() {
     throw error;
   }
 }
-// Expand invented infill rows into lot footprints. They join `buildings` so that
-// collision, minimap and prop clearance treat them as solid; OSM records keep
-// their ids and `heightSource`, and every lot is marked `kind: 'infill'`.
+function withStreets(data, streets) {
+  if (streets.sourceSha256 !== data.sourceSha256 || streets.version !== 1 || !streets.infill?.length)
+    throw new Error('Street layout does not match the OSM map; run npm run bake:streets');
+  // Retain established scenery outside the new playable-block bake. Avoid
+  // adding a legacy rectangle on top of a newly partitioned frontage.
+  const legacy = expandInfill({ ...data, buildings: [...data.buildings] }).infillLots.filter((b) => {
+    const xs = b.points.map((p) => p[0]), zs = b.points.map((p) => p[1]);
+    return Math.max(...xs) < -160 || Math.min(...xs) > 1760 || Math.max(...zs) < -160 || Math.min(...zs) > 1360;
+  });
+  return { ...data, osmBuildingCount: data.buildings.length, infillLots: [...legacy, ...streets.infill], buildings: [...streets.buildings, ...legacy, ...streets.infill], streets };
+}
 export const FLOOR = { ground: 3.8, upper: 3.4, parapet: 0.6 };
 function expandInfill(data) {
   data.infillLots = [];
@@ -54,4 +69,4 @@ function expandInfill(data) {
   }
   return data;
 }
-export default expandInfill(await loadMap());
+export default await loadMap();

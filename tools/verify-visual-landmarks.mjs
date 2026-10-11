@@ -86,7 +86,7 @@ try {
         chunks: w.cityChunks?.length,
         cityStats: w.cityStats || null,
         roadStats: w.roadStats || null,
-        towers: ['Trung tâm Hành chính TP Đà Nẵng', 'Courtyard by Marriott Danang Han River', 'Novotel Danang Premier Han River'].map(named),
+        towers: ['Trung tâm Hành chính TP Đà Nẵng', 'M Landmark / Courtyard Danang Han River', 'Novotel Danang Premier Han River'].map(named),
         hanBridge: named('Cầu Sông Hàn'),
       };
     });
@@ -145,7 +145,7 @@ try {
         };
         const mean = (pts) => pts.slice(0, -1).reduce((c, p, _, a) => [c[0] + p[0] / a.length, c[1] + p[1] / a.length], [0, 0]);
         const admin = find('Trung tâm Hành chính TP Đà Nẵng'),
-          flag = find('Courtyard by Marriott Danang Han River');
+          flag = find('M Landmark / Courtyard Danang Han River');
         const part = CITY.buildingParts.find((p) => p.id === 'way/1101626174'),
           court = CITY.buildings.find((b) => b.id === 'way/754677605');
         const novotel = find('Novotel Danang Premier Han River'),
@@ -156,19 +156,20 @@ try {
           adminTop: new THREE.Box3().setFromObject(admin).max.y,
           adminOffset: Math.hypot(...admin.userData.center.map((v, i) => v - mean(part.points)[i])),
           flagTop: new THREE.Box3().setFromObject(flag).max.y,
+          flagBodyHeight: flag.userData.height,
           flagBox: new THREE.Box3().setFromObject(flag),
           courtBounds: court.points.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]),
         };
         const inPlay = (b) => b.points.every(([x, z]) => x > 150 && x < 1450 && z > 150 && z < 1050);
-        const osm = CITY.buildings.find((b) => !b.infill && inPlay(b) && b.points.length === 5 && b.height == null);
-        const lot = CITY.infillLots.find(inPlay);
+        const osm = CITY.buildings.find((b) => !b.infill && !b.procedural && inPlay(b) && b.points.length === 5 && b.height == null);
+        const lot = CITY.infillLots.find((b) => inPlay(b) && Math.hypot(b.points[b.frontage?.edge ?? 0][0] - b.points[(b.frontage?.edge ?? 0) + 1][0], b.points[b.frontage?.edge ?? 0][1] - b.points[(b.frontage?.edge ?? 0) + 1][1]) > 4);
         const other = CITY.buildings.find((b) => !b.infill && b !== osm && inPlay(b) && b.points.length >= 5);
         const saved = L.interiors;
         // Three entry shapes: plain id, { id, door }, and E's { id: n, osmId, door: { x, z, edge, width } }.
-        const a = other.points[0], b = other.points[1];
+        const a = other.points[0], b = other.points[1], lotEdge = lot.frontage?.edge ?? 0, la = lot.points[lotEdge], lb = lot.points[lotEdge + 1];
         L.interiors = [
           osm.id,
-          { id: lot.id, door: { x: (lot.points[0][0] + lot.points[1][0]) / 2, z: (lot.points[0][1] + lot.points[1][1]) / 2 }, doorWidth: 1.8 },
+          { id: lot.id, door: { x: (la[0] + lb[0]) / 2, z: (la[1] + lb[1]) / 2 }, doorWidth: 1.8 },
           { id: 0, osmId: other.id, door: { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, edge: 0, width: 1.2 } },
         ];
         const World = g.world.constructor,
@@ -181,7 +182,8 @@ try {
       const c = stats.contract;
       assert(Math.abs(c.adminTop - 166.8) < 0.5, `Admin Centre top ${c.adminTop} m is the OSM 166.8 m`);
       assert(c.adminOffset < 0.5, 'Admin tower centred on its OSM building:part');
-      assert(c.flagTop > 150 && c.flagTop < 151.5, `Courtyard top ${c.flagTop} m is the OSM 150 m (+LED crown)`);
+      assert.equal(c.flagBodyHeight, 150, 'M Landmark body keeps its OSM 150 m height');
+      assert(Math.abs(c.flagTop - 154) < 0.5, `M Landmark top ${c.flagTop} m includes the current 4 m rooftop volume`);
       assert(Math.abs(c.flagBox.min.x - c.courtBounds[0]) < 0.6 && Math.abs(c.flagBox.max.z - c.courtBounds[3]) < 0.6, 'Courtyard on its OSM outline');
       assert(Math.abs(c.novotelTop - 166) < 0.6, `Novotel frame top ${c.novotelTop} m is the OSM 166 m`);
       assert(c.novotelOffset < 0.5, 'Novotel tower centred on its OSM building:part');
@@ -191,8 +193,8 @@ try {
       assert(flag, 'Courtyard flag tower is in the scene');
       assert(stats.cityStats?.infill > 0, 'Infill tube houses fill unmapped street frontage');
       assert.equal(stats.roadStats?.drawnUnderRamp, 0, 'No street strip is drawn through a Dragon Bridge ramp');
-      assert(stats.roadStats.clippedUnderRamp > 0, 'Streets that met the ramp were clipped at its edge');
-      assert(stats.roadStats.clippedKerb > 0, 'Kerbs stop at crossing carriageways');
+      assert(stats.roadStats.joined && stats.roadStats.approachCutArea > 0, 'Streets that met the ramp were clipped at its edge');
+      assert(stats.roadStats.carriageBoundaries > 0, 'Kerbs stop at crossing carriageways');
       assert.equal(stats.towers[0].position.join(), '0,0,0', 'Towers keep OSM world coordinates (no group offset)');
     }
     assert.deepEqual(errors, []);

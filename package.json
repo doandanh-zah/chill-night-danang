@@ -10,13 +10,16 @@
     "preview": "vite preview --host",
     "brand:generate": "node scripts/generate-brand-assets.mjs",
     "android:apk": "bash scripts/build-android.sh",
-    "verify:android": "node tools/verify-android-release.mjs"
+    "verify:android": "node tools/verify-android-release.mjs",
+    "bake:streets": "node tools/bake-streets.mjs",
+    "verify:streets": "node tools/verify-streets.mjs"
   },
   "dependencies": {
     "peerjs": "^1.5.5",
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "clipper-lib": "^6.4.2",
     "sharp": "0.34.5",
     "vite": "^8.3.3"
   }

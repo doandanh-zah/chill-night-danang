@@ -500,6 +500,7 @@ export class Level {
     this.polyCell = new Uint8Array(W * H); // BUILDING cell that comes from an outline
     this.solids = [];
     this.cellSolids = [];
+    this.navigationEdges = new Map();
     // Moving/parkable obstacles (bikes): circles {x, z, r}. Ghosts drift through them.
     this.dynamic = [];
     this.interiors = [];
@@ -553,12 +554,13 @@ export class Level {
 
   indexSolids(polys) {
     this.cellSolids = Array.from({ length: this.W * this.H }, () => null);
-    for (const item of polys) this.addSolid(item.points || item, item);
+    this.navigationEdges.clear();
+    for (const item of polys) this.addSolid(item.points || item, { ...item, navigation: true });
   }
 
   // bridge: part of the Dragon Bridge structure; sight: false for low objects
   // that do not block line of sight.
-  addSolid(points, { bridge = false, sight = true, id = null } = {}) {
+  addSolid(points, { bridge = false, sight = true, id = null, navigation = false } = {}) {
     const m = 0.8; // largest collision radius used anywhere
     const closed = points.length > 1 && points[0][0] === points.at(-1)[0] && points[0][1] === points.at(-1)[1];
     const pts = closed ? points.slice(0, -1) : points;
@@ -567,7 +569,7 @@ export class Level {
     // Scenery beyond the walkable district never touches a mover.
     if (b.x1 < -m || b.z1 < -m || b.x0 > this.size.x + m || b.z0 > this.size.z + m) return;
     const index = this.solids.length;
-    this.solids.push({ pts, bridge, sight, x0: b.x0, z0: b.z0, x1: b.x1, z1: b.z1 });
+    this.solids.push({ pts, bridge, sight, navigation, x0: b.x0, z0: b.z0, x1: b.x1, z1: b.z1 });
     if (id !== null) (this.solidIds ||= new Map()).set(id, index);
     const gx0 = Math.max(0, Math.floor((b.x0 - m) / CELL)),
       gx1 = Math.min(this.W - 1, Math.floor((b.x1 + m) / CELL));
@@ -673,7 +675,33 @@ export class Level {
     if (x > 0 && this.isOpen(c - 1)) out.push(c - 1);
     if (x < W - 1 && this.isOpen(c + 1)) out.push(c + 1);
     const [cx, cz] = this.center(c);
-    return out.filter((n) => interiorLOS(this, cx, cz, ...this.center(n)));
+    return out.filter((n) => this.navigationEdge(c, n) && interiorLOS(this, cx, cz, ...this.center(n)));
+  }
+
+  // Two open grid centres can straddle a narrow or angled building. Reject
+  // that connection using the same exact outline as collision and rendering.
+  // Cache geometry blockers; unlocked interiors disable their solid in place.
+  navigationEdge(c, n) {
+    const key = Math.min(c, n) * 2 + (Math.abs(c - n) === this.W ? 1 : 0);
+    let blockers = this.navigationEdges.get(key);
+    if (!blockers) {
+      const [ax, az] = this.center(c), [bx, bz] = this.center(n), dx = bx - ax, dz = bz - az;
+      blockers = [];
+      for (const id of new Set([...(this.cellSolids[c] || []), ...(this.cellSolids[n] || [])])) {
+        const s = this.solids[id];
+        if (!s.navigation) continue;
+        let crosses = inside(ax, az, s.pts) || inside(bx, bz, s.pts);
+        for (let i = 0, j = s.pts.length - 1; !crosses && i < s.pts.length; j = i++) {
+          const [px, pz] = s.pts[j], [qx, qz] = s.pts[i], ex = qx - px, ez = qz - pz, den = dx * ez - dz * ex;
+          if (Math.abs(den) < 1e-9) continue;
+          const t = ((px - ax) * ez - (pz - az) * ex) / den, u = ((px - ax) * dz - (pz - az) * dx) / den;
+          crosses = t >= 0 && t <= 1 && u >= 0 && u <= 1;
+        }
+        if (crosses) blockers.push(id);
+      }
+      this.navigationEdges.set(key, blockers);
+    }
+    return blockers.every((id) => this.solids[id].off);
   }
 
   // Directions (pointing into the cell) of solid neighbours (buildings or water).

@@ -25,7 +25,7 @@ npm run build
 
 | File | Role |
 |---|---|
-| `src/map-data.js`, `src/geography.js`, `public/assets/data/danang-map.json` | Baked ODbL city geography, projected metres and bridge transforms |
+| `src/map-data.js`, `src/geography.js`, `public/assets/data/danang-map.json`, `danang-streets.json` | Source ODbL geography and derived joined streets/perimeter houses, projected metres and bridge transforms |
 | `src/city.js` | Real road surfaces, OSM building footprints, chunked facades, quays and piers |
 | `src/landmark-data.js`, `src/landmarks.js` | APEC open roof, approximate Cham museum and carp sculpture; shared landmark collision footprints |
 | `src/object-placement.js`, `src/scooter.js` | Complete footprint clearance and instanced scooter geometry |
@@ -34,7 +34,7 @@ npm run build
 | `src/quest.js`, `src/quest-sites.js` | Story stages, host validation, wallet/items/bike ownership, snapshots; seeded quest locations |
 | `src/bike.js`, `src/quest-props.js` | Bicycle physics/collision/dismount; procedural bikes, rental rack, vending machine, ferry landing, keepsakes |
 | `src/street-layout.js` | OSM crossing/signal nodes aligned with carriageways |
-| `src/level.js`, `src/building-fit.js` | Seeded city/river generation, bridge deck height and solid sides, outline-accurate building collision and line of sight (4 m grid only for A*); OSM façades moved out of carriageways |
+| `src/level.js`, `src/building-massing.js` | Seeded city/river generation, bridge deck height and solid sides, exact footprint collision/navigation and shared-wall visibility |
 | `src/world.js` | Streets, tube houses, river, lamps and wires, props, ritual shrine, RGB grid lightmap |
 | `src/dragon.js` | Dragon Bridge model loading, LED colours, fire |
 | `src/sky.js`, `src/textures.js` | Night sky and skyline; procedural shutters, signs, windows |
@@ -52,7 +52,7 @@ Asset sources and licences: [CREDITS.md](CREDITS.md). The Dragon Bridge model is
 The bridge model in `public/assets/models/cau-rong.glb` was simplified from the 68 MB Sketchfab download (735k → 155k triangles, meshopt-compressed) and its deck height profile is stored in `BRIDGE_MODEL` in `src/config.js`.
 
 
-Map validation: `npm run verify:map`. Browser and two-tab PeerJS checks are in
+Map validation: `npm run verify:map`; street/house geometry: `npm run verify:streets`. Regenerate the derived layout with `npm run bake:streets` after changing source geography. See [street integration evidence](docs/STREETS_BUILDINGS_2026-10-11.md). Browser and two-tab PeerJS checks are in
 `tools/verify-browser.mjs`, `tools/verify-multiplayer.mjs` and `tools/verify-built.mjs` (Playwright required).
 Story/quest/bike checks: `node tools/verify-quest-logic.mjs` (no browser), then with a dev server
 `tools/verify-gameplay-solo.mjs` (full round walking/riding + phone touch) and

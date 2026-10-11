@@ -1,12 +1,10 @@
 import data from './map-data.js';
 import { BRIDGE_MODEL } from './config.js';
-import { fitBuildingsToRoads } from './building-fit.js';
 
-// APEC's open lattice roof legitimately spans the plaza paths.
-export const BUILDING_FIT = fitBuildingsToRoads(data, new Set(['way/1247733893']));
+// Baked footprints reserve the same 3 m sidewalks in rendering and collision.
+export const BUILDING_FIT = data.streets.fit;
 export const CITY = data;
-// Same raw OSM, but database v2 adds infill footprints that change collision.
-export const MAP_VERSION = `danang-3-${data.sourceSha256.slice(0, 16)}-db${data.version}`;
+export const MAP_VERSION = `danang-4-${data.sourceSha256.slice(0, 12)}-${data.streets.layoutSha256.slice(0, 12)}`;
 export const project = (lat, lon) => {
   const r = (6378137 * Math.PI) / 180,
     o = data.origin;
