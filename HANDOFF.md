@@ -1,5 +1,21 @@
 # HANDOFF — Chill Night Danang
 
+## Đường liền mạch và nhà kín viền khối phố — 11/10/2026
+
+Tích hợp trên main `2258024`: ghép mặt đường/vỉa hè 3 m, cắt footprint OSM
+để chừa lề, thêm 6.636 nhà liền kề dọc viền 308 khối phố (95,06% dải mặt tiền
+xây được). Dữ liệu gốc/north strip, các địa danh và atlas nhà ống hiện hành
+được giữ. Layout dẫn xuất bake offline; `MAP_VERSION` chứa hash layout.
+Loại nhánh đa giác mỏng gây vách trước cửa; tìm đường không còn nối xuyên
+footprint hẹp giữa hai ô mở. Giữ nội thất/gameplay/lifecycle/TURN/Android/voice/
+nhạc của main, không kèm WIP khác ở checkout chung.
+
+Build, hình học/va chạm/lối vào, map 3 seed, quest 5 seed, 76 ảnh High/Low,
+solo desktop đầy đủ + touch và production smoke PASS. Lượt desktop đi bộ
+565 m, đạp xe 6.702 m, không crash/teleport/recovery; ma đóng băng trong harness.
+Chưa đo FPS/nhiệt trên điện thoại thật hoặc phát hành APK mới.
+Chi tiết và tái tạo: [docs/STREETS_BUILDINGS_2026-10-11.md](docs/STREETS_BUILDINGS_2026-10-11.md).
+
 ## Gameplay giấc mơ, tạm bỏ cinematic — 10/10/2026
 
 `gameplay-7-dream-direct`: vào thẳng ngoài nhà số 17, túi bờ sông mới gây

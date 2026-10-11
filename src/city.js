@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { CITY, DRAGON_AXIS, HAN_AXIS, LY_AXIS, bounds, roadDistance, inside, closestSegment } from './geography.js';
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
+import { buildingHash, buildingHeight, exposedBuildingEdges } from './building-massing.js';
 import { skylineTexture, tubeHouseTextures, TUBE_VARIANTS, grassTexture } from './textures.js';
 import { FLOOR } from './map-data.js';
 import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
 import { APEC, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
-import { onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
+import { inCarriageway, onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
 export function polygonGeometry(points, holes = []) {
@@ -19,6 +20,23 @@ export function polygonGeometry(points, holes = []) {
     uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 3, p.getZ(i) / 3);
   return g;
+}
+// Joined polygons (including block holes) share world-space UVs, so asphalt
+// and paving do not restart their texture or leave cracks at OSM way splits.
+function surfaceGeometry(polygons, scale = 3) {
+  const merged = new GeoBuilder();
+  for (const [outer, ...holes] of polygons) {
+    const g = polygonGeometry(outer, holes), p = g.attributes.position;
+    const offset = merged.pos.length / 3;
+    for (let i = 0; i < p.count; i++) {
+      merged.pos.push(p.getX(i), 0, p.getZ(i));
+      merged.nor.push(0, 1, 0);
+      merged.uv.push(p.getX(i) / scale, p.getZ(i) / scale);
+    }
+    for (const i of g.index.array) merged.idx.push(offset + i);
+    g.dispose();
+  }
+  return merged.build();
 }
 function strip(builder, a, b, width, yA, yB, uvScale = 5, color) {
   const dx = b[0] - a[0],
@@ -43,73 +61,21 @@ function strip(builder, a, b, width, yA, yB, uvScale = 5, color) {
   );
 }
 const foot = (r) => ['footway', 'pedestrian', 'path', 'steps', 'cycleway'].includes(r.kind);
-// Flat n-gon at a polyline vertex; hides the notch between two straight strips.
-const unit = (a, b) => {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return l < 0.05 ? null : [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
-};
-// Both side wedges at a bend: (p, p + n1·r, p + n2·r). The inner one is hidden.
-function wedge(builder, p, d1, d2, r, y) {
-  for (const side of [1, -1]) {
-    const a = [p[0] - d1[1] * r * side, y, p[1] + d1[0] * r * side],
-      b = [p[0] - d2[1] * r * side, y, p[1] + d2[0] * r * side],
-      c = [p[0], y, p[1]];
-    const up = (a[2] - c[2]) * (b[0] - c[0]) - (a[0] - c[0]) * (b[2] - c[2]) > 0;
-    const [q, t] = up ? [a, b] : [b, a];
-    builder.quad(c, q, t, t, [0, 1, 0], [c, q, t, t].map((v) => [v[0] / 3, v[2] / 3]));
-  }
-}
-// OSM way endpoints shared by several ways, with each way's outgoing direction.
-function junctions() {
-  const map = new Map();
-  for (const r of CITY.roads) {
-    if (r.bridge || r.points.length < 2) continue;
-    for (const [p, q] of [
-      [r.points[0], r.points[1]],
-      [r.points.at(-1), r.points.at(-2)],
-    ]) {
-      const d = unit(p, q);
-      if (!d) continue;
-      const key = `${Math.round(p[0] * 2)},${Math.round(p[1] * 2)}`;
-      if (!map.has(key)) map.set(key, []);
-      map.get(key).push({ r, p, d });
+// strip() for only the pieces of a-b where keep(x, z) holds (tested every ~1 m),
+// so kerbs, markings and paving stop where another carriageway begins.
+function clippedStrip(builder, a, b, width, y, keep, uvScale, piece = 1) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    n = Math.max(1, Math.ceil(len / piece));
+  const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  let from = null;
+  for (let k = 0; k <= n; k++) {
+    const ok = k < n && keep(...at((k + 0.5) / n));
+    if (ok && from === null) from = k / n;
+    if (!ok && from !== null) {
+      strip(builder, at(from), at(k / n), width, y, y, uvScale);
+      from = null;
     }
   }
-  return map;
-}
-function disc(builder, p, radius, y, sides = 6) {
-  const at = (k) => {
-    const a = (k / sides) * Math.PI * 2;
-    return [p[0] + Math.cos(a) * radius, y, p[1] + Math.sin(a) * radius];
-  };
-  const uv = (v) => [v[0] / 3, v[2] / 3];
-  for (let i = 0; i < sides; i += 2) {
-    // (centre, i+2, i+1, i) winds both triangles to face up.
-    const c = [p[0], y, p[1]],
-      q = [at(i + 2), at(i + 1), at(i)];
-    builder.quad(c, ...q, [0, 1, 0], [c, ...q].map(uv));
-  }
-}
-// Spatial hash of drivable carriageway segments (for kerb/marking clipping).
-function streetIndex() {
-  const cells = new Map(),
-    step = 24;
-  for (const r of CITY.roads) {
-    if (r.bridge || foot(r)) continue;
-    for (let i = 1; i < r.points.length; i++) {
-      const a = r.points[i - 1],
-        b = r.points[i],
-        item = { id: r.id, a, b, width: r.width },
-        pad = r.width / 2 + 1;
-      for (let x = Math.floor((Math.min(a[0], b[0]) - pad) / step); x <= Math.floor((Math.max(a[0], b[0]) + pad) / step); x++)
-        for (let z = Math.floor((Math.min(a[1], b[1]) - pad) / step); z <= Math.floor((Math.max(a[1], b[1]) + pad) / step); z++) {
-          const key = `${x},${z}`;
-          if (!cells.has(key)) cells.set(key, []);
-          cells.get(key).push(item);
-        }
-    }
-  }
-  return { near: (x, z) => cells.get(`${Math.floor(x / step)},${Math.floor(z / step)}`) || [] };
 }
 // OSM bridge ways without their own model: flyovers, footbridges, short spans.
 // Big river bridges (and their sidewalk ways) are modelled elsewhere.
@@ -220,43 +186,16 @@ export function buildCityGround(w) {
     for (const island of water.holes || []) w.add(new THREE.Mesh(polygonGeometry(island), islandMat)).position.y = -0.04;
   const parkMat = w.mat({ map: grassTexture(), color: 0x8a9a84, roughness: 1 });
   for (const p of CITY.parks) w.add(new THREE.Mesh(polygonGeometry(p.points), parkMat)).position.y = 0.015;
-  const road = new GeoBuilder(),
-    walking = new GeoBuilder(),
-    sidewalk = new GeoBuilder(),
-    markings = new GeoBuilder(),
+  const markings = new GeoBuilder(),
     kerb = new GeoBuilder(),
     zebra = new GeoBuilder();
   const f = L.frame;
-  // Ground pieces never pass through the Dragon Bridge ramps/deck footprint,
-  // which collision already treats as one raised 38 m carriageway.
-  const underRamp = (x, z) => {
-    const { s, d } = f.local(x, z);
-    return Math.abs(d) < f.halfW + 0.6 && s > f.start - f.rampWest - 0.5 && s < f.end + f.rampEast + 0.5;
+  const nearApproach = (a, b) => {
+    const x0 = Math.min(a[0], b[0]) - 12,
+      x1 = Math.max(a[0], b[0]) + 12;
+    return x1 > f.world(f.start - f.rampWest - 25).x && x0 < f.world(f.end + f.rampEast + 25).x && Math.abs((a[1] + b[1]) / 2 - f.zc) < 80;
   };
-  const carriage = streetIndex();
-  // Kerbs and lane dashes stop where another carriageway crosses them.
-  const crossed = (x, z, id) => carriage.near(x, z).some((q) => q.id !== id && closestSegment(x, z, q.a, q.b).d < q.width / 2 + 0.05);
-  const stats = { pieces: 0, clippedUnderRamp: 0, drawnUnderRamp: 0, clippedKerb: 0, joints: 0 };
-  const pieces = (a, b, step, keep) => {
-    // Split a segment into <= step pieces and merge consecutive kept pieces.
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      n = Math.max(1, Math.ceil(len / step)),
-      out = [];
-    let from = null;
-    for (let i = 0; i < n; i++) {
-      const t0 = i / n,
-        t1 = (i + 1) / n,
-        m = [a[0] + (b[0] - a[0]) * (t0 + t1) * 0.5, a[1] + (b[1] - a[1]) * (t0 + t1) * 0.5];
-      if (keep(m)) from ??= t0;
-      else if (from !== null) out.push([from, t0]), (from = null);
-    }
-    if (from !== null) out.push([from, 1]);
-    return out.map(([t0, t1]) => [
-      [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0],
-      [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1],
-    ]);
-  };
-  const nearDragon = (a, b) => roadDistance((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [DRAGON_AXIS.a, DRAGON_AXIS.b]).d < Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + 40;
+  const offApproach = (x, z) => !onDragonApproach(x, z, 0.3);
   for (const r of CITY.roads) {
     if (r.bridge) continue;
     for (let i = 1; i < r.points.length; i++) {
@@ -264,79 +203,59 @@ export function buildCityGround(w) {
         b = r.points[i],
         len = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (len < 0.1) continue;
-      const ramp = nearDragon(a, b);
-      const open = ramp ? pieces(a, b, 1, (m) => !underRamp(...m)) : [[a, b]];
-      // A footway cut at the bridge mouth is a zebra crossing on the ramp.
-      if (ramp && foot(r)) zebraOnApproach(zebra, a, b, f);
+      // OSM footpaths remain paths; each carriageway gets its own widths.
+      // Paving under other asphalt is hidden, but not on the rising bridge
+      // approach: there it is cut, and a footway crossing it is a zebra.
+      if (nearApproach(a, b) && foot(r)) zebraOnApproach(zebra, a, b, f);
+      if (foot(r)) continue;
       // Bạch Đằng walking street: paved like a plaza, no lane markings.
       const walk = isWalkingStreet(r);
-      if (ramp && (open.length !== 1 || open[0][0] !== a || open[0][1] !== b)) stats.clippedUnderRamp++;
-      const nx = -(b[1] - a[1]) / len,
-        nz = (b[0] - a[0]) / len;
-      for (const [p, q] of open) {
-        stats.pieces++;
-        if (underRamp((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) stats.drawnUnderRamp++;
-        // OSM footpaths remain paths; each carriageway gets its own widths.
-        strip(sidewalk, p, q, r.width + (foot(r) ? 0 : 6), 0.1, 0.1, 2.2);
-        if (foot(r)) continue;
-        strip(walk ? walking : road, p, q, r.width, 0.115, 0.115, walk ? 2.6 : 5);
-        for (const sign of [-1, 1]) {
-          const d = (r.width / 2 + 0.12) * sign,
-            ka = [p[0] + nx * d, p[1] + nz * d],
-            kb = [q[0] + nx * d, q[1] + nz * d];
-          const kept = pieces(ka, kb, 2, (m) => !crossed(m[0], m[1], r.id));
-          if (kept.length !== 1 || kept[0][0][0] !== ka[0]) stats.clippedKerb++;
-          for (const [ka2, kb2] of kept) strip(kerb, ka2, kb2, 0.18, 0.17, 0.17);
-        }
-        const plen = Math.hypot(q[0] - p[0], q[1] - p[1]);
-        if (r.width >= 8 && !walk) {
-          const dx = (q[0] - p[0]) / plen,
-            dz = (q[1] - p[1]) / plen;
-          for (let d = 2; d < plen - 1; d += 9) {
-            const m = [p[0] + dx * (d + 1.5), p[1] + dz * (d + 1.5)];
-            if (crossed(m[0], m[1], r.id)) continue;
-            strip(markings, [p[0] + dx * d, p[1] + dz * d], [p[0] + dx * Math.min(plen, d + 3), p[1] + dz * Math.min(plen, d + 3)], 0.13, 0.125, 0.125);
-          }
+      if (r.width >= 8 && !walk) {
+        const own = (seg) => seg.id === r.id;
+        const lineFree = (x, z) => !inCarriageway(x, z, 0.4, own);
+        for (let d = 2; d < len - 1; d += 9) {
+          const dx = (b[0] - a[0]) / len,
+            dz = (b[1] - a[1]) / len;
+          const p = [a[0] + dx * (d + 1.5), a[1] + dz * (d + 1.5)];
+          if (!lineFree(...p)) continue;
+          strip(
+            markings,
+            [a[0] + dx * d, a[1] + dz * d],
+            [a[0] + dx * Math.min(len, d + 3), a[1] + dz * Math.min(len, d + 3)],
+            0.13,
+            0.035,
+            0.035,
+          );
         }
       }
     }
-    // Bends: fill the outer wedge between consecutive strips (2 triangles each).
-    for (let i = 1; i < r.points.length - 1; i++) {
-      const p = r.points[i];
-      if (underRamp(...p)) continue;
-      const d1 = unit(r.points[i - 1], p),
-        d2 = unit(p, r.points[i + 1]);
-      if (!d1 || !d2 || d1[0] * d2[0] + d1[1] * d2[1] > 0.985) continue;
-      stats.joints++;
-      wedge(sidewalk, p, d1, d2, (r.width + (foot(r) ? 0 : 6)) / 2, 0.1);
-      if (!foot(r)) wedge(isWalkingStreet(r) ? walking : road, p, d1, d2, r.width / 2, 0.115);
-    }
   }
-  // Angled junctions where separate OSM ways meet end to end get a round cap.
-  for (const ends of junctions().values()) {
-    if (ends.length < 2 || ends.every((e) => Math.abs(e.d[0] * ends[0].d[0] + e.d[1] * ends[0].d[1]) > 0.985)) continue;
-    for (const { r, p } of ends) {
-      if (underRamp(...p)) continue;
-      stats.joints++;
-      disc(sidewalk, p, (r.width + (foot(r) ? 0 : 6)) / 2, 0.1);
-      if (!foot(r)) disc(isWalkingStreet(r) ? walking : road, p, r.width / 2, 0.115);
-    }
-  }
-  w.roadStats = stats;
+  w.roadStats = { joined: true, drawnUnderRamp: 0, approachCutArea: CITY.streets.stats.approachCutArea, carriageBoundaries: CITY.streets.carriage.reduce((n, p) => n + p.length, 0) };
+  // Trace the outside of the unified carriageway: junction mouths stay open,
+  // and kerbs wrap the block corners instead of crossing the next street.
+  for (const polygon of CITY.streets.carriage)
+    for (const ring of polygon)
+      for (let i = 1; i < ring.length; i++) {
+        clippedStrip(kerb, ring[i - 1], ring[i], 0.18, 0.17, offApproach, 5, 1);
+        const a = ring[i - 1], b = ring[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (len > 0.05 && offApproach(...a) && offApproach(...b))
+          kerb.quad([a[0], 0.02, a[1]], [b[0], 0.02, b[1]], [b[0], 0.17, b[1]], [a[0], 0.17, a[1]],
+            [-(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len], [[0, 0], [len / 5, 0], [len / 5, 0.15], [0, 0.15]]);
+      }
   const pavingMat = w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 });
-  w.add(new THREE.Mesh(sidewalk.build(), pavingMat));
+  w.add(new THREE.Mesh(surfaceGeometry(CITY.streets.sidewalk, 2.2), pavingMat)).position.y = 0.14;
   // Warm granite setts for the walking street, distinct from grey sidewalks.
   w.add(
     new THREE.Mesh(
-      walking.build(),
+      surfaceGeometry(CITY.streets.walking, 2.6),
       w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xc29a7a, roughness: 0.95 }),
     ),
-  );
+  ).position.y = 0.14;
   w.add(new THREE.Mesh(zebra.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })));
   buildRiversidePark(w, parkMat, pavingMat);
   // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
-  w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 })));
-  w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9 })));
+  w.add(new THREE.Mesh(surfaceGeometry(CITY.streets.asphalt, 5), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 }))).position.y = 0.02;
+  w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9, side: THREE.DoubleSide })));
   w.add(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })));
   buildMinorBridges(w);
   // Ramps follow the same profile as collision/players, and meet the street.
@@ -576,10 +495,11 @@ function buildTubeHouse(w, lot, chunkAt, interiors) {
   ], paint.clone().multiplyScalar(0.9), 0.012);
   // Side walls only where the neighbour in the row is lower or absent.
   const row = CITY.infill.rows[I.row].lots;
+  const liveLots = w.__liveLots ||= new Set(CITY.infillLots.map(b => b.id));
   const neighbourTop = (k) => {
     const other = row[k],
       [u0, width] = row[I.lot];
-    if (!other) return 0;
+    if (!other || !liveLots.has(`infill/${I.row}/${k}`)) return 0;
     const touching = k < I.lot ? Math.abs(other[0] + other[1] - u0) < 0.15 : Math.abs(other[0] - (u0 + width)) < 0.15;
     return touching ? FLOOR.ground + (other[3] - 1) * FLOOR.upper + FLOOR.parapet : 0;
   };
@@ -757,29 +677,14 @@ export function buildCityBuildings(w) {
   };
   const interiors = interiorDoors(w.level);
   w.cityStats = { osm: 0, infill: 0, interiorDoors: 0, infillSigns: 0 };
-  // Party walls: an edge two OSM outlines share is inside the block, and drawing
-  // it twice in different colours flickered. Skip both copies.
-  const edgeKey = (a, b) => {
-    const ka = `${Math.round(a[0] * 10)},${Math.round(a[1] * 10)}`,
-      kb = `${Math.round(b[0] * 10)},${Math.round(b[1] * 10)}`;
-    return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
-  };
-  const edgeUse = new Map();
-  for (const building of CITY.buildings) {
-    if (building.infill) continue;
-    const p = building.points.slice(0, -1);
-    for (let i = 0; i < p.length; i++) {
-      const k = edgeKey(p[i], p[(i + 1) % p.length]);
-      edgeUse.set(k, (edgeUse.get(k) || 0) + 1);
-    }
-  }
+  const exposed = exposedBuildingEdges(CITY.buildings.filter(b => ![APEC.id, ADMIN_CENTRE.podium, FLAG_TOWER.id, NOVOTEL.podium].includes(b.id)));
   for (const building of CITY.buildings) {
     if ([APEC.id, ADMIN_CENTRE.podium, FLAG_TOWER.id, NOVOTEL.podium].includes(building.id)) continue;
     if (building.infill) {
       buildTubeHouse(w, building, chunkAt, interiors);
       continue;
     }
-    w.cityStats.osm++;
+    if (building.procedural) w.cityStats.infill++; else w.cityStats.osm++;
     const p = building.points.slice(0, -1);
     if (p.length < 3) continue;
     const b = bounds(p),
@@ -789,19 +694,17 @@ export function buildCityBuildings(w) {
     const frontage = FRONTAGES.get(building.id);
     const entry = interiors.get(building.id);
     if (entry && entry.edge === undefined && Number.isFinite(entry.x)) entry.edge = nearestEdge(p, entry);
-    const seed = hash(building.id),
+    const seed = buildingHash(building.id),
       rng = mulberry32(seed);
     const hotel = /hotel|khách sạn|Vanda/i.test(building.name),
       church = /Nhà thờ Chính tòa/.test(building.name);
-    const h = building.height || (church ? 22 : hotel ? 35 : 9.9 + (seed % 4) * 3.3),
+    const h = buildingHeight(building),
       floors = Math.max(1, Math.floor(h / 3.3));
     const col = new THREE.Color(church ? 0xd9919b : palette[seed % palette.length]);
     const near = cx > 0 && cz > 0 && cx < w.level.size.x && cz < w.level.size.z;
-    for (let i = 0; i < p.length; i++) {
-      const a = p[i],
-        b = p[(i + 1) % p.length],
-        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (len < 0.2 || edgeUse.get(edgeKey(a, b)) > 1) continue;
+    for (const { a, b, index: i, base: wallBase } of exposed.get(building.id) || []) {
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len < 0.2) continue;
       const dx = (b[0] - a[0]) / len,
         dz = (b[1] - a[1]) / len,
         n = [-dz, 0, dx];
@@ -811,7 +714,7 @@ export function buildCityBuildings(w) {
         n[0] *= -1;
         n[2] *= -1;
       }
-      const opening = entry && i === (entry.edge ?? frontage.edge) && len >= 2.4 ? doorSpan(entry, a, b, len) : null;
+      const opening = wallBase === 0 && entry && i === (entry.edge ?? frontage.edge) && len >= 2.4 ? doorSpan(entry, a, b, len) : null;
       if (opening) {
         // Leave a real gap for B's enterable interiors: two jambs + lintel.
         w.cityStats.interiorDoors++;
@@ -830,26 +733,37 @@ export function buildCityBuildings(w) {
             ],
             col,
           );
-        if (opening[0] > 0.01) wallPart(0, opening[0], 0, h);
-        if (opening[1] < len - 0.01) wallPart(opening[1], len, 0, h);
-        wallPart(opening[0], opening[1], DOOR_HEIGHT, h);
+        if (opening[0] > 0.01) wallPart(0, opening[0], 0, h + (h <= 45 ? 0.8 : 0));
+        if (opening[1] < len - 0.01) wallPart(opening[1], len, 0, h + (h <= 45 ? 0.8 : 0));
+        wallPart(opening[0], opening[1], DOOR_HEIGHT, h + (h <= 45 ? 0.8 : 0));
       } else {
         // Street-level grime/contact shadow: the bottom 1.4 m darkens toward
         // the pavement, which grounds the boxes.
         const base = Math.min(1.4, h),
           foot = col.clone().multiplyScalar(0.5);
-        chunk.walls.quad([a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
+        if (wallBase < base) chunk.walls.quad([a[0], wallBase, a[1]], [b[0], wallBase, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
           [0, 0],
           [len / 3, 0],
           [len / 3, base / 3],
           [0, base / 3],
         ], [foot, foot, col, col]);
-        chunk.walls.quad([a[0], base, a[1]], [b[0], base, b[1]], [b[0], h, b[1]], [a[0], h, a[1]], n, [
+        chunk.walls.quad([a[0], Math.max(base, wallBase), a[1]], [b[0], Math.max(base, wallBase), b[1]], [b[0], h + (h <= 45 ? 0.8 : 0), b[1]], [a[0], h + (h <= 45 ? 0.8 : 0), a[1]], n, [
           [0, base / 3],
           [len / 3, base / 3],
           [len / 3, h / 3],
           [0, h / 3],
         ], col);
+      }
+      if (wallBase > 0 || (building.procedural && i !== frontage.edge)) continue;
+      if (building.procedural && !opening) {
+        const variant = seed % TUBE_VARIANTS, left = variant / TUBE_VARIANTS + 0.002, right = (variant + 1) / TUBE_VARIANTS - 0.002;
+        const face = (builder, y0, y1, repeats) => builder.quad(
+          [a[0] + n[0] * 0.015, y0, a[1] + n[2] * 0.015], [b[0] + n[0] * 0.015, y0, b[1] + n[2] * 0.015],
+          [b[0] + n[0] * 0.015, y1, b[1] + n[2] * 0.015], [a[0] + n[0] * 0.015, y1, a[1] + n[2] * 0.015],
+          n, [[left, 0], [right, 0], [right, repeats], [left, repeats]], col);
+        face(chunk.tubeGround, 0.02, FLOOR.ground, 1);
+        if (h > FLOOR.ground) face(chunk.tubeUpper, FLOOR.ground, h, Math.max(1, Math.round((h - FLOOR.ground) / FLOOR.upper)));
+        continue;
       }
       // Nearby low-rises: a concrete ledge at each floor line so façades read
       // with depth (not across a named shop's sign).
@@ -1249,7 +1163,7 @@ function buildStreetDetails(w) {
     for (let d = -s.width / 2 + 0.4; d < s.width / 2 - 0.4; d += 0.8) {
       const x = s.x - s.uz * d,
         z = s.z + s.ux * d;
-      strip(white, [x - s.ux * 1.5, z - s.uz * 1.5], [x + s.ux * 1.5, z + s.uz * 1.5], 0.38, 0.13, 0.13, 2);
+      strip(white, [x - s.ux * 1.5, z - s.uz * 1.5], [x + s.ux * 1.5, z + s.uz * 1.5], 0.38, 0.035, 0.035, 2);
     }
   }
   for (const p of w.level.props.filter((p) => p.type === 'signal')) {

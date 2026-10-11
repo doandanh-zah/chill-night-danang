@@ -8,7 +8,7 @@ import { CITY, inside, closestSegment } from '../src/geography.js';
 const raw = JSON.parse(await readFile(new URL('../public/assets/data/danang-map.json', import.meta.url), 'utf8'));
 assert.equal(raw.buildings.length, CITY.osmBuildingCount, 'OSM buildings array is not mixed with infill on disk');
 assert(raw.buildings.every((b) => !String(b.id).startsWith('infill/')), 'No infill ids inside the OSM array');
-const lots = CITY.infillLots;
+const lots = CITY.infillLots.filter(b => b.infill); // Legacy scenery outside the baked playable blocks.
 assert(lots.length > 10000, `Expected dense infill, got ${lots.length}`);
 
 const hash = (items, boxOf) => {
@@ -57,7 +57,7 @@ for (const r of CITY.roads) {
   for (let i = 1; i < r.points.length; i++) segments.push({ a: r.points[i - 1], b: r.points[i], reach, id: r.id });
 }
 const roadNear = hash(segments, (s) => [Math.min(s.a[0], s.b[0]) - s.reach, Math.min(s.a[1], s.b[1]) - s.reach, Math.max(s.a[0], s.b[0]) + s.reach, Math.max(s.a[1], s.b[1]) + s.reach]);
-const osm = CITY.buildings.filter((b) => !b.infill);
+const osm = CITY.buildings.filter((b) => !b.infill && !b.procedural);
 const osmNear = hash(osm, (b) => boxOf(b.points));
 const lotNear = hash(lots, (b) => boxOf(b.points));
 const river = CITY.waters.find((w) => w.id === 'relation/1891359');
@@ -80,4 +80,4 @@ for (const lot of lots) {
 const report = Object.fromEntries(Object.entries(fails).map(([k, v]) => [k, v.length]));
 console.log(JSON.stringify({ lots: lots.length, rows: CITY.infill.rows.length, inPlayableBox: inBox, osmBuildings: osm.length, riverPresent: !!river, failures: report, samples: Object.fromEntries(Object.entries(fails).map(([k, v]) => [k, v.slice(0, 3)])) }, null, 1));
 for (const [k, v] of Object.entries(fails)) assert.equal(v.length, 0, `infill lots overlapping ${k}`);
-console.log('PASS infill audit');
+console.log('PASS legacy scenery infill audit; npm run verify:streets checks the new playable block geometry.');

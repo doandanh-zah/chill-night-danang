@@ -12,10 +12,17 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   const mapResponse = page.waitForResponse((r) => r.url().endsWith('/assets/data/danang-map.json'));
+  const streetResponse = page.waitForResponse((r) => r.url().endsWith('/assets/data/danang-streets.json'));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   const response = await mapResponse;
   assert.equal(response.status(), 200);
   const database = await response.json();
+  const streets = await streetResponse;
+  assert.equal(streets.status(), 200);
+  const layout = await streets.json();
+  assert.equal(layout.sourceSha256, database.sourceSha256);
+  assert(layout.infill.length > 1000 && layout.sidewalkWidth === 3, 'Production street layout loaded');
+
   // OSM footprints only (main extract + north strip, 2026-10-09); infill rows are separate.
   assert.equal(database.buildings.length, 4629);
   assert(database.infill?.rows?.length > 0, 'database v2 infill rows');
@@ -40,9 +47,17 @@ try {
   await unavailable.goto(url, { waitUntil: 'domcontentloaded' });
   await unavailable.waitForFunction(() => document.querySelector('#boot')?.textContent.includes('Map unavailable'));
   assert.equal(await unavailable.locator('#title.show').count(), 0);
+  const noStreets = await browser.newPage();
+  await noStreets.route('**/assets/data/danang-streets.json', (route) => route.fulfill({ status: 503, body: 'Streets unavailable' }));
+  await noStreets.goto(url, { waitUntil: 'domcontentloaded' });
+  await noStreets.waitForFunction(() => document.querySelector('#boot')?.textContent.includes('Map unavailable'));
+  assert.equal(await noStreets.locator('#title.show').count(), 0);
   const report = {
     localProductionBuild: true,
     bakedMapFetched: true,
+    bakedStreetsFetched: true,
+    infillBuildings: layout.infill.length,
+    streetFailureDisplayed: true,
     buildings: database.buildings.length,
     streetNodes: database.streetNodes.length,
     soloLoaded: true,

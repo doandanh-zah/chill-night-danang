@@ -1,7 +1,7 @@
 import { CITY, bounds, inside, closestSegment, roadDistance } from './geography.js';
 // Infill lots already know their street edge (edge 0, f0→f1); keep the
 // nearest-road search to the 4k OSM outlines.
-const buildings = CITY.buildings.filter((b) => !b.infill).map((b) => ({ ...b, box: bounds(b.points) }));
+const buildings = CITY.buildings.filter((b) => !b.infill && !b.procedural).map((b) => ({ ...b, box: bounds(b.points) }));
 const assigned = new Map();
 const homeless = [];
 for (const place of CITY.places || []) {
@@ -23,7 +23,7 @@ for (const place of CITY.places || []) {
 // front within 12 m. The lot is still invented; only the name comes from OSM.
 const lotCells = new Map();
 for (const lot of CITY.infillLots || []) {
-  const [a, b] = lot.points,
+  const edge = lot.frontage?.edge ?? 0, a = lot.points[edge], b = lot.points[edge + 1],
     key = `${Math.floor((a[0] + b[0]) / 64)},${Math.floor((a[1] + b[1]) / 64)}`;
   if (!lotCells.has(key)) lotCells.set(key, []);
   lotCells.get(key).push(lot);
@@ -35,10 +35,11 @@ for (const place of homeless) {
     for (let dz = -1; dz <= 1; dz++)
       for (const lot of lotCells.get(`${Math.floor(x / 32) + dx},${Math.floor(z / 32) + dz}`) || []) {
         if (assigned.has(lot.id)) continue;
-        const d = closestSegment(x, z, lot.points[0], lot.points[1]).d;
+        const edge = lot.frontage?.edge ?? 0;
+        const d = closestSegment(x, z, lot.points[edge], lot.points[edge + 1]).d;
         if (d < 12 && (!best || d < best.d)) best = { lot, d };
       }
-  if (best) assigned.set(best.lot.id, { id: best.lot.id, edge: 0, place });
+  if (best) assigned.set(best.lot.id, { id: best.lot.id, edge: best.lot.frontage?.edge ?? 0, place });
 }
 export const FRONTAGES = new Map();
 for (const b of buildings) {
@@ -69,7 +70,7 @@ for (const b of buildings) {
 }
 for (const lot of CITY.infillLots || []) {
   const named = assigned.get(lot.id);
-  if (named) FRONTAGES.set(lot.id, { edge: 0, name: named.place.name, kind: named.place.kind, road: '' });
+  if (lot.frontage || named) FRONTAGES.set(lot.id, { ...lot.frontage, edge: lot.frontage?.edge ?? 0, name: named?.place.name || lot.frontage?.name, kind: named?.place.kind || lot.frontage?.kind || 'residential', road: lot.frontage?.road || '' });
 }
 export const SIGN_NAMES = [...new Set([...FRONTAGES.values()].map((f) => f.name).filter(Boolean))];
 export const SIGN_COLUMNS = 8;

@@ -4,8 +4,9 @@
 // Nothing is teleported except where a step says so explicitly (reported back).
 import { objectiveField, routeFrom } from '../src/navigation.js';
 import { HOLD } from '../src/quest.js';
+import { wrapAngle } from '../src/bike.js';
 
-const angleDiff = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+const angleDiff = (a, b) => wrapAngle(a - b);
 const NO_ACTIONS = { interact: false, map: false, journal: false, crouch: false, flash: false, mute: false, next: false, menu: false };
 
 export class Driver {
@@ -96,7 +97,31 @@ export class Driver {
     for (let t = 0; t < maxSeconds; t += this.dt) {
       const d = Math.hypot(target.x - g.me.x, target.z - g.me.z);
       if (d <= radius) return this.note(label, { metres: Math.round(this.metrics.walked) });
-      const p = this.aim(field, target, 2);
+      let p = this.aim(field, target, 2);
+      // A doorway can be offset from the centre of its 4 m navigation cell.
+      // Walk through the actual room opening before turning toward the goal;
+      // looking two cells ahead can otherwise cut a partition's jamb.
+      const clear = (q) => {
+        const length = Math.hypot(q.x - g.me.x, q.z - g.me.z), n = Math.max(1, Math.ceil(length / 0.25));
+        for (let k = 1; k <= n; k++) {
+          const at = { x: g.me.x + (q.x - g.me.x) * k / n, z: g.me.z + (q.z - g.me.z) * k / n }, probe = { ...at };
+          if (Math.hypot(at.x - target.x, at.z - target.z) <= radius) return true;
+          g.level.collide(probe, 0.32);
+          if (Math.hypot(probe.x - at.x, probe.z - at.z) > 0.02) return false;
+        }
+        return true;
+      };
+      const roomRoute = g.level.interiors.some((h) => {
+        const b = h.bounds, near = (q, pad) => q.x >= b.x0 - pad && q.x <= b.x1 + pad && q.z >= b.z0 - pad && q.z <= b.z1 + pad;
+        return near(g.me, 1) && near(target, 5);
+      });
+      if (roomRoute && !clear(p)) {
+        const path = routeFrom(field, g.level.openCellAt(g.me.x, g.me.z));
+        for (const c of path.slice(0, 3).reverse()) {
+          const [x, z] = g.level.center(c), q = { x, z };
+          if (Math.hypot(x - g.me.x, z - g.me.z) > 0.1 && clear(q)) { p = q; break; }
+        }
+      }
       const want = Math.atan2(-(p.x - g.me.x), -(p.z - g.me.z));
       g.me.yaw = d > 2.5 ? this.clearHeading(g.me.x, g.me.z, want, 0.32) : want;
       this.input.move = { x: 0, y: -1 };
@@ -110,7 +135,11 @@ export class Driver {
         if (left > lastD - 0.2) stuck++;
         else stuck = 0;
         lastD = left;
-        if (stuck > 6) throw new Error(`${label}: walking stuck at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)} (${d.toFixed(1)} m left)`);
+        if (stuck > 6) {
+          const probe = { x: g.me.x - Math.sin(want) * 0.25, z: g.me.z - Math.cos(want) * 0.25 };
+          g.level.collide(probe, 0.3);
+          throw new Error(`${label}: walking stuck at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)} (${d.toFixed(1)} m left) ${JSON.stringify({ target, aim: p, probe, yaw: g.me.yaw, want, unlocked: [...g.level.interiorUnlocked], nearby: g.level.dynamic.filter(o => Math.hypot(o.x-g.me.x,o.z-g.me.z)<5) })}`);
+        }
         await new Promise((r) => setTimeout(r, 0));
       }
     }
@@ -179,7 +208,7 @@ export class Driver {
           stuck = 0;
           lastD = Infinity;
         } else if (stuck > 8)
-          throw new Error(`${label}: bike stuck at ${pose.x.toFixed(1)},${pose.z.toFixed(1)} (${d.toFixed(1)} m left, last crash ${lastCrash.toFixed(1)}s)`);
+          throw new Error(`${label}: bike stuck at ${pose.x.toFixed(1)},${pose.z.toFixed(1)} (${d.toFixed(1)} m left, last crash ${lastCrash.toFixed(1)}s) ${JSON.stringify({ pose, aim: p, want, diff, route: routeFrom(field, g.level.openCellAt(pose.x, pose.z)).slice(0, 7).map(c=>g.level.center(c)), recoveries: this.metrics.recoveries })}`);
         await new Promise((r) => setTimeout(r, 0));
       }
     }
@@ -271,6 +300,22 @@ export async function playFullRound(g, shoot = async () => {}) {
         D.note('on-bridge-deck', { height: +L.heightAt(g.me.x, g.me.z).toFixed(1) });
       }
     };
+    // Follow the complete east approach before turning back toward the quay.
+    // A 12 m steering look-ahead otherwise cuts this hairpin across the bridge
+    // parapet and circles between its two carriageways. These are real ridden
+    // waypoints, not teleports or changes to collision/gameplay.
+    const approachStreet = (d) => {
+      const ideal = L.frame.world(L.frame.end + L.frame.rampEast + 16, d);
+      const cells = L.walkable.filter(c => L.kind[c] === 1 && L.heightAt(...L.center(c)) < 0.1);
+      cells.sort((a,b) => {
+        const [ax,az]=L.center(a),[bx,bz]=L.center(b);
+        return Math.hypot(ax-ideal.x,az-ideal.z)-Math.hypot(bx-ideal.x,bz-ideal.z);
+      });
+      const [x,z]=L.center(cells[0]);
+      return {x,z};
+    };
+    await D.rideTo(approachStreet(10), 4, 'ride-east-approach');
+    await D.rideTo(approachStreet(-36), 4, 'ride-quay-turn');
     await D.rideTo(s.ferry, 6, 'ride-ferry');
     expect(q.stage === 'search', 'Arriving at the landing starts the search');
     expect(bridgeShot, 'Route crossed the bridge deck on the bike');

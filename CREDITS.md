@@ -15,6 +15,14 @@ rounded coordinates to 0.1 m, assembled multipolygon outer and inner rings,
 and supplied estimated widths for roads without width/lanes tags. Untagged building
 heights and facade decoration are procedural estimates in the renderer.
 
+The derived street/block layout is also freely available at
+[`public/assets/data/danang-streets.json`](public/assets/data/danang-streets.json)
+(deployment: `assets/data/danang-streets.json`), under ODbL 1.0. It joins street
+surfaces, trims mapped buildings to reserve sidewalks, and adds explicitly
+procedural perimeter terraces where building coverage is missing. These houses
+are gameplay scenery, not surveyed addresses. The offline bake uses
+[Javascript Clipper](https://github.com/junmer/clipper-lib) (Boost Software License).
+
 Source extract: [OSM API bbox](https://api.openstreetmap.org/api/0.6/map?bbox=108.216,16.044,108.241,16.077)
 plus [complete Hàn river relation 1891359](https://www.openstreetmap.org/relation/1891359).
 Downloaded 2026-10-08 with the owner's permission. Original XML/JSON stays in
