@@ -106,7 +106,7 @@ export function buildCityGround(w) {
   // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
   w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 })));
   w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9 })));
-  w.add(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })));
+  w.addTiled(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })), 450);
   // Ramps follow the same profile as collision/players, and meet the street.
   const f = L.frame,
     ramps = new GeoBuilder(),
@@ -174,7 +174,7 @@ export function buildCityGround(w) {
       fence.quad([a.x, 0, a.z], [b.x, 0, b.z], [b.x, yb, b.z], [a.x, ya, a.z], n, uv);
       fence.quad([b.x, 0, b.z], [a.x, 0, a.z], [a.x, ya, a.z], [b.x, yb, b.z], [-n[0], 0, -n[2]], uv);
     }
-  w.add(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })));
+  w.addTiled(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })), 700);
   buildStreetNames(w);
   buildStreetDetails(w);
 }
@@ -642,7 +642,7 @@ export function buildCityBanks(w) {
     }
   }
   w.add(new THREE.Mesh(emb.build(), w.mat({ map: w.tex.concrete_color, color: 0x9a968b, side: THREE.DoubleSide })));
-  w.add(new THREE.Mesh(rail.build(), w.mat({ color: 0xbfc7cb, metalness: 0.65, roughness: 0.4, side: THREE.DoubleSide })));
+  w.addTiled(new THREE.Mesh(rail.build(), w.mat({ color: 0xbfc7cb, metalness: 0.65, roughness: 0.4, side: THREE.DoubleSide })), 500);
   // OSM maps the pier as part of the bank, rather than a named highway.
   // Light only its existing outline, north of Dragon Bridge, next to the carp.
   const hearts = new THREE.SpriteMaterial({
@@ -762,9 +762,9 @@ function buildStreetDetails(w) {
       ],
     );
   }
-  w.add(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })));
-  w.add(new THREE.Mesh(poles.build(), w.mat({ color: 0x70787a, metalness: 0.55, roughness: 0.5 })));
-  w.add(new THREE.Mesh(housings.build(), w.mat({ color: 0x11171b, roughness: 0.85 })));
-  w.add(new THREE.Mesh(lenses.build(), new THREE.MeshBasicMaterial({ color: 0x856329, side: THREE.DoubleSide })));
+  w.addTiled(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })), 350);
+  w.addTiled(new THREE.Mesh(poles.build(), w.mat({ color: 0x70787a, metalness: 0.55, roughness: 0.5 })), 700);
+  w.addTiled(new THREE.Mesh(housings.build(), w.mat({ color: 0x11171b, roughness: 0.85 })), 700);
+  w.addTiled(new THREE.Mesh(lenses.build(), new THREE.MeshBasicMaterial({ color: 0x856329, side: THREE.DoubleSide })), 700);
   w.streetDetailCounts = { crossings, signals: w.level.props.filter((p) => p.type === 'signal').length };
 }

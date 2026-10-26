@@ -10,6 +10,7 @@ import { buildCityGround, buildCityBuildings, buildCityBanks, polygonGeometry } 
 import { buildLandmarks, buildCarp } from './landmarks.js';
 import { SIGN_NAMES, SIGN_COLUMNS } from './frontages.js';
 import { buildDrops } from './drops.js';
+import { splitTiles } from './culling.js';
 import { scooterGeometry } from './scooter.js';
 import { Apparitions } from './apparitions.js';
 import { buildShrine, updateShrine } from './shrines.js';
@@ -360,6 +361,31 @@ export class World {
     return obj;
   }
 
+  // District-wide ground layers are split into tiles after the build (their
+  // y offsets are set after add), so tiles off screen are frustum-culled.
+  // A finite `far` hides fine detail (kerbs, markings) beyond that distance;
+  // layers drawn to the horizon get larger tiles to keep draw calls down.
+  addTiled(mesh, far = Infinity) {
+    (this.tileQueue ||= []).push({ mesh, far });
+    return this.add(mesh);
+  }
+
+  splitQueuedTiles() {
+    for (const { mesh, far } of this.tileQueue || []) {
+      const parts = splitTiles(mesh.geometry, far < Infinity ? 250 : 700);
+      if (parts.length < 2) continue;
+      for (const geo of parts) {
+        const tile = new THREE.Mesh(geo, mesh.material);
+        tile.position.copy(mesh.position);
+        tile.name = mesh.name;
+        this.add(tile);
+        if (far < Infinity) (this.propTiles ||= []).push({ mesh: tile, far: this.quality === 'low' ? far * 0.6 : far });
+      }
+      this.group.remove(mesh);
+    }
+    this.tileQueue = null;
+  }
+
   // Street furniture instanced per 160 m tile instead of one mesh for the whole
   // district: tiles behind the camera are frustum-culled and distant ones
   // skipped (world.update), where one InstancedMesh drew all 1,600 lamps and
@@ -395,6 +421,7 @@ export class World {
     buildDrops(this);
     this.dragon = new DragonBridge(this);
     this.sky = buildSky(this.group, this.level, this.tex);
+    this.splitQueuedTiles();
     // Real point lights near the camera add falloff and specular on top of the lightmap.
     this.pool = [];
     const count = this.quality === 'low' ? 0 : this.quality === 'medium' ? 3 : 7;
@@ -730,8 +757,8 @@ export class World {
 
     if (camPos)
       for (const t of this.propTiles || []) {
-        const c = t.mesh.boundingSphere.center;
-        t.mesh.visible = Math.hypot(c.x - camPos.x, c.z - camPos.z) < t.far + t.mesh.boundingSphere.radius;
+        const b = t.mesh.boundingSphere || t.mesh.geometry.boundingSphere;
+        t.mesh.visible = Math.hypot(b.center.x - camPos.x, b.center.z - camPos.z) < t.far + b.radius;
       }
     for (const chunk of this.cityChunks || []) {
       const distance = camPos ? Math.hypot(chunk.cx - camPos.x, chunk.cz - camPos.z) : 0;

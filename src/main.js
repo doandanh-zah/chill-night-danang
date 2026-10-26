@@ -14,6 +14,7 @@ import { randomSeed } from './rng.js';
 import { t, applyI18n, getLang, setLang } from './i18n.js';
 import { PLAYER_COLORS, MAX_PLAYERS, CELL } from './config.js';
 import { MAP_VERSION } from './geography.js';
+import { cullTiny } from './culling.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -634,7 +635,11 @@ function step(render) {
       realMonster: game.mon.s === 'dormant' ? null : game.mon,
       questStage: game.quest?.stage ?? null,
     });
-    if (render) post.render(elapsed, game.fear, game.hit, game.deadFx);
+    if (render) {
+      // Skip what would cover under a couple of pixels (far bikes, props, furniture).
+      cullTiny(scene, camera, innerHeight, settings.quality === 'low' ? 3 : settings.quality === 'medium' ? 2 : 1.5);
+      post.render(elapsed, game.fear, game.hit, game.deadFx);
+    }
   } else {
     input.takeActions();
     if (attract && render) updateAttract(dt);
