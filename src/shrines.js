@@ -1,3 +1,4 @@
+import { realismModel, fitRealismModel } from './realism-assets.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -133,10 +134,16 @@ export function buildShrine(world, site) {
   for (const x of [-0.135, 0.135]) box(0.012, 0.35, 0.012, 'brass', x, topY + 0.27, -0.21);
   for (const y of [topY + 0.10, topY + 0.44]) box(0.27, 0.012, 0.012, 'brass', 0, y, -0.21);
   // Ceramic censer, ash, feet and separate rim make the bowl read as hollow.
-  cylinder(0.082, 0.052, 0.105, 'ceramic', 0, topY + 0.059, 0.085);
-  cylinder(0.072, 0.072, 0.006, 'dark', 0, topY + 0.113, 0.085);
-  ring(0.078, 0.007, 'brass', 0, topY + 0.117, 0.085);
-  for (const x of [-0.04, 0.04]) cylinder(0.014, 0.018, 0.023, 'brass', x, topY + 0.012, 0.085);
+  const scannedCenser = realismModel('censer', params => world.mat(params));
+  if (scannedCenser) {
+    const censer = fitRealismModel(scannedCenser, [.165, .113, .165]);
+    censer.position.set(0, topY, .085);
+    group.add(censer);
+  } else {
+    cylinder(0.082, 0.052, 0.105, 'ceramic', 0, topY + 0.059, 0.085);
+    ring(0.078, 0.007, 'brass', 0, topY + 0.117, 0.085);
+  }
+  cylinder(0.062, 0.062, 0.006, 'dark', 0, topY + 0.105, 0.085);
   // Three tea cups, fruit offering, vase and restrained leaves.
   for (const x of [-0.065, 0, 0.065]) {
     cylinder(0.022, 0.016, 0.036, 'ceramic', x, topY + 0.018, 0.24);

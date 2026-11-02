@@ -1,0 +1,14 @@
+{
+  "source": "https://polyhaven.com/a/small_plastic_torch",
+  "name": "Small Plastic Torch",
+  "licence": "CC0 1.0",
+  "authors": [
+    "Abiyyu Panggalih (Abiyyu_xyz)"
+  ],
+  "polycount": 13252,
+  "resolution": "1k",
+  "downloadedAt": "2026-10-13T19:42:11.898Z",
+  "bytes": 2327175,
+  "runtimeFile": "assets/models/realism/torch.glb",
+  "modifications": "Repacked glTF as GLB; JPEG textures at quality 88; torch mesh reduced to 60%."
+}

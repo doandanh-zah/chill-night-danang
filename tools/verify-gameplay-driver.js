@@ -54,14 +54,14 @@ export class Driver {
 
   route(target) {
     const L = this.g.level;
-    return objectiveField(L, [{ cell: L.cellAt(target.x, target.z), x: target.x, z: target.z }]);
+    return objectiveField(L, [{ cell: L.openCellAt(target.x, target.z), x: target.x, z: target.z }]);
   }
 
   // Look-ahead point along the BFS route (cell centres), or the target itself.
   aim(field, target, ahead) {
     const L = this.g.level,
       g = this.g;
-    const path = routeFrom(field, L.cellAt(g.me.x, g.me.z));
+    const path = routeFrom(field, L.openCellAt(g.me.x, g.me.z));
     if (path.length <= 2) return target;
     const c = path[Math.min(ahead, path.length - 1)];
     const [x, z] = L.center(c);
@@ -177,7 +177,7 @@ export class Driver {
     if (p) this.face(p);
     const it = g.interactTarget;
     if (!it || it.kind !== kind) throw new Error(`${label}: expected prompt ${kind}, got ${JSON.stringify(it)} at ${g.me.x.toFixed(1)},${g.me.z.toFixed(1)}`);
-    const need = { bag: HOLD.bag, search: HOLD.search, call: HOLD.call, release: HOLD.release }[kind];
+    const need = { bag: HOLD.bag, home: HOLD.home, search: HOLD.search, call: HOLD.call, release: HOLD.release }[kind];
     // A real key press is held down on the same frame its edge arrives.
     this.input.interactHeld = true;
     this.step({ interact: true });
@@ -214,31 +214,21 @@ export async function playFullRound(g, shoot = async () => {}) {
     await D.walkTo(s.bag, 1.3, 'walk-bag');
     await shoot('bag');
     await D.use(s.bag, 'bag', 'open-bag');
-    expect(q.stage === 'bike' && q.holderOf('hairpin') === g.myId, 'Bag gives the hairpin and starts the bike stage');
+    expect(q.stage === 'home' && q.holderOf('hairpin') === g.myId && L.dream, 'Opening the bag starts the blackout and sends us home');
+    await D.walkTo(q.homeFront(), 1, 'return-house');
+    await D.use(q.homeFront(), 'home', 'try-locked-door');
+    expect(q.stage === 'bike', 'The locked house leads to the ferry clue');
     // Duplicate request is ignored.
     const seq = q.seq;
     g.request({ k: 'bag' });
     expect(q.seq === seq, 'Duplicate bag request ignored');
-    // 2. Cash in front of the vending machine, then shake it.
-    const notes = L.drops.filter((d) => d.type === 'cash' && Math.hypot(d.x - s.machine.x, d.z - s.machine.z) < 6);
-    expect(notes.length === 3, 'Three notes at the machine');
-    for (const d of notes) {
-      await D.walkTo(d, 1.0, `walk-cash-${d.id}`);
-      await D.use(d, 'drop', `pick-cash-${d.id}`);
-    }
-    expect(q.wallet === 20000, `Machine notes total 20.000đ (got ${q.wallet})`);
-    const front = q.machineFront();
-    await D.walkTo(front, 1.0, 'walk-machine');
-    await D.use(s.machine, 'machine', 'shake-machine');
-    expect(q.shaken && q.wallet === 30000, 'Shaking the machine pays once');
-    g.request({ k: 'machine' });
-    expect(q.wallet === 30000, 'Machine cannot be shaken twice');
-    await shoot('machine');
+    expect(!L.drops.some((d) => d.type === 'cash'), 'No contrived cash pile');
+    const startingCash = q.wallet;
     // 3. Rent at the rack.
     await D.walkTo(q.stationFront(), 1.2, 'walk-station');
     await shoot('station');
     await D.use(s.station, 'rent', 'rent-bike');
-    expect(g.riding && q.wallet === 20000, 'Renting costs 10.000đ and mounts the payer');
+    expect(g.riding && q.wallet === startingCash - 10000, 'Rental uses brought cash and mounts the payer');
     // 4. Ride to the old landing on the east bank, across the Dragon Bridge.
     let bridgeShot = false;
     const origStep = D.step.bind(D);
@@ -249,6 +239,22 @@ export async function playFullRound(g, shoot = async () => {}) {
         D.note('on-bridge-deck', { height: +L.heightAt(g.me.x, g.me.z).toFixed(1) });
       }
     };
+    // Follow the complete east approach before turning back toward the quay.
+    // A 12 m steering look-ahead otherwise cuts this hairpin across the bridge
+    // parapet and circles between its two carriageways. These are real ridden
+    // waypoints, not teleports or changes to collision/gameplay.
+    const approachStreet = (d) => {
+      const ideal = L.frame.world(L.frame.end + L.frame.rampEast + 16, d);
+      const cells = L.walkable.filter(c => L.kind[c] === 1 && L.heightAt(...L.center(c)) < 0.1);
+      cells.sort((a,b) => {
+        const [ax,az]=L.center(a),[bx,bz]=L.center(b);
+        return Math.hypot(ax-ideal.x,az-ideal.z)-Math.hypot(bx-ideal.x,bz-ideal.z);
+      });
+      const [x,z]=L.center(cells[0]);
+      return {x,z};
+    };
+    await D.rideTo(approachStreet(10), 4, 'ride-east-approach');
+    await D.rideTo(approachStreet(-36), 4, 'ride-quay-turn');
     await D.rideTo(s.ferry, 6, 'ride-ferry');
     expect(q.stage === 'search', 'Arriving at the landing starts the search');
     expect(bridgeShot, 'Route crossed the bridge deck on the bike');
@@ -270,7 +276,7 @@ export async function playFullRound(g, shoot = async () => {}) {
       await D.walkTo(c, 1.9, `walk-${c.shape}`);
       await D.use(c, 'search', `search-${c.shape}`);
     }
-    expect(q.stage === 'shrine' && q.holderOf('lantern') === g.myId && q.wallet === 30000, 'Ledger + lantern found, cash added');
+    expect(q.stage === 'shrine' && q.holderOf('lantern') === g.myId && q.wallet === startingCash, 'Ledger + lantern found, drawer change added');
     await shoot('search');
     // 6. Back on the bike and over to the mother's shrine on the west bank.
     await D.walkTo(bike, 1.6, 'walk-bike');

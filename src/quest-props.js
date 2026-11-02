@@ -1,4 +1,7 @@
+import { realismModel, fitRealismModel } from './realism-assets.js';
+import { bagDetails, hairpinModel } from './item-models.js';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MAP } from './config.js';
 import { BIKE } from './bike.js';
@@ -127,8 +130,10 @@ export class QuestProps {
     this.glow = new THREE.SpriteMaterial({ map: world.tex.glowWarm, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
     this.bikeParts = this.bikeGeometry();
     this.bikes = quest.bikes.map(() => this.buildBike());
-    this.buildMachine(quest.sites.machine);
-    this.buildStation(quest.sites.station);
+    this.machines = [];
+    quest.sites.machines.forEach((s) => this.buildMachine(s));
+    quest.sites.stations.forEach((s) => this.buildStation(s));
+    this.buildHome(quest.sites.home);
     this.buildBag(quest.sites.bag);
     this.buildFerry(quest.sites.ferry);
     this.hairpin = this.buildHairpin();
@@ -296,7 +301,6 @@ export class QuestProps {
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, d + 0.12), this.mats.steel);
     roof.position.y = 1.9;
     g.add(roof);
-    this.machineFace = face;
     // Scattered coins appear in front once it has been shaken.
     const coins = new THREE.Group();
     const coinGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.006, 10);
@@ -308,10 +312,29 @@ export class QuestProps {
     mergeStatic(coins);
     coins.visible = false;
     g.add(coins);
-    this.coins = coins;
-    g.position.set(s.x, this.L.heightAt(s.x, s.z), s.z);
+    g.position.set(s.x, this.L.visualHeightAt(s.x, s.z), s.z);
     g.rotation.y = s.rot;
-    this.machine = g;
+    this.machines.push({ group: g, face, coins });
+    this.add(g);
+  }
+
+  buildHome(s) {
+    const g = new THREE.Group();
+    g.name = 'rented-house-door';
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.25, 0.08), this.mats.oldWood);
+    door.position.y = 1.125;
+    g.add(door);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.45), new THREE.MeshBasicMaterial({ map: label([
+      { text: 'NHÀ VEN SÔNG', font: 'bold 40px Arial' },
+      { text: '17', font: 'bold 38px Arial' },
+    ], 512, 192, '#d5ccb5', '#252820') }));
+    sign.position.set(0, 2.55, 0.08);
+    g.add(sign);
+    const lock = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.1), this.mats.steel);
+    lock.position.set(0.4, 1, 0.1);
+    g.add(lock);
+    g.position.set(s.x, this.L.visualHeightAt(s.x, s.z), s.z);
+    g.rotation.y = s.rot;
     this.add(g);
   }
 
@@ -361,7 +384,7 @@ export class QuestProps {
     slot.position.set(px, 1.15, back + 0.235);
     g.add(slot);
     mergeStatic(g);
-    g.position.set(s.x, this.L.heightAt(s.x, s.z), s.z);
+    g.position.set(s.x, this.L.visualHeightAt(s.x, s.z), s.z);
     g.rotation.y = s.rot;
     this.add(g);
   }
@@ -374,19 +397,19 @@ export class QuestProps {
     puddle.position.y = 0.012;
     puddle.scale.set(1, 0.7, 1);
     g.add(puddle);
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), this.mats.cloth);
-    body.scale.set(1.3, 0.55, 0.85);
+    const body = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.20, 0.28, 3, 0.035), this.mats.cloth);
     body.position.y = 0.12;
     g.add(body);
     const flap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.02, 0.26), this.mats.cloth);
     flap.position.set(0, 0.22, -0.04);
     g.add(flap);
-    this.rod(V(-0.2, 0.18, 0), V(0.05, 0.05, 0.3), 0.012, this.mats.cloth, g);
     const ticket = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.06), this.mats.paper);
     ticket.rotation.x = -Math.PI / 2;
     ticket.position.set(0.24, 0.015, 0.12);
+    ticket.material = bagDetails(this.world, g, body, flap);
+    ticket.scale.setScalar(1.25);
     g.add(ticket);
-    g.position.set(s.x, this.L.heightAt(s.x, s.z), s.z);
+    g.position.set(s.x, this.L.visualHeightAt(s.x, s.z), s.z);
     g.rotation.y = s.rot;
     this.bag = { group: g, flap, body, ticket };
     this.add(g);
@@ -433,7 +456,7 @@ export class QuestProps {
     g.add(lampGlow);
     this.ferryLamp = lampGlow;
     mergeStatic(g);
-    g.position.set(f.x, this.L.heightAt(f.x, f.z), f.z);
+    g.position.set(f.x, this.L.visualHeightAt(f.x, f.z), f.z);
     g.rotation.y = f.rot;
     this.add(g);
     this.containers = f.containers.map((c) => this.buildContainer(c));
@@ -445,16 +468,23 @@ export class QuestProps {
     const M = this.mats;
     let open;
     if (c.shape === 'crate') {
-      const box = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.62, 0.7), M.wood);
-      box.position.y = 0.31;
-      g.add(box);
-      const lid = new THREE.Group();
-      lid.position.set(0, 0.63, -0.35);
-      const plank = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.05, 0.72), M.oldWood);
-      plank.position.z = 0.36;
-      lid.add(plank);
-      g.add(lid);
-      open = (t) => (lid.rotation.x = -1.9 * t);
+      const model = realismModel('crate', p => this.world.mat(p));
+      if (model) {
+        const fitted = fitRealismModel(model, [1, .65, .7]);
+        fitted.name = 'scanned-wooden-crate';
+        g.add(fitted);
+        const lid = model.getObjectByName('wooden_crate_01_lid');
+        if (!lid) throw new Error('Realism crate is missing its animated lid');
+        // Pivot in model-local coordinates, preserve imported mesh placement.
+        model.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(lid);
+        const hinge = new THREE.Group();
+        hinge.position.copy(model.worldToLocal(new THREE.Vector3((box.min.x+box.max.x)/2, box.min.y, box.min.z)));
+        model.add(hinge); model.updateMatrixWorld(true); hinge.attach(lid);
+        open = t => { hinge.rotation.x = -1.9 * t; };
+      } else {
+        throw new Error('Realism props must load before quest construction');
+      }
     } else if (c.shape === 'boat') {
       // Overturned thuyền thúng: a woven basket boat coated in black tar.
       const hull = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.tar);
@@ -487,7 +517,7 @@ export class QuestProps {
       });
       open = (t) => doors.forEach(({ hinge, sx }) => (hinge.rotation.y = sx * 1.6 * t));
     }
-    g.position.set(c.x, this.L.heightAt(c.x, c.z), c.z);
+    g.position.set(c.x, this.L.visualHeightAt(c.x, c.z), c.z);
     g.rotation.y = c.rot;
     this.add(g);
     return { group: g, open, t: 0 };
@@ -496,10 +526,7 @@ export class QuestProps {
   buildHairpin() {
     const g = new THREE.Group();
     g.name = 'silver-hairpin';
-    this.rod(V(-0.07, 0.02, 0), V(0.07, 0.02, 0), 0.006, this.mats.silver, g);
-    const flower = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), this.mats.silver);
-    flower.position.set(0.075, 0.025, 0);
-    g.add(flower);
+    g.add(hairpinModel(this.world));
     const ring = new THREE.Mesh(
       new THREE.RingGeometry(0.2, 0.23, 20),
       new THREE.MeshBasicMaterial({ color: 0xc8d4dc, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
@@ -595,8 +622,10 @@ export class QuestProps {
     this.bag.flap.rotation.x = opened ? -2.4 : 0;
     this.bag.flap.position.y = opened ? 0.25 : 0.22;
     this.bag.ticket.visible = !opened;
-    this.coins.visible = q.shaken;
-    this.machineFace.material.emissiveIntensity = 0.5 + Math.sin(time * 23) * 0.04 + (Math.sin(time * 1.7) > 0.96 ? -0.35 : 0);
+    this.machines.forEach((m, i) => {
+      m.coins.visible = false;
+      m.face.material.emissiveIntensity = q.shakenMachines.includes(i) ? 0.12 : 0.5;
+    });
     this.ferryLamp.material.opacity = 0.65 + Math.sin(time * 9 + Math.sin(time * 3.1)) * 0.25;
     this.containers.forEach((c, i) => {
       const target = q.searched.includes(i) ? 1 : 0;
@@ -616,7 +645,7 @@ export class QuestProps {
     } else {
       this.hairpin.group.visible = hp.ground;
       this.hairpin.ring.visible = true;
-      if (hp.ground) this.hairpin.group.position.set(hp.x, L.heightAt(hp.x, hp.z) + 0.01, hp.z);
+      if (hp.ground) this.hairpin.group.position.set(hp.x, L.visualHeightAt(hp.x, hp.z) + 0.01, hp.z);
     }
     // Lantern: on the ground, carried by someone else (held in front), or floating away.
     const ln = q.items.lantern;
@@ -625,7 +654,7 @@ export class QuestProps {
     const holder = ln.holder !== null && ln.holder !== me ? players.get(ln.holder) : null;
     if (ln.ground) {
       this.lantern.group.visible = true;
-      this.lantern.group.position.set(ln.x, L.heightAt(ln.x, ln.z), ln.z);
+      this.lantern.group.position.set(ln.x, L.visualHeightAt(ln.x, ln.z), ln.z);
     } else if (holder && holder.alive && !holder.escaped && holder.hidden === null) {
       this.lantern.group.visible = true;
       const fx = -Math.sin(holder.yaw),

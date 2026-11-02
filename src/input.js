@@ -118,7 +118,7 @@ export class Input {
           this.lookTouch.y = t.clientY;
         }
       }
-      if (this.enabled) e.preventDefault();
+      if (this.enabled && e.cancelable) e.preventDefault();
     };
     const onEnd = (e) => {
       for (const t of e.changedTouches) {
@@ -140,7 +140,7 @@ export class Input {
     for (const btn of document.querySelectorAll('[data-act]')) {
       const act = btn.dataset.act;
       btn.addEventListener('touchstart', (e) => {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         e.stopPropagation();
         this.touchHeld.add(act);
         this.edges.add(`T:${act}`);
@@ -151,7 +151,7 @@ export class Input {
         }
       });
       const up = (e) => {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         this.touchHeld.delete(act);
         btn.classList.remove('down');
       };

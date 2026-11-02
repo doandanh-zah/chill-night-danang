@@ -15,6 +15,14 @@ rounded coordinates to 0.1 m, assembled multipolygon outer and inner rings,
 and supplied estimated widths for roads without width/lanes tags. Untagged building
 heights and facade decoration are procedural estimates in the renderer.
 
+The derived street/block layout is also freely available at
+[`public/assets/data/danang-streets.json`](public/assets/data/danang-streets.json)
+(deployment: `assets/data/danang-streets.json`), under ODbL 1.0. It joins street
+surfaces, trims mapped buildings to reserve sidewalks, and adds explicitly
+procedural perimeter terraces where building coverage is missing. These houses
+are gameplay scenery, not surveyed addresses. The offline bake uses
+[Javascript Clipper](https://github.com/junmer/clipper-lib) (Boost Software License).
+
 Source extract: [OSM API bbox](https://api.openstreetmap.org/api/0.6/map?bbox=108.216,16.044,108.241,16.077)
 plus [complete Hàn river relation 1891359](https://www.openstreetmap.org/relation/1891359).
 Downloaded 2026-10-08 with the owner's permission. Original XML/JSON stays in
@@ -42,7 +50,7 @@ Attribution is not required but given gladly.
 | Ghost Monster Voice Moaning & Growling | qubodup | https://opengameart.org/content/ghost-monster-voice-moaning-growling | Ghost moans |
 | Female High-pitched scream SFX | WuxiaScrub | https://opengameart.org/node/131040 | Jumpscare screams |
 | Scary High-pitched Ghost | Fupi | https://opengameart.org/content/scary-high-pitched-ghost | Ghost shriek |
-| Animated Human | Quaternius | https://opengameart.org/content/animated-human-low-poly | Survivors and the ghost (white áo dài and hair added in code) |
+| Animated Human | Quaternius | https://opengameart.org/content/animated-human-low-poly | Original character model retained as motion source; animations retargeted to MPFB characters |
 
 Libraries: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [Vite](https://vite.dev) (MIT).
 Font: [VT323](https://fonts.google.com/specimen/VT323) (OFL), loaded from Google Fonts.
@@ -57,3 +65,17 @@ fictional single-bay miếu model (the larger hall is staged, not placed live).
 Roof/frame/ceramics/offerings/wear and local apparition geometry are generated
 in code. Architecture references were read only; no new image/model/audio/data
 was downloaded. Source distinctions and links: [docs/A_SHRINES.md](docs/A_SHRINES.md).
+
+## Realism props (2026-10-14)
+
+- Small Plastic Torch — Abiyyu Panggalih (Abiyyu_xyz), https://polyhaven.com/a/small_plastic_torch; CC0 1.0. Converted to GLB, resized for gameplay, materials adapted to the game lighting.
+- Wooden Crate 01 — James Ray Cock, https://polyhaven.com/a/wooden_crate_01; CC0 1.0. Converted to GLB, resized for gameplay, materials adapted to the game lighting.
+- Brass Pot 01 — Rico Cilliers, https://polyhaven.com/a/brass_pot_01; CC0 1.0. Converted to GLB, resized for gameplay, materials adapted to the game lighting.
+
+Bottle, folded illustrative map, fictional prop banknotes, canvas bag details, ticket and floral hair clip are authored geometry and canvas graphics. They do not reproduce real banknotes or commercial labels.
+
+## MPFB characters (2026-10-17)
+
+Player and female apparition use MakeHuman/MPFB human mesh and CC0 system assets: Asian skin presets, eyes, eyebrows, short/long hair, casual clothing and shoes. Sources: [MPFB](https://github.com/makehumancommunity/mpfb2), [system assets and CC0 manifest](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html), [eyes](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data/eyes). MPFB is a build tool; its executable/add-on code is not distributed in the game.
+
+Changes: adult phenotypes generated in Blender, morphs baked, five existing Quaternius motions retargeted, WebGL alpha modes corrected, opaque colour maps compressed to JPEG; runtime hand grips and ghost colouring. The ghost's white outfit and animated robe panels are an artistic interpretation, not a scanned áo dài. See per-model licence and SHA256 files in `public/assets/models/realism/`.

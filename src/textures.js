@@ -247,3 +247,29 @@ export function landmarkFlagTexture(showStar = true) {
     for (let y = 0; y < h; y += h / 45) g.fillRect(0, y, w, 1.5);
   });
 }
+
+// Mown lawn: blotchy greens with short blade strokes, tiled every ~4 m.
+export function grassTexture() {
+  const t = canvas(256, 256, (g, w, h) => {
+    g.fillStyle = '#3d5a2e';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) {
+      g.fillStyle = `rgba(${40 + Math.random() * 40},${70 + Math.random() * 50},${25 + Math.random() * 25},0.35)`;
+      g.beginPath();
+      g.arc(Math.random() * w, Math.random() * h, 6 + Math.random() * 26, 0, Math.PI * 2);
+      g.fill();
+    }
+    for (let i = 0; i < 2600; i++) {
+      const x = Math.random() * w,
+        y = Math.random() * h,
+        l = 2 + Math.random() * 4;
+      g.strokeStyle = `rgba(${50 + Math.random() * 70},${90 + Math.random() * 80},${30 + Math.random() * 40},0.55)`;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + (Math.random() - 0.5) * 2, y - l);
+      g.stroke();
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}

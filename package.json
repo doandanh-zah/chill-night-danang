@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "bake:streets": "node tools/bake-streets.mjs",
+    "verify:streets": "node tools/verify-streets.mjs",
     "verify:map": "node tools/verify-map.mjs",
     "preview": "vite preview --host"
   },
@@ -14,6 +16,7 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "clipper-lib": "^6.4.2",
     "vite": "^8.3.3"
   }
 }

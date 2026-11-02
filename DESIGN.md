@@ -1,6 +1,6 @@
 # Chill Night Danang
 
-Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) in Da Nang at 2 a.m. during a district-wide blackout. 1–4 players, 10–20 minute rounds, PC and phone, Vietnamese and English.
+Co-op ghost horror in the browser, set around the Dragon Bridge (Cầu Rồng) in Da Nang at 02:17. 1–8 players, PC and phone, Vietnamese and English. Opening a wet bag triggers a district blackout and a shared repeating dream.
 
 ## Map
 
@@ -23,37 +23,41 @@ Fiction inspired by documented Vietnamese folk belief; characters, the 1998 drow
 the ferry landing and the roadside shrine are invented. Full bible, quest graph and
 sources: [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md), [docs/STORY_SOURCES.md](docs/STORY_SOURCES.md).
 
-Ghost Festival night (Rằm tháng Bảy), 2 a.m., blackout. The group's phones die at
-once and every street bends back to the river ("ma đưa lối"). The ghost is Thu, 17,
-who took the last cross-river ferry in 1998 and "never came ashore"; nobody has
-called her name since her mother died.
+Ghost Festival night (Rằm tháng Bảy): friends rent house 17 near the river. A
+54-second 3D opening follows a sound at 02:17, a figure beneath the window and a
+bag by the river. Opening the bag turns out the city lights. Returning home,
+they hear their own sleeping voices behind the locked door. Thu, 17, never
+returned from the last ferry in 1998; people sleeping in her house enter her
+repeating dream. Calling her home and floating her lantern lets everyone wake.
 
 ## Round flow
 
 | Stage (`game.quest.stage`) | What players do | Why |
 |---|---|---|
-| `arrive` | Hold E on a soaked bag near spawn | 1998 ferry ticket, note to her mother, silver hairpin (carried by the opener) |
-| `bike` | Pick up dropped cash, shake the vending machine (loud), pay 10.000đ into the rental box, ride | Phones are dead, so cash only; the landing is on the east bank, ~600–900 m by route over the Dragon Bridge |
+| `arrive` | Leave the house frontage and hold E on a soaked bag by the river | Ticket, silver hairpin; blackout and danger clock start here |
+| `home` | Return to house 17 and hold E to try the door | The door is locked; the group's own voices are still inside |
+| `bike` | Use brought cash to rent a bicycle; optionally buy water | Three racks and three machines across both banks; the landing is about 1.1 km by route in tested seeds |
 | `search` | Hold E to search a crate, an upturned basket boat and the ferryman's cabinet (loud) | Passenger ledger (identity, where her mother's shrine is), a paper lotus lantern, loose change |
 | `shrine` | The hairpin carrier lays it on her mother's roadside shrine (west bank) | Return the keepsake |
 | `call` | The lantern carrier holds E for 4 s: incense, lantern lit, calling "Thu" | Calling a name at night is taboo because the dead hear it: she hunts everyone |
 | `release` | Carry the lit lantern to the river edge, hold E to release it | She follows the light home |
-| `dawn` | Power returns, the Dragon lights up and breathes fire; survivors go home (win) | Everyone caught before that loses |
+| `dawn` | Power returns; 20-second waking cinematic | Everyone wakes in daylight, including caught teammates; the wet hairpin remains. If all are caught first, wake at 02:17 and sleep again |
 
-Guidance only points at what the group knows: the bag first, then machine/rack/landing,
+Guidance only points at what the group knows: the bag first, then the locked house, then machine/rack/landing,
 the containers, the shrine once the ledger is read, river edges after the ritual.
 J / Journal keeps every clue for the whole group. Threat (ghost speed, hearing, lamps
 failing) rises with the stage, 0–6, like the old incense count did.
 
 ## Money, items and bikes
 
-- Team wallet held by the host. Seeded: 20.000đ at the machine, 10.000đ from shaking it,
-  10.000đ at the landing, loose 5.000đ notes on both banks. Rental 10.000đ, returning a
-  bike to the rack refunds 5.000đ. Prices are game balance, not real fares; the rack is
+- Team wallet held by the host: each player brings 10.000đ; 10.000đ remains in a
+  container at the old landing. No street cash drops. Water costs 5.000đ, one serving
+  per machine. Rental 10.000đ, returning a bike to any rack with space refunds 5.000đ.
+  Prices are game balance, not real fares; the rack is
   a fictional repair-shop honesty box, not the city's public bike system.
 - Hairpin and lantern have one carrier each; a carrier caught by the ghost or
   disconnecting drops them where they were, still lit if lit. Anyone can pick them up.
-- Bikes: 4 at the rack. Paying unlocks one and seats the payer; unlocked bikes can be
+- Bikes: 4 per rack, 3 racks, 12 total. Paying unlocks one and seats the payer; unlocked bikes can be
   ridden by anyone. W/joystick-up pedal, Shift/full stick pedal hard (stamina), S brake
   and walk back, A/D steer, E get off (a safe standing spot is required) or return at the
   rack. Two-wheel collision against buildings/water/props, bridge slopes from `heightAt`,
@@ -99,9 +103,8 @@ Quiet continuous river, wind and low drone have their own Ambience setting (defa
 
 ## Pickups
 
-Seeded pickups on reachable streets: water, paper tourist maps and cash. One map is
+Seeded pickups on reachable streets: water and paper tourist maps. One map is
 near spawn. E / interact picks up an item and uses it immediately. Water refills the
 recipient's stamina; a paper map shows hiding places within 150 m for the whole team for
-90 seconds (no story secrets). Cash goes to the team wallet; picking up street money is
-noisy (folk taboo, see the bible). Host validates range, visibility and living/unhidden,
+90 seconds (no story secrets). Host validates range, visibility and living/unhidden,
 on-foot state, consumes each drop once and synchronises collection/timer.

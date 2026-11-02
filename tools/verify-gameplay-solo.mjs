@@ -7,15 +7,15 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const URL = process.env.DANANG_URL || 'http://127.0.0.1:5179';
-const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
+const browser = await chromium.launch({ headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])], ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
 const out = 'raw/verification';
 await mkdir(out, { recursive: true });
-const report = { url: URL, desktop: null, touch: null, errors: [] };
+const report = { url: URL, seed: 48271, desktop: null, touch: null, errors: [] };
 
 async function open(opts, quality) {
   const ctx = await browser.newContext(opts);
   await ctx.addInitScript((q) => {
-    localStorage.setItem('cnd.settings', JSON.stringify({ quality: q }));
+    localStorage.setItem('cnd.settings', JSON.stringify({ quality: q, fps: 30 }));
     localStorage.setItem('cnd.lang', 'vi');
   }, quality);
   const page = await ctx.newPage();
@@ -23,14 +23,18 @@ async function open(opts, quality) {
   page.on('console', (m) => {
     if (m.type() === 'error') report.errors.push(m.text());
   });
+  await page.route('**/src/main.js*', async route => {
+    const response = await route.fetch();
+    await route.fulfill({response,body:(await response.text()).replaceAll('randomSeed()', '48271')});
+  });
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('#title.show', { timeout: 60000 });
+  await page.waitForSelector('#title.show', { timeout: 120000 });
   return { ctx, page };
 }
 
 async function startSolo(page) {
   await page.click('#btn-solo');
-  await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: 120000 });
   await page.evaluate(async () => {
     // Headless lock grants are asynchronous: let the release (which opens Pause)
     // land before clearing the screens, or Pause covers the HUD afterwards.
@@ -71,7 +75,7 @@ try {
     });
     const end = await page.evaluate(() => ({ over: __cnd.game.over, escaped: __cnd.game.local.escaped, stage: __cnd.game.quest.stage, power: __cnd.game.power }));
     assert(end.over && end.escaped && end.stage === 'dawn' && end.power);
-    await page.waitForSelector('#end.show', { timeout: 15000 });
+    await page.waitForSelector('#end.show', { timeout: 35000 });
     const endTitle = await page.locator('#end-title').innerText();
     report.desktop = { ...result, end, endTitle, shots, journalOpenedByKey: true };
     await page.screenshot({ path: `${out}/B-solo-end.png` });
@@ -115,7 +119,7 @@ try {
     // Headless software GL runs ~7 FPS here and main.js clamps dt to 0.05 s, so game
     // time is slower than wall time: hold until the action completes (max 20 s).
     await touch('touchStart', [{ x: btn.x, y: btn.y, id: 1 }]);
-    await page.waitForFunction(() => __cnd.game.quest.stage === 'bike', null, { timeout: 20000 });
+    await page.waitForFunction(() => __cnd.game.quest.stage === 'home', null, { timeout: 20000 });
     await touch('touchEnd', []);
     // Cash + rent setup by driver, then mount via the touch interact button.
     await page.evaluate(async () => {
@@ -123,10 +127,8 @@ try {
       const g = __cnd.game,
         q = g.quest;
       const D = new Driver(g);
-      for (const d of g.level.drops.filter((d) => d.type === 'cash' && Math.hypot(d.x - q.sites.machine.x, d.z - q.sites.machine.z) < 6)) {
-        await D.walkTo(d, 1.0);
-        await D.use(d, 'drop');
-      }
+      await D.walkTo(q.homeFront(), 1);
+      await D.use(q.homeFront(), 'home');
       await D.walkTo(q.stationFront(), 1.2);
       D.face(q.sites.station);
       D.restore();

@@ -4,6 +4,7 @@ import { navigationClear, wallSite } from './object-placement.js';
 
 // Footprints shared by placement, collision and the procedural models in quest-props.js.
 export const SITE_SIZE = {
+  home: { w: 1.15, d: 0.15 },
   bag: { w: 0.6, d: 0.5 },
   machine: { w: 1.0, d: 0.8 },
   // Rack along a frontage: four bikes perpendicular to the wall, 1.2 m apart.
@@ -18,9 +19,9 @@ export const BIKE_COUNT = BIKE_SLOTS.length;
 // Gameplay route lengths (metres along the walkable grid). These are tuning
 // targets, not real distances between real places.
 const ROUTE = {
-  bag: [6, 22],
-  machine: [22, 80],
-  station: [26, 120],
+  bag: [40, 260],
+  machine: [130, 400],
+  station: [150, 480],
   ferry: [600, 980],
   shrine: [110, 420],
   release: [40, 230],
@@ -73,12 +74,24 @@ export function placeQuestSites(L, rng, used, spawnRoutes) {
   };
   const sites = {};
 
-  // 1. Wet bag on the pavement, visible from spawn.
+  // The opening has already brought the group out of a rented house. Anchor
+  // that house to a reachable building frontage, rather than an empty park.
+  let home = null;
+  for (const c of [...west].sort((a, b) => metres(a) - metres(b))) {
+    if (metres(c) > 300) break;
+    const s = wall(c, SITE_SIZE.home);
+    if (s) { home = { cell: c, ...s }; break; }
+  }
+  if (!home) throw new Error('No reachable house frontage for the prologue');
+  sites.home = home;
+  claim(home.x, home.z, 1);
+
+  // A discovery at the river, after leaving the house. No spawn LOS requirement.
   const bagCell = pick(
-    west.filter((c) => within(c, ROUTE.bag)),
+    west.filter((c) => within(c, ROUTE.bag) && !used.has(c) && waterSides(L, c).length),
     (c) => {
       const [x, z] = L.center(c);
-      return navigationClear(L, x, z, 0.9, 0.9) && L.los(...L.center(L.spawnCell), x, z) ? 30 - Math.abs(metres(c) - 12) : null;
+      return navigationClear(L, x, z, 0.9, 0.9) ? 300 - Math.abs(metres(c) - 100) : null;
     },
   );
   if (bagCell === null) throw new Error('No clear pavement for the starting bag');
@@ -88,8 +101,8 @@ export function placeQuestSites(L, rng, used, spawnRoutes) {
     claim(x, z, 0);
   }
 
-  // Spawn sits in an open riverside park, so the machine and rack are freestanding
-  // kiosk furniture facing back toward the players, not wall-mounted fixtures.
+  // Prefer street frontages; a clear promenade can also host freestanding
+  // amenities with enough approach space around their full footprint.
   const [spx, spz] = L.center(L.spawnCell);
   const kiosk = (c, size, approach) => {
     const [cx, cz] = L.center(c),
@@ -214,5 +227,28 @@ export function placeQuestSites(L, rng, used, spawnRoutes) {
   sites.shrine = shrine;
   sites.release = release;
   claim(shrine.x, shrine.z, 1);
+
+  // Public amenities belong along streets on both banks, not to a tutorial pile.
+  // Every added machine/rack is interactive and has the same clearance checks.
+  sites.machines = [sites.machine];
+  sites.stations = [sites.station];
+  for (const side of ['e', 'w']) {
+    const cells = L.walkable.filter((c) => free(c) && bank(L, c) === side && metres(c) > 250);
+    let addedMachine = false, addedStation = false;
+    for (const c of rng.shuffle([...cells])) {
+      if (used.has(c)) continue;
+      const [x, z] = L.center(c);
+      if (!addedMachine && sites.machines.every((m) => Math.hypot(m.x - x, m.z - z) > 180)) {
+        const s = wall(c, SITE_SIZE.machine);
+        if (s) { sites.machines.push({ cell: c, ...s }); claim(s.x, s.z, 1); addedMachine = true; continue; }
+      }
+      if (!addedStation && sites.stations.every((m) => Math.hypot(m.x - x, m.z - z) > 200)) {
+        const s = wall(c, SITE_SIZE.station);
+        if (s && slotsClear(s)) { sites.stations.push({ cell: c, ...s }); claim(s.x, s.z, 1); addedStation = true; }
+      }
+      if (addedMachine && addedStation) break;
+    }
+    if (!addedMachine || !addedStation) throw new Error(`No room for ${side}-bank street amenities`);
+  }
   return sites;
 }

@@ -2,10 +2,12 @@ import * as THREE from 'three';
 import { CITY, DRAGON_AXIS, bounds, roadDistance, inside } from './geography.js';
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
-import { skylineTexture, landmarkFlagTexture } from './textures.js';
+import { buildingHash, buildingHeight, exposedBuildingEdges } from './building-massing.js';
+import { skylineTexture, landmarkFlagTexture, grassTexture } from './textures.js';
 import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
 import { APEC } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
+import { inCarriageway, onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
 export function polygonGeometry(points, holes = []) {
@@ -17,6 +19,23 @@ export function polygonGeometry(points, holes = []) {
     uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 3, p.getZ(i) / 3);
   return g;
+}
+// Joined polygons (including block holes) share world-space UVs, so asphalt
+// and paving do not restart their texture or leave cracks at OSM way splits.
+function surfaceGeometry(polygons, scale = 3) {
+  const merged = new GeoBuilder();
+  for (const [outer, ...holes] of polygons) {
+    const g = polygonGeometry(outer, holes), p = g.attributes.position;
+    const offset = merged.pos.length / 3;
+    for (let i = 0; i < p.count; i++) {
+      merged.pos.push(p.getX(i), 0, p.getZ(i));
+      merged.nor.push(0, 1, 0);
+      merged.uv.push(p.getX(i) / scale, p.getZ(i) / scale);
+    }
+    for (const i of g.index.array) merged.idx.push(offset + i);
+    g.dispose();
+  }
+  return merged.build();
 }
 function strip(builder, a, b, width, yA, yB, uvScale = 5, color) {
   const dx = b[0] - a[0],
@@ -41,6 +60,41 @@ function strip(builder, a, b, width, yA, yB, uvScale = 5, color) {
   );
 }
 const foot = (r) => ['footway', 'pedestrian', 'path', 'steps', 'cycleway'].includes(r.kind);
+// strip() for only the pieces of a-b where keep(x, z) holds (tested every ~1 m),
+// so kerbs, markings and paving stop where another carriageway begins.
+function clippedStrip(builder, a, b, width, y, keep, uvScale, piece = 1) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    n = Math.max(1, Math.ceil(len / piece));
+  const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  let from = null;
+  for (let k = 0; k <= n; k++) {
+    const ok = k < n && keep(...at((k + 0.5) / n));
+    if (ok && from === null) from = k / n;
+    if (!ok && from !== null) {
+      strip(builder, at(from), at(k / n), width, y, y, uvScale);
+      from = null;
+    }
+  }
+}
+// Rows of [x0, x1] spans (one per metre of z) as one smooth surface: matching
+// spans of neighbouring rows are joined by trapezoids instead of 1 m steps.
+function spanSurface(builder, rows, spansOf, y, uvScale) {
+  const uv = (x, z) => [x / uvScale, -z / uvScale];
+  const quad = (a0, a1, z0, b0, b1, z1) =>
+    builder.quad([b0, y, z1], [b1, y, z1], [a1, y, z0], [a0, y, z0], [0, 1, 0], [uv(b0, z1), uv(b1, z1), uv(a1, z0), uv(a0, z0)]);
+  const match = (span, row) => row && spansOf(row).find(([a, b]) => a < span[1] && b > span[0]);
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row) continue;
+    const zc = (row.z0 + row.z1) / 2;
+    for (const span of spansOf(row)) {
+      const next = match(span, rows[i + 1]);
+      if (next) quad(span[0], span[1], zc, next[0], next[1], (rows[i + 1].z0 + rows[i + 1].z1) / 2);
+      else quad(span[0], span[1], zc, span[0], span[1], row.z1);
+      if (!match(span, rows[i - 1])) quad(span[0], span[1], row.z0, span[0], span[1], zc);
+    }
+  }
+}
 export function buildCityGround(w) {
   const t = w.tex,
     L = w.level;
@@ -58,12 +112,19 @@ export function buildCityGround(w) {
   const islandMat = w.mat({ map: t.concrete_color, color: 0x535450, roughness: 1 });
   for (const water of CITY.waters)
     for (const island of water.holes || []) w.add(new THREE.Mesh(polygonGeometry(island), islandMat)).position.y = -0.04;
-  const parkMat = w.mat({ color: 0x26372a, roughness: 1 });
+  const grass = grassTexture();
+  const parkMat = w.mat({ map: grass, color: 0x8a9a84, roughness: 1 });
   for (const p of CITY.parks) w.add(new THREE.Mesh(polygonGeometry(p.points), parkMat)).position.y = 0.015;
-  const road = new GeoBuilder(),
-    sidewalk = new GeoBuilder(),
-    markings = new GeoBuilder(),
-    kerb = new GeoBuilder();
+  const markings = new GeoBuilder(),
+    kerb = new GeoBuilder(),
+    zebra = new GeoBuilder();
+  const f = L.frame;
+  const nearApproach = (a, b) => {
+    const x0 = Math.min(a[0], b[0]) - 12,
+      x1 = Math.max(a[0], b[0]) + 12;
+    return x1 > f.world(f.start - f.rampWest - 25).x && x0 < f.world(f.end + f.rampEast + 25).x && Math.abs((a[1] + b[1]) / 2 - f.zc) < 80;
+  };
+  const offApproach = (x, z) => !onDragonApproach(x, z, 0.3);
   for (const r of CITY.roads) {
     if (r.bridge) continue;
     for (let i = 1; i < r.points.length; i++) {
@@ -72,44 +133,60 @@ export function buildCityGround(w) {
         len = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (len < 0.1) continue;
       // OSM footpaths remain paths; each carriageway gets its own widths.
-      strip(sidewalk, a, b, r.width + (foot(r) ? 0 : 6), 0.1, 0.1, 2.2);
+      // Paving under other asphalt is hidden, but not on the rising bridge
+      // approach: there it is cut, and a footway crossing it is a zebra.
+      if (nearApproach(a, b) && foot(r)) zebraOnApproach(zebra, a, b, f);
       if (foot(r)) continue;
-      strip(road, a, b, r.width, 0.115, 0.115);
-      const nx = -(b[1] - a[1]) / len,
-        nz = (b[0] - a[0]) / len;
-      for (const sign of [-1, 1]) {
-        const d = (r.width / 2 + 0.12) * sign;
-        strip(kerb, [a[0] + nx * d, a[1] + nz * d], [b[0] + nx * d, b[1] + nz * d], 0.18, 0.17, 0.17);
-      }
-      if (r.width >= 8) {
+      // Bạch Đằng walking street: paved like a plaza, no lane markings.
+      const walk = isWalkingStreet(r);
+      if (r.width >= 8 && !walk) {
+        const own = (seg) => seg.id === r.id;
+        const lineFree = (x, z) => !inCarriageway(x, z, 0.4, own);
         for (let d = 2; d < len - 1; d += 9) {
           const dx = (b[0] - a[0]) / len,
             dz = (b[1] - a[1]) / len;
+          const p = [a[0] + dx * (d + 1.5), a[1] + dz * (d + 1.5)];
+          if (!lineFree(...p)) continue;
           strip(
             markings,
             [a[0] + dx * d, a[1] + dz * d],
             [a[0] + dx * Math.min(len, d + 3), a[1] + dz * Math.min(len, d + 3)],
             0.13,
-            0.125,
-            0.125,
+            0.035,
+            0.035,
           );
         }
       }
     }
   }
-  w.add(
+  // Trace the outside of the unified carriageway: junction mouths stay open,
+  // and kerbs wrap the block corners instead of crossing the next street.
+  for (const polygon of CITY.streets.carriage)
+    for (const ring of polygon)
+      for (let i = 1; i < ring.length; i++) {
+        clippedStrip(kerb, ring[i - 1], ring[i], 0.18, 0.17, offApproach, 5, 1);
+        const a = ring[i - 1], b = ring[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (len > 0.05 && offApproach(...a) && offApproach(...b))
+          kerb.quad([a[0], 0.02, a[1]], [b[0], 0.02, b[1]], [b[0], 0.17, b[1]], [a[0], 0.17, a[1]],
+            [-(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len], [[0, 0], [len / 5, 0], [len / 5, 0.15], [0, 0.15]]);
+      }
+  const pavingMat = w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 });
+  w.addTiled(new THREE.Mesh(surfaceGeometry(CITY.streets.sidewalk, 2.2), pavingMat)).position.y = 0.14;
+  // Warm granite setts for the walking street, distinct from grey sidewalks.
+  w.addTiled(
     new THREE.Mesh(
-      sidewalk.build(),
-      w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 }),
+      surfaceGeometry(CITY.streets.walking, 2.6),
+      w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xc29a7a, roughness: 0.95 }),
     ),
-  );
+  ).position.y = 0.14;
+  w.addTiled(new THREE.Mesh(zebra.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })), 350);
+  buildRiversidePark(w, parkMat, pavingMat);
   // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
-  w.add(new THREE.Mesh(road.build(), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 })));
-  w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9 })));
+  w.addTiled(new THREE.Mesh(surfaceGeometry(CITY.streets.asphalt, 5), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 }))).position.y = 0.02;
+  w.addTiled(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9, side: THREE.DoubleSide })), 600);
   w.addTiled(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })), 450);
   // Ramps follow the same profile as collision/players, and meet the street.
-  const f = L.frame,
-    ramps = new GeoBuilder(),
+  const ramps = new GeoBuilder(),
     edges = new GeoBuilder(),
     lines = new GeoBuilder();
   for (const [start, end] of [
@@ -179,6 +256,35 @@ export function buildCityGround(w) {
   buildStreetDetails(w);
 }
 
+// A footway crossing the Dragon Bridge mouth: zebra bars on the ramp surface.
+function zebraOnApproach(builder, a, b, f) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const ux = (b[0] - a[0]) / len,
+    uz = (b[1] - a[1]) / len;
+  // Bars lie along the traffic (bridge axis), spaced along the walking line.
+  const tx = Math.cos(-f.angle),
+    tz = Math.sin(-f.angle);
+  for (let d = 0.4; d < len; d += 0.8) {
+    const x = a[0] + ux * d,
+      z = a[1] + uz * d;
+    if (!onDragonApproach(x, z, -0.6)) continue;
+    const y = f.heightAt(x, z) + 0.02;
+    strip(builder, [x - tx * 1.4, z - tz * 1.4], [x + tx * 1.4, z + tz * 1.4], 0.4, y, y, 2);
+  }
+}
+
+// West-bank riverside park (street-space.js): lawns between the riverside
+// street and the walk, and the paved walk along the railing.
+function buildRiversidePark(w, grassMat, pavingMat) {
+  const rows = riversidePark(),
+    lawn = new GeoBuilder(),
+    walk = new GeoBuilder();
+  spanSurface(lawn, rows, (r) => r.runs, 0.06, 4);
+  spanSurface(walk, rows, (r) => (r.xr - r.inland > 0.5 ? [[r.runs.length ? r.runs.at(-1)[1] : r.inland, r.xr]] : []), 0.08, 2.2);
+  w.add(new THREE.Mesh(lawn.build(), grassMat));
+  w.add(new THREE.Mesh(walk.build(), pavingMat));
+}
+
 // Facades use their real outlines. Untagged heights are explicitly estimates.
 // Merge geometry in 200 m chunks so frustum/distance culling still works.
 export function buildCityBuildings(w) {
@@ -212,29 +318,10 @@ export function buildCityBuildings(w) {
   const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
   w.cityChunks = [];
   w.facadeDetailCounts = { decorated: 0, grilles: 0, roofUtilities: 0 };
-  const hash = (s) => {
-    let h = 2166136261;
-    for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    return h >>> 0;
-  };
-  // Party walls: an edge two outlines share is inside the block, and drawing
-  // it twice in different colours flickered. Skip both copies.
-  const edgeKey = (a, b) => {
-    const ka = `${Math.round(a[0] * 10)},${Math.round(a[1] * 10)}`,
-      kb = `${Math.round(b[0] * 10)},${Math.round(b[1] * 10)}`;
-    return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
-  };
-  const edgeUse = new Map();
+  const renderBuildings = CITY.buildings.filter(b => ![APEC.id, 'way/295178275', 'way/295178280'].includes(b.id));
+  const exposed = exposedBuildingEdges(renderBuildings);
   for (const building of CITY.buildings) {
-    if (building.id === APEC.id) continue;
-    const p = building.points.slice(0, -1);
-    for (let i = 0; i < p.length; i++) {
-      const k = edgeKey(p[i], p[(i + 1) % p.length]);
-      edgeUse.set(k, (edgeUse.get(k) || 0) + 1);
-    }
-  }
-  for (const building of CITY.buildings) {
-    if (building.id === APEC.id) continue;
+    if (building.id === APEC.id || building.id === 'way/295178275' || building.id === 'way/295178280') continue;
     const p = building.points.slice(0, -1);
     if (p.length < 3) continue;
     const b = bounds(p),
@@ -266,19 +353,16 @@ export function buildCityBuildings(w) {
     const bLandmarkWidth = b.x1 - b.x0, bLandmarkDepth = b.z1 - b.z0;
     if (building.id === 'way/754677605') chunk.flagRoof.box(cx - 17, 150, cz - 6, cx + 17, 154, cz + 6);
     const frontage = FRONTAGES.get(building.id);
-    const seed = hash(building.id),
+    const seed = buildingHash(building.id),
       rng = mulberry32(seed);
-    const hotel = /hotel|khách sạn|Vanda/i.test(building.name),
-      church = /Nhà thờ Chính tòa/.test(building.name);
-    const h = building.height || (church ? 22 : hotel ? 35 : 9.9 + (seed % 4) * 3.3),
+    const church = /Nhà thờ Chính tòa/.test(building.name);
+    const h = buildingHeight(building),
       floors = Math.max(1, Math.floor(h / 3.3));
     const col = new THREE.Color(church ? 0xd9919b : palette[seed % palette.length]);
     const near = cx > 0 && cz > 0 && cx < w.level.size.x && cz < w.level.size.z;
-    for (let i = 0; i < p.length; i++) {
-      const a = p[i],
-        b = p[(i + 1) % p.length],
-        len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (len < 0.2 || edgeUse.get(edgeKey(a, b)) > 1) continue;
+    for (const { a, b, index: i, base: wallBase } of exposed.get(building.id) || []) {
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len < 0.2) continue;
       const dx = (b[0] - a[0]) / len,
         dz = (b[1] - a[1]) / len,
         n = [-dz, 0, dx];
@@ -291,19 +375,19 @@ export function buildCityBuildings(w) {
       // Street-level grime/contact shadow: the bottom 1.4 m darkens toward the
       // pavement, which grounds the boxes. Nearby low-rises get a roof parapet
       // and a concrete ledge at each floor line, so façades read with depth.
-      const detailed = near && h <= 45;
-      const top = detailed ? h + 0.8 : h,
+      const detailed = near && h <= 45 && (!building.procedural || i === frontage.edge);
+      const top = h <= 45 ? h + 0.8 : h,
         base = Math.min(1.4, h),
         foot = col.clone().multiplyScalar(0.5);
-      chunk.walls.quad([a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
+      if (wallBase < base) chunk.walls.quad([a[0], wallBase, a[1]], [b[0], wallBase, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
         [0, 0],
         [len / 3, 0],
         [len / 3, base / 3],
         [0, base / 3],
       ], [foot, foot, col, col]);
       chunk.walls.quad(
-        [a[0], base, a[1]],
-        [b[0], base, b[1]],
+        [a[0], Math.max(base, wallBase), a[1]],
+        [b[0], Math.max(base, wallBase), b[1]],
         [b[0], top, b[1]],
         [a[0], top, a[1]],
         n,
@@ -315,6 +399,7 @@ export function buildCityBuildings(w) {
         ],
         col,
       );
+      if (wallBase > 0) continue;
       if (detailed) {
         const inner = col.clone().multiplyScalar(0.72),
           ix = -n[0] * 0.2,
@@ -344,6 +429,7 @@ export function buildCityBuildings(w) {
           chunk.awnings.quad(at(0, y - 0.07, 0), at(len, y - 0.07, 0), at(len, y - 0.07, o), at(0, y - 0.07, o), [0, -1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], under);
         }
       }
+      if (building.procedural && i !== frontage.edge) continue;
       const quad = (g, u0, u1, y0, y1, uv, out = 0.025) =>
         g.quad(
           [a[0] + dx * u0 + n[0] * out, y0, a[1] + dz * u0 + n[2] * out],
@@ -463,8 +549,24 @@ export function buildCityBuildings(w) {
             ],
             awningColor,
           );
+          // Fabric stripes and a hanging hem give the canopy a readable edge.
+          // This is a procedural interpretation of observed shopfront details,
+          // not a claim that this exact address has this canopy.
+          const stripeColor = awningColor.clone().lerp(new THREE.Color(0xd2cbb5), 0.58);
+          for (let u = u0; u < u1; u += 0.38) {
+            const end = Math.min(u + 0.19, u1);
+            chunk.awnings.quad(at(u,3.205,0),at(end,3.205,0),at(end,2.805,0.85),at(u,2.805,0.85),[0,1,0],[[0,0],[1,0],[1,1],[0,1]],stripeColor);
+          }
+          chunk.awnings.quad(at(u0,2.8,0.85),at(u1,2.8,0.85),at(u1,2.65,0.85),at(u0,2.65,0.85),n,[[0,0],[1,0],[1,1],[0,1]],awningColor);
           if (floors >= 3) {
             for (let y = 6.6; y < h - 2; y += 6.6) {
+              // Concrete slab front/returns; railings no longer float on a plane.
+              const slab = col.clone().multiplyScalar(0.73);
+              chunk.awnings.quad(at(u0,y-.14,.65),at(u1,y-.14,.65),at(u1,y,.65),at(u0,y,.65),n,[[0,0],[1,0],[1,1],[0,1]],slab);
+              for (const u of [u0,u1]) {
+                chunk.awnings.quad(at(u,y-.14,0),at(u,y-.14,.65),at(u,y,.65),at(u,y,0),[dx,0,dz],[[0,0],[1,0],[1,1],[0,1]],slab);
+                for (const ry of [y+.1,y+.8]) chunk.metal.quad(at(u,ry,0),at(u,ry,.65),at(u,ry+.055,.65),at(u,ry+.055,0),[dx,0,dz],[[0,0],[1,0],[1,1],[0,1]]);
+              }
               chunk.metal.quad(
                 at(u0, y, 0),
                 at(u1, y, 0),
@@ -510,22 +612,14 @@ export function buildCityBuildings(w) {
                 );
             }
           }
-          // Wall-mounted AC unit, deterministic by building ID.
-          if (len > 6)
-            quad(
-              chunk.metal,
-              len - 1.9,
-              len - 0.7,
-              4.2,
-              4.9,
-              [
-                [0, 0],
-                [1, 0],
-                [1, 1],
-                [0, 1],
-              ],
-              0.25,
-            );
+          // A shallow casing with returns and slats instead of a flat grey decal.
+          if (len > 6) {
+            const u0 = len-1.65, u1 = len-.75, y0=4.2, y1=4.78, out=.34;
+            quad(chunk.metal,u0,u1,y0,y1,[[0,0],[1,0],[1,1],[0,1]],out);
+            for (const y of [y0,y1]) chunk.metal.quad(at(u0,y,.04),at(u1,y,.04),at(u1,y,out),at(u0,y,out),[0,1,0],[[0,0],[1,0],[1,1],[0,1]]);
+            for (const u of [u0,u1]) chunk.metal.quad(at(u,y0,.04),at(u,y0,out),at(u,y1,out),at(u,y1,.04),[dx,0,dz],[[0,0],[1,0],[1,1],[0,1]]);
+            for(let y=y0+.07;y<y1-.04;y+=.07) quad(chunk.fineMetal,u0+.06,u1-.06,y,y+.018,[[0,0],[1,0],[1,1],[0,1]],out+.012);
+          }
         }
       }
     }
@@ -738,7 +832,7 @@ function buildStreetDetails(w) {
     for (let d = -s.width / 2 + 0.4; d < s.width / 2 - 0.4; d += 0.8) {
       const x = s.x - s.uz * d,
         z = s.z + s.ux * d;
-      strip(white, [x - s.ux * 1.5, z - s.uz * 1.5], [x + s.ux * 1.5, z + s.uz * 1.5], 0.38, 0.13, 0.13, 2);
+      strip(white, [x - s.ux * 1.5, z - s.uz * 1.5], [x + s.ux * 1.5, z + s.uz * 1.5], 0.38, 0.035, 0.035, 2);
     }
   }
   for (const p of w.level.props.filter((p) => p.type === 'signal')) {

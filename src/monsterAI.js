@@ -1,6 +1,8 @@
 import { MONSTER, GRACE_SECONDS, DIRECTOR, difficultyFactor } from './config.js';
 import { LIGHT_OFF } from './level.js';
 
+const wrapAngle = (a) => a - Math.PI * 2 * Math.floor((a + Math.PI) / (Math.PI * 2));
+
 // Host-only simulation of the entity. Pure logic: reads player snapshots and noise
 // events, writes its own position/state and emits events for the host to broadcast.
 export class MonsterAI {
@@ -160,7 +162,7 @@ export class MonsterAI {
         if (!p.flash && L.light[L.openCellAt(p.x, p.z)] === LIGHT_OFF) range *= 0.5;
         if (d > range) continue;
         const ang = Math.atan2(p.x - this.x, p.z - this.z);
-        let diff = Math.abs(((ang - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+        let diff = Math.abs(wrapAngle(ang - this.yaw));
         if (d > 2.2 && diff > MONSTER.fov / 2) continue;
         if (!L.los(this.x, this.z, p.x, p.z)) continue;
         this.seenAt[p.id] = this.time;
@@ -491,7 +493,7 @@ export class MonsterAI {
     this.z = pos.z;
     this.speed = moved / Math.max(dt, 1e-4);
     const targetYaw = Math.atan2(dx, dz);
-    let diff = ((targetYaw - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    let diff = wrapAngle(targetYaw - this.yaw);
     this.yaw += diff * Math.min(1, dt * 8);
     this.anim = speed > 3.2 ? 'run' : 'walk';
     // Unstick: if barely moving for a while, re-path.

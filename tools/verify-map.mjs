@@ -38,9 +38,10 @@ for (const seed of [42, 20261008, 987654]) {
     assert.equal(L.kind[L.cellAt(p.x, p.z)], BUILDING, 'Museum rooms share visual/collision footprints');
   }
   const reachable = L.bfs(L.spawnCell);
-  assert(reachable[L.cellAt(L.quest.bag.x, L.quest.bag.z)] * 4 <= 30, 'Starting bag is within a short walk of spawn');
+  assert(reachable[L.cellAt(L.quest.bag.x, L.quest.bag.z)] * 4 >= 40 && reachable[L.cellAt(L.quest.bag.x, L.quest.bag.z)] * 4 <= 260, 'Bag is a river discovery away from the doorstep');
+  assert(reachable[L.quest.home.cell] * 4 <= 40, 'House is next to spawn');
   assert(reachable[L.fuses[0].cell] * 4 <= 420, 'Shrine is reachable on the west bank');
-  for (const p of [L.quest.machine, L.quest.station, L.quest.ferry, ...L.quest.ferry.containers, ...L.quest.release])
+  for (const p of [...L.quest.machines, ...L.quest.stations, L.quest.ferry, ...L.quest.ferry.containers, ...L.quest.release])
     assert(reachable[L.cellAt(p.x, p.z)] < 1e9, 'Quest location reachable from spawn');
   const bikes = L.props.filter((p) => p.type === 'bike');
   assert(bikes.length > 30 && bikes.length <= 120);

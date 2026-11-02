@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const URL = process.env.DANANG_URL || 'http://127.0.0.1:5179';
-const browser = await chromium.launch({ headless: true, ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
+const browser = await chromium.launch({ headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])], ...(process.env.DANANG_CHROMIUM ? { executablePath: process.env.DANANG_CHROMIUM } : {}) });
 const errors = [],
   teleports = [],
   report = { url: URL };
@@ -96,7 +96,7 @@ try {
   await place(a, 'a@bag', S.bag.x, S.bag.z + 0.9);
   await hostSees(host, ids.a, S.bag.x, S.bag.z + 0.9);
   await ev(a, () => __cnd.game.request({ k: 'bag' }));
-  await waitAll(all, (id) => __cnd.game.quest.stage === 'bike' && __cnd.game.quest.holderOf('hairpin') === id, ids.a);
+  await waitAll(all, (id) => __cnd.game.quest.stage === 'home' && __cnd.game.quest.holderOf('hairpin') === id, ids.a);
   const seqAfterBag = (await qstate(host)).seq;
   await place(b, 'b@bag', S.bag.x + 0.8, S.bag.z);
   await hostSees(host, ids.b, S.bag.x + 0.8, S.bag.z);
@@ -104,8 +104,13 @@ try {
   await host.waitForTimeout(500);
   assert.equal((await qstate(host)).seq, seqAfterBag, 'Repeated bag requests change nothing');
 
-  // --- Cash race: A and B grab the same note at the same moment ---
-  const note = await ev(host, () => __cnd.game.level.drops.find((d) => d.type === 'cash'));
+  const homeFront = await ev(host, () => __cnd.game.quest.homeFront());
+  await place(host, 'host@home', homeFront.x, homeFront.z);
+  await ev(host, () => __cnd.game.request({ k: 'home' }));
+  await waitAll(all, () => __cnd.game.quest.stage === 'bike');
+
+  // --- Pickup race: A and B take the same water at the same moment ---
+  const note = await ev(host, () => __cnd.game.level.drops.find((d) => d.type === 'water'));
   await place(a, 'a@note', note.x, note.z + 0.7);
   await place(b, 'b@note', note.x + 0.7, note.z);
   await hostSees(host, ids.a, note.x, note.z + 0.7);
@@ -114,12 +119,12 @@ try {
   await waitAll(all, (id) => __cnd.game.collectedDrops.has(id), note.id);
   await host.waitForTimeout(400);
   const wallets = await Promise.all(all.map((p) => ev(p, () => __cnd.game.quest.wallet)));
-  assert.deepEqual(wallets, [note.value, note.value, note.value], 'One note, one credit, same wallet everywhere');
+  assert.deepEqual(wallets, [30000, 30000, 30000], 'Water pickup leaves the brought wallet unchanged');
 
   // --- Host shakes the machine; then three people try to pay for two bikes ---
   await place(host, 'host@machine', S.machineFront.x, S.machineFront.z);
   await ev(host, () => __cnd.game.request({ k: 'machine' }));
-  const expected = note.value + 10000;
+  const expected = 25000;
   await waitAll(all, (w) => __cnd.game.quest.wallet === w && __cnd.game.quest.shaken, expected);
   const bikesAffordable = Math.floor(expected / 10000);
   const sf = S.stationFront;

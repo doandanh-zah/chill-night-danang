@@ -1,6 +1,9 @@
 import { NET_HZ } from './config.js';
 
-const angleDiff = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+const angleDiff = (a, b) => {
+  const d = a - b;
+  return d - Math.PI * 2 * Math.floor((d + Math.PI) / (Math.PI * 2));
+};
 const INTERVAL = 1000 / NET_HZ;
 
 // Replays a remote stream of poses a little in the past, on the sender's own

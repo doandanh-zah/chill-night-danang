@@ -1,6 +1,14 @@
 // A-owned fixed camera check: dragon LEDs must not illuminate the entire deck.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { DRAGON_SHOW, dragonShowAt } from '../src/dragon-show.js';
+assert.equal(dragonShowAt(-0.001).mode,'idle');
+for(let cycle=0;cycle<3;cycle++){
+  const offset=cycle*DRAGON_SHOW.interval;
+  for(const [time,mode,pulse] of [[0,'fire',1],[3,'idle',0],[5,'fire',2],[8,'idle',0],[10,'fire',3],[13,'idle',0],[18,'water',1],[23,'idle',0],[26,'water',2],[31,'idle',0],[34,'water',3],[39,'idle',0],[179.999,'idle',0]]){
+    const actual=dragonShowAt(offset+time);assert.equal(actual.mode,mode);assert.equal(actual.pulse,pulse);assert.equal(actual.cycle,cycle);
+  }
+}
 const runtime = '/Users/doandothanhdanh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || `${runtime}/playwright/index.mjs`);
 const phase = process.env.A_PHASE || 'after';
@@ -11,13 +19,14 @@ const report = { seed: 48271, time: 4, phase, qualities: {}, limits: 'Local head
 try {
   for (const quality of ['high', 'low']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    page.setDefaultTimeout(90000);
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && /shader|WebGLProgram|mergeGeometries/.test(m.text())) errors.push(m.text()); });
     await page.addInitScript(q => localStorage.setItem('cnd.settings', JSON.stringify({ quality: q, vol: 0, ambVol: 0 })), quality);
     await page.route('**/src/main.js*', async route => {
       const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replaceAll('randomSeed()', '48271').replace(/elapsed \+= (?:dt|raw);/, 'elapsed = 4;') });
+      await route.fulfill({ response, body: (await response.text()).replaceAll('randomSeed()', '48271').replace(/elapsed \+= (?:dt|raw);/, 'elapsed = 4;').replace('function frame(now) {', 'function frame(now) { if (window.__visualFreeze) return;') });
     });
     await page.goto(process.env.DANANG_URL || 'http://127.0.0.1:5179');
     await page.waitForSelector('#title.show', { timeout: 90000 });
@@ -26,6 +35,7 @@ try {
     const setup = await page.evaluate(async () => {
       const THREE = await import('/node_modules/.vite/deps/three.js');
       const g = __cnd.game;
+      window.__visualFreeze = true;
       g.started = false; __cnd.input.enabled = false; g.me.camOverride = true;
       g.mview.root.visible = false; document.exitPointerLock?.();
       document.querySelectorAll('.screen, #hud, #touch, #lock-hint, #feed, #nav-map').forEach(e => e.style.display = 'none');
@@ -134,40 +144,109 @@ try {
         let removed = 0;
         d.group.traverse(o => { removed += o.geometry?.userData.replacedHeadTriangles || 0; });
         const ledColors = [0, 15, 30].map(t => { d.update(t); return d.head.ledMaterial.emissive.toArray(); });
+        const headLeds=[0,15,30].map(t=>{d.update(t);return d.head.ledMaterials.map(m=>m.emissive.toArray());});
+        let maxBodyTriangleSpan=0;
+        d.group.traverse(o=>{
+          if(!o.isMesh||o.material!==d.mat)return;
+          const p=o.geometry.attributes.position,ix=o.geometry.index;
+          for(let i=0;i<(ix?.count??p.count);i+=3){
+            const stations=[0,1,2].map(j=>{vertex.fromBufferAttribute(p,ix?ix.getX(i+j):i+j).applyMatrix4(o.matrixWorld);return f.local(vertex.x,vertex.z).s;});
+            maxBodyTriangleSpan=Math.max(maxBodyTriangleSpan,Math.max(...stations)-Math.min(...stations));
+          }
+        });
+        const neckProfiles=d.neckCurves.map(curve=>Array.from({length:21},(_,i)=>{const p=curve.getPoint(i/20);return [f.local(p.x,p.z).s,p.y];}));
+        const neckFeet=d.neckCurves.map(curve=>curve.getPoint(0).toArray());
+        let tailPeak=-Infinity;
+        d.group.traverse(o=>{if(!o.isMesh||o.material!==d.mat)return;const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++){vertex.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);if(f.local(vertex.x,vertex.z).s<-220)tailPeak=Math.max(tailPeak,vertex.y);}});
         const painted = d.head.group.children.filter(o => o.name.endsWith('thép vàng')).map(o => o.material.color.getHex());
         const masked = d.head.group.children.filter(o => o.material.emissiveIntensity > 0).map(o => {
           const a = o.geometry.getAttribute('dragonDeckClearance');
           return { mesh: o.name, count: a?.count, vertices: o.geometry.attributes.position.count };
         });
-        d.setFire(true); d.lastT = 0;
+        d.startShow(0); d.lastT = 0;
         for (let i = 1; i <= 60; i++) d.update(i / 60);
         const particles = d.particles.filter(p => p.s.visible).map(p => ({
           forward: f.local(p.s.position.x, p.s.position.z).s - mouth.s,
           rise: p.s.position.y - d.mouth.y,
         }));
         d.setFire(false);
-        return { removed, meshes: d.head.group.children.length, mouth: d.mouth.toArray(), along: mouth.s, ledColors, painted, masked, particles,
-          bounds:[bounds.min.toArray(),bounds.max.toArray()], originalBounds:[d.head.originalBounds.min.toArray(),d.head.originalBounds.max.toArray()] };
+        d.startShow(100);d.lastT=100;
+        const showPulses=[];let lastKey='idle',waterCheck;
+        for(let i=0;i<=2400;i++){
+          d.update(100+i/60);
+          if(d.show.mode!=='idle'&&d.show.key!==lastKey)showPulses.push(d.show.mode);
+          lastKey=d.show.mode==='idle'?'idle':d.show.key;
+          if(i===19*60)waterCheck={drops:d.water.drops.filter(p=>p.life>0).length,mist:d.water.mist.filter(p=>p.s.visible).length,fireLight:d.fireLight.intensity,falls:d.water.drops.some(p=>p.v.y<0)};
+        }
+        for(let i=2401;i<=2700;i++)d.update(100+i/60);
+        const particlesSettled=d.water.drops.every(p=>p.life<=0)&&d.water.mist.every(p=>!p.s.visible)&&d.particles.every(p=>!p.s.visible);
+        return { removed, maxBodyTriangleSpan,neckProfiles,neckFeet, meshes: d.head.group.children.length, mouth: d.mouth.toArray(), along: mouth.s, ledColors, headLeds, elevation:d.elevation,tailPeak,showPulses,waterCheck,painted, masked, particles,
+          particlesSettled,bounds:[bounds.min.toArray(),bounds.max.toArray()], originalBounds:[d.head.originalBounds.min.toArray(),d.head.originalBounds.max.toArray()], fittedBounds:[d.head.fittedBounds.min.toArray(),d.head.fittedBounds.max.toArray()] };
       });
       assert(setup.head.removed > 0, 'Original CAD head triangles are replaced');
+      assert(setup.head.maxBodyTriangleSpan<50,'No wrapped tail vertices create a flat strip across the bridge');
+      for(const profile of setup.head.neckProfiles){
+        assert(profile.at(-1)[0]-profile[0][0]>(profile.at(-1)[1]-profile[0][1])*.8,'Neck slopes forward instead of standing upright');
+        assert(profile.every((p,i)=>i===0||p[0]>profile[i-1][0]),'Neck never curls backwards into a hook');
+      }
+      for(let i=0;i<setup.head.neckFeet.length;i++)for(let j=0;j<i;j++){
+        assert(Math.hypot(...setup.head.neckFeet[i].map((v,k)=>v-setup.head.neckFeet[j][k]))>1.1,'Each round neck tube has its own separated foot');
+      }
       assert.equal(setup.head.meshes, 5, 'Head details merge into five material draws');
-      for (let end=0;end<2;end++) for(let axis=0;axis<3;axis++) assert(Math.abs(setup.head.bounds[end][axis]-setup.head.originalBounds[end][axis])<0.01, 'Head preserves the source length, width, height and absolute placement within 1 cm');
-      const [min,max]=setup.head.originalBounds;
+      for (let end=0;end<2;end++) for(let axis=0;axis<3;axis++) assert(Math.abs(setup.head.bounds[end][axis]-setup.head.fittedBounds[end][axis])<0.01, 'Head fits the reduced envelope within 1 cm');
+      for(let axis=0;axis<3;axis++) assert(Math.abs((setup.head.bounds[1][axis]-setup.head.bounds[0][axis])/(setup.head.originalBounds[1][axis]-setup.head.originalBounds[0][axis])-0.72)<0.001, 'All three dimensions shrink by 28%');
+      assert(Math.abs((setup.head.bounds[0][2]+setup.head.bounds[1][2]-setup.head.originalBounds[0][2]-setup.head.originalBounds[1][2])/2)<0.01, 'Lateral centre stays fixed');
+      assert(Math.abs((setup.head.bounds[0][1]+setup.head.bounds[1][1])/2-setup.head.elevation.headDeck-setup.head.elevation.archClearance*.5)<.01,'Lowered head centre stands at half the body arch');
+      assert(Math.abs(setup.head.tailPeak-setup.head.elevation.tailDeck-setup.head.elevation.archClearance*.5)<.01,'Lowered tail crest stands at half the body arch');
+      assert(Math.abs(setup.head.bounds[0][0]-setup.head.originalBounds[0][0]-setup.head.elevation.headAdvance)<0.01, 'Head overhang matches the inclined neck');
+      const [min,max]=setup.head.fittedBounds;
       assert(setup.head.along > min[0]+(max[0]-min[0])*0.9 && setup.head.along < max[0], 'Fire starts inside the front of the modeled mouth');
       assert.deepEqual(setup.head.ledColors, leds.palette);
+      setup.head.headLeds.forEach((materials,i)=>materials.forEach(color=>assert.deepEqual(color,leds.palette[i],'Every gold head layer cycles with the body')));
+      assert.deepEqual(setup.head.showPulses,['fire','fire','fire','water','water','water']);
+      assert(setup.head.particlesSettled,'Fire and water particles settle during cooldown');
+      assert(setup.head.waterCheck.drops>0&&setup.head.waterCheck.mist>0&&setup.head.waterCheck.falls,'Water has a jet, mist and gravity');
+      assert(setup.head.waterCheck.fireLight<0.01,'Water does not emit fire light');
       assert.equal(setup.head.masked.length, 4);
       assert(setup.head.masked.every(m => m.count === m.vertices), 'Every emissive head surface is masked below the roadway');
       assert(setup.head.particles.length > 0 && setup.head.particles.every(p => p.forward >= 0 && p.rise >= 0), 'Fire exits forward from the mouth');
+      setup.skyline = await page.evaluate(async()=>{
+        const THREE=await import('/node_modules/.vite/deps/three.js');
+        const g=__cnd.game.world.skylineLandmarks;
+        return g.children.map(o=>({id:o.userData.landmarkId,name:o.name,visible:o.visible&&g.visible,bounds:new THREE.Box3().setFromObject(o).max.toArray()}));
+      });
+      assert.equal(setup.skyline.length,2,'Both missing skyline landmarks are restored');
+      assert(setup.skyline.every(o=>o.visible),'Skyline landmarks are visible in both qualities');
+      assert(Math.abs(setup.skyline.find(o=>o.id==='way/295178280').bounds[1]-155)<0.01,'Novotel restored to 155 m');
+      assert(Math.abs(setup.skyline.find(o=>o.id==='way/295178275').bounds[1]-166.8)<0.01,'Administrative Centre restored to 166.8 m');
+      for(const [view,x,z,y] of [['panorama',900,-260,110],['east-bank',920,-900,1.7]]) {
+        await page.evaluate(({x,z,y})=>{
+          const g=__cnd.game;g.camera.position.set(x,y,z);g.camera.lookAt(390,85,-1050);
+          g.world.update(4,g.camera.position);__cnd.renderNow();
+        },{x,z,y});
+        await page.screenshot({path:`${out}/${quality}-skyline-${view}.png`});
+      }
       setup.head.views = [];
-      for (const [view, s, offset, y, targetY] of [['profile',282,-37,17,17], ['oblique',309,-24,19,16], ['front',323,0.2,17,16], ['road',308,-10,9,17], ['fire',309,-24,19,16]]) {
+      await page.evaluate(()=>{
+        const g=__cnd.game,f=g.level.frame,p=f.world(24,120),target=f.world(24);
+        g.camera.position.set(p.x,23,p.z);g.camera.lookAt(target.x,23,target.z);g.flashlight.intensity=0;
+        g.world.update(4,g.camera.position);__cnd.renderNow();
+      });
+      await page.screenshot({path:`${out}/${quality}-body-profile.png`});
+      for (const [view, s, offset, y, targetY] of [['profile',282,-37,27,26], ['opposite',282,37,27,26], ['oblique',309,-24,29,26], ['front',323,0.2,27,26], ['road',308,-10,9,26], ['underside',306,16,8.4,26], ['fire',325,-65,30,26], ['water',325,-65,30,26]]) {
         const camera = await page.evaluate(({view,s,offset,y,targetY}) => {
-          const g = __cnd.game, d = g.world.dragon, f = g.level.frame, p = f.world(s,offset), target = f.world(281);
+          const g = __cnd.game, d = g.world.dragon, f = g.level.frame, p = f.world(s+d.elevation.headAdvance,offset), target = f.world((view==='fire'||view==='water'?300:281)+d.elevation.headAdvance);
           g.camera.position.set(p.x,y,p.z); g.camera.lookAt(target.x,targetY,target.z);
           g.flashlight.intensity=0;
           for (const p of d.particles) { p.life=0; p.s.visible=false; }
-          d.setFire(view === 'fire'); d.lastT=0;
-          for(let i=1;i<=60;i++) d.update(i/60);
-          g.world.update(1,g.camera.position); __cnd.renderNow();
+          for(const p of d.water.mist){p.life=0;p.s.visible=false;}
+          for(const p of d.water.drops)p.life=0;
+          d.fireBudget=d.water.mistBudget=d.water.dropBudget=0;
+          d.setFire(false);d.lastT=0;
+          const showTime=view==='water'?19:1;
+          if(view==='fire'||view==='water')d.startShow(0);
+          for(let i=1;i<=60;i++) d.update(showTime-1+i/60);
+          g.world.update(showTime,g.camera.position); __cnd.renderNow();
           return g.camera.position.toArray();
         }, {view,s,offset,y,targetY});
         const path = `${out}/${quality}-head-${view}.png`;

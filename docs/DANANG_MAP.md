@@ -65,6 +65,23 @@ giữa và phía tây hai mặt phẳng. Đối chiếu mô tả của cổng th
 [Cầu Sông Hàn](https://cttdt.danangportal.gov.vn/vi/web/dng/w/cau-song-han-niem-tu-hao-cua-nguoi-dan-da-nang-i),
 [Cầu Trần Thị Lý](https://cttdt.danangportal.gov.vn/vi/web/dng/w/cau-tran-thi-ly-canh-buom-cang-gio-ra-bien-lon-i).
 Chúng vẫn là scenery procedural, chưa có chuyển động xoay hoặc hồ sơ kết cấu.
+
+Cầu Trần Thị Lý chỉnh lại theo ảnh đêm chụp từ Cầu Rồng: dây phía đông
+(22 dây) bám thân trụ từ 55–137 m, rải xuống mặt cầu tới ~255 m; dây phía tây
+(2 × 12 dây) chỉ bám phần trên trụ (95–137 m), neo cách chân trụ 85–240 m, để
+lộ khoảng tam giác trống giữa trụ và dây như ảnh thật. Trước đây dây quá dày
+và neo sát chân trụ nên đọc thành một khối tam giác kín. Màu theo ảnh: dây đỏ,
+trụ cam đỏ, đèn xanh trên đỉnh, dải LED trắng xanh mép mặt cầu, đèn đường cam.
+Khoảng cách neo đo từ ảnh, không phải bản vẽ kết cấu; ảnh chỉ cho một cảnh màu đỏ,
+đèn thật có đổi màu.
+
+Vòng quay Sun Wheel (Asia Park / Sun World) đặt theo OSM `node/12319954780`,
+cao 115 m, 64 cabin (cổng thông tin Đà Nẵng). Đường kính vành 100 m và khung
+chân chữ A là ước lượng. Mặt vòng quay hướng bắc vì từ Cầu Rồng nó hiện gần như
+tròn trong ảnh. Vành đỏ hồng, nan xanh, cabin trắng. Chỉ là scenery ngoài vùng
+chơi, không quay, không có collision. Công viên đã ngừng đón khách từ 3/9/2025;
+chưa xác minh hiện trạng vòng quay.
+
 Có hình khối Cầu Nguyễn Văn Trỗi bên cạnh. Sơn Trà là silhouette ước lượng theo
 hướng GPS, chưa dùng dữ liệu địa hình DEM.
 

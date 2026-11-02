@@ -18,6 +18,10 @@ for (const place of CITY.places || []) {
 export const FRONTAGES = new Map();
 for (const b of buildings) {
   const named = assigned.get(b.id);
+  if (b.frontage) {
+    FRONTAGES.set(b.id, { ...b.frontage, name: named?.place.name || b.frontage.name, kind: named?.place.kind || b.frontage.kind });
+    continue;
+  }
   let edge = named?.edge,
     road;
   if (edge === undefined) {

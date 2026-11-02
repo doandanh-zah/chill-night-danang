@@ -29,7 +29,7 @@ const VHSShader = {
       float band = smoothstep(0.0, 0.02, abs(fract(uv.y * 0.6 - time * 0.07) - 0.5) - 0.47);
       float glitch = step(0.985 - hit * 0.08 - fear * 0.012, rnd(vec2(floor(time * 20.0), floor(uv.y * 40.0))));
       uv.x += (glitch * (rnd(vec2(time, uv.y)) - 0.5) * 0.06) + (1.0 - band) * 0.003 + hit * sin(uv.y * 80.0 + time * 50.0) * 0.003;
-      float ab = 0.0012 + fear * 0.004 + hit * 0.006;
+      float ab = 0.0003 + fear * 0.004 + hit * 0.006;
       vec3 col;
       col.r = texture2D(tDiffuse, uv + vec2(ab, 0.0)).r;
       col.g = texture2D(tDiffuse, uv).g;
@@ -40,8 +40,8 @@ const VHSShader = {
       col = sRGBTransferOETF(vec4(clamp(col, 0.0, 1.0), 1.0)).rgb;
       float n = rnd(uv * res + fract(time * 7.13));
       // High quality keeps the tape look but with finer grain and scanlines.
-      col += (n - 0.5) * (0.035 * (1.0 - clean * 0.45) + fear * 0.04 + hit * 0.14);
-      col *= 1.0 - 0.04 * (1.0 - clean * 0.6) + 0.04 * (1.0 - clean * 0.6) * sin(uv.y * res.y * 1.4);
+      col += (n - 0.5) * (0.015 * (1.0 - clean * 0.45) + fear * 0.04 + hit * 0.14);
+      col *= 1.0 - 0.015 * (1.0 - clean * 0.6) + 0.015 * (1.0 - clean * 0.6) * sin(uv.y * res.y * 1.4);
       col *= mix(1.0, 0.82, 1.0 - band);
       float v = (1.0 - smoothstep(0.2, 0.85, length(cc) * (1.0 + fear * 0.35)));
       col *= mix(0.52, 1.0, v);
@@ -62,7 +62,7 @@ export class PostFX {
     this.composer = new EffectComposer(renderer, target);
     this.composer.addPass(new RenderPass(scene, camera));
     if (quality === 'high') {
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 0.86);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.18, 0.45, 1.2);
       this.composer.addPass(this.bloom);
     }
     this.vhs = new ShaderPass(VHSShader);

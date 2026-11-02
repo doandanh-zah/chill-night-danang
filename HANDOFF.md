@@ -1,5 +1,51 @@
 # HANDOFF — Chill Night Danang
 
+## Hoàn thiện đường và dãy nhà theo viền lô — 11/10/2026
+
+Đường/vỉa hè ghép thành đa giác liên tục, bó vỉa có mặt đứng và ôm giao lộ.
+Nhà OSM được cắt theo khoảng lùi 3,25 m; bổ sung 6.636 nhà liền kề dọc viền
+308 khối đất, giữ lối đi/công viên/đất công cộng/ven sông. Render, collision,
+LOS và đặt đồ cùng dùng footprint; tường chung hỗ trợ khác chiều cao/cạnh chia
+nhỏ. Layout dẫn xuất ODbL `danang-streets.json` được bake offline, hash
+`f6ad839a3605…`; `MAP_VERSION` mới chặn peer layout cũ.
+
+Build, kiểm tra hình học, map 3 seed/quest 5 seed, visual High/Low và route
+scripted seed 48271 (384 m đi + 2.235 m xe, ma đóng băng, không teleport) đã qua.
+Lượt desktop/touch chuẩn cũng qua (561 m đi + 2.339 m xe, touch chạy/phanh/nhật ký).
+Driver test thêm waypoint qua hết dốc Đông trước khi rẽ về bến; không đổi
+physics/AI. Nhà bổ sung là procedural, không phải địa chỉ đo đạc. Mật độ tăng;
+chưa đo FPS/nhiệt điện thoại thật. Xem [chi tiết và bằng chứng](docs/STREETS_BUILDINGS_2026-10-11.md).
+
+## Opening và giấc mơ — Phase 0–2 hoàn tất, 10/10/2026
+
+`gameplay-5-dream`: opening 3D 54 giây, spawn trước nhà số 17, túi ở mép sông
+mới gây blackout; quay lại cửa khóa rồi tìm bến/am. Mỗi người mang 10.000đ;
+3 máy nước, 3 trạm/12 xe. Hai kết 20 giây: sáng với kẹp tóc ướt / tỉnh 02:17
+rồi ngủ tiếp. Version mới thay cho `gameplay-3` ở ghi chép lịch sử bên dưới.
+
+Chi tiết và bằng chứng: [Phase 0–1](docs/OPENING_PHASE_0_1.md),
+[Phase 2](docs/DREAM_GAMEPLAY_PHASE_2.md), [truyện hiện hành](docs/STORY_BIBLE.md).
+Build, quest 5 seed/map 3 seed, opening/replay/ready PeerJS, route solo/touch,
+3-context co-op/snapshot/death/disconnect, hai kết đã kiểm local. Route solo có
+AI đóng băng; co-op/ending có fixture được ghi rõ. Chưa test người chơi thật,
+điện thoại thật hay voice qua hai máy; chưa deploy. Browser dùng snapshot source
+ignored port 5181 để tránh HMR từ phiên map sửa cùng checkout.
+
+## Công viên ven sông bờ Tây, phố đi bộ Bạch Đằng, giao lộ đầu cầu — 10/10/2026
+
+`src/street-space.js` lập chỉ mục lòng đường (OSM + dốc Cầu Rồng). Bó vỉa, vạch
+kẻ, lát vỉa hè dừng ở lòng đường khác/miệng cầu thay vì chạy ngang giao lộ;
+footway qua miệng cầu thành vạch qua đường. Đèn/cây không còn đứng trong lòng
+đường (2.263 → ~2.020 đèn). Dải giữa đường ven sông và sông Hàn (Bạch Đằng,
+2 Tháng 9, phố đi bộ) thành công viên: cỏ, lối đi OSM, lối lát dọc lan can,
+cọ/cây tán, ghế đá, đèn thấp (`addRiversidePark` trong level.js, mô hình ở
+`src/park-props.js`). Bạch Đằng nối dài (`way/641397122`…) lát gạch như phố đi
+bộ, không vạch làn, cọc chặn + biển "Phố đi bộ Bạch Đằng" ở đầu phía cầu Rồng,
+ki-ốt đóng cửa và xe hàng rong. OSM không có polygon công viên cho dải này;
+ranh giới suy ra từ đường và bờ sông, vị trí cây/ghế là bố trí, không đo thực địa.
+Kiểm: verify-map (trừ 2 assert túi đồ/bản đồ gần spawn đang đổi theo opening)
++ kiểm tra đồ công viên không nằm trong lòng đường; build pass; ảnh High/Low.
+
 ## Sửa phản hồi playtest: voice, giật, nhà/đường, nhiệt — 10/10/2026
 
 Làm trên `codex/party-scaling` cùng WIP 8 người và phần ánh sáng/M Landmark bên dưới; gộp vào `main` trong một PR.
@@ -46,11 +92,23 @@ chuyển 3 giây); shader chỉ cho phần trên mặt đường phát sáng. M 
 lớn duy nhất ở chính giữa mặt chính rộng hướng về cầu Sông Hàn (tâm cao 75 m
 trên tòa 150 m); các mặt khác chỉ đỏ.
 Viền mái trắng và mặt cờ tự sáng để không lệ thuộc hướng đèn. Đầu rồng được
-dựng lại bằng các lớp thép vàng theo ảnh cận cảnh, có sừng cuộn/mắt nhạt/hốc
-miệng/râu tấm cong tách lớp theo ảnh góc rộng mới; điểm phun lửa gắn vào miệng
-mới. Kích thước và cả cao độ đáy/đỉnh khớp bounding box đầu CAD gốc trong sai
-số dưới 1 cm; giữ thân, cổ và kết cấu cầu gốc.
-Giữ footprint/collision; không thêm Novotel. Build và regression High/Low pass.
+dựng lại bằng các lớp thép vàng: đường viền từng tấm bám ảnh minh họa mặt
+ngang cuối cùng, chiều sâu và năm tấm hàm bám ảnh thật từ dưới. Có bờm cuộn,
+má răng cưa, mắt tim trong vành tròn, năm lỗ má và hốc miệng; điểm phun lửa
+gắn vào miệng mới. Sau playtest mới nhất, thu đầu còn 72% (19,430 × 9,844 × 7,018 m), giữ
+tâm ngang để cân với thân. Theo phản hồi mới nhất, hạ đầu/đuôi khoảng 3,026 m so với bản nâng đầu tiên:
+đầu nâng 9,927 m và đuôi tối đa 4,023 m so với bản thu nhỏ; tâm đầu/đỉnh đuôi
+ở 50% độ vồng cung thân so với mặt đường. Đầu nhô ra trước 10 m để cổ Bézier
+nghiêng thoải liên tục như ảnh mới, không cuộn thành móc. Hai hàng cổ có
+chân riêng lệch 2,6 m, giữ tiết diện tròn bán kính 0,5 m đến bệ để hết xẹp gốc.
+Đuôi ngả/bo mềm.
+Sửa position GLB normalized → Float32 trước biến dạng để hết tam giác tràn
+tọa độ kéo thành dải thẳng dưới các cung rồng. Giữ chân bệ và hình dáng/kích thước đầu.
+Đầu đổi LED cùng thân. Show tự chạy sau 45 giây và lặp 3 phút, mỗi show
+3 đợt lửa rồi 3 đợt nước; tia nước có sương/giọt rơi/âm thanh không gian. Phục hồi
+Novotel từ footprint OSM north bị thiếu và Trung tâm Hành chính bị fallback
+thành nhà thấp; tháp lần lượt 155 / 166,8 m, thấy ở High/Low.
+Giữ footprint/collision và kết cấu cầu gốc. Build và regression High/Low pass.
 Xem [chi tiết và giới hạn](docs/LANDMARK_LIGHTING_2026-10-10.md).
 
 ## Sửa ánh LED Cầu Rồng — 09/10/2026

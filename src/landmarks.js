@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { APEC, APEC_BOUNDS, APEC_CENTER, APEC_SUPPORTS, MUSEUM, MUSEUM_ROOMS } from './landmark-data.js';
 import { polygonGeometry } from './city.js';
 import { inside } from './geography.js';
+import { buildSkylineLandmarks } from './skyline-landmarks.js';
 
 // Merge each material into a handful of draw calls, including curved lattice beams.
 class Parts {
@@ -60,6 +61,7 @@ export function buildLandmarks(w) {
   w.add(group);
   buildApec(w, group);
   buildMuseum(w, group);
+  buildSkylineLandmarks(w);
   w.landmarks = group;
 }
 function buildApec(w, parent) {

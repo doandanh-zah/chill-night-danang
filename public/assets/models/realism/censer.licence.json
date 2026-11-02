@@ -1,0 +1,14 @@
+{
+  "source": "https://polyhaven.com/a/brass_pot_01",
+  "name": "Brass Pot 01",
+  "licence": "CC0 1.0",
+  "authors": [
+    "Rico Cilliers"
+  ],
+  "polycount": 3760,
+  "resolution": "1k",
+  "downloadedAt": "2026-10-13T19:42:13.380Z",
+  "bytes": 1523474,
+  "runtimeFile": "assets/models/realism/censer.glb",
+  "modifications": "Repacked glTF as GLB; JPEG textures at quality 88."
+}

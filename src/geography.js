@@ -1,11 +1,10 @@
 import data from './map-data.js';
 import { BRIDGE_MODEL } from './config.js';
-import { fitBuildingsToRoads } from './building-fit.js';
 
-// APEC's open lattice roof legitimately spans the plaza paths.
-export const BUILDING_FIT = fitBuildingsToRoads(data, new Set(['way/1247733893']));
+// Offline fit reserves full sidewalks; APEC and the curated museum are kept.
+export const BUILDING_FIT = data.streets.fit;
 export const CITY = data;
-export const MAP_VERSION = `danang-3-${data.sourceSha256.slice(0, 16)}`;
+export const MAP_VERSION = `danang-4-${data.sourceSha256.slice(0, 12)}-${data.streets.layoutSha256.slice(0, 12)}`;
 export const project = (lat, lon) => {
   const r = (6378137 * Math.PI) / 180,
     o = data.origin;

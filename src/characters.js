@@ -1,5 +1,7 @@
+import { realismModel, fitRealismModel } from './realism-assets.js';
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { MONSTER, PLAYER_OUTFITS } from './config.js';
 import { patchLightmap } from './world.js';
@@ -64,7 +66,22 @@ export async function loadHuman(onProgress) {
   fbx.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(fbx);
   const height = box.max.y - box.min.y;
-  return { fbx, clips, skins, height, clipNames: fbx.animations.map((a) => a.name) };
+  const legacy = { fbx, clips, skins, height, clipNames: fbx.animations.map((a) => a.name) };
+  const loadRealistic = async role => {
+    const gltf = await new GLTFLoader().loadAsync(`assets/models/realism/${role}.glb`);
+    const clips = {};
+    for (const [key, pattern] of Object.entries(CLIP_PATTERNS)) clips[key] = gltf.animations.find(a => pattern.test(a.name)) || null;
+    const mixer = new THREE.AnimationMixer(gltf.scene);
+    mixer.clipAction(clips.idle).play(); mixer.update(0);
+    gltf.scene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(gltf.scene);
+    mixer.stopAllAction(); mixer.uncacheRoot(gltf.scene);
+    return { fbx: gltf.scene, clips, skins, height: box.max.y-box.min.y,
+      realistic: true, floor: box.min.y, clipNames: gltf.animations.map(a => a.name) };
+  };
+  const [player, ghost] = await Promise.all(['player', 'ghost'].map(loadRealistic));
+  return { ...player, legacy, ghost };
+
 }
 
 class CharacterBase {
@@ -73,6 +90,9 @@ class CharacterBase {
     this.model = SkeletonUtils.clone(human.fbx);
     const s = targetHeight / human.height;
     this.model.scale.set(s * widthScale, s, s * widthScale);
+    this.model.position.y = -(human.floor || 0) * s;
+    this.baseY = this.model.position.y;
+    this.realistic = !!human.realistic;
     this.root.add(this.model);
     this.mixer = new THREE.AnimationMixer(this.model);
     this.actions = {};
@@ -109,8 +129,8 @@ class CharacterBase {
   }
 }
 
-// Ma nữ áo trắng: the stock human, slimmed and floating, in a white áo dài with long
-// black hair hanging over her face. She glides rather than walks.
+// MPFB female apparition with white clothing and animated long robe panels.
+// The robe is an interpretation, not a scanned traditional garment.
 const GHOST_BONES = {
   Head: [0.92, 0.95, 0.92],
   LeftArm: [0.85, 1.12, 0.85],
@@ -191,10 +211,25 @@ export const MONSTER_REVEAL_FRAMING = Object.freeze({
 
 export class MonsterView extends CharacterBase {
   constructor(human) {
-    super(human, MONSTER.height, 0.86);
+    super(human.ghost || human.legacy || human, MONSTER.height, 0.86);
     const skin = new THREE.MeshStandardMaterial({ color: 0xbec6bc, roughness: 0.95, emissive: 0x121a18 });
+    const bodyMaterials = new Set([skin]);
+    const converted = new Map();
     this.model.traverse((o) => {
-      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => skin) : skin;
+      if (!o.isMesh) return;
+      const convert = original => {
+        if (!this.realistic) return skin;
+        if (!converted.has(original)) {
+          const m = original.clone();
+          if (/casualsuit|shoes/i.test(m.name)) {
+            m.map = null; m.color.set(0xb7bab1); m.roughness = .96;
+          } else if (/body|skin|asian/i.test(m.name)) { m.color.set(0x81988a); m.roughness = .92; }
+          else if (/long01/i.test(m.name)) m.color.set(0x171b19);
+          converted.set(original, m); bodyMaterials.add(m);
+        }
+        return converted.get(original);
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
     });
     this.bones = {};
     this.model.traverse((o) => {
@@ -203,7 +238,7 @@ export class MonsterView extends CharacterBase {
     this.headTop = this.bones.HeadTop_End || null;
     this.hips = this.bones.Hips || null;
 
-    const cloth = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.85, emissive: 0x30333a, side: THREE.DoubleSide, transparent: true, opacity: 0.94 });
+    const cloth = new THREE.MeshStandardMaterial({ color: 0xb7bab1, roughness: 0.95, emissive: 0x080a09, side: THREE.DoubleSide });
     // Áo dài: a flared skirt plus the long front and back panels (tà áo).
     this.skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.36, 1, 18, 1, true), cloth);
     this.root.add(this.skirt);
@@ -237,6 +272,7 @@ export class MonsterView extends CharacterBase {
       for (let i = 0; i < 3; i++) strand(sx * 0.15, -0.08 + i * 0.07, 0.8 + Math.random() * 0.1, 0.029, false).rotation.y = (sx * Math.PI) / 2;
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8, 0, Math.PI * 2, 0, Math.PI / 1.7), hairMat);
     cap.position.set(0, 0.075, -0.045);
+    cap.visible = !this.realistic;
     this.hair.add(cap);
     this.face = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), new THREE.MeshStandardMaterial({ map: ghostFaceTexture(), transparent: true, alphaTest: 0.03, roughness: 1, color: 0xaeb8ae, emissive: 0x090c0b, side: THREE.DoubleSide }));
     this.face.position.set(0, MONSTER_REVEAL_FRAMING.faceOffsetY, MONSTER_REVEAL_FRAMING.faceOffsetZ);
@@ -257,10 +293,11 @@ export class MonsterView extends CharacterBase {
     }
     this.jaw.visible = false;
     this.hair.add(this.jaw);
+    this.hair.visible = !this.realistic; // MPFB supplies fitted hair and a dimensional face.
     this.root.add(this.hair);
     this.ownedGeometries = new Set([this.skirt.geometry, ...this.panels.map((p) => p.mesh.geometry)]);
     this.hair.traverse((o) => { if (o.isMesh) this.ownedGeometries.add(o.geometry); });
-    this.ownedMaterials = new Set([skin, cloth, hairMat, this.face.material, jawMat]);
+    this.ownedMaterials = new Set([...bodyMaterials, cloth, hairMat, this.face.material, jawMat]);
     this.revealAge = 0;
     this.revealAmount = 0;
 
@@ -294,7 +331,7 @@ export class MonsterView extends CharacterBase {
     this.jaw.rotation.x = -snap * 0.68;
     this.jaw.scale.y = 1 + snap * 0.18;
     super.update(dt);
-    for (const [name, sc] of Object.entries(GHOST_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
+    if (!this.realistic) for (const [name, sc] of Object.entries(GHOST_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
     // Head hangs to one side; random snaps on top.
     this.bones.Neck?.quaternion.multiply(this._tilt);
     this.nextTwitch -= dt;
@@ -310,7 +347,7 @@ export class MonsterView extends CharacterBase {
     }
     // Float and lean into the glide.
     const s = this.speedFactor;
-    this.model.position.y = 0.16 + Math.sin(this.time * 1.4) * 0.05;
+    this.model.position.y = this.baseY + 0.16 + Math.sin(this.time * 1.4) * 0.05;
     // Game owns the .75 → .35 m root lunge. A positive full-body lean here
     // previously pushed the head through the camera during the real attack.
     this.model.rotation.x = this.revealed ? -0.08 : s * 0.28;
@@ -514,14 +551,31 @@ export class PlayerView extends CharacterBase {
     super(human, 1.75, 1);
     const skin = human.skins[index % human.skins.length];
     const mat = patchLightmap(new THREE.MeshStandardMaterial({ map: skin, roughness: 0.85 }), lmUniforms);
+    this.bodyMaterials = new Set();
+    const converted = new Map();
     this.model.traverse((o) => {
-      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => mat) : mat;
+      if (!o.isMesh) return;
+      const convert = original => {
+        if (!human.realistic) return mat;
+        if (!converted.has(original)) {
+          const m = patchLightmap(original.clone(), lmUniforms);
+          // Preserve the photographed garment texture while distinguishing teammates.
+          if (/casualsuit/.test(m.name)) m.color.multiply(new THREE.Color(PLAYER_OUTFITS[index % PLAYER_OUTFITS.length].shirt)).lerp(new THREE.Color(0xffffff), .32);
+          converted.set(original, m); this.bodyMaterials.add(m);
+        }
+        return converted.get(original);
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
     });
-    this.bodyMaterial = mat;
+    if (human.realistic) mat.dispose(); else this.bodyMaterials.add(mat);
     this.bones = {};
     this.model.traverse((o) => {
       if (o.isBone) this.bones[o.name] = o;
     });
+    this.fingerRest = new Map();
+    if (this.realistic) for (const [name, bone] of Object.entries(this.bones)) {
+      if (/Hand(Index|Middle|Ring|Pinky|Thumb)[123]$/.test(name)) this.fingerRest.set(name, bone.quaternion.clone());
+    }
     this.tag = nameTag(name, color);
     this.tag.position.y = 2.05;
     this.root.add(this.tag);
@@ -538,6 +592,19 @@ export class PlayerView extends CharacterBase {
     const lens = new THREE.Mesh(this.torchGeos[1], this.torchMats[1]);
     lens.position.z = 0.086;
     this.torch.add(lens);
+    const scannedTorch = realismModel('torch', params => patchLightmap(new THREE.MeshStandardMaterial(params), lmUniforms));
+    if (scannedTorch) {
+      const fitted = fitRealismModel(scannedTorch, [.078, .044, .18]);
+      fitted.position.y = -.022;
+      this.torch.clear();
+      this.torch.add(fitted);
+      scannedTorch.traverse(o => {
+        if (o.isMesh) {
+          this.torchGeos.push(o.geometry);
+          this.torchMats.push(...(Array.isArray(o.material) ? o.material : [o.material]));
+        }
+      });
+    }
     this.root.add(this.torch);
     this.glow = new THREE.Sprite(this.torchMats[2]);
     this.root.add(this.glow);
@@ -588,11 +655,15 @@ export class PlayerView extends CharacterBase {
       this.relaxArms();
       this.lookAround(s.yaw, s.pitch, s.yaw);
     }
-    b.Head?.scale.setScalar(HEAD_SCALE);
+    b.Head?.scale.setScalar(this.realistic ? 1 : HEAD_SCALE);
 
     // The torch comes up when switched on and goes back down to swing.
     this.hold += ((s.flash && !riding ? 1 : 0) - this.hold) * Math.min(1, dt * 6);
     if (!riding && this.hold > 0.01) this.holdTorch(s);
+    if (this.realistic) {
+      this.gripHand('Left', riding ? 1 : .08);
+      this.gripHand('Right', riding ? 1 : this.hold);
+    }
     this.torch.visible = !riding && this.hold > 0.3;
     const lit = riding || (s.flash && this.hold > 0.6);
     this.beam.visible = this.glow.visible = lit;
@@ -617,8 +688,23 @@ export class PlayerView extends CharacterBase {
     return true;
   }
 
+  // Finger tracks are absent in the stock motions. Always rebuild from the
+  // imported rest pose so a held grip cannot accumulate across frames.
+  gripHand(side, amount) {
+    for (const [name, rest] of this.fingerRest) {
+      if (!name.startsWith(side)) continue;
+      const bone = this.bones[name];
+      const thumb = name.includes('Thumb');
+      const joint = Number(name.at(-1));
+      bone.quaternion.copy(rest);
+      bone.rotateX(amount * (thumb ? .3 : joint === 1 ? .85 : 1.15));
+    }
+    this.bones[side+'Hand']?.updateMatrixWorld(true);
+  }
+
   // Idle/walk clips hold the arms out like a wrestler; tuck them in a little.
   relaxArms() {
+    if (this.realistic) return; // MPFB clips already have a relaxed arm posture.
     const b = this.bones;
     const fwd = _v[0].set(0, 0, 1).applyQuaternion(this.root.quaternion);
     for (const [arm, sign] of [
@@ -736,7 +822,7 @@ export class PlayerView extends CharacterBase {
     this.disposed = true;
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this.model);
-    this.bodyMaterial.dispose();
+    for (const mat of this.bodyMaterials) mat.dispose();
     this.tag.material.map?.dispose();
     this.tag.material.dispose();
     // Sprite geometry is shared inside Three.js; the lens glow texture is module-wide.
