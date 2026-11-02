@@ -12,3 +12,6 @@ android/**/build/
 *.keystore
 *.pass
 *.apk.idsig
+
+# Build outputs of the Unity/Android port (APK, Windows build, trailer)
+dist-android/
