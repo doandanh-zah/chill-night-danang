@@ -5,3 +5,6 @@ raw
 .vercel
 .env*
 tools/node_modules
+
+# Build outputs (APK, Windows build, trailer)
+dist-android/
