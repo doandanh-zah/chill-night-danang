@@ -11,7 +11,7 @@
       "Escape returns controls",
       "inventory",
       "dialog bounds",
-      "HUD panel separation with six items",
+      "HUD panel separation with six items and populated multiline recovery notice",
       "live cooking/stock/counter updates",
       "focused draft preserved",
       "no 15Hz form rebuild"
@@ -30,7 +30,7 @@
       "Escape returns controls",
       "inventory",
       "dialog bounds",
-      "HUD panel separation with six items",
+      "HUD panel separation with six items and populated multiline recovery notice",
       "live cooking/stock/counter updates",
       "focused draft preserved",
       "no 15Hz form rebuild"
@@ -49,7 +49,7 @@
       "Escape returns controls",
       "inventory",
       "dialog bounds",
-      "HUD panel separation with six items",
+      "HUD panel separation with six items and populated multiline recovery notice",
       "live cooking/stock/counter updates",
       "focused draft preserved",
       "no 15Hz form rebuild"
