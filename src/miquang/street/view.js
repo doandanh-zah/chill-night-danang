@@ -1,14 +1,17 @@
 import { STREET_VERSION,STREET_LIMITS } from './simulation.js';
 import { finite,distance } from './routes.js';
 import { streetText } from './copy.js';
+import {createStreetPoseTrack,renderWindow} from './interpolation.js';
 const cuePriority = kind => kind.startsWith('convoy_')?4:kind==='vendor_stopped'?3:kind==='vendor_braking'?2:1;
-export function createStreetView({scene,assets,createActor=assets?.createActor,audio,quality='low',heightAt=assets?.heightAt??(()=>0),language=()=> 'vi',onCaption=()=>{},localActorId=()=>null,isSuppressed=()=>false}={}) {
+export function createStreetView({scene,assets,createActor=assets?.createActor,audio,quality='low',interpolationSeconds=.1,canInterpolate=assets?.canInterpolate,heightAt=assets?.heightAt??(()=>0),language=()=> 'vi',onCaption=()=>{},localActorId=()=>null,isSuppressed=()=>false}={}) {
   if(!scene?.add)throw new TypeError('street-scene');
-  const actors=new Map(),missing=new Set(),seen=new Set(),handles=new Map();
+  const actors=new Map(),missing=new Set(),seen=new Set(),handles=new Map(),tracks=new Map(),renderedPositions=new Map();
+  const window=renderWindow(interpolationSeconds);
   let roundId=null,revision=-1,lastNow=-1,initialized=false,disposed=false,captionId=null,captionLanguage=null;
   const clearAudio=()=>{for(const h of handles.keys())h.stop?.();handles.clear();};
   const clearCaption=()=>{if(captionId!==null)onCaption(null);captionId=null;};
-  function releaseActors(){for(const a of actors.values()){a.root?.removeFromParent();a.dispose?.();}actors.clear();}
+  function releaseActors(){for(const a of actors.values()){a.root?.removeFromParent();a.dispose?.();}actors.clear();tracks.clear();renderedPositions.clear();}
+  function resetPresentation(){clearAudio();clearCaption();releaseActors();seen.clear();missing.clear();roundId=null;revision=-1;lastNow=-1;initialized=false;}
   function actorFor(kind,id) {
     if(actors.has(id))return actors.get(id);
     if(missing.has(kind))return null;
@@ -27,18 +30,26 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
     update(snapshot,dt,camera) {
       if(disposed||!valid(snapshot)||!Number.isFinite(dt)||dt<0)return false;
       if(roundId===snapshot.roundId&&(snapshot.revision<revision||snapshot.now<lastNow))return false;
-      if(roundId!==snapshot.roundId){clearAudio();clearCaption();releaseActors();seen.clear();missing.clear();roundId=snapshot.roundId;initialized=false;revision=-1;}
+      if(roundId!==snapshot.roundId){resetPresentation();roundId=snapshot.roundId;}
       revision=snapshot.revision;lastNow=snapshot.now;
       const listener=camera?.position??camera;
       const nearby=p=>!listener||distance(listener,p)<(quality==='low'?70:110);
-      const activeIds=new Set();
+      const activeIds=new Set();renderedPositions.clear();
       if(snapshot.active){
         const list=[{...snapshot.vendor,kind:'vendor_rider'},...snapshot.tourists.map(t=>({...t,kind:'tourist'})),...snapshot.convoy.riders.filter(r=>r.active).map(r=>({...r,kind:'rowdy_rider',state:snapshot.convoy.state}))];
-        for(const p of list){activeIds.add(p.id);let a=actors.get(p.id);if(!nearby(p)){if(a)a.root.visible=false;continue;}a=actorFor(p.kind,p.id);if(!a)continue;a.root.visible=true;a.update({...p,y:heightAt(p.x,p.z),animation:p.kind==='tourist'?(p.state==='wandering'?'walk':'idle'):'ride',headlights:p.kind!=='tourist',propVisible:p.kind==='rowdy_rider'},Math.min(dt,.25));}
+        for(const p of list){
+          activeIds.add(p.id);let a=actors.get(p.id);
+          if(!nearby(p)){if(a)a.root.visible=false;tracks.delete(p.id);continue;}
+          a=actorFor(p.kind,p.id);if(!a)continue;
+          let track=tracks.get(p.id);if(!track){track=createStreetPoseTrack({seconds:window,canInterpolate});tracks.set(p.id,track);}
+          const rendered=track.sample(p,p.kind,snapshot.now,dt),y=heightAt(rendered.x,rendered.z);
+          a.root.visible=true;a.update({...p,...rendered,y,animation:p.kind==='tourist'?(p.state==='wandering'?'walk':'idle'):'ride',headlights:p.kind!=='tourist',propVisible:p.kind==='rowdy_rider'},Math.min(dt,.25));
+          renderedPositions.set(p.id,{...rendered,y});
+        }
       }
-      for(const[id,a]of actors)if(!activeIds.has(id)){a.root.removeFromParent();a.dispose();actors.delete(id);}
+      for(const[id,a]of actors)if(!activeIds.has(id)){a.root.removeFromParent();a.dispose();actors.delete(id);tracks.delete(id);}
       const suppressed=!snapshot.active||isSuppressed();
-      if(suppressed){clearAudio();clearCaption();}
+      if(suppressed){clearAudio();clearCaption();tracks.clear();}
       for(const h of handles.keys())if(h.ended)handles.delete(h);
       const candidates=[];
       for(const e of snapshot.cues){
@@ -57,10 +68,11 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
         }
       }
       for(const [h,meta] of handles){
-        const source=meta.kind==='vendor_call'?snapshot.vendor:(snapshot.convoy.riders.find(r=>r.active)??(snapshot.convoy.state==='approaching'?meta.position:null));
+        const authoritative=meta.kind==='vendor_call'?snapshot.vendor:(snapshot.convoy.riders.find(r=>r.active)??(snapshot.convoy.state==='approaching'?meta.position:null));
+        const source=authoritative&&(renderedPositions.get(authoritative.id)??authoritative);
         if(h.ended){handles.delete(h);continue;}
         if(!source||!listener||distance(source,listener)>(meta.kind==='vendor_call'?26:90)){h.stop?.();handles.delete(h);continue;}
-        h.setPosition?.(source.x,1.3,source.z);
+        h.setPosition?.(source.x,(source.y??heightAt(source.x,source.z))+1.3,source.z);
       }
       while(seen.size>128)seen.delete(seen.values().next().value);
       const cap=candidates.sort((a,b)=>cuePriority(b.kind)-cuePriority(a.kind)||b.at-a.at)[0];
@@ -69,8 +81,9 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
       else clearCaption();
       initialized=true;return true;
     },
+    reset(){if(disposed)return false;resetPresentation();return true;},
     lightSources(){return [...actors.values()].filter(a=>a.root.visible!==false&&a.on===true&&a.lightOrigin&&a.lightDir);},
-    diagnostics(){return {actors:actors.size,missingKinds:[...missing],audioSpeechReady:audio?.vendorSpeechReady===true,seenCues:seen.size};},
-    dispose(){if(disposed)return;disposed=true;clearAudio();clearCaption();releaseActors();seen.clear();},
+    diagnostics(){return {actors:actors.size,missingKinds:[...missing],audioSpeechReady:audio?.vendorSpeechReady===true,seenCues:seen.size,smoothing:{seconds:window,hasCollisionQuery:typeof canInterpolate==='function',enabled:window>0&&typeof canInterpolate==='function',tracks:tracks.size,reasons:[...tracks.values()].map(t=>t.diagnostics().reason)}};},
+    dispose(){if(disposed)return;disposed=true;resetPresentation();},
   };
 }

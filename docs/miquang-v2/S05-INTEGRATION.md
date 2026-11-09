@@ -112,3 +112,7 @@ S01 PR44 source4a9aae8 changes the selected vendor route to21 points/790.156m ac
 ### Neutral shell copy regression fix
 
 V2 now retains neutral networking/lobby/settings/mic labels including hostLost, errJoin/errHost/errFull/errStarted, connecting/creating/loading and volume/quality controls. Ready/retry/device labels and eleven current voice error-code translations are available through t(). Retired story keys still return empty. See S05-SHELL-HANDOFF.md for the hostlost trace and S02/S03 ownership boundary; no main/Game/voice edit is required for the existing hostLost path. Optional CPU coverage against current shell source: `node src/miquang/street/S05-copy-test.mjs /absolute/integration-source`.
+
+### 5Hz render smoothing follow-up
+
+createStreetView now accepts `canInterpolate:(a,b,o)=>world.canMove(a,b,o)` and `interpolationSeconds:isHost?0:.1`; supply both in S02's constructor using its existing world query. Missing query keeps direct poses. New `.reset()` clears presentation for explicit resync and next-snapshot silent baseline; `.diagnostics().smoothing` reports actual enablement/tracks/reset reasons. Default100ms exponential time constant is bounded80–120ms with0 off; latest-target only, no extrapolation, capped catch-up and collision-checked steps. Immediate stopped state and lights/audio/heightAt alignment are retained. Full bounds/reset/lag/acceptance details: S05-INTERPOLATION-HANDOFF.md. No Game/main or authority changes by S05.
