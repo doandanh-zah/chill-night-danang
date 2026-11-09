@@ -1,13 +1,34 @@
 {
-  "status": "released-to-coordinator-with-open-actor-blocker",
-  "sourceHead": "e425da30b348f55f18a0491a8b3ab0fa314d6097",
+  "status": "released-to-coordinator-targeted-capture-complete-with-visual-findings",
+  "sourceHead": "d9a0c23b18e3e0d2a97a9765c056346ca6e74447",
+  "actorAssetSourceHead": "e425da30b348f55f18a0491a8b3ab0fa314d6097",
   "browserFixturesClosed": true,
-  "furtherGpuWorkPlanned": true,
+  "furtherGpuWorkPlanned": false,
   "requiresCoordinatorRegrant": true,
   "appearanceAcceptancePassed": false,
-  "reason": "Sleeve/body region + surface harmonic skin fix now passes full-edge capture gates on both LODs at five times (max<=4x, p99<=2x). Initial broken source fixture is rejected by the same gate. GPU remains released to S02; targeted visual recapture requires a fresh coordinator grant.",
-  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
+  "isolatedSleeveFanRegressionPassed": true,
   "cpuCaptureStretchPassed": true,
-  "readyForTargetedRecapture": true,
-  "releasedSourceHead": "f7fd14506809987c81ea1590ff0c89cb2faf3a5c"
+  "manifestHashesMatched": true,
+  "firstPersonSelfHidden": true,
+  "captureCount": 13,
+  "errors": [],
+  "cameraStandOff": 0.55,
+  "cameraMinimumSurfaceDistance": 0.28302921180013824,
+  "cameraNearPlane": 0.1,
+  "remainingVisualFindings": [
+    "Walking thigh/front-skirt overlap/penetration requires garment motion correction or art approval; see selected-ghost-walk.png.",
+    "Small detached source/rigged fragments remain around waist; see selected-ghost-capture-late-high.png and late-low.png.",
+    "Low LOD has visibly faceted shoulder/face surfaces; do not claim identical close quality."
+  ],
+  "assetHashes": {
+    "/assets/miquang/actors/pursuer-low.glb": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa",
+    "/assets/miquang/actors/pursuer-high.glb": "22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f",
+    "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+  },
+  "evidence": "docs/miquang-v2/s06-evidence/studio-verification.json and selected-ghost-capture-late-{high,low}.png / selected-ghost-face-clearance.png / selected-ghost-walk.png",
+  "reason": "Bounded isolated final recapture completed under explicit root regrant. Sleeve fan regression, actual-response hashes and fixture camera clearance pass. Overall appearance remains unaccepted due the recorded garment/island findings and missing selected player. GPU is released now; root/S03 can proceed with relay tests. No full-game benchmark was run.",
+  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
+  "devServerClosed": true,
+  "devServerPort5266Listening": false,
+  "readyForRootS03Relay": true
 }

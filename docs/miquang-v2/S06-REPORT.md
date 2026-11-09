@@ -1,4 +1,4 @@
-# S06 actors report — CPU skin correction passed, visual recapture pending
+# S06 actors report — isolated recapture complete, appearance findings remain
 
 2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current corrected code/assets review SHA: `e425da30b348f55f18a0491a8b3ab0fa314d6097`. Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
@@ -12,7 +12,7 @@
 - Added frozen actor adapters; shared-resource/deferred-disposal lifetime; LOD/shadow/cull thresholds; world light vectors and on for S04; first-person self-hide and reveal/camera-clearance metadata for S02.
 - Original unbranded underbone/rider assembly: spoked wheels, fork/shocks, step-through shield, saddle, engine/exhaust, mirrors/lights, helmeted clothed rider, rear rack, two-tier stainless steamer with seams/handles/lid/fasteners, cargo box, horn, Vietnamese rear sign. Convoy variant carries a fictional noninteractive prop. Original authored geometry/motion additions CC0, source ghost remains CC BY.
 - Vendor geometry: High 16,744 triangles; Low 6,496; 21 CPU mesh draws / 22 with browser sign. Convoy: 10,556 / 5,360 triangles. No paid assets/software and no model downloads.
-- Prepared isolated art-review gallery/capture harness, separated from full game and any FPS benchmark.
+- Completed13 bounded isolated art-review captures under root GPU regrant, separated from full game and any FPS benchmark. Actual browser GLB response SHA256 values match the runtime manifest; browser and owned dev server were closed after the capture.
 
 ## Actual checks
 
@@ -32,8 +32,8 @@ Evidence: `s06-evidence/http-verification.json`, `street-cpu-integration.json`, 
 ## Outstanding / acceptance limits
 
 - **Missing selected player**: supplied glb new contains this ghost plus withdrawn N1, with no new player file. Old model document has proposals, no approved selection. Player/tourist stay explicitly labelled MPFB development fallback; do not claim player replaced.
-- New geometric skin/motion requires visual/art/gait review. Rider is original **stylized** authored art; not photorealism or a scanned person/vehicle. No finished-art acceptance claim before review.
-- S01 has released; S04 currently holds GPU priority. No GPU preview/full-game benchmark was run concurrently. Capture script now enforces S04-GPU-DONE.json or an explicit root grant before launching WebGL. Studio capture is ready and queued; no screenshot invented. No phone/FPS/thermal, combined chase/capture, S05 street audio/interception or co-op acceptance proof yet.
+- Isolated sleeve-fan regression and fixture camera clearance passed visual review. **Overall appearance remains blocked** by thigh/front-skirt overlap during locomotion and small detached fragments near the waist. Low has visibly faceted shoulder/face surfaces. Rider is original **stylized** art; not photorealism or a scanned person/vehicle.
+- Final root GPU regrant followed S02 marker46bbb00. Exactly13 isolated studio captures completed; browser and owned dev server closed, marker released to root/S03. No whole-game/FPS/thermal or physical-phone benchmark was run. S05 audio/interception and combined co-op remain separate checks.
 - S02 integrates adapters, actual camera clearance/collision and player-accessible CC BY credit; S05 owns audio/simulation; S04 owns actual pooled illumination. Root assembles/reviews release. No merge/deploy production.
 
 
@@ -47,4 +47,19 @@ The CPU correction separates sleeve/body regions along source mesh surfaces befo
 
 Portable default and fresh-no-staging CPU runs now include this gate and rejection of the actual-before fixture; both PASS. New assets/manifest hashes are recorded by the package/manifest tooling. Source original remains unchanged and its prior strict SHA audit remains historical evidence.
 
-GPU was released to root/S02 while CPU authoring continued. `S06-GPU-DONE.json` explicitly says browser fixtures closed, actor appearance acceptance false, CPU capture gate passed and targeted recapture awaits a **fresh root grant**. No continuous browser/FPS loop was used during Blender/CPU iterations. Current intermediate ghost captures must not be presented as final acceptance. Vehicle/fallback art is unchanged; no new selected player has appeared.
+GPU was released to root/S02 while CPU authoring continued. At that point S06-GPU-DONE recorded browser closure, CPU capture gate passed and the need for a fresh grant. The later regrant and final result now replace that queued status. No continuous browser/FPS loop was used during Blender/CPU iterations. Intermediate captures were withheld; the final corrected-asset recapture is now recorded below, with remaining findings and no overall appearance acceptance. Vehicle/fallback art is unchanged; no new selected player has appeared.
+
+
+## Final bounded isolated recapture — completed, no overall appearance pass
+
+Command under explicit root regrant after S02 marker46bbb00: `S06_GPU_GRANTED=1 node tools/miquang-actors/capture.mjs`. One bounded gallery pass captured13 screenshots; no page/console/request errors. Browser GLB response bodies were SHA256 hashed and matched both disk and manifest:
+
+- High `22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f`.
+- Low `449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa`.
+- Existing development fallback player `fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3`.
+
+Reviewed all13 images. **PASS, scoped**: long sleeve fans are gone in capture and late capture at both LODs; selected source silhouette/materials load; the underbone/rider/steamer/cargo/horn/rear sign are recognizable in front/rear views. First-person self-model is hidden. Close capture camera stand-off0.55m; exact minimum camera-to-triangle distance0.283029m versus near plane0.1m, so that isolated fixture does not intersect the surface. These are fixture checks, not Game wall/camera collision acceptance.
+
+**FAIL/open overall appearance**: walking/chasing thigh passes through or overlaps the lower front skirt (`selected-ghost-walk.png`, `selected-ghost-chase.png`); small detached fragments remain around the waist (`selected-ghost-capture-late-high.png`, `selected-ghost-capture-late-low.png`). Low's shoulder/face facets are a visible quality tradeoff and require review at actual gameplay distance. Do not claim the whole rig/garment is finished or that CPU stretch metrics prove cloth collision. Selected player is still missing.
+
+The owned browser and port5266 dev server are closed. `S06-GPU-DONE.json` releases GPU to root/S03 with `isolatedSleeveFanRegressionPassed:true`, `appearanceAcceptancePassed:false`, `furtherGpuWorkPlanned:false`, exact asset hashes and remaining findings. Any additional visual retest requires a new coordinator grant. Evidence: `studio-verification.json`, thirteen named PNGs, and original `before-capture-skin-defect.png`. This concludes the requested bounded capture; remaining garment/island work stays explicit for the next art correction, without holding the relay/gameplay queue.
