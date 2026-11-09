@@ -1,0 +1,194 @@
+{
+  "mode": "two-media-only",
+  "invokesGameClass": false,
+  "at": "2026-11-09T16:48:45.123Z",
+  "source": {
+    "sourceRoot": "/private/tmp/chillnight-miquang-v2-20261109/integration",
+    "sourceSha": "9bae3d8f677c769cbb21c8ee8a30b77d79883510",
+    "netOverlay": {
+      "commit": "1a984be530be99ee9c6304c079a36246205668fb",
+      "sha256": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6"
+    },
+    "gameplayVersion": "cnd-mi-quang-1",
+    "mapVersion": "danang-6-miquang-city-3362b5ec7800-f6ad839a3605",
+    "files": {
+      "src/net.js": "feea05c42ffacbcfa9d71a028e8345531d79de5e68129f3c078451771a7b3096",
+      "src/voice.js": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+      "src/config.js": "e5a1d21e8cd140079e421071806889d05522bca5fa1794091f1f2863c3fcb8ce",
+      "src/geography.js": "a6c3f7ddb1a12f2b55e8ef14b32aa61d36988842fa4a833c015006946afb047d",
+      "src/miquang/contract.js": "4731fe65ddd3e160ddec59ce2741a07e758da45c5b3b1c275ba5a74f74d7f156",
+      "src/miquang/gameplay/authority.js": "33982a030c5ecb2da726c3d45aac7bddb5bdffc5081ec863ae1dd2d982dae059",
+      "src/miquang/gameplay/validation.js": "ffe03849989ff647f576704b667c1ca4ebe565cbcbbdddfba49bc58773ce0822",
+      "src/miquang/network/index.js": "566be6eb5bcbafd994a1188955e0852e4e89e4423e11cc958ab28b45b05c9198",
+      "src/miquang/network/validation.js": "74c6129593cf08509823dce264ec84facfb448db03bee2df4337e48109fa2f20",
+      "src/miquang/network/sections.js": "3c0320195389b38dcaf89fce45f16d05496f4c7bb09c65c4082e0bd7e3752c7e",
+      "src/miquang/economy/index.js": "42b6a8c64c4e72af8aa634236db5cc383d4fe876858ba0c5628153f443393b42",
+      "src/miquang/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac",
+      "src/miquang/street/simulation.js": "2e8444104c6133ec9b90a96236eb5eacf858a42994c363cc4f7f881810d2d373",
+      "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374"
+    },
+    "dependencyLockSha256": "9632d6f8307cff39c4bf2538333bb8c822bb679d004316758a965f02d4a0bd38"
+  },
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "scope": "Two peers, forced-TURN fake microphones, privacy/input/retry and RTP after retry; no eight-peer or Game scene phase in this extra run",
+  "limits": {
+    "seconds": 210,
+    "sampledCandidateBytes": 25165824
+  },
+  "checks": {
+    "twoPeerTurnMicMuteDeafenBackgroundReplaceRetry": true,
+    "rtpAfterMediaRetry": true
+  },
+  "phases": [
+    {
+      "phase": "two-peer-fake-microphone",
+      "peers": 2,
+      "voicePairs": 1,
+      "media": [
+        {
+          "pairs": 1,
+          "sentDelta": 13458,
+          "receivedDelta": 13115,
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "pairs": 1,
+          "sentDelta": 13243,
+          "receivedDelta": 13455,
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "postRetryMedia": [
+        {
+          "sent": 212,
+          "received": 113,
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "sent": 162,
+          "received": 164,
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "transports": [
+        {
+          "phase": "hosting",
+          "relayReady": true,
+          "relayOnly": true,
+          "counters": {
+            "received": 4,
+            "sent": 5,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          },
+          "traces": [
+            {
+              "at": 1794242930656,
+              "reason": "data-admitted",
+              "role": "host",
+              "link": 1,
+              "admitted": true,
+              "failure": false,
+              "connection": "connected",
+              "ice": "connected",
+              "resumed": false
+            }
+          ],
+          "lastFailure": null,
+          "links": [
+            {
+              "localType": "relay",
+              "remoteType": "relay",
+              "relayProtocol": "udp",
+              "state": "connected",
+              "ice": "connected",
+              "bytesSent": 3182,
+              "bytesReceived": 2714
+            }
+          ]
+        },
+        {
+          "phase": "joined",
+          "relayReady": true,
+          "relayOnly": true,
+          "counters": {
+            "received": 5,
+            "sent": 4,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          },
+          "traces": [
+            {
+              "at": 1794242930681,
+              "reason": "data-admitted",
+              "role": "guest",
+              "link": 1,
+              "admitted": true,
+              "failure": false,
+              "connection": "connected",
+              "ice": "connected",
+              "resumed": false
+            }
+          ],
+          "lastFailure": null,
+          "links": [
+            {
+              "localType": "relay",
+              "remoteType": "relay",
+              "relayProtocol": "udp",
+              "state": "connected",
+              "ice": "connected",
+              "bytesSent": 2714,
+              "bytesReceived": 3182
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "cleanup": [
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "ownHostLeaseDeleteStatus": 204,
+      "oldLeaseRevoked": true
+    }
+  ],
+  "providerEnvironmentRead": false,
+  "environmentBoundary": "Connector has no env-read capability. Verify effective readiness/CORS/auth/ICE; no secret retrieval or mutation.",
+  "frozenSourceTree": true,
+  "preflight": {
+    "status": 200,
+    "exactCors": true,
+    "ready": true,
+    "relayReady": true,
+    "mode": "internet"
+  },
+  "sampledCandidateBytes": 144806,
+  "passed": true,
+  "finishedPhaseCandidateBytes": 144806,
+  "rtcByteBoundary": "Sampled aggregate RTCPeerConnection candidate-pair sent+received counters, both endpoints and retained closed pairs. Excludes HTTPS, may double count paths; not TURN invoice bytes or JSON serialization estimates.",
+  "completedAt": "2026-11-09T16:48:59.629Z",
+  "harnessCommit": "739e447a7218ddb5a2f6c13a3ce347b106895b58"
+}

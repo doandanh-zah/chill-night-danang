@@ -1,0 +1,125 @@
+{
+  "scope": "Includes preparation/fixture failures; no failures hidden or relabelled as provider errors. Aggregate counters are not invoice traffic.",
+  "attempts": [
+    {
+      "at": "2026-11-09T16:29:35.837Z",
+      "completedAt": "2026-11-09T16:30:07.499Z",
+      "mode": "initial-harness",
+      "passed": false,
+      "failure": {
+        "stage": "eight-admission",
+        "code": "stage-timeout"
+      },
+      "rtcCandidateBytes": 0,
+      "checks": [],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 0
+    },
+    {
+      "at": "2026-11-09T16:31:38.695Z",
+      "completedAt": "2026-11-09T16:31:39.558Z",
+      "mode": "initial-harness",
+      "passed": true,
+      "failure": null,
+      "rtcCandidateBytes": 0,
+      "checks": [],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 0
+    },
+    {
+      "at": "2026-11-09T16:31:58.236Z",
+      "completedAt": "2026-11-09T16:32:45.056Z",
+      "mode": "initial-harness",
+      "passed": false,
+      "failure": {
+        "stage": "v2-semantic-projection",
+        "code": "stage-timeout"
+      },
+      "rtcCandidateBytes": 579828,
+      "checks": [
+        "oldGameplayAndMapRefused",
+        "eightPeersAndNinthRefused"
+      ],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 1
+    },
+    {
+      "at": "2026-11-09T16:35:17.761Z",
+      "completedAt": "2026-11-09T16:36:04.844Z",
+      "mode": "initial-harness",
+      "passed": false,
+      "failure": {
+        "stage": "bad-action-rejections",
+        "code": "stage-timeout"
+      },
+      "rtcCandidateBytes": 578842,
+      "checks": [
+        "oldGameplayAndMapRefused",
+        "eightPeersAndNinthRefused"
+      ],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 1
+    },
+    {
+      "at": "2026-11-09T16:36:44.276Z",
+      "completedAt": "2026-11-09T16:37:38.739Z",
+      "mode": "initial-harness",
+      "passed": true,
+      "failure": null,
+      "rtcCandidateBytes": 6966022,
+      "checks": [
+        "oldGameplayAndMapRefused",
+        "eightPeersAndNinthRefused",
+        "newActionsSingleSpendInventoryAndBadPackets",
+        "completeResumeAndStaleSnapshotRefusal",
+        "twoPeerTurnMicMuteDeafenBackgroundReplaceRetry"
+      ],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 3
+    },
+    {
+      "at": "2026-11-09T16:41:46.106Z",
+      "completedAt": "2026-11-09T16:42:14.901Z",
+      "mode": "controlled-delivery-only",
+      "passed": true,
+      "failure": null,
+      "rtcCandidateBytes": 2989750,
+      "checks": [],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 1
+    },
+    {
+      "at": "2026-11-09T16:45:50.013Z",
+      "completedAt": "2026-11-09T16:46:44.999Z",
+      "mode": "eight-data-plus-two-media",
+      "passed": true,
+      "failure": null,
+      "rtcCandidateBytes": 3999548,
+      "checks": [
+        "oldGameplayAndMapRefused",
+        "eightPeersAndNinthRefused",
+        "newActionsSingleSpendInventoryAndBadPackets",
+        "completeResumeAndStaleSnapshotRefusal",
+        "queuedStateThrottleAndFinalSnapshot",
+        "twoPeerTurnMicMuteDeafenBackgroundReplaceRetry"
+      ],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 3
+    },
+    {
+      "at": "2026-11-09T16:48:45.123Z",
+      "completedAt": "2026-11-09T16:48:59.629Z",
+      "mode": "two-media-only",
+      "passed": true,
+      "failure": null,
+      "rtcCandidateBytes": 144806,
+      "checks": [
+        "twoPeerTurnMicMuteDeafenBackgroundReplaceRetry",
+        "rtpAfterMediaRetry"
+      ],
+      "ownHostLeasesRevoked": true,
+      "hostCleanupReceipts": 1
+    }
+  ],
+  "sumSampledCandidateBytes": 15258796
+}
