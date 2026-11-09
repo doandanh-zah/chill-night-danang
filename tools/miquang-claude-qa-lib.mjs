@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 
 const WIP_BASE = process.env.QA_WIP_BASE || '/private/tmp/chillnight-miquang-v2-20261109';
 export const STREAMS = Object.freeze({
-  city: { stream: 's01', files: ['src/miquang/city/anchors.js', 'src/level.js', 'src/street-space.js'] },
+  city: { stream: 's01', files: ['src/miquang/city/anchors.js', 'src/miquang/city/queries.js', 'src/level.js', 'src/street-space.js'] },
   game: { stream: 's02', files: ['src/miquang/gameplay/authority.js', 'src/miquang/gameplay/adapters.js', 'src/miquang/gameplay/validation.js', 'src/config.js'] },
   network: { stream: 's03', files: ['src/miquang/network/index.js', 'src/miquang/network/authority.js', 'src/miquang/network/validation.js', 'src/miquang/network/snapshots.js', 'src/miquang/network/payloads.js'] },
   street: { stream: 's05', files: ['src/miquang/street/index.js', 'src/miquang/street/simulation.js', 'src/miquang/street/routes.js', 'src/miquang/street/copy.js'] },

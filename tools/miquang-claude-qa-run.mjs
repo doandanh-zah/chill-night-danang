@@ -12,7 +12,7 @@ const suites = ['economy', 'ritual', 'street', 'authority', 'network', 'world'];
 const NOT_RUNNABLE = [
   ['V01', 'Closed building walls in every camera heading', 'scripted-browser', 'Needs S01 scene render; GPU queue owned by S01/S04 and C3 was told not to benchmark alongside them.'],
   ['V02', 'Flashlight readability at distance, on items and faces', 'scripted-browser', 'Needs integrated render plus S04 torch; S04 reports light probe pending visual measurement.'],
-  ['V03', 'Item visuals (C2 adapter) under street light and torch', 'scripted-browser', 'Phase 2, after C2 is pushed.'],
+  ['V03', 'Item visuals (C2 adapter) under street light and torch', 'scripted-browser', 'Needs the integrated scene and S04 lights. Phase 2 reviewed C2 stills outside the game on a software rasteriser only (tools/miquang-claude-qa-c2.mjs).'],
   ['V04', 'Whole solo round played end to end in the browser, ghost live', 'scripted-browser', 'No integrated Game (S02 Game/main wiring not yet delivered).'],
   ['V05', 'Two-context co-op in one browser with real Net', 'scripted-browser', 'No integrated build.'],
   ['V06', 'Eight contexts, one machine: packet and economy regression', 'scripted-browser', 'No integrated build; one-machine contexts are not eight devices.'],
