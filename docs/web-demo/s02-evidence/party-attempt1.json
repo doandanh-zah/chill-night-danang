@@ -1,0 +1,10 @@
+{
+  "kind": "8-context-local-PeerJS-full-game",
+  "relay": false,
+  "media": false,
+  "ai": "active",
+  "clock": "host scripted dt .05, client renders real time",
+  "runs": [],
+  "errors": [],
+  "failure": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#end.show') to be visible\u001b[22m\n\n    at /Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game/tools/s02-coop.mjs:25:278\n    at /Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game/tools/s02-coop.mjs:25:269"
+}

@@ -27,22 +27,24 @@
     <!-- Title -->
     <div id="title" class="screen">
       <div class="title-wrap">
-        <div class="logo">CHILL NIGHT</div>
-        <div class="sub">DANANG · 2:00 AM <span class="rec">● REC</span></div>
+        <div class="logo night-title">ĐÊM RỒNG<br>TẮT LỬA</div>
+        <div class="sub">ĐÀ NẴNG · ĐÊM 1 <span class="rec">● REC</span></div>
         <p class="tagline" data-i18n="tagline"></p>
         <input id="name" maxlength="14" autocomplete="off" data-i18n-ph="name" />
+        <label class="mode-label" for="night-mode">Mức sợ</label><select id="night-mode"><option value="casual" data-i18n="mode_casual">Bớt sợ · không hù bất ngờ</option><option value="horror" data-i18n="mode_full">Kinh dị · tối đa 2 lần hù</option></select>
         <button id="btn-solo" class="btn primary" data-i18n="solo"></button>
         <button id="btn-host" class="btn" data-i18n="host"></button>
         <div class="row">
           <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" data-i18n-ph="code" />
           <button id="btn-join" class="btn" data-i18n="join"></button>
         </div>
+        <button id="btn-network-cancel" type="button" class="link hidden">Hủy kết nối</button>
         <div class="row small-row">
           <button id="btn-howto" class="link" data-i18n="howto"></button>
           <button id="btn-settings" class="link" data-i18n="settings"></button>
           <button id="btn-lang" class="link">VI / EN</button>
         </div>
-        <div id="title-msg" class="msg"></div>
+        <div id="title-msg" class="msg" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
     </div>
 
@@ -70,6 +72,7 @@
             <option value="high" data-i18n="q_high"></option>
           </select>
         </label>
+        <p id="quality-note" class="dim" role="status"></p>
         <label
           ><span data-i18n="fpsCap"></span>
           <select id="set-fps">
@@ -90,6 +93,14 @@
         <div class="dim" data-i18n="players"></div>
         <ul id="lobby-players"></ul>
         <button id="btn-mic" class="btn" data-i18n="micAsk"></button>
+        <details id="voice-options"><summary>Âm thanh phòng / Room audio</summary>
+          <button id="btn-deafen" class="btn" type="button">Tắt nghe / Deafen</button>
+          <button id="btn-audio-retry" class="btn" type="button">Thử phát âm / Retry audio</button>
+          <button id="btn-voice-devices" class="btn" type="button">Chọn thiết bị / Devices</button>
+          <label>Microphone<select id="voice-input" aria-label="Microphone"><option value="">Mặc định / Default</option></select></label>
+          <label>Loa / Speaker<select id="voice-output" aria-label="Speaker"><option value="">Mặc định / Default</option></select></label>
+          <p id="voice-status" role="status" aria-live="polite"></p>
+        </details>
         <button id="btn-start" class="btn primary" data-i18n="start"></button>
         <div id="lobby-wait" class="dim" data-i18n="waitingHost"></div>
         <button id="btn-leave" class="btn" data-i18n="leave"></button>
@@ -100,18 +111,21 @@
     <!-- Round loading -->
     <div id="loading" class="screen">
       <div class="logo small">ĐÀ NẴNG</div>
-      <div class="bar"><div id="load-bar"></div></div>
+      <div class="bar"><div id="load-bar"></div></div><p id="load-status" role="status"></p>
     </div>
 
     <!-- HUD -->
     <div id="hud" class="hidden">
       <div id="rec">● REC <span id="clock">00:00</span></div>
       <div id="inv" aria-live="polite"></div>
-      <div id="objective"></div>
+      <div id="objective"></div><div id="night-hint"></div>
+      <div id="night-street-caption" role="status" aria-live="polite"></div><div id="night-caption" role="status" aria-live="polite"></div>
+      <button id="night-skip" class="btn hidden">Q / chạm · Bỏ qua màn phun lửa</button>
+      <section id="night-naming" class="hidden" role="dialog" aria-modal="true" aria-labelledby="name-heading"><h2 id="name-heading">Người ấy tên gì?</h2><p>Đọc lại nhật ký · Chọn bằng 1, 2, 3 hoặc chạm tên.</p><div></div></section>
       <div id="nav-guide"><span id="nav-arrow" aria-hidden="true">↑</span><div><strong id="nav-target"></strong><div id="nav-detail"></div><small id="nav-status"></small></div></div>
       <button id="btn-map" type="button" aria-controls="route-panel" aria-expanded="false" data-i18n="navMap"></button>
       <button id="btn-journal" type="button" aria-controls="journal" data-i18n="journalBtn"></button>
-      <div id="journal" class="hidden" role="dialog" aria-live="polite"></div>
+      <div id="journal" class="hidden" role="dialog" tabindex="0" aria-label="Sổ tay đêm" aria-live="polite"></div>
       <div id="route-panel" class="hidden"><canvas id="route-map" role="img" data-i18n-aria="navMap"></canvas><small data-i18n="mapLegend"></small></div>
       <div id="feed"></div>
       <div id="crosshair"></div>
@@ -123,6 +137,7 @@
       <div id="mic-ind" class="hidden">🎙</div>
       <div id="spectate" class="hidden"></div>
     </div>
+    <div id="night-rim" aria-hidden="true"></div>
     <div id="hide-overlay" class="hidden"></div>
     <div id="fade"></div>
     <div id="big" class="hidden"></div>

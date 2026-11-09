@@ -1,0 +1,27 @@
+{
+  "id": "dpl_EV1nXfsYmNuuqQvc98vR8G35dnkg",
+  "readyState": "READY",
+  "sha": "36100423d4b3a17069504c90ff5d4cc43595f05b",
+  "domain": "https://chillnight.thezah.space",
+  "metadataVerifiedBy": "Vercel get_deployment by deployment ID and actual public domain; both resolve same READY SHA",
+  "deadlineMs": 120000,
+  "voiceProgressSampleMs": 10000,
+  "voiceProgress": [
+    {
+      "sentDelta": 37381,
+      "receivedDelta": 37347
+    },
+    {
+      "sentDelta": 37302,
+      "receivedDelta": 37336
+    }
+  ],
+  "actualScripts": [
+    "/assets/index-D0MoX6ps.js"
+  ],
+  "actualStylesheets": [
+    "/css2",
+    "/assets/index-SXXgocZO.css"
+  ],
+  "protection": "Public domain; no authentication or share URL used."
+}

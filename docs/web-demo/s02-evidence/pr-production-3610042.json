@@ -1,0 +1,354 @@
+{
+  "kind": "two-context-public-production-DOM",
+  "sha": "36100423d4b3a17069504c90ff5d4cc43595f05b",
+  "deploymentId": "dpl_EV1nXfsYmNuuqQvc98vR8G35dnkg",
+  "origin": "https://chillnight.thezah.space",
+  "backend": "https://chillnight-network-test-20261109.onrender.com",
+  "fakeMicrophones": true,
+  "devHandle": false,
+  "networkOverrides": false,
+  "browserMode": "Chromium new headless (full browser)",
+  "checks": {
+    "publicHostJoinRoster2": true,
+    "twoWayFakeMicRtpAndPlayback": true,
+    "foregroundPreservesMuteAndCaptureGate": true,
+    "bothBootedGame": true,
+    "actualKeyboardMovement": true,
+    "pointerLockedLookEvents": true,
+    "pauseResume": true,
+    "actualTouchPauseResume": true,
+    "guestQuitStopsCaptureAndHostSeesLeave": true,
+    "hostQuitReturnsTitleAndStopsCapture": true
+  },
+  "visibility": [
+    {
+      "hidden": false,
+      "state": "visible",
+      "focus": true
+    },
+    {
+      "hidden": false,
+      "state": "visible",
+      "focus": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "backendRequests": [
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rooms"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rooms/[room]/join"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/member-check"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/session/room"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/heartbeat"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/heartbeat"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session/member/[member]"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session"
+    }
+  ],
+  "assets": [
+    "/assets/index-D0MoX6ps.js"
+  ],
+  "styles": [
+    "/css2",
+    "/assets/index-SXXgocZO.css"
+  ],
+  "voiceBefore": [
+    {
+      "hidden": false,
+      "visibility": "visible",
+      "focus": true,
+      "captures": [
+        {
+          "enabled": true,
+          "state": "live"
+        }
+      ],
+      "audioElements": [
+        {
+          "paused": false,
+          "muted": false,
+          "ready": 4,
+          "volume": 0.8
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "kind": "data",
+          "state": "closed",
+          "policy": "all",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 0,
+          "transportReceived": 0
+        },
+        {
+          "index": 1,
+          "kind": "data",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 4395,
+          "transportReceived": 2478
+        },
+        {
+          "index": 2,
+          "kind": "audio",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 626,
+          "received": 581,
+          "energy": 1.0245173627001832e-10,
+          "transportSent": 5109,
+          "transportReceived": 3452
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "visibility": "visible",
+      "focus": true,
+      "captures": [
+        {
+          "enabled": true,
+          "state": "live"
+        }
+      ],
+      "audioElements": [
+        {
+          "paused": false,
+          "muted": false,
+          "ready": 4,
+          "volume": 0.8
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "kind": "data",
+          "state": "closed",
+          "policy": "all",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 0,
+          "transportReceived": 0
+        },
+        {
+          "index": 1,
+          "kind": "data",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 2478,
+          "transportReceived": 4395
+        },
+        {
+          "index": 2,
+          "kind": "audio",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 626,
+          "received": 671,
+          "energy": 1.0245173627001832e-10,
+          "transportSent": 3577,
+          "transportReceived": 5192
+        }
+      ]
+    }
+  ],
+  "voiceProgress": [
+    {
+      "sentDelta": 37381,
+      "receivedDelta": 37347
+    },
+    {
+      "sentDelta": 37302,
+      "receivedDelta": 37336
+    }
+  ],
+  "voiceProgressSampleMs": 10000,
+  "pauseMethods": {
+    "host": "native browser exitPointerLock event + DOM Resume",
+    "guest": "actual touch menu/Resume/Quit controls"
+  },
+  "movement": {
+    "before": "Bờ Tây · Nguyễn Văn Linh · 92 m",
+    "after": "Bờ Tây · Nguyễn Văn Linh · 84 m"
+  },
+  "voiceInGame": [
+    {
+      "hidden": false,
+      "visibility": "visible",
+      "focus": true,
+      "captures": [
+        {
+          "enabled": true,
+          "state": "live"
+        }
+      ],
+      "audioElements": [
+        {
+          "paused": false,
+          "muted": false,
+          "ready": 4,
+          "volume": 0.8
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "kind": "data",
+          "state": "closed",
+          "policy": "all",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 0,
+          "transportReceived": 0
+        },
+        {
+          "index": 1,
+          "kind": "data",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 26533,
+          "transportReceived": 9946
+        },
+        {
+          "index": 2,
+          "kind": "audio",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 61779,
+          "received": 61702,
+          "energy": 2.7550598490119125,
+          "transportSent": 107562,
+          "transportReceived": 105901
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "visibility": "visible",
+      "focus": true,
+      "captures": [
+        {
+          "enabled": true,
+          "state": "live"
+        }
+      ],
+      "audioElements": [
+        {
+          "paused": false,
+          "muted": false,
+          "ready": 4,
+          "volume": 0.8
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "kind": "data",
+          "state": "closed",
+          "policy": "all",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 0,
+          "transportReceived": 0
+        },
+        {
+          "index": 1,
+          "kind": "data",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 0,
+          "received": 0,
+          "energy": 0,
+          "transportSent": 9946,
+          "transportReceived": 26533
+        },
+        {
+          "index": 2,
+          "kind": "audio",
+          "state": "connected",
+          "policy": "all",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp",
+          "sent": 61702,
+          "received": 61779,
+          "energy": 2.7530215724639224,
+          "transportSent": 105901,
+          "transportReceived": 107562
+        }
+      ]
+    }
+  ],
+  "sampledTransportBytes": 530960
+}
