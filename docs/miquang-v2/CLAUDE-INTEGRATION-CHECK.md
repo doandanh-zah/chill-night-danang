@@ -39,4 +39,10 @@ Actual screenshot review exposed capture-feed text overlapping the patrol hint; 
 
 CI passed at combined `97d80b7`; subsequent harness/source/report assembly must pass its own CI. The prepared actual-Game render matrix has four passing CPU plan checks and has not yet produced new Game performance numbers.
 
+### Follow-up review and current limits
+
+The final Low image in S06 proof `6c7f8bd` matches response hash `17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817`; coordinator viewed it and confirmed the scoped detached-cuff/waist regression is absent at the recorded pose. This closes that targeted image gate, not the missing player asset or overall in-game appearance/device gates. S02 follow-ups `5fcdafa` / `0be466a` separate populated recovery notices from HUD hints and retain a bounded sanitized transport summary before teardown. Coordinator lifecycle checks and all three DOM viewports pass; this is not a replay of the full Metal round after those changes.
+
+The user listened to the642289 vendor candidate and rejected it as unclear/wrong. It remains disabled. S05 is finding a different recording; historical provenance is not a quality approval. The first actual-Game benchmark attempt was stopped because the harness produced a non-finite street-distance metric. Its partial results are not an accepted matrix or evidence that the game is smooth; the owned measurement fix and a new source freeze are required.
+
 Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade or new hosting resource was created. Any alternative hosting still needs its included usage/billing verified.
