@@ -66,6 +66,7 @@ const tinyState = new WeakMap();
 const updatedInPass = new WeakMap();
 let matrixPass = 0;
 const DRAWN = 0; // the camera's default layer
+const preserveMaterial = m => m && (m.blending === THREE.AdditiveBlending || m.transparent || m.opacity < 1 || m.alphaTest > 0 || m.transmission > 0);
 
 function currentMatrix(o, pass) {
   if (updatedInPass.get(o) === pass) return;
@@ -109,10 +110,13 @@ export function cullTiny(scene, camera, viewHeight, minPx) {
     if (!(o.isMesh || o.isLine || o.isSprite)) return;
     let state = tinyState.get(o);
     const mat = o.material;
-    const additive = Array.isArray(mat) ? mat.some(m => m?.blending === THREE.AdditiveBlending) : mat?.blending === THREE.AdditiveBlending;
+    // Transparent glass, alpha foliage and thin facade overlays must not blink
+    // out as a solid building turns edge-on. Keep native frustum/depth handling;
+    // screen-size culling is deliberately reserved for opaque detail props.
+    const delicate = Array.isArray(mat) ? mat.some(preserveMaterial) : preserveMaterial(mat);
     // Animated skin bounds can grow without geometry/instance buffer changes.
     // Keep them on Three's own (or the character's explicit) culling path.
-    if (o.frustumCulled === false || o.userData.keepVisible || o.isSkinnedMesh || additive) {
+    if (o.frustumCulled === false || o.userData.keepVisible || o.isSkinnedMesh || delicate) {
       restoreLayer(o, state);
       return;
     }

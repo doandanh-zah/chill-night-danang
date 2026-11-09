@@ -1,0 +1,235 @@
+{
+  "sourceRef": "b4a884d4320a0701b46ca6ace9b12988acc6c64f",
+  "seed": 31415,
+  "boundary": "CPU geometry and normal LocalPlayer fixture only; no Game/AI/economy/browser/GPU; no playthrough or capture-avoidance acceptance",
+  "legs": [
+    {
+      "name": "south-wood",
+      "from": {
+        "x": 470,
+        "z": 562
+      },
+      "to": {
+        "id": "fuel:firewood:west",
+        "itemId": "firewood",
+        "qty": 2,
+        "x": 455,
+        "z": 700,
+        "approach": {
+          "x": 456.6,
+          "z": 700
+        }
+      },
+      "arrived": true,
+      "seconds": 46.083333333332,
+      "distance": 138.02386945953717,
+      "end": {
+        "x": 455.0853197204111,
+        "z": 699.2155412505329
+      },
+      "remaining": 0.7890849031039654
+    },
+    {
+      "name": "cookware-batch",
+      "from": {
+        "x": 455.0853197204111,
+        "z": 699.2155412505329
+      },
+      "to": {
+        "x": 321.8,
+        "z": 760
+      },
+      "arrived": true,
+      "seconds": 50.116666666663825,
+      "distance": 150.2671455074915,
+      "end": {
+        "x": 322.55259942209767,
+        "z": 759.8848359094884
+      },
+      "remaining": 0.7613597427531189
+    },
+    {
+      "name": "kitchen-setup",
+      "from": {
+        "x": 322.55259942209767,
+        "z": 759.8848359094884
+      },
+      "to": {
+        "id": "kitchen-0",
+        "x": 480,
+        "z": 650
+      },
+      "arrived": true,
+      "seconds": 64.76666666669108,
+      "distance": 193.91584387898908,
+      "end": {
+        "x": 479.3579062448478,
+        "z": 650.4411923349713
+      },
+      "remaining": 0.7790603743246708
+    },
+    {
+      "name": "ingredients",
+      "from": {
+        "x": 479.3579062448478,
+        "z": 650.4411923349713
+      },
+      "to": {
+        "x": 380,
+        "z": 361.8
+      },
+      "arrived": true,
+      "seconds": 113.55000000005876,
+      "distance": 340.44150059101565,
+      "end": {
+        "x": 379.9116577609223,
+        "z": 362.5703160703886
+      },
+      "remaining": 0.775365203955027
+    },
+    {
+      "name": "return-kitchen",
+      "from": {
+        "x": 379.9116577609223,
+        "z": 362.5703160703886
+      },
+      "to": {
+        "id": "kitchen-0",
+        "x": 480,
+        "z": 650
+      },
+      "arrived": true,
+      "seconds": 113.96666666656301,
+      "distance": 341.434386324379,
+      "end": {
+        "x": 479.449177791454,
+        "z": 649.4781589474189
+      },
+      "remaining": 0.7587642516529014
+    },
+    {
+      "name": "altar-supplies",
+      "from": {
+        "x": 479.449177791454,
+        "z": 649.4781589474189
+      },
+      "to": {
+        "x": 401.8,
+        "z": 850
+      },
+      "arrived": true,
+      "seconds": 73.06666666660021,
+      "distance": 219.1268699721048,
+      "end": {
+        "x": 402.03098516313383,
+        "z": 849.2554040867687
+      },
+      "remaining": 0.7796006795716892
+    },
+    {
+      "name": "altar",
+      "from": {
+        "x": 402.03098516313383,
+        "z": 849.2554040867687
+      },
+      "to": {
+        "x": 491,
+        "z": 631
+      },
+      "arrived": true,
+      "seconds": 78.81666666659498,
+      "distance": 236.10996304290376,
+      "end": {
+        "x": 490.6448333299075,
+        "z": 631.6783689305843
+      },
+      "remaining": 0.7657204251726878
+    }
+  ],
+  "cover": [
+    {
+      "shop": "water-bach-dang",
+      "observed": {
+        "x": 462,
+        "z": 474,
+        "at": 40,
+        "speed": 4.5,
+        "source": "camera-los"
+      },
+      "found": false,
+      "retreatFound": false,
+      "backoff": null
+    },
+    {
+      "shop": "cookware-west",
+      "observed": {
+        "x": 338,
+        "z": 766,
+        "at": 40,
+        "speed": 4.5,
+        "source": "camera-los"
+      },
+      "found": false,
+      "retreatFound": true,
+      "retreatPoint": {
+        "x": 306,
+        "z": 746
+      },
+      "backoff": null
+    },
+    {
+      "shop": "fuel-west",
+      "observed": {
+        "x": 178,
+        "z": 546,
+        "at": 40,
+        "speed": 4.5,
+        "source": "camera-los"
+      },
+      "found": true,
+      "point": {
+        "x": 158,
+        "z": 526
+      },
+      "routePoints": 6,
+      "retreatFound": false,
+      "backoff": null
+    },
+    {
+      "shop": "altar-supplies-west",
+      "observed": {
+        "x": 418,
+        "z": 854,
+        "at": 40,
+        "speed": 4.5,
+        "source": "camera-los"
+      },
+      "found": false,
+      "retreatFound": true,
+      "retreatPoint": {
+        "x": 382,
+        "z": 842
+      },
+      "backoff": null
+    }
+  ],
+  "vendor": {
+    "stage": {
+      "x": 470.8445824720007,
+      "z": 606.4222912360003,
+      "id": "vendor-stage",
+      "type": "stage",
+      "title": "Chờ xe ở lề đường",
+      "score": 31.785289424763278
+    },
+    "reachable": true,
+    "road": false,
+    "pathPoints": 12,
+    "signalExample": {
+      "x": 478.6,
+      "z": 616.5
+    }
+  },
+  "gpuLaunched": false,
+  "pass": true
+}

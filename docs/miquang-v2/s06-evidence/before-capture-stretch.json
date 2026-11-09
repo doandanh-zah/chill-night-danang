@@ -1,0 +1,46 @@
+{
+  "sourceHead": "f7fd14506809987c81ea1590ff0c89cb2faf3a5c",
+  "scope": "Before-fix actual committed high ghost. Same edges/rest/capture poses as the regression gate.",
+  "samples": [
+    {
+      "time": 0.25,
+      "checkedEdges": 146356,
+      "omittedSub2mmEdges": 2975,
+      "maxStretch": 220.08360219673665,
+      "p99Stretch": 16.741161034389062,
+      "edgesAbove3x": 3370
+    },
+    {
+      "time": 0.5,
+      "checkedEdges": 146356,
+      "omittedSub2mmEdges": 2975,
+      "maxStretch": 419.13671973106955,
+      "p99Stretch": 32.155383526354626,
+      "edgesAbove3x": 4103
+    },
+    {
+      "time": 0.65,
+      "checkedEdges": 146356,
+      "omittedSub2mmEdges": 2975,
+      "maxStretch": 492.4916473005456,
+      "p99Stretch": 38.17888672686899,
+      "edgesAbove3x": 4231
+    },
+    {
+      "time": 0.85,
+      "checkedEdges": 146356,
+      "omittedSub2mmEdges": 2975,
+      "maxStretch": 543.5664414844134,
+      "p99Stretch": 42.30266490635641,
+      "edgesAbove3x": 4318
+    },
+    {
+      "time": 0.99,
+      "checkedEdges": 146356,
+      "omittedSub2mmEdges": 2975,
+      "maxStretch": 554.0307485874376,
+      "p99Stretch": 43.12835972257285,
+      "edgesAbove3x": 4335
+    }
+  ]
+}

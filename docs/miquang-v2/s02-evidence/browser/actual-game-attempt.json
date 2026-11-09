@@ -1,0 +1,756 @@
+{
+  "source": "ac127a0121015343fdd8607c1d44b9cb0f50de44",
+  "boundary": "actual frozen Game, two Chromium contexts on one machine, local managed PeerJS service, no TURN/real microphones/physical phone",
+  "solo": {
+    "phase": "lost",
+    "lives": 0,
+    "elapsed": 91.54634999999217,
+    "ended": true,
+    "events": [
+      {
+        "kind": "team_life_lost",
+        "eventId": "ghost:ec79c2aa-ae0f-480e-adca-898eedfcf3d9:1",
+        "reason": "ghost_capture",
+        "actorId": "solo",
+        "remaining": 2
+      },
+      {
+        "kind": "team_life_lost",
+        "eventId": "ghost:ec79c2aa-ae0f-480e-adca-898eedfcf3d9:2",
+        "reason": "ghost_capture",
+        "actorId": "solo",
+        "remaining": 1
+      },
+      {
+        "kind": "team_life_lost",
+        "eventId": "ghost:ec79c2aa-ae0f-480e-adca-898eedfcf3d9:3",
+        "reason": "ghost_capture",
+        "actorId": "solo",
+        "remaining": 0
+      }
+    ]
+  },
+  "coop": {
+    "admitted": 2,
+    "sameRound": true,
+    "bothMovedWithController": true,
+    "bothCollected5000": true,
+    "bothBoughtOneWater": true,
+    "typedSaleCompleted": false,
+    "fullCookingOfferingCompleted": false,
+    "unexpectedGuestDisconnect": true,
+    "final": [
+      {
+        "game": {
+          "phase": "explore",
+          "lives": 1,
+          "t": 434.1398999999911,
+          "snapshot": {
+            "version": "cnd-mi-quang-1",
+            "roundId": "77f869df-6f63-4ea3-93ed-7e97cae41ab8",
+            "revision": 4602,
+            "phase": "explore",
+            "teamLives": 1,
+            "economy": {
+              "version": "cnd-mi-quang-1",
+              "roundId": "77f869df-6f63-4ea3-93ed-7e97cae41ab8",
+              "revision": 18,
+              "wallets": {
+                "noclip-lvl0-W9J8M": 0
+              },
+              "inventories": {
+                "noclip-lvl0-W9J8M": {}
+              },
+              "shops": {
+                "water-bach-dang": {
+                  "id": "water-bach-dang",
+                  "kind": "drinks",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "bottled_water": 11
+                  },
+                  "stock": {
+                    "bottled_water": 11
+                  }
+                },
+                "ingredients-tran-phu": {
+                  "id": "ingredients-tran-phu",
+                  "kind": "ingredients",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "rice_noodles": 4,
+                    "pork": 4,
+                    "shrimp": 3,
+                    "seasoning": 3,
+                    "herbs": 4,
+                    "peanuts": 4,
+                    "sesame_cracker": 4
+                  },
+                  "stock": {
+                    "rice_noodles": 4,
+                    "pork": 4,
+                    "shrimp": 3,
+                    "seasoning": 3,
+                    "herbs": 4,
+                    "peanuts": 4,
+                    "sesame_cracker": 4
+                  }
+                },
+                "cookware-west": {
+                  "id": "cookware-west",
+                  "kind": "kitchen",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "pot": 2,
+                    "bowl_set": 2,
+                    "firewood": 4,
+                    "charcoal": 4,
+                    "stove_frame": 2,
+                    "lighter": 2
+                  },
+                  "stock": {
+                    "pot": 2,
+                    "bowl_set": 2,
+                    "firewood": 4,
+                    "charcoal": 4,
+                    "stove_frame": 2,
+                    "lighter": 2
+                  }
+                },
+                "fuel-west": {
+                  "id": "fuel-west",
+                  "kind": "kitchen",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "pot": 1,
+                    "bowl_set": 1,
+                    "firewood": 3,
+                    "charcoal": 3,
+                    "stove_frame": 1,
+                    "lighter": 1
+                  },
+                  "stock": {
+                    "pot": 1,
+                    "bowl_set": 1,
+                    "firewood": 3,
+                    "charcoal": 3,
+                    "stove_frame": 1,
+                    "lighter": 1
+                  }
+                },
+                "altar-supplies-west": {
+                  "id": "altar-supplies-west",
+                  "kind": "altar",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "altar_table": 1,
+                    "incense": 3,
+                    "candles": 4,
+                    "flowers": 4,
+                    "offering_plate": 1
+                  },
+                  "stock": {
+                    "altar_table": 1,
+                    "incense": 3,
+                    "candles": 4,
+                    "flowers": 4,
+                    "offering_plate": 1
+                  }
+                },
+                "water-east": {
+                  "id": "water-east",
+                  "kind": "drinks",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "bottled_water": 11
+                  },
+                  "stock": {
+                    "bottled_water": 11
+                  }
+                },
+                "ingredients-east": {
+                  "id": "ingredients-east",
+                  "kind": "ingredients",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "rice_noodles": 4,
+                    "pork": 4,
+                    "shrimp": 3,
+                    "seasoning": 3,
+                    "herbs": 4,
+                    "peanuts": 4,
+                    "sesame_cracker": 4
+                  },
+                  "stock": {
+                    "rice_noodles": 4,
+                    "pork": 4,
+                    "shrimp": 3,
+                    "seasoning": 3,
+                    "herbs": 4,
+                    "peanuts": 4,
+                    "sesame_cracker": 4
+                  }
+                },
+                "cookware-east": {
+                  "id": "cookware-east",
+                  "kind": "kitchen",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "pot": 2,
+                    "bowl_set": 2,
+                    "firewood": 4,
+                    "charcoal": 4,
+                    "stove_frame": 2,
+                    "lighter": 2
+                  },
+                  "stock": {
+                    "pot": 2,
+                    "bowl_set": 2,
+                    "firewood": 4,
+                    "charcoal": 4,
+                    "stove_frame": 2,
+                    "lighter": 2
+                  }
+                },
+                "fuel-east": {
+                  "id": "fuel-east",
+                  "kind": "kitchen",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "pot": 1,
+                    "bowl_set": 1,
+                    "firewood": 3,
+                    "charcoal": 3,
+                    "stove_frame": 1,
+                    "lighter": 1
+                  },
+                  "stock": {
+                    "pot": 1,
+                    "bowl_set": 1,
+                    "firewood": 3,
+                    "charcoal": 3,
+                    "stove_frame": 1,
+                    "lighter": 1
+                  }
+                },
+                "altar-supplies-east": {
+                  "id": "altar-supplies-east",
+                  "kind": "altar",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "altar_table": 1,
+                    "incense": 3,
+                    "candles": 4,
+                    "flowers": 4,
+                    "offering_plate": 1
+                  },
+                  "stock": {
+                    "altar_table": 1,
+                    "incense": 3,
+                    "candles": 4,
+                    "flowers": 4,
+                    "offering_plate": 1
+                  }
+                },
+                "street:banh-bao": {
+                  "id": "street:banh-bao",
+                  "kind": "vendor",
+                  "nextRestockAt": 450085.6000000015,
+                  "capacity": {
+                    "banh_bao": 3
+                  },
+                  "stock": {
+                    "banh_bao": 3
+                  }
+                }
+              },
+              "cashSites": {
+                "cash-0-0": {
+                  "id": "cash-0-0",
+                  "available": true,
+                  "nextSpawnAt": 122500
+                },
+                "cash-0-1": {
+                  "id": "cash-0-1",
+                  "available": true,
+                  "nextSpawnAt": 0
+                },
+                "cash-0-2": {
+                  "id": "cash-0-2",
+                  "available": true,
+                  "nextSpawnAt": 122400
+                },
+                "cash-1-0": {
+                  "id": "cash-1-0",
+                  "available": true,
+                  "nextSpawnAt": 0
+                },
+                "cash-1-1": {
+                  "id": "cash-1-1",
+                  "available": true,
+                  "nextSpawnAt": 0
+                },
+                "cash-1-2": {
+                  "id": "cash-1-2",
+                  "available": true,
+                  "nextSpawnAt": 0
+                }
+              },
+              "drops": {
+                "drop_1": {
+                  "id": "drop_1",
+                  "siteId": "cash-0-0",
+                  "itemId": "bottled_water",
+                  "qty": 2
+                }
+              },
+              "tourists": {
+                "tourist-0": {
+                  "id": "tourist-0",
+                  "window": 0,
+                  "availableAt": 0,
+                  "offer": null
+                },
+                "tourist-1": {
+                  "id": "tourist-1",
+                  "window": 0,
+                  "availableAt": 0,
+                  "offer": null
+                },
+                "tourist-2": {
+                  "id": "tourist-2",
+                  "window": 0,
+                  "availableAt": 0,
+                  "offer": null
+                },
+                "tourist-3": {
+                  "id": "tourist-3",
+                  "window": 0,
+                  "availableAt": 0,
+                  "offer": null
+                },
+                "tourist-4": {
+                  "id": "tourist-4",
+                  "window": 0,
+                  "availableAt": 0,
+                  "offer": null
+                },
+                "tourist-5": {
+                  "id": "tourist-5",
+                  "window": 0,
+                  "availableAt": 0,
+                  "offer": null
+                }
+              },
+              "receipts": [
+                {
+                  "kind": "cash_pickup",
+                  "amount": 5000,
+                  "id": "receipt_2",
+                  "actorId": "noclip-lvl0-W9J8M",
+                  "actionId": "a:1",
+                  "at": 77400
+                },
+                {
+                  "kind": "cash_pickup",
+                  "amount": 5000,
+                  "id": "receipt_3",
+                  "actorId": "cnd-bf916a1cf7aa83c48b74d9d6",
+                  "actionId": "a:1",
+                  "at": 77500
+                },
+                {
+                  "kind": "shop_buy",
+                  "shopId": "water-bach-dang",
+                  "itemId": "bottled_water",
+                  "qty": 1,
+                  "amount": 5000,
+                  "id": "receipt_5",
+                  "actorId": "cnd-bf916a1cf7aa83c48b74d9d6",
+                  "actionId": "a:2",
+                  "at": 112899
+                },
+                {
+                  "kind": "shop_buy",
+                  "shopId": "water-bach-dang",
+                  "itemId": "bottled_water",
+                  "qty": 1,
+                  "amount": 5000,
+                  "id": "receipt_6",
+                  "actorId": "noclip-lvl0-W9J8M",
+                  "actionId": "a:2",
+                  "at": 112899
+                }
+              ],
+              "now": 434139.89999999106,
+              "fixtureAnchors": false,
+              "items": {
+                "bottled_water": {
+                  "label": "Nước đóng chai",
+                  "shopKind": "drinks",
+                  "price": 5000,
+                  "stock": 12
+                },
+                "rice_noodles": {
+                  "label": "Sợi mì Quảng",
+                  "shopKind": "ingredients",
+                  "price": 12000,
+                  "stock": 4
+                },
+                "pork": {
+                  "label": "Thịt heo",
+                  "shopKind": "ingredients",
+                  "price": 20000,
+                  "stock": 4
+                },
+                "shrimp": {
+                  "label": "Tôm",
+                  "shopKind": "ingredients",
+                  "price": 20000,
+                  "stock": 4
+                },
+                "seasoning": {
+                  "label": "Gia vị",
+                  "shopKind": "ingredients",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "herbs": {
+                  "label": "Rau sống",
+                  "shopKind": "ingredients",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "peanuts": {
+                  "label": "Đậu phộng",
+                  "shopKind": "ingredients",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "sesame_cracker": {
+                  "label": "Bánh tráng mè",
+                  "shopKind": "ingredients",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "pot": {
+                  "label": "Nồi",
+                  "shopKind": "kitchen",
+                  "price": 20000,
+                  "stock": 2
+                },
+                "bowl_set": {
+                  "label": "Bộ tô",
+                  "shopKind": "kitchen",
+                  "price": 12000,
+                  "stock": 2
+                },
+                "firewood": {
+                  "label": "Củi",
+                  "shopKind": "kitchen",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "charcoal": {
+                  "label": "Than",
+                  "shopKind": "kitchen",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "stove_frame": {
+                  "label": "Bếp",
+                  "shopKind": "kitchen",
+                  "price": 20000,
+                  "stock": 2
+                },
+                "lighter": {
+                  "label": "Bật lửa",
+                  "shopKind": "kitchen",
+                  "price": 5000,
+                  "stock": 2
+                },
+                "altar_table": {
+                  "label": "Bàn thờ nhỏ",
+                  "shopKind": "altar",
+                  "price": 25000,
+                  "stock": 2
+                },
+                "incense": {
+                  "label": "Nhang",
+                  "shopKind": "altar",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "candles": {
+                  "label": "Nến",
+                  "shopKind": "altar",
+                  "price": 5000,
+                  "stock": 4
+                },
+                "flowers": {
+                  "label": "Hoa",
+                  "shopKind": "altar",
+                  "price": 10000,
+                  "stock": 4
+                },
+                "offering_plate": {
+                  "label": "Đĩa cúng",
+                  "shopKind": "altar",
+                  "price": 5000,
+                  "stock": 2
+                },
+                "banh_bao": {
+                  "label": "Bánh bao",
+                  "shopKind": "vendor",
+                  "price": 10000,
+                  "stock": 4
+                },
+                "mi_quang": {
+                  "label": "Mì Quảng đã nấu",
+                  "shopKind": null,
+                  "price": null,
+                  "stock": 0
+                }
+              },
+              "limits": {
+                "stack": 20,
+                "price": 1000000,
+                "riskyAbove": 60000
+              }
+            },
+            "ritual": {
+              "version": "cnd-mi-quang-1",
+              "roundId": null,
+              "revision": 0,
+              "lastNow": null,
+              "anchors": {
+                "kitchenSites": [
+                  {
+                    "id": "kitchen-0",
+                    "x": 480,
+                    "z": 650
+                  },
+                  {
+                    "id": "kitchen-1",
+                    "x": 1126,
+                    "z": 413
+                  }
+                ],
+                "altar": {
+                  "x": 494,
+                  "z": 628,
+                  "heading": 1.68031064868646,
+                  "approach": {
+                    "x": 491,
+                    "z": 631
+                  }
+                }
+              },
+              "recipe": {
+                "stockMs": 45000,
+                "assemblyMs": 8000,
+                "ritualMs": 6000,
+                "stock": [
+                  "bottled_water",
+                  "pork",
+                  "shrimp",
+                  "seasoning"
+                ],
+                "garnish": [
+                  "rice_noodles",
+                  "herbs",
+                  "peanuts",
+                  "sesame_cracker"
+                ]
+              },
+              "kitchen": {
+                "siteId": null,
+                "stove": false,
+                "pot": false,
+                "fuel": null,
+                "lit": false,
+                "ingredients": [],
+                "stage": "setup",
+                "readyAt": null,
+                "served": false
+              },
+              "altar": {
+                "items": [],
+                "offerings": []
+              },
+              "final": {
+                "actorId": null,
+                "elapsed": 0,
+                "lastPulse": null,
+                "requested": false
+              }
+            },
+            "street": {
+              "version": "cnd-mi-quang-1/street1",
+              "roundId": "77f869df-6f63-4ea3-93ed-7e97cae41ab8",
+              "revision": 9159,
+              "now": 434.13990000002224,
+              "active": true,
+              "phase": "explore",
+              "vendor": {
+                "id": "street:banh-bao",
+                "x": 450,
+                "z": 496.3278521050221,
+                "yaw": -3.141592653589793,
+                "speed": 12,
+                "state": "driving",
+                "crossing": false,
+                "stoppedUntil": 0
+              },
+              "tourists": [
+                {
+                  "id": "tourist-0",
+                  "x": 472.1374244929808,
+                  "z": 352.8844560913007,
+                  "yaw": 0,
+                  "state": "wandering",
+                  "window": 0,
+                  "until": 0
+                },
+                {
+                  "id": "tourist-1",
+                  "x": 472.45782489518996,
+                  "z": 502.4689098901236,
+                  "yaw": -2.031438972664154,
+                  "state": "noticing",
+                  "window": 0,
+                  "until": 0
+                },
+                {
+                  "id": "tourist-2",
+                  "x": 480.0497398069657,
+                  "z": 697.4732987941571,
+                  "yaw": -2.3213284675166164,
+                  "state": "wandering",
+                  "window": 0,
+                  "until": 0
+                },
+                {
+                  "id": "tourist-3",
+                  "x": 1105.5557545302127,
+                  "z": 400.72344033432944,
+                  "yaw": -1.8093586831420132,
+                  "state": "wandering",
+                  "window": 0,
+                  "until": 0
+                },
+                {
+                  "id": "tourist-4",
+                  "x": 1141.407338792059,
+                  "z": 741.1787778815368,
+                  "yaw": -2.1134543473320964,
+                  "state": "wandering",
+                  "window": 0,
+                  "until": 0
+                },
+                {
+                  "id": "tourist-5",
+                  "x": 1251.1813059535828,
+                  "z": 999.3831781481708,
+                  "yaw": 0.21478766948650732,
+                  "state": "wandering",
+                  "window": 0,
+                  "until": 0
+                }
+              ],
+              "convoy": {
+                "serial": 0,
+                "state": "idle",
+                "riders": []
+              },
+              "cues": [
+                {
+                  "eventId": "77f869df-6f63-4ea3-93ed-7e97cae41ab8:street:17",
+                  "kind": "vendor_call",
+                  "at": 433.8633500000232,
+                  "expiresAt": 440.8633500000232,
+                  "position": {
+                    "x": 450,
+                    "z": 499.64645210500873,
+                    "yaw": -3.141592653589793,
+                    "toCrossing": 61.646452105008734,
+                    "fromCrossing": 58.353547894991266
+                  },
+                  "vendorId": "street:banh-bao"
+                }
+              ]
+            },
+            "players": {
+              "noclip-lvl0-W9J8M": {
+                "id": "noclip-lvl0-W9J8M",
+                "connected": true,
+                "x": 468.51192745839745,
+                "z": 500.5107605758388,
+                "recoverUntil": 132149,
+                "protectedUntil": 140149,
+                "holding": false,
+                "lastObservedAt": 434099.54999999143,
+                "yaw": 0.04095836327727476,
+                "pitch": 0,
+                "flash": true,
+                "speed": 0,
+                "poseSeq": 9158,
+                "atShop": false,
+                "interactionSafeUntil": 89300,
+                "nextShopGraceAt": 145300
+              },
+              "cnd-bf916a1cf7aa83c48b74d9d6": {
+                "id": "cnd-bf916a1cf7aa83c48b74d9d6",
+                "connected": false,
+                "x": 471,
+                "z": 562,
+                "recoverUntil": 129149,
+                "protectedUntil": 137149,
+                "holding": false,
+                "lastObservedAt": 278399,
+                "yaw": -0.007273711368604857,
+                "pitch": 0,
+                "flash": true,
+                "speed": 0,
+                "poseSeq": 5575,
+                "atShop": false,
+                "moveBudget": 3,
+                "moveAt": 278399,
+                "interactionSafeUntil": 89050,
+                "nextShopGraceAt": 145050
+              }
+            },
+            "elapsed": 434.1398999999911
+          },
+          "network": {
+            "received": 3001,
+            "sent": 5792,
+            "rejected": 0,
+            "backpressure": 0
+          }
+        },
+        "payload": {
+          "start": 602847.6999999993,
+          "count": 1140,
+          "bytes": 10140405,
+          "fanout": 0,
+          "seconds": 102.244
+        }
+      },
+      {
+        "screen": "title",
+        "game": null
+      }
+    ]
+  },
+  "errors": [],
+  "artLimits": "old pre-skin-fix S06; C2 22 library items loaded, placed final recipe not reached",
+  "payloadLimit": "instrumentation began after guest left: zero fanout; byte counts are serialization, not live wire throughput",
+  "notes": [
+    "AI continued unmodified",
+    "No balances/items/positions/lives/time granted or teleported",
+    "Solo idle loss is a loss-path check, not successful playthrough",
+    "Controller automation used world paths and actual Input look/keys",
+    "Long pauses while debugging make this unsuitable for balance timing claims"
+  ]
+}

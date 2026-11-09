@@ -1,0 +1,88 @@
+{
+  "sourceRevision": "f18d8bb9b30b7e4b76b570a157e47f57a3f26fcd",
+  "scope": "Pinned current V2 shell literal t/nt calls and data-i18n attributes. Voice/control hardcoded text is not translated by this fix.",
+  "files": [
+    {
+      "path": "src/main.js",
+      "sha256": "ecd51ac8e97ea520e4232ccb172ed80f04099e7ad95a5d37c30ed2b61cc8a558",
+      "literalKeys": [
+        "connecting",
+        "copied",
+        "copy",
+        "creating",
+        "errFull",
+        "errJoin",
+        "errMap",
+        "errStarted",
+        "hostLost",
+        "hostTag",
+        "micAsk",
+        "micDenied",
+        "micOff",
+        "micOn",
+        "players",
+        "you"
+      ],
+      "attributeKeys": []
+    },
+    {
+      "path": "src/voice.js",
+      "sha256": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+      "literalKeys": [],
+      "attributeKeys": []
+    },
+    {
+      "path": "src/web-demo/network/controls.js",
+      "sha256": "eb7dfbb23c0b0e7eabecff02002b9b2f2c0ddebcf6637ebe97e9ae65bcabf489",
+      "literalKeys": [],
+      "attributeKeys": []
+    },
+    {
+      "path": "index.html",
+      "sha256": "45611d6e9845e1a807552f324b733d77e9c8c51d2b0b06accf62d6fb0f33c485",
+      "literalKeys": [],
+      "attributeKeys": [
+        "again",
+        "ambientVolume",
+        "b_breath",
+        "b_crouch",
+        "b_flash",
+        "b_interact",
+        "b_mic",
+        "b_sprint",
+        "back",
+        "bikeHint",
+        "breath",
+        "clickToPlay",
+        "code",
+        "copy",
+        "fpsCap",
+        "host",
+        "howto",
+        "join",
+        "leave",
+        "loading",
+        "lobby",
+        "menu",
+        "micAsk",
+        "name",
+        "navMap",
+        "paused",
+        "players",
+        "q_high",
+        "q_low",
+        "q_medium",
+        "quality",
+        "resume",
+        "roomCode",
+        "rotate",
+        "sensitivity",
+        "settings",
+        "solo",
+        "start",
+        "volume",
+        "waitingHost"
+      ]
+    }
+  ]
+}

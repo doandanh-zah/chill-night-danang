@@ -1,0 +1,24 @@
+{
+  "preparedOnly": true,
+  "gpuLaunched": false,
+  "roles": {
+    "host": "chef: wood first, batch cookware, stock, garnish/bowl, meal and hold",
+    "guest": "provisioner: typed trade, cash/transfer, altar, real vendor"
+  },
+  "limits": {
+    "maxWallMs": 1500000,
+    "maxSimSeconds": 1500,
+    "bootMs": 60000,
+    "progressMs": 180000,
+    "scanEveryMs": 4000,
+    "maxSegmentStalls": 3,
+    "maxReplans": 1500
+  },
+  "requires": [
+    "root approval AFTER S04 GPU release",
+    "pristine composed source with approved vendor audio A and credits",
+    "S02_COOP_SOURCE_REF 40-character SHA plus identical root-issued S02_COOP_GPU_GRANT",
+    "separate frozen worktree; no HMR or source patching"
+  ],
+  "boundary": "CPU preparation only; no game playthrough proven"
+}

@@ -1,0 +1,56 @@
+{
+  "pass": true,
+  "sourceHashes": {
+    "src/miquang/claude/props/index.js": "9fb69b83fa8e365f28491763d315fb5c9d926dcd1ebdf8bef7885562c9031309",
+    "src/miquang/render/torch-materials.js": "8c28aa2f465efd8a9f5a3ab3e433140263bb64161d7f9870ea5a7cc7628b9fba",
+    "economy-view.js": "bdfeef6886388d9c78ea88483fd6ef36480640ff45560859a9d71682b5c8f4de",
+    "street.glb": "2d67aa743a9da8322ce9b82d014264be1283d2d20afca394deb81ec850221c24",
+    "kitchen.glb": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+    "altar.glb": "d57b1aa74d984884d4e297f997d9ba13185e0190e7b4909eb85d3eff630a0c4e",
+    "food.glb": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559"
+  },
+  "labels": [
+    "NƯỚC MÁT",
+    "MÌ • THỊT • TÔM",
+    "NỒI • TÔ • BẾP",
+    "CỦI • THAN",
+    "NHANG • HOA • NẾN"
+  ],
+  "highRadius": 0.6041160758464579,
+  "highMeshes": 94,
+  "maxShopRadius": 0.6041160758464579,
+  "maxPileRadius": 0.271940987774548,
+  "verticesChecked": 81816,
+  "initialStats": {
+    "meshes": 82,
+    "triangles": 22068
+  },
+  "maxStats": {
+    "meshes": 129,
+    "triangles": 43764
+  },
+  "bounded": {
+    "disposed": false,
+    "shops": 10,
+    "cashSites": 6,
+    "dropSlots": 32,
+    "liveItemInstances": 58,
+    "visibleDrops": 32,
+    "omittedDrops": 224,
+    "preparedMaterials": 10,
+    "assetGaps": []
+  },
+  "calls": {
+    "created": 94,
+    "disposed": 94,
+    "prepared": 11,
+    "restored": 11
+  },
+  "missingAssetRetryBounded": true,
+  "ownedGeometryDisposals": 9,
+  "ownedMaterialDisposals": 5,
+  "ownedTextureDisposals": 1,
+  "libraryDisposalAfterView": 0,
+  "libraryDisposalAfterOwner": 1,
+  "limits": "CPU Three scene/resource test with actual C2 GLB geometry and material constants. Texture references stripped only in memory; no browser/GPU, appearance, readability, lighting, FPS or final gameplay acceptance."
+}

@@ -1,0 +1,18 @@
+{
+  "sourceRef": "80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6",
+  "matrixGuardsPassed": true,
+  "cases": 12,
+  "uniquePathHash": [
+    "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+  ],
+  "gpuSamplesAfterExclusion": 2520,
+  "disjointSamples": 0,
+  "sourceBytesChanged": [],
+  "scope": "Actual solo Game;7 extra kinematic render avatars in8-torch workload. No8network/phone/productionFPS/playthrough acceptance.",
+  "cleanup": {
+    "browserFixturesClosed": true,
+    "vitePort": 60422,
+    "portVerifiedClosed": true,
+    "furtherGpuWorkPlanned": false
+  }
+}

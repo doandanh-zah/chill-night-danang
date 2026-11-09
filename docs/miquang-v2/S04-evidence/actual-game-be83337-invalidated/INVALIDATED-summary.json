@@ -1,0 +1,341 @@
+{
+  "acceptedMatrix": false,
+  "status": "invalidated-street-metric; manually stopped, no retry",
+  "sourceRef": "be83337d0a3d8da9e08fdce17238095a1c5fda4e",
+  "harnessRef": "a52d146961e337ae11ddaf4accda5bd298d93175",
+  "expectedCases": 12,
+  "storedPartialCases": 6,
+  "highCases": 0,
+  "sourceBytesChangedAfterRun": [],
+  "originalReportStatusAtSIGTERM": "running",
+  "failure": "Raw reducer vendor lacks x/z; street.distance NaN serialized as null. Old <=0 guard failed open. Not a gameplay failure or accepted performance matrix.",
+  "backend": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "threeReportedLowCases": [
+    {
+      "id": "low-1-off",
+      "summary": {
+        "updateMs": {
+          "p50": 1.5,
+          "p95": 3.300000000745058
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6999999992549419
+        },
+        "renderSubmitMs": {
+          "p50": 2.2999999970197678,
+          "p95": 2.800000000745058
+        },
+        "syncMs": {
+          "p50": 3.5,
+          "p95": 4.600000001490116
+        },
+        "totalMs": {
+          "p50": 8.399999998509884,
+          "p95": 10.299999997019768
+        },
+        "calls": {
+          "p50": 408,
+          "p95": 514
+        },
+        "triangles": {
+          "p50": 273578,
+          "p95": 469920
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 2.183875,
+          "p95": 3.219083
+        }
+      },
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": null,
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": false,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "distance": 11.321273125892713,
+      "roundLoadMs": 2090.5,
+      "fixtureCompileMs": 17.400000002235174,
+      "compile": [
+        276.5,
+        17.400000002235174
+      ],
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 100
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 466574928,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-light",
+      "summary": {
+        "updateMs": {
+          "p50": 1.5,
+          "p95": 3
+        },
+        "fixtureMs": {
+          "p50": 0.19999999925494194,
+          "p95": 0.30000000074505806
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6999999992549419
+        },
+        "renderSubmitMs": {
+          "p50": 2.400000002235174,
+          "p95": 3
+        },
+        "syncMs": {
+          "p50": 5.100000001490116,
+          "p95": 7.399999998509884
+        },
+        "totalMs": {
+          "p50": 10.300000000745058,
+          "p95": 13.5
+        },
+        "calls": {
+          "p50": 450,
+          "p95": 556
+        },
+        "triangles": {
+          "p50": 550316,
+          "p95": 746658
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 3.690999,
+          "p95": 5.783625
+        }
+      },
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": null,
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": false,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "distance": 11.321273125892713,
+      "roundLoadMs": 1965.5,
+      "fixtureCompileMs": 19.300000000745058,
+      "compile": [
+        67.60000000149012,
+        19.300000000745058
+      ],
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 142
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 581660443,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-1-retro",
+      "summary": {
+        "updateMs": {
+          "p50": 1.800000000745058,
+          "p95": 3.5
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6000000014901161
+        },
+        "renderSubmitMs": {
+          "p50": 2.2000000029802322,
+          "p95": 2.7000000029802322
+        },
+        "syncMs": {
+          "p50": 3.5,
+          "p95": 4.599999997764826
+        },
+        "totalMs": {
+          "p50": 8.800000000745058,
+          "p95": 10.699999999254942
+        },
+        "calls": {
+          "p50": 408,
+          "p95": 514
+        },
+        "triangles": {
+          "p50": 273578,
+          "p95": 469920
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 2.169375,
+          "p95": 3.204958
+        }
+      },
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": null,
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": false,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "distance": 11.321273125892713,
+      "roundLoadMs": 1919.5999999977648,
+      "fixtureCompileMs": 17,
+      "compile": [
+        80.30000000074506,
+        17
+      ],
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 100
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 303787820,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    }
+  ],
+  "cleanup": {
+    "pid": 84365,
+    "exitCode": 143,
+    "vitePort": 59563,
+    "portVerifiedClosed": true,
+    "gpuReleased": true,
+    "furtherGpuRunsWithoutNewGrant": false
+  },
+  "cpuCorrectionProof": {
+    "testsPassed": 10,
+    "actualFrozenS05ReducerSteps": 2340,
+    "canonicalStreetDistance": 246.6358333333284,
+    "oldRawDistanceWasNaN": true,
+    "oldGuardFailedOpen": true,
+    "noGpuUsedForFix": true,
+    "fixtureLimits": "Actual S05 reducer, synthetic straight roads and host world callbacks; not an actual Game or completed playthrough."
+  }
+}

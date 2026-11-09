@@ -1,0 +1,49 @@
+{
+  "pass": true,
+  "testSHA256": "71d4101f7291a9aacd7b83de6509911e73a412b46add0ede077fdd6819cc8043",
+  "cityCommit": "4a9aae86186d3071c0d60bbb8ac27f2c668ef3a7",
+  "cityTrackedChanges": "",
+  "worldAdapterSHA256": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0",
+  "citySourceRoot": "/private/tmp/chillnight-miquang-v2-20261109/s01",
+  "worldSource": "S01 createMiquangWorldQueries",
+  "fixture": "S01 generated city and actual collision/road/escape callbacks; CPU only; no visual/GLB/network/phone proof",
+  "vendorPoints": 21,
+  "vendorRouteMetres": 790.1557731726543,
+  "slowWindows": [
+    0,
+    20.94427190999916,
+    790.1557731726543
+  ],
+  "maxSpeed": 12,
+  "travelledMetres": 1659.8459695754082,
+  "targetDistance": 1659.3271236625742,
+  "elapsedSeconds": 173.9000000000053,
+  "durationBudgetSeconds": 556.5397261445544,
+  "endpointVisits": [
+    {
+      "end": "far",
+      "at": 79.49999999999763
+    },
+    {
+      "end": "start",
+      "at": 159.0000000000019
+    }
+  ],
+  "heightPlacement": {
+    "minVendorY": 0,
+    "maxVendorY": 10.817558060434653,
+    "placedVendorFrames": 3478,
+    "createdActors": 1,
+    "disposedActors": 1,
+    "fixture": "actual level.heightAt through S05 view; fake actor, no model/GPU"
+  },
+  "convoyWarnings": 1,
+  "convoyNearWarnings": 1,
+  "convoyCancelled": 0,
+  "convoyLifeRequests": 1,
+  "escape": {
+    "x": 365.5,
+    "z": 498,
+    "reachable": true
+  }
+}

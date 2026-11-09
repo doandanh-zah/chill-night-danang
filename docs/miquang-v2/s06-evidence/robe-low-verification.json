@@ -1,0 +1,40 @@
+{
+  "profile": "cuff-low",
+  "scope": "Isolated local Chromium WebGL art review only; no gameplay, FPS benchmark or physical device verification",
+  "errors": [],
+  "assetHashes": {
+    "/assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+    "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+    "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+  },
+  "manifestHashesMatched": true,
+  "shots": [
+    {
+      "name": "robe-cuff-capture-late-low",
+      "kind": "pursuer",
+      "state": "capture",
+      "time": 0.99,
+      "quality": "low",
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 24880,
+      "calls": 9
+    }
+  ],
+  "firstPersonSelfHidden": null
+}

@@ -1,0 +1,13 @@
+{
+  "released": true,
+  "at": "2026-11-09T19:04:49.221639+00:00",
+  "source": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "status": "stopped",
+  "browserClosed": true,
+  "localServersClosed": true,
+  "fullPlaythrough": false,
+  "result": "One granted8df round stopped202.55s by three-unavailable-paths,2lives. Canonical water purchases/counteroffer sale190.3534s and wood56.4878s confirmed. Sale milestone false-negative and grid endpoint defect isolated in CPU; no bun/cooking/altar/win. No rerun.",
+  "evidence": "s02-evidence/full-round-8dfeb04/summary.json",
+  "next": "GPU released; evidence diagnosis/report only",
+  "runnerProcessStopped": true
+}

@@ -1,0 +1,33 @@
+{
+  "implementationCommit": "1be9bbca9d94b584c36edf381a82fc963c426bfe",
+  "priorReviewedHead": "a998a6844a4988be1339e98cd4629725530b35e1",
+  "branch": "codex/miquang-v2-s03",
+  "checks": {
+    "networkTests": 41,
+    "runtimeCi": "committed-source and Vercel SUCCESS at 1be9bbc",
+    "approvedFuelSites": 4,
+    "eightPlayerSeededSnapshotBytes": 9367
+  },
+  "reviewedS02": "af5c1a8e272a7354923a7266112e5098f272b8e1",
+  "retestedS02": [
+    "596dcc9ecd2046a9a3effe8835f882e422b0a008",
+    "ac127a0121015343fdd8607c1d44b9cb0f50de44"
+  ],
+  "files": {
+    "server/s03-fuel.test.mjs": "cb77547151771ea1e2120f76d79cf103d17c5fd99b42029fd11725ccea326627",
+    "server/s03-miquang.test.mjs": "8e84311f511083f28d2022d8c1fa43bb66a9685513325bfeed64c8a81b2c307d",
+    "src/miquang/network/authority.js": "a8f28df80bc478dcfbec362b024deae2441e93573caa31c014f16cb96aec4457",
+    "src/miquang/network/cues.js": "5796c33dc3572ff51d18f6ff84b90eba33eefaf91c936ae4f021aaf2d54cd5e6",
+    "src/miquang/network/fuel.js": "fc856424d6a16fa532150154f230767218dec9d3438b164ca81aa1c5089d23d5",
+    "src/miquang/network/index.js": "566be6eb5bcbafd994a1188955e0852e4e89e4423e11cc958ab28b45b05c9198",
+    "src/miquang/network/payloads.js": "fc8cb7b6e062a4db4cf1e9a9091f1c9b0a7f0b30d50fc6bca3a3ac9ae126e42d",
+    "src/miquang/network/sections.js": "3c0320195389b38dcaf89fce45f16d05496f4c7bb09c65c4082e0bd7e3752c7e",
+    "src/miquang/network/snapshots.js": "3e05fe6551fd727c8cd591ffa52db4884d09c5a156038c76e922a4e9ef62c700",
+    "src/miquang/network/validation.js": "74c6129593cf08509823dce264ec84facfb448db03bee2df4337e48109fa2f20",
+    "src/net.js": "feea05c42ffacbcfa9d71a028e8345531d79de5e68129f3c078451771a7b3096"
+  },
+  "readOnlyReviewHarnessSha256": "e56cd1db7dfa691899574a70eb81ff88ddef342588b1bec13cc4e73a2a796ae1",
+  "noS02Edits": true,
+  "noProviderChanges": true,
+  "limitations": "CPU actual-method/owner API probes with fake player clock/DOM; no GPU/live-loss/browser/physical-device claim"
+}

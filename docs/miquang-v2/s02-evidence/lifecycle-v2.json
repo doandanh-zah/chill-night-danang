@@ -1,0 +1,12 @@
+{
+  "kind": "V2 main lifecycle VM, no GPU/mic",
+  "endcardRedrawOnce": true,
+  "qualityScopeFeedback": true,
+  "staleHostJoinAndStatus": true,
+  "cancelAndHostlost": true,
+  "mainDelegatesDisposal": true,
+  "reconnectStartGoSnapshot": true,
+  "earlyGoRetained": true,
+  "duplicateStartKeepsGame": true,
+  "staleCompileCannotReviveOrOverwrite": true
+}

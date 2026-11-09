@@ -1,0 +1,121 @@
+{
+  "verifiedDate": "2026-11-09",
+  "externalRuntimeRequests": false,
+  "assets": [
+    {
+      "id": "river",
+      "file": "assets/river.mp3",
+      "author": "Thimras",
+      "title": "Park ambiences - river",
+      "sourceURL": "https://opengameart.org/content/park-ambiences",
+      "downloadURL": "https://opengameart.org/sites/default/files/park_ambience_river.wav",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSHA256": "da0c0c9b1249a83a1611cc116d5737b0864a8db9f45f1ae8dcc079d0f7c0bbbf",
+      "licensePageSHA256": "edab0aa97ea16a361fe5caeb667a5a73eee9d69ffa81359be78f6289fcf47046",
+      "derivedSHA256": "01d784e7559f21874733b36a41145ac6a872d2fa401e3d84dfd70731c1c00858",
+      "bytes": 168641,
+      "edit": {
+        "start": 20,
+        "duration": 24,
+        "channels": 1,
+        "sampleRate": 24000,
+        "bitrate": "56k",
+        "filter": "highpass=f=75,lowpass=f=6500,loudnorm=I=-25:TP=-9:LRA=8,afade=t=in:st=0:d=0.25,afade=t=out:st=23.75:d=0.25"
+      },
+      "note": "Field recording in Adelaide; generic river texture, not a recording of the Han River."
+    },
+    {
+      "id": "wind",
+      "file": "assets/wind.mp3",
+      "author": "Thimras",
+      "title": "Park ambiences - wind",
+      "sourceURL": "https://opengameart.org/content/park-ambiences",
+      "downloadURL": "https://opengameart.org/sites/default/files/park_ambience_wind.wav",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSHA256": "5c381856745b4706e7eba55eb9271a61a530e90c05df8126adb2db89ecfa6c5a",
+      "licensePageSHA256": "edab0aa97ea16a361fe5caeb667a5a73eee9d69ffa81359be78f6289fcf47046",
+      "derivedSHA256": "7b055275cab665f8ba3a4df04176c2e58d812ee58e494affac23feb5d53224df",
+      "bytes": 196697,
+      "edit": {
+        "start": 12,
+        "duration": 28,
+        "channels": 1,
+        "sampleRate": 24000,
+        "bitrate": "56k",
+        "filter": "highpass=f=75,lowpass=f=6500,loudnorm=I=-27:TP=-9:LRA=8,afade=t=in:st=0:d=0.25,afade=t=out:st=27.75:d=0.25"
+      },
+      "note": "Field recording in Adelaide; generic outdoor wind, not Vietnamese location evidence."
+    },
+    {
+      "id": "fire",
+      "file": "assets/fire.mp3",
+      "author": "Joseph Sardin",
+      "title": "Big Branching Fire #1",
+      "sourceURL": "https://bigsoundbank.com/big-branching-fire-1-s0987.html",
+      "downloadURL": "https://bigsoundbank.com/UPLOAD/mp3/0987.mp3",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSHA256": "a3986554ba6c6532a67680e30f0dc08b568bee770bc9a5c7119bd97dd127fdaf",
+      "licensePageSHA256": "6d94f65ffb2042868b3c4f48902a0bc7926131bc1530089f32623ade8873794a",
+      "derivedSHA256": "8e24400f72ec4bee9559c64f8d6cde69a653e7a22c8150a69e9f6a55f8a21045",
+      "bytes": 126590,
+      "edit": {
+        "start": 4,
+        "duration": 18,
+        "channels": 1,
+        "sampleRate": 24000,
+        "bitrate": "56k",
+        "filter": "highpass=f=75,lowpass=f=6500,loudnorm=I=-27:TP=-9:LRA=8,afade=t=in:st=0:d=0.25,afade=t=out:st=17.75:d=0.25"
+      },
+      "note": "Real wood fire texture; not a literal recording of a charcoal stove."
+    },
+    {
+      "id": "motorbike",
+      "file": "assets/motorbike.mp3",
+      "author": "Joseph Sardin",
+      "title": "Scooter Passage",
+      "sourceURL": "https://bigsoundbank.com/scooter-qui-passe-s0533.html",
+      "downloadURL": "https://bigsoundbank.com/UPLOAD/mp3/0533.mp3",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSHA256": "172db6e5c67ae1628ef3824ce5fe82f403b16be1d04d1ff9c9ae0d8a183b2071",
+      "licensePageSHA256": "b24a383ce92eb1fc1da829b1f2c15dcfbc140e161541cf115fb1210f6219a506",
+      "derivedSHA256": "446c34995b2be0dbd71919c6b034268123070e4cefa2c8142425a242329040f5",
+      "bytes": 37382,
+      "edit": {
+        "start": 0,
+        "duration": 6,
+        "channels": 1,
+        "sampleRate": 24000,
+        "bitrate": "56k",
+        "filter": "highpass=f=75,lowpass=f=6500,loudnorm=I=-21:TP=-6:LRA=8,afade=t=in:st=0:d=0.25,afade=t=out:st=5.75:d=0.25"
+      },
+      "note": "Outdoor scooter pass-by recording, not a complete three-to-five-bike convoy recording."
+    },
+    {
+      "id": "simmer",
+      "file": "assets/simmer.mp3",
+      "author": "squashy555",
+      "title": "kettle boiling.wav",
+      "sourceURL": "https://freesound.org/people/squashy555/sounds/239005/",
+      "downloadURL": "https://cdn.freesound.org/previews/239/239005_1149179-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSHA256": "55a2988ed09ebb02df04223d572c029f279a197a6438ccefda4cdb3dcfa9d144",
+      "licensePageSHA256": "4f445017bb178fdbe479dc98cd066e83cfcfd1fbfb258999d07e28250f371fc3",
+      "derivedSHA256": "b347dcf709b94d3045cc6f4de8b6b0c8fc1f8cf56fb7fbb90cc2f5f8787b62a7",
+      "bytes": 112629,
+      "edit": {
+        "start": 12,
+        "duration": 16,
+        "channels": 1,
+        "sampleRate": 24000,
+        "bitrate": "56k",
+        "filter": "highpass=f=75,lowpass=f=6500,loudnorm=I=-25:TP=-9:LRA=8,afade=t=in:st=0:d=0.25,afade=t=out:st=15.75:d=0.25"
+      },
+      "note": "Electric kettle middle section used as pot simmer texture; no charcoal/kitchen authenticity claim."
+    }
+  ]
+}
