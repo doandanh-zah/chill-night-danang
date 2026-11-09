@@ -14,7 +14,7 @@ let roomCode='';
 const clean=value=>{let s=String(value).replaceAll(cfg.accessUrl,origin+'/[protected]');s=s.replace(/([?&](?:_vercel_share|token|credential|key)=)[^\s"'&#)]+/gi,'$1[redacted]');if(roomCode)s=s.replaceAll(roomCode,'[room]');return s;};
 const report={kind:'two-context-public-production-DOM',sha:cfg.expectedSha,deploymentId:cfg.deploymentId,origin,backend:'https://chillnight-network-test-20261109.onrender.com',fakeMicrophones:true,devHandle:false,networkOverrides:false,browserMode:'Chromium new headless (full browser)',checks:{},visibility:[],pageErrors:[],consoleErrorCount:0,backendRequests:[]};
 const browser=await chromium.launch({headless:true,channel:'chromium',args:['--enable-gpu','--ignore-gpu-blocklist','--use-angle=metal','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
-let deadline=setTimeout(()=>browser.close(),300000),host,guest;
+let deadline=setTimeout(()=>browser.close(),Math.min(300000,Math.max(1000,cfg.deadlineMs||300000))),host,guest;
 async function tab(name){
  const touch=name==='ReleaseGuest';const c=await browser.newContext({viewport:touch?{width:844,height:390}:{width:960,height:600},hasTouch:touch,isMobile:touch,permissions:['microphone']});const p=await c.newPage();
  p.on('pageerror',e=>report.pageErrors.push(clean(e.message)));p.on('console',m=>{if(m.type()==='error')report.consoleErrorCount++;});
@@ -69,6 +69,12 @@ try{
  await host.click('#btn-mic');await guest.click('#btn-mic');await Promise.all([host,guest].map(liveVoice));
  report.voiceBefore=await Promise.all([host,guest].map(sample));
  for(const s of report.voiceBefore){assert(s.audioElements.some(a=>!a.paused&&!a.muted&&a.volume>0),'Remote voice playback must be running');assert(s.rows.some(r=>r.kind==='audio'&&r.state==='connected'&&r.received>0&&r.sent>0));}
+ if(cfg.voiceSampleMs){
+  await host.waitForTimeout(Math.min(10000,Math.max(0,cfg.voiceSampleMs)));const after=await Promise.all([host,guest].map(sample));
+  const total=s=>s.rows.filter(r=>r.kind==='audio').reduce((n,r)=>({sent:n.sent+r.sent,received:n.received+r.received}),{sent:0,received:0});
+  report.voiceProgress=after.map((s,i)=>{const a=total(s),b=total(report.voiceBefore[i]);return{sentDelta:a.sent-b.sent,receivedDelta:a.received-b.received};});
+  assert(report.voiceProgress.every(d=>d.sentDelta>0&&d.receivedDelta>0));report.voiceProgressSampleMs=cfg.voiceSampleMs;
+ }
  report.checks.twoWayFakeMicRtpAndPlayback=true;await screenshot(host,'lobby-host');await screenshot(guest,'lobby-guest');console.log('Public bidirectional fake mic RTP/playback');
  // Exercise the supported native foreground events without changing mute preference.
  const label=await host.locator('#btn-mic').textContent();await host.evaluate(()=>dispatchEvent(new Event('chillnight:background')));await host.waitForFunction(()=>__qaNativeRTC.streams.every(s=>s.getAudioTracks().every(t=>!t.enabled)));

@@ -26,6 +26,11 @@ docs/web-demo/s02-evidence/pr-hud-provenance.json
 docs/web-demo/s02-evidence/pr-input-reset.json
 docs/web-demo/s02-evidence/pr-logic.json
 docs/web-demo/s02-evidence/pr-main-lifecycle.json
+docs/web-demo/s02-evidence/pr-production-3610042-deployment.json
+docs/web-demo/s02-evidence/pr-production-3610042-lobby.png
+docs/web-demo/s02-evidence/pr-production-3610042-look.png
+docs/web-demo/s02-evidence/pr-production-3610042-touch-pause.png
+docs/web-demo/s02-evidence/pr-production-3610042.json
 docs/web-demo/s02-evidence/pr-public-e5938e0-deployment.json
 docs/web-demo/s02-evidence/pr-public-e5938e0-lobby.png
 docs/web-demo/s02-evidence/pr-public-e5938e0-look.png

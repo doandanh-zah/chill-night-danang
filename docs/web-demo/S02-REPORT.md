@@ -2,6 +2,16 @@
 
 2026-11-09. Current worktree: `/private/tmp/chillnight-pr-20261109-162955/s02`; branch `codex/web-demo-s02-review`; base `codex/unity-port` at `3aa8be7274339bcdc73161251b81d9a9ed1dc9d7` (remote readback verified). The owner's newer instruction authorizes commit/push/PR and supersedes the historical no-publish direction below. No merge, production deploy, paid service or source-checkout edit.
 
+## Final production actual-delivery smoke — main3610042
+
+**Production PASS on https://chillnight.thezah.space.** Exact source `36100423d4b3a17069504c90ff5d4cc43595f05b`, deployment `dpl_EV1nXfsYmNuuqQvc98vR8G35dnkg`. Official Vercel metadata lookups by both deployment ID and public domain agree READY/same SHA. No auth/share URL used on production. The same reusable DOM harness completed within its120,000ms deadline; no runtime/release source changed.
+
+All10 checks pass with zero page/console errors: public Host/Join roster2, bidirectional fake-mic RTP and playing remote audio, native foreground/mute capture gating, both production games boot, actual W movement and pointer-locked look, native-unlock desktop pause/DOM Resume, actual guest touch Menu/Resume/Quit, guest capture shutdown + host departure feed, host Quit/title/capture shutdown. A10-second voice sample additionally has positive sent/received deltas on both clients. Full native stats, delivered asset paths and sampled transport counter-sum530,960 bytes are in `pr-production-3610042.json`; this counter-sum is not an asset/billing total.
+
+Boundaries are unchanged from the accepted preview smoke: one Mac/two contexts, fake microphones, selected host↔host UDP with policy all; not WAN/forced-relay, human listening, eight physical players, thermal/FPS or a full quest/endcard/replay run. Desktop pause uses real browser exitPointerLock because synthetic CDP Escape does not unlock; guest uses actual touch controls. No product pointer-lock mock, dev Game handle, network/ICE override or mock service. All rooms leave through product cleanup; browser/capture resources are closed.
+
+Sanitized committed proof: `pr-production-3610042{,-deployment}.json` and three masked lobby/look/touch-pause PNGs. Full uncommitted captures/log: `/private/tmp/chillnight-pr-20261109-162955/s02/raw/verification/S02-production-3610042/`. No share token, SDP, ICE credential, candidate address or room code saved. Root owns the completed merge/production deployment and final user announcement.
+
 ## Public production-build DOM smoke — release candidate e5938e0
 
 **PASS, 10 checks, zero page/console errors.** Exact deployed source: `e5938e06f79d5ef96b260db372360df6a16cb9c5`, deployment `dpl_DETxZhrt4SSe22aVjtrctGqRKHkF` READY (Vercel deployment-ID metadata verified before/after). Tested actual protected release alias with official short-lived Vercel share access. No protection change, Game dev handle, routed source/ICE, empty ICE servers, mock backend or synthetic quest setup. Reusable harness: `tools/s02-public-dom.mjs`; input config arrives via stdin, access URL stays memory-only. Only passive standard browser RTC/capture/audio observers are installed. Actual served asset paths are recorded, rather than assuming local build hashes.
