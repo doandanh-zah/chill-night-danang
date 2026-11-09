@@ -1,0 +1,18 @@
+{
+  "scope": "CPU S05 view + actual simulation snapshots + S06 adapters. Fixture roads/collision only, no GPU/audio or real-map acceptance.",
+  "sourceDirectory": "/private/tmp/chillnight-miquang-v2-20261109/s05",
+  "sourceHashes": {
+    "view.js": "72ea68d5873e0a71990e8d173d3d46b9a1fd1058c23f0f09286123c6f192b2e2",
+    "simulation.js": "8381eb89569f292e345b271bb5addbc94a6b3e7f1911f3e8789a48589eb1da93",
+    "routes.js": "0610d2c57f46c0532ccb712a1a381cee9f352aa52a5df0d194c3005b3426a5f5"
+  },
+  "ticks": 30,
+  "missingKinds": [],
+  "createdKinds": [
+    "vendor_rider",
+    "tourist"
+  ],
+  "groundHeightApplied": true,
+  "headlightsExposed": true,
+  "cleanupPassed": true
+}

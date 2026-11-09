@@ -1,0 +1,86 @@
+{
+  "recordedSource": "2fb660908656b07246a8d1008ce54080c6fa91ce",
+  "boundary": "two browser contexts, actual normal wall-clock Game; local managed PeerJS DIRECT, not WAN/TURN/real mic/physical device; scripted Input and DOM UI; observed camera/LOS callouts are test-side cooperation, not voice verification",
+  "recordedNetMainHashes": {
+    "src/net.js": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6",
+    "src/main.js": "e93e9a71c424a5cf60eb1b677708434bb253c6a9db72f36f3fdb7d4e9390f963",
+    "server/network.mjs": "b06823e4807e31a7d61f830ea756ad6b8c62aa52fae9b946b652d43c22c1d65f"
+  },
+  "recordedRawHashes": {
+    "report.json": "72f2ba84c9d802a1a6fcc7c852e97bd9d260816167ea07814f28c6007e1adf20",
+    "actor-0.json": "2fde69714092b585f962501050d491d2793404a6bd1505ff3b139fcb02f7a351",
+    "actor-1.json": "800a24347a7bf6e28432dd5d9a29361757e7575bdf1e3735fe78b01159dfec70",
+    "final-1.png": "7723ef5e9ccc2439258f03b01ddc938b7f10c93501cd78cf34cbae113e04b2ac"
+  },
+  "observedGuestUi": {
+    "message": "V\u00e1n \u0111\u00e3 b\u1eaft \u0111\u1ea7u.",
+    "source": "Root inspected final-1.png; no room code or peer ID copied"
+  },
+  "guestFinalGameMissing": true,
+  "guestFinalDiagnosticsMissing": true,
+  "guestTransportFailure": null,
+  "hostCounters": {
+    "received": 6582,
+    "sent": 8742,
+    "rejected": 0,
+    "backpressure": 0,
+    "stateThrottled": 0
+  },
+  "hostTrace": [
+    {
+      "afterFirstAdmissionMs": 0,
+      "reason": "data-admitted",
+      "link": 1,
+      "admitted": true,
+      "failure": false,
+      "connection": "connected",
+      "ice": "connected",
+      "resumed": false
+    },
+    {
+      "afterFirstAdmissionMs": 544190,
+      "reason": "data-admitted",
+      "link": 3,
+      "admitted": true,
+      "failure": false,
+      "connection": "connected",
+      "ice": "connected",
+      "resumed": true
+    },
+    {
+      "afterFirstAdmissionMs": 544191,
+      "reason": "data-channel-closed",
+      "link": 1,
+      "admitted": true,
+      "failure": false,
+      "connection": "unknown",
+      "ice": "unknown",
+      "remoteBye": false,
+      "kicked": false
+    },
+    {
+      "afterFirstAdmissionMs": 544217,
+      "reason": "remote-bye",
+      "link": 3,
+      "admitted": true,
+      "failure": false,
+      "connection": "connected",
+      "ice": "connected"
+    },
+    {
+      "afterFirstAdmissionMs": 544218,
+      "reason": "data-channel-closed",
+      "link": 3,
+      "admitted": true,
+      "failure": false,
+      "connection": "unknown",
+      "ice": "unknown",
+      "remoteBye": true,
+      "kicked": false
+    }
+  ],
+  "exactGuestRejectedFrameRetained": false,
+  "browserClosed": true,
+  "viteClosed": true,
+  "localRoomClosed": true
+}

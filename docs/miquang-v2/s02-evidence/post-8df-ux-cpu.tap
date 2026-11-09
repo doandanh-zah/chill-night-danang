@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: exactly three shared lives for eight players; all reasons use one writer and terminal ordering
+ok 1 - exactly three shared lives for eight players; all reasons use one writer and terminal ordering
+  ---
+  duration_ms: 46.892375
+  type: 'test'
+  ...
+# Subtest: blocked contact IDs stay spent after recovery, anti-chain and new contacts recover
+ok 2 - blocked contact IDs stay spent after recovery, anti-chain and new contacts recover
+  ---
+  duration_ms: 20.52725
+  type: 'test'
+  ...
+# Subtest: capture/disconnect preserve wallet and items at a reachable known recovery site
+ok 3 - capture/disconnect preserve wallet and items at a reachable known recovery site
+  ---
+  duration_ms: 3.550667
+  type: 'test'
+  ...
+# Subtest: actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects
+ok 4 - actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects
+  ---
+  duration_ms: 10.782708
+  type: 'test'
+  ...
+# Subtest: typed prices reject NaN, scientific notation, negative, decimal, bound overflow
+ok 5 - typed prices reject NaN, scientific notation, negative, decimal, bound overflow
+  ---
+  duration_ms: 0.161083
+  type: 'test'
+  ...
+# Subtest: warning is required before outrageous price; duplicate overprice costs only one life
+ok 6 - warning is required before outrageous price; duplicate overprice costs only one life
+  ---
+  duration_ms: 2.253916
+  type: 'test'
+  ...
+# Subtest: ritual commit is atomic when inventory transaction fails; no emitted win/consumption
+ok 7 - ritual commit is atomic when inventory transaction fails; no emitted win/consumption
+  ---
+  duration_ms: 0.747625
+  type: 'test'
+  ...
+# Subtest: full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives
+ok 8 - full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives
+  ---
+  duration_ms: 2.768625
+  type: 'test'
+  ...
+# Subtest: offscreen patrol activates exactly after 30 seconds with no task progress
+ok 9 - offscreen patrol activates exactly after 30 seconds with no task progress
+  ---
+  duration_ms: 0.515
+  type: 'test'
+  ...
+# Subtest: stale/wrong-version/forged authority fields cannot spend stock or lives
+ok 10 - stale/wrong-version/forged authority fields cannot spend stock or lives
+  ---
+  duration_ms: 1.426
+  type: 'test'
+  ...
+# Subtest: bounded full-round ledgers refuse saturation without evicting old decisions
+ok 11 - bounded full-round ledgers refuse saturation without evicting old decisions
+  ---
+  duration_ms: 2.941958
+  type: 'test'
+  ...
+# Subtest: real parallel kitchen and altar progression, sustained hold, interrupted input and one win
+ok 12 - real parallel kitchen and altar progression, sustained hold, interrupted input and one win
+  ---
+  duration_ms: 112.738834
+  type: 'test'
+  ...
+# Subtest: mobile-vendor sale validates both modules and commits no street state when cash rejected
+ok 13 - mobile-vendor sale validates both modules and commits no street state when cash rejected
+  ---
+  duration_ms: 1.126292
+  type: 'test'
+  ...
+# Subtest: shop respite expires and cannot be extended by camping or rapid re-entry
+ok 14 - shop respite expires and cannot be extended by camping or rapid re-entry
+  ---
+  duration_ms: 8.091875
+  type: 'test'
+  ...
+# Subtest: actual Game terminal path publishes once before ending and real S03 receiver ends guest
+ok 15 - actual Game terminal path publishes once before ending and real S03 receiver ends guest
+  ---
+  duration_ms: 3.023292
+  type: 'test'
+  ...
+# Subtest: actual Game update samples readonly voice once per active frame and stops when finished
+ok 16 - actual Game update samples readonly voice once per active frame and stops when finished
+  ---
+  duration_ms: 0.293541
+  type: 'test'
+  ...
+# Subtest: actual recovery projection accepts cash above item cap and pooled team cash through S02 validator
+ok 17 - actual recovery projection accepts cash above item cap and pooled team cash through S02 validator
+  ---
+  duration_ms: 3.041875
+  type: 'test'
+  ...
+# Subtest: actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage
+ok 18 - actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage
+  ---
+  duration_ms: 31.599959
+  type: 'test'
+  ...
+# Subtest: approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron
+ok 19 - approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron
+  ---
+  duration_ms: 2.565666
+  type: 'test'
+  ...
+# Subtest: derived penalty IDs fit a valid 96-character round without widening action IDs
+ok 20 - derived penalty IDs fit a valid 96-character round without widening action IDs
+  ---
+  duration_ms: 0.29025
+  type: 'test'
+  ...
+# Subtest: default navigation starts at cash, then water and live tourists, and uses carried supplies first
+ok 21 - default navigation starts at cash, then water and live tourists, and uses carried supplies first
+  ---
+  duration_ms: 0.381959
+  type: 'test'
+  ...
+# Subtest: actual Game request preserves a UI quote revision and only fills fresh non-dialog intents
+ok 22 - actual Game request preserves a UI quote revision and only fills fresh non-dialog intents
+  ---
+  duration_ms: 0.118042
+  type: 'test'
+  ...
+# Subtest: vendor signal UI covers the actual safe braking range and dispatches the real S05 action
+ok 23 - vendor signal UI covers the actual safe braking range and dispatches the real S05 action
+  ---
+  duration_ms: 0.653791
+  type: 'test'
+  ...
+# Subtest: recovered meal remains reachable behind a full water stack; selected drops retain priority
+ok 24 - recovered meal remains reachable behind a full water stack; selected drops retain priority
+  ---
+  duration_ms: 0.531208
+  type: 'test'
+  ...
+# Subtest: recorded8df empty-water/fuel HUD states guide to shops automatically; stale destinations were manual pins
+ok 25 - recorded8df empty-water/fuel HUD states guide to shops automatically; stale destinations were manual pins
+  ---
+  duration_ms: 4.32675
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1207.972084

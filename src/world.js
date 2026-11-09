@@ -123,7 +123,11 @@ export class GeoBuilder {
         const c = Array.isArray(color) ? color[k] : color;
         this.col.push(c.r, c.g, c.b);
       }
-    this.idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
+    const ab = br.map((v,k)=>v-bl[k]), ac = tr.map((v,k)=>v-bl[k]);
+    const cross = [ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+    if (cross[0]*n[0]+cross[1]*n[1]+cross[2]*n[2] < 0)
+      this.idx.push(i, i + 2, i + 1, i, i + 3, i + 2);
+    else this.idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }
   // Axis-aligned box; faces: any of 'xXzZyY' (lower = negative side). s = metres per UV unit.
   box(x0, y0, z0, x1, y1, z1, faces = 'xXzZyY', s = 1, color) {

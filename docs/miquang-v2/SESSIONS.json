@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-09",
+  "baseline": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+  "coordinationPR": "https://github.com/doandanh-zah/chill-night-danang/pull/31",
+  "streams": [
+    {
+      "stream": "S01",
+      "threadId": "01a1bf4c-fecb-7b31-b3ad-7d2af271ee20",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s01"
+    },
+    {
+      "stream": "S02",
+      "threadId": "01a1bf4d-3917-7e63-8e85-1fe737c76e9d",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s02"
+    },
+    {
+      "stream": "S03",
+      "threadId": "01a1bf4d-6d67-78f0-998c-6aef37594fdb",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s03"
+    },
+    {
+      "stream": "S04",
+      "threadId": "01a1bf4d-9f93-7fb3-ad07-39fc0bf41621",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s04"
+    },
+    {
+      "stream": "S05",
+      "threadId": "01a1bf4d-e41a-7390-a061-313f7e7adb62",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s05"
+    },
+    {
+      "stream": "S06",
+      "threadId": "01a1c0cb-ce9a-7640-8b32-2a236dc8dc88",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06"
+    },
+    {
+      "stream": "S07",
+      "threadId": "01a1c0cb-d2f4-7e00-a19e-8f0c5ada2c0f",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s07"
+    },
+    {
+      "stream": "S08",
+      "threadId": "01a1c0cb-d502-7c02-8818-be3d61981e63",
+      "hostId": "local",
+      "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s08"
+    }
+  ],
+  "claude": [
+    "C1 catalog/research",
+    "C2 finished prop art",
+    "C3 independent QA"
+  ],
+  "confirmedTeamLives": 3
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "V2 main lifecycle VM, no GPU/mic",
+  "endcardRedrawOnce": true,
+  "qualityScopeFeedback": true,
+  "staleHostJoinAndStatus": true,
+  "cancelAndHostlost": true,
+  "mainDelegatesDisposal": true,
+  "reconnectStartGoSnapshot": true,
+  "earlyGoRetained": true,
+  "duplicateStartKeepsGame": true,
+  "staleCompileCannotReviveOrOverwrite": true
+}
+{"kind":"host loss local diagnostic retention","retainedBeforeClose":true,"bounded16Events":true,"noRawIdentityOrCredentialFields":true,"staleSessionIgnored":true}
+{"kind":"reconnect direct-start stamp and application reject retention","transportStamp":true,"rejectRetainedBeforeDispose":true,"versionMismatchHasAccurateCopy":true}
+{
+  "kind": "main-plus-NetworkSession-readiness-HTTP",
+  "renderAndPeer": "spies; no GPU/mic/public service",
+  "checks": {
+    "cancelAbortsReadinessGet": true,
+    "elapsedAndLiveLanguage": true,
+    "staleStatusIgnored": true,
+    "soloSupersedesJoinWarmup": true,
+    "navigationCancelsWarmup": true,
+    "timeoutOffersRetryAndSolo": true,
+    "noRoomPostDuringCancelledOrTimedOutWarmup": true,
+    "visibilityAndNativeAudioHooksPreserveMute": true,
+    "hiddenVoiceCreationStartsInBackground": true
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    }
+  ],
+  "abortedGets": 3
+}

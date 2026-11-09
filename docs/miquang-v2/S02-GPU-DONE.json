@@ -1,0 +1,13 @@
+{
+  "released": true,
+  "at": "2026-11-09T19:34:06.489433+00:00",
+  "source": "2fb660908656b07246a8d1008ce54080c6fa91ce",
+  "status": "stopped",
+  "browserClosed": true,
+  "localServersClosed": true,
+  "runnerProcessStopped": true,
+  "fullPlaythrough": false,
+  "result": "One2fb grant: canonical sale191.59s, wood56.39s, stove319.06s, pot/fuel/lit469-470s. Guest Game disposed after resumed admission around541.26s; title says started. Controller stale Game guard closed round at host672.86s.2lives; full round not passed. No retry.",
+  "evidence": "s02-evidence/full-round-2fb6609/summary.json",
+  "next": "GPU released; transport diagnosis and owned hooks review only"
+}

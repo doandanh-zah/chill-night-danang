@@ -1,0 +1,56 @@
+{
+  "callbackFailureDrains": true,
+  "approvedVendor": {
+    "pass": true,
+    "defaultClipId": "maenavarro0929.Tt-banh-bao-A",
+    "sha256": "dd911fd3131451cd732f272de9529322a131d13850898e12b60ad657ed36ac5c",
+    "loadedOnlyApprovedA": true,
+    "durationSeconds": 10,
+    "lateSpeechRMS": 0.002176863910220999,
+    "originalQuietEndingSeconds": 2.1,
+    "loop": false,
+    "cooldownSeconds": 18,
+    "quietAfterFirstRMS": 0,
+    "vendorDuckRatio": 0.40000000696821475,
+    "vendorDialogDuckRatio": 0.40000000696821475,
+    "expectedVendorDuck": 0.4,
+    "moving": {
+      "leftBefore": 0.021550200762742593,
+      "rightBefore": 0.004150191930578187,
+      "leftAfter": 0.0023264704927136197,
+      "rightAfter": 0.012080391231767275
+    },
+    "stoppedViewTailRMS": 0,
+    "mutedTailRMS": 0,
+    "activeAfterDispose": 0,
+    "viewCallsAcrossTwoRounds": 2,
+    "peak": 0.09933806955814362,
+    "userHearing": "User selected standalone A; not a hardware/game-mix listening test",
+    "scope": "Actual OfflineAudioContext buffer/panner/gain/lifecycle; fake scene/actor; no WebGL/RTC/physical-device claim"
+  },
+  "pass": true,
+  "fixture": "Chromium OfflineAudioContext; GPU disabled; no WebGL, physical mic, human listening or live multiplayer",
+  "legacyBefore": {
+    "peak": 0.7218528985977173,
+    "rms": 0.08244049631293321,
+    "seconds": 16
+  },
+  "mix": {
+    "peak": 0.10394052416086197,
+    "rms": 0.006428909845328543,
+    "seconds": 36
+  },
+  "spatial": {
+    "leftRMS": 0.010717473419408464,
+    "rightRMS": 0.00907234432670509
+  },
+  "masterMuteRMS": 0,
+  "duckRatio": 0.3799999600476277,
+  "expectedDuck": 0.38,
+  "voiceDuckSampleDifference": 0,
+  "peakSources": 6,
+  "teardownRMS": 0,
+  "boundedEvents": 256,
+  "humanListening": "User approved standalone A; agent/hardware/multiplayer mix listening not performed",
+  "vendor": "User-approved maenavarro0929.Tt A,10s,default enabled after prepare/start; custom publisher project-use statement"
+}

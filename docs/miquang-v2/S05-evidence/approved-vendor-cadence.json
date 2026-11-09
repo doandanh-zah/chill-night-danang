@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "callTimes": [
+    1.0000000000000002,
+    21.000000000000163,
+    41.049999999999805
+  ],
+  "cueSeconds": 10,
+  "hostMinimumQuietSeconds": 10,
+  "stoppedCalls": 0,
+  "scope": "CPU cue cadence with fake roads/listener; native playback/view checks are separate"
+}

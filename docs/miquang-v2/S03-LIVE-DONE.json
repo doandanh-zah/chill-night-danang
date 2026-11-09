@@ -1,0 +1,12 @@
+{
+  "completedAt": "2026-11-09T16:48:59.629Z",
+  "browserClosed": true,
+  "viteClosed": true,
+  "ownedLiveFixturesReleased": true,
+  "coreNetCommit": "1a984be530be99ee9c6304c079a36246205668fb",
+  "sourceBase": "9bae3d8f677c769cbb21c8ee8a30b77d79883510",
+  "harnessPostRetry": "739e447a7218ddb5a2f6c13a3ce347b106895b58",
+  "headlessGpuDisabled": true,
+  "noGameScene": true,
+  "lastRunLeaseRevoked": true
+}

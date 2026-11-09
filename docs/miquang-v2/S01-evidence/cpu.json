@@ -1,0 +1,2809 @@
+{
+  "pass": true,
+  "mapVersion": "danang-6-miquang-city-3362b5ec7800-f6ad839a3605",
+  "mapFileSha256": "18b66482b257d518675bd4ef42070bd4a82dc63e38e54ee955129e17bdd81838",
+  "streetsFileSha256": "250129a4ff15da434021d433e3fbc5e93f68dbf386aefdc66d8454543b8975b3",
+  "pairedSource": "3362b5ec78003eeb366a95bc476c6d8afba45ac3046464d072a3263729916944",
+  "layoutSha256": "f6ad839a3605a929528cbbe8f21d5224e9aad9517f94d2921838f7606360e813",
+  "buildings": 10786,
+  "removedVertices": 13510,
+  "maxAreaChange": 0.11999999999534339,
+  "partySamples": 40,
+  "setupSamples": 243,
+  "riderSamples": 11473,
+  "vendorMetres": 790.1557731726543,
+  "vendorBounds": {
+    "x0": 478,
+    "x1": 1250,
+    "z0": 574,
+    "z1": 610
+  },
+  "bridgeSamples": 2936,
+  "maxVendorGrade": 0.0442579857890113,
+  "verifiedSidewalkEscapes": 41,
+  "routePointCounts": [
+    21,
+    119,
+    371
+  ],
+  "anchors": {
+    "shops": [
+      {
+        "id": "water-bach-dang",
+        "kind": "water",
+        "x": 447,
+        "z": 470,
+        "approach": {
+          "x": 447,
+          "z": 471.8
+        }
+      },
+      {
+        "id": "ingredients-tran-phu",
+        "kind": "ingredients",
+        "x": 380,
+        "z": 360,
+        "approach": {
+          "x": 380,
+          "z": 361.8
+        }
+      },
+      {
+        "id": "cookware-west",
+        "kind": "cookware",
+        "x": 320,
+        "z": 760,
+        "approach": {
+          "x": 321.8,
+          "z": 760
+        }
+      },
+      {
+        "id": "fuel-west",
+        "kind": "fuel",
+        "x": 162,
+        "z": 544,
+        "approach": {
+          "x": 163.8,
+          "z": 544
+        }
+      },
+      {
+        "id": "altar-supplies-west",
+        "kind": "altar",
+        "x": 400,
+        "z": 850,
+        "approach": {
+          "x": 401.8,
+          "z": 850
+        }
+      },
+      {
+        "id": "water-east",
+        "kind": "water",
+        "x": 1125,
+        "z": 418,
+        "approach": {
+          "x": 1126.8,
+          "z": 418
+        }
+      },
+      {
+        "id": "ingredients-east",
+        "kind": "ingredients",
+        "x": 1250,
+        "z": 800,
+        "approach": {
+          "x": 1251.8,
+          "z": 800
+        }
+      },
+      {
+        "id": "cookware-east",
+        "kind": "cookware",
+        "x": 1370,
+        "z": 474,
+        "approach": {
+          "x": 1371.8,
+          "z": 474
+        }
+      },
+      {
+        "id": "fuel-east",
+        "kind": "fuel",
+        "x": 1406,
+        "z": 952,
+        "approach": {
+          "x": 1404.2,
+          "z": 952
+        }
+      },
+      {
+        "id": "altar-supplies-east",
+        "kind": "altar",
+        "x": 1337,
+        "z": 236,
+        "approach": {
+          "x": 1338.8,
+          "z": 236
+        }
+      }
+    ],
+    "cashSites": [
+      {
+        "id": "cash-0-0",
+        "x": 447,
+        "z": 475
+      },
+      {
+        "id": "cash-0-1",
+        "x": 447,
+        "z": 473
+      },
+      {
+        "id": "cash-0-2",
+        "x": 447,
+        "z": 477
+      },
+      {
+        "id": "cash-1-0",
+        "x": 1129,
+        "z": 421
+      },
+      {
+        "id": "cash-1-1",
+        "x": 1130,
+        "z": 420
+      },
+      {
+        "id": "cash-1-2",
+        "x": 1131,
+        "z": 421
+      }
+    ],
+    "tourists": [
+      {
+        "id": "tourist-0",
+        "x": 470,
+        "z": 350
+      },
+      {
+        "id": "tourist-1",
+        "x": 470,
+        "z": 500
+      },
+      {
+        "id": "tourist-2",
+        "x": 480,
+        "z": 700
+      },
+      {
+        "id": "tourist-3",
+        "x": 1107,
+        "z": 400
+      },
+      {
+        "id": "tourist-4",
+        "x": 1144,
+        "z": 740
+      },
+      {
+        "id": "tourist-5",
+        "x": 1250,
+        "z": 1000
+      }
+    ],
+    "kitchenSites": [
+      {
+        "id": "kitchen-0",
+        "x": 480,
+        "z": 650
+      },
+      {
+        "id": "kitchen-1",
+        "x": 1126,
+        "z": 413
+      }
+    ],
+    "altar": {
+      "x": 494,
+      "z": 628,
+      "heading": 1.6803106486864603,
+      "approach": {
+        "x": 491,
+        "z": 631
+      }
+    },
+    "vendorRoute": [
+      {
+        "id": "vendor-0",
+        "x": 478,
+        "z": 610
+      },
+      {
+        "id": "vendor-3",
+        "x": 482,
+        "z": 602
+      },
+      {
+        "id": "vendor-6",
+        "x": 482,
+        "z": 590
+      },
+      {
+        "id": "vendor-16",
+        "x": 522,
+        "z": 590
+      },
+      {
+        "id": "vendor-20",
+        "x": 534,
+        "z": 586
+      },
+      {
+        "id": "vendor-31",
+        "x": 578,
+        "z": 586
+      },
+      {
+        "id": "vendor-42",
+        "x": 622,
+        "z": 586
+      },
+      {
+        "id": "vendor-53",
+        "x": 666,
+        "z": 586
+      },
+      {
+        "id": "vendor-65",
+        "x": 710,
+        "z": 582
+      },
+      {
+        "id": "vendor-76",
+        "x": 754,
+        "z": 582
+      },
+      {
+        "id": "vendor-88",
+        "x": 798,
+        "z": 578
+      },
+      {
+        "id": "vendor-99",
+        "x": 842,
+        "z": 578
+      },
+      {
+        "id": "vendor-111",
+        "x": 890,
+        "z": 578
+      },
+      {
+        "id": "vendor-122",
+        "x": 930,
+        "z": 574
+      },
+      {
+        "id": "vendor-133",
+        "x": 974,
+        "z": 574
+      },
+      {
+        "id": "vendor-144",
+        "x": 1018,
+        "z": 574
+      },
+      {
+        "id": "vendor-156",
+        "x": 1066,
+        "z": 574
+      },
+      {
+        "id": "vendor-167",
+        "x": 1110,
+        "z": 574
+      },
+      {
+        "id": "vendor-179",
+        "x": 1158,
+        "z": 574
+      },
+      {
+        "id": "vendor-190",
+        "x": 1202,
+        "z": 574
+      },
+      {
+        "id": "vendor-202",
+        "x": 1250,
+        "z": 574
+      }
+    ],
+    "convoyRoutes": [
+      [
+        {
+          "id": "convoy-west-0",
+          "x": 378,
+          "z": 278
+        },
+        {
+          "id": "convoy-west-1",
+          "x": 378,
+          "z": 282
+        },
+        {
+          "id": "convoy-west-2",
+          "x": 378,
+          "z": 286
+        },
+        {
+          "id": "convoy-west-3",
+          "x": 378,
+          "z": 290
+        },
+        {
+          "id": "convoy-west-4",
+          "x": 378,
+          "z": 294
+        },
+        {
+          "id": "convoy-west-5",
+          "x": 378,
+          "z": 298
+        },
+        {
+          "id": "convoy-west-6",
+          "x": 378,
+          "z": 302
+        },
+        {
+          "id": "convoy-west-7",
+          "x": 378,
+          "z": 306
+        },
+        {
+          "id": "convoy-west-8",
+          "x": 378,
+          "z": 310
+        },
+        {
+          "id": "convoy-west-9",
+          "x": 378,
+          "z": 314
+        },
+        {
+          "id": "convoy-west-10",
+          "x": 378,
+          "z": 318
+        },
+        {
+          "id": "convoy-west-11",
+          "x": 378,
+          "z": 322
+        },
+        {
+          "id": "convoy-west-12",
+          "x": 378,
+          "z": 326
+        },
+        {
+          "id": "convoy-west-13",
+          "x": 378,
+          "z": 330
+        },
+        {
+          "id": "convoy-west-14",
+          "x": 378,
+          "z": 334
+        },
+        {
+          "id": "convoy-west-15",
+          "x": 378,
+          "z": 338
+        },
+        {
+          "id": "convoy-west-16",
+          "x": 378,
+          "z": 342
+        },
+        {
+          "id": "convoy-west-17",
+          "x": 378,
+          "z": 346
+        },
+        {
+          "id": "convoy-west-18",
+          "x": 378,
+          "z": 350
+        },
+        {
+          "id": "convoy-west-19",
+          "x": 378,
+          "z": 354
+        },
+        {
+          "id": "convoy-west-20",
+          "x": 374,
+          "z": 354
+        },
+        {
+          "id": "convoy-west-21",
+          "x": 374,
+          "z": 358
+        },
+        {
+          "id": "convoy-west-22",
+          "x": 374,
+          "z": 362
+        },
+        {
+          "id": "convoy-west-23",
+          "x": 374,
+          "z": 366
+        },
+        {
+          "id": "convoy-west-24",
+          "x": 374,
+          "z": 370
+        },
+        {
+          "id": "convoy-west-25",
+          "x": 374,
+          "z": 374
+        },
+        {
+          "id": "convoy-west-26",
+          "x": 374,
+          "z": 378
+        },
+        {
+          "id": "convoy-west-27",
+          "x": 374,
+          "z": 382
+        },
+        {
+          "id": "convoy-west-28",
+          "x": 374,
+          "z": 386
+        },
+        {
+          "id": "convoy-west-29",
+          "x": 374,
+          "z": 390
+        },
+        {
+          "id": "convoy-west-30",
+          "x": 374,
+          "z": 394
+        },
+        {
+          "id": "convoy-west-31",
+          "x": 374,
+          "z": 398
+        },
+        {
+          "id": "convoy-west-32",
+          "x": 374,
+          "z": 402
+        },
+        {
+          "id": "convoy-west-33",
+          "x": 370,
+          "z": 402
+        },
+        {
+          "id": "convoy-west-34",
+          "x": 370,
+          "z": 406
+        },
+        {
+          "id": "convoy-west-35",
+          "x": 370,
+          "z": 410
+        },
+        {
+          "id": "convoy-west-36",
+          "x": 370,
+          "z": 414
+        },
+        {
+          "id": "convoy-west-37",
+          "x": 370,
+          "z": 418
+        },
+        {
+          "id": "convoy-west-38",
+          "x": 370,
+          "z": 422
+        },
+        {
+          "id": "convoy-west-39",
+          "x": 370,
+          "z": 426
+        },
+        {
+          "id": "convoy-west-40",
+          "x": 370,
+          "z": 430
+        },
+        {
+          "id": "convoy-west-41",
+          "x": 370,
+          "z": 434
+        },
+        {
+          "id": "convoy-west-42",
+          "x": 370,
+          "z": 438
+        },
+        {
+          "id": "convoy-west-43",
+          "x": 370,
+          "z": 442
+        },
+        {
+          "id": "convoy-west-44",
+          "x": 366,
+          "z": 442
+        },
+        {
+          "id": "convoy-west-45",
+          "x": 366,
+          "z": 446
+        },
+        {
+          "id": "convoy-west-46",
+          "x": 366,
+          "z": 450
+        },
+        {
+          "id": "convoy-west-47",
+          "x": 366,
+          "z": 454
+        },
+        {
+          "id": "convoy-west-48",
+          "x": 366,
+          "z": 458
+        },
+        {
+          "id": "convoy-west-49",
+          "x": 366,
+          "z": 462
+        },
+        {
+          "id": "convoy-west-50",
+          "x": 366,
+          "z": 466
+        },
+        {
+          "id": "convoy-west-51",
+          "x": 366,
+          "z": 470
+        },
+        {
+          "id": "convoy-west-52",
+          "x": 366,
+          "z": 474
+        },
+        {
+          "id": "convoy-west-53",
+          "x": 366,
+          "z": 478
+        },
+        {
+          "id": "convoy-west-54",
+          "x": 366,
+          "z": 482
+        },
+        {
+          "id": "convoy-west-55",
+          "x": 362,
+          "z": 482
+        },
+        {
+          "id": "convoy-west-56",
+          "x": 362,
+          "z": 486
+        },
+        {
+          "id": "convoy-west-57",
+          "x": 362,
+          "z": 490
+        },
+        {
+          "id": "convoy-west-58",
+          "x": 362,
+          "z": 494
+        },
+        {
+          "id": "convoy-west-59",
+          "x": 362,
+          "z": 498
+        },
+        {
+          "id": "convoy-west-60",
+          "x": 362,
+          "z": 502
+        },
+        {
+          "id": "convoy-west-61",
+          "x": 362,
+          "z": 506
+        },
+        {
+          "id": "convoy-west-62",
+          "x": 362,
+          "z": 510
+        },
+        {
+          "id": "convoy-west-63",
+          "x": 362,
+          "z": 514
+        },
+        {
+          "id": "convoy-west-64",
+          "x": 362,
+          "z": 518
+        },
+        {
+          "id": "convoy-west-65",
+          "x": 358,
+          "z": 518
+        },
+        {
+          "id": "convoy-west-66",
+          "x": 358,
+          "z": 522
+        },
+        {
+          "id": "convoy-west-67",
+          "x": 358,
+          "z": 526
+        },
+        {
+          "id": "convoy-west-68",
+          "x": 358,
+          "z": 530
+        },
+        {
+          "id": "convoy-west-69",
+          "x": 358,
+          "z": 534
+        },
+        {
+          "id": "convoy-west-70",
+          "x": 358,
+          "z": 538
+        },
+        {
+          "id": "convoy-west-71",
+          "x": 358,
+          "z": 542
+        },
+        {
+          "id": "convoy-west-72",
+          "x": 358,
+          "z": 546
+        },
+        {
+          "id": "convoy-west-73",
+          "x": 358,
+          "z": 550
+        },
+        {
+          "id": "convoy-west-74",
+          "x": 358,
+          "z": 554
+        },
+        {
+          "id": "convoy-west-75",
+          "x": 358,
+          "z": 558
+        },
+        {
+          "id": "convoy-west-76",
+          "x": 358,
+          "z": 562
+        },
+        {
+          "id": "convoy-west-77",
+          "x": 358,
+          "z": 566
+        },
+        {
+          "id": "convoy-west-78",
+          "x": 358,
+          "z": 570
+        },
+        {
+          "id": "convoy-west-79",
+          "x": 354,
+          "z": 570
+        },
+        {
+          "id": "convoy-west-80",
+          "x": 354,
+          "z": 574
+        },
+        {
+          "id": "convoy-west-81",
+          "x": 354,
+          "z": 578
+        },
+        {
+          "id": "convoy-west-82",
+          "x": 354,
+          "z": 582
+        },
+        {
+          "id": "convoy-west-83",
+          "x": 354,
+          "z": 586
+        },
+        {
+          "id": "convoy-west-84",
+          "x": 354,
+          "z": 590
+        },
+        {
+          "id": "convoy-west-85",
+          "x": 354,
+          "z": 594
+        },
+        {
+          "id": "convoy-west-86",
+          "x": 354,
+          "z": 598
+        },
+        {
+          "id": "convoy-west-87",
+          "x": 354,
+          "z": 602
+        },
+        {
+          "id": "convoy-west-88",
+          "x": 354,
+          "z": 606
+        },
+        {
+          "id": "convoy-west-89",
+          "x": 354,
+          "z": 610
+        },
+        {
+          "id": "convoy-west-90",
+          "x": 354,
+          "z": 614
+        },
+        {
+          "id": "convoy-west-91",
+          "x": 354,
+          "z": 618
+        },
+        {
+          "id": "convoy-west-92",
+          "x": 354,
+          "z": 622
+        },
+        {
+          "id": "convoy-west-93",
+          "x": 350,
+          "z": 622
+        },
+        {
+          "id": "convoy-west-94",
+          "x": 350,
+          "z": 626
+        },
+        {
+          "id": "convoy-west-95",
+          "x": 350,
+          "z": 630
+        },
+        {
+          "id": "convoy-west-96",
+          "x": 350,
+          "z": 634
+        },
+        {
+          "id": "convoy-west-97",
+          "x": 346,
+          "z": 634
+        },
+        {
+          "id": "convoy-west-98",
+          "x": 346,
+          "z": 638
+        },
+        {
+          "id": "convoy-west-99",
+          "x": 346,
+          "z": 642
+        },
+        {
+          "id": "convoy-west-100",
+          "x": 346,
+          "z": 646
+        },
+        {
+          "id": "convoy-west-101",
+          "x": 346,
+          "z": 650
+        },
+        {
+          "id": "convoy-west-102",
+          "x": 346,
+          "z": 654
+        },
+        {
+          "id": "convoy-west-103",
+          "x": 346,
+          "z": 658
+        },
+        {
+          "id": "convoy-west-104",
+          "x": 342,
+          "z": 658
+        },
+        {
+          "id": "convoy-west-105",
+          "x": 342,
+          "z": 662
+        },
+        {
+          "id": "convoy-west-106",
+          "x": 342,
+          "z": 666
+        },
+        {
+          "id": "convoy-west-107",
+          "x": 338,
+          "z": 666
+        },
+        {
+          "id": "convoy-west-108",
+          "x": 338,
+          "z": 670
+        },
+        {
+          "id": "convoy-west-109",
+          "x": 334,
+          "z": 670
+        },
+        {
+          "id": "convoy-west-110",
+          "x": 334,
+          "z": 674
+        },
+        {
+          "id": "convoy-west-111",
+          "x": 330,
+          "z": 674
+        },
+        {
+          "id": "convoy-west-112",
+          "x": 330,
+          "z": 678
+        },
+        {
+          "id": "convoy-west-113",
+          "x": 326,
+          "z": 678
+        },
+        {
+          "id": "convoy-west-114",
+          "x": 326,
+          "z": 682
+        },
+        {
+          "id": "convoy-west-115",
+          "x": 322,
+          "z": 682
+        },
+        {
+          "id": "convoy-west-116",
+          "x": 322,
+          "z": 686
+        },
+        {
+          "id": "convoy-west-117",
+          "x": 318,
+          "z": 686
+        },
+        {
+          "id": "convoy-west-118",
+          "x": 318,
+          "z": 690
+        }
+      ],
+      [
+        {
+          "id": "convoy-east-0",
+          "x": 1118,
+          "z": 246
+        },
+        {
+          "id": "convoy-east-1",
+          "x": 1118,
+          "z": 250
+        },
+        {
+          "id": "convoy-east-2",
+          "x": 1114,
+          "z": 250
+        },
+        {
+          "id": "convoy-east-3",
+          "x": 1110,
+          "z": 250
+        },
+        {
+          "id": "convoy-east-4",
+          "x": 1110,
+          "z": 254
+        },
+        {
+          "id": "convoy-east-5",
+          "x": 1106,
+          "z": 254
+        },
+        {
+          "id": "convoy-east-6",
+          "x": 1102,
+          "z": 254
+        },
+        {
+          "id": "convoy-east-7",
+          "x": 1098,
+          "z": 254
+        },
+        {
+          "id": "convoy-east-8",
+          "x": 1098,
+          "z": 258
+        },
+        {
+          "id": "convoy-east-9",
+          "x": 1094,
+          "z": 258
+        },
+        {
+          "id": "convoy-east-10",
+          "x": 1090,
+          "z": 258
+        },
+        {
+          "id": "convoy-east-11",
+          "x": 1090,
+          "z": 262
+        },
+        {
+          "id": "convoy-east-12",
+          "x": 1090,
+          "z": 266
+        },
+        {
+          "id": "convoy-east-13",
+          "x": 1090,
+          "z": 270
+        },
+        {
+          "id": "convoy-east-14",
+          "x": 1090,
+          "z": 274
+        },
+        {
+          "id": "convoy-east-15",
+          "x": 1090,
+          "z": 278
+        },
+        {
+          "id": "convoy-east-16",
+          "x": 1090,
+          "z": 282
+        },
+        {
+          "id": "convoy-east-17",
+          "x": 1090,
+          "z": 286
+        },
+        {
+          "id": "convoy-east-18",
+          "x": 1090,
+          "z": 290
+        },
+        {
+          "id": "convoy-east-19",
+          "x": 1090,
+          "z": 294
+        },
+        {
+          "id": "convoy-east-20",
+          "x": 1090,
+          "z": 298
+        },
+        {
+          "id": "convoy-east-21",
+          "x": 1090,
+          "z": 302
+        },
+        {
+          "id": "convoy-east-22",
+          "x": 1090,
+          "z": 306
+        },
+        {
+          "id": "convoy-east-23",
+          "x": 1090,
+          "z": 310
+        },
+        {
+          "id": "convoy-east-24",
+          "x": 1090,
+          "z": 314
+        },
+        {
+          "id": "convoy-east-25",
+          "x": 1090,
+          "z": 318
+        },
+        {
+          "id": "convoy-east-26",
+          "x": 1090,
+          "z": 322
+        },
+        {
+          "id": "convoy-east-27",
+          "x": 1090,
+          "z": 326
+        },
+        {
+          "id": "convoy-east-28",
+          "x": 1090,
+          "z": 330
+        },
+        {
+          "id": "convoy-east-29",
+          "x": 1090,
+          "z": 334
+        },
+        {
+          "id": "convoy-east-30",
+          "x": 1090,
+          "z": 338
+        },
+        {
+          "id": "convoy-east-31",
+          "x": 1090,
+          "z": 342
+        },
+        {
+          "id": "convoy-east-32",
+          "x": 1090,
+          "z": 346
+        },
+        {
+          "id": "convoy-east-33",
+          "x": 1090,
+          "z": 350
+        },
+        {
+          "id": "convoy-east-34",
+          "x": 1090,
+          "z": 354
+        },
+        {
+          "id": "convoy-east-35",
+          "x": 1090,
+          "z": 358
+        },
+        {
+          "id": "convoy-east-36",
+          "x": 1090,
+          "z": 362
+        },
+        {
+          "id": "convoy-east-37",
+          "x": 1090,
+          "z": 366
+        },
+        {
+          "id": "convoy-east-38",
+          "x": 1094,
+          "z": 366
+        },
+        {
+          "id": "convoy-east-39",
+          "x": 1094,
+          "z": 370
+        },
+        {
+          "id": "convoy-east-40",
+          "x": 1094,
+          "z": 374
+        },
+        {
+          "id": "convoy-east-41",
+          "x": 1094,
+          "z": 378
+        },
+        {
+          "id": "convoy-east-42",
+          "x": 1094,
+          "z": 382
+        },
+        {
+          "id": "convoy-east-43",
+          "x": 1094,
+          "z": 386
+        },
+        {
+          "id": "convoy-east-44",
+          "x": 1094,
+          "z": 390
+        },
+        {
+          "id": "convoy-east-45",
+          "x": 1094,
+          "z": 394
+        },
+        {
+          "id": "convoy-east-46",
+          "x": 1094,
+          "z": 398
+        },
+        {
+          "id": "convoy-east-47",
+          "x": 1094,
+          "z": 402
+        },
+        {
+          "id": "convoy-east-48",
+          "x": 1098,
+          "z": 402
+        },
+        {
+          "id": "convoy-east-49",
+          "x": 1098,
+          "z": 406
+        },
+        {
+          "id": "convoy-east-50",
+          "x": 1098,
+          "z": 410
+        },
+        {
+          "id": "convoy-east-51",
+          "x": 1098,
+          "z": 414
+        },
+        {
+          "id": "convoy-east-52",
+          "x": 1098,
+          "z": 418
+        },
+        {
+          "id": "convoy-east-53",
+          "x": 1098,
+          "z": 422
+        },
+        {
+          "id": "convoy-east-54",
+          "x": 1098,
+          "z": 426
+        },
+        {
+          "id": "convoy-east-55",
+          "x": 1098,
+          "z": 430
+        },
+        {
+          "id": "convoy-east-56",
+          "x": 1098,
+          "z": 434
+        },
+        {
+          "id": "convoy-east-57",
+          "x": 1098,
+          "z": 438
+        },
+        {
+          "id": "convoy-east-58",
+          "x": 1102,
+          "z": 438
+        },
+        {
+          "id": "convoy-east-59",
+          "x": 1102,
+          "z": 442
+        },
+        {
+          "id": "convoy-east-60",
+          "x": 1102,
+          "z": 446
+        },
+        {
+          "id": "convoy-east-61",
+          "x": 1102,
+          "z": 450
+        },
+        {
+          "id": "convoy-east-62",
+          "x": 1102,
+          "z": 454
+        },
+        {
+          "id": "convoy-east-63",
+          "x": 1102,
+          "z": 458
+        },
+        {
+          "id": "convoy-east-64",
+          "x": 1102,
+          "z": 462
+        },
+        {
+          "id": "convoy-east-65",
+          "x": 1102,
+          "z": 466
+        },
+        {
+          "id": "convoy-east-66",
+          "x": 1102,
+          "z": 470
+        },
+        {
+          "id": "convoy-east-67",
+          "x": 1102,
+          "z": 474
+        },
+        {
+          "id": "convoy-east-68",
+          "x": 1102,
+          "z": 478
+        },
+        {
+          "id": "convoy-east-69",
+          "x": 1106,
+          "z": 478
+        },
+        {
+          "id": "convoy-east-70",
+          "x": 1106,
+          "z": 482
+        },
+        {
+          "id": "convoy-east-71",
+          "x": 1106,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-72",
+          "x": 1106,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-73",
+          "x": 1106,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-74",
+          "x": 1106,
+          "z": 498
+        },
+        {
+          "id": "convoy-east-75",
+          "x": 1110,
+          "z": 498
+        },
+        {
+          "id": "convoy-east-76",
+          "x": 1114,
+          "z": 498
+        },
+        {
+          "id": "convoy-east-77",
+          "x": 1118,
+          "z": 498
+        },
+        {
+          "id": "convoy-east-78",
+          "x": 1122,
+          "z": 498
+        },
+        {
+          "id": "convoy-east-79",
+          "x": 1122,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-80",
+          "x": 1126,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-81",
+          "x": 1130,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-82",
+          "x": 1134,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-83",
+          "x": 1138,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-84",
+          "x": 1142,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-85",
+          "x": 1146,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-86",
+          "x": 1150,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-87",
+          "x": 1154,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-88",
+          "x": 1158,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-89",
+          "x": 1162,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-90",
+          "x": 1166,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-91",
+          "x": 1170,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-92",
+          "x": 1174,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-93",
+          "x": 1174,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-94",
+          "x": 1178,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-95",
+          "x": 1182,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-96",
+          "x": 1186,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-97",
+          "x": 1190,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-98",
+          "x": 1194,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-99",
+          "x": 1198,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-100",
+          "x": 1202,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-101",
+          "x": 1206,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-102",
+          "x": 1210,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-103",
+          "x": 1214,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-104",
+          "x": 1218,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-105",
+          "x": 1222,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-106",
+          "x": 1226,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-107",
+          "x": 1230,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-108",
+          "x": 1234,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-109",
+          "x": 1234,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-110",
+          "x": 1238,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-111",
+          "x": 1242,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-112",
+          "x": 1246,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-113",
+          "x": 1250,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-114",
+          "x": 1254,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-115",
+          "x": 1258,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-116",
+          "x": 1262,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-117",
+          "x": 1266,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-118",
+          "x": 1270,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-119",
+          "x": 1274,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-120",
+          "x": 1278,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-121",
+          "x": 1282,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-122",
+          "x": 1286,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-123",
+          "x": 1290,
+          "z": 486
+        },
+        {
+          "id": "convoy-east-124",
+          "x": 1290,
+          "z": 490
+        },
+        {
+          "id": "convoy-east-125",
+          "x": 1290,
+          "z": 494
+        },
+        {
+          "id": "convoy-east-126",
+          "x": 1290,
+          "z": 498
+        },
+        {
+          "id": "convoy-east-127",
+          "x": 1290,
+          "z": 502
+        },
+        {
+          "id": "convoy-east-128",
+          "x": 1294,
+          "z": 502
+        },
+        {
+          "id": "convoy-east-129",
+          "x": 1294,
+          "z": 506
+        },
+        {
+          "id": "convoy-east-130",
+          "x": 1294,
+          "z": 510
+        },
+        {
+          "id": "convoy-east-131",
+          "x": 1294,
+          "z": 514
+        },
+        {
+          "id": "convoy-east-132",
+          "x": 1294,
+          "z": 518
+        },
+        {
+          "id": "convoy-east-133",
+          "x": 1294,
+          "z": 522
+        },
+        {
+          "id": "convoy-east-134",
+          "x": 1294,
+          "z": 526
+        },
+        {
+          "id": "convoy-east-135",
+          "x": 1294,
+          "z": 530
+        },
+        {
+          "id": "convoy-east-136",
+          "x": 1290,
+          "z": 530
+        },
+        {
+          "id": "convoy-east-137",
+          "x": 1290,
+          "z": 534
+        },
+        {
+          "id": "convoy-east-138",
+          "x": 1290,
+          "z": 538
+        },
+        {
+          "id": "convoy-east-139",
+          "x": 1290,
+          "z": 542
+        },
+        {
+          "id": "convoy-east-140",
+          "x": 1290,
+          "z": 546
+        },
+        {
+          "id": "convoy-east-141",
+          "x": 1294,
+          "z": 546
+        },
+        {
+          "id": "convoy-east-142",
+          "x": 1294,
+          "z": 550
+        },
+        {
+          "id": "convoy-east-143",
+          "x": 1298,
+          "z": 550
+        },
+        {
+          "id": "convoy-east-144",
+          "x": 1302,
+          "z": 550
+        },
+        {
+          "id": "convoy-east-145",
+          "x": 1302,
+          "z": 554
+        },
+        {
+          "id": "convoy-east-146",
+          "x": 1306,
+          "z": 554
+        },
+        {
+          "id": "convoy-east-147",
+          "x": 1306,
+          "z": 558
+        },
+        {
+          "id": "convoy-east-148",
+          "x": 1310,
+          "z": 558
+        },
+        {
+          "id": "convoy-east-149",
+          "x": 1310,
+          "z": 562
+        },
+        {
+          "id": "convoy-east-150",
+          "x": 1310,
+          "z": 566
+        },
+        {
+          "id": "convoy-east-151",
+          "x": 1310,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-152",
+          "x": 1306,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-153",
+          "x": 1302,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-154",
+          "x": 1298,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-155",
+          "x": 1294,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-156",
+          "x": 1290,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-157",
+          "x": 1286,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-158",
+          "x": 1282,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-159",
+          "x": 1278,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-160",
+          "x": 1274,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-161",
+          "x": 1270,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-162",
+          "x": 1266,
+          "z": 570
+        },
+        {
+          "id": "convoy-east-163",
+          "x": 1266,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-164",
+          "x": 1262,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-165",
+          "x": 1258,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-166",
+          "x": 1254,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-167",
+          "x": 1250,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-168",
+          "x": 1246,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-169",
+          "x": 1242,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-170",
+          "x": 1238,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-171",
+          "x": 1234,
+          "z": 574
+        },
+        {
+          "id": "convoy-east-172",
+          "x": 1234,
+          "z": 578
+        },
+        {
+          "id": "convoy-east-173",
+          "x": 1234,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-174",
+          "x": 1234,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-175",
+          "x": 1238,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-176",
+          "x": 1242,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-177",
+          "x": 1246,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-178",
+          "x": 1250,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-179",
+          "x": 1254,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-180",
+          "x": 1258,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-181",
+          "x": 1262,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-182",
+          "x": 1262,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-183",
+          "x": 1266,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-184",
+          "x": 1270,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-185",
+          "x": 1274,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-186",
+          "x": 1278,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-187",
+          "x": 1282,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-188",
+          "x": 1286,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-189",
+          "x": 1290,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-190",
+          "x": 1294,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-191",
+          "x": 1298,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-192",
+          "x": 1302,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-193",
+          "x": 1306,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-194",
+          "x": 1310,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-195",
+          "x": 1314,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-196",
+          "x": 1318,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-197",
+          "x": 1322,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-198",
+          "x": 1326,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-199",
+          "x": 1330,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-200",
+          "x": 1334,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-201",
+          "x": 1338,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-202",
+          "x": 1342,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-203",
+          "x": 1346,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-204",
+          "x": 1350,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-205",
+          "x": 1354,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-206",
+          "x": 1358,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-207",
+          "x": 1362,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-208",
+          "x": 1366,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-209",
+          "x": 1370,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-210",
+          "x": 1374,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-211",
+          "x": 1378,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-212",
+          "x": 1382,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-213",
+          "x": 1386,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-214",
+          "x": 1390,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-215",
+          "x": 1394,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-216",
+          "x": 1398,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-217",
+          "x": 1402,
+          "z": 582
+        },
+        {
+          "id": "convoy-east-218",
+          "x": 1402,
+          "z": 586
+        },
+        {
+          "id": "convoy-east-219",
+          "x": 1402,
+          "z": 590
+        },
+        {
+          "id": "convoy-east-220",
+          "x": 1406,
+          "z": 590
+        },
+        {
+          "id": "convoy-east-221",
+          "x": 1406,
+          "z": 594
+        },
+        {
+          "id": "convoy-east-222",
+          "x": 1406,
+          "z": 598
+        },
+        {
+          "id": "convoy-east-223",
+          "x": 1406,
+          "z": 602
+        },
+        {
+          "id": "convoy-east-224",
+          "x": 1406,
+          "z": 606
+        },
+        {
+          "id": "convoy-east-225",
+          "x": 1406,
+          "z": 610
+        },
+        {
+          "id": "convoy-east-226",
+          "x": 1406,
+          "z": 614
+        },
+        {
+          "id": "convoy-east-227",
+          "x": 1406,
+          "z": 618
+        },
+        {
+          "id": "convoy-east-228",
+          "x": 1406,
+          "z": 622
+        },
+        {
+          "id": "convoy-east-229",
+          "x": 1406,
+          "z": 626
+        },
+        {
+          "id": "convoy-east-230",
+          "x": 1406,
+          "z": 630
+        },
+        {
+          "id": "convoy-east-231",
+          "x": 1406,
+          "z": 634
+        },
+        {
+          "id": "convoy-east-232",
+          "x": 1406,
+          "z": 638
+        },
+        {
+          "id": "convoy-east-233",
+          "x": 1406,
+          "z": 642
+        },
+        {
+          "id": "convoy-east-234",
+          "x": 1406,
+          "z": 646
+        },
+        {
+          "id": "convoy-east-235",
+          "x": 1406,
+          "z": 650
+        },
+        {
+          "id": "convoy-east-236",
+          "x": 1410,
+          "z": 650
+        },
+        {
+          "id": "convoy-east-237",
+          "x": 1410,
+          "z": 654
+        },
+        {
+          "id": "convoy-east-238",
+          "x": 1410,
+          "z": 658
+        },
+        {
+          "id": "convoy-east-239",
+          "x": 1410,
+          "z": 662
+        },
+        {
+          "id": "convoy-east-240",
+          "x": 1410,
+          "z": 666
+        },
+        {
+          "id": "convoy-east-241",
+          "x": 1410,
+          "z": 670
+        },
+        {
+          "id": "convoy-east-242",
+          "x": 1410,
+          "z": 674
+        },
+        {
+          "id": "convoy-east-243",
+          "x": 1410,
+          "z": 678
+        },
+        {
+          "id": "convoy-east-244",
+          "x": 1410,
+          "z": 682
+        },
+        {
+          "id": "convoy-east-245",
+          "x": 1410,
+          "z": 686
+        },
+        {
+          "id": "convoy-east-246",
+          "x": 1410,
+          "z": 690
+        },
+        {
+          "id": "convoy-east-247",
+          "x": 1410,
+          "z": 694
+        },
+        {
+          "id": "convoy-east-248",
+          "x": 1410,
+          "z": 698
+        },
+        {
+          "id": "convoy-east-249",
+          "x": 1410,
+          "z": 702
+        },
+        {
+          "id": "convoy-east-250",
+          "x": 1410,
+          "z": 706
+        },
+        {
+          "id": "convoy-east-251",
+          "x": 1410,
+          "z": 710
+        },
+        {
+          "id": "convoy-east-252",
+          "x": 1410,
+          "z": 714
+        },
+        {
+          "id": "convoy-east-253",
+          "x": 1410,
+          "z": 718
+        },
+        {
+          "id": "convoy-east-254",
+          "x": 1414,
+          "z": 718
+        },
+        {
+          "id": "convoy-east-255",
+          "x": 1414,
+          "z": 722
+        },
+        {
+          "id": "convoy-east-256",
+          "x": 1414,
+          "z": 726
+        },
+        {
+          "id": "convoy-east-257",
+          "x": 1414,
+          "z": 730
+        },
+        {
+          "id": "convoy-east-258",
+          "x": 1414,
+          "z": 734
+        },
+        {
+          "id": "convoy-east-259",
+          "x": 1414,
+          "z": 738
+        },
+        {
+          "id": "convoy-east-260",
+          "x": 1414,
+          "z": 742
+        },
+        {
+          "id": "convoy-east-261",
+          "x": 1414,
+          "z": 746
+        },
+        {
+          "id": "convoy-east-262",
+          "x": 1414,
+          "z": 750
+        },
+        {
+          "id": "convoy-east-263",
+          "x": 1414,
+          "z": 754
+        },
+        {
+          "id": "convoy-east-264",
+          "x": 1414,
+          "z": 758
+        },
+        {
+          "id": "convoy-east-265",
+          "x": 1414,
+          "z": 762
+        },
+        {
+          "id": "convoy-east-266",
+          "x": 1414,
+          "z": 766
+        },
+        {
+          "id": "convoy-east-267",
+          "x": 1414,
+          "z": 770
+        },
+        {
+          "id": "convoy-east-268",
+          "x": 1414,
+          "z": 774
+        },
+        {
+          "id": "convoy-east-269",
+          "x": 1414,
+          "z": 778
+        },
+        {
+          "id": "convoy-east-270",
+          "x": 1414,
+          "z": 782
+        },
+        {
+          "id": "convoy-east-271",
+          "x": 1414,
+          "z": 786
+        },
+        {
+          "id": "convoy-east-272",
+          "x": 1414,
+          "z": 790
+        },
+        {
+          "id": "convoy-east-273",
+          "x": 1414,
+          "z": 794
+        },
+        {
+          "id": "convoy-east-274",
+          "x": 1414,
+          "z": 798
+        },
+        {
+          "id": "convoy-east-275",
+          "x": 1414,
+          "z": 802
+        },
+        {
+          "id": "convoy-east-276",
+          "x": 1414,
+          "z": 806
+        },
+        {
+          "id": "convoy-east-277",
+          "x": 1414,
+          "z": 810
+        },
+        {
+          "id": "convoy-east-278",
+          "x": 1414,
+          "z": 814
+        },
+        {
+          "id": "convoy-east-279",
+          "x": 1414,
+          "z": 818
+        },
+        {
+          "id": "convoy-east-280",
+          "x": 1418,
+          "z": 818
+        },
+        {
+          "id": "convoy-east-281",
+          "x": 1418,
+          "z": 822
+        },
+        {
+          "id": "convoy-east-282",
+          "x": 1418,
+          "z": 826
+        },
+        {
+          "id": "convoy-east-283",
+          "x": 1418,
+          "z": 830
+        },
+        {
+          "id": "convoy-east-284",
+          "x": 1418,
+          "z": 834
+        },
+        {
+          "id": "convoy-east-285",
+          "x": 1418,
+          "z": 838
+        },
+        {
+          "id": "convoy-east-286",
+          "x": 1418,
+          "z": 842
+        },
+        {
+          "id": "convoy-east-287",
+          "x": 1418,
+          "z": 846
+        },
+        {
+          "id": "convoy-east-288",
+          "x": 1418,
+          "z": 850
+        },
+        {
+          "id": "convoy-east-289",
+          "x": 1418,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-290",
+          "x": 1414,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-291",
+          "x": 1410,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-292",
+          "x": 1406,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-293",
+          "x": 1402,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-294",
+          "x": 1398,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-295",
+          "x": 1394,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-296",
+          "x": 1390,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-297",
+          "x": 1386,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-298",
+          "x": 1382,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-299",
+          "x": 1378,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-300",
+          "x": 1374,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-301",
+          "x": 1370,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-302",
+          "x": 1366,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-303",
+          "x": 1362,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-304",
+          "x": 1358,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-305",
+          "x": 1358,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-306",
+          "x": 1354,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-307",
+          "x": 1350,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-308",
+          "x": 1346,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-309",
+          "x": 1342,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-310",
+          "x": 1338,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-311",
+          "x": 1334,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-312",
+          "x": 1330,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-313",
+          "x": 1326,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-314",
+          "x": 1322,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-315",
+          "x": 1318,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-316",
+          "x": 1314,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-317",
+          "x": 1310,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-318",
+          "x": 1306,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-319",
+          "x": 1302,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-320",
+          "x": 1298,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-321",
+          "x": 1294,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-322",
+          "x": 1290,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-323",
+          "x": 1286,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-324",
+          "x": 1282,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-325",
+          "x": 1278,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-326",
+          "x": 1278,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-327",
+          "x": 1274,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-328",
+          "x": 1270,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-329",
+          "x": 1266,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-330",
+          "x": 1262,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-331",
+          "x": 1258,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-332",
+          "x": 1254,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-333",
+          "x": 1250,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-334",
+          "x": 1246,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-335",
+          "x": 1242,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-336",
+          "x": 1238,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-337",
+          "x": 1234,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-338",
+          "x": 1230,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-339",
+          "x": 1226,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-340",
+          "x": 1222,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-341",
+          "x": 1218,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-342",
+          "x": 1214,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-343",
+          "x": 1210,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-344",
+          "x": 1206,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-345",
+          "x": 1202,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-346",
+          "x": 1198,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-347",
+          "x": 1194,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-348",
+          "x": 1190,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-349",
+          "x": 1186,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-350",
+          "x": 1182,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-351",
+          "x": 1178,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-352",
+          "x": 1174,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-353",
+          "x": 1170,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-354",
+          "x": 1166,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-355",
+          "x": 1162,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-356",
+          "x": 1158,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-357",
+          "x": 1154,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-358",
+          "x": 1150,
+          "z": 862
+        },
+        {
+          "id": "convoy-east-359",
+          "x": 1150,
+          "z": 858
+        },
+        {
+          "id": "convoy-east-360",
+          "x": 1150,
+          "z": 854
+        },
+        {
+          "id": "convoy-east-361",
+          "x": 1150,
+          "z": 850
+        },
+        {
+          "id": "convoy-east-362",
+          "x": 1150,
+          "z": 846
+        },
+        {
+          "id": "convoy-east-363",
+          "x": 1150,
+          "z": 842
+        },
+        {
+          "id": "convoy-east-364",
+          "x": 1150,
+          "z": 838
+        },
+        {
+          "id": "convoy-east-365",
+          "x": 1150,
+          "z": 834
+        },
+        {
+          "id": "convoy-east-366",
+          "x": 1150,
+          "z": 830
+        },
+        {
+          "id": "convoy-east-367",
+          "x": 1150,
+          "z": 826
+        },
+        {
+          "id": "convoy-east-368",
+          "x": 1146,
+          "z": 826
+        },
+        {
+          "id": "convoy-east-369",
+          "x": 1146,
+          "z": 822
+        },
+        {
+          "id": "convoy-east-370",
+          "x": 1146,
+          "z": 818
+        }
+      ]
+    ],
+    "safeRespawns": [
+      {
+        "id": "respawn-0",
+        "x": 471,
+        "z": 562
+      },
+      {
+        "id": "respawn-1",
+        "x": 471,
+        "z": 330
+      },
+      {
+        "id": "respawn-2",
+        "x": 278,
+        "z": 798
+      },
+      {
+        "id": "respawn-3",
+        "x": 1127,
+        "z": 429
+      },
+      {
+        "id": "respawn-4",
+        "x": 1320,
+        "z": 800
+      }
+    ]
+  },
+  "limits": "CPU collider/rider envelope verification, no moving gameplay/AI or selected-asset/device proof. Routes are open polylines; reverse/brake at endpoints, never connect last to first through buildings."
+}

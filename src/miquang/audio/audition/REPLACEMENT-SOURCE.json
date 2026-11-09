@@ -1,0 +1,49 @@
+{
+  "id": "vendor-tiengdong-replacement",
+  "file": "vendor-tiengdong-new-8s.mp3",
+  "title": "Tiếng rao ‘Bánh bao đây cô bác ơi, Bánh bao đặc biệt thơm ngon cô bác ơi…’",
+  "publisher": "TiếngĐộng.com",
+  "creditedCreator": "TiếngĐộng.com (publisher page credit; original speaker/date not specified)",
+  "sourceURL": "https://tiengdong.com/tieng-rao-banh-bao-day-co-bac-oi-banh-bao-dac-biet-thom-ngon-co-bac-oi",
+  "downloadURL": "https://tiengdong.com/wp-content/uploads/tieng-rao-banh-bao-day-co-bac-oi-banh-bao-dac-biet-thom-ngon-co-bac-oi-www_tiengdong_com.mp3",
+  "sourceBytes": 1238934,
+  "sourceDuration": 94.227687,
+  "sourceSHA256": "cb8f6f88aee9e550a7377261b701ba01673d1ab750dfd9d65ce7a10ce85d7d6e",
+  "sourcePageSHA256": "625d22f57d132978ca6d7a1cc5d00aba11fbaa139ee2b41d8e7f11a309277852",
+  "permission": {
+    "type": "publisher-free-project-use-statement",
+    "url": "https://tiengdong.com/copyright",
+    "pageSHA256": "f95a448b7f7bd438eac6dd3f38d3b571896d0d2510a179ed93b9e98314ff38bc",
+    "attribution": "TiếngĐộng.com — https://tiengdong.com/",
+    "creditRequested": true,
+    "ccLicenseClaimed": false,
+    "thirdPartyOwnershipGuaranteed": false,
+    "boundary": "Publisher offers free project use and requests source credit, while disclaiming third-party ownership guarantees. Original recording performer/date is not independently established.",
+    "grantRecord": "PUBLISHER-PERMISSION.json"
+  },
+  "edit": {
+    "sourceStart": 0,
+    "duration": 8,
+    "channels": 1,
+    "sampleRate": 24000,
+    "bitrate": "64k",
+    "filter": "loudnorm=I=-20:TP=-6:LRA=7,afade=t=in:st=0:d=0.015,afade=t=out:st=7.92:d=0.08"
+  },
+  "derivedSHA256": "d676188b2552ea2656c9e9961b09564d76a98a8109fb7c3fa6ef88cef9c51b1f",
+  "bytes": 65087,
+  "reviewDate": "2026-11-10",
+  "userApproval": "rejected",
+  "agentListening": "not performed",
+  "runtimeSpeechEnabled": false,
+  "replacesRejectedSource": "Freesound642289",
+  "lineage": "Cut from the different94s publisher download above; not derived from the rejected cached Freesound audio. Full log-RMS comparison correlation0.156 is only a duplicate-screening heuristic, not speaker identity or intelligibility proof.",
+  "claimBoundary": "Publisher-described Vietnamese bun street call; human must judge the actual words/quality. No ASR or human-heard transcript is claimed.",
+  "userDecision": {
+    "date": "2026-11-10",
+    "status": "rejected",
+    "reviewer": "user",
+    "reason": "Chưa đúng, tìm mẫu khác",
+    "scope": "Entire94s co-bac-oi source; do not propose another cut"
+  },
+  "status": "Rejected by actual user after listening to the8s audition; historical provenance only."
+}

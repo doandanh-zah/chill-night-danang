@@ -1,0 +1,7846 @@
+{
+  "trace": {
+    "sourceRef": "8dfeb0476515f70495fa73d6bd892683ee763293",
+    "role": "chef",
+    "startedAt": 1794250845391,
+    "events": [
+      {
+        "kind": "controller-installed",
+        "epoch": 1794250845391,
+        "at": 0,
+        "role": "chef"
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250845947,
+        "at": 0.13270000000298024,
+        "wallet": 0,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250845998,
+        "at": 0.18820000000298023,
+        "target": "drop_1",
+        "points": 40,
+        "expanded": 346
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250851093,
+        "at": 5.288,
+        "target": "drop_1",
+        "points": 37,
+        "expanded": 325
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250856094,
+        "at": 10.28820000000298,
+        "target": "drop_1",
+        "points": 34,
+        "expanded": 290
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250861193,
+        "at": 15.38810000000149,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250866993,
+        "at": 21.187,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250871993,
+        "at": 26.188,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250877093,
+        "at": 31.287900000005962,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250882093,
+        "at": 36.28810000000149,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250883293,
+        "at": 37.48790000000596,
+        "wallet": 0,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250883692,
+        "at": 37.888,
+        "wallet": 1000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250886093,
+        "at": 40.28790000000596,
+        "wallet": 1000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250887392,
+        "at": 41.58790000000596,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250892393,
+        "at": 46.588,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250897493,
+        "at": 51.68790000000596,
+        "target": "drop_1",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "milestone",
+        "epoch": 1794250902292,
+        "at": 56.48780000000447,
+        "key": "fuelCollected"
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250902292,
+        "at": 56.48780000000447,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250902300,
+        "at": 56.48780000000447,
+        "target": "cookware-west",
+        "points": 50,
+        "expanded": 785
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250907694,
+        "at": 61.88790000000596,
+        "target": "cookware-west",
+        "points": 47,
+        "expanded": 701
+      },
+      {
+        "kind": "teammate-callout",
+        "epoch": 1794250912326,
+        "at": 66.5211000000015,
+        "point": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        }
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250912393,
+        "at": 66.58780000000446,
+        "target": "cookware-west",
+        "points": 43,
+        "expanded": 471
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250917493,
+        "at": 71.68780000000447,
+        "target": "cookware-west",
+        "points": 40,
+        "expanded": 342
+      },
+      {
+        "kind": "teammate-callout",
+        "epoch": 1794250920901,
+        "at": 75.08770000000298,
+        "point": {
+          "x": 467.95921639926996,
+          "z": 538.0440315685361,
+          "at": 75.12110000000149,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        }
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250920993,
+        "at": 75.18780000000447,
+        "target": "cookware-west",
+        "points": 38,
+        "expanded": 276
+      },
+      {
+        "kind": "teammate-callout",
+        "epoch": 1794250923049,
+        "at": 77.2545,
+        "point": {
+          "x": 464.5994478158979,
+          "z": 538.0184032497906,
+          "at": 76.92110000000149,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        }
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250923093,
+        "at": 77.28780000000447,
+        "target": "cookware-west",
+        "points": 36,
+        "expanded": 231
+      },
+      {
+        "kind": "teammate-callout",
+        "epoch": 1794250924119,
+        "at": 78.3211000000015,
+        "point": {
+          "x": 462.46680761590784,
+          "z": 533.8503953253673,
+          "at": 78.28779999999702,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        }
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250924193,
+        "at": 78.38780000000448,
+        "target": "cookware-west",
+        "points": 36,
+        "expanded": 231
+      },
+      {
+        "kind": "teammate-callout",
+        "epoch": 1794250925186,
+        "at": 79.38770000000298,
+        "point": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250927993,
+        "at": 82.18770000000298,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250929293,
+        "at": 83.48780000000447,
+        "target": "cookware-west",
+        "points": 33,
+        "expanded": 187
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250934393,
+        "at": 88.58770000000298,
+        "target": "cookware-west",
+        "points": 29,
+        "expanded": 137
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250940293,
+        "at": 94.48690000000596,
+        "target": "cookware-west",
+        "points": 26,
+        "expanded": 100
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250945293,
+        "at": 99.48790000000596,
+        "target": "cookware-west",
+        "points": 23,
+        "expanded": 76
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250950293,
+        "at": 104.49360000000149,
+        "target": "cookware-west",
+        "points": 18,
+        "expanded": 49
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250955393,
+        "at": 109.58780000000446,
+        "target": "cookware-west",
+        "points": 13,
+        "expanded": 29
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250960693,
+        "at": 114.88780000000448,
+        "target": "cookware-west",
+        "points": 10,
+        "expanded": 20
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250965793,
+        "at": 119.98780000000447,
+        "target": "cookware-west",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250989393,
+        "at": 143.5876000000015,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250989792,
+        "at": 143.98680000000448,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250992892,
+        "at": 147.08770000000297,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794251036193,
+        "at": 190.3875,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794251037293,
+        "at": 191.4875,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "stopped",
+        "epoch": 1794251048332,
+        "at": 202.520700000003,
+        "reason": "driver-teardown"
+      }
+    ],
+    "samples": [
+      {
+        "epoch": 1794250845947,
+        "at": 0.13270000000298024,
+        "p": {
+          "x": 471.79999999999995,
+          "z": 562,
+          "yaw": 0,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "counters": {
+          "received": 2,
+          "sent": 6,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 0,
+          "cachedEdges": 0
+        }
+      },
+      {
+        "epoch": 1794250846893,
+        "at": 1.0872000000029802,
+        "p": {
+          "x": 471.58140098801863,
+          "z": 564.4782514104616,
+          "yaw": 3.0866703645513915,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 15,
+          "sent": 22,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250847892,
+        "at": 2.08810000000149,
+        "p": {
+          "x": 471.41656140151025,
+          "z": 567.4764189209417,
+          "yaw": 3.0866706336646033,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 27,
+          "sent": 40,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250848893,
+        "at": 3.088,
+        "p": {
+          "x": 471.2518946316867,
+          "z": 570.4715958680897,
+          "yaw": 3.086670633666392,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 39,
+          "sent": 56,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250849892,
+        "at": 4.088,
+        "p": {
+          "x": 471.0872113935912,
+          "z": 573.4670723629215,
+          "yaw": 3.0866706336663907,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 52,
+          "sent": 73,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250850893,
+        "at": 5.08810000000149,
+        "p": {
+          "x": 471.0532608890773,
+          "z": 574.0846090317115,
+          "yaw": -3.1965146735131964,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 64,
+          "sent": 89,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250851893,
+        "at": 6.08810000000149,
+        "p": {
+          "x": 470.8242893096338,
+          "z": 577.0539465856214,
+          "yaw": -3.1957783582511934,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 76,
+          "sent": 107,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250852893,
+        "at": 7.08810000000149,
+        "p": {
+          "x": 470.6617971611516,
+          "z": 580.049542043319,
+          "yaw": -3.195777750388016,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 90,
+          "sent": 126,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250853892,
+        "at": 8.08710000000149,
+        "p": {
+          "x": 470.4994838791358,
+          "z": 583.0421434866212,
+          "yaw": -3.1957777503839373,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 102,
+          "sent": 141,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250854892,
+        "at": 9.08710000000149,
+        "p": {
+          "x": 470.4635167401496,
+          "z": 583.7052766004089,
+          "yaw": -9.478963057563522,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 112,
+          "sent": 157,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250855892,
+        "at": 10.088,
+        "p": {
+          "x": 470.3042043981933,
+          "z": 586.6425491320709,
+          "yaw": -9.478963057563524,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 124,
+          "sent": 173,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250856892,
+        "at": 11.08810000000149,
+        "p": {
+          "x": 470.09080087716615,
+          "z": 589.6328872114445,
+          "yaw": -9.478294711086999,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 136,
+          "sent": 191,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250857891,
+        "at": 12.08810000000149,
+        "p": {
+          "x": 469.93031791861176,
+          "z": 592.6285913130775,
+          "yaw": -9.478294243729017,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 149,
+          "sent": 210,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250858893,
+        "at": 13.08810000000149,
+        "p": {
+          "x": 469.8949315169554,
+          "z": 593.2891867627405,
+          "yaw": -15.761479550905452,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 161,
+          "sent": 227,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250859893,
+        "at": 14.08820000000298,
+        "p": {
+          "x": 469.73771949734186,
+          "z": 596.2240300961893,
+          "yaw": -15.761479550905456,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 173,
+          "sent": 243,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250860893,
+        "at": 15.088,
+        "p": {
+          "x": 469.5772793871696,
+          "z": 599.2191356162032,
+          "yaw": -15.761479550905456,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 186,
+          "sent": 259,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250861892,
+        "at": 16.088,
+        "p": {
+          "x": 469.2449958454568,
+          "z": 602.1977661221032,
+          "yaw": -15.852597151674662,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 197,
+          "sent": 274,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250862893,
+        "at": 17.088,
+        "p": {
+          "x": 469.12911761231726,
+          "z": 602.9933840252709,
+          "yaw": -22.135782589667226,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 211,
+          "sent": 292,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250863892,
+        "at": 18.087,
+        "p": {
+          "x": 468.7264634355254,
+          "z": 605.7578963021862,
+          "yaw": -22.135782602934267,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 223,
+          "sent": 307,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250864893,
+        "at": 19.08790000000596,
+        "p": {
+          "x": 468.293683600327,
+          "z": 608.7292430222408,
+          "yaw": -22.135782602934267,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 235,
+          "sent": 323,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250865892,
+        "at": 20.088,
+        "p": {
+          "x": 467.8612494960601,
+          "z": 611.6982160492844,
+          "yaw": -22.135782602934267,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 246,
+          "sent": 338,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250866892,
+        "at": 21.088,
+        "p": {
+          "x": 467.70218706705424,
+          "z": 612.7902947190171,
+          "yaw": -27.63356974671641,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 258,
+          "sent": 354,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250867892,
+        "at": 22.088,
+        "p": {
+          "x": 467.3418540177705,
+          "z": 615.2642418326235,
+          "yaw": -28.418967910113853,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 273,
+          "sent": 372,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250868893,
+        "at": 23.088,
+        "p": {
+          "x": 466.90946374356236,
+          "z": 618.2329139346001,
+          "yaw": -28.418967910113853,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 284,
+          "sent": 388,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250869893,
+        "at": 24.088,
+        "p": {
+          "x": 466.47707287838193,
+          "z": 621.2015900940285,
+          "yaw": -28.41896791011385,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 296,
+          "sent": 404,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250870893,
+        "at": 25.088,
+        "p": {
+          "x": 466.2747854733228,
+          "z": 622.590439501152,
+          "yaw": -33.13135689049854,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 309,
+          "sent": 419,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250871893,
+        "at": 26.088,
+        "p": {
+          "x": 465.9581557652051,
+          "z": 624.7643315547326,
+          "yaw": -34.702153217293436,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 320,
+          "sent": 437,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250872893,
+        "at": 27.088,
+        "p": {
+          "x": 465.5257668850202,
+          "z": 627.7329940857309,
+          "yaw": -34.702153217293436,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 334,
+          "sent": 454,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250873892,
+        "at": 28.088,
+        "p": {
+          "x": 465.0933760198482,
+          "z": 630.7016702451001,
+          "yaw": -34.702153217293436,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 347,
+          "sent": 470,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250874892,
+        "at": 29.088,
+        "p": {
+          "x": 464.848343026103,
+          "z": 632.3839990484657,
+          "yaw": -38.62914403428066,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 359,
+          "sent": 487,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250875892,
+        "at": 30.08710000000149,
+        "p": {
+          "x": 464.5752910554564,
+          "z": 634.2586984022684,
+          "yaw": -40.98533852447302,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 371,
+          "sent": 502,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250876893,
+        "at": 31.088,
+        "p": {
+          "x": 464.14251768540254,
+          "z": 637.2300007344271,
+          "yaw": -40.98533852447302,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 383,
+          "sent": 518,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250877892,
+        "at": 32.088,
+        "p": {
+          "x": 463.710126820259,
+          "z": 640.1986768936022,
+          "yaw": -40.985338524473015,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 397,
+          "sent": 537,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250878893,
+        "at": 33.088,
+        "p": {
+          "x": 463.4216276634767,
+          "z": 642.1794323575209,
+          "yaw": -44.1269311780628,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 410,
+          "sent": 553,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250879893,
+        "at": 34.088,
+        "p": {
+          "x": 463.19128479808217,
+          "z": 643.7609028002564,
+          "yaw": -47.2685238316526,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 422,
+          "sent": 569,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250880893,
+        "at": 35.08790000000596,
+        "p": {
+          "x": 462.7589590779425,
+          "z": 646.7291316918436,
+          "yaw": -47.2685238316526,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 434,
+          "sent": 584,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250881893,
+        "at": 36.08730000000447,
+        "p": {
+          "x": 462.32682764741287,
+          "z": 649.6960266446716,
+          "yaw": -47.2685238316526,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 445,
+          "sent": 600,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250882893,
+        "at": 37.088,
+        "p": {
+          "x": 461.9953906125325,
+          "z": 651.9715817107822,
+          "yaw": -49.62471832184494,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 459,
+          "sent": 620,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250883893,
+        "at": 38.088,
+        "p": {
+          "x": 461.80763060850563,
+          "z": 653.2606899980633,
+          "yaw": -53.55170913883218,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 473,
+          "sent": 639,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250884893,
+        "at": 39.08790000000596,
+        "p": {
+          "x": 461.37535562212145,
+          "z": 656.2285705657097,
+          "yaw": -53.55170913883219,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 485,
+          "sent": 655,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250885893,
+        "at": 40.088,
+        "p": {
+          "x": 460.94292151830035,
+          "z": 659.1975435896935,
+          "yaw": -53.55170913883219,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 497,
+          "sent": 670,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250886893,
+        "at": 41.08790000000596,
+        "p": {
+          "x": 460.6117277647911,
+          "z": 661.4714283531559,
+          "yaw": -55.90790362902452,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 510,
+          "sent": 686,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250887892,
+        "at": 42.088,
+        "p": {
+          "x": 460.4239207824551,
+          "z": 662.7608591805232,
+          "yaw": -59.834894446011766,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 523,
+          "sent": 704,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250888893,
+        "at": 43.087,
+        "p": {
+          "x": 459.99203486122883,
+          "z": 665.7260685343392,
+          "yaw": -59.83489444601176,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 535,
+          "sent": 719,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250889893,
+        "at": 44.088,
+        "p": {
+          "x": 459.55921160562997,
+          "z": 668.697713366861,
+          "yaw": -59.834894446011766,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 546,
+          "sent": 735,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250890893,
+        "at": 45.088,
+        "p": {
+          "x": 459.1868347798992,
+          "z": 671.2543497204274,
+          "yaw": -61.40569077280665,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 557,
+          "sent": 752,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250891893,
+        "at": 46.08790000000596,
+        "p": {
+          "x": 459.0402945861959,
+          "z": 672.2604541839513,
+          "yaw": -66.11807975319135,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 570,
+          "sent": 768,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250892892,
+        "at": 47.08790000000596,
+        "p": {
+          "x": 458.60814485881036,
+          "z": 675.227474757937,
+          "yaw": -66.11807975319135,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 582,
+          "sent": 787,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250893892,
+        "at": 48.08790000000596,
+        "p": {
+          "x": 458.17575399510804,
+          "z": 678.1961509072182,
+          "yaw": -66.11807975319135,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 595,
+          "sent": 803,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250894893,
+        "at": 49.08790000000596,
+        "p": {
+          "x": 457.8031933752145,
+          "z": 680.754049140702,
+          "yaw": -67.68887607998623,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 606,
+          "sent": 820,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250895892,
+        "at": 50.08790000000596,
+        "p": {
+          "x": 457.65669113680843,
+          "z": 681.7598930136467,
+          "yaw": -72.4012650603709,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 619,
+          "sent": 834,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250896892,
+        "at": 51.08820000000298,
+        "p": {
+          "x": 457.2244119850031,
+          "z": 684.7278021799244,
+          "yaw": -72.40126506037092,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 630,
+          "sent": 851,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250897892,
+        "at": 52.08780000000447,
+        "p": {
+          "x": 456.7921940776437,
+          "z": 687.6952908587634,
+          "yaw": -72.40126506037092,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 644,
+          "sent": 867,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250898893,
+        "at": 53.08790000000596,
+        "p": {
+          "x": 456.4195445418841,
+          "z": 690.2537995640075,
+          "yaw": -73.9720613871658,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 656,
+          "sent": 883,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250899893,
+        "at": 54.087400000005964,
+        "p": {
+          "x": 456.27320580818184,
+          "z": 691.2585208588514,
+          "yaw": -78.6844503675505,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 667,
+          "sent": 900,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250900893,
+        "at": 55.08790000000596,
+        "p": {
+          "x": 455.84084111075606,
+          "z": 694.2270173577115,
+          "yaw": -78.68445036755048,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 678,
+          "sent": 917,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250901893,
+        "at": 56.08790000000596,
+        "p": {
+          "x": 455.4084502470545,
+          "z": 697.1956935069893,
+          "yaw": -78.6844503675505,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {},
+        "intent": "pickup",
+        "target": "drop_1",
+        "counters": {
+          "received": 690,
+          "sent": 933,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 639
+        }
+      },
+      {
+        "epoch": 1794250902893,
+        "at": 57.08790000000596,
+        "p": {
+          "x": 453.9932596998002,
+          "z": 698.9039160506135,
+          "yaw": -80.64992674584487,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 704,
+          "sent": 952,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250903893,
+        "at": 58.08790000000596,
+        "p": {
+          "x": 453.27179863121006,
+          "z": 699.1523202250879,
+          "yaw": -86.05620316197799,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 716,
+          "sent": 968,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250904892,
+        "at": 59.08780000000447,
+        "p": {
+          "x": 450.44666118016306,
+          "z": 700.1440367412133,
+          "yaw": -86.05620316108106,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 727,
+          "sent": 983,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250905893,
+        "at": 60.08790000000596,
+        "p": {
+          "x": 447.615716035751,
+          "z": 701.1377919798502,
+          "yaw": -86.05620316108106,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 739,
+          "sent": 999,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250906893,
+        "at": 61.08780000000447,
+        "p": {
+          "x": 444.785336991529,
+          "z": 702.1313484986247,
+          "yaw": -86.05620316108106,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 752,
+          "sent": 1014,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250907893,
+        "at": 62.08780000000447,
+        "p": {
+          "x": 444.2500705171139,
+          "z": 702.4257507107708,
+          "yaw": -92.24955050779003,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 765,
+          "sent": 1032,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250908893,
+        "at": 63.08780000000447,
+        "p": {
+          "x": 441.433333635755,
+          "z": 703.3875472236971,
+          "yaw": -92.34019859009223,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 777,
+          "sent": 1049,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250909893,
+        "at": 64.08780000000446,
+        "p": {
+          "x": 438.60186735378403,
+          "z": 704.3789087144056,
+          "yaw": -92.34019855528686,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 789,
+          "sent": 1065,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250910893,
+        "at": 65.08780000000446,
+        "p": {
+          "x": 435.7704012244915,
+          "z": 705.3702711903256,
+          "yaw": -92.34019855528662,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 801,
+          "sent": 1081,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250911893,
+        "at": 66.08770000000298,
+        "p": {
+          "x": 435.1487104476622,
+          "z": 705.5879396629952,
+          "yaw": -98.6233838624662,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 813,
+          "sent": 1097,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250912892,
+        "at": 67.08690000000595,
+        "p": {
+          "x": 432.30537415260216,
+          "z": 706.0901997426582,
+          "yaw": -98.99896314714032,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 827,
+          "sent": 1116,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250913893,
+        "at": 68.08780000000446,
+        "p": {
+          "x": 429.30424588351843,
+          "z": 706.0085471588044,
+          "yaw": -98.96281313076014,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 839,
+          "sent": 1132,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250914893,
+        "at": 69.08780000000446,
+        "p": {
+          "x": 426.3042565859646,
+          "z": 706.0011257724424,
+          "yaw": -98.96050330606603,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 851,
+          "sent": 1150,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250915891,
+        "at": 70.08780000000446,
+        "p": {
+          "x": 425.642986592007,
+          "z": 706.0008084871165,
+          "yaw": -105.24357582570177,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 862,
+          "sent": 1165,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250916893,
+        "at": 71.08780000000446,
+        "p": {
+          "x": 422.7042285620868,
+          "z": 706.0001562889935,
+          "yaw": -105.24357582461373,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 874,
+          "sent": 1181,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250917893,
+        "at": 72.08770000000298,
+        "p": {
+          "x": 419.7045289444378,
+          "z": 706.0000403922394,
+          "yaw": -105.2433775934517,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 888,
+          "sent": 1199,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 15,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250918893,
+        "at": 73.0875,
+        "p": {
+          "x": 416.7051289448461,
+          "z": 706.0000041554937,
+          "yaw": -105.24335543651803,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 900,
+          "sent": 1215,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 15,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250919892,
+        "at": 74.08780000000446,
+        "p": {
+          "x": 415.900928957057,
+          "z": 706.0000029137152,
+          "yaw": -111.52654073654938,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 912,
+          "sent": 1231,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 15,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250920893,
+        "at": 75.08770000000298,
+        "p": {
+          "x": 413.1045592972776,
+          "z": 706.0000004124564,
+          "yaw": -111.52653933608804,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 925,
+          "sent": 1246,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 15,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250921893,
+        "at": 76.087,
+        "p": {
+          "x": 410.106660547644,
+          "z": 706.0000000611388,
+          "yaw": -111.52653921861967,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 467.95921639926996,
+          "z": 538.0440315685361,
+          "at": 75.12110000000149,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 937,
+          "sent": 1263,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250922893,
+        "at": 77.08780000000446,
+        "p": {
+          "x": 407.1042605476383,
+          "z": 706.0000000156074,
+          "yaw": -111.52653921657163,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 467.95921639926996,
+          "z": 538.0440315685361,
+          "at": 75.12110000000149,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 952,
+          "sent": 1281,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250923893,
+        "at": 78.08770000000298,
+        "p": {
+          "x": 406.001307235841,
+          "z": 706.0000000037793,
+          "yaw": -117.02432634780206,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 464.5994478158979,
+          "z": 538.0184032497906,
+          "at": 76.92110000000149,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 964,
+          "sent": 1297,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 17,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250924893,
+        "at": 79.08770000000298,
+        "p": {
+          "x": 403.5049218295428,
+          "z": 706.0000000014213,
+          "yaw": -117.80972451056165,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 462.46680761590784,
+          "z": 533.8503953253673,
+          "at": 78.28779999999702,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 976,
+          "sent": 1313,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 18,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250925893,
+        "at": 80.08770000000298,
+        "p": {
+          "x": 400.5049259816407,
+          "z": 706.0000000002046,
+          "yaw": -117.80972450969904,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 988,
+          "sent": 1328,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 18,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250926893,
+        "at": 81.08780000000446,
+        "p": {
+          "x": 397.5046259816618,
+          "z": 706.0000000000307,
+          "yaw": -117.8097245096261,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1000,
+          "sent": 1346,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 18,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250927893,
+        "at": 82.08780000000446,
+        "p": {
+          "x": 396.40131580958746,
+          "z": 706.0000000000209,
+          "yaw": -123.30751165340806,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1014,
+          "sent": 1364,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 18,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250928893,
+        "at": 83.08790000000596,
+        "p": {
+          "x": 393.90401674687257,
+          "z": 706.0000000000022,
+          "yaw": -124.09290981679747,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1026,
+          "sent": 1380,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 18,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250929893,
+        "at": 84.08780000000446,
+        "p": {
+          "x": 390.9043208857413,
+          "z": 706.0000000000005,
+          "yaw": -124.09290981679749,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1039,
+          "sent": 1398,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 19,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250930893,
+        "at": 85.08780000000446,
+        "p": {
+          "x": 387.9043208857667,
+          "z": 706.0000000000003,
+          "yaw": -124.09290981679699,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1051,
+          "sent": 1414,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 19,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250931893,
+        "at": 86.08780000000446,
+        "p": {
+          "x": 386.5011100059648,
+          "z": 706.0000000000003,
+          "yaw": -128.80529879718185,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1063,
+          "sent": 1430,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 19,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250932893,
+        "at": 87.0875,
+        "p": {
+          "x": 384.30521447158446,
+          "z": 706.0000000000003,
+          "yaw": -130.37609512397654,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1077,
+          "sent": 1447,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 19,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250933893,
+        "at": 88.08780000000446,
+        "p": {
+          "x": 381.30432828460556,
+          "z": 706.0000000000003,
+          "yaw": -130.3760951239765,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1088,
+          "sent": 1464,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 19,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250934893,
+        "at": 89.08780000000446,
+        "p": {
+          "x": 378.30432828469014,
+          "z": 706.0000000000003,
+          "yaw": -130.37609512397648,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1100,
+          "sent": 1481,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 20,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250935893,
+        "at": 90.08780000000446,
+        "p": {
+          "x": 376.6017975582504,
+          "z": 706.0000000000003,
+          "yaw": -134.30308594096377,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1111,
+          "sent": 1496,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 20,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250936893,
+        "at": 91.08770000000298,
+        "p": {
+          "x": 374.7045693386947,
+          "z": 706.0000000000003,
+          "yaw": -136.65928043115636,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1124,
+          "sent": 1512,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 20,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250937893,
+        "at": 92.08790000000596,
+        "p": {
+          "x": 374.1454162394106,
+          "z": 708.7741152156972,
+          "yaw": -135.20656425883263,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1137,
+          "sent": 1530,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 20,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250938892,
+        "at": 93.08790000000596,
+        "p": {
+          "x": 371.86741539819104,
+          "z": 709.8142250620245,
+          "yaw": -136.5600796849816,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1150,
+          "sent": 1546,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 20,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250939893,
+        "at": 94.08780000000446,
+        "p": {
+          "x": 370.38386111821745,
+          "z": 710.5452676602947,
+          "yaw": -138.35941491456236,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1162,
+          "sent": 1564,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 20,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250940893,
+        "at": 95.08780000000446,
+        "p": {
+          "x": 370.2069112358184,
+          "z": 712.1368838359178,
+          "yaw": -141.4822727303676,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1174,
+          "sent": 1579,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 21,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250941893,
+        "at": 96.08760000000149,
+        "p": {
+          "x": 370.03203002434503,
+          "z": 715.1274325978147,
+          "yaw": -141.38284026884068,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1185,
+          "sent": 1595,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 21,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250942893,
+        "at": 97.08780000000446,
+        "p": {
+          "x": 369.314011709053,
+          "z": 717.5419061607435,
+          "yaw": -142.80048853157282,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1198,
+          "sent": 1612,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 21,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250943893,
+        "at": 98.08780000000446,
+        "p": {
+          "x": 367.04321322560116,
+          "z": 717.8588370598494,
+          "yaw": -145.16414450480084,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1209,
+          "sent": 1629,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 21,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250944892,
+        "at": 99.08790000000596,
+        "p": {
+          "x": 366.1141084259431,
+          "z": 718.671150350345,
+          "yaw": -148.2755631078155,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1221,
+          "sent": 1645,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 21,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250945893,
+        "at": 100.08770000000298,
+        "p": {
+          "x": 364.3696500469248,
+          "z": 721.1089338424042,
+          "yaw": -148.27544090540306,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1232,
+          "sent": 1662,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 22,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250946892,
+        "at": 101.08860000000149,
+        "p": {
+          "x": 362.6235735730666,
+          "z": 723.5517624990201,
+          "yaw": -148.27544415148887,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1244,
+          "sent": 1678,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 22,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250947893,
+        "at": 102.08770000000298,
+        "p": {
+          "x": 361.2887762301314,
+          "z": 725.4191362886515,
+          "yaw": -150.6316386417023,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1258,
+          "sent": 1695,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 22,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250948893,
+        "at": 103.08780000000446,
+        "p": {
+          "x": 360.53101740572157,
+          "z": 726.4792365163408,
+          "yaw": -154.55862945868958,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1269,
+          "sent": 1711,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 22,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250949893,
+        "at": 104.08780000000446,
+        "p": {
+          "x": 358.78676578240766,
+          "z": 728.9194344836328,
+          "yaw": -154.55862945868958,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1282,
+          "sent": 1726,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 22,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250950892,
+        "at": 105.08770000000298,
+        "p": {
+          "x": 357.0372951574992,
+          "z": 731.3560581027845,
+          "yaw": -154.5584369347134,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1293,
+          "sent": 1741,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 23,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250951893,
+        "at": 106.08770000000298,
+        "p": {
+          "x": 355.534560521399,
+          "z": 733.4592197887438,
+          "yaw": -156.12923238483336,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1305,
+          "sent": 1756,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 23,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250952893,
+        "at": 107.08770000000298,
+        "p": {
+          "x": 354.9431130180204,
+          "z": 734.286989790019,
+          "yaw": -160.8416213651469,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1319,
+          "sent": 1774,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 23,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250953892,
+        "at": 108.08780000000446,
+        "p": {
+          "x": 353.19983702254956,
+          "z": 736.7268201467808,
+          "yaw": -160.8416213651469,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1331,
+          "sent": 1792,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 23,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250954893,
+        "at": 109.08780000000446,
+        "p": {
+          "x": 351.4557647177115,
+          "z": 739.1677649913078,
+          "yaw": -160.8416213651469,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1343,
+          "sent": 1808,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 23,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250955893,
+        "at": 110.08770000000298,
+        "p": {
+          "x": 349.80352299815814,
+          "z": 741.4801868422077,
+          "yaw": -161.62701952854437,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1356,
+          "sent": 1824,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 24,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250956893,
+        "at": 111.08770000000298,
+        "p": {
+          "x": 349.35985607631534,
+          "z": 742.1011281200177,
+          "yaw": -167.12480667232649,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1368,
+          "sent": 1839,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 24,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250957897,
+        "at": 112.0921000000015,
+        "p": {
+          "x": 347.61134231814066,
+          "z": 744.5482890730129,
+          "yaw": -167.12480667232649,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1382,
+          "sent": 1857,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 24,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250958893,
+        "at": 113.08770000000298,
+        "p": {
+          "x": 345.8749439444263,
+          "z": 746.9784937420538,
+          "yaw": -167.12480667232649,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1393,
+          "sent": 1874,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 24,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250959893,
+        "at": 114.08780000000446,
+        "p": {
+          "x": 344.13069722639807,
+          "z": 749.4196826894064,
+          "yaw": -167.1248066723265,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1405,
+          "sent": 1890,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 24,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250960893,
+        "at": 115.08710000000148,
+        "p": {
+          "x": 343.77234716317867,
+          "z": 749.9212173659931,
+          "yaw": -173.4079919795061,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1416,
+          "sent": 1906,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 25,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250961892,
+        "at": 116.08770000000298,
+        "p": {
+          "x": 342.0380254615688,
+          "z": 752.3485155947144,
+          "yaw": -173.4079919795061,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1428,
+          "sent": 1922,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 25,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250962893,
+        "at": 117.08770000000298,
+        "p": {
+          "x": 340.2939532167276,
+          "z": 754.7894603552714,
+          "yaw": -173.40799197950614,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1441,
+          "sent": 1940,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 25,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250963893,
+        "at": 118.087,
+        "p": {
+          "x": 338.55110175655585,
+          "z": 757.2286965467301,
+          "yaw": -173.40799197950625,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1453,
+          "sent": 1956,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 25,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250964893,
+        "at": 119.087,
+        "p": {
+          "x": 337.97716630579146,
+          "z": 757.5041908135939,
+          "yaw": -180.488504528671,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1464,
+          "sent": 1971,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 25,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250965893,
+        "at": 120.08770000000298,
+        "p": {
+          "x": 335.07125626322795,
+          "z": 757.9525150212402,
+          "yaw": -180.48850479224222,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1476,
+          "sent": 1987,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250966892,
+        "at": 121.08770000000298,
+        "p": {
+          "x": 332.10633497952443,
+          "z": 758.4099420855135,
+          "yaw": -180.4885047922449,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1489,
+          "sent": 2002,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250967893,
+        "at": 122.08690000000595,
+        "p": {
+          "x": 329.14378526049444,
+          "z": 758.8670032655706,
+          "yaw": -180.4885047922449,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1503,
+          "sent": 2019,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250968893,
+        "at": 123.08770000000298,
+        "p": {
+          "x": 328.3504591795712,
+          "z": 758.989397348069,
+          "yaw": -186.7716900994245,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1515,
+          "sent": 2033,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250969893,
+        "at": 124.08770000000298,
+        "p": {
+          "x": 325.5865626109534,
+          "z": 759.4158103865045,
+          "yaw": -186.77169009942452,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1527,
+          "sent": 2049,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250970893,
+        "at": 125.08680000000447,
+        "p": {
+          "x": 323.6111066792559,
+          "z": 759.7205830671088,
+          "yaw": -186.7716900994246,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1539,
+          "sent": 2065,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250971893,
+        "at": 126.08770000000298,
+        "p": {
+          "x": 323.60945619486574,
+          "z": 759.7208377032887,
+          "yaw": -186.7716900994246,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1550,
+          "sent": 2083,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250972893,
+        "at": 127.08770000000298,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -193.05487540660417,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1563,
+          "sent": 2101,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250973892,
+        "at": 128.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -193.05487540660417,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1574,
+          "sent": 2117,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250974893,
+        "at": 129.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -193.05487540660417,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1587,
+          "sent": 2134,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250975893,
+        "at": 130.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -193.05487540660417,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1598,
+          "sent": 2149,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250976893,
+        "at": 131.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -198.5526625503863,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1609,
+          "sent": 2165,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250977893,
+        "at": 132.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -199.33806071378373,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1623,
+          "sent": 2184,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250978892,
+        "at": 133.08740000000597,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -199.33806071378373,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1635,
+          "sent": 2199,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250979893,
+        "at": 134.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -199.33806071378373,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1646,
+          "sent": 2215,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250980893,
+        "at": 135.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -204.83584785756585,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1658,
+          "sent": 2229,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250981893,
+        "at": 136.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -205.6212460209633,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1671,
+          "sent": 2247,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250982893,
+        "at": 137.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -205.6212460209633,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1684,
+          "sent": 2266,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250983893,
+        "at": 138.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -205.6212460209633,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1695,
+          "sent": 2282,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250984893,
+        "at": 139.08680000000447,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -210.33363500134797,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1707,
+          "sent": 2300,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250985892,
+        "at": 140.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -211.90443132814286,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1717,
+          "sent": 2314,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250986893,
+        "at": 141.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -211.90443132814286,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1729,
+          "sent": 2329,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250987892,
+        "at": 142.08680000000447,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -211.90443132814286,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1742,
+          "sent": 2348,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250988893,
+        "at": 143.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -215.8314221451301,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1754,
+          "sent": 2363,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250989893,
+        "at": 144.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -218.18761663532243,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1767,
+          "sent": 2383,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250990893,
+        "at": 145.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -218.18761663532243,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1780,
+          "sent": 2398,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250991893,
+        "at": 146.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -218.18761663532243,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1793,
+          "sent": 2414,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250992892,
+        "at": 147.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -222.11460745230966,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1808,
+          "sent": 2433,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250993893,
+        "at": 148.08690000000595,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -224.470801942502,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1819,
+          "sent": 2448,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250994893,
+        "at": 149.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -224.470801942502,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1831,
+          "sent": 2464,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250995892,
+        "at": 150.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -224.470801942502,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1843,
+          "sent": 2479,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250996893,
+        "at": 151.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -227.61239459609178,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1854,
+          "sent": 2495,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250997893,
+        "at": 152.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -230.75398724968156,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1868,
+          "sent": 2515,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250998893,
+        "at": 153.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -230.75398724968156,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1880,
+          "sent": 2532,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794250999893,
+        "at": 154.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -230.75398724968156,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1891,
+          "sent": 2546,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251000892,
+        "at": 155.08690000000595,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -233.1101817398739,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1903,
+          "sent": 2561,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251001892,
+        "at": 156.08680000000447,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -237.03717255686112,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1915,
+          "sent": 2577,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251002893,
+        "at": 157.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -237.03717255686112,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1928,
+          "sent": 2597,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251003892,
+        "at": 158.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -237.03717255686112,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1941,
+          "sent": 2612,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251004893,
+        "at": 159.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -238.607968883656,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1952,
+          "sent": 2628,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251005893,
+        "at": 160.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -243.3203578640407,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1963,
+          "sent": 2644,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251006893,
+        "at": 161.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -243.3203578640407,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1975,
+          "sent": 2659,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251007893,
+        "at": 162.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -243.3203578640407,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 1989,
+          "sent": 2676,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251008893,
+        "at": 163.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -244.89115419083558,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2001,
+          "sent": 2692,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251009893,
+        "at": 164.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -249.60354317122025,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2012,
+          "sent": 2709,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251010893,
+        "at": 165.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -249.60354317122025,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2025,
+          "sent": 2725,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251011893,
+        "at": 166.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -249.60354317122025,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2036,
+          "sent": 2741,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251012893,
+        "at": 167.0871000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -251.17433949801514,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2048,
+          "sent": 2759,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251013893,
+        "at": 168.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -255.88672847839982,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2060,
+          "sent": 2775,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251014893,
+        "at": 169.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -255.88672847839982,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2071,
+          "sent": 2791,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251015893,
+        "at": 170.08720000000298,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -255.88672847839982,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2082,
+          "sent": 2805,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251016893,
+        "at": 171.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -256.67212664179726,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2094,
+          "sent": 2821,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251017893,
+        "at": 172.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -262.1699137855796,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2107,
+          "sent": 2841,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251018893,
+        "at": 173.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -262.1699137855796,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2119,
+          "sent": 2856,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251019893,
+        "at": 174.054200000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -262.1699137855796,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2130,
+          "sent": 2873,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251020893,
+        "at": 175.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -262.1699137855796,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2142,
+          "sent": 2889,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251021892,
+        "at": 176.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -268.4530990927594,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2153,
+          "sent": 2905,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251022893,
+        "at": 177.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -268.4530990927594,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2166,
+          "sent": 2922,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251023893,
+        "at": 178.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -268.4530990927594,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2177,
+          "sent": 2938,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251024893,
+        "at": 179.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -268.4530990927594,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2190,
+          "sent": 2954,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251025893,
+        "at": 180.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -274.73628439993917,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2201,
+          "sent": 2970,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251026893,
+        "at": 181.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -274.73628439993917,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2213,
+          "sent": 2986,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251027900,
+        "at": 182.10420000000298,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -274.73628439993917,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2227,
+          "sent": 3004,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251028893,
+        "at": 183.0876000000015,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -274.73628439993917,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2238,
+          "sent": 3019,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251029893,
+        "at": 184.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -281.01946970711896,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2249,
+          "sent": 3035,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251030893,
+        "at": 185.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -281.01946970711896,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2261,
+          "sent": 3050,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251031893,
+        "at": 186.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -281.01946970711896,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2272,
+          "sent": 3066,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251032893,
+        "at": 187.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -281.01946970711896,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2286,
+          "sent": 3084,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251033893,
+        "at": 188.086700000003,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -286.5172568509013,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2298,
+          "sent": 3100,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251034893,
+        "at": 189.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -287.30265501429875,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2309,
+          "sent": 3116,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251035893,
+        "at": 190.08770000000297,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -287.30265501429875,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2321,
+          "sent": 3135,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251036801,
+        "at": 191.00420000000298,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -287.30265501429875,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 2000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2332,
+          "sent": 3149,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251037893,
+        "at": 192.08740000000597,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -292.0150439946836,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2348,
+          "sent": 3170,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251038893,
+        "at": 193.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -293.58584032147854,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2360,
+          "sent": 3186,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251039893,
+        "at": 194.08720000000298,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -293.58584032147854,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2371,
+          "sent": 3202,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251040893,
+        "at": 195.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -293.58584032147854,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2382,
+          "sent": 3218,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251041893,
+        "at": 196.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -297.5128311384659,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2394,
+          "sent": 3234,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251042893,
+        "at": 197.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -299.86902562865833,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2408,
+          "sent": 3252,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251043893,
+        "at": 198.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -299.86902562865833,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2420,
+          "sent": 3267,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251044893,
+        "at": 199.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -299.86902562865833,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2432,
+          "sent": 3283,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251045893,
+        "at": 200.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -303.01061828224823,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2443,
+          "sent": 3301,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251046893,
+        "at": 201.0875,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -306.1522109358381,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2454,
+          "sent": 3317,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      {
+        "epoch": 1794251047893,
+        "at": 202.08740000000597,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -306.1522109358381,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2468,
+          "sent": 3335,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      }
+    ],
+    "milestones": {
+      "fuelCollected": 56.48780000000447
+    },
+    "boundary": "normal wall-clock Game; scripted Input and actual DOM UI; camera/LOS-gated ghost observations; no grants/manual stepping",
+    "cpu": {
+      "maxTickMs": 9.099999994039536,
+      "over250ms": 0
+    }
+  },
+  "final": {
+    "version": "cnd-mi-quang-1",
+    "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+    "revision": 857,
+    "phase": "explore",
+    "teamLives": 2,
+    "economy": {
+      "version": "cnd-mi-quang-1",
+      "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+      "revision": 18,
+      "wallets": {
+        "noclip-lvl0-GWNMY": 11000,
+        "cnd-23dc689168623295e9f06d3a": 4000
+      },
+      "inventories": {
+        "noclip-lvl0-GWNMY": {
+          "firewood": 1
+        },
+        "cnd-23dc689168623295e9f06d3a": {}
+      },
+      "shops": {
+        "water-bach-dang": {
+          "id": "water-bach-dang",
+          "kind": "drinks",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "bottled_water": 12
+          },
+          "stock": {
+            "bottled_water": 12
+          }
+        },
+        "ingredients-tran-phu": {
+          "id": "ingredients-tran-phu",
+          "kind": "ingredients",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          },
+          "stock": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          }
+        },
+        "cookware-west": {
+          "id": "cookware-west",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          },
+          "stock": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          }
+        },
+        "fuel-west": {
+          "id": "fuel-west",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          },
+          "stock": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          }
+        },
+        "altar-supplies-west": {
+          "id": "altar-supplies-west",
+          "kind": "altar",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          },
+          "stock": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          }
+        },
+        "water-east": {
+          "id": "water-east",
+          "kind": "drinks",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "bottled_water": 12
+          },
+          "stock": {
+            "bottled_water": 12
+          }
+        },
+        "ingredients-east": {
+          "id": "ingredients-east",
+          "kind": "ingredients",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          },
+          "stock": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          }
+        },
+        "cookware-east": {
+          "id": "cookware-east",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          },
+          "stock": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          }
+        },
+        "fuel-east": {
+          "id": "fuel-east",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          },
+          "stock": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          }
+        },
+        "altar-supplies-east": {
+          "id": "altar-supplies-east",
+          "kind": "altar",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          },
+          "stock": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          }
+        },
+        "street:banh-bao": {
+          "id": "street:banh-bao",
+          "kind": "vendor",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "banh_bao": 4
+          },
+          "stock": {
+            "banh_bao": 4
+          }
+        }
+      },
+      "cashSites": {
+        "cash-0-0": {
+          "id": "cash-0-0",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-0-1": {
+          "id": "cash-0-1",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-0-2": {
+          "id": "cash-0-2",
+          "available": true,
+          "nextSpawnAt": 188487.6000000015
+        },
+        "cash-1-0": {
+          "id": "cash-1-0",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-1-1": {
+          "id": "cash-1-1",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-1-2": {
+          "id": "cash-1-2",
+          "available": true,
+          "nextSpawnAt": 0
+        }
+      },
+      "drops": {
+        "drop_1": {
+          "id": "drop_1",
+          "siteId": "fuel:firewood:west",
+          "itemId": "firewood",
+          "qty": 1
+        },
+        "drop_2": {
+          "id": "drop_2",
+          "siteId": "fuel:charcoal:west",
+          "itemId": "charcoal",
+          "qty": 2
+        },
+        "drop_3": {
+          "id": "drop_3",
+          "siteId": "fuel:firewood:east",
+          "itemId": "firewood",
+          "qty": 2
+        },
+        "drop_4": {
+          "id": "drop_4",
+          "siteId": "fuel:charcoal:east",
+          "itemId": "charcoal",
+          "qty": 2
+        },
+        "drop_5": {
+          "id": "drop_5",
+          "siteId": "cash-0-0",
+          "itemId": "bottled_water",
+          "qty": 1
+        }
+      },
+      "tourists": {
+        "tourist-0": {
+          "id": "tourist-0",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-1": {
+          "id": "tourist-1",
+          "window": 1,
+          "availableAt": 202287.5,
+          "offer": null
+        },
+        "tourist-2": {
+          "id": "tourist-2",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-3": {
+          "id": "tourist-3",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-4": {
+          "id": "tourist-4",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-5": {
+          "id": "tourist-5",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        }
+      },
+      "receipts": [
+        {
+          "kind": "cash_pickup",
+          "amount": 5000,
+          "id": "receipt_2",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:1",
+          "at": 37421.20000000298
+        },
+        {
+          "kind": "transfer_cash",
+          "amount": 1000,
+          "recipientId": "noclip-lvl0-GWNMY",
+          "id": "receipt_3",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:2",
+          "at": 37788
+        },
+        {
+          "kind": "shop_buy",
+          "shopId": "water-bach-dang",
+          "itemId": "bottled_water",
+          "qty": 1,
+          "amount": 4000,
+          "id": "receipt_4",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:3",
+          "at": 40187.90000000596
+        },
+        {
+          "kind": "cash_pickup",
+          "amount": 5000,
+          "id": "receipt_11",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:4",
+          "at": 143487.6000000015
+        },
+        {
+          "kind": "transfer_cash",
+          "amount": 1000,
+          "recipientId": "noclip-lvl0-GWNMY",
+          "id": "receipt_12",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:5",
+          "at": 143887.6000000015
+        },
+        {
+          "kind": "shop_buy",
+          "shopId": "water-bach-dang",
+          "itemId": "bottled_water",
+          "qty": 1,
+          "amount": 4000,
+          "id": "receipt_13",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:6",
+          "at": 146987.6000000015
+        },
+        {
+          "kind": "water_sale",
+          "touristId": "tourist-1",
+          "itemId": "bottled_water",
+          "qty": 1,
+          "amount": 13000,
+          "id": "receipt_17",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:8",
+          "at": 190287.5
+        },
+        {
+          "kind": "transfer_cash",
+          "amount": 9000,
+          "recipientId": "noclip-lvl0-GWNMY",
+          "id": "receipt_18",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:9",
+          "at": 191387.5
+        }
+      ],
+      "now": 202520.70000000298,
+      "fuelSites": {
+        "fuel:firewood:west": {
+          "id": "fuel:firewood:west",
+          "itemId": "firewood",
+          "x": 455,
+          "z": 700,
+          "approach": {
+            "x": 456.6,
+            "z": 700
+          }
+        },
+        "fuel:charcoal:west": {
+          "id": "fuel:charcoal:west",
+          "itemId": "charcoal",
+          "x": 395,
+          "z": 360,
+          "approach": {
+            "x": 396.6,
+            "z": 360
+          }
+        },
+        "fuel:firewood:east": {
+          "id": "fuel:firewood:east",
+          "itemId": "firewood",
+          "x": 1094,
+          "z": 425,
+          "approach": {
+            "x": 1092.4,
+            "z": 425
+          }
+        },
+        "fuel:charcoal:east": {
+          "id": "fuel:charcoal:east",
+          "itemId": "charcoal",
+          "x": 1250,
+          "z": 808,
+          "approach": {
+            "x": 1251.6,
+            "z": 808
+          }
+        }
+      },
+      "fixtureAnchors": false,
+      "items": {
+        "bottled_water": {
+          "label": "Nước đóng chai",
+          "shopKind": "drinks",
+          "price": 4000,
+          "stock": 12
+        },
+        "rice_noodles": {
+          "label": "Sợi mì Quảng",
+          "shopKind": "ingredients",
+          "price": 8000,
+          "stock": 4
+        },
+        "pork": {
+          "label": "Thịt heo",
+          "shopKind": "ingredients",
+          "price": 12000,
+          "stock": 4
+        },
+        "shrimp": {
+          "label": "Tôm",
+          "shopKind": "ingredients",
+          "price": 12000,
+          "stock": 4
+        },
+        "seasoning": {
+          "label": "Gói gia vị",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "herbs": {
+          "label": "Rau sống",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "peanuts": {
+          "label": "Đậu phộng rang",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "sesame_cracker": {
+          "label": "Bánh tráng mè",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "pot": {
+          "label": "Nồi",
+          "shopKind": "kitchen",
+          "price": 10000,
+          "stock": 2
+        },
+        "bowl_set": {
+          "label": "Bộ tô",
+          "shopKind": "kitchen",
+          "price": 6000,
+          "stock": 2
+        },
+        "firewood": {
+          "label": "Củi",
+          "shopKind": "kitchen",
+          "price": 3000,
+          "stock": 4
+        },
+        "charcoal": {
+          "label": "Than",
+          "shopKind": "kitchen",
+          "price": 4000,
+          "stock": 4
+        },
+        "stove_frame": {
+          "label": "Kiềng bếp",
+          "shopKind": "kitchen",
+          "price": 10000,
+          "stock": 2
+        },
+        "lighter": {
+          "label": "Bật lửa",
+          "shopKind": "kitchen",
+          "price": 2000,
+          "stock": 2
+        },
+        "altar_table": {
+          "label": "Bàn thờ nhỏ",
+          "shopKind": "altar",
+          "price": 15000,
+          "stock": 2
+        },
+        "incense": {
+          "label": "Nhang",
+          "shopKind": "altar",
+          "price": 3000,
+          "stock": 4
+        },
+        "candles": {
+          "label": "Nến",
+          "shopKind": "altar",
+          "price": 3000,
+          "stock": 4
+        },
+        "flowers": {
+          "label": "Hoa",
+          "shopKind": "altar",
+          "price": 5000,
+          "stock": 4
+        },
+        "offering_plate": {
+          "label": "Đĩa cúng",
+          "shopKind": "altar",
+          "price": 4000,
+          "stock": 2
+        },
+        "banh_bao": {
+          "label": "Bánh bao",
+          "shopKind": "vendor",
+          "price": 6000,
+          "stock": 4
+        },
+        "mi_quang": {
+          "label": "Mì Quảng đã nấu",
+          "shopKind": null,
+          "price": null,
+          "stock": 0
+        }
+      },
+      "limits": {
+        "stack": 20,
+        "price": 1000000,
+        "riskyAbove": 60000
+      }
+    },
+    "ritual": {
+      "version": "cnd-mi-quang-1",
+      "roundId": null,
+      "revision": 0,
+      "lastNow": null,
+      "anchors": {
+        "kitchenSites": [
+          {
+            "id": "kitchen-0",
+            "x": 480,
+            "z": 650
+          },
+          {
+            "id": "kitchen-1",
+            "x": 1126,
+            "z": 413
+          }
+        ],
+        "altar": {
+          "x": 494,
+          "z": 628,
+          "heading": 1.68031064868646,
+          "approach": {
+            "x": 491,
+            "z": 631
+          }
+        }
+      },
+      "recipe": {
+        "stockMs": 45000,
+        "assemblyMs": 8000,
+        "ritualMs": 6000,
+        "stock": [
+          "bottled_water",
+          "pork",
+          "shrimp",
+          "seasoning"
+        ],
+        "garnish": [
+          "rice_noodles",
+          "herbs",
+          "peanuts",
+          "sesame_cracker"
+        ]
+      },
+      "kitchen": {
+        "siteId": null,
+        "stove": false,
+        "pot": false,
+        "fuel": null,
+        "lit": false,
+        "ingredients": [],
+        "stage": "setup",
+        "readyAt": null,
+        "served": false
+      },
+      "altar": {
+        "items": [],
+        "offerings": []
+      },
+      "final": {
+        "actorId": null,
+        "elapsed": 0,
+        "lastPulse": null,
+        "requested": false
+      }
+    },
+    "street": {
+      "version": "cnd-mi-quang-1/street1",
+      "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+      "revision": 6084,
+      "now": 202.52070000000026,
+      "active": true,
+      "phase": "explore",
+      "vendor": {
+        "id": "street:banh-bao",
+        "x": 884.1467909818575,
+        "z": 578,
+        "yaw": 1.5707963267948966,
+        "speed": 12,
+        "state": "driving",
+        "crossing": false,
+        "stoppedUntil": 0
+      },
+      "tourists": [
+        {
+          "id": "tourist-0",
+          "x": 471.55694459823013,
+          "z": 349.42792364793024,
+          "yaw": 1.2420221245041152,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-1",
+          "x": 471.0135428640292,
+          "z": 500.7955346236357,
+          "yaw": 0.16099755285923367,
+          "state": "waiting",
+          "window": 1,
+          "until": 207.25409999999872
+        },
+        {
+          "id": "tourist-2",
+          "x": 479.0713334834159,
+          "z": 700.5827266692327,
+          "yaw": -2.5541553357640416,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-3",
+          "x": 1107.3259987254512,
+          "z": 402.6012071961805,
+          "yaw": 0.6804996453904877,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-4",
+          "x": 1140.9988702778753,
+          "z": 740.3743852522334,
+          "yaw": 1.5619962672830334,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-5",
+          "x": 1251.3470081493867,
+          "z": 1001.4269792488651,
+          "yaw": 2.0705969236132167,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        }
+      ],
+      "convoy": {
+        "serial": 0,
+        "state": "idle",
+        "riders": []
+      },
+      "cues": []
+    },
+    "players": {
+      "noclip-lvl0-GWNMY": {
+        "id": "noclip-lvl0-GWNMY",
+        "connected": true,
+        "x": 323.60945618480855,
+        "z": 759.7208377048404,
+        "recoverUntil": 0,
+        "protectedUntil": 0,
+        "holding": false,
+        "lastObservedAt": 202487.40000000596,
+        "yaw": -306.1522109358381,
+        "pitch": 0,
+        "flash": false,
+        "speed": 0,
+        "poseSeq": 6083,
+        "atShop": true,
+        "interactionSafeUntil": 128454.40000000596,
+        "nextShopGraceAt": 184454.40000000596
+      },
+      "cnd-23dc689168623295e9f06d3a": {
+        "id": "cnd-23dc689168623295e9f06d3a",
+        "connected": true,
+        "x": 471.3705996787059,
+        "z": 502.9941175720439,
+        "recoverUntil": 84687.70000000298,
+        "protectedUntil": 92687.70000000298,
+        "holding": false,
+        "lastObservedAt": 202487.40000000596,
+        "yaw": -308.1146152652693,
+        "pitch": 0,
+        "flash": false,
+        "speed": 0,
+        "poseSeq": 6077,
+        "atShop": false,
+        "moveBudget": 3,
+        "moveAt": 202487.40000000596,
+        "interactionSafeUntil": 149653.5,
+        "nextShopGraceAt": 205653.5
+      }
+    },
+    "elapsed": 202.520700000003
+  },
+  "transportFailure": null,
+  "diagnostics": {
+    "phase": "hosting",
+    "host": true,
+    "mode": "managed",
+    "relayReady": false,
+    "relayOnly": false,
+    "peers": 1,
+    "counters": {
+      "received": 2474,
+      "sent": 3343,
+      "rejected": 0,
+      "backpressure": 0,
+      "stateThrottled": 0
+    },
+    "transportTrace": [
+      {
+        "at": 1794250842838,
+        "reason": "data-admitted",
+        "role": "host",
+        "link": 1,
+        "admitted": true,
+        "failure": false,
+        "connection": "connected",
+        "ice": "connected",
+        "resumed": false
+      }
+    ],
+    "lastTransportFailure": null,
+    "links": [
+      {
+        "id": "cnd-23dc689168623295e9f06d3a",
+        "admitted": true,
+        "ageMs": 38,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 1,
+        "bytesSent": 9319247,
+        "bytesReceived": 944721
+      }
+    ]
+  },
+  "ai": {
+    "elapsed": 202.520700000003,
+    "state": "wander"
+  }
+}

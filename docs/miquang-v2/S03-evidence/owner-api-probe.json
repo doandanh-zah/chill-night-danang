@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-09T15:09:36.696Z",
+  "scope": "Read-only cross-worktree public API compatibility probe against in-progress S07/S08/S05 sources; artificial anchors/world/player fixtures, no integrated gameplay/balance or committed-owner claim",
+  "sourceHashes": {
+    "s07/economy/index.js": "e4024db3699e1a9a7d0413faf9c97aab17d6c2bd9a0d69cb0d0d5eacc9ac5b75",
+    "s07/economy/catalog.js": "69ffdc4539ecb21a473871b265542a4d990c17a16fe84625c5c20714a9a52cd6",
+    "s07/economy/inventory.js": "9f1db3cc8eaf761af63fe40c6f29f4d546fc7b7b0186fcd1caff635ebd0b01ce",
+    "s08/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac",
+    "s05/street/simulation.js": "8381eb89569f292e345b271bb5addbc94a6b3e7f1911f3e8789a48589eb1da93",
+    "s05/street/routes.js": "0610d2c57f46c0532ccb712a1a381cee9f352aa52a5df0d194c3005b3426a5f5"
+  },
+  "eightPlayerPublicSnapshotBytes": 6059,
+  "actionSchemaAccepted": true,
+  "economyCashTransactionAccepted": true,
+  "sectionChecks": {
+    "players": true,
+    "economy": true,
+    "ritual": true,
+    "street": true
+  },
+  "envelopeAccepted": true,
+  "reason": null,
+  "passed": true
+}

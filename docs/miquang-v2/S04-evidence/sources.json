@@ -1,0 +1,15 @@
+{
+  "runtimeSourceHead": "436efd0c7edd3351e4f3598a3a3e356a6132587c",
+  "baseCityAndNativePost": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+  "hashes": {
+    "src/miquang/render/flashlights.js": "d12a99d463951b59073095574462ee5d156e67831868191b3769e32660c95666",
+    "src/miquang/render/torch-materials.js": "8c28aa2f465efd8a9f5a3ab3e433140263bb64161d7f9870ea5a7cc7628b9fba",
+    "src/miquang/render/analog.js": "d096ec820b62149836b3495d79a821561782afc29de4f465f1eae4a7c2279f1f",
+    "src/culling.js": "16c8f9f5465aa0caab5c943c4a2802fe82d7abbe8fbbf0e4500f8370f7b40a6f",
+    "src/postfx.js": "0b2fc42dc6215597dc22646c73f326fc3f1083754fa16454fa3afc11c732520f",
+    "src/world.js": "6d994096e15c6973bb9d660eb45908de1202eb5c4feb0813b134f18b54ee86a7",
+    "src/city.js": "53443f414e0ae1e028494995ba1b512cd654b2f2cc965a1c8a10e20b42db85e1",
+    "src/level.js": "960392e220ce84028a98549f1a6e6b89fff1d712c888af732c48e18157dd6037"
+  },
+  "limits": "Static legacy city/receiver fixtures. No Game/AI/V2 path, physical phone, exact historical black-panel or network acceptance."
+}

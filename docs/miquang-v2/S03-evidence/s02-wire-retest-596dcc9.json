@@ -1,0 +1,138 @@
+{
+  "at": "2026-11-09T16:01:51.393Z",
+  "reviewedSource": "596dcc9ecd2046a9a3effe8835f882e422b0a008",
+  "scope": "Actual S02 methods with explicit fake DOM/render/authority fixtures; CPU only. Main source handlers extracted from pinned Git object; no edits to S02.",
+  "terminalUpdates": [
+    {
+      "phase": "lost",
+      "dt": 0.016,
+      "localFinished": true,
+      "endCount": 1,
+      "sent": [
+        "mq_snapshot"
+      ]
+    },
+    {
+      "phase": "won",
+      "dt": 0.016,
+      "localFinished": true,
+      "endCount": 1,
+      "sent": [
+        "mq_snapshot"
+      ]
+    },
+    {
+      "phase": "lost",
+      "dt": 0.08,
+      "localFinished": true,
+      "endCount": 1,
+      "sent": [
+        "mq_snapshot",
+        "mq_motion"
+      ]
+    }
+  ],
+  "reconnect": {
+    "duringReady": {
+      "sent": [
+        {
+          "t": "start",
+          "seed": 1,
+          "roundId": "review-opaque-round",
+          "roster": [
+            {
+              "id": "host"
+            },
+            {
+              "id": "guest"
+            }
+          ],
+          "gameplay": "cnd-mi-quang-1",
+          "mapVersion": "review-map",
+          "to": "guest"
+        },
+        {
+          "t": "mq_snapshot",
+          "to": "guest"
+        },
+        {
+          "t": "go",
+          "seed": 1,
+          "roundId": "review-opaque-round"
+        }
+      ],
+      "gameStarted": true,
+      "localReady": true,
+      "readyCount": 2,
+      "guestRecoveredStarted": true
+    },
+    "afterGoLost": {
+      "sent": [
+        {
+          "t": "start",
+          "seed": 1,
+          "roundId": "review-opaque-round",
+          "roster": [
+            {
+              "id": "host"
+            },
+            {
+              "id": "guest"
+            }
+          ],
+          "gameplay": "cnd-mi-quang-1",
+          "mapVersion": "review-map",
+          "to": "guest"
+        },
+        {
+          "t": "mq_snapshot",
+          "to": "guest"
+        },
+        {
+          "t": "go",
+          "seed": 1,
+          "roundId": "review-opaque-round",
+          "to": "guest"
+        }
+      ],
+      "snapshotRestoredWhileLoading": true,
+      "snapshotAloneDoesNotBegin": true,
+      "guestRecoveredStarted": true
+    }
+  },
+  "duplicateStart": {
+    "sameRoundDeliveryCount": 2,
+    "startRoundCalls": 0,
+    "gameStarted": true,
+    "localReady": true,
+    "readyCount": 1
+  },
+  "poseGuards": {
+    "forgedIgnored": true,
+    "validPoseAccepted": true,
+    "stalePoseIgnored": true
+  },
+  "cadence": {
+    "fullSnapshotCallInsideEveryNetHzTick": true,
+    "netHz": 15
+  },
+  "voiceLevel": {
+    "sampleCallInGame": true,
+    "sampleCallInMain": false,
+    "readsVoiceLevel": true
+  },
+  "s07": {
+    "ownerHead": "30b599463dabcbcd0d492aac6122772c3b39be02",
+    "cash": {
+      "earnedBeforeRecovery": 105000,
+      "baselineS02Accepted": true,
+      "recoveryCashQty": 105000,
+      "s02AfterRecoveryAccepted": true,
+      "s03AfterRecoveryAccepted": true
+    },
+    "fuel": {
+      "s02Accepted": false,
+      "s03Accepted": true
+    }
+  }
+}

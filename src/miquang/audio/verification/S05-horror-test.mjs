@@ -1,0 +1,7 @@
+import {spawn} from 'node:child_process';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {chromium} from 'playwright';
+const output=resolve(process.argv[2]??'raw/verification/s05-horror'),mode=process.argv.includes('--audit')?'audit':'test';await mkdir(output,{recursive:true});
+const server=spawn('python3',['-u','-m','http.server','0','--bind','127.0.0.1'],{cwd:process.cwd(),stdio:['ignore','pipe','pipe']});let browser,timer;
+try{const base=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(Error('server timeout')),5000);server.once('error',rej);server.stdout.on('data',d=>{const m=String(d).match(/port (\d+)/);if(m){clearTimeout(t);res(`http://127.0.0.1:${m[1]}`);}});});browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-software-rasterizer']});const page=await browser.newPage();await page.goto(`${base}/src/miquang/audio/verification/horror-fixture.html`);await page.waitForFunction(()=>typeof window.runHorrorFixture==='function');const result=await Promise.race([page.evaluate(mode=>window.runHorrorFixture(mode),mode),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('horror audio55s watchdog')),55000);})]);clearTimeout(timer);await writeFile(resolve(output,`horror-${mode}.json`),JSON.stringify(result.summary,null,2)+'\n');await writeFile(resolve(output,`horror-${mode}.wav`),Buffer.from(result.wav,'base64'));console.log(JSON.stringify(result.summary,null,2));}finally{clearTimeout(timer);try{await browser?.close();}finally{server.kill();}}

@@ -823,3 +823,39 @@ body.ingame #scan{display:none}
 #title .title-wrap { flex-shrink: 0; margin-block: auto; }
 #btn-network-cancel { min-height: 44px; }
 .msg.pending { color: var(--dim); }
+
+/* Mì Quảng V2: readable DOM UI stays outside the analog camera pass. */
+#mq-title{white-space:pre-line;line-height:.9;font-size:clamp(42px,8vw,88px)}
+#mq-tagline{max-width:30rem;line-height:1.4}
+#mq-team{position:absolute;top:max(44px,env(safe-area-inset-top));left:18px;display:flex;gap:20px;align-items:center;background:#101517ed;border:1px solid #73654d;padding:8px 12px;font:18px/1.4 system-ui,sans-serif}
+#mq-lives{color:#f4ba9c}#mq-wallet{color:#f2dd9d;font-variant-numeric:tabular-nums}
+#mq-progress{position:absolute;top:100px;left:18px;display:flex;gap:6px;flex-direction:column;font:14px/1.4 system-ui,sans-serif;max-width:min(360px,70vw)}
+#mq-progress span{background:#101517e8;padding:5px 9px;border-left:2px solid #bda57a}
+#inv{top:auto;bottom:100px;left:18px;right:auto;max-width:min(560px,65vw);font:13px/1.5 system-ui,sans-serif;background:#101517df;padding:5px 8px}
+#objective{top:180px;max-width:min(430px,70vw);font-size:18px;line-height:1.3}#night-hint{top:230px;max-width:min(430px,70vw);font-size:16px}
+#btn-inventory,#btn-map{position:absolute;bottom:52px;right:18px;min-height:44px;padding:8px 14px;border:1px solid #a18c68;background:#141a1ded;color:#fff4db;pointer-events:auto;font:16px/1.3 system-ui,sans-serif}#btn-map{bottom:102px}
+#mq-dialog{color:#f2ead9;background:#151b1d;border:1px solid #9c8969;border-radius:0;width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 32px);padding:20px;font:16px/1.5 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+#mq-dialog::backdrop{background:#0009}.mq-dialog-head{display:flex;gap:16px;align-items:center;justify-content:space-between;position:sticky;top:-20px;background:#151b1d;z-index:2}
+#mq-heading{font-size:24px;line-height:1.2}.mq-dialog-head button{width:44px;height:44px;font:28px system-ui;background:#242e30;color:#fff;border:1px solid #9c8969;flex:none}
+#mq-form{display:flex;flex-direction:column;gap:12px}#mq-form p{margin:0}#mq-form label{display:flex;flex-direction:column;gap:7px}#mq-form .btn{min-height:44px;white-space:normal;text-align:left;font:16px/1.4 system-ui,sans-serif}
+#mq-form input,#mq-form select{width:100%;min-height:44px;background:#0c1113;border:1px solid #998668;color:#fff4dd;font:18px system-ui;padding:8px}#mq-form input[type=checkbox]{width:22px;min-height:22px;flex:none}#mq-form .mq-risk{flex-direction:row;align-items:center;background:#4a2420;padding:12px}#mq-price-note,#mq-error{font-size:14px}#mq-error{color:#ffc0a9;min-height:1.5em}
+:focus-visible{outline:3px solid #f5db99!important;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.mq-credits{font:12px/1.5 system-ui,sans-serif;max-width:440px;margin:12px auto}.mq-credits p{background:#111a1d;padding:12px}.mq-credits a{color:#efda9c}
+#mq-howto{line-height:1.65;max-width:58ch}#route-map{width:100%;height:auto}#route-panel{max-width:min(560px,80vw)}
+@media(max-width:700px){#mq-team{top:36px;left:10px;font-size:13px;gap:12px;padding:6px 8px}#mq-progress{top:80px;left:10px;font-size:12px;max-width:65vw}#objective{top:150px;left:10px;font-size:15px;max-width:65vw}#night-hint{top:195px;left:10px;font-size:13px;max-width:65vw}#inv{bottom:160px;left:10px;max-width:65vw;font-size:12px}#btn-inventory{right:10px;bottom:210px;font-size:12px}#btn-map{right:10px;bottom:260px;font-size:12px}#nav-guide{max-width:60vw}#mq-dialog{padding:16px}.mq-dialog-head{top:-16px}}
+@media(max-height:520px){#mq-progress{top:76px;gap:2px}#mq-progress span{padding:2px 6px}#objective{top:132px;max-width:58vw;font-size:14px}#night-hint{top:169px;font-size:12px}#inv{bottom:75px;max-width:45vw}#btn-inventory{bottom:72px;right:160px}#btn-map{bottom:122px;right:160px}#nav-guide{bottom:22px;max-width:44vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#btn-map{top:auto;left:auto;width:auto;height:auto}#mq-street-caption{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);max-width:min(600px,80vw);text-align:center;color:#fff1ce;font:16px/1.5 system-ui,sans-serif;background:#101517e8;padding:4px 10px}#mq-street-caption:empty{display:none}#mq-dialog{touch-action:pan-y;user-select:text;-webkit-user-select:text}
+/* V2 placement overrides the retired flex header and objective/navigation stack. */
+#hud #inv{position:absolute;top:14px;right:18px;left:auto;bottom:auto;width:min(420px,40vw);max-width:40vw;display:block;text-align:right;transform:none}
+#objective{left:18px;right:auto;top:174px;width:min(390px,55vw);max-width:55vw;text-align:left;color:#f2ead9;background:#101517ed;padding:8px 10px;font:15px/1.45 system-ui,sans-serif}
+#night-hint{top:254px;left:18px;max-width:min(390px,55vw);background:#101517d9;padding:5px 8px;font:13px/1.4 system-ui,sans-serif}
+#nav-guide{top:auto;bottom:24px;left:18px;max-width:min(340px,44vw);font:15px/1.4 system-ui,sans-serif}#nav-status{font-size:12px}
+@media(max-width:700px) and (min-height:521px){#mq-team{max-width:55vw;flex-wrap:wrap;gap:4px 12px}#mq-progress{top:114px;max-width:55vw}#objective{top:178px;left:10px;width:55vw;max-width:55vw;font-size:13px}#night-hint{top:285px;left:10px;max-width:55vw;font-size:12px}#hud #inv{top:14px;right:10px;width:35vw;max-width:35vw;font-size:12px}#nav-guide{left:10px;max-width:55vw;font-size:13px}}
+@media(max-height:520px){#objective{top:132px;left:10px;max-width:50vw;font-size:13px;padding:5px 8px}#night-hint{top:196px;left:10px;max-width:50vw;font-size:12px}#nav-guide{bottom:20px;left:10px;max-width:44vw;font-size:13px}#hud #inv{right:12px;max-width:35vw;font-size:12px}}
+@media(max-width:700px) and (min-height:521px){#objective{top:212px}}
+@media(max-height:520px){#mq-team{top:44px;font-size:13px;padding:6px 8px}#mq-progress{top:80px;font-size:12px}#mq-progress span{padding:2px 6px}#objective{top:136px}#night-hint{top:180px}}
+/* A populated recovery notice lives outside the objective/hint column. */
+#feed{left:auto;right:18px;top:110px;width:min(360px,34vw);max-width:none;max-height:120px;text-align:left;font:13px/1.45 system-ui,sans-serif;color:#fff1dd;background:#101517ed;padding:8px 10px;border-left:2px solid #c69d71;overflow-wrap:anywhere}
+#feed:empty{display:none}
+@media(max-width:700px) and (min-height:521px){#feed{top:355px;left:10px;right:auto;width:55vw;max-height:110px;font-size:12px}}
+@media(max-height:520px){#feed{top:108px;left:auto;right:12px;width:32vw;max-height:90px;font-size:12px}}
