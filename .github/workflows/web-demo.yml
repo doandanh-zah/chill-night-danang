@@ -27,6 +27,7 @@ jobs:
       - name: Validate shared team lives atomic actions and the new city loop
         run: |
           node --test tools/miquang-gameplay.test.mjs
+          node --test tools/miquang-world-fuel.test.mjs
           node tools/miquang-gameplay-city-smoke.mjs
           node tools/s02-input-reset.mjs
           node tools/s02-warmup.mjs
