@@ -1,35 +1,25 @@
 {
-  "status": "released-to-coordinator-targeted-capture-complete-with-visual-findings",
-  "sourceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
-  "actorAssetSourceHead": "e425da30b348f55f18a0491a8b3ab0fa314d6097",
+  "status": "released-to-coordinator-robe-island-CPU-correction-awaits-regrant",
+  "sourceHead": "c7c9bb073aec46427497146a2dca7773f681f0ae",
+  "historicalCaptureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
   "browserFixturesClosed": true,
+  "devServerClosed": true,
   "furtherGpuWorkPlanned": false,
   "requiresCoordinatorRegrant": true,
-  "appearanceAcceptancePassed": false,
-  "isolatedSleeveFanRegressionPassed": true,
-  "cpuCaptureStretchPassed": true,
-  "manifestHashesMatched": true,
-  "firstPersonSelfHidden": true,
-  "captureCount": 13,
-  "errors": [],
-  "cameraStandOff": 0.55,
-  "cameraMinimumSurfaceDistance": 0.28302921180013824,
-  "cameraNearPlane": 0.1,
-  "remainingVisualFindings": [
-    "Walking thigh/front-skirt overlap/penetration requires garment motion correction or art approval; see selected-ghost-walk.png.",
-    "Small detached source/rigged fragments remain around waist; see selected-ghost-capture-late-high.png and late-low.png.",
-    "Low LOD has visibly faceted shoulder/face surfaces; do not claim identical close quality."
-  ],
-  "assetHashes": {
-    "/assets/miquang/actors/pursuer-low.glb": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa",
-    "/assets/miquang/actors/pursuer-high.glb": "22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f",
-    "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
-  },
-  "evidence": "docs/miquang-v2/s06-evidence/studio-verification.json and selected-ghost-capture-late-{high,low}.png / selected-ghost-face-clearance.png / selected-ghost-walk.png",
-  "reason": "Bounded isolated final recapture completed under explicit root regrant. Sleeve fan regression, actual-response hashes and fixture camera clearance pass. Overall appearance remains unaccepted due the recorded garment/island findings and missing selected player. GPU is released now; root/S03 can proceed with relay tests. No full-game benchmark was run.",
-  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
-  "devServerClosed": true,
-  "devServerPort5266Listening": false,
   "readyForRootS03Relay": true,
-  "captureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc"
+  "appearanceAcceptancePassed": false,
+  "currentAssetVisualCaptured": false,
+  "cpuCaptureStretchPassed": true,
+  "captureClipBytesUnchanged": true,
+  "protectedFaceHandGeometryUvUnchanged": true,
+  "cpuRobeProbePassed": true,
+  "cuffIslandsOwnedByArmChain": true,
+  "readyForTargetedRecapture": true,
+  "scope": "CPU-only robe glide and bounded cuff-island retarget. No GPU/browser opened during S03 relay. Existing screenshots are BEFORE references at historical hashes; current asset appearance needs fresh root grant.",
+  "currentAssetHashes": {
+    "assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+    "assets/miquang/actors/pursuer-low.glb": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984"
+  },
+  "evidence": "docs/miquang-v2/s06-evidence/cpu-verification.json, before-robe-correction.json, robe-correction.json and before-robe-* / before-island-* PNGs",
+  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06"
 }

@@ -52,3 +52,12 @@ S06_URL=http://127.0.0.1:5266/tools/miquang-actors/studio.html node tools/miquan
 ```
 
 The gallery loads selected ghost High/Low plus the existing MPFB development fallback player, assembles vendor/convoy views, captures normal/torch lighting and motion poses, checks first-person self-hide and disposes. Every screenshot labels its scope and fallback status. The capture harness hashes the actual three GLB response bodies and compares them with disk, recording assetHashes to prevent stale screenshots being attributed to a new model revision. The close face fixture checks 0.55m stand-off plus the minimum camera-to-triangle surface distance against its near plane. Review face, hand/cloth/leg deformation and vehicle recognition manually; structural tests do not establish final art quality. This fixture owns its own isolated lights and is not the S04 pooled-light implementation or combined game acceptance.
+
+
+## CPU robe/island regression
+
+`verify.mjs` also imports `robe-checks.mjs`. It compares actual current High/Low assets with the committed c7c9bb0-before fingerprints: head/hand triangle+UV geometry and all capture track bytes must be identical. Root-approved glide replaces the former human-stride assertion with real full-cycle foot motion>4mm/≤8cm and body bob>2mm. Capture reach and full-edge gates are unchanged. The actor root must remain visible and at its injected world pose.
+
+The front-robe probe is narrowly scoped: pose-local +Z front half,9 phases of each locomotion clip, upper-thigh skin vertices and barycentric XY cloth depth. A missing front cloth projection is recorded, not substituted with the robe's back surface. Every phase needs≥99% coverage and≤5mm front-depth excess. This is not a full 3D cloth-collision or visual proof. Correct same-side arm ownership is checked on all tiny cloth-only cuff islands in the bounded source region. Recorded-before locomotion is rejected by the same gate. No original/raw file is needed for these portable checks.
+
+Old screenshot references are preserved under before-robe-* / before-island-* names. New runtime hashes require a fresh root GPU grant and actual recapture before claiming appearance acceptance. No GPU is used by these probes.

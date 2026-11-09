@@ -31,11 +31,20 @@ def assign_surface_weights(meshes,segments):
   components.append(comp)
  def segment_distance(p,a,b):
   d=b-a;t=max(0,min(1,(p-a).dot(d)/d.length_squared));return (p-(a+t*d)).length
- names=list(segments);rigid={}
+ names=list(segments);rigid={};retargeted=[]
+ clothing=set()
+ for o in meshes:
+  if '28' in o.data.materials[0].name:clothing.update(ids[o.name])
  for comp in components:
   if len(comp)<=128:
    center=sum((positions[q] for q in comp),Vector())/len(comp)
    name=min(segments,key=lambda n:segment_distance(center,*segments[n]))
+   # Selected-source cuff flakes can sit next to the skirt in the bind sculpture.
+   # Retarget only small cloth-only islands in this narrow forearm/waist band;
+   # bare hands/face and all source vertices/UVs stay untouched.
+   if len(comp)<=20 and all(q in clothing for q in comp) and all(.74<=positions[q].z<=.88 and .20<=abs(positions[q].x)<=.32 for q in comp) and any(k in name for k in ['Skirt','Hips','Spine']):
+    previous=name;name=('Left' if center.x>0 else 'Right')+'ForeArm'
+    retargeted.append({'vertices':len(comp),'fromBone':previous,'toBone':name,'min':[min(positions[q][k] for q in comp) for k in range(3)],'max':[max(positions[q][k] for q in comp) for k in range(3)]})
    for q in comp:rigid[q]=name
  # Classify sleeves on the connected surface before selecting a bone chain.
  # A hanging sleeve can be millimetres from the skirt but is connected via the shoulder;
@@ -57,9 +66,6 @@ def assign_surface_weights(meshes,segments):
     nd=d+length
     if nd<dist[n]-1e-6:dist[n]=nd;heapq.heappush(queue,(float(dist[n]),n))
   region_fields[region]=dist
- clothing=set()
- for o in meshes:
-  if '28' in o.data.materials[0].name:clothing.update(ids[o.name])
  dense=[]
  for q,p in enumerate(positions):
   if q in rigid:name=rigid[q]
@@ -91,4 +97,4 @@ def assign_surface_weights(meshes,segments):
    ranked=sorted(zip(dense[q],names),reverse=True)[:4];total=sum(w for w,name in ranked)
    for w,name in ranked:
     if w>1e-8:groups[name].add([v.index],w/total,'REPLACE')
- return {'method':'surface-separated sleeve/body regions, bone-chain seeds, 240 inverse-edge-length-squared harmonic smoothing passes per final LOD, 4 influences; rigid small islands','graphVertices':len(positions),'components':len(components),'smallRigidIslandVertices':len(rigid)}
+ return {'method':'surface-separated sleeve/body regions, bone-chain seeds, 240 inverse-edge-length-squared harmonic smoothing passes per final LOD, 4 influences; rigid small islands','graphVertices':len(positions),'components':len(components),'smallRigidIslandVertices':len(rigid),'retargetedCuffIslands':retargeted}

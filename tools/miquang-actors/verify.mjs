@@ -6,6 +6,7 @@ import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS}
 import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
 import {inspect} from './inspect.mjs';
 import {measureCaptureStretch,assertCaptureStretch} from './stretch.mjs';
+import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection} from './robe-checks.mjs';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {RECORDED_SOURCE_HASH,auditOriginalSource} from './source-audit.mjs';
@@ -34,7 +35,8 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
   assert.ok(t.height>1.8&&t.height<2.0);
   const probeMixer=new T.AnimationMixer(t.root);const bonePoint=(name,clip,time)=>{probeMixer.stopAllAction();const action=probeMixer.clipAction(t.clips[clip]);action.setLoop(T.LoopOnce,1).play();action.time=time;probeMixer.update(0);t.root.updateMatrixWorld(true);return t.root.getObjectByName(name).getWorldPosition(new T.Vector3());};
   const hand0=bonePoint('LeftHand','capture',0),hand1=bonePoint('LeftHand','capture',.6);assert.ok(hand0.distanceTo(hand1)>.4,'Capture must reach forward');
-  const foot0=bonePoint('LeftFoot','walk',0),foot1=bonePoint('LeftFoot','walk',.30);assert.ok(foot0.distanceTo(foot1)>.10,'Walk must animate limbs');
+  // Root-approved robed-ghost glide intentionally replaces the old human stride.
+  // New full-cycle bounded-foot/cloth probes below verify motion without changing capture gates.
   probeMixer.stopAllAction();probeMixer.uncacheRoot(t.root);
   const skinMeshes=[];t.root.traverse(o=>{if(o.isSkinnedMesh)skinMeshes.push(o);});assert.equal(skinMeshes.length,4);
   for(const m of skinMeshes){const w=m.geometry.attributes.skinWeight;for(let i=0;i<w.count;i++){const sum=w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i);assert.ok(Math.abs(sum-1)<.002);}}
@@ -42,7 +44,7 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
   for(const state of Object.keys(t.clips)){
    let maxSpan=0;
    for(let i=0;i<24;i++){
-    actor.update({x:2,y:0,z:3,yaw:.3,state,cameraDistance:key==='low'?60:2},1/24);actor.root.updateMatrixWorld(true);
+    actor.update({x:2,y:0,z:3,yaw:.3,state,cameraDistance:key==='low'?60:2},1/24);assert.equal(actor.root.visible,true);assert.deepEqual(actor.root.position.toArray(),[2,0,3]);actor.root.updateMatrixWorld(true);
     actor.root.traverse(o=>{if(!o.isSkinnedMesh||!o.parent.visible)return;o.skeleton.update();const p=new T.Vector3();for(let n=0;n<o.geometry.attributes.position.count;n+=257){o.getVertexPosition(n,p);assert.ok(p.toArray().every(Number.isFinite));maxSpan=Math.max(maxSpan,p.length());}});
    }
    report.motions.push({lod:key,state,maxVertexLocalRadius:maxSpan});assert.ok(maxSpan<4,'Exploding skin '+state);
@@ -59,6 +61,13 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
  const before=JSON.parse(await fs.readFile('docs/miquang-v2/s06-evidence/before-capture-stretch.json','utf8'));assert.throws(()=>assertCaptureStretch(before.samples),/stretch/);report.beforeDefectRejected=true;report.captureStretch={};
  for(const lod of ['high','low']){const samples=measureCaptureStretch(await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`));assertCaptureStretch(samples);report.captureStretch[lod]=samples;}
  for(const [lod,budget] of [['high',52000],['low',14000]]){const p=await inspect(`public/assets/miquang/actors/pursuer-${lod}.glb`);assert.ok(p.triangles<budget);assert.ok(p.bytes<5e6);assert.ok(p.images.every(i=>i.width<=(lod==='high'?1024:512)));assert.ok(p.materials.every(m=>!m.alphaMode||m.alphaMode==='OPAQUE'));}
+ const robeBefore=JSON.parse(await fs.readFile('docs/miquang-v2/s06-evidence/before-robe-correction.json','utf8'));report.robeCorrection={};
+ for(const lod of ['high','low']){
+  const g=await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`);
+  const result={protectedGeometry:protectedGeometrySignature(g),captureClip:captureClipSignature(g),glide:glideMotionMetrics(g),thighCloth:thighClothMetrics(g),cuffIslands:cuffIslandOwners(g)};
+  assertRobeCorrection(result,robeBefore.lods[lod]);assert.throws(()=>assertRobeCorrection(robeBefore.lods[lod],robeBefore.lods[lod]),/Robe glide|Thigh\/front-cloth|island/);report.robeCorrection[lod]=result;
+ }
+ report.robeBeforeRejected=true;
  await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\n');return report;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

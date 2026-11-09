@@ -1,4 +1,4 @@
-# S06 actors report — isolated recapture complete, appearance findings remain
+# S06 actors report — CPU robe/island correction, fresh visual retest pending
 
 2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current corrected code/assets review SHA: `e425da30b348f55f18a0491a8b3ab0fa314d6097`. Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
@@ -8,7 +8,7 @@
 - Copied source originals to local ignored staging, inspected GLB structure/metadata/textures, and compared selected ghost SHA256 with the untouched SSD file: `23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed`.
 - Correct ghost: Ghost (3d-inktober2019), rocco_caprio, embedded CC BY 4.0 author/source/licence. Source is a **static** 56,081,920-byte sculpture, 355,584 triangles, four primitives, six 4096px images, **no supplied rig/skin/animations**.
 - Added a new 21-joint skin and seven authored in-place motions (idle/walk/run/turn/chase/capture/death) to the selected mesh. Source look/texture retained; opaque material repair removes global transparent sorting, no white emissive overlay. These are original authored motions, not supplied/mocap clips.
-- High: 4,462,444 bytes / 49,777 triangles / six 1024 textures. Low: 1,486,700 bytes / 12,439 triangles / six 512 textures. Estimated decoded RGBA textures with mips: 32 MiB High + 8 MiB Low; player fallback adds its existing texture budget. Both loaded for the switchable ghost LOD; this is not peak measured browser memory.
+- High: 4,462,552 bytes / 49,777 triangles / six 1024 textures. Low: 1,486,808 bytes / 12,439 triangles / six 512 textures. Estimated decoded RGBA textures with mips: 32 MiB High + 8 MiB Low; player fallback adds its existing texture budget. Both loaded for the switchable ghost LOD; this is not peak measured browser memory.
 - Added frozen actor adapters; shared-resource/deferred-disposal lifetime; LOD/shadow/cull thresholds; world light vectors and on for S04; first-person self-hide and reveal/camera-clearance metadata for S02.
 - Original unbranded underbone/rider assembly: spoked wheels, fork/shocks, step-through shield, saddle, engine/exhaust, mirrors/lights, helmeted clothed rider, rear rack, two-tier stainless steamer with seams/handles/lid/fasteners, cargo box, horn, Vietnamese rear sign. Convoy variant carries a fictional noninteractive prop. Original authored geometry/motion additions CC0, source ghost remains CC BY.
 - Vendor geometry: High 16,744 triangles; Low 6,496; 21 CPU mesh draws / 22 with browser sign. Convoy: 10,556 / 5,360 triangles. No paid assets/software and no model downloads.
@@ -32,7 +32,7 @@ Evidence: `s06-evidence/http-verification.json`, `street-cpu-integration.json`, 
 ## Outstanding / acceptance limits
 
 - **Missing selected player**: supplied glb new contains this ghost plus withdrawn N1, with no new player file. Old model document has proposals, no approved selection. Player/tourist stay explicitly labelled MPFB development fallback; do not claim player replaced.
-- Isolated sleeve-fan regression and fixture camera clearance passed visual review. **Overall appearance remains blocked** by thigh/front-skirt overlap during locomotion and small detached fragments near the waist. Low has visibly faceted shoulder/face surfaces. Rider is original **stylized** art; not photorealism or a scanned person/vehicle.
+- Isolated sleeve-fan regression and fixture camera clearance passed visual review. **Overall appearance is not yet accepted**: the previous capture found thigh/front-skirt overlap and floating fragments; the new CPU correction below awaits a fresh visual regrant. Low has visibly faceted shoulder/face surfaces. Rider is original **stylized** art; not photorealism or a scanned person/vehicle.
 - Final root GPU regrant followed S02 marker46bbb00. Exactly13 isolated studio captures completed; browser and owned dev server closed, marker released to root/S03. No whole-game/FPS/thermal or physical-phone benchmark was run. S05 audio/interception and combined co-op remain separate checks.
 - S02 integrates adapters, actual camera clearance/collision and player-accessible CC BY credit; S05 owns audio/simulation; S04 owns actual pooled illumination. Root assembles/reviews release. No merge/deploy production.
 
@@ -50,7 +50,7 @@ Portable default and fresh-no-staging CPU runs now include this gate and rejecti
 GPU was released to root/S02 while CPU authoring continued. At that point S06-GPU-DONE recorded browser closure, CPU capture gate passed and the need for a fresh grant. The later regrant and final result now replace that queued status. No continuous browser/FPS loop was used during Blender/CPU iterations. Intermediate captures were withheld; the final corrected-asset recapture is now recorded below, with remaining findings and no overall appearance acceptance. Vehicle/fallback art is unchanged; no new selected player has appeared.
 
 
-## Final bounded isolated recapture — completed, no overall appearance pass
+## Recorded bounded isolated recapture BEFORE robe correction — no overall appearance pass
 
 Capture/evidence checkpoint `c7e3857ae8630fb07674eef1f36c19eb7d001edc`; actor asset checkpoint remains `e425da30b348f55f18a0491a8b3ab0fa314d6097`. Gallery Low selects the Low actor LOD within a fixed isolated renderer; it is not a full Low game-quality/performance run.
 
@@ -65,3 +65,23 @@ Reviewed all13 images. **PASS, scoped**: long sleeve fans are gone in capture an
 **FAIL/open overall appearance**: walking/chasing thigh passes through or overlaps the lower front skirt (`selected-ghost-walk.png`, `selected-ghost-chase.png`); small detached fragments remain around the waist (`selected-ghost-capture-late-high.png`, `selected-ghost-capture-late-low.png`). Low's shoulder/face facets are a visible quality tradeoff and require review at actual gameplay distance. Do not claim the whole rig/garment is finished or that CPU stretch metrics prove cloth collision. Selected player is still missing.
 
 The owned browser and port5266 dev server are closed. `S06-GPU-DONE.json` releases GPU to root/S03 with `isolatedSleeveFanRegressionPassed:true`, `appearanceAcceptancePassed:false`, `furtherGpuWorkPlanned:false`, exact asset hashes and remaining findings. Any additional visual retest requires a new coordinator grant. Evidence: `studio-verification.json`, thirteen named PNGs, and original `before-capture-skin-defect.png`. This concludes the requested bounded capture; remaining garment/island work stays explicit for the next art correction, without holding the relay/gameplay queue.
+
+
+## Latest CPU-only robe/island correction — root-authorized restrained glide
+
+Root requested a bounded correction while S03 owns relay: author locomotion for the robe, keep host pursuit unchanged, preserve capture reach/full-edge gates and important source face/hands, retarget only the unintended small waist island, no GPU until fresh grant. No browser/dev server was opened for this work.
+
+Walk/run/chase now use a **robed-ghost glide**, with visible small body bob and restrained leg motion under the robe. These labels remain gameplay animation states; this is not a human sprint. Maximum foot excursion relative to hips is1.9545cm walk and2.7356cm run/chase, versus40.028/67.966cm in the recorded before asset. Actor root stays at the exact injected world pose and remains visible in tests; no host movement/AI/Game changes and no hiding/fading the model to pass.
+
+A narrow cloth-only detached-cuff selection (.74–.88m height, .20–.32m lateral, small disconnected component) retargets the erroneous skirt-owned island to the same-side forearm. High changes one12-unique-vertex island; Low changes the corresponding5- and3-vertex rendered islands (plus unused isolated vertex records in that bounded region). Other cuff fragments already owned by the arm chain retain their correct owner. No vertices/triangles/UVs or source originals are deleted; bare-hand/face materials are excluded from this selection.
+
+CPU checks on **both actual runtime GLBs**:
+
+- Protected head/hand triangle+UV signatures exactly match the recorded c7c9bb0 before assets (High14,006 head/7,020 hand triangles; Low3,016/1,564). All63 capture tracks, times and values have unchanged SHA256 `975b93c8f134529681d58fad9830b5e7e8e1e06020bf5756fc732474f6f67731`. Capture reach and max4x/p992x full-edge gate are unchanged and pass.
+- The new glide gate requires real foot motion>4mm and≤8cm plus body bob>2mm across full cycles; the former human-stride>10cm check was intentionally replaced for root's explicit glide direction, not applied to capture. Before locomotion fails this new gate.
+- A bounded pose-local +Z **front-half robe envelope probe**, not cloth physics, evaluates1,317 High/526 Low upper-thigh vertices at9 phases each of walk/run/chase. Current max front-depth excess is0.267mm High /0.174mm Low, below5mm. Front-envelope coverage is100% High and at least99.43% Low; missing projected probes are explicitly counted (Low holes/LOD limits are not counted as collision proof). The recorded before source exceeds111mm/114mm under the same method. Gate requires≥99% coverage at every phase.
+- All bounded rendered cuff islands are now owned exclusively by the correct arm chain; none by skirt/hips/spine. Source feature/UV and capture signatures match before. Portable default and fresh-without-raw fixture PASS; originalSourceVerified remainsfalse in portable reports. Old robe fixture is rejected, in addition to the existing sleeve-fan negative control.
+
+New file hashes: High `252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a` (4,462,552bytes,49,777triangles); Low `c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984` (1,486,808bytes,12,439triangles). Original source hash/licence and embedded image content remain unchanged. Authored glide/retarget changes are disclosed in licence/GLB metadata/manifest.
+
+Evidence: `before-robe-correction.json`, `robe-correction.json`, updated CPU/build/runtime inventories, `before-robe-{walk,chase}.png`, `before-island-capture-{high,low}.png`, and recorded `before-robe-studio-verification.json`. Existing thirteen studio screenshots are **before references**, not a fresh visual pass for these hashes. Current manifest and GPU marker explicitly keep appearance acceptancefalse/currentAssetVisualCapturedfalse. Low faceting and missing selected player remain unchanged limits. Await fresh root grant after relay for a bounded visual check; no new finished human model or full cloth solver claim.

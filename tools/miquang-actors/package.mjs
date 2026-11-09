@@ -16,7 +16,7 @@ export async function packageGhost(input,output,size) {
   v.byteOffset=offset;v.byteLength=data.length;pieces.push(data);offset+=data.length;
   const pad=(4-offset%4)%4;if(pad){pieces.push(Buffer.alloc(pad));offset+=pad;}
  }
- j.buffers=[{byteLength:offset}];j.asset.extras={author:'rocco_caprio (https://sketchfab.com/rocco_caprio)',license:'CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)',source:'https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b',title:'Ghost (3d-inktober2019)',changes:'S06: metre scale, 21-joint geometric skin, seven authored motions, decimated geometry, opaque materials, reduced embedded textures.'};
+ j.buffers=[{byteLength:offset}];j.asset.extras={author:'rocco_caprio (https://sketchfab.com/rocco_caprio)',license:'CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)',source:'https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b',title:'Ghost (3d-inktober2019)',changes:'S06: metre scale, 21-joint geometric skin, seven authored motions with restrained robed-ghost glide locomotion, bounded detached cuff islands retargeted to forearm, decimated geometry, opaque materials, reduced embedded textures.'};
  const json=Buffer.from(JSON.stringify(j));const jsonPad=Buffer.alloc((4-json.length%4)%4,0x20);const jb=Buffer.concat([json,jsonPad]),bin=Buffer.concat(pieces),header=Buffer.alloc(20),bh=Buffer.alloc(8);
  header.writeUInt32LE(0x46546c67,0);header.writeUInt32LE(2,4);header.writeUInt32LE(28+jb.length+bin.length,8);header.writeUInt32LE(jb.length,12);header.writeUInt32LE(0x4e4f534a,16);bh.writeUInt32LE(bin.length,0);bh.writeUInt32LE(0x004e4942,4);
  await fs.writeFile(output,Buffer.concat([header,jb,bh,bin]));return inspect(output);
