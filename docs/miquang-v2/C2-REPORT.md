@@ -42,7 +42,7 @@ scene.add(cash.root); // later: cash.dispose(); at round teardown: assets.dispos
 Headless Chromium with three.js 0.186, assets loaded through the adapter. `tools/miquang-claude-props-verify.mjs` passed on the shipped files:
 
 - 22 visuals, both LODs: finite positions, unit normals, UVs in range, roughness and metalness in range, alpha only on the bottle's clear material, atlas PBR maps present, emissive only on the candle flame, base within 2 cm of y=0, no inward-wound closed component.
-- Disposing one instance leaves its sibling and the library intact. 640 create-and-dispose rounds per item left renderer resources flat at 50 geometries and 13 textures. Library disposal freed 50 geometries and 12 textures, and later use throws.
+- Disposing one instance leaves its sibling and the library intact. 160 create-and-dispose rounds per item left renderer resources flat at 50 geometries and 13 textures. Library disposal freed 50 geometries and 12 textures, and later use throws.
 - Unknown id throws, an unloaded pack gives a clear error, and lazy pack loading works.
 - Negative control: restoring the inward winding on the firewood made the verifier fail, then the fix was restored.
 - All contact sheets and assembled altar and stove renders were reviewed by eye and revised over several passes.
