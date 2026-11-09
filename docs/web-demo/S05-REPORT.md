@@ -55,7 +55,7 @@ Remaining: S02/S03 must verify street packets through their final host-only even
 - Fixed duplicate cue audio when changing language within 50ms of a fresh cue. A snapshot joining exactly at cue zero or just after the vendor boundary now shows captions without replaying past audio. Ordinary cue crossings still play on both peers, and frequent same-event snapshots preserve audio.
 - Tightened snapshot repair: active must be explicitly null or an event; no future stage/dwell timestamp, expired active event or mismatched event stage is accepted. Stable protocol IDs and payload version stay compatible.
 - Removed the remaining “ma trứng / egg ghosts” label in active Cô Ba journal copy; it consistently refers to fictional pale silhouettes. All 110 active VI/EN keys and street cues are checked.
-- Fresh tests: content/events **2,110** assertions; actual `i18n.js` **452** checks; Node-only presentation/geometry-disposal **63** checks; x451 map **582** samples. The Node presentation test uses real Three.js geometry plus fake audio handles and in-process host/guest fixtures, with **no GPU, audio device, microphone, network room or claimed audible listening**.
+- Fresh tests: content/events **2,110** assertions; actual `i18n.js` **452** checks; Node-only presentation/geometry-disposal **98** checks; x451 map **582** samples. The Node presentation test uses real Three.js geometry plus fake audio handles and in-process host/guest fixtures, with **no GPU, audio device, microphone, network room or claimed audible listening**.
 
 ## Source and dependency boundary for root review
 
@@ -69,3 +69,10 @@ Root must still verify exact PR head/path ownership, x451 route under the final 
 If the intro caption/show gates suppress the prologue vendor, the same 40s cart pass becomes eligible ≥12s into a quiet seek window when an authoritative actor is near its route. It still obeys all global narration/show/chase gates, single-event budget and cooldown. An arming co-op rest beat has priority. The host selects the closest endpoint (seed tie-breaker) and sends the complete route, so guests never choose directions independently. New seek-specific lines acknowledge the blackout instead of promising a show that has already failed.
 
 The vendor remains optional: distant players or a chase can skip/cancel it, and an interrupted pass is never forced to replay. A completed prologue pass does not repeat in seek. Rowdy remains available after the vendor's cooldown; no overlapping events or quest delay are introduced. New regressions cover the game-shaped intro→show→dark→Cô Ba caption→quiet seek timeline for three seeds, equal peer poses, both endpoint approaches, all suppression gates, no duplication/overlap and deliberate skipping. The real presentation module emits its near-field audio handle and seek caption on that timeline in the Node fixture. No new models/audio recordings are used.
+
+
+### Fresh-event latency regression fixed in PR review
+
+Root reproduced a missing first cue for a guest receiving a fresh rowdy start 120ms late. Fresh authoritative start events now have a bounded 300ms grace for cue zero, matching the existing audio catch-up bound. Snapshot restoration remains silent even within that grace; entering audible range after a missed cue does not replay it. An accepted newer start explicitly clears an older snapshot's silent-join flag. Language changes only refresh text.
+
+The Node runtime harness now passes 98 checks, including: fresh applyEvent at 120ms → exactly one cue; 500ms stale start → zero; snapshot at 120ms → zero; out-of-range then return → zero; language toggles → no duplicate; and a fresh 120ms rest/stool cue following an older snapshot → one. No Game/server changes or GPU tests were needed. PR remains draft for combined integration.

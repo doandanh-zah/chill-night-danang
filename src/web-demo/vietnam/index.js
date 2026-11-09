@@ -36,7 +36,7 @@ export function createVietnamStreetLife({ scene, seed, isHost = false, anchors =
           onCaption({ key: cue.key, text: streetText(cue.key, lang), position: [pose.x, pose.z], until: event.at + cue.at + cue.duration, eventId: event.id }); captionOwned = true;
           // Late join / entering hearing range shows the current caption but never replays old audio.
           const crossedCue = lastAge !== null && lastAge < cue.at && pose.age >= cue.at;
-          const freshStart = newEvent && !restoredEvent && cue.at === 0 && pose.age < .05;
+          const freshStart = newEvent && !restoredEvent && cue.at === 0 && pose.age < .3;
           if (cueChanged && cue.sound && pose.age - cue.at < .3 && (crossedCue || freshStart) && audio) {
             audioHandles = audioHandles.filter(h => !h?.ended);
             if (audioHandles.length < STREET_BUDGET.maxAudioVoices) audioHandles.push(audio.streetCue(cue.sound, { pos: [pose.x, (heightAt?.(pose.x, pose.z) || 0) + 1.3, pose.z] }));
@@ -53,7 +53,13 @@ export function createVietnamStreetLife({ scene, seed, isHost = false, anchors =
       if (ok && previous !== director.active?.id) { clearPresentation(); seenEvent = null; restoredEvent = true; }
       return ok;
     },
-    applyEvent: e => director.applyEvent(e),
+    applyEvent(e) {
+      const accepted = director.applyEvent(e);
+      // A newly delivered authoritative start gets a short WAN grace window;
+      // snapshot repair remains silent even inside that same window.
+      if (accepted && e.kind === 'start') restoredEvent = false;
+      return accepted;
+    },
     dispose() { if (disposed) return; disposed = true; clearPresentation(); director.dispose(); view.dispose(); },
     get root() { return view.root; },
   };
