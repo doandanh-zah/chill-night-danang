@@ -2,14 +2,15 @@
 // instantiates Game, opens a browser, advances authority or modifies played data.
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';
-import {createNavigator,drivePath} from './tactics.mjs';
-import {dist} from './plan.mjs';
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const evidence=resolve(process.env.S02_AUDIT_EVIDENCE||'docs/miquang-v2/s02-evidence/full-round-588b78c');
 const report=JSON.parse(await readFile(resolve(evidence,'report.json'),'utf8')),actors=await Promise.all([0,1].map(i=>readFile(resolve(evidence,`actor-${i}.json`),'utf8').then(JSON.parse)));
 if(!process.env.S02_AUDIT_SOURCE_ROOT||!process.env.S02_AUDIT_OUT)throw Error('Explicit SSD source and output required');
 const root=resolve(process.env.S02_AUDIT_SOURCE_ROOT),source=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();if(source!==report.sourceRef)throw Error('Audit requires exact played source');
+execFileSync('git',['diff','--exit-code','HEAD','--'],{cwd:root});
 const at=p=>import(pathToFileURL(resolve(root,p)).href);
-const [city,anchorAPI,queryAPI,economyView,player,three]=await Promise.all([at('src/level.js'),at('src/miquang/city/anchors.js'),at('src/miquang/city/queries.js'),at('src/miquang/city/economy-view.js'),at('src/player.js'),import('three')]);
+const [city,anchorAPI,queryAPI,economyView,player,tactics,three]=await Promise.all([at('src/level.js'),at('src/miquang/city/anchors.js'),at('src/miquang/city/queries.js'),at('src/miquang/city/economy-view.js'),at('src/player.js'),at('tools/s02-coop-v2/tactics.mjs'),import('three')]);
+const {createNavigator,drivePath}=tactics;
 const level=city.generateMiquangLevel(report.baseline[0].seed),anchors=anchorAPI.buildMiquangAnchors(level),world=queryAPI.createMiquangWorldQueries(level);
 level.dynamic.push(...anchors.shops.map(s=>({x:s.x,z:s.z,r:economyView.ECONOMY_VIEW_LIMITS.shopRadius})));
 const chef=actors[0],sampleAt=t=>chef.trace.samples.reduce((best,s)=>Math.abs(s.at-t)<Math.abs(best.at-t)?s:best,chef.trace.samples[0]);

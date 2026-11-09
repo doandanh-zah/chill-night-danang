@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
-import {chefDemand,remainingCost,selectIntent,canonicalSaleObserved,requireGrant,SETUP,GARNISH,ALTAR} from './plan.mjs';
+import {readFile} from 'node:fs/promises';
+import {chefDemand,remainingCost,selectIntent,canonicalSaleObserved,requireGrant,SETUP,STOCK,GARNISH,ALTAR} from './plan.mjs';
 import {observeThreat,createNavigator,interceptSignalPoint,threatRisk,chooseCover,chooseBackoff} from './tactics.mjs';
 function fixture(){
  const items=Object.fromEntries([...SETUP,...GARNISH,...ALTAR,'bottled_water','pork','shrimp','seasoning','bowl_set','banh_bao'].map(item=>[item,{price:1000}]));
@@ -76,4 +77,38 @@ test('sale proof handles deletion of the last bottle and requires a recent compl
  assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),true);f.s.players.p.recoverUntil=193000;assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),false);
  f.s.players.p.recoverUntil=0;f.s.economy.tourists.tourist.window=0;assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),false);
  f.s.economy.tourists.tourist.window=1;f.s.elapsed=201;assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),false);
+});
+
+test('chef buys the whole affordable stock load before returning with its first ingredient',()=>{
+ const f=fixture();Object.assign(f.s.ritual.kitchen,{stove:true,pot:true,fuel:'firewood',lit:true});f.s.economy.inventories.c={lighter:1};f.s.economy.wallets.c=20000;
+ for(const item of STOCK){const intent=selectIntent(f);assert.equal(intent.kind,'buy');assert.equal(intent.action.itemId,item);f.s.economy.inventories.c[item]=1;f.s.economy.wallets.c-=f.s.economy.items[item].price;}
+ assert.equal(selectIntent(f).action.kind,'add_ingredient');assert.equal(Object.keys(f.s.economy.inventories.c).length,5);
+});
+test('garnish and bowl batch fits six slots and then delivers; full bags/insufficient funds do not wait on held ingredients',()=>{
+ const f=fixture(),k=f.s.ritual.kitchen;Object.assign(k,{stove:true,pot:true,fuel:'firewood',lit:true,stage:'assembly',ingredients:[...STOCK]});f.s.economy.inventories.c={lighter:1};f.s.economy.wallets.c=20000;
+ for(const item of [...GARNISH,'bowl_set']){const intent=selectIntent(f);assert.equal(intent.kind,'buy');assert.equal(intent.action.itemId,item);f.s.economy.inventories.c[item]=1;f.s.economy.wallets.c-=f.s.economy.items[item].price;}
+ assert.equal(Object.keys(f.s.economy.inventories.c).length,6);assert.equal(selectIntent(f).action.kind,'add_ingredient');
+ f.s.economy.inventories.c={lighter:1,herbs:1};f.s.economy.wallets.c=0;assert.equal(selectIntent(f).action.itemId,'herbs');
+ f.s.economy.inventories.c={lighter:1,herbs:1,pork:1,pot:1,firewood:1,incense:1};f.s.economy.wallets.c=100000;assert.equal(selectIntent(f).action.itemId,'herbs');
+});
+test('setup finishes held equipment before detouring to a recovered stock item',()=>{
+ const f=fixture();Object.assign(f.s.ritual.kitchen,{stove:true});f.s.economy.inventories.c={pot:1,lighter:1,firewood:1};f.targets.unshift({id:'recovered-water',type:'drop',itemId:'bottled_water',action:{kind:'take_item',dropId:'recovered-water',qty:1}});
+ assert.equal(selectIntent(f).action.kind,'place_pot');
+});
+test('partial altar loads buy remaining affordable batch first, but place held table when the rest is unaffordable',()=>{
+ const f=fixture();Object.assign(f,{id:'p',role:'provisioner',memory:{tradeCompleted:true}});f.s.ritual.kitchen.served=true;f.s.ritual.altar.offerings=['mi_quang'];f.s.economy.wallets.c=100000;f.s.economy.wallets.p=100000;f.s.economy.inventories.p={altar_table:1};
+ assert.equal(selectIntent(f).kind,'buy');f.s.economy.wallets.p=0;assert.equal(selectIntent(f).action.kind,'place_altar');
+});
+test('recorded650s pork purchase keeps shopping shrimp/seasoning with actual15000 remaining instead of a141s kitchen detour',async()=>{
+ const raw=JSON.parse(await readFile(new URL('../../docs/miquang-v2/s02-evidence/full-round-588b78c/actor-0.json',import.meta.url),'utf8')),s=structuredClone(raw.final),id=Object.keys(s.economy.wallets)[0];
+ s.elapsed=651;Object.assign(s.ritual.kitchen,{ingredients:['bottled_water']});s.economy.inventories[id]={lighter:1,pork:1};s.economy.wallets[id]=15000;
+ const targets=[{id:'ingredients-tran-phu',type:'shop',distance:0},{id:'kitchen-0',type:'kitchen',distance:300},{id:'altar',type:'altar'}],args={s,id,chefId:id,role:'chef',targets,memory:{}};
+ const first=selectIntent(args);assert.equal(first.kind,'buy');assert.equal(first.action.itemId,'shrimp');s.economy.inventories[id].shrimp=1;s.economy.wallets[id]=3000;
+ assert.equal(selectIntent(args).action.itemId,'seasoning');s.economy.inventories[id].seasoning=1;s.economy.wallets[id]=0;assert.equal(selectIntent(args).action.kind,'add_ingredient');
+});
+
+test('a cheaper missing ingredient at another store is still batched when the nearest item exceeds funds',()=>{
+ const f=fixture();Object.assign(f.s.ritual.kitchen,{stove:true,pot:true,fuel:'firewood',lit:true});f.s.economy.inventories.c={lighter:1,pork:1};f.s.economy.wallets.c=1000;
+ f.s.economy.shops.shop.stock={bottled_water:4};f.s.economy.shops.spice={stock:{seasoning:4}};f.targets.push({id:'spice',type:'shop',distance:10});
+ const intent=selectIntent(f);assert.equal(intent.kind,'buy');assert.equal(intent.action.itemId,'seasoning');assert.equal(intent.action.shopId,'spice');
 });
