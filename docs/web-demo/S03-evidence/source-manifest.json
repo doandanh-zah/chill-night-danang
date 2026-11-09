@@ -1,0 +1,25 @@
+{
+  "createdAt": "2026-11-09T08:32:33.902Z",
+  "head": "3aa8be7274339bcdc73161251b81d9a9ed1dc9d7",
+  "branch": "codex/party-scaling",
+  "scope": "Uncommitted S03 files in shared checkout; unrelated work preserved",
+  "files": {
+    "src/net.js": "22817f5c6fc355de4661c7f50b993f9f006111391f3001d8ba403dc165061d94",
+    "src/voice.js": "22b5561063817c4f67a544d17484cadcc054fa928756208680c1fbb338d4233c",
+    "src/interp.js": "b0a32dfeaa18fdc2f12193971e725ca92bfd5de3845d50e2642d08334d5bc2c9",
+    "src/web-demo/network/protocol.js": "18ba00c41281defada71c2c40c39211202e1c4bbbdf705965f2a8c2659568ac4",
+    "src/web-demo/network/session.js": "282d734d13917c56a29a10d5ac109fdc6147c5f95fb978ad244f40ed41dbfd66",
+    "src/web-demo/network/controls.js": "eb7dfbb23c0b0e7eabecff02002b9b2f2c0ddebcf6637ebe97e9ae65bcabf489",
+    "server/network.mjs": "28c834df8eb9046e50168e0a61d8338a5c5d656acf9c6119ea266535bf3ebe81",
+    "server/network-config.mjs": "cb933009f86c97155914195a058e0dbe42862e8addb26e144fc50f10dcd68cf0",
+    "server/s03-network.test.mjs": "3cbf24702fb5d99b23ad5b1c216bde6954626792cc72009fe8a164cf308ab708",
+    "tools/s03-verify-browser.mjs": "0bf78b9455ffa4cb292ab20e929b9f67bed318f9f041e6033c9138b76ced2e06",
+    "tools/s03-network.html": "c12d8d0cfccd5718d932a3ace851a095b7a85524a561cc22e71610bf3e015f9f",
+    "package.json": "0f3ad6e291558af59ceb692459a3d3639da80287e187ee751e228426a84d32b4",
+    "package-lock.json": "220f530de453bd42b55a9dc0b04cbedd19176b28e95e55c4a8306ecfeb116f18",
+    "infra/network/Dockerfile": "0dafd68408da0211a7e5e6b023f8b93cb06ffa35ef211d4a82138df477199bbd",
+    "infra/network/compose.yaml": "5fc52fff27504a3ce68e3d3d081d58c4cf9bfeb1749a27ae737324da949ef506",
+    "infra/network/Caddyfile": "1fc9a31ee37a963490a98e850afaf07a13c7d6c1f8e4a62c25f9ee020eb42e6c",
+    "infra/network/turn-entrypoint.sh": "f28723a56f1e5a226ba680c3116644b80f97268807b9f95e59e28a1030b316ca"
+  }
+}

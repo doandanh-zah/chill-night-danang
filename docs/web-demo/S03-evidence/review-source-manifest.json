@@ -1,0 +1,29 @@
+{
+  "base": "3aa8be7274339bcdc73161251b81d9a9ed1dc9d7",
+  "branch": "codex/web-demo-s03-review",
+  "scope": "S03 isolated review worktree; shared snapshot browser relay fixture; no production modification",
+  "files": {
+    "infra/network/Caddyfile": "1fc9a31ee37a963490a98e850afaf07a13c7d6c1f8e4a62c25f9ee020eb42e6c",
+    "infra/network/Dockerfile": "0dafd68408da0211a7e5e6b023f8b93cb06ffa35ef211d4a82138df477199bbd",
+    "infra/network/README.md": "1c311ff08b24ba25a31c5e20b017f90ef5a9fa02521e633ca2833a88fc49ecce",
+    "infra/network/compose.cloudflare.yaml": "f09dffdf483d91a153c16b1e31d7b3049f89030e60b6018c319a9b6ec5ec0f10",
+    "infra/network/compose.yaml": "5fc52fff27504a3ce68e3d3d081d58c4cf9bfeb1749a27ae737324da949ef506",
+    "infra/network/network.env.example": "769532241da7fe454b6ec7087e54f35fabeeb3ce8db68264318c6736a47e4426",
+    "infra/network/turn-entrypoint.sh": "f28723a56f1e5a226ba680c3116644b80f97268807b9f95e59e28a1030b316ca",
+    "package-lock.json": "220f530de453bd42b55a9dc0b04cbedd19176b28e95e55c4a8306ecfeb116f18",
+    "package.json": "96fc576ec05cfbd184239574b91af59e982d113cd5dda404db0ea74d2f9ddbf9",
+    "server/network-config.mjs": "2c532853ea6ada72b149d4964eb06ff240dd19dd9db7c7f2873ad600cec332e8",
+    "server/network.mjs": "b06823e4807e31a7d61f830ea756ad6b8c62aa52fae9b946b652d43c22c1d65f",
+    "server/s03-network.test.mjs": "7f4f94559b042a00822a93e6efcf650ca304b0a194be9fdbe534cd0b26a47d9b",
+    "server/s03-voice.test.mjs": "c3c9efba58bb9a4173c88e609465cf63c85e9dc51b4826744ae8b9b1e4253289",
+    "server/turn-provider.mjs": "39f6c9b58ff313fdd893d9ed55b3d78364f73d2ee0953d5dcf97d47ec03231ed",
+    "src/interp.js": "b0a32dfeaa18fdc2f12193971e725ca92bfd5de3845d50e2642d08334d5bc2c9",
+    "src/net.js": "22817f5c6fc355de4661c7f50b993f9f006111391f3001d8ba403dc165061d94",
+    "src/voice.js": "8a4ffeac94728f2f4fa6e4d8b7d8b025d9ea55165bb58d0d95cd4e140dceea15",
+    "src/web-demo/network/controls.js": "eb7dfbb23c0b0e7eabecff02002b9b2f2c0ddebcf6637ebe97e9ae65bcabf489",
+    "src/web-demo/network/protocol.js": "18ba00c41281defada71c2c40c39211202e1c4bbbdf705965f2a8c2659568ac4",
+    "src/web-demo/network/session.js": "282d734d13917c56a29a10d5ac109fdc6147c5f95fb978ad244f40ed41dbfd66",
+    "tools/s03-network.html": "c12d8d0cfccd5718d932a3ace851a095b7a85524a561cc22e71610bf3e015f9f",
+    "tools/s03-verify-browser.mjs": "04798a93301eb3f69b4dfa6bf9b22089bffd05052c279f22e78e152fa4947301"
+  }
+}

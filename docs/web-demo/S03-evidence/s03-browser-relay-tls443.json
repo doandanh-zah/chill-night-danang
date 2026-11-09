@@ -1,0 +1,733 @@
+{
+  "date": "2026-11-09T09:42:46.408Z",
+  "scope": "8 contexts / 1 machine / fake microphone / isolated network fixture",
+  "checks": {
+    "concurrentEight": true,
+    "ninthRejected": true,
+    "versionRejected": true,
+    "dataStar": true,
+    "fakeMic28Pairs": true,
+    "muteDeafen": true,
+    "inputReplacement": true,
+    "voiceRetry": true,
+    "signalingReconnect": true,
+    "leaveRejoin": true,
+    "lateJoinBlocked": true,
+    "lockedDataReconnect": true,
+    "iceRotationWithIdentityPreserved": true,
+    "autoplayRecoveryFixture": true,
+    "hostLoss": true,
+    "denialAndCloseDuringPromptFixture": true,
+    "teardown": true
+  },
+  "errors": [],
+  "providerCredentialTtlSeconds": 7200,
+  "tls443Only": true,
+  "iceSource": "https://chillnight.thezah.space/api/ice",
+  "relayOnly": true,
+  "maxDurationSeconds": 120,
+  "resources": {
+    "browserCpuSeconds": 9.759648,
+    "cpuCoresAverage": 1.2172172611623846,
+    "browserRssMiB": 1794,
+    "scope": "Chromium incl. 8 contexts, audio encoding/decoding, controls, ninth/version-rejection pages already closed; no 3D. Other streams/system load can affect timings."
+  },
+  "voice": {
+    "seconds": 8.018,
+    "pairs": 28,
+    "peers": [
+      {
+        "connected": 7,
+        "uploadKbps": 271.2051573122125,
+        "downloadKbps": 265.65582378024527,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 266.03705961793054,
+        "downloadKbps": 266.2994135214785,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 266.02426471261236,
+        "downloadKbps": 266.2876255631424,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 266.12251886017697,
+        "downloadKbps": 264.83019164617997,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 266.0574393942061,
+        "downloadKbps": 266.7148678010417,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 266.0448942472395,
+        "downloadKbps": 265.0572341793536,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 262.94425468275455,
+        "downloadKbps": 266.76590250013453,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 266.0813943674341,
+        "downloadKbps": 266.7558932332799,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "protocol": "udp",
+            "relayProtocol": "tls"
+          }
+        ]
+      }
+    ]
+  },
+  "network": {
+    "phase": "hosting",
+    "host": true,
+    "mode": "managed",
+    "relayReady": true,
+    "relayOnly": true,
+    "peers": 7,
+    "counters": {
+      "received": 66,
+      "sent": 155,
+      "rejected": 0,
+      "backpressure": 0
+    },
+    "links": [
+      {
+        "admitted": true,
+        "ageMs": 196,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 83,
+        "bytesSent": 2541,
+        "bytesReceived": 2390
+      },
+      {
+        "admitted": true,
+        "ageMs": 87,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 73,
+        "bytesSent": 2539,
+        "bytesReceived": 2391
+      },
+      {
+        "admitted": true,
+        "ageMs": 154,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 74,
+        "bytesSent": 2541,
+        "bytesReceived": 2392
+      },
+      {
+        "admitted": true,
+        "ageMs": 155,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 69,
+        "bytesSent": 2543,
+        "bytesReceived": 2390
+      },
+      {
+        "admitted": true,
+        "ageMs": 126,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 65,
+        "bytesSent": 2539,
+        "bytesReceived": 2391
+      },
+      {
+        "admitted": true,
+        "ageMs": 54,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 64,
+        "bytesSent": 2540,
+        "bytesReceived": 2340
+      },
+      {
+        "admitted": true,
+        "ageMs": 152,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "relay",
+        "remoteType": "relay",
+        "protocol": "udp",
+        "relayProtocol": "tls",
+        "rttMs": 64,
+        "bytesSent": 2542,
+        "bytesReceived": 2390
+      }
+    ]
+  },
+  "passed": true
+}
