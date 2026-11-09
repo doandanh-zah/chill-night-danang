@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createProbeSupervisor,redactDiagnostic} from '../tools/s03-production-recorder.mjs';
+import {createProbeSupervisor,redactDiagnostic,publicStaticAssetPath} from '../tools/s03-production-recorder.mjs';
+
+test('public asset failure keeps only the same-origin asset pathname, dropping query and hash',()=>{
+ const site='https://preview.example',path='/assets/miquang/actors/pursuer-high.glb';
+ assert.equal(publicStaticAssetPath(site+path+'?token=private&room=ABCDE#credential=secret',site),path);
+ assert.equal(publicStaticAssetPath(site+'/assets/index-DzknV6DQ.js',site),'/assets/index-DzknV6DQ.js');
+});
+test('failure paths omit backend/session/signaling/third-party URLs and malformed input',()=>{
+ const site='https://preview.example';
+ for(const url of ['https://backend.example/assets/secret.glb?token=private',site+'/api/rooms/ABCDE/join?token=private',
+  site+'/peerjs/cnd-abcdef?token=private','https://preview.example.evil/assets/actor.glb',
+  'https://private:secret@preview.example/assets/actor.glb',site+'/assets/../api/session?token=private',
+  'https://cdn.example/assets/actor.glb','/assets/relative.glb','not a URL'])assert.equal(publicStaticAssetPath(url,site),undefined);
+});
 
 test('slow scene-start observation survives old1800ms threshold without duplicate probes',async()=>{
  let clock=0,calls=0,resolve;
