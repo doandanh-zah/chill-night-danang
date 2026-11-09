@@ -1,5 +1,7 @@
 # Next actual-Game render benchmark — CPU preparation only
 
+Status update: the first authorized attempt on be83337 was stopped and INVALIDATED due to a street-coordinate instrumentation bug. See S04-ACTUAL-GAME-ATTEMPT.md and S04-ACTUAL-GAME-GPU-DONE.json. CPU correction is prepared/tested; a new root grant and reviewed freeze are required. Preparation notes below describe the intended matrix, not passed GPU evidence.
+
 No new browser/GPU run. Latest assembly was inspected read-only (d6205d2 then5511a0b during preparation); these are **not** the final approved test freeze. Previous S04 static e153ad0 city measurements are not substituted for this actual V2 Game test. Wait for root's new GPU slot after S06 capture and S02 full round, and for the exact committed frozen source.
 
 Owned prepared harness: tools/s04-render/miquang-game-benchmark.mjs; browser driver miquang-game-frame.mjs; bounded plan/statistics miquang-game-plan.mjs. `node tools/s04-render/miquang-game-benchmark.mjs --prepare` launches nothing. Actual launch requires S04_SOURCE_ROOT, full40-character S04_SOURCE_REF and S04_GPU_GRANT equal to that SHA, after explicit root allocation. An old GPU-DONE marker does not authorize this new run. Source HEAD/clean tracked files/untracked served assets/byte hashes are checked before and after; no source response patching or copying another owner's WIP.
