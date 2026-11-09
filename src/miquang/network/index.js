@@ -6,6 +6,7 @@ export * from './snapshots.js';
 export * from './payloads.js';
 export * from './sections.js';
 export * from './cues.js';
+export * from './fuel.js';
 
 export function makeActionEnvelope(action) {
   const data = cloneWire(action);

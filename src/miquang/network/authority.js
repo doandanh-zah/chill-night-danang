@@ -1,6 +1,6 @@
 import { MIQUANG_VERSION } from '../contract.js';
 import { ROOM_LIMIT } from '../../web-demo/network/protocol.js';
-import { WIRE_LIMITS, RESULT_TYPE, validId, validRoundId, nonnegativeInt, validateActionEnvelope, validateRunHeader } from './validation.js';
+import { WIRE_LIMITS, RESULT_TYPE, validId, validEventId, validRoundId, nonnegativeInt, validateActionEnvelope, validateRunHeader } from './validation.js';
 
 function validContext(ctx, actorId, roundId) {
   const alive = ctx?.alivePlayers;
@@ -70,7 +70,7 @@ export function createRoundEventGate({ roundId, maxEvents = WIRE_LIMITS.eventsPe
   const seen = new Set(); let closed = false;
   return {
     once(event, commit) {
-      if (closed || event?.roundId !== roundId || !validId(event?.eventId) || typeof commit !== 'function' || commit.constructor?.name === 'AsyncFunction') return { accepted: false, reason: 'invalid-host-event' };
+      if (closed || event?.roundId !== roundId || !validEventId(event?.eventId) || typeof commit !== 'function' || commit.constructor?.name === 'AsyncFunction') return { accepted: false, reason: 'invalid-host-event' };
       if (seen.has(event.eventId)) return { accepted: false, reason: 'event-replayed' };
       if (seen.size >= maxEvents) return { accepted: false, reason: 'event-ledger-full' };
       seen.add(event.eventId);

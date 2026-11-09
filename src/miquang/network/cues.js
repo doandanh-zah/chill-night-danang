@@ -1,4 +1,4 @@
-import { validId, validRoundId, positiveInt } from './validation.js';
+import { validId, validEventId, validRoundId, positiveInt } from './validation.js';
 
 // Consumes normalized cues from an already validated HOST snapshot. No new wire
 // messages, RTC processing, continuous parameters or higher send frequency.
@@ -8,7 +8,7 @@ export function createOneShotGate({ roundId, hostPeerId, cueIds, now=()=>perform
     cueIds.some(id=>!validId(id))||new Set(cueIds).size!==cueIds.length||!positiveInt(burst,16)||!positiveInt(perSecond,16)||
     !Number.isFinite(minGapMs)||minGapMs<100||minGapMs>10000||!positiveInt(maxEvents,4096)||typeof now!=='function')throw Error('invalid-cue-gate');
   const seen=new Set(),lastCue=new Map(),allowed=new Set(cueIds);let tokens=burst,last=null,closed=false;
-  const valid = (event) => event?.roundId===roundId&&validId(event?.eventId)&&allowed.has(event?.cueId);
+  const valid = (event) => event?.roundId===roundId&&validEventId(event?.eventId)&&allowed.has(event?.cueId);
   return {
     accept(peerId,event) {
       if(closed)return{accepted:false,reason:'closed'};
