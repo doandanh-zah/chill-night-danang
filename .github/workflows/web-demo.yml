@@ -3,8 +3,6 @@ name: Web demo integration
 on:
   pull_request:
     branches: [main, codex/unity-port]
-  push:
-    branches: [codex/web-demo-integration-review]
 
 permissions:
   contents: read

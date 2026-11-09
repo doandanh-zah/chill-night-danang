@@ -1,0 +1,73 @@
+{
+  "head": "e6a6de2da2e3330bbcf92cd9a69346f36d7b30b4",
+  "kind": "actual-Game-two-context-targeted-fixtures",
+  "fixturePositionsAndQuestSetup": true,
+  "renderBypass": false,
+  "relay": false,
+  "media": false,
+  "checks": {
+    "malformedTransportSurvival": {
+      "packets": 8,
+      "hostFrames": 20,
+      "unchangedPose": true
+    },
+    "validGeneratedWalking": {
+      "x": 471.26,
+      "z": 565.42
+    },
+    "validGeneratedBike": {
+      "flags": 50,
+      "bike": 0,
+      "finiteYaw": true,
+      "pose": [
+        471.26,
+        564.84
+      ]
+    },
+    "actualDataReconnect": {
+      "sameGameAndIdentity": true,
+      "forcedSnapshotRepairedQuest": true,
+      "carrierRetained": true
+    },
+    "carrierDepartureAndRecovery": {
+      "actualQuit": true,
+      "droppedForRemainingPlayer": true,
+      "takeValidated": true
+    },
+    "hostLossCleanup": {
+      "gameNull": true,
+      "message": "Mất kết nối với chủ phòng.",
+      "overlayHidden": true,
+      "rim": 0
+    },
+    "liveQualityControl": {
+      "settings": "high",
+      "scene": "low",
+      "feedback": "Hiệu ứng và độ phân giải đã đổi. Chi tiết cảnh áp dụng từ vòng sau.",
+      "post": "high"
+    },
+    "cutsceneAndEndcardResize": {
+      "renders": 1,
+      "fov": 28,
+      "rim": 0,
+      "fade": 0,
+      "hide": "hidden"
+    },
+    "nextRoundQualityAndReplay": {
+      "quality": "high",
+      "fov": 72,
+      "breaths": 3,
+      "override": false,
+      "rim": 0
+    },
+    "hidingContinuousYaw": {
+      "entered": true,
+      "overlay": "locker",
+      "exitLocal": true,
+      "exitMe": true,
+      "exitOverlay": "hidden",
+      "frames": 240
+    }
+  },
+  "errors": []
+}
