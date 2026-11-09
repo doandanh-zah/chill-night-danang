@@ -1,6 +1,6 @@
 {
   "status": "released-to-coordinator-with-open-actor-blocker",
-  "sourceHead": "f7fd14506809987c81ea1590ff0c89cb2faf3a5c",
+  "sourceHead": "e425da30b348f55f18a0491a8b3ab0fa314d6097",
   "browserFixturesClosed": true,
   "furtherGpuWorkPlanned": true,
   "requiresCoordinatorRegrant": true,
@@ -8,5 +8,6 @@
   "reason": "Sleeve/body region + surface harmonic skin fix now passes full-edge capture gates on both LODs at five times (max<=4x, p99<=2x). Initial broken source fixture is rejected by the same gate. GPU remains released to S02; targeted visual recapture requires a fresh coordinator grant.",
   "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
   "cpuCaptureStretchPassed": true,
-  "readyForTargetedRecapture": true
+  "readyForTargetedRecapture": true,
+  "releasedSourceHead": "f7fd14506809987c81ea1590ff0c89cb2faf3a5c"
 }
