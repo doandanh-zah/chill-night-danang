@@ -1,6 +1,7 @@
 import { MIQUANG_VERSION } from '../contract.js';
 import { DEFAULT_CATALOG, FIXTURE_ANCHORS, LIMITS, normalizeCatalog, touristValuation, seededNumber } from './catalog.js';
 import { owns, planInventory, validId, validQty } from './inventory.js';
+import { revisionMatches, stampEconomyChange, rememberAction } from './concurrency.js';
 export { applyInventoryTransaction } from './inventory.js';
 export { DEFAULT_CATALOG, FIXTURE_ANCHORS, LIMITS, REQUIRED_PURCHASES } from './catalog.js';
 
@@ -44,6 +45,7 @@ export function createEconomy({ seed, playerIds, catalog = DEFAULT_CATALOG, anch
     recoverySiteId: anchors.cashSites[0].id,
     tourists: Object.fromEntries(anchors.tourists.map(tourist => [tourist.id, { id: tourist.id, window: 0, availableAt: 0, offer: null }])),
     drops: {}, nextDrop: 1, processed: [], receipts: [], lastAt: {}, now: 0,
+    replayFloor: 0, resourceRevisions: {}, fuelSites: {},
   };
 }
 
@@ -80,7 +82,7 @@ export function advanceEconomy(state, context) {
   const changed = JSON.stringify([state.shops, state.cashSites, state.tourists]) !== JSON.stringify([next.shops, next.cashSites, next.tourists]);
   next.roundId = context.roundId;
   next.revision += changed || state.roundId === null ? 1 : 0;
-  return { accepted: true, state: next, events: [] };
+  return { accepted: true, state: stampEconomyChange(state, next), events: [] };
 }
 
 function moveInventory(state, transaction) {
@@ -139,8 +141,7 @@ export function reduceEconomy(state, actorId, action, context) {
     return no(state, 'invalid_host_context');
   }
   if (state.processed.some(entry => entry.actorId === actorId && entry.actionId === action.actionId)) return no(state, 'replay');
-  // Global compare-and-swap prevents replay even after bounded receipt/cache eviction.
-  if (!Number.isSafeInteger(action.expectedRevision) || action.expectedRevision !== state.revision) return no(state, 'stale_revision');
+  if (!revisionMatches(state, actorId, action)) return no(state, 'stale_revision');
   if (context.now < (state.lastAt[actorId] ?? -LIMITS.cooldownMs) + LIMITS.cooldownMs) return no(state, 'cooldown');
   const next = structuredClone(state);
   maintain(next, context.now);
@@ -249,13 +250,13 @@ export function reduceEconomy(state, actorId, action, context) {
   next.roundId = context.roundId;
   next.revision++;
   next.lastAt[actorId] = context.now;
-  next.processed = [...next.processed, { actorId, actionId: action.actionId }].slice(-LIMITS.replayCount);
+  rememberAction(next, actorId, action.actionId, LIMITS.replayCount);
   if (receipt) {
     receipt = { ...receipt, id: `receipt_${next.revision}`, actorId, actionId: action.actionId, at: context.now };
     next.receipts = [...next.receipts, receipt].slice(-LIMITS.receiptCount);
     events.push({ type: 'economy_receipt', ...receipt });
   }
-  return { accepted: true, state: next, events };
+  return { accepted: true, state: stampEconomyChange(state, next, { actors: [actorId] }), events };
 }
 
 // HOST INTERNAL lifecycle hook. All holdings go to the known reachable cash-site apron.
@@ -276,18 +277,54 @@ export function recoverPlayerEconomy(state, actorId, context, { disconnect = fal
   next.roundId = context.roundId;
   next.now = context.now;
   next.revision++;
-  return { accepted: true, state: next, events: [{ type: 'holdings_recovered', actorId, siteId: next.recoverySiteId }] };
+  return { accepted: true, state: stampEconomyChange(state, next, { actors: [actorId] }), events: [{ type: 'holdings_recovered', actorId, siteId: next.recoverySiteId }] };
 }
 
 export function registerEconomyPlayer(state, actorId, context) {
   if (!hostContext(state, context) || !validId(actorId) || owns(state.wallets, actorId) || Object.keys(state.wallets).length >= LIMITS.players) return no(state, 'invalid_join');
-  return { accepted: true, state: { ...state, roundId: context.roundId, now: context.now, revision: state.revision + 1,
-    wallets: { ...state.wallets, [actorId]: 0 }, inventories: { ...state.inventories, [actorId]: {} } }, events: [] };
+  return { accepted: true, state: stampEconomyChange(state, { ...state, roundId: context.roundId, now: context.now, revision: state.revision + 1,
+    wallets: { ...state.wallets, [actorId]: 0 }, inventories: { ...state.inventories, [actorId]: {} } }, { actors: [actorId] }), events: [] };
+}
+
+// HOST INTERNAL ONLY. S01 supplies approved reachable fuel anchors. S03 must
+// support the optional fuelSites snapshot section before S02 enables this hook.
+// Finite one-time seeding; no client create/refill action and no guessed locations.
+export function seedWorldFuelDrops(state, fuelSites, context) {
+  const point = p => record(p) && [p.x, p.z].every(n => Number.isFinite(n) && Math.abs(n) <= 1_000_000);
+  if (!hostContext(state, context) || !Array.isArray(fuelSites) || fuelSites.length < 1 || fuelSites.length > 16 ||
+      !Array.isArray(context.approvedFuelSiteIds)) return no(state, 'invalid_fuel_sites');
+  if (Object.keys(state.fuelSites || {}).length + fuelSites.length > 16) return no(state, 'fuel_site_limit');
+  const seen = new Set();
+  for (const site of fuelSites) {
+    if (!record(site) || !validId(site.id) || seen.has(site.id) || !['firewood', 'charcoal'].includes(site.itemId) ||
+        !validQty(site.qty) || !point(site) || !point(site.approach ?? site)) return no(state, 'invalid_fuel_sites');
+    if (!context.approvedFuelSiteIds.includes(site.id)) return no(state, 'fuel_site_not_approved');
+    if (owns(state.fuelSites || {}, site.id) || owns(state.cashSites, site.id)) return no(state, 'fuel_site_already_seeded');
+    seen.add(site.id);
+  }
+  for (const itemId of ['firewood', 'charcoal']) {
+    const held = Object.values(state.inventories).reduce((sum, inventory) => sum + (inventory[itemId] || 0), 0);
+    const dropped = Object.values(state.drops).reduce((sum, drop) => sum + (drop.itemId === itemId ? drop.qty : 0), 0);
+    const added = fuelSites.reduce((sum, site) => sum + (site.itemId === itemId ? site.qty : 0), 0);
+    if (held + dropped + added > LIMITS.dropQuantity) return no(state, 'resource_limit');
+  }
+  const next = structuredClone(state);
+  next.fuelSites ||= {};
+  for (const site of fuelSites) {
+    next.fuelSites[site.id] = { id: site.id, itemId: site.itemId, x: site.x, z: site.z,
+      approach: { x: (site.approach ?? site).x, z: (site.approach ?? site).z } };
+    addDrop(next, site.id, site.itemId, site.qty);
+  }
+  next.roundId = context.roundId;
+  next.now = context.now;
+  next.revision++;
+  return { accepted: true, state: stampEconomyChange(state, next), events: [{ type: 'world_fuel_seeded', siteIds: [...seen] }] };
 }
 
 // Public view data excludes seed, hidden valuations, replay cache, and authority functions.
 export function economySnapshot(state) {
   const { version, roundId, revision, wallets, inventories, shops, cashSites, drops, tourists, receipts, now, fixtureAnchors } = state;
   return structuredClone({ version, roundId, revision, wallets, inventories, shops, cashSites, drops, tourists, receipts: receipts.slice(-8), now,
+    ...(Object.keys(state.fuelSites || {}).length ? { fuelSites: state.fuelSites } : {}),
     fixtureAnchors, items: state.catalog.items, limits: { stack: LIMITS.stack, price: LIMITS.price, riskyAbove: LIMITS.riskyAbove } });
 }

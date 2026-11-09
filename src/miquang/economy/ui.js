@@ -54,16 +54,19 @@ export function createEconomyUI({ actorId, sendAction, nextActionId }) {
   let snapshot = null;
   let risk = null;
   let disposed = false;
-  const submit = payload => {
+  const riskFingerprint = (view, touristId) => view ? JSON.stringify([
+    view.roundId, view.wallets[actorId], view.inventories[actorId], view.tourists[touristId],
+  ]) : null;
+  const submit = (payload, expectedRevision = snapshot?.revision) => {
     if (disposed || !snapshot?.roundId) return { accepted: false, reason: 'unavailable' };
     const actionId = nextActionId();
     if (!validId(actionId)) return { accepted: false, reason: 'invalid_action_id' };
-    const action = { ...payload, version: MIQUANG_VERSION, roundId: snapshot.roundId, expectedRevision: snapshot.revision, actionId };
+    const action = { ...payload, version: MIQUANG_VERSION, roundId: snapshot.roundId, expectedRevision, actionId };
     try { sendAction(action); } catch { return { accepted: false, reason: 'send_failed' }; }
     return { accepted: true, action };
   };
   return {
-    update(next) { if (!disposed) { snapshot = next; if (risk && (risk.revision !== next.revision || risk.roundId !== next.roundId)) risk = null; } },
+    update(next) { if (!disposed) { snapshot = next; if (risk && risk.fingerprint !== riskFingerprint(next, risk.touristId)) risk = null; } },
     model() { return snapshot && !disposed ? getEconomyViewModel(snapshot, actorId) : null; },
     buy(shopId, itemId, qty = 1) {
       return submit({ kind: snapshot?.shops[shopId]?.kind === 'vendor' ? 'vendor_buy' : 'shop_buy', shopId, itemId, qty });
@@ -72,7 +75,8 @@ export function createEconomyUI({ actorId, sendAction, nextActionId }) {
       const parsed = parseOfferPrice(text);
       if (!parsed.accepted) return parsed;
       if (parsed.risky) {
-        risk = { touristId, price: parsed.price, revision: snapshot?.revision, roundId: snapshot?.roundId };
+        risk = { touristId, price: parsed.price, revision: snapshot?.revision, roundId: snapshot?.roundId,
+          fingerprint: riskFingerprint(snapshot, touristId) };
         return { accepted: false, needsConfirmation: true, reason: 'risk_confirmation_required',
           message: `Chào ${formatGameCash(parsed.price)} sẽ làm CẢ ĐỘI mất 1 mạng chung. Vẫn chào giá?` };
       }
@@ -80,12 +84,15 @@ export function createEconomyUI({ actorId, sendAction, nextActionId }) {
       return submit({ kind: 'offer_water', touristId, price: parsed.price });
     },
     confirmRisk() {
-      if (!risk || risk.revision !== snapshot?.revision || risk.roundId !== snapshot?.roundId) return { accepted: false, reason: 'stale_revision' };
+      if (!risk || risk.roundId !== snapshot?.roundId || risk.fingerprint !== riskFingerprint(snapshot, risk.touristId)) return { accepted: false, reason: 'stale_revision' };
       const pending = risk;
       risk = null;
-      return submit({ kind: 'offer_water', touristId: pending.touristId, price: pending.price, confirmRisk: true });
+      // Preserve the revision at which the player saw this quote. Never silently
+      // rebase a pending confirmation to a newer host snapshot.
+      return submit({ kind: 'offer_water', touristId: pending.touristId, price: pending.price, confirmRisk: true }, pending.revision);
     },
     cancelRisk() { risk = null; },
+    hasRiskConfirmation() { return !!risk; },
     reply(touristId, offerId, reply) { return submit({ kind: 'trade_reply', touristId, offerId, reply }); },
     drop(itemId, qty = 1) { return submit({ kind: 'drop_item', itemId, qty }); },
     take(dropId, qty = 1) { return submit({ kind: 'take_item', dropId, qty }); },
@@ -148,23 +155,22 @@ export function createEconomyView({ mount, actorId, sendAction, nextActionId }) 
   const counterArea = doc.createElement('div'); dealArea.append(counterArea);
   root.append(style, title, wallet, inventory, shopArea, dealArea, riskArea, status, error);
   mount.append(root);
-  let lastRevision;
-  let lastRoundId;
+  let lastRenderKey;
   let counterText = null;
   return {
     update(snapshot, { shopId = null, touristId = null } = {}) {
       ui.update(snapshot);
-      const changed = lastRevision !== snapshot.revision || lastRoundId !== snapshot.roundId ||
-        selection.shopId !== shopId || selection.touristId !== touristId;
       if (selection.touristId !== touristId) { ui.cancelRisk(); riskArea.hidden = true; }
       selection = { shopId, touristId };
-      if (lastRevision !== snapshot.revision || lastRoundId !== snapshot.roundId) riskArea.hidden = true;
-      lastRevision = snapshot.revision;
-      lastRoundId = snapshot.roundId;
+      if (!ui.hasRiskConfirmation()) riskArea.hidden = true;
       const model = ui.model();
       if (!model) { root.hidden = true; return; }
       root.hidden = false;
       const offer = model.offers.find(entry => entry.touristId === touristId);
+      const shop = model.shops.find(entry => entry.id === shopId);
+      const renderKey = JSON.stringify([snapshot.roundId, model.wallet, model.slots, shop, offer, selection]);
+      const changed = renderKey !== lastRenderKey;
+      lastRenderKey = renderKey;
       const counterLabel = offer ? `Khách trả ${formatGameCash(offer.counterPrice)}. Còn ${Math.max(0, Math.ceil((offer.expiresAt - snapshot.now) / 1000))} giây.` : '';
       if (!changed) { if (counterText) counterText.textContent = counterLabel; return; }
       wallet.textContent = `Ví: ${model.walletText} · Túi ${model.slots.filter(Boolean).length}/6 loại đồ`;
@@ -175,7 +181,6 @@ export function createEconomyView({ mount, actorId, sendAction, nextActionId }) 
         inventory.append(row);
       }
       shopArea.replaceChildren();
-      const shop = model.shops.find(entry => entry.id === shopId);
       if (shop) for (const item of shop.products) {
         const row = doc.createElement('p'); row.textContent = `${item.label} · ${formatGameCash(item.price)} · Còn ${item.stock}`;
         const buy = button('Mua 1', () => feedback(ui.buy(shopId, item.itemId)), row);
