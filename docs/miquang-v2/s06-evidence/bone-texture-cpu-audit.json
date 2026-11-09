@@ -1,0 +1,144 @@
+{
+  "scope": "Small CPU-only audit on actual fallback GLB geometry/skin/clips, image references removed only to avoid DOM decode. No renderer/WebGL context, browser, GPU upload, frame timing, Blender or runtime/asset edit.",
+  "threeVersion": "186",
+  "asset": {
+    "file": "public/assets/models/realism/player.glb",
+    "bytes": 8625104,
+    "sha256": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3",
+    "skinnedMeshes": 6,
+    "sourceUniqueSkeletons": 1,
+    "skinJoints": 53
+  },
+  "clone": {
+    "uniqueSkeletonsPerActor": 6,
+    "uniqueBoneObjectsPerActor": 53,
+    "boneObjectOrderSharedWithinActor": true,
+    "inverseBindArraySharedWithinActor": true,
+    "bindMatricesIdentical": true,
+    "meshWorldMatricesIdentical": true,
+    "bindModes": [
+      "attached"
+    ],
+    "geometrySharedAcrossActorClones": true,
+    "materialsSharedAcrossUntintedActorClones": true,
+    "boneObjectsDisjointBetweenActors": true,
+    "otherActorPoseUnchanged": true
+  },
+  "cpuPalette": {
+    "unpaddedBoneMatricesBytes": 3392,
+    "palettes": [
+      {
+        "bones": 53,
+        "width": 16,
+        "height": 16,
+        "cpuDataBytes": 4096,
+        "imageDataAliasesBoneMatrices": true,
+        "floatRGBA": true,
+        "generateMipmaps": false
+      },
+      {
+        "bones": 53,
+        "width": 16,
+        "height": 16,
+        "cpuDataBytes": 4096,
+        "imageDataAliasesBoneMatrices": true,
+        "floatRGBA": true,
+        "generateMipmaps": false
+      },
+      {
+        "bones": 53,
+        "width": 16,
+        "height": 16,
+        "cpuDataBytes": 4096,
+        "imageDataAliasesBoneMatrices": true,
+        "floatRGBA": true,
+        "generateMipmaps": false
+      },
+      {
+        "bones": 53,
+        "width": 16,
+        "height": 16,
+        "cpuDataBytes": 4096,
+        "imageDataAliasesBoneMatrices": true,
+        "floatRGBA": true,
+        "generateMipmaps": false
+      },
+      {
+        "bones": 53,
+        "width": 16,
+        "height": 16,
+        "cpuDataBytes": 4096,
+        "imageDataAliasesBoneMatrices": true,
+        "floatRGBA": true,
+        "generateMipmaps": false
+      },
+      {
+        "bones": 53,
+        "width": 16,
+        "height": 16,
+        "cpuDataBytes": 4096,
+        "imageDataAliasesBoneMatrices": true,
+        "floatRGBA": true,
+        "generateMipmaps": false
+      }
+    ],
+    "distinctCpuDataTextureObjects": 6,
+    "gpuTexturesActuallyAllocated": 0
+  },
+  "expectedRenderedDelta": {
+    "addedActors": 7,
+    "palettesPerActor": 6,
+    "textureCount": 42,
+    "cpuPaletteBytes": 172032,
+    "gpuTexelBytesAssumingRGBA32FNoMips": 172032,
+    "logicalCpuPlusGpuPayloadBytes": 344064,
+    "notMeasuredPhysicalRam": true
+  },
+  "withinActorSharingExperiment": {
+    "temporaryInMemoryFixtureOnly": true,
+    "poseChecks": [
+      {
+        "clip": "idle",
+        "time": 0.3,
+        "palettesIdentical": true,
+        "sampledVertices": 18,
+        "maxVertexError": 0
+      },
+      {
+        "clip": "walk",
+        "time": 0.2,
+        "palettesIdentical": true,
+        "sampledVertices": 18,
+        "maxVertexError": 0
+      },
+      {
+        "clip": "run",
+        "time": 0.25,
+        "palettesIdentical": true,
+        "sampledVertices": 18,
+        "maxVertexError": 0
+      }
+    ],
+    "sourceRuntimeUnchanged": true,
+    "textureDisposeEventsForSixAllocatedCpuPalettes": 6
+  },
+  "possibleSavings": {
+    "forSevenAddedActors": {
+      "paletteCountFrom": 42,
+      "paletteCountTo": 7,
+      "cpuBytesSaved": 143360,
+      "gpuTexelBytesSaved": 143360
+    },
+    "forEightActors": {
+      "paletteCountFrom": 48,
+      "paletteCountTo": 8,
+      "cpuBytesSaved": 163840,
+      "gpuTexelBytesSaved": 163840,
+      "skeletonMatrixProductsPerFrameFrom": 2544,
+      "skeletonMatrixProductsPerFrameTo": 424
+    },
+    "measuredFrameTimeSaving": null,
+    "drawCallsOrVertexSkinningWorkReduced": false,
+    "animationMixerOrBoneHierarchyCountReduced": false
+  }
+}
