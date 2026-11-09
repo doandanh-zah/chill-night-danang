@@ -49,7 +49,7 @@ export class Game extends GameAuthority{
   this.shopColliders=this.economyView&&Number.isFinite(shopRadius)?rawAnchors.shops.map(s=>({x:s.x,z:s.z,r:shopRadius})):[];
   level.dynamic.push(...this.shopColliders);
   this.props=new QuestProps({scene:this.scene,modules,heightAt:(x,z)=>level.visualHeightAt(x,z),assets:this.propAssets||{},quality:this.quality,onAssetGap:gap=>console.info('[miquang] prop gap',gap)});
-  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.heightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
+  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.visualHeightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
   this.ui=new GameplayUI(this);this.navigation=new NavigationHud(level,anchors);
   const n=modules.network,sectionValidators=createSectionValidators({anchors,playerIds:roster.map(p=>p.id),streetVersion:modules.street.STREET_VERSION,fuelSites,networkValidators:modules.network});this.sectionValidators=sectionValidators;
   const payloadValidators=n.createPayloadValidators();
@@ -129,12 +129,14 @@ export class Game extends GameAuthority{
   for(const p of this.players.values()){
    const actual=state.players[p.id];if(!actual)continue;if(this.isHost)Object.assign(p,actual);if(p.id===this.myId)continue;
    const shown={x:actual.x,z:actual.z,yaw:actual.yaw};if(!this.isHost)p.track.sample(shown,performance.now(),dt);
-   p.view?.update({x:shown.x,y:this.level.heightAt(shown.x,shown.z),z:shown.z,yaw:shown.yaw+Math.PI,pitch:actual.pitch,speed:actual.speed,torchOn:actual.flash,visible:actual.connected,cameraDistance:Math.hypot(this.me.x-shown.x,this.me.z-shown.z)},dt);
+   p.view?.update({x:shown.x,y:this.level.visualHeightAt(shown.x,shown.z),z:shown.z,yaw:shown.yaw+Math.PI,pitch:actual.pitch,speed:actual.speed,torchOn:actual.flash,visible:actual.connected,cameraDistance:Math.hypot(this.me.x-shown.x,this.me.z-shown.z)},dt);
   }
   const ghost={...this.mon};if(!this.isHost)this.monTrack.sample(ghost,performance.now(),dt);
-  this.mview.update({x:ghost.x,y:this.level.heightAt(ghost.x,ghost.z),z:ghost.z,yaw:ghost.yaw+Math.PI,speed:ghost.v,animation:ghost.a,state:ghost.s,visible:state.elapsed>=30,cameraDistance:Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z)},dt);
-  this.flashPool.update({local:{on:this.me.flash},remotes:[...this.players.values()].filter(p=>p.id!==this.myId&&p.connected).map(p=>({id:p.id,on:p.flash===true,origin:p.view.lightOrigin,direction:p.view.lightDir}))});
-  this.economyView?.update(state.economy,dt,this.camera);this.fuelView?.update(state.economy);this.props.update(state,dt);for(const root of this.props.view?.root.children||[])if(!this.preparedProps.has(root)){this.flashPool.prepare?.(root);this.preparedProps.add(root);}this.streetView.update(state.street,dt,this.camera);this.navigation.update(this,state,getLang());this.ui.update(state,objectives);
+  this.mview.update({x:ghost.x,y:this.level.visualHeightAt(ghost.x,ghost.z),z:ghost.z,yaw:ghost.yaw+Math.PI,speed:ghost.v,animation:ghost.a,state:ghost.s,visible:state.elapsed>=30,cameraDistance:Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z)},dt);
+  this.economyView?.update(state.economy,dt,this.camera);this.fuelView?.update(state.economy);this.props.update(state,dt);for(const root of this.props.view?.root.children||[])if(!this.preparedProps.has(root)){this.flashPool.prepare?.(root);this.preparedProps.add(root);}this.streetView.update(state.street,dt,this.camera);
+  const playerBeams=[...this.players.values()].filter(p=>p.id!==this.myId&&p.connected).map(p=>({id:p.id,on:p.flash===true,origin:p.view.lightOrigin,direction:p.view.lightDir}));
+  const streetBeams=(this.streetView.lightSources?.()||[]).sort((a,b)=>Math.hypot(a.lightOrigin.x-this.me.x,a.lightOrigin.z-this.me.z)-Math.hypot(b.lightOrigin.x-this.me.x,b.lightOrigin.z-this.me.z)).map(a=>({id:a.id,on:a.on===true,origin:a.lightOrigin,direction:a.lightDir}));
+  this.flashPool.update({local:{on:this.me.flash},remotes:[...playerBeams,...streetBeams].slice(0,7)});this.navigation.update(this,state,getLang());this.ui.update(state,objectives);
   this.world.monsterPos=state.elapsed>=30?ghost:null;this.world.update(this.time,this.camera.position);
   const threat=ghost.s==='chase',distance=Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z);this.fear+=(Math.max(threat?.65:0,state.elapsed>=30?Math.max(0,1-distance/20)*.6:0)-this.fear)*Math.min(1,dt*3);this.hit=Math.max(0,this.hit-dt*2);this.deadFx=recovering?.35:0;
   if(threat&&!this.lastThreat)this.post?.triggerAnalog?.('threat');this.lastThreat=threat;this.audio.updateListener(this.camera);this.audio.setTension(this.fear,threat);this.audio.heartbeat?.(dt,this.fear);
