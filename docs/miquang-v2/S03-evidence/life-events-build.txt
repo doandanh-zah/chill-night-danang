@@ -24,22 +24,22 @@ dist/assets/protocol-DQmKSbrw.js                      1.56 kB │ gzip:   0.85 k
 dist/assets/copy-B87g-cAq.js                          3.45 kB │ gzip:   1.63 kB
 dist/assets/props-CZXhXpGi.js                         4.17 kB │ gzip:   1.94 kB
 dist/assets/render-BRuXeOz5.js                        4.32 kB │ gzip:   2.15 kB
-dist/assets/world-fuel-Cj4KOhg8.js                    4.56 kB │ gzip:   2.02 kB
+dist/assets/world-fuel-B4KrSRrS.js                    4.56 kB │ gzip:   2.02 kB
 dist/assets/BufferGeometryUtils-BSdMFMGo.js           4.75 kB │ gzip:   1.39 kB
 dist/assets/anchors-Ym9wxEjb.js                       4.86 kB │ gzip:   2.42 kB
-dist/assets/fuel-BV1mMuUj.js                          7.75 kB │ gzip:   2.92 kB
+dist/assets/fuel-Dnd6Z43Q.js                          7.78 kB │ gzip:   2.95 kB
 dist/assets/economy-view-D5miuhRN.js                  8.37 kB │ gzip:   3.86 kB
 dist/assets/audio-BuNjeg5S.js                         8.62 kB │ gzip:   3.76 kB
 dist/assets/street-space-BLPJjKQa.js                 10.46 kB │ gzip:   5.03 kB
 dist/assets/actors-CERNabpd.js                       13.22 kB │ gzip:   5.80 kB
 dist/assets/ritual-CB1zT_bc.js                       13.95 kB │ gzip:   5.69 kB
-dist/assets/network-D85UvBr9.js                      15.28 kB │ gzip:   5.76 kB
+dist/assets/network-C6NKUYPb.js                      15.28 kB │ gzip:   5.76 kB
 dist/assets/economy-ZNZs14IA.js                      17.55 kB │ gzip:   6.22 kB
 dist/assets/street-DKVPW029.js                       21.38 kB │ gzip:   8.17 kB
 dist/assets/catalog-C-Yqk_65.js                      36.42 kB │ gzip:  13.83 kB
 dist/assets/GLTFLoader-lt2IoVPB.js                   44.31 kB │ gzip:  13.17 kB
 dist/assets/three.core-DlcGUuek.js                  274.57 kB │ gzip:  73.78 kB
 dist/assets/analog-BMi3iHXt.js                      353.49 kB │ gzip:  85.39 kB
-dist/assets/index-D1P2Fn40.js                       460.16 kB │ gzip: 155.38 kB
+dist/assets/index-QCQG9po6.js                       460.16 kB │ gzip: 155.38 kB
 
-✓ built in 952ms
+✓ built in 1.56s

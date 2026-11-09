@@ -23,7 +23,7 @@
   },
   "tests": {
     "s03": {
-      "passed": 61,
+      "passed": 62,
       "failed": 0
     },
     "baselineS02Authority": {
@@ -35,5 +35,7 @@
   "buildPassed": true,
   "gpuOrBrowserRun": false,
   "providerOrServerRuntimeChange": false,
-  "independentResumeFix": "3aacaee3894bd450e710f2d9125b9a3c7663f1c5 /PR54, root integrated separately"
+  "independentResumeFix": "3aacaee3894bd450e710f2d9125b9a3c7663f1c5 /PR54, root integrated separately",
+  "roundoffCorrection": "5fd0437ad77861356c86d21cee2841f4825df11a",
+  "clockRoundoffBound": "2*Number.EPSILON*Math.max(1,elapsed*1000) ms; <=2.7e-7ms at seven-day cap; genuine .01/1ms future rejected"
 }
