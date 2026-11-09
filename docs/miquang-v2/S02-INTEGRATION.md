@@ -1,6 +1,6 @@
 # S02 V2 central integration
 
-Runtime checkpoint `02effbb` on `codex/miquang-v2-s02`; draft [PR41](https://github.com/doandanh-zah/chill-night-danang/pull/41), base main. Original shared worktree and other owners' files remain untouched. Root assembles and releases; S02 has not merged main, deployed, changed providers or purchased resources.
+Played runtime checkpoint `02effbb` on `codex/miquang-v2-s02`; draft [PR41](https://github.com/doandanh-zah/chill-night-danang/pull/41), base main. Original shared worktree and other owners' files remain untouched. Root assembles and releases; S02 has not merged main, deployed, changed providers or purchased resources.
 
 ## Authority and transport
 
@@ -37,3 +37,8 @@ Current frozen composed QA source is `1eac2a54b7f339324b310fe5d0ca3c086399888b`:
 `tools/miquang-gameplay-ui.mjs` is DOM-only Chromium at desktop, phone portrait and landscape, with a fixture projection and WebGL disabled. It verifies stock/wait updates, quote retention, relevant risk reset, counteroffer expiry, disposal guards, six-slot HUD separation, focus and bounds. Existing evidence is distinct from actual Game traces.
 
 Actual browser attempt details and the latest GPU release state are recorded in `S02-REPORT.md`, `S02-GPU-DONE.json` and `s02-evidence/browser/`. Earlier `ac127a0` evidence predates the C1 trial, fuel/economy views, cadence fixes and current actor source; it must not establish current acceptance. No physical phone, WAN/forced TURN, real-microphone, human audio audition, eight-rendered-client or final appearance acceptance is implied by local contexts. Root owns remaining release review and production decisions.
+
+
+## Post-playtest handoff
+
+Played source remains `1eac2a5`. Subsequent separate commits: `2a5802b` supplies S04's requested DEV-only benchmarkV1 hooks (real seeded solo start; manual rAF/worker guards and fresh resume clocks); `5fcdafa` fixes populated recovery-feed overlap with a three-viewport DOM regression; `0be466a` retains up to16 sanitized S03 host-loss events before teardown, inspectable locally through DEV `__cnd.transportFailure`. These pass CPU/lifecycle/build checks; they have not been exercised in another whole-Game WebGL run. S04 should freeze the new composed source for its own matrix and retain that distinction. No S02 GPU processes remain.

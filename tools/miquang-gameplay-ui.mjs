@@ -29,10 +29,13 @@ try{for(const [width,height] of [[1280,800],[390,844],[844,390]]){
   const snap=window.game.projection();Object.assign(snap.economy.inventories.p0,{rice_noodles:1,pork:1,shrimp:1,seasoning:1,herbs:1});
   window.ui.update(snap,{kitchen:{complete:false,stage:'setup',steps:[{label:'Thêm nước, tôm thịt và nêm nước dùng'}]},altar:{complete:false},final:{ready:false}});
   document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('feed').textContent='One shared life lost. Holdings are at the first cash point. Collect them together before returning to the kitchen.';
   document.getElementById('nav-target').textContent='Quầy nước Bạch Đằng';document.getElementById('nav-detail').textContent='95 m';document.getElementById('nav-status').textContent='M · Bản đồ / chọn điểm';
  });
- const hud=await page.evaluate(()=>{const ids=['mq-team','mq-progress','inv','objective','night-hint','nav-guide'];return Object.fromEntries(ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[id,{x:r.x,y:r.y,right:r.right,bottom:r.bottom}];}));});
- for(const [a,b] of [['mq-team','inv'],['mq-team','mq-progress'],['mq-progress','objective'],['objective','night-hint'],['objective','nav-guide'],['night-hint','nav-guide']]){const x=hud[a],y=hud[b];assert.ok(Math.min(x.right,y.right)-Math.max(x.x,y.x)<=1||Math.min(x.bottom,y.bottom)-Math.max(x.y,y.y)<=1,`${width}x${height}: ${a} overlaps ${b}`);}
+ const hud=await page.evaluate(()=>{const ids=['mq-team','mq-progress','inv','objective','night-hint','nav-guide','feed'];return Object.fromEntries(ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[id,{x:r.x,y:r.y,right:r.right,bottom:r.bottom}];}));});
+ for(const [a,b] of [['mq-team','inv'],['mq-team','mq-progress'],['mq-progress','objective'],['objective','night-hint'],['objective','nav-guide'],['night-hint','nav-guide'],['night-hint','feed'],['objective','feed'],['inv','feed'],['mq-team','feed'],['mq-progress','feed'],['nav-guide','feed']]){const x=hud[a],y=hud[b];assert.ok(Math.min(x.right,y.right)-Math.max(x.x,y.x)<=1||Math.min(x.bottom,y.bottom)-Math.max(x.y,y.y)<=1,`${width}x${height}: ${a} overlaps ${b}`);}
+ const feed=await page.locator('#feed').boundingBox();assert(feed.x>=0&&feed.y>=0&&feed.x+feed.width<=width+1&&feed.y+feed.height<=height+1,`${width}x${height}: notice outside viewport`);
+ assert(await page.locator('#feed').evaluate(el=>el.scrollHeight<=el.clientHeight+1),`${width}x${height}: populated notice clipped`);
  await page.screenshot({path:`docs/miquang-v2/s02-evidence/dom-hud-${width}x${height}.png`});
  await page.evaluate(()=>window.ui.open({type:'inventory',title:'Túi đồ & đồng đội'}));assert.ok(await page.getByText('Đặt xuống Nước đóng chai (1)',{exact:true}).isVisible());
  await mkdir('docs/miquang-v2/s02-evidence',{recursive:true});await page.screenshot({path:`docs/miquang-v2/s02-evidence/dom-${width}x${height}.png`});
@@ -49,5 +52,5 @@ try{for(const [width,height] of [[1280,800],[390,844],[844,390]]){
   return{disposedFeedbackDoesNotTouchNextUI,unrelatedKeptNode,unrelatedKeepsQuote,sentOriginalQuote,changedHoldingsCancelRisk,focusedDraftSurvives,emptyDisabled,restockEnabled,countdownChanged,readyActionVisible,hadCounter,expiredCounterRemoved,noRepeatedFormRebuild};
  });
  for(const [check,pass] of Object.entries(live))assert.equal(pass,true,`${width}x${height}: ${check}`);
- results.push({width,height,pass:true,checks:['modal focus','invalid negative price','risk requires confirmation','90k typed offer','Escape returns controls','inventory','dialog bounds','HUD panel separation with six items','live cooking/stock/counter updates','focused draft preserved','no 15Hz form rebuild'],boundary:'DOM only; GPU/WebGL disabled; fixture game object'});await page.close();
+ results.push({width,height,pass:true,checks:['modal focus','invalid negative price','risk requires confirmation','90k typed offer','Escape returns controls','inventory','dialog bounds','HUD panel separation with six items and populated multiline recovery notice','live cooking/stock/counter updates','focused draft preserved','no 15Hz form rebuild'],boundary:'DOM only; GPU/WebGL disabled; fixture game object'});await page.close();
 }await writeFile('docs/miquang-v2/s02-evidence/dom-results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));}finally{await browser.close();}

@@ -854,3 +854,8 @@ body.ingame #scan{display:none}
 @media(max-height:520px){#objective{top:132px;left:10px;max-width:50vw;font-size:13px;padding:5px 8px}#night-hint{top:196px;left:10px;max-width:50vw;font-size:12px}#nav-guide{bottom:20px;left:10px;max-width:44vw;font-size:13px}#hud #inv{right:12px;max-width:35vw;font-size:12px}}
 @media(max-width:700px) and (min-height:521px){#objective{top:212px}}
 @media(max-height:520px){#mq-team{top:44px;font-size:13px;padding:6px 8px}#mq-progress{top:80px;font-size:12px}#mq-progress span{padding:2px 6px}#objective{top:136px}#night-hint{top:180px}}
+/* A populated recovery notice lives outside the objective/hint column. */
+#feed{left:auto;right:18px;top:110px;width:min(360px,34vw);max-width:none;max-height:120px;text-align:left;font:13px/1.45 system-ui,sans-serif;color:#fff1dd;background:#101517ed;padding:8px 10px;border-left:2px solid #c69d71;overflow-wrap:anywhere}
+#feed:empty{display:none}
+@media(max-width:700px) and (min-height:521px){#feed{top:355px;left:10px;right:auto;width:55vw;max-height:110px;font-size:12px}}
+@media(max-height:520px){#feed{top:108px;left:auto;right:12px;width:32vw;max-height:90px;font-size:12px}}
