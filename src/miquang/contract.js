@@ -1,7 +1,9 @@
-// Frozen cross-session contract, revision 1. Coordinator owns this file.
-export const MIQUANG_VERSION = 'cnd-mi-quang-1';
-export const CONTRACT_REVISION = 1;
+// Cross-session contract, revision 2. Coordinator owns this file.
+export const MIQUANG_VERSION = 'cnd-mi-quang-2';
+export const CONTRACT_REVISION = 2;
 export const TEAM_LIVES = 3;
+export const LIFE_EVENT_LIMIT = TEAM_LIVES;
+export const LIFE_EVENT_REASONS = Object.freeze(['ghost_capture','tourist_overprice','convoy_hit']);
 export const INVENTORY_SLOTS = 6;
 export const ITEM_IDS = Object.freeze([
   'bottled_water','rice_noodles','pork','shrimp','seasoning','herbs','peanuts','sesame_cracker',
