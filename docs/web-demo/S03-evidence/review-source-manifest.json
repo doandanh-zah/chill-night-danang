@@ -1,11 +1,11 @@
 {
   "base": "3aa8be7274339bcdc73161251b81d9a9ed1dc9d7",
   "branch": "codex/web-demo-s03-review",
-  "scope": "Foreground privacy restored, 22 local tests; 10-room free service plus exact release-preview origin",
+  "scope": "Final live CORS/capacity and public two-context proof; 22 tests; documentation-only follow-up to deployed code",
   "files": {
     "infra/network/Caddyfile": "1fc9a31ee37a963490a98e850afaf07a13c7d6c1f8e4a62c25f9ee020eb42e6c",
     "infra/network/Dockerfile": "0dafd68408da0211a7e5e6b023f8b93cb06ffa35ef211d4a82138df477199bbd",
-    "infra/network/README.md": "cdfcd90383c6b6b9f259127e56ffcfd644e54363387f03ce53f563bd7611c418",
+    "infra/network/README.md": "3c3d3e5373499e50338d8d8fadffc9b72a6c8007a9de13e322d3f627943f808e",
     "infra/network/compose.cloudflare.yaml": "f09dffdf483d91a153c16b1e31d7b3049f89030e60b6018c319a9b6ec5ec0f10",
     "infra/network/compose.yaml": "5fc52fff27504a3ce68e3d3d081d58c4cf9bfeb1749a27ae737324da949ef506",
     "infra/network/network.env.example": "769532241da7fe454b6ec7087e54f35fabeeb3ce8db68264318c6736a47e4426",
@@ -29,5 +29,6 @@
     "server/s03-session.test.mjs": "83a4cccba9abbc46a25a7d050e02cf62e3f914f45e71273283848b8112ed6477",
     "tools/s03-public-smoke.mjs": "1677d7e28a16a2f6295ae51b9564b2d671f7d21ca41276d90a3bc7e8166db195"
   },
-  "previousReviewHead": "684e55140377bea5ba587a66c96d186fd6948967"
+  "previousReviewHead": "684e55140377bea5ba587a66c96d186fd6948967",
+  "deployedCode": "03e33400fa37ecd1b9152bc87852680168f50d61"
 }

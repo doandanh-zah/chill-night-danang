@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-09T10:43:18.342Z",
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "deploy": "dep-dboq5sijnfac73fmq080",
+  "commit": "03e33400fa37ecd1b9152bc87852680168f50d61",
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:5193",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:5193",
+      "ready": true
+    },
+    {
+      "origin": "https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app",
+      "status": 200,
+      "allowOrigin": "https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app",
+      "ready": true
+    },
+    {
+      "origin": "https://chillnight.thezah.space",
+      "status": 200,
+      "allowOrigin": "https://chillnight.thezah.space",
+      "ready": true
+    },
+    {
+      "origin": "https://chill-night-danang-git-codex-web-demo-p-7366e5-lilzahs-projects.vercel.app",
+      "status": 200,
+      "allowOrigin": "https://chill-night-danang-git-codex-web-demo-p-7366e5-lilzahs-projects.vercel.app",
+      "ready": true
+    },
+    {
+      "origin": "https://unrelated.example",
+      "status": 403,
+      "allowOrigin": null,
+      "ready": null
+    }
+  ],
+  "unauthenticatedIceStatus": 401,
+  "passed": true,
+  "capacity": {
+    "created": 10,
+    "eleventhStatus": 503,
+    "eleventhError": "service-full",
+    "passed": true,
+    "released": 10
+  }
+}

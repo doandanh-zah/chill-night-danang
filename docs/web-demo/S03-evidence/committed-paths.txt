@@ -9,8 +9,11 @@ docs/web-demo/S03-evidence/dependency-audit.json
 docs/web-demo/S03-evidence/network-browser.json
 docs/web-demo/S03-evidence/network-controls.png
 docs/web-demo/S03-evidence/public-boundaries.json
+docs/web-demo/S03-evidence/public-final-2.json
+docs/web-demo/S03-evidence/public-final-boundaries.json
 docs/web-demo/S03-evidence/public-host-2.json
 docs/web-demo/S03-evidence/public-host-8.json
+docs/web-demo/S03-evidence/public-release-boundaries.json
 docs/web-demo/S03-evidence/render-test-service.json
 docs/web-demo/S03-evidence/review-source-manifest.json
 docs/web-demo/S03-evidence/s03-browser-relay-tls443.json
