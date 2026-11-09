@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
-import {chefDemand,remainingCost,selectIntent,requireGrant,SETUP,GARNISH,ALTAR} from './plan.mjs';
+import {chefDemand,remainingCost,selectIntent,canonicalSaleObserved,requireGrant,SETUP,GARNISH,ALTAR} from './plan.mjs';
 import {observeThreat,createNavigator,interceptSignalPoint,threatRisk,chooseCover,chooseBackoff} from './tactics.mjs';
 function fixture(){
  const items=Object.fromEntries([...SETUP,...GARNISH,...ALTAR,'bottled_water','pork','shrimp','seasoning','bowl_set','banh_bao'].map(item=>[item,{price:1000}]));
@@ -63,4 +63,17 @@ test('a clear world-space shop approach is usable when the nearest grid connecto
  const level={W:3,H:3,center:c=>[(c%3)*4,Math.floor(c/3)*4],openCellAt:(x,z)=>Math.round(z/4)*3+Math.round(x/4),neighbours:c=>[c-3,c+3,c%3?c-1:-1,c%3<2?c+1:-1].filter(n=>n>=0&&n<9)};
  const world={lineOfSight:()=>true,canMove(a,b){const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((1-a.x)*dx-a.z*dz)/(dx*dx+dz*dz||1)));return Math.hypot(a.x+dx*t-1,a.z+dz*t)>=.95;}};
  const from={x:0,z:8},to={x:1,z:1.8};assert(world.canMove(from,to));assert.equal(world.canMove({x:0,z:0},to),false);const route=createNavigator(level,world).path(from,to);assert.deepEqual(route.points,[to]);
+});
+
+test('a detoured approach connects to a neighbouring clear node when the nearest centre clips the stand',()=>{
+ const W=5,H=4,level={W,H,center:c=>[(c%W)*4,Math.floor(c/W)*4],openCellAt:(x,z)=>Math.round(z/4)*W+Math.round(x/4),neighbours:c=>[c-W,c+W,c%W?c-1:-1,c%W<W-1?c+1:-1].filter(n=>n>=0&&n<W*H)};
+ const blocked=p=>Math.hypot(p.x-1,p.z)<.95||p.x>3&&p.x<5&&p.z>3&&p.z<7;
+ const world={lineOfSight:()=>true,canMove(a,b){const n=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/.1));for(let i=0;i<=n;i++)if(blocked({x:a.x+(b.x-a.x)*i/n,z:a.z+(b.z-a.z)*i/n}))return false;return true;}};
+ const from={x:8,z:8},to={x:1,z:1.8};assert.equal(world.canMove(from,to),false);assert.equal(world.canMove({x:0,z:0},to),false);const result=createNavigator(level,world).path(from,to);assert(result?.points.length);let p=from;for(const q of result.points){assert(world.canMove(p,q));p=q;}assert.deepEqual(result.points.at(-1),to);
+});
+test('sale proof handles deletion of the last bottle and requires a recent completed tourist window',()=>{
+ const f=fixture(),baseline={at:190.2878,touristId:'tourist',window:0,bottles:1,wallet:0};f.s.elapsed=190.3534;f.s.economy.wallets.p=13000;f.s.economy.tourists.tourist.window=1;
+ assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),true);f.s.players.p.recoverUntil=193000;assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),false);
+ f.s.players.p.recoverUntil=0;f.s.economy.tourists.tourist.window=0;assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),false);
+ f.s.economy.tourists.tourist.window=1;f.s.elapsed=201;assert.equal(canonicalSaleObserved({baseline,s:f.s,id:'p'}),false);
 });

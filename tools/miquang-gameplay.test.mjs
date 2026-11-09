@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
+import {readFile} from 'node:fs/promises';
 import {GameAuthority,GAME_LIMITS} from '../src/miquang/gameplay/authority.js';
 import {economyAnchors} from '../src/miquang/gameplay/adapters.js';
 import {createSectionValidators} from '../src/miquang/gameplay/validation.js';
@@ -131,4 +132,13 @@ test('recovered meal remains reachable behind a full water stack; selected drops
  assert.equal(chooseInteractionTarget(targets,g.run,'p0',modules).id,'meal');
  assert.equal(chooseInteractionTarget(targets,g.run,'p0',modules,{selectedId:'water'}).id,'water');
  assert.equal(chooseInteractionTarget(targets,g.run,'p0',modules,{lineOfSight:t=>t.id!=='meal'}).id,'water');
+});
+
+test('recorded8df empty-water/fuel HUD states guide to shops automatically; stale destinations were manual pins',async()=>{
+ const host=JSON.parse(await readFile(new URL('../docs/miquang-v2/s02-evidence/full-round-8dfeb04/actor-0.json',import.meta.url))),guest=JSON.parse(await readFile(new URL('../docs/miquang-v2/s02-evidence/full-round-8dfeb04/actor-1.json',import.meta.url)));
+ const chefId=Object.entries(host.final.economy.inventories).find(([,inv])=>inv.firewood)?.[0],provisionerId=Object.keys(guest.final.economy.wallets).find(id=>id!==chefId);
+ const targets=[{id:'drop_1',type:'drop',itemId:'firewood',distance:144},{id:'cookware-west',type:'shop',distance:2},{id:'water-bach-dang',type:'shop',distance:50},{id:'tourist-1',type:'tourist',distance:0},{id:'kitchen-0',type:'kitchen',distance:190},{id:'altar',type:'altar',distance:190}];
+ assert.equal(host.final.economy.inventories[chefId].firewood,1);assert.equal(guest.final.economy.inventories[provisionerId].bottled_water,undefined);
+ assert.equal(chooseNavigationTarget(targets,host.final,chefId,{ritual}).id,'cookware-west');
+ assert.equal(chooseNavigationTarget(targets,guest.final,provisionerId,{ritual}).id,'water-bach-dang');
 });

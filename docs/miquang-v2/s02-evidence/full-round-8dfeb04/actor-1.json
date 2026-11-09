@@ -1,0 +1,7968 @@
+{
+  "trace": {
+    "sourceRef": "8dfeb0476515f70495fa73d6bd892683ee763293",
+    "role": "provisioner",
+    "startedAt": 1794250845391,
+    "events": [
+      {
+        "kind": "controller-installed",
+        "epoch": 1794250845391,
+        "at": 0,
+        "role": "provisioner"
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250845957,
+        "at": 0.13279999999701977,
+        "wallet": 0,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250845996,
+        "at": 0.1675,
+        "target": "cash-0-2",
+        "points": 28,
+        "expanded": 147
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250850993,
+        "at": 5.185900000005961,
+        "target": "cash-0-2",
+        "points": 25,
+        "expanded": 130
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250855993,
+        "at": 10.18800000000745,
+        "target": "cash-0-2",
+        "points": 22,
+        "expanded": 114
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250860998,
+        "at": 15.22239999999851,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250866097,
+        "at": 20.32040000000596,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250871098,
+        "at": 25.321400000005962,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250876097,
+        "at": 30.32230000000447,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250881197,
+        "at": 35.42150000000745,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250883296,
+        "at": 37.48789999999851,
+        "wallet": 5000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794250883598,
+        "at": 37.82120000000298,
+        "intent": {
+          "kind": "transfer_cash",
+          "amount": 1000,
+          "recipient": "chef"
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250883692,
+        "at": 37.854800000004474,
+        "wallet": 4000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250883798,
+        "at": 37.988,
+        "target": "water-bach-dang",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794250885993,
+        "at": 40.18800000000745,
+        "intent": {
+          "kind": "shop_buy",
+          "shopId": "water-bach-dang",
+          "itemId": "bottled_water",
+          "qty": 1
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250886097,
+        "at": 40.28730000000447,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250886195,
+        "at": 40.35400000000745,
+        "target": "tourist-1",
+        "points": 32,
+        "expanded": 222
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250891393,
+        "at": 45.58800000000745,
+        "target": "tourist-1",
+        "points": 30,
+        "expanded": 191
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250896500,
+        "at": 50.72080000000447,
+        "target": "tourist-1",
+        "points": 26,
+        "expanded": 135
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250901497,
+        "at": 55.72120000000298,
+        "target": "tourist-1",
+        "points": 21,
+        "expanded": 108
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250902297,
+        "at": 56.52110000000149,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 3
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250906597,
+        "at": 60.82069999999553,
+        "target": "tourist-1",
+        "points": 17,
+        "expanded": 69
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250911693,
+        "at": 65.88790000000596,
+        "target": "tourist-1",
+        "points": 13,
+        "expanded": 27
+      },
+      {
+        "kind": "ghost-seen",
+        "epoch": 1794250912198,
+        "at": 66.42120000000298,
+        "point": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        }
+      },
+      {
+        "kind": "cover-route",
+        "epoch": 1794250912199,
+        "at": 66.42120000000298,
+        "point": {
+          "x": 450,
+          "z": 526
+        }
+      },
+      {
+        "kind": "ghost-seen",
+        "epoch": 1794250920897,
+        "at": 75.12110000000149,
+        "point": {
+          "x": 467.95921639926996,
+          "z": 538.0440315685361,
+          "at": 75.12110000000149,
+          "speed": 1.8,
+          "source": "camera-los"
+        }
+      },
+      {
+        "kind": "ghost-seen",
+        "epoch": 1794250922292,
+        "at": 76.48960000000149,
+        "point": {
+          "x": 465.3793682706345,
+          "z": 538.0239248343586,
+          "at": 76.48960000000149,
+          "speed": 1.8,
+          "source": "camera-los"
+        }
+      },
+      {
+        "kind": "ghost-seen",
+        "epoch": 1794250924092,
+        "at": 78.28779999999702,
+        "point": {
+          "x": 462.46680761590784,
+          "z": 533.8503953253673,
+          "at": 78.28779999999702,
+          "speed": 4.5,
+          "source": "camera-los"
+        }
+      },
+      {
+        "kind": "cover-release",
+        "epoch": 1794250924499,
+        "at": 78.72110000000895
+      },
+      {
+        "kind": "cover-route",
+        "epoch": 1794250924607,
+        "at": 78.78779999999702,
+        "point": {
+          "x": 446,
+          "z": 506
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250927998,
+        "at": 82.22140000000596,
+        "wallet": 0,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "recovery",
+        "epoch": 1794250927998,
+        "at": 82.22140000000596,
+        "count": 1
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250931410,
+        "at": 85.62100000000746,
+        "target": "cash-0-2",
+        "points": 40,
+        "expanded": 1780
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250936502,
+        "at": 90.6876000000015,
+        "target": "cash-0-2",
+        "points": 37,
+        "expanded": 2481
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250941496,
+        "at": 95.68790000000595,
+        "target": "cash-0-2",
+        "points": 34,
+        "expanded": 2460
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250946604,
+        "at": 100.8245,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250951697,
+        "at": 105.92110000000149,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250956796,
+        "at": 111.02120000000298,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250961896,
+        "at": 116.11920000000298,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250966896,
+        "at": 121.12110000000149,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250971999,
+        "at": 126.22100000000745,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250977098,
+        "at": 131.32020000000298,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250982193,
+        "at": 136.3876000000015,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250987297,
+        "at": 141.521,
+        "target": "cash-0-2",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250989397,
+        "at": 143.5851000000015,
+        "wallet": 5000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794250989698,
+        "at": 143.92080000000448,
+        "intent": {
+          "kind": "transfer_cash",
+          "amount": 1000,
+          "recipient": "chef"
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250989796,
+        "at": 143.98679999999703,
+        "wallet": 4000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250989897,
+        "at": 144.12190000000595,
+        "target": "water-bach-dang",
+        "points": 1,
+        "expanded": 0
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794250992798,
+        "at": 147.021,
+        "intent": {
+          "kind": "shop_buy",
+          "shopId": "water-bach-dang",
+          "itemId": "bottled_water",
+          "qty": 1
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794250992893,
+        "at": 147.05429999999703,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250992997,
+        "at": 147.22020000001044,
+        "target": "tourist-1",
+        "points": 33,
+        "expanded": 237
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250998097,
+        "at": 152.32020000000298,
+        "target": "tourist-1",
+        "points": 31,
+        "expanded": 198
+      },
+      {
+        "kind": "route",
+        "epoch": 1794250998597,
+        "at": 152.82110000000895,
+        "target": "tourist-1",
+        "points": 30,
+        "expanded": 189
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251004399,
+        "at": 158.62020000001044,
+        "target": "tourist-1",
+        "points": 23,
+        "expanded": 128
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251004698,
+        "at": 158.9201000000015,
+        "target": "tourist-1",
+        "points": 24,
+        "expanded": 135
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251009798,
+        "at": 164.021,
+        "target": "tourist-1",
+        "points": 20,
+        "expanded": 97
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251013693,
+        "at": 167.8876000000015,
+        "target": "tourist-1",
+        "points": 17,
+        "expanded": 70
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251016698,
+        "at": 170.92100000000744,
+        "target": "tourist-1",
+        "points": 16,
+        "expanded": 69
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251020797,
+        "at": 175.02079999999702,
+        "target": "tourist-1",
+        "points": 13,
+        "expanded": 27
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251025797,
+        "at": 180.02100000000746,
+        "target": "tourist-1",
+        "points": 9,
+        "expanded": 16
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251028799,
+        "at": 183.00440000000597,
+        "target": "tourist-1",
+        "points": 6,
+        "expanded": 10
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251030598,
+        "at": 184.82110000000895,
+        "target": "tourist-1",
+        "points": 4,
+        "expanded": 4
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794251035697,
+        "at": 189.92130000000446,
+        "intent": {
+          "kind": "offer_water",
+          "price": 20000
+        }
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794251036093,
+        "at": 190.28780000000447,
+        "intent": {
+          "kind": "trade_reply",
+          "reply": "accept"
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794251036193,
+        "at": 190.35340000000596,
+        "wallet": 13000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "ui-intent",
+        "epoch": 1794251037199,
+        "at": 191.4208999999985,
+        "intent": {
+          "kind": "transfer_cash",
+          "amount": 9000,
+          "recipient": "chef"
+        }
+      },
+      {
+        "kind": "canonical-progress",
+        "epoch": 1794251037297,
+        "at": 191.48729999999702,
+        "wallet": 4000,
+        "inv": {},
+        "kitchen": "setup",
+        "altar": 0,
+        "offerings": 0,
+        "lives": 2
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251037397,
+        "at": 191.5875,
+        "target": "water-bach-dang",
+        "points": 0,
+        "expanded": null
+      },
+      {
+        "kind": "route",
+        "epoch": 1794251042393,
+        "at": 196.5876000000015,
+        "target": "water-bach-dang",
+        "points": 0,
+        "expanded": null
+      },
+      {
+        "kind": "path-unavailable",
+        "epoch": 1794251047398,
+        "at": 201.6208999999985,
+        "target": "water-bach-dang",
+        "from": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439
+        },
+        "to": {
+          "x": 447,
+          "z": 471.8
+        },
+        "directClear": false
+      },
+      {
+        "kind": "stopped",
+        "epoch": 1794251047398,
+        "at": 201.6208999999985,
+        "reason": "three-unavailable-paths"
+      }
+    ],
+    "samples": [
+      {
+        "epoch": 1794250845957,
+        "at": 0.13279999999701977,
+        "p": {
+          "x": 470.9,
+          "z": 562.9,
+          "yaw": 0,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "counters": {
+          "received": 6,
+          "sent": 3,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 0,
+          "cachedEdges": 0
+        }
+      },
+      {
+        "epoch": 1794250846897,
+        "at": 1.1215000000074506,
+        "p": {
+          "x": 470.80836736435566,
+          "z": 560.3648304138411,
+          "yaw": 0.036128850512774126,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 22,
+          "sent": 15,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250847797,
+        "at": 2.0214000000059604,
+        "p": {
+          "x": 470.7108516471928,
+          "z": 557.666895572332,
+          "yaw": 0.036128850512778074,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 39,
+          "sent": 27,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250848798,
+        "at": 3.0214000000059604,
+        "p": {
+          "x": 470.60248867350117,
+          "z": 554.6688533001958,
+          "yaw": 0.03612885051278114,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 55,
+          "sent": 38,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250849897,
+        "at": 4.12130000000447,
+        "p": {
+          "x": 470.483300238735,
+          "z": 551.371306605001,
+          "yaw": 0.03612885051277832,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 73,
+          "sent": 52,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250850796,
+        "at": 5.0215,
+        "p": {
+          "x": 470.4673649651786,
+          "z": 550.9304307032733,
+          "yaw": -6.247056456666807,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 88,
+          "sent": 63,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250851796,
+        "at": 6.02060000000149,
+        "p": {
+          "x": 470.36059213546395,
+          "z": 547.9763824144999,
+          "yaw": -6.247056456666808,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 105,
+          "sent": 75,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250852898,
+        "at": 7.12140000000596,
+        "p": {
+          "x": 470.24128451062177,
+          "z": 544.6755381271971,
+          "yaw": -6.247056456666794,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 126,
+          "sent": 90,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250853796,
+        "at": 8.02050000000745,
+        "p": {
+          "x": 470.1438661972706,
+          "z": 541.9802981244844,
+          "yaw": -6.247056456666804,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 139,
+          "sent": 101,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250854896,
+        "at": 9.12020000000298,
+        "p": {
+          "x": 470.10731755173,
+          "z": 540.9691189311942,
+          "yaw": -12.530241763846355,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 157,
+          "sent": 113,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250855795,
+        "at": 10.02040000000596,
+        "p": {
+          "x": 469.2739323843881,
+          "z": 538.8560431616012,
+          "yaw": -11.254484599817214,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 172,
+          "sent": 123,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 2,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250856796,
+        "at": 11.0205,
+        "p": {
+          "x": 466.50007272993497,
+          "z": 537.915609840731,
+          "yaw": -11.65554329930338,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 188,
+          "sent": 135,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250857898,
+        "at": 12.121400000005961,
+        "p": {
+          "x": 463.8903499729182,
+          "z": 535.8920135297043,
+          "yaw": -11.655826275424696,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 210,
+          "sent": 150,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250858797,
+        "at": 13.0215,
+        "p": {
+          "x": 463.57196683366914,
+          "z": 535.6447862384979,
+          "yaw": -17.939011583463756,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 225,
+          "sent": 160,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250859898,
+        "at": 14.121400000005961,
+        "p": {
+          "x": 462.4633430215996,
+          "z": 532.8114308025523,
+          "yaw": -18.5792715499793,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 243,
+          "sent": 174,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250860796,
+        "at": 15.0225,
+        "p": {
+          "x": 461.74242604056326,
+          "z": 530.2094557404523,
+          "yaw": -18.579271816304836,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 258,
+          "sent": 185,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 3,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250861897,
+        "at": 16.12130000000447,
+        "p": {
+          "x": 460.8614689573534,
+          "z": 527.029840201213,
+          "yaw": -18.57927181631106,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 274,
+          "sent": 198,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250862797,
+        "at": 17.02139999999851,
+        "p": {
+          "x": 460.6480348869717,
+          "z": 526.259498149621,
+          "yaw": -24.077058960093204,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 291,
+          "sent": 210,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250863896,
+        "at": 18.12140000000596,
+        "p": {
+          "x": 459.87463303027386,
+          "z": 523.4680788981,
+          "yaw": -24.862457123490646,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 307,
+          "sent": 223,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250864897,
+        "at": 19.12129999999702,
+        "p": {
+          "x": 459.07361753797034,
+          "z": 520.5769944681635,
+          "yaw": -24.862457123490643,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 323,
+          "sent": 235,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250865897,
+        "at": 20.120600000008942,
+        "p": {
+          "x": 458.2733227373026,
+          "z": 517.6885112118471,
+          "yaw": -24.862457123490643,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 338,
+          "sent": 246,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 4,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250866795,
+        "at": 21.02060000000149,
+        "p": {
+          "x": 458.00472050394944,
+          "z": 516.7190521412614,
+          "yaw": -29.574846103875338,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 351,
+          "sent": 257,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250867796,
+        "at": 22.02140000000596,
+        "p": {
+          "x": 457.4181663375088,
+          "z": 514.6020174094691,
+          "yaw": -31.14564243067023,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 369,
+          "sent": 272,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250868798,
+        "at": 23.02140000000596,
+        "p": {
+          "x": 456.61715429947265,
+          "z": 511.71094544693074,
+          "yaw": -31.14564243067023,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 387,
+          "sent": 283,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250869898,
+        "at": 24.12120000000298,
+        "p": {
+          "x": 455.73603701320286,
+          "z": 508.5307516906828,
+          "yaw": -31.14564243067023,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 404,
+          "sent": 297,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250870896,
+        "at": 25.12129999999702,
+        "p": {
+          "x": 455.4414584028638,
+          "z": 507.4675367567316,
+          "yaw": -36.643429574452355,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 419,
+          "sent": 309,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 5,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250871796,
+        "at": 26.02130000000447,
+        "p": {
+          "x": 454.82833349267736,
+          "z": 505.2546009290514,
+          "yaw": -37.428827737849815,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 434,
+          "sent": 319,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250872798,
+        "at": 27.02130000000447,
+        "p": {
+          "x": 454.02724014422574,
+          "z": 502.3632354949411,
+          "yaw": -37.42882773784982,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 452,
+          "sent": 333,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250873898,
+        "at": 28.12140000000596,
+        "p": {
+          "x": 453.14612285794857,
+          "z": 499.18304173866636,
+          "yaw": -37.42882773784982,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 470,
+          "sent": 347,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250874798,
+        "at": 29.02129999999702,
+        "p": {
+          "x": 452.7715564762438,
+          "z": 497.8311290172164,
+          "yaw": -41.35581855483706,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 486,
+          "sent": 358,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250875796,
+        "at": 30.02139999999851,
+        "p": {
+          "x": 452.2651018717803,
+          "z": 496.003195555876,
+          "yaw": -43.71201304502942,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 501,
+          "sent": 371,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 6,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250876796,
+        "at": 31.02130000000447,
+        "p": {
+          "x": 451.4641784906298,
+          "z": 493.1124435803344,
+          "yaw": -43.712013045029416,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 517,
+          "sent": 382,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250877796,
+        "at": 32.02129999999702,
+        "p": {
+          "x": 450.66316277589385,
+          "z": 490.22135834757904,
+          "yaw": -43.712013045029416,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 536,
+          "sent": 396,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250878797,
+        "at": 33.02129999999702,
+        "p": {
+          "x": 450.12871755051833,
+          "z": 488.29239906454006,
+          "yaw": -46.8536056986192,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 552,
+          "sent": 409,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250879797,
+        "at": 34.02160000000149,
+        "p": {
+          "x": 449.7019150684139,
+          "z": 486.7519519414492,
+          "yaw": -49.995198352208995,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 566,
+          "sent": 422,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250880892,
+        "at": 35.088,
+        "p": {
+          "x": 448.847592238298,
+          "z": 483.66846672047797,
+          "yaw": -49.99519835220899,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 584,
+          "sent": 434,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 7,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250881796,
+        "at": 36.02120000000298,
+        "p": {
+          "x": 448.09992417020635,
+          "z": 480.9699277643792,
+          "yaw": -49.995198352208995,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 599,
+          "sent": 445,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250882797,
+        "at": 37.02120000000298,
+        "p": {
+          "x": 447.56546393903847,
+          "z": 479.04091432132356,
+          "yaw": -53.1367910057988,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 617,
+          "sent": 458,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 8,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250883898,
+        "at": 38.12140000000596,
+        "p": {
+          "x": 447.55271620575724,
+          "z": 478.8816896884684,
+          "yaw": -56.470777034079056,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 639,
+          "sent": 474,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250884797,
+        "at": 39.02140000000596,
+        "p": {
+          "x": 447.34740878372037,
+          "z": 476.2511834024952,
+          "yaw": -56.47077703407907,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 653,
+          "sent": 484,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250885797,
+        "at": 40.02129999999702,
+        "p": {
+          "x": 447.15550426671615,
+          "z": 473.7924021598168,
+          "yaw": -56.47077703407904,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 668,
+          "sent": 497,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 9,
+          "cachedEdges": 271
+        }
+      },
+      {
+        "epoch": 1794250886796,
+        "at": 41.02080000000447,
+        "p": {
+          "x": 447.19145586677274,
+          "z": 474.78064402924304,
+          "yaw": -55.556152477666245,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 685,
+          "sent": 509,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 433
+        }
+      },
+      {
+        "epoch": 1794250887897,
+        "at": 42.12120000001043,
+        "p": {
+          "x": 447.5789689279258,
+          "z": 476.4371124141822,
+          "yaw": -59.460160485574214,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 704,
+          "sent": 524,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 433
+        }
+      },
+      {
+        "epoch": 1794250888899,
+        "at": 43.12130000000447,
+        "p": {
+          "x": 448.26337537712504,
+          "z": 479.358820102304,
+          "yaw": -59.46016048549921,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 719,
+          "sent": 536,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 433
+        }
+      },
+      {
+        "epoch": 1794250889897,
+        "at": 44.12140000000596,
+        "p": {
+          "x": 448.9475998475277,
+          "z": 482.2797509248929,
+          "yaw": -59.46016048549921,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 735,
+          "sent": 547,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 433
+        }
+      },
+      {
+        "epoch": 1794250890795,
+        "at": 45.02050000000745,
+        "p": {
+          "x": 449.46862091552543,
+          "z": 484.5039720139707,
+          "yaw": -61.0309568122941,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 750,
+          "sent": 556,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 10,
+          "cachedEdges": 433
+        }
+      },
+      {
+        "epoch": 1794250891797,
+        "at": 46.02070000000298,
+        "p": {
+          "x": 449.5816769246936,
+          "z": 485.6016464981145,
+          "yaw": -65.7408882773005,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 767,
+          "sent": 569,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250892896,
+        "at": 47.121,
+        "p": {
+          "x": 450.34042155639446,
+          "z": 488.81152792713885,
+          "yaw": -65.74070250532418,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 787,
+          "sent": 583,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250893799,
+        "at": 48.02119999999553,
+        "p": {
+          "x": 450.9632393847079,
+          "z": 491.4390206538896,
+          "yaw": -65.7407025049179,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 802,
+          "sent": 594,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250894797,
+        "at": 49.02110000000149,
+        "p": {
+          "x": 451.60030237654195,
+          "z": 494.1266096882903,
+          "yaw": -66.52610066831534,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 817,
+          "sent": 605,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250895897,
+        "at": 50.12119999999553,
+        "p": {
+          "x": 451.8399623734796,
+          "z": 495.1376676025159,
+          "yaw": -72.02388781209748,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 834,
+          "sent": 619,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 11,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250896797,
+        "at": 51.02129999999702,
+        "p": {
+          "x": 452.52239126914066,
+          "z": 497.74334486168914,
+          "yaw": -72.02520750626721,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 848,
+          "sent": 630,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250897892,
+        "at": 52.08730000001192,
+        "p": {
+          "x": 453.25841554238883,
+          "z": 500.85459829665945,
+          "yaw": -72.02550235820395,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 867,
+          "sent": 644,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250898797,
+        "at": 53.02139999999851,
+        "p": {
+          "x": 453.8459242997761,
+          "z": 503.35108488695676,
+          "yaw": -72.81090052260096,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 882,
+          "sent": 656,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250899797,
+        "at": 54.02110000000149,
+        "p": {
+          "x": 454.03920022761713,
+          "z": 504.17236757592804,
+          "yaw": -78.30868766638314,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 898,
+          "sent": 667,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250900797,
+        "at": 55.02130000000447,
+        "p": {
+          "x": 454.7255829475134,
+          "z": 507.08899693664006,
+          "yaw": -78.30868766638314,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 916,
+          "sent": 677,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 12,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250901797,
+        "at": 56.02120000000298,
+        "p": {
+          "x": 455.4356178838254,
+          "z": 510.00251676468304,
+          "yaw": -78.30936261271569,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 932,
+          "sent": 689,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250902799,
+        "at": 57.02119999999553,
+        "p": {
+          "x": 456.12142968270985,
+          "z": 512.9230282622771,
+          "yaw": -78.30955308929498,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 949,
+          "sent": 703,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250903892,
+        "at": 58.08790000000596,
+        "p": {
+          "x": 456.30585192543214,
+          "z": 513.709741852577,
+          "yaw": -84.5927383980302,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 968,
+          "sent": 716,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250904797,
+        "at": 59.02110000000149,
+        "p": {
+          "x": 456.9429914919581,
+          "z": 516.4276698629108,
+          "yaw": -84.5927383980302,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 981,
+          "sent": 726,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250905796,
+        "at": 60.02140000000596,
+        "p": {
+          "x": 457.62721367172594,
+          "z": 519.3464442184614,
+          "yaw": -84.5927383980302,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 998,
+          "sent": 738,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 13,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250906797,
+        "at": 61.02130000000447,
+        "p": {
+          "x": 458.3124629296248,
+          "z": 522.2695999129962,
+          "yaw": -84.59273839803019,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1013,
+          "sent": 751,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250907797,
+        "at": 62.02140000000596,
+        "p": {
+          "x": 458.4536926178063,
+          "z": 522.8720615172758,
+          "yaw": -90.87592370520976,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1030,
+          "sent": 765,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250908797,
+        "at": 63.02130000000447,
+        "p": {
+          "x": 459.13418820256464,
+          "z": 525.7749388582748,
+          "yaw": -90.87592370520977,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1048,
+          "sent": 777,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250909797,
+        "at": 64.02129999999703,
+        "p": {
+          "x": 459.818889673433,
+          "z": 528.6957577873778,
+          "yaw": -90.87592370520977,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1064,
+          "sent": 789,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250910797,
+        "at": 65.02119999999552,
+        "p": {
+          "x": 460.5035226999859,
+          "z": 531.6162847447812,
+          "yaw": -90.87592370520976,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1080,
+          "sent": 800,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 14,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250911797,
+        "at": 66.02120000000298,
+        "p": {
+          "x": 460.6727081892315,
+          "z": 532.3380009971087,
+          "yaw": -97.15910901238934,
+          "stamina": 1
+        },
+        "seen": null,
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1096,
+          "sent": 813,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 15,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250912797,
+        "at": 67.02120000000298,
+        "p": {
+          "x": 458.8996333544189,
+          "z": 532.0609269872602,
+          "yaw": -99.55803583748606,
+          "stamina": 0.9450125000001867
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1115,
+          "sent": 827,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250913892,
+        "at": 68.08769999999554,
+        "p": {
+          "x": 456.24126023833054,
+          "z": 530.2505543176297,
+          "yaw": -99.55805676738697,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1132,
+          "sent": 839,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250914797,
+        "at": 69.0211000000015,
+        "p": {
+          "x": 453.92682154242215,
+          "z": 528.6743265984887,
+          "yaw": -99.55805676753263,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1148,
+          "sent": 850,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250915796,
+        "at": 70.02119999999553,
+        "p": {
+          "x": 451.4472429508508,
+          "z": 526.9856318338185,
+          "yaw": -99.55805676753262,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1163,
+          "sent": 861,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250916798,
+        "at": 71.02120000000298,
+        "p": {
+          "x": 450.2877577650623,
+          "z": 526.195974845486,
+          "yaw": -101.65805676753244,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1179,
+          "sent": 874,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250917798,
+        "at": 72.02119999999553,
+        "p": {
+          "x": 450.28763243577873,
+          "z": 526.1958894911012,
+          "yaw": -105.15805676753239,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1198,
+          "sent": 887,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250918898,
+        "at": 73.12120000000299,
+        "p": {
+          "x": 450.2876324350086,
+          "z": 526.1958894905767,
+          "yaw": -109.00805676753232,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1215,
+          "sent": 900,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250919896,
+        "at": 74.12110000000149,
+        "p": {
+          "x": 450.2876324350086,
+          "z": 526.1958894905767,
+          "yaw": -112.50805676753227,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1231,
+          "sent": 912,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250920797,
+        "at": 75.02119999999553,
+        "p": {
+          "x": 450.2876324350086,
+          "z": 526.1958894905767,
+          "yaw": -115.65805676753222,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 478,
+          "z": 544.5402999999831,
+          "at": 66.42120000000298,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1245,
+          "sent": 924,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250921797,
+        "at": 76.0211000000015,
+        "p": {
+          "x": 450.2876324350086,
+          "z": 526.1958894905767,
+          "yaw": -119.15805676753216,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 467.95921639926996,
+          "z": 538.0440315685361,
+          "at": 75.12110000000149,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1261,
+          "sent": 936,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250922796,
+        "at": 77.02010000000149,
+        "p": {
+          "x": 450.2876324350086,
+          "z": 526.1958894905767,
+          "yaw": -122.6580567675321,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 464.5994478158979,
+          "z": 538.0184032497906,
+          "at": 76.92110000000149,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1279,
+          "sent": 951,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250923797,
+        "at": 78.02110000000894,
+        "p": {
+          "x": 450.2876324350086,
+          "z": 526.1958894905767,
+          "yaw": -126.15805676753205,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 464.5994478158979,
+          "z": 538.0184032497906,
+          "at": 76.92110000000149,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 450,
+          "z": 526
+        },
+        "counters": {
+          "received": 1296,
+          "sent": 963,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 16,
+          "cachedEdges": 437
+        }
+      },
+      {
+        "epoch": 1794250924797,
+        "at": 79.02120000000298,
+        "p": {
+          "x": 450.2341732398195,
+          "z": 525.9440824584534,
+          "yaw": -131.73769528790913,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 446,
+          "z": 506
+        },
+        "counters": {
+          "received": 1312,
+          "sent": 975,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250925796,
+        "at": 80.02100000000745,
+        "p": {
+          "x": 449.9239471394921,
+          "z": 524.4828349904693,
+          "yaw": -131.73769528790913,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 446,
+          "z": 506
+        },
+        "counters": {
+          "received": 1327,
+          "sent": 987,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250926897,
+        "at": 81.12120000000299,
+        "p": {
+          "x": 449.5812544655728,
+          "z": 522.8686613231563,
+          "yaw": -131.73769528790913,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 446,
+          "z": 506
+        },
+        "counters": {
+          "received": 1346,
+          "sent": 1000,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250927897,
+        "at": 82.12110000000894,
+        "p": {
+          "x": 449.2697751341026,
+          "z": 521.4015108030682,
+          "yaw": -131.73769528790913,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "cover": {
+          "x": 446,
+          "z": 506
+        },
+        "counters": {
+          "received": 1364,
+          "sent": 1014,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250928892,
+        "at": 83.08750000000745,
+        "p": {
+          "x": 471,
+          "z": 562,
+          "yaw": -131.73769528790913,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1380,
+          "sent": 1026,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250929797,
+        "at": 84.0211000000015,
+        "p": {
+          "x": 471,
+          "z": 562,
+          "yaw": -131.73769528790913,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1395,
+          "sent": 1038,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250930899,
+        "at": 85.12120000000299,
+        "p": {
+          "x": 471,
+          "z": 562,
+          "yaw": -134.09388977810147,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 1414,
+          "sent": 1052,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 30,
+          "cachedEdges": 1118
+        }
+      },
+      {
+        "epoch": 1794250931798,
+        "at": 86.0211000000015,
+        "p": {
+          "x": 470.75786135601777,
+          "z": 562.968554575929,
+          "yaw": -135.333462767488,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1427,
+          "sent": 1063,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 31,
+          "cachedEdges": 3304
+        }
+      },
+      {
+        "epoch": 1794250932797,
+        "at": 87.0211000000015,
+        "p": {
+          "x": 470.11685391726974,
+          "z": 565.8894978898587,
+          "yaw": -135.11928002392665,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1445,
+          "sent": 1076,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 31,
+          "cachedEdges": 3304
+        }
+      },
+      {
+        "epoch": 1794250933798,
+        "at": 88.02100000000745,
+        "p": {
+          "x": 470.03009795157504,
+          "z": 568.8878083480014,
+          "yaw": -135.11553965640314,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1461,
+          "sent": 1088,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 31,
+          "cachedEdges": 3304
+        }
+      },
+      {
+        "epoch": 1794250934896,
+        "at": 89.12070000000298,
+        "p": {
+          "x": 470.0045546663626,
+          "z": 571.4855972613138,
+          "yaw": -137.4464993757882,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1481,
+          "sent": 1100,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 31,
+          "cachedEdges": 3304
+        }
+      },
+      {
+        "epoch": 1794250935799,
+        "at": 90.02110000000894,
+        "p": {
+          "x": 470.00273044354446,
+          "z": 572.4925768585581,
+          "yaw": -141.37348074142173,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1495,
+          "sent": 1111,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 31,
+          "cachedEdges": 3304
+        }
+      },
+      {
+        "epoch": 1794250936897,
+        "at": 91.12120000000299,
+        "p": {
+          "x": 470.0004293566573,
+          "z": 575.7906199038094,
+          "yaw": -141.3718638103373,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1512,
+          "sent": 1124,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 32,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250937797,
+        "at": 92.021,
+        "p": {
+          "x": 470.000074049686,
+          "z": 578.4909198682874,
+          "yaw": -141.37169077281163,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1529,
+          "sent": 1136,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 32,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250938797,
+        "at": 93.02200000000745,
+        "p": {
+          "x": 470.0000139631754,
+          "z": 581.3333283672584,
+          "yaw": -142.15708851978832,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1545,
+          "sent": 1149,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 32,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250939797,
+        "at": 94.021,
+        "p": {
+          "x": 469.3056844355772,
+          "z": 581.4997250780991,
+          "yaw": -149.07545270637254,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1561,
+          "sent": 1161,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 32,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250940893,
+        "at": 95.08789999999851,
+        "p": {
+          "x": 466.14253323568556,
+          "z": 581.9247545048689,
+          "yaw": -149.20604877560746,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1579,
+          "sent": 1174,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 32,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250941897,
+        "at": 96.12110000000149,
+        "p": {
+          "x": 463.043322366699,
+          "z": 581.9819266294153,
+          "yaw": -149.20832964132236,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1595,
+          "sent": 1186,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 33,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250942798,
+        "at": 97.02110000000894,
+        "p": {
+          "x": 460.343703017696,
+          "z": 581.9953495832622,
+          "yaw": -149.22366632623692,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1611,
+          "sent": 1197,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 33,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250943798,
+        "at": 98.02119999999553,
+        "p": {
+          "x": 459.7249523978861,
+          "z": 581.9965778128797,
+          "yaw": -155.5068524239487,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1627,
+          "sent": 1209,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 33,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250944800,
+        "at": 99.02210000000149,
+        "p": {
+          "x": 457.49327072266993,
+          "z": 583.2219914435234,
+          "yaw": -154.83595912392187,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1643,
+          "sent": 1220,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 33,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250945899,
+        "at": 100.12230000000447,
+        "p": {
+          "x": 455.0931933890888,
+          "z": 582.4766930616664,
+          "yaw": -156.96677970991587,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1662,
+          "sent": 1233,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 33,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250946900,
+        "at": 101.08620000001044,
+        "p": {
+          "x": 454.84689878148725,
+          "z": 579.4868657900715,
+          "yaw": -157.00321684460843,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1678,
+          "sent": 1244,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 34,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250947796,
+        "at": 102.0211000000015,
+        "p": {
+          "x": 454.8191993420241,
+          "z": 579.1250902210934,
+          "yaw": -163.28640215545593,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1694,
+          "sent": 1257,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 34,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250948796,
+        "at": 103.02160000000148,
+        "p": {
+          "x": 454.5948278846229,
+          "z": 576.1946168660096,
+          "yaw": -163.28640215545602,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1710,
+          "sent": 1269,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 34,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250949893,
+        "at": 104.08830000000447,
+        "p": {
+          "x": 454.35052753426174,
+          "z": 573.00385599263,
+          "yaw": -163.28640215545602,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1726,
+          "sent": 1282,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 34,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250950797,
+        "at": 105.02069999999553,
+        "p": {
+          "x": 454.1368935289237,
+          "z": 570.213622477007,
+          "yaw": -163.28640215545602,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1739,
+          "sent": 1292,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 34,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250951897,
+        "at": 106.12110000000149,
+        "p": {
+          "x": 454.06692241893376,
+          "z": 569.2997429852551,
+          "yaw": -169.56958746263558,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1756,
+          "sent": 1305,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 35,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250952797,
+        "at": 107.01919999999554,
+        "p": {
+          "x": 453.8624143712634,
+          "z": 566.628701884279,
+          "yaw": -169.56958746263558,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1773,
+          "sent": 1318,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 35,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250953796,
+        "at": 108.02070000000298,
+        "p": {
+          "x": 453.6332983421973,
+          "z": 563.6362605720685,
+          "yaw": -169.56958746263558,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1789,
+          "sent": 1330,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 35,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250954798,
+        "at": 109.02120000000298,
+        "p": {
+          "x": 453.4041364792677,
+          "z": 560.6432206323992,
+          "yaw": -169.56958746263558,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1807,
+          "sent": 1343,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 35,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250955798,
+        "at": 110.02130000000447,
+        "p": {
+          "x": 453.3537260466905,
+          "z": 559.9848194649855,
+          "yaw": -175.85277276981518,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1823,
+          "sent": 1356,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 35,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250956796,
+        "at": 111.02120000000298,
+        "p": {
+          "x": 453.12940021105794,
+          "z": 557.054941967198,
+          "yaw": -175.85277276981518,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1837,
+          "sent": 1367,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 35,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250957798,
+        "at": 112.02100000000745,
+        "p": {
+          "x": 452.9003757915533,
+          "z": 554.0636971502182,
+          "yaw": -175.85277276981518,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1856,
+          "sent": 1381,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 36,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250958798,
+        "at": 113.02100000000745,
+        "p": {
+          "x": 452.6713513432914,
+          "z": 551.0724519576463,
+          "yaw": -175.85277276981518,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1873,
+          "sent": 1392,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 36,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250959799,
+        "at": 114.0211000000015,
+        "p": {
+          "x": 452.6100211469254,
+          "z": 550.2714298116206,
+          "yaw": -182.13595807699474,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1888,
+          "sent": 1404,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 36,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250960897,
+        "at": 115.12120000000299,
+        "p": {
+          "x": 452.3736395627906,
+          "z": 547.184094452788,
+          "yaw": -182.13595807699477,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1906,
+          "sent": 1417,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 36,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250961796,
+        "at": 116.01930000000446,
+        "p": {
+          "x": 452.16770080766895,
+          "z": 544.4943671511971,
+          "yaw": -182.13595807699477,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1921,
+          "sent": 1427,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 36,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250962797,
+        "at": 117.021,
+        "p": {
+          "x": 451.93851604229303,
+          "z": 541.501028086987,
+          "yaw": -182.13595807699477,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1939,
+          "sent": 1440,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 37,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250963797,
+        "at": 118.02030000000447,
+        "p": {
+          "x": 451.8618956502001,
+          "z": 540.5003035737734,
+          "yaw": -187.6337452207769,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1955,
+          "sent": 1452,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 37,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250964897,
+        "at": 119.12110000000894,
+        "p": {
+          "x": 451.6483185523253,
+          "z": 537.7108133158133,
+          "yaw": -188.41914338417436,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1971,
+          "sent": 1464,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 37,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250965798,
+        "at": 120.02120000001042,
+        "p": {
+          "x": 451.4421966442452,
+          "z": 535.0186938879189,
+          "yaw": -188.41914338417433,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 1986,
+          "sent": 1475,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 37,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250966896,
+        "at": 121.12110000000149,
+        "p": {
+          "x": 451.19049877560695,
+          "z": 531.7313154213056,
+          "yaw": -188.41914338417436,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2002,
+          "sent": 1489,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 37,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250967898,
+        "at": 122.12020000001043,
+        "p": {
+          "x": 451.136594107256,
+          "z": 531.0272766984293,
+          "yaw": -194.70232869135393,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2019,
+          "sent": 1503,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 38,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250968801,
+        "at": 123.02210000000895,
+        "p": {
+          "x": 450.94577704361956,
+          "z": 528.535050961853,
+          "yaw": -194.70232869135396,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2032,
+          "sent": 1515,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 38,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250969799,
+        "at": 124.02080000000447,
+        "p": {
+          "x": 450.717004835798,
+          "z": 525.5471002341732,
+          "yaw": -194.70232869135396,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2048,
+          "sent": 1526,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 38,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250970798,
+        "at": 125.02020000000299,
+        "p": {
+          "x": 450.4881407046525,
+          "z": 522.557948913268,
+          "yaw": -194.70232869135393,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2064,
+          "sent": 1538,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 38,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250971798,
+        "at": 126.01970000000298,
+        "p": {
+          "x": 450.40383398896637,
+          "z": 521.4568347749675,
+          "yaw": -200.20011583513605,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2081,
+          "sent": 1549,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 38,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250972799,
+        "at": 127.02200000000745,
+        "p": {
+          "x": 450.2132064549201,
+          "z": 518.9670844486831,
+          "yaw": -200.9855139985335,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2100,
+          "sent": 1563,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 39,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250973896,
+        "at": 128.12019999999552,
+        "p": {
+          "x": 449.9614860000862,
+          "z": 515.6794109880199,
+          "yaw": -200.98551399853352,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2117,
+          "sent": 1575,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 39,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250974897,
+        "at": 129.12190000000595,
+        "p": {
+          "x": 449.7322783322651,
+          "z": 512.6857727992859,
+          "yaw": -200.98551399853352,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2134,
+          "sent": 1587,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 39,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250975797,
+        "at": 130.02100000000746,
+        "p": {
+          "x": 449.6711414865542,
+          "z": 511.88727596975633,
+          "yaw": -206.4833011423156,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2147,
+          "sent": 1597,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 39,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250976897,
+        "at": 131.12100000000746,
+        "p": {
+          "x": 449.45000828953727,
+          "z": 508.9990969237412,
+          "yaw": -207.26869930571308,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2165,
+          "sent": 1609,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 39,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250977798,
+        "at": 132.02190000000596,
+        "p": {
+          "x": 449.2439092525483,
+          "z": 506.3072762108632,
+          "yaw": -207.26869930571308,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2181,
+          "sent": 1622,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 40,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250978797,
+        "at": 133.02100000000746,
+        "p": {
+          "x": 449.0148619018423,
+          "z": 503.3157318937825,
+          "yaw": -207.26869930571308,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2197,
+          "sent": 1634,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 40,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250979796,
+        "at": 134.02090000000595,
+        "p": {
+          "x": 448.90773991839626,
+          "z": 501.916631839472,
+          "yaw": -211.98108828609776,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2213,
+          "sent": 1645,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 40,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250980899,
+        "at": 135.12169999999554,
+        "p": {
+          "x": 448.7171974965658,
+          "z": 499.42799314781075,
+          "yaw": -213.5518846128927,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2229,
+          "sent": 1659,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 40,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250981897,
+        "at": 136.12100000000746,
+        "p": {
+          "x": 448.48810465845247,
+          "z": 496.43585472826726,
+          "yaw": -213.5518846128927,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2247,
+          "sent": 1671,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 40,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250982799,
+        "at": 137.0211000000015,
+        "p": {
+          "x": 448.28195975257347,
+          "z": 493.7434349304522,
+          "yaw": -213.55188461289268,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2264,
+          "sent": 1683,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 41,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250983799,
+        "at": 138.02170000001044,
+        "p": {
+          "x": 448.1519898489042,
+          "z": 492.0459224924563,
+          "yaw": -217.47887542987993,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2281,
+          "sent": 1694,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 41,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250984796,
+        "at": 139.0201000000015,
+        "p": {
+          "x": 448.00738942251553,
+          "z": 490.15732355220405,
+          "yaw": -219.83506992007227,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2298,
+          "sent": 1706,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 41,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250985797,
+        "at": 140.02090000000595,
+        "p": {
+          "x": 447.7781623793668,
+          "z": 487.16343230596476,
+          "yaw": -219.83506992007227,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2313,
+          "sent": 1716,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 41,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250986798,
+        "at": 141.02000000000746,
+        "p": {
+          "x": 447.54934405312935,
+          "z": 484.17487923434015,
+          "yaw": -219.83506992007227,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2328,
+          "sent": 1728,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 41,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250987800,
+        "at": 142.021,
+        "p": {
+          "x": 447.3962774798042,
+          "z": 482.1757055431593,
+          "yaw": -222.97666257366203,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2346,
+          "sent": 1741,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 42,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250988797,
+        "at": 143.02110000000894,
+        "p": {
+          "x": 447.26660088833745,
+          "z": 480.48202400061035,
+          "yaw": -226.11825522725184,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {},
+        "intent": "pickup",
+        "target": "cash-0-2",
+        "counters": {
+          "received": 2362,
+          "sent": 1753,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 42,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250989897,
+        "at": 144.12190000000595,
+        "p": {
+          "x": 447.14737617038173,
+          "z": 478.9248524098609,
+          "yaw": -226.11825522725184,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 2383,
+          "sent": 1768,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 42,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250990796,
+        "at": 145.02090000000595,
+        "p": {
+          "x": 447.0958008837535,
+          "z": 476.4314621672534,
+          "yaw": -226.1739892045183,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 2396,
+          "sent": 1779,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 43,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250991893,
+        "at": 146.0876000000015,
+        "p": {
+          "x": 447.05434894650534,
+          "z": 474.4274819156958,
+          "yaw": -230.10098002150556,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 2414,
+          "sent": 1793,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 43,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250992797,
+        "at": 147.021,
+        "p": {
+          "x": 447.04452436547876,
+          "z": 473.9525157822919,
+          "yaw": -232.45717451169799,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 2430,
+          "sent": 1806,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 43,
+          "cachedEdges": 4480
+        }
+      },
+      {
+        "epoch": 1794250993893,
+        "at": 148.08680000000447,
+        "p": {
+          "x": 447.4542872390064,
+          "z": 476.30083354546304,
+          "yaw": -229.10473959397675,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2448,
+          "sent": 1819,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 44,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794250994799,
+        "at": 149.02100000000746,
+        "p": {
+          "x": 448.09742988377553,
+          "z": 479.02894159888297,
+          "yaw": -229.10473882276378,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2463,
+          "sent": 1830,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 44,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794250995797,
+        "at": 150.02190000000596,
+        "p": {
+          "x": 448.60144047007327,
+          "z": 481.1668223996042,
+          "yaw": -231.46093331294412,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2478,
+          "sent": 1842,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 44,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794250996897,
+        "at": 151.12070000000298,
+        "p": {
+          "x": 448.96923529709306,
+          "z": 482.7269116523206,
+          "yaw": -235.38792412993138,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2495,
+          "sent": 1855,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 44,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794250997893,
+        "at": 152.086700000003,
+        "p": {
+          "x": 449.6345258012608,
+          "z": 485.54889959025996,
+          "yaw": -235.38792412993138,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2515,
+          "sent": 1868,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 44,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794250998798,
+        "at": 153.02020000000297,
+        "p": {
+          "x": 450.04024512564166,
+          "z": 488.28718004484415,
+          "yaw": -235.51541605952738,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2531,
+          "sent": 1879,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 46,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794250999893,
+        "at": 154.086700000003,
+        "p": {
+          "x": 450.6124894576443,
+          "z": 490.81330324630443,
+          "yaw": -237.73884270506275,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2546,
+          "sent": 1891,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 46,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251000896,
+        "at": 155.121,
+        "p": {
+          "x": 450.9181691563843,
+          "z": 492.0799558894065,
+          "yaw": -241.6658332604212,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2561,
+          "sent": 1904,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 46,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251001797,
+        "at": 156.02160000000893,
+        "p": {
+          "x": 451.5516652842599,
+          "z": 494.70498875143744,
+          "yaw": -241.66583326042115,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2576,
+          "sent": 1914,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 46,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251002798,
+        "at": 157.01980000000447,
+        "p": {
+          "x": 452.25509589884456,
+          "z": 497.61981079720806,
+          "yaw": -241.66583326042115,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2595,
+          "sent": 1928,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 46,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251003797,
+        "at": 158.02,
+        "p": {
+          "x": 452.86217964242803,
+          "z": 500.13539803884464,
+          "yaw": -243.23662958721604,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2610,
+          "sent": 1940,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 46,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251004797,
+        "at": 159.0201000000015,
+        "p": {
+          "x": 453.0827354308983,
+          "z": 501.12742772614456,
+          "yaw": -247.990425572838,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2626,
+          "sent": 1952,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 48,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251005797,
+        "at": 160.0215,
+        "p": {
+          "x": 453.7818607554135,
+          "z": 504.04267061035455,
+          "yaw": -247.94837149287855,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2642,
+          "sent": 1963,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 48,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251006893,
+        "at": 161.0873999999985,
+        "p": {
+          "x": 454.5346688576578,
+          "z": 507.15327184646355,
+          "yaw": -247.94837148678684,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2659,
+          "sent": 1975,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 48,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251007798,
+        "at": 162.02090000000595,
+        "p": {
+          "x": 455.1561250672335,
+          "z": 509.7211272289777,
+          "yaw": -248.73376965018429,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2675,
+          "sent": 1988,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 48,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251008798,
+        "at": 163.02110000000894,
+        "p": {
+          "x": 455.3591030311178,
+          "z": 510.5598316285171,
+          "yaw": -254.2315567939664,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2691,
+          "sent": 2001,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 48,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251009797,
+        "at": 164.021,
+        "p": {
+          "x": 456.06383479879855,
+          "z": 513.4717813926085,
+          "yaw": -254.23155679396638,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2707,
+          "sent": 2012,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 48,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251010797,
+        "at": 165.02110000000894,
+        "p": {
+          "x": 456.76950422319334,
+          "z": 516.3876055517145,
+          "yaw": -254.2315567939664,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2722,
+          "sent": 2024,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 49,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251011797,
+        "at": 166.02080000000447,
+        "p": {
+          "x": 457.4751736529453,
+          "z": 519.3034297329561,
+          "yaw": -254.2315567939664,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2739,
+          "sent": 2035,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 49,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251012898,
+        "at": 167.1203999999985,
+        "p": {
+          "x": 457.7112633361209,
+          "z": 520.2789516673378,
+          "yaw": -260.514742101146,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2759,
+          "sent": 2049,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 49,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251013797,
+        "at": 168.02090000000595,
+        "p": {
+          "x": 458.3455604063122,
+          "z": 522.8998654512956,
+          "yaw": -260.514742101146,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2772,
+          "sent": 2059,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 50,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251014797,
+        "at": 169.02069999999554,
+        "p": {
+          "x": 459.05108868432166,
+          "z": 525.8151063939172,
+          "yaw": -260.514742101146,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2789,
+          "sent": 2070,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 50,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251015897,
+        "at": 170.12110000000894,
+        "p": {
+          "x": 459.8274661909366,
+          "z": 529.0230961581278,
+          "yaw": -260.514742101146,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2805,
+          "sent": 2083,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 50,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251016799,
+        "at": 171.02110000000894,
+        "p": {
+          "x": 459.9124824432152,
+          "z": 529.3743830833381,
+          "yaw": -266.79792740832556,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2820,
+          "sent": 2093,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 51,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251017798,
+        "at": 172.021,
+        "p": {
+          "x": 460.603764037918,
+          "z": 532.230756768946,
+          "yaw": -266.79792740832556,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2839,
+          "sent": 2107,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 51,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251018796,
+        "at": 173.02019999999553,
+        "p": {
+          "x": 462.2577046833533,
+          "z": 534.5851995480575,
+          "yaw": -266.20428085459434,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2854,
+          "sent": 2118,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 51,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251019799,
+        "at": 174.02090000000595,
+        "p": {
+          "x": 464.79336617803256,
+          "z": 536.0874524895975,
+          "yaw": -265.81664145557176,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2872,
+          "sent": 2130,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 51,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251020797,
+        "at": 175.02079999999702,
+        "p": {
+          "x": 465.451373978669,
+          "z": 536.329248118573,
+          "yaw": -272.09978407018406,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2888,
+          "sent": 2141,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 51,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251021797,
+        "at": 176.021299999997,
+        "p": {
+          "x": 467.854335789991,
+          "z": 535.4840516749756,
+          "yaw": -271.14271105639546,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2904,
+          "sent": 2152,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 52,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251022797,
+        "at": 177.021,
+        "p": {
+          "x": 468.5463480796552,
+          "z": 532.6279678017377,
+          "yaw": -270.35318265990895,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2920,
+          "sent": 2166,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 52,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251023893,
+        "at": 178.08760000000893,
+        "p": {
+          "x": 469.1072859696891,
+          "z": 529.4777192698875,
+          "yaw": -270.35318250214476,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2938,
+          "sent": 2177,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 52,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251024797,
+        "at": 179.0191000000015,
+        "p": {
+          "x": 469.20475854498824,
+          "z": 528.9303085600245,
+          "yaw": -276.63636780932427,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2953,
+          "sent": 2189,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 52,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251025797,
+        "at": 180.02100000000746,
+        "p": {
+          "x": 469.6952042477917,
+          "z": 526.1759417085644,
+          "yaw": -276.636367809324,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2968,
+          "sent": 2200,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 52,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251026798,
+        "at": 181.0043999999985,
+        "p": {
+          "x": 470.22106270612835,
+          "z": 523.2226951046622,
+          "yaw": -276.636367809324,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 2985,
+          "sent": 2212,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 53,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251027797,
+        "at": 182.02060000000148,
+        "p": {
+          "x": 470.74692138268927,
+          "z": 520.2694472752017,
+          "yaw": -276.636367809324,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3003,
+          "sent": 2226,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 53,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251028798,
+        "at": 183.00440000000597,
+        "p": {
+          "x": 470.8873774239675,
+          "z": 519.4806393358666,
+          "yaw": -282.9195531165038,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3018,
+          "sent": 2238,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 53,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251029797,
+        "at": 184.02080000000447,
+        "p": {
+          "x": 471.3775310659852,
+          "z": 516.7279127119427,
+          "yaw": -282.91955311650355,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3033,
+          "sent": 2249,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 54,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251030798,
+        "at": 185.02120000001042,
+        "p": {
+          "x": 471.6699891884279,
+          "z": 513.7997298275668,
+          "yaw": -282.3353960600816,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3048,
+          "sent": 2260,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251031898,
+        "at": 186.12080000000446,
+        "p": {
+          "x": 470.9026463679409,
+          "z": 510.6361153036866,
+          "yaw": -282.63918878823137,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3066,
+          "sent": 2273,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251032797,
+        "at": 187.02080000000447,
+        "p": {
+          "x": 470.81912488864793,
+          "z": 509.837204216122,
+          "yaw": -288.1369854264215,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3083,
+          "sent": 2285,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251033797,
+        "at": 188.021700000003,
+        "p": {
+          "x": 470.55958541300595,
+          "z": 507.35398841059566,
+          "yaw": -288.9223847480161,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3099,
+          "sent": 2297,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251034893,
+        "at": 189.0876000000015,
+        "p": {
+          "x": 471.0707940986905,
+          "z": 504.2270655800261,
+          "yaw": -289.2650566698776,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3116,
+          "sent": 2309,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251035897,
+        "at": 190.1211000000015,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -289.26505934372994,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 0,
+        "inv": {
+          "bottled_water": 1
+        },
+        "intent": "trade",
+        "target": "tourist-1",
+        "counters": {
+          "received": 3135,
+          "sent": 2321,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251036800,
+        "at": 191.02079999999702,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -293.1920501607173,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 13000,
+        "inv": {},
+        "intent": "transfer",
+        "counters": {
+          "received": 3149,
+          "sent": 2333,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 55,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251037799,
+        "at": 192.02090000000595,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -295.54824465090974,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3169,
+          "sent": 2347,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 56,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251038797,
+        "at": 193.02080000000447,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -295.54824465090974,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3185,
+          "sent": 2359,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 56,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251039797,
+        "at": 194.02090000000595,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -295.54824465090974,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3201,
+          "sent": 2370,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 56,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251040798,
+        "at": 195.020700000003,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -299.4752354678971,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3217,
+          "sent": 2382,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 56,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251041797,
+        "at": 196.02080000000447,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -301.83142995808953,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3232,
+          "sent": 2394,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 56,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251042797,
+        "at": 197.0208999999985,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -301.83142995808953,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3251,
+          "sent": 2407,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 57,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251043797,
+        "at": 198.021,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -301.83142995808953,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3266,
+          "sent": 2420,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 57,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251044797,
+        "at": 199.02090000000595,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -305.7584207750769,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3282,
+          "sent": 2431,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 57,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251045799,
+        "at": 200.02090000000595,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -308.1146152652693,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3298,
+          "sent": 2442,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 57,
+          "cachedEdges": 4491
+        }
+      },
+      {
+        "epoch": 1794251046797,
+        "at": 201.02080000000447,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -308.1146152652693,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3315,
+          "sent": 2454,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 57,
+          "cachedEdges": 4491
+        }
+      }
+    ],
+    "milestones": {},
+    "boundary": "normal wall-clock Game; scripted Input and actual DOM UI; camera/LOS-gated ghost observations; no grants/manual stepping",
+    "cpu": {
+      "maxTickMs": 14.899999998509884,
+      "over250ms": 0
+    }
+  },
+  "final": {
+    "version": "cnd-mi-quang-1",
+    "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+    "revision": 857,
+    "phase": "explore",
+    "teamLives": 2,
+    "economy": {
+      "version": "cnd-mi-quang-1",
+      "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+      "revision": 18,
+      "wallets": {
+        "noclip-lvl0-GWNMY": 11000,
+        "cnd-23dc689168623295e9f06d3a": 4000
+      },
+      "inventories": {
+        "noclip-lvl0-GWNMY": {
+          "firewood": 1
+        },
+        "cnd-23dc689168623295e9f06d3a": {}
+      },
+      "shops": {
+        "water-bach-dang": {
+          "id": "water-bach-dang",
+          "kind": "drinks",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "bottled_water": 12
+          },
+          "stock": {
+            "bottled_water": 12
+          }
+        },
+        "ingredients-tran-phu": {
+          "id": "ingredients-tran-phu",
+          "kind": "ingredients",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          },
+          "stock": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          }
+        },
+        "cookware-west": {
+          "id": "cookware-west",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          },
+          "stock": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          }
+        },
+        "fuel-west": {
+          "id": "fuel-west",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          },
+          "stock": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          }
+        },
+        "altar-supplies-west": {
+          "id": "altar-supplies-west",
+          "kind": "altar",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          },
+          "stock": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          }
+        },
+        "water-east": {
+          "id": "water-east",
+          "kind": "drinks",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "bottled_water": 12
+          },
+          "stock": {
+            "bottled_water": 12
+          }
+        },
+        "ingredients-east": {
+          "id": "ingredients-east",
+          "kind": "ingredients",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          },
+          "stock": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          }
+        },
+        "cookware-east": {
+          "id": "cookware-east",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          },
+          "stock": {
+            "pot": 1,
+            "bowl_set": 1,
+            "firewood": 3,
+            "charcoal": 3,
+            "stove_frame": 1,
+            "lighter": 1
+          }
+        },
+        "fuel-east": {
+          "id": "fuel-east",
+          "kind": "kitchen",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          },
+          "stock": {
+            "pot": 2,
+            "bowl_set": 2,
+            "firewood": 4,
+            "charcoal": 4,
+            "stove_frame": 2,
+            "lighter": 2
+          }
+        },
+        "altar-supplies-east": {
+          "id": "altar-supplies-east",
+          "kind": "altar",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          },
+          "stock": {
+            "altar_table": 2,
+            "incense": 4,
+            "candles": 3,
+            "flowers": 3,
+            "offering_plate": 2
+          }
+        },
+        "street:banh-bao": {
+          "id": "street:banh-bao",
+          "kind": "vendor",
+          "nextRestockAt": 225087.6000000015,
+          "capacity": {
+            "banh_bao": 4
+          },
+          "stock": {
+            "banh_bao": 4
+          }
+        }
+      },
+      "cashSites": {
+        "cash-0-0": {
+          "id": "cash-0-0",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-0-1": {
+          "id": "cash-0-1",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-0-2": {
+          "id": "cash-0-2",
+          "available": true,
+          "nextSpawnAt": 188487.6000000015
+        },
+        "cash-1-0": {
+          "id": "cash-1-0",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-1-1": {
+          "id": "cash-1-1",
+          "available": true,
+          "nextSpawnAt": 0
+        },
+        "cash-1-2": {
+          "id": "cash-1-2",
+          "available": true,
+          "nextSpawnAt": 0
+        }
+      },
+      "drops": {
+        "drop_1": {
+          "id": "drop_1",
+          "siteId": "fuel:firewood:west",
+          "itemId": "firewood",
+          "qty": 1
+        },
+        "drop_2": {
+          "id": "drop_2",
+          "siteId": "fuel:charcoal:west",
+          "itemId": "charcoal",
+          "qty": 2
+        },
+        "drop_3": {
+          "id": "drop_3",
+          "siteId": "fuel:firewood:east",
+          "itemId": "firewood",
+          "qty": 2
+        },
+        "drop_4": {
+          "id": "drop_4",
+          "siteId": "fuel:charcoal:east",
+          "itemId": "charcoal",
+          "qty": 2
+        },
+        "drop_5": {
+          "id": "drop_5",
+          "siteId": "cash-0-0",
+          "itemId": "bottled_water",
+          "qty": 1
+        }
+      },
+      "tourists": {
+        "tourist-0": {
+          "id": "tourist-0",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-1": {
+          "id": "tourist-1",
+          "window": 1,
+          "availableAt": 202287.5,
+          "offer": null
+        },
+        "tourist-2": {
+          "id": "tourist-2",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-3": {
+          "id": "tourist-3",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-4": {
+          "id": "tourist-4",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-5": {
+          "id": "tourist-5",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        }
+      },
+      "receipts": [
+        {
+          "kind": "cash_pickup",
+          "amount": 5000,
+          "id": "receipt_2",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:1",
+          "at": 37421.20000000298
+        },
+        {
+          "kind": "transfer_cash",
+          "amount": 1000,
+          "recipientId": "noclip-lvl0-GWNMY",
+          "id": "receipt_3",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:2",
+          "at": 37788
+        },
+        {
+          "kind": "shop_buy",
+          "shopId": "water-bach-dang",
+          "itemId": "bottled_water",
+          "qty": 1,
+          "amount": 4000,
+          "id": "receipt_4",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:3",
+          "at": 40187.90000000596
+        },
+        {
+          "kind": "cash_pickup",
+          "amount": 5000,
+          "id": "receipt_11",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:4",
+          "at": 143487.6000000015
+        },
+        {
+          "kind": "transfer_cash",
+          "amount": 1000,
+          "recipientId": "noclip-lvl0-GWNMY",
+          "id": "receipt_12",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:5",
+          "at": 143887.6000000015
+        },
+        {
+          "kind": "shop_buy",
+          "shopId": "water-bach-dang",
+          "itemId": "bottled_water",
+          "qty": 1,
+          "amount": 4000,
+          "id": "receipt_13",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:6",
+          "at": 146987.6000000015
+        },
+        {
+          "kind": "water_sale",
+          "touristId": "tourist-1",
+          "itemId": "bottled_water",
+          "qty": 1,
+          "amount": 13000,
+          "id": "receipt_17",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:8",
+          "at": 190287.5
+        },
+        {
+          "kind": "transfer_cash",
+          "amount": 9000,
+          "recipientId": "noclip-lvl0-GWNMY",
+          "id": "receipt_18",
+          "actorId": "cnd-23dc689168623295e9f06d3a",
+          "actionId": "a:9",
+          "at": 191387.5
+        }
+      ],
+      "now": 202520.70000000298,
+      "fuelSites": {
+        "fuel:firewood:west": {
+          "id": "fuel:firewood:west",
+          "itemId": "firewood",
+          "x": 455,
+          "z": 700,
+          "approach": {
+            "x": 456.6,
+            "z": 700
+          }
+        },
+        "fuel:charcoal:west": {
+          "id": "fuel:charcoal:west",
+          "itemId": "charcoal",
+          "x": 395,
+          "z": 360,
+          "approach": {
+            "x": 396.6,
+            "z": 360
+          }
+        },
+        "fuel:firewood:east": {
+          "id": "fuel:firewood:east",
+          "itemId": "firewood",
+          "x": 1094,
+          "z": 425,
+          "approach": {
+            "x": 1092.4,
+            "z": 425
+          }
+        },
+        "fuel:charcoal:east": {
+          "id": "fuel:charcoal:east",
+          "itemId": "charcoal",
+          "x": 1250,
+          "z": 808,
+          "approach": {
+            "x": 1251.6,
+            "z": 808
+          }
+        }
+      },
+      "fixtureAnchors": false,
+      "items": {
+        "bottled_water": {
+          "label": "Nước đóng chai",
+          "shopKind": "drinks",
+          "price": 4000,
+          "stock": 12
+        },
+        "rice_noodles": {
+          "label": "Sợi mì Quảng",
+          "shopKind": "ingredients",
+          "price": 8000,
+          "stock": 4
+        },
+        "pork": {
+          "label": "Thịt heo",
+          "shopKind": "ingredients",
+          "price": 12000,
+          "stock": 4
+        },
+        "shrimp": {
+          "label": "Tôm",
+          "shopKind": "ingredients",
+          "price": 12000,
+          "stock": 4
+        },
+        "seasoning": {
+          "label": "Gói gia vị",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "herbs": {
+          "label": "Rau sống",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "peanuts": {
+          "label": "Đậu phộng rang",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "sesame_cracker": {
+          "label": "Bánh tráng mè",
+          "shopKind": "ingredients",
+          "price": 3000,
+          "stock": 4
+        },
+        "pot": {
+          "label": "Nồi",
+          "shopKind": "kitchen",
+          "price": 10000,
+          "stock": 2
+        },
+        "bowl_set": {
+          "label": "Bộ tô",
+          "shopKind": "kitchen",
+          "price": 6000,
+          "stock": 2
+        },
+        "firewood": {
+          "label": "Củi",
+          "shopKind": "kitchen",
+          "price": 3000,
+          "stock": 4
+        },
+        "charcoal": {
+          "label": "Than",
+          "shopKind": "kitchen",
+          "price": 4000,
+          "stock": 4
+        },
+        "stove_frame": {
+          "label": "Kiềng bếp",
+          "shopKind": "kitchen",
+          "price": 10000,
+          "stock": 2
+        },
+        "lighter": {
+          "label": "Bật lửa",
+          "shopKind": "kitchen",
+          "price": 2000,
+          "stock": 2
+        },
+        "altar_table": {
+          "label": "Bàn thờ nhỏ",
+          "shopKind": "altar",
+          "price": 15000,
+          "stock": 2
+        },
+        "incense": {
+          "label": "Nhang",
+          "shopKind": "altar",
+          "price": 3000,
+          "stock": 4
+        },
+        "candles": {
+          "label": "Nến",
+          "shopKind": "altar",
+          "price": 3000,
+          "stock": 4
+        },
+        "flowers": {
+          "label": "Hoa",
+          "shopKind": "altar",
+          "price": 5000,
+          "stock": 4
+        },
+        "offering_plate": {
+          "label": "Đĩa cúng",
+          "shopKind": "altar",
+          "price": 4000,
+          "stock": 2
+        },
+        "banh_bao": {
+          "label": "Bánh bao",
+          "shopKind": "vendor",
+          "price": 6000,
+          "stock": 4
+        },
+        "mi_quang": {
+          "label": "Mì Quảng đã nấu",
+          "shopKind": null,
+          "price": null,
+          "stock": 0
+        }
+      },
+      "limits": {
+        "stack": 20,
+        "price": 1000000,
+        "riskyAbove": 60000
+      }
+    },
+    "ritual": {
+      "version": "cnd-mi-quang-1",
+      "roundId": null,
+      "revision": 0,
+      "lastNow": null,
+      "anchors": {
+        "kitchenSites": [
+          {
+            "id": "kitchen-0",
+            "x": 480,
+            "z": 650
+          },
+          {
+            "id": "kitchen-1",
+            "x": 1126,
+            "z": 413
+          }
+        ],
+        "altar": {
+          "x": 494,
+          "z": 628,
+          "heading": 1.68031064868646,
+          "approach": {
+            "x": 491,
+            "z": 631
+          }
+        }
+      },
+      "recipe": {
+        "stockMs": 45000,
+        "assemblyMs": 8000,
+        "ritualMs": 6000,
+        "stock": [
+          "bottled_water",
+          "pork",
+          "shrimp",
+          "seasoning"
+        ],
+        "garnish": [
+          "rice_noodles",
+          "herbs",
+          "peanuts",
+          "sesame_cracker"
+        ]
+      },
+      "kitchen": {
+        "siteId": null,
+        "stove": false,
+        "pot": false,
+        "fuel": null,
+        "lit": false,
+        "ingredients": [],
+        "stage": "setup",
+        "readyAt": null,
+        "served": false
+      },
+      "altar": {
+        "items": [],
+        "offerings": []
+      },
+      "final": {
+        "actorId": null,
+        "elapsed": 0,
+        "lastPulse": null,
+        "requested": false
+      }
+    },
+    "street": {
+      "version": "cnd-mi-quang-1/street1",
+      "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+      "revision": 6084,
+      "now": 202.52070000000026,
+      "active": true,
+      "phase": "explore",
+      "vendor": {
+        "id": "street:banh-bao",
+        "x": 884.1467909818575,
+        "z": 578,
+        "yaw": 1.5707963267948966,
+        "speed": 12,
+        "state": "driving",
+        "crossing": false,
+        "stoppedUntil": 0
+      },
+      "tourists": [
+        {
+          "id": "tourist-0",
+          "x": 471.55694459823013,
+          "z": 349.42792364793024,
+          "yaw": 1.2420221245041152,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-1",
+          "x": 471.0135428640292,
+          "z": 500.7955346236357,
+          "yaw": 0.16099755285923367,
+          "state": "waiting",
+          "window": 1,
+          "until": 207.25409999999872
+        },
+        {
+          "id": "tourist-2",
+          "x": 479.0713334834159,
+          "z": 700.5827266692327,
+          "yaw": -2.5541553357640416,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-3",
+          "x": 1107.3259987254512,
+          "z": 402.6012071961805,
+          "yaw": 0.6804996453904877,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-4",
+          "x": 1140.9988702778753,
+          "z": 740.3743852522334,
+          "yaw": 1.5619962672830334,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        },
+        {
+          "id": "tourist-5",
+          "x": 1251.3470081493867,
+          "z": 1001.4269792488651,
+          "yaw": 2.0705969236132167,
+          "state": "wandering",
+          "window": 0,
+          "until": 0
+        }
+      ],
+      "convoy": {
+        "serial": 0,
+        "state": "idle",
+        "riders": []
+      },
+      "cues": []
+    },
+    "players": {
+      "noclip-lvl0-GWNMY": {
+        "id": "noclip-lvl0-GWNMY",
+        "connected": true,
+        "x": 323.60945618480855,
+        "z": 759.7208377048404,
+        "recoverUntil": 0,
+        "protectedUntil": 0,
+        "holding": false,
+        "lastObservedAt": 202487.40000000596,
+        "yaw": -306.1522109358381,
+        "pitch": 0,
+        "flash": false,
+        "speed": 0,
+        "poseSeq": 6083,
+        "atShop": true,
+        "interactionSafeUntil": 128454.40000000596,
+        "nextShopGraceAt": 184454.40000000596
+      },
+      "cnd-23dc689168623295e9f06d3a": {
+        "id": "cnd-23dc689168623295e9f06d3a",
+        "connected": true,
+        "x": 471.3705996787059,
+        "z": 502.9941175720439,
+        "recoverUntil": 84687.70000000298,
+        "protectedUntil": 92687.70000000298,
+        "holding": false,
+        "lastObservedAt": 202487.40000000596,
+        "yaw": -308.1146152652693,
+        "pitch": 0,
+        "flash": false,
+        "speed": 0,
+        "poseSeq": 6077,
+        "atShop": false,
+        "moveBudget": 3,
+        "moveAt": 202487.40000000596,
+        "interactionSafeUntil": 149653.5,
+        "nextShopGraceAt": 205653.5
+      }
+    },
+    "elapsed": 202.520700000003
+  },
+  "transportFailure": null,
+  "diagnostics": {
+    "phase": "joined",
+    "host": false,
+    "mode": "managed",
+    "relayReady": false,
+    "relayOnly": false,
+    "peers": 0,
+    "counters": {
+      "received": 3345,
+      "sent": 2476,
+      "rejected": 0,
+      "backpressure": 0,
+      "stateThrottled": 0
+    },
+    "transportTrace": [
+      {
+        "at": 1794250842838,
+        "reason": "data-admitted",
+        "role": "guest",
+        "link": 1,
+        "admitted": true,
+        "failure": false,
+        "connection": "connected",
+        "ice": "connected",
+        "resumed": false
+      }
+    ],
+    "lastTransportFailure": null,
+    "links": [
+      {
+        "id": "noclip-lvl0-GWNMY",
+        "admitted": true,
+        "ageMs": 23,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 0,
+        "bytesSent": 945309,
+        "bytesReceived": 9319895
+      }
+    ]
+  },
+  "ai": {
+    "elapsed": 202.7206000000015,
+    "state": "wander"
+  }
+}

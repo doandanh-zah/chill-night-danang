@@ -1,0 +1,122 @@
+{
+  "sourceRef": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "seed": 2965222949,
+  "boundary": "Post-run CPU diagnosis on exact recorded city seed and documented shop colliders; no Game, AI, browser, GPU or new playthrough",
+  "postRunTacticsHash": "7e871e727d4fd87832278c9a3627ca6bab1d825540240e2a4453f453eefa2500",
+  "chefIntentBefore": {
+    "kind": "wait-funds",
+    "target": "cookware-west"
+  },
+  "chefIntentAfter": {
+    "kind": "wait-funds",
+    "target": "cookware-west"
+  },
+  "cases": [
+    {
+      "name": "provisioner-recorded-water-route",
+      "from": {
+        "x": 471.3705996787059,
+        "z": 502.9941175720439
+      },
+      "to": {
+        "x": 447,
+        "z": 471.8
+      },
+      "newSweepClear": true,
+      "newFinalConnector": [
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 447,
+          "z": 471.8
+        }
+      ],
+      "oldGoalConnectorClear": false,
+      "directClear": false,
+      "oldPoints": 0,
+      "newPoints": 32,
+      "startCell": {
+        "x": 470,
+        "z": 502
+      },
+      "goalCell": {
+        "x": 446,
+        "z": 470
+      }
+    },
+    {
+      "name": "chef-old-selected-target",
+      "from": {
+        "x": 323.60945618480855,
+        "z": 759.7208377048404,
+        "yaw": -306.1522109358381,
+        "stamina": 1
+      },
+      "to": {
+        "x": 321.8,
+        "z": 760,
+        "id": "cookware-west",
+        "type": "shop",
+        "title": "Mở quầy hàng",
+        "distance": 1.8308640779098413
+      },
+      "newSweepClear": true,
+      "newFinalConnector": [
+        {
+          "x": 321.8,
+          "z": 760
+        }
+      ],
+      "oldGoalConnectorClear": true,
+      "directClear": true,
+      "oldPoints": 1,
+      "newPoints": 1,
+      "startCell": {
+        "x": 322,
+        "z": 758
+      },
+      "goalCell": {
+        "x": 322,
+        "z": 762
+      }
+    },
+    {
+      "name": "chef-correct-cookware-target",
+      "from": {
+        "x": 323.60945618480855,
+        "z": 759.7208377048404,
+        "yaw": -306.1522109358381,
+        "stamina": 1
+      },
+      "to": {
+        "x": 321.8,
+        "z": 760,
+        "id": "cookware-west",
+        "type": "shop",
+        "title": "Mở quầy hàng",
+        "distance": 1.8308640779098413
+      },
+      "newSweepClear": true,
+      "newFinalConnector": [
+        {
+          "x": 321.8,
+          "z": 760
+        }
+      ],
+      "oldGoalConnectorClear": true,
+      "directClear": true,
+      "oldPoints": 1,
+      "newPoints": 1,
+      "startCell": {
+        "x": 322,
+        "z": 758
+      },
+      "goalCell": {
+        "x": 322,
+        "z": 762
+      }
+    }
+  ]
+}

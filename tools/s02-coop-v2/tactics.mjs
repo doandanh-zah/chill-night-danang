@@ -18,7 +18,7 @@ class Heap{
  pop(){const a=this.a,first=a[0],last=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let c=i*2+1;if(c+1<a.length&&a[c+1].cost<a[c].cost)c++;if(last.cost<=a[c].cost)break;a[i]=a[c];i=c;}a[i]=last;}return first;}
 }
 export function createNavigator(level,world,{roadPenalty=()=>0,maxExpanded=30000}={}){
- const edges=new Map();let replans=0;
+ const edges=new Map();let replans=0,lastConnections=null;
  const clear=(a,b)=>{const key=a<b?a+':'+b:b+':'+a;if(!edges.has(key))edges.set(key,world.canMove(point(level,a),point(level,b),{radius:.3}));return edges.get(key);};
  function path(from,to,{seen=null,now=0,cap=maxExpanded}={}){
   replans++;
@@ -27,23 +27,26 @@ export function createNavigator(level,world,{roadPenalty=()=>0,maxExpanded=30000
   const directSamples=Math.max(1,Math.ceil(dist(from,to)/2));let directSafe=true;
   if(seen)for(let i=0;i<=directSamples;i++){const p={x:from.x+(to.x-from.x)*i/directSamples,z:from.z+(to.z-from.z)*i/directSamples};if(threatRisk(p,seen,now,world)>.5){directSafe=false;break;}}
   if(directSafe&&world.canMove(from,to,{radius:.3}))return{points:[{x:to.x,z:to.z}],expanded:0,cost:dist(from,to)};
-  const start=level.openCellAt(from.x,from.z),goal=level.openCellAt(to.x,to.z),heap=new Heap(),cost=new Map([[start,0]]),prev=new Map(),closed=new Set();
-  heap.push(start,0);let expanded=0;
-  while(heap.a.length&&expanded++<cap){const c=heap.pop().cell;if(closed.has(c))continue;closed.add(c);if(c===goal){const cells=[c];while(cells[0]!==start)cells.unshift(prev.get(cells[0]));
-    const route=cells.map(c=>point(level,c));
-    // Grid endpoints can lie inside a stand even when the approach is clear.
-    // Validate every connector; do not return a path through a solid stand.
-    if(route.length===1)return world.canMove(from,to,{radius:.3})?{points:[{x:to.x,z:to.z}],expanded,cost:dist(from,to)}:null;
-    route[0]={x:from.x,z:from.z};route.push({x:to.x,z:to.z});
-    if(!world.canMove(route[0],route[1],{radius:.3})||!world.canMove(route.at(-2),route.at(-1),{radius:.3}))return null;
-    return{points:route.slice(1),expanded,cost:cost.get(goal)};
+  // Attach each real endpoint to nearby swept-clear nodes. A single nearest
+  // centre can clip a shop corner even though a neighbouring approach is clear.
+  const attach=p=>{const base=level.openCellAt(p.x,p.z),bx=base%level.W,bz=Math.floor(base/level.W),out=[];
+   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){const x=bx+dx,z=bz+dz;if(x<0||z<0||x>=level.W||z>=level.H)continue;const cell=z*level.W+x,node=point(level,cell);if(level.isOpen&&!level.isOpen(cell))continue;if(world.canMove(p,node,{radius:.3}))out.push({cell,node,cost:dist(p,node)});}return out;};
+  const starts=attach(from),ends=attach(to),goals=new Map(ends.map(e=>[e.cell,e.cost]));lastConnections={starts:starts.length,goals:ends.length};
+  if(!starts.length||!ends.length)return null;
+  const heap=new Heap(),cost=new Map(),prev=new Map(),closed=new Set();
+  for(const start of starts){const n=start.cost+threatRisk(start.node,seen,now,world);cost.set(start.cell,n);heap.push(start.cell,n+dist(start.node,to));}
+  let expanded=0;
+  while(heap.a.length&&expanded++<cap){const c=heap.pop().cell;if(closed.has(c))continue;closed.add(c);if(goals.has(c)){
+    const cells=[c];while(prev.has(cells[0]))cells.unshift(prev.get(cells[0]));const route=cells.map(cell=>point(level,cell));
+    if(dist(from,route[0])<.001)route.shift();route.push({x:to.x,z:to.z});
+    return{points:route,expanded,cost:cost.get(c)+goals.get(c)};
    }
    for(const n of level.neighbours(c)){if(closed.has(n)||!clear(c,n))continue;const p=point(level,n),ng=cost.get(c)+dist(point(level,c),p)+threatRisk(p,seen,now,world)+roadPenalty(p);
     if(ng<(cost.get(n)??Infinity)){cost.set(n,ng);prev.set(n,c);heap.push(n,ng+dist(p,to));}}
   }
   return null;
  }
- return{path,diagnostics:()=>({replans,cachedEdges:edges.size}),world,level};
+ return{path,diagnostics:()=>({replans,cachedEdges:edges.size,lastConnections}),world,level};
 }
 export function chooseCover({me,seen,now,navigator}){
  if(!seen||now-seen.at>12)return null;const{level,world}=navigator,initial=dist(me,seen),candidates=[];
