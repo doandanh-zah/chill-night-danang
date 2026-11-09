@@ -1,0 +1,340 @@
+{
+  "baselineRef": "61516943a9c6d076a1e3b8ff2be855b5f64e3907",
+  "baselineRuntimeSha256": {
+    "src/miquang/actors/index.js": "9f806d3c6125ef588f29c389c1687bc295a1f77174e58c8e290e3ad0c1b832c9",
+    "src/miquang/actors/pursuer-motion.js": "8476867d2f148184f1e9e9407975fda6b1952506fa9675960cc866baf1668f4d"
+  },
+  "candidateRuntimeSha256": {
+    "src/miquang/actors/index.js": "5650c6bde5376e3c9941963d4fa7beb5863d8f899f8aff9b95b2f8c45df7e2f6",
+    "src/miquang/actors/pursuer-motion.js": "82e47759284ce089178853637ccc670b80f1e9193b189d82b4be5ee70726b5c2"
+  },
+  "baselineMetrics": "before-readable-motion-6151694.json",
+  "scope": "CPU skinned vertex centroid ranges projected through a fixed 1000x700 72-degree camera at 6m. No rasterized images, GPU, motion-quality or frame-time acceptance.",
+  "straightCycleComparison": [
+    {
+      "quality": "high",
+      "motion": "walk",
+      "speed": 1.8,
+      "samples": 20,
+      "excursion": {
+        "LeftFoot": {
+          "vertices": 293,
+          "rangeMetres": [
+            0.03567891280148264,
+            0.028534535585492002,
+            0.16113342600324093
+          ],
+          "projectedRangePixelsAt6m": [
+            3.0585656478708767,
+            5.046807807253353
+          ]
+        },
+        "RightFoot": {
+          "vertices": 472,
+          "rangeMetres": [
+            0.03567891645683113,
+            0.02646538206640535,
+            0.1598994611137127
+          ],
+          "projectedRangePixelsAt6m": [
+            3.0462290557897322,
+            4.952225452502635
+          ]
+        },
+        "LeftHand": {
+          "vertices": 3551,
+          "rangeMetres": [
+            0.026042808217056235,
+            0.053750539653354856,
+            0.31652442042077955
+          ],
+          "projectedRangePixelsAt6m": [
+            0.9492307795512106,
+            2.901106532089019
+          ]
+        },
+        "RightHand": {
+          "vertices": 393,
+          "rangeMetres": [
+            0.02633566010062427,
+            0.05541165034735174,
+            0.3109373037274644
+          ],
+          "projectedRangePixelsAt6m": [
+            0.9925856914220627,
+            2.704629969398727
+          ]
+        },
+        "Head": {
+          "vertices": 3642,
+          "rangeMetres": [
+            0.07140281199764464,
+            0.013449626969053163,
+            0.011818523716086481
+          ],
+          "projectedRangePixelsAt6m": [
+            5.723770723559413,
+            1.057682104674561
+          ]
+        }
+      },
+      "minimumSampledFootVertexY": -0.0007545618539537492,
+      "maxThighPenetration": 7.389320441893166e-05,
+      "minClothCoverage": 1,
+      "maxEdgeStretch": 1.5931495193194278,
+      "maxP99EdgeStretch": 1.0466315104315929,
+      "maxEdgesAbove3x": 0,
+      "checkedEdgesPerSample": 146356
+    },
+    {
+      "quality": "high",
+      "motion": "run",
+      "speed": 4.5,
+      "samples": 20,
+      "excursion": {
+        "LeftFoot": {
+          "vertices": 293,
+          "rangeMetres": [
+            0.03580060837689911,
+            0.0330186219358904,
+            0.17507834232003497
+          ],
+          "projectedRangePixelsAt6m": [
+            3.0842532850192517,
+            5.5709271540732965
+          ]
+        },
+        "RightFoot": {
+          "vertices": 472,
+          "rangeMetres": [
+            0.03580060877373199,
+            0.031443658740249125,
+            0.17507094286348523
+          ],
+          "projectedRangePixelsAt6m": [
+            3.075656064041506,
+            5.355865846001176
+          ]
+        },
+        "LeftHand": {
+          "vertices": 3551,
+          "rangeMetres": [
+            0.01892080652108319,
+            0.1157981589091055,
+            0.3752494322080895
+          ],
+          "projectedRangePixelsAt6m": [
+            0.43350342301949274,
+            6.3112077833102544
+          ]
+        },
+        "RightHand": {
+          "vertices": 393,
+          "rangeMetres": [
+            0.019453875194415604,
+            0.11093260689557982,
+            0.36668025904183216
+          ],
+          "projectedRangePixelsAt6m": [
+            0.41460341978104276,
+            5.941455088962533
+          ]
+        },
+        "Head": {
+          "vertices": 3642,
+          "rangeMetres": [
+            0.0738126942444506,
+            0.017862995801657844,
+            0.011856729788601743
+          ],
+          "projectedRangePixelsAt6m": [
+            5.937573249842472,
+            1.4162852013594258
+          ]
+        }
+      },
+      "minimumSampledFootVertexY": -0.00036008441969635904,
+      "maxThighPenetration": 0.00037304486070560694,
+      "minClothCoverage": 1,
+      "maxEdgeStretch": 2.0241620088055536,
+      "maxP99EdgeStretch": 1.062465113107588,
+      "maxEdgesAbove3x": 0,
+      "checkedEdgesPerSample": 146356
+    },
+    {
+      "quality": "low",
+      "motion": "walk",
+      "speed": 1.8,
+      "samples": 20,
+      "excursion": {
+        "LeftFoot": {
+          "vertices": 42,
+          "rangeMetres": [
+            0.03567891296486683,
+            0.024779136905709653,
+            0.13633520587307374
+          ],
+          "projectedRangePixelsAt6m": [
+            3.028819119461715,
+            4.251188666652239
+          ]
+        },
+        "RightFoot": {
+          "vertices": 99,
+          "rangeMetres": [
+            0.03567891653396865,
+            0.025395457261562976,
+            0.1597699640475651
+          ],
+          "projectedRangePixelsAt6m": [
+            3.0433036556469366,
+            4.875741984810802
+          ]
+        },
+        "LeftHand": {
+          "vertices": 1179,
+          "rangeMetres": [
+            0.026368999905776902,
+            0.052889011763746385,
+            0.31344593478501975
+          ],
+          "projectedRangePixelsAt6m": [
+            0.9822678576185857,
+            2.8903108471780974
+          ]
+        },
+        "RightHand": {
+          "vertices": 28,
+          "rangeMetres": [
+            0.02483431600501479,
+            0.06057493456924268,
+            0.32361377299267835
+          ],
+          "projectedRangePixelsAt6m": [
+            0.8379130681785453,
+            2.6763626458831054
+          ]
+        },
+        "Head": {
+          "vertices": 783,
+          "rangeMetres": [
+            0.07069439410887253,
+            0.014026256050244656,
+            0.011538786789812435
+          ],
+          "projectedRangePixelsAt6m": [
+            5.670499730769321,
+            1.1062602034350544
+          ]
+        }
+      },
+      "minimumSampledFootVertexY": -0.0012859018014532422,
+      "maxThighPenetration": 0.00036138174734970385,
+      "minClothCoverage": 0.9942965779467681,
+      "maxEdgeStretch": 1.2398711505571753,
+      "maxP99EdgeStretch": 1.0368513075940802,
+      "maxEdgesAbove3x": 0,
+      "checkedEdgesPerSample": 37191
+    },
+    {
+      "quality": "low",
+      "motion": "run",
+      "speed": 4.5,
+      "samples": 20,
+      "excursion": {
+        "LeftFoot": {
+          "vertices": 42,
+          "rangeMetres": [
+            0.035800608488138416,
+            0.02905839134136727,
+            0.14972936457387723
+          ],
+          "projectedRangePixelsAt6m": [
+            3.053444203741212,
+            4.7763393841257775
+          ]
+        },
+        "RightFoot": {
+          "vertices": 99,
+          "rangeMetres": [
+            0.03580060884403406,
+            0.030431618664644854,
+            0.17498115350327328
+          ],
+          "projectedRangePixelsAt6m": [
+            3.072291001047424,
+            5.2762300891704195
+          ]
+        },
+        "LeftHand": {
+          "vertices": 1179,
+          "rangeMetres": [
+            0.019315166090522473,
+            0.11392657720051347,
+            0.3716080151631043
+          ],
+          "projectedRangePixelsAt6m": [
+            0.45322773471629174,
+            6.228089616177076
+          ]
+        },
+        "RightHand": {
+          "vertices": 28,
+          "rangeMetres": [
+            0.017702197537638853,
+            0.12060607827772596,
+            0.38101639849282914
+          ],
+          "projectedRangePixelsAt6m": [
+            0.3525393338352917,
+            6.436447510172114
+          ]
+        },
+        "Head": {
+          "vertices": 783,
+          "rangeMetres": [
+            0.07296004364538919,
+            0.018292858821781,
+            0.011698371311237585
+          ],
+          "projectedRangePixelsAt6m": [
+            5.872562020434902,
+            1.4534050165009733
+          ]
+        }
+      },
+      "minimumSampledFootVertexY": -0.00013351069058467906,
+      "maxThighPenetration": 0.0007528073129844104,
+      "minClothCoverage": 0.9942965779467681,
+      "maxEdgeStretch": 1.3221960980485252,
+      "maxP99EdgeStretch": 1.049654252346727,
+      "maxEdgesAbove3x": 0,
+      "checkedEdgesPerSample": 37191
+    }
+  ],
+  "additionalSafetyTests": {
+    "combinedTurnSamplesPerCase": 6,
+    "lods": [
+      "high",
+      "low"
+    ],
+    "motions": [
+      "walk",
+      "run"
+    ],
+    "fullTriangleEdgeThresholdMetres": 0.002,
+    "maxStretchGate": 3,
+    "maxP99StretchGate": 1.15,
+    "thighPenetrationGateMetres": 0.005,
+    "clothCoverageGate": 0.99,
+    "allPassed": true
+  },
+  "validation": {
+    "focusedTests": 4,
+    "focusedTestsPassed": true,
+    "existingActorVerifierPassed": true,
+    "productionBuildPassed": true,
+    "gpuLaunched": false,
+    "actualGameVisualAccepted": false
+  }
+}
