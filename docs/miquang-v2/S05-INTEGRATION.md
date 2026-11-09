@@ -1,5 +1,7 @@
 # S05 integration — street and organic audio
 
+Current reactive-horror follow-up (base2fb): see [S05-HORROR-HANDOFF.md](S05-HORROR-HANDOFF.md) for explicit local threat/capture/terminal-tail hooks, native audio evidence and root-owned missing Game/cause bindings. Older statements that all chase score is disabled are historical. Vendor A remains unchanged.
+
 Current vendor status: **A approved and enabled by default**, see Audio prepare/start section. Older dated follow-up notes below preserve the audition history and do not override this status.
 
 Implementation commit `91a77ca26708154ff46f0b817c31bdabf93ecc0a`, draft [PR43](https://github.com/doandanh-zah/chill-night-danang/pull/43), base `main`; coordination ancestor `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Root/S02 assembles other owners. No central Game, lives, economy, network, city or actor files are changed by S05.
