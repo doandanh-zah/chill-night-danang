@@ -1,0 +1,11 @@
+{
+  "released": true,
+  "at": "2026-11-09T16:14:21.538760+00:00",
+  "source": "ac127a0121015343fdd8607c1d44b9cb0f50de44",
+  "browserClosed": true,
+  "localServersClosed": true,
+  "fullPlaythrough": false,
+  "result": "Solo idle 3-capture defeat; two-context same round, controller travel, 5000 cash and one water each. Unexpected guest disconnect later; typed sale/cooking/offering not completed.",
+  "evidence": "s02-evidence/browser/actual-game-attempt.json",
+  "next": "S06 isolated recapture; S02 CPU HUD/dialog/warmup and next frozen loop after fixes"
+}
