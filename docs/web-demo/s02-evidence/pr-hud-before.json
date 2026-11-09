@@ -1,0 +1,251 @@
+{
+  "kind": "actual-Game-responsive-HUD-geometry",
+  "url": "http://127.0.0.1:5204",
+  "fixtureQuestAndWallet": true,
+  "renderBypass": false,
+  "runtimeChange": "CSS only",
+  "runs": [
+    {
+      "touch": false,
+      "state": "grace",
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "elements": {
+        "rec": {
+          "text": "● REC 21:00 · ân hạn 45s · còn 30 phút",
+          "box": {
+            "x": 18,
+            "y": 14,
+            "width": 555.34375,
+            "height": 28,
+            "right": 573.34375,
+            "bottom": 42
+          },
+          "textRects": [
+            {
+              "x": 18,
+              "y": 14,
+              "width": 86.46875,
+              "height": 28,
+              "right": 104.46875,
+              "bottom": 42
+            },
+            {
+              "x": 112.46875,
+              "y": 14,
+              "width": 460.875,
+              "height": 28,
+              "right": 573.34375,
+              "bottom": 42
+            }
+          ]
+        },
+        "clock": {
+          "text": "21:00 · ân hạn 45s · còn 30 phút",
+          "box": {
+            "x": 112.46875,
+            "y": 14,
+            "width": 460.875,
+            "height": 28,
+            "right": 573.34375,
+            "bottom": 42
+          },
+          "textRects": [
+            {
+              "x": 112.46875,
+              "y": 14,
+              "width": 460.875,
+              "height": 28,
+              "right": 573.34375,
+              "bottom": 42
+            }
+          ]
+        },
+        "inv": {
+          "text": "●●●10.000đ",
+          "box": {
+            "x": 396.9296875,
+            "y": 12,
+            "width": 166.140625,
+            "height": 28,
+            "right": 563.0703125,
+            "bottom": 40
+          },
+          "textRects": [
+            {
+              "x": 405.9296875,
+              "y": 15,
+              "width": 36.125,
+              "height": 23,
+              "right": 442.0546875,
+              "bottom": 38
+            },
+            {
+              "x": 470.0546875,
+              "y": 14,
+              "width": 84.015625,
+              "height": 23,
+              "right": 554.0703125,
+              "bottom": 37
+            }
+          ]
+        },
+        "objective": {
+          "text": "Hỏi các cô hồn (0/3)",
+          "box": {
+            "x": 20,
+            "y": 58,
+            "width": 360,
+            "height": 22.390625,
+            "right": 380,
+            "bottom": 80.390625
+          },
+          "textRects": [
+            {
+              "x": 20,
+              "y": 60,
+              "width": 143.1875,
+              "height": 17,
+              "right": 163.1875,
+              "bottom": 77
+            }
+          ]
+        },
+        "btn-map": {
+          "text": "Bản đồ",
+          "box": {
+            "x": 18,
+            "y": 130,
+            "width": 86.015625,
+            "height": 44,
+            "right": 104.015625,
+            "bottom": 174
+          },
+          "textRects": [
+            {
+              "x": 25,
+              "y": 140.5,
+              "width": 72.015625,
+              "height": 23,
+              "right": 97.015625,
+              "bottom": 163.5
+            }
+          ]
+        },
+        "btn-journal": {
+          "text": "Nhật ký",
+          "box": {
+            "x": 114,
+            "y": 130,
+            "width": 98.015625,
+            "height": 44,
+            "right": 212.015625,
+            "bottom": 174
+          },
+          "textRects": [
+            {
+              "x": 121,
+              "y": 140.5,
+              "width": 84.015625,
+              "height": 23,
+              "right": 205.015625,
+              "bottom": 163.5
+            }
+          ]
+        },
+        "nav-guide": {
+          "text": "↑Chỗ ngắm cầuBờ Tây · Nguyễn Văn Linh · 92 mĐi theo mũi tên · M / nút Bản đồ",
+          "box": {
+            "x": 18,
+            "y": 182,
+            "width": 340,
+            "height": 126,
+            "right": 358,
+            "bottom": 308
+          },
+          "textRects": [
+            {
+              "x": 20.618858337402344,
+              "y": 234.66873168945312,
+              "width": 37.77072525024414,
+              "height": 20.532867431640625,
+              "right": 58.389583587646484,
+              "bottom": 255.20159912109375
+            },
+            {
+              "x": 58,
+              "y": 190,
+              "width": 136.828125,
+              "height": 22,
+              "right": 194.828125,
+              "bottom": 212
+            },
+            {
+              "x": 58,
+              "y": 212,
+              "width": 273.65625,
+              "height": 22,
+              "right": 331.65625,
+              "bottom": 234
+            },
+            {
+              "x": 58,
+              "y": 234,
+              "width": 68.421875,
+              "height": 22,
+              "right": 126.421875,
+              "bottom": 256
+            },
+            {
+              "x": 58,
+              "y": 259,
+              "width": 278.453125,
+              "height": 18,
+              "right": 336.453125,
+              "bottom": 277
+            },
+            {
+              "x": 58,
+              "y": 281,
+              "width": 19.203125,
+              "height": 18,
+              "right": 77.203125,
+              "bottom": 299
+            }
+          ]
+        }
+      },
+      "pills": [
+        {
+          "text": "●●●",
+          "box": {
+            "x": 396.9296875,
+            "y": 12,
+            "width": 54.125,
+            "height": 28,
+            "right": 451.0546875,
+            "bottom": 40
+          }
+        },
+        {
+          "text": "10.000đ",
+          "box": {
+            "x": 461.0546875,
+            "y": 12,
+            "width": 102.015625,
+            "height": 28,
+            "right": 563.0703125,
+            "bottom": 40
+          }
+        }
+      ],
+      "violations": [
+        "clock/inventory text collision"
+      ]
+    }
+  ],
+  "errors": [],
+  "failure": "AssertionError [ERR_ASSERTION]: desktop-960x600-grace.png: clock/inventory text collision\n+ actual - expected\n\n+ [\n+   'clock/inventory text collision'\n+ ]\n- []\n\n    at file:///private/tmp/chillnight-pr-20261109-162955/s02/tools/s02-hud-layout.mjs:49:12"
+}

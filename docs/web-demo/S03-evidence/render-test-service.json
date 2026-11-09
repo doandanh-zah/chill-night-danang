@@ -1,0 +1,43 @@
+{
+  "createdAt": "2026-11-09T10:24:56Z",
+  "workspace": "zah",
+  "workspaceId": "tea-d7ffeoa8qa3s73di13i0",
+  "serviceId": "srv-dbopuu1srm7s73cogkn0",
+  "serviceUrl": "https://chillnight-network-test-20261109.onrender.com",
+  "deployId": "dep-dbopuuhsrm7s73coglr0",
+  "expectedCommit": "e3ad6000e8e84deb0f4a2b0c9cefa7efb711fcd2",
+  "plan": "free",
+  "numInstances": 1,
+  "runtime": "node",
+  "region": "singapore",
+  "autoDeploy": "no",
+  "broker": "https://chillnight.thezah.space/api/ice",
+  "allowedOrigins": [
+    "http://127.0.0.1:5193",
+    "https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app"
+  ],
+  "notes": [
+    "Only new TEST service created; no disk/datastore/add-on/card or account plan change",
+    "Workspace remaining allowance/spend metadata not available through connector; not a zero-invoice guarantee",
+    "No TURN master token retrieved/copied; broker issues real temporary credentials"
+  ],
+  "deployStatus": "live",
+  "deployedCommit": "e3ad6000e8e84deb0f4a2b0c9cefa7efb711fcd2",
+  "finishedAt": "2026-11-09T10:25:44.852773Z",
+  "runtimeNodeVersion": "22.23.4",
+  "planReadBack": "free",
+  "numInstancesReadBack": 1,
+  "buildPlan": "starter (builder setting, not the runtime service plan)",
+  "errorLevelAppLogs": {
+    "start": "2026-11-09T10:24:56Z",
+    "end": "2026-11-09T10:29:14Z",
+    "entries": 0
+  },
+  "publicSmoke": {
+    "twoContexts": "passed",
+    "eightContexts": "passed",
+    "voicePairsAtEight": 28,
+    "hostDataLinksAtEight": 7
+  },
+  "idleColdWakeMeasured": false
+}

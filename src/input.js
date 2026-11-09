@@ -183,7 +183,7 @@ export class Input {
     return Math.hypot(this.joy.x, this.joy.y) > 0.97 && this.joy.y < -0.5;
   }
 
-  // Hold actions (open the bag, search, the ritual, releasing the lantern).
+  // Night 1 clue/light holds; amenities use the same interaction button.
   get interactHeld() {
     return this.keys.has('KeyE') || this.touchHeld.has('interact');
   }
@@ -216,7 +216,14 @@ export class Input {
   }
 
   resetTouchState() {
+    this.touchHeld.clear();
+    this.lookDX = this.lookDY = 0;
+    this.edges.clear();
+    this.joy.x=this.joy.y=0;this.joy.id=null;this.lookTouch=null;
+    const joy=document.getElementById('joy'),knob=document.getElementById('joy-knob');
+    if(joy)joy.style.display='none';if(knob)knob.style.transform='translate(0px,0px)';
     this.touchSprint = false;
+    for (const button of document.querySelectorAll('[data-act].down')) button.classList.remove('down');
     document.querySelector('[data-act="sprint"]')?.classList.remove('on');
   }
 }

@@ -1,4 +1,5 @@
 import { CITY, bounds, inside, closestSegment, roadDistance } from './geography.js';
+import { fictionalSign } from './web-demo/vietnam/signage.js';
 const buildings = CITY.buildings.map((b) => ({ ...b, box: bounds(b.points) }));
 const assigned = new Map();
 for (const place of CITY.places || []) {
@@ -19,7 +20,9 @@ export const FRONTAGES = new Map();
 for (const b of buildings) {
   const named = assigned.get(b.id);
   if (b.frontage) {
-    FRONTAGES.set(b.id, { ...b.frontage, name: named?.place.name || b.frontage.name, kind: named?.place.kind || b.frontage.kind });
+    const original = named?.place.name || b.frontage.name;
+    const kind = named?.place.kind || b.frontage.kind;
+    FRONTAGES.set(b.id, { ...b.frontage, name: original ? fictionalSign(b.id, kind, original) : null, kind });
     continue;
   }
   let edge = named?.edge,
@@ -44,7 +47,8 @@ for (const b of buildings) {
     }
   }
   const name = named?.place.name || (b.name && /hotel|khách sạn|bank|ngân hàng|cafe|cà phê/i.test(b.name) ? b.name : null);
-  FRONTAGES.set(b.id, { edge: edge ?? 0, name, kind: named?.place.kind || 'residential', road: road?.name || '' });
+  const kind = named?.place.kind || 'residential';
+  FRONTAGES.set(b.id, { edge: edge ?? 0, name: name ? fictionalSign(b.id, kind, name) : null, kind, road: road?.name || '' });
 }
 export const SIGN_NAMES = [...new Set([...FRONTAGES.values()].map((f) => f.name).filter(Boolean))];
 export const SIGN_COLUMNS = 8;

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phố còn thức · Vietnam street preview</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">ĐÊM RỒNG TẮT LỬA / S05</p><h1>Phố còn thức.</h1><p>Một tiếng rao quen, một pha quê, một chỗ ngồi cạnh nhau.</p></header>
+    <section class="stage" aria-label="Cảnh phố Việt tương tác">
+      <canvas id="scene" aria-label="Placeholder ba chiều: xe bánh bao, nhóm tạo dáng và ghế nghỉ"></canvas>
+      <div class="status"><span id="beat-label">Trước giờ xem rồng</span><span id="clock">00:00</span></div>
+      <div id="caption" aria-live="polite" aria-atomic="true"></div>
+      <p class="scene-hint">Kéo để nhìn · Cuộn để đổi khoảng cách</p>
+    </section>
+    <nav aria-label="Chọn khoảnh khắc">
+      <button data-beat="bao" aria-pressed="true">01 / Bánh bao nóng</button>
+      <button data-beat="rowdy" aria-pressed="false">02 / Ngầu được mấy giây</button>
+      <button data-beat="rest" aria-pressed="false">03 / Ghế thấp, tình cao</button>
+    </nav>
+    <div class="controls">
+      <button id="sound" aria-pressed="false">Bật âm thanh</button><button id="pause">Tạm dừng</button><button id="blackout">Thử mất điện</button>
+      <label>Phụ đề <select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
+      <label>Đồ họa <select id="quality"><option value="low">Thấp</option><option value="high">Cao</option></select></label>
+    </div>
+    <section class="notes"><div><p class="eyebrow">NHỊP PHỐ</p><h2 id="note-title">Tiếng rao trước khoảng lặng</h2><p id="note"></p><p id="diagnostic" class="muted"></p></div><div><p class="eyebrow">SỔ TÊN / NHÂN VẬT HƯ CẤU</p><div id="souls"></div></div></section>
+    <footer>Preview độc lập bằng hình khối procedural. Âm rao hiện là phác thảo tổng hợp có nhịp, chưa có giọng nói thu âm. Không có combat, thương hiệu hay quán thật.</footer>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

@@ -10,17 +10,19 @@ import { loadBridgeModel } from './dragon.js';
 import { PostFX } from './postfx.js';
 import { Net } from './net.js';
 import { Voice } from './voice.js';
+import { nt } from './web-demo/gameplay/text.js';
 import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
 import { t, applyI18n, getLang, setLang } from './i18n.js';
 import { PLAYER_COLORS, MAX_PLAYERS, CELL } from './config.js';
 import { MAP_VERSION } from './geography.js';
+import { boundedPixelRatio } from './web-demo/render/quality.js';
 import { cullTiny } from './culling.js';
 
 const $ = (id) => document.getElementById(id);
 
 // ---------- settings ----------
-const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', fps: isTouch ? 30 : 60, name: '' };
+const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', fps: isTouch ? 30 : 60, name: '', mode:'casual' };
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem('cnd.settings') || '{}'));
 } catch {}
@@ -51,7 +53,7 @@ const dyn = { scale: 1, acc: 0, n: 0, slow: 0, fast: 0 };
 function pixelRatio() {
   const dpr = window.devicePixelRatio || 1;
   const base = settings.quality === 'low' ? Math.min(dpr, 1.25) * 0.75 : settings.quality === 'medium' ? Math.min(dpr, 1.25) : Math.min(dpr, 1.5);
-  return Math.max(0.5, base * dyn.scale);
+  return boundedPixelRatio(innerWidth,innerHeight,Math.max(0.5,base*dyn.scale),settings.quality);
 }
 function adaptResolution(interval) {
   const budget = 1000 / settings.fps;
@@ -85,9 +87,10 @@ function resize() {
   renderer.setPixelRatio(pixelRatio());
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  camera.fov = w / h < 1 ? 85 : 72;
+  if(!game?.me.camOverride)camera.fov = w / h < 1 ? 85 : 72;
   camera.updateProjectionMatrix();
   post?.setSize(w, h, pixelRatio());
+  endingNeedsRender=true;
 }
 function rebuildPost() {
   post?.dispose();
@@ -114,6 +117,12 @@ let localReady = false;
 let roundGeneration = 0;
 let activeRoundSeed = null;
 let endingFrozen = false;
+let endingNeedsRender=false;
+let connectionAttempt=0;
+let pendingConnection=null;
+let lastNetworkStatus=null;
+let connectionStatusRevealed=false;
+let appInForeground=!document.hidden;
 
 // ---------- screens ----------
 const SCREENS = ['boot', 'title', 'howto', 'settings', 'lobby', 'loading', 'pause', 'end'];
@@ -146,12 +155,14 @@ async function boot() {
   console.info('[cnd] animations:', human.clipNames.join(', '));
   startAttract();
   $('name').value = settings.name || '';
+  $('night-mode').value=settings.mode==='horror'?'horror':'casual';
   show('title');
 }
 
 // Menu background: a slow walk from the alleys toward the Dragon Bridge, with her standing ahead.
 function startAttract() {
   stopAttract();
+  camera.fov=innerWidth/innerHeight<1?85:72;camera.updateProjectionMatrix();
   const level = generateLevel(randomSeed());
   const world = new World(scene, level, assets.tex, settings.quality);
   const start = level.spawnCell;
@@ -210,6 +221,8 @@ function updateAttract(dt) {
   a.world.update(a.t, camera.position);
 }
 
+$('night-mode').onchange=()=>{settings.mode=$('night-mode').value;saveSettings();};
+addEventListener('keydown',e=>{if(game?.naming){if(['1','2','3'].includes(e.key)){e.preventDefault();game.hideNaming();game.request({k:'name',pick:Number(e.key)-1});}else if(e.key==='Tab'){const b=[...$('night-naming').querySelectorAll('button')];const i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus();}else if(e.key==='Escape')game.hideNaming();}});
 // ---------- title ----------
 function playerName() {
   const n = $('name').value.trim().slice(0, 14) || `Wanderer${(Math.random() * 90 + 10) | 0}`;
@@ -225,13 +238,18 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('button')) uiClick();
 });
 
-$('btn-lang').onclick = () => setLang(getLang() === 'vi' ? 'en' : 'vi');
+$('btn-lang').onclick = () => {
+  setLang(getLang() === 'vi' ? 'en' : 'vi');
+  updateConnectionCancel();
+  if(lastNetworkStatus)renderNetworkStatus(lastNetworkStatus.session,lastNetworkStatus.state);
+};
 $('btn-map').onclick = (e) => {
   e.stopPropagation();
   if(game?.started)game.navigation.open=!game.navigation.open;
 };
-$('btn-howto').onclick = () => show('howto');
+$('btn-howto').onclick = () => {cancelPendingConnection();show('howto');};
 $('btn-settings').onclick = () => {
+  cancelPendingConnection();
   returnTo = 'title';
   openSettings();
 };
@@ -243,6 +261,7 @@ function openSettings() {
   $('set-amb-vol').value = settings.ambVol;
   $('set-quality').value = settings.quality;
   $('set-fps').value = String(settings.fps);
+  updateQualityNote();
   show('settings');
 }
 $('set-sens').oninput = (e) => {
@@ -261,12 +280,18 @@ $('set-amb-vol').oninput = (e) => {
   audio.setAmbientVolume(settings.ambVol);
   saveSettings();
 };
+function updateQualityNote(){
+  $('quality-note').textContent=game&&game.quality!==settings.quality?(getLang()==='vi'?'Hiệu ứng và độ phân giải đã đổi. Chi tiết cảnh áp dụng từ vòng sau.':'Effects and resolution updated. Scene detail applies next round.') : '';
+}
 $('set-quality').onchange = (e) => {
+  if(!['low','medium','high'].includes(e.target.value))return;
   settings.quality = e.target.value;
   audio.panModel = settings.quality === 'low' ? 'equalpower' : 'HRTF';
   dyn.scale = 1;
   saveSettings();
   rebuildPost();
+  if(!game&&assets)startAttract();
+  updateQualityNote();
 };
 $('set-fps').onchange = (e) => {
   settings.fps = +e.target.value === 30 ? 30 : 60;
@@ -275,7 +300,30 @@ $('set-fps').onchange = (e) => {
   resize();
 };
 
+function updateConnectionCancel(){
+  $('btn-network-cancel').classList.toggle('hidden',!pendingConnection);
+  $('btn-network-cancel').textContent=getLang()==='vi'?'Hủy kết nối':'Cancel connection';
+}
+function finishConnectionAttempt(candidate){
+  if(pendingConnection===candidate){pendingConnection=null;updateConnectionCancel();}
+  $('title-msg').classList.remove('pending');
+}
+function cancelPendingConnection(){
+  if(!pendingConnection)return;
+  const candidate=pendingConnection;
+  connectionAttempt++;pendingConnection=null;lastNetworkStatus=null;
+  if(net===candidate)net=null;
+  updateConnectionCancel();candidate.close();
+  $('title-msg').textContent='';$('title-msg').classList.remove('pending');
+}
+$('btn-network-cancel').onclick=cancelPendingConnection;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&current==='title'&&pendingConnection){e.preventDefault();cancelPendingConnection();}});
+
 $('btn-solo').onclick = () => {
+  if(current!=='title')return;
+  cancelPendingConnection();
+  connectionAttempt++;
+  voice?.close();net?.close();
   const name = playerName();
   net = Net.solo();
   voice = null;
@@ -284,18 +332,27 @@ $('btn-solo').onclick = () => {
 };
 
 $('btn-host').onclick = async () => {
+  if(current!=='title')return;
+  const attempt=++connectionAttempt;
+  net?.close();const candidate=new Net();net=candidate;
+  pendingConnection=candidate;lastNetworkStatus=null;connectionStatusRevealed=false;updateConnectionCancel();
   const name = playerName();
   $('title-msg').textContent = t('creating');
   try {
-    net = new Net();
-    await net.host();
+    wireNetworkStatus();
+    await candidate.host();
+    if(attempt!==connectionAttempt||net!==candidate){candidate.close();return;}
   } catch (e) {
+    candidate.close();
+    if(attempt!==connectionAttempt||net!==candidate)return;
+    finishConnectionAttempt(candidate);
     console.warn(e);
-    $('title-msg').textContent = t('errHost');
+    $('title-msg').textContent = networkError(e);
     net?.close();
     net = null;
     return;
   }
+  finishConnectionAttempt(candidate);
   $('title-msg').textContent = '';
   roster = [{ id: net.id, name, index: 0, host: true }];
   wireNet();
@@ -303,6 +360,7 @@ $('btn-host').onclick = async () => {
 };
 
 $('btn-join').onclick = async () => {
+  if(current!=='title')return;
   const code = $('code').value.trim().toUpperCase();
   if (code.length !== 5) {
     $('code').focus();
@@ -310,17 +368,25 @@ $('btn-join').onclick = async () => {
   }
   const name = playerName();
   $('title-msg').textContent = t('connecting');
-  net = new Net();
+  const attempt=++connectionAttempt;
+  net?.close();const candidate=new Net();net=candidate;
+  pendingConnection=candidate;lastNetworkStatus=null;connectionStatusRevealed=false;updateConnectionCancel();
+  wireNetworkStatus();
   wireNet();
   try {
-    await net.join(code, { t: 'hello', name, mapVersion: MAP_VERSION });
+    await candidate.join(code, { t: 'hello', name, mapVersion: MAP_VERSION });
+    if(attempt!==connectionAttempt||net!==candidate){candidate.close();return;}
   } catch (e) {
+    candidate.close();
+    if(attempt!==connectionAttempt||net!==candidate)return;
+    finishConnectionAttempt(candidate);
     console.warn(e);
-    $('title-msg').textContent = t('errJoin');
+    $('title-msg').textContent = networkError(e);
     net?.close();
     net = null;
     return;
   }
+  finishConnectionAttempt(candidate);
   $('title-msg').textContent = '';
   roster = [];
   enterLobby();
@@ -331,14 +397,18 @@ $('code').addEventListener('keydown', (e) => {
 
 // ---------- lobby ----------
 function enterLobby() {
+  $('lobby').querySelector('.panel').append($('voice-options'));
   show('lobby');
   $('lobby-code').textContent = net.code;
   $('lobby-msg').textContent = '';
   if (!voice) {
     voice = new Voice(audio, net.peer, net.id);
+    voice.setForeground?.(appInForeground&&!document.hidden);
     voice.setVolume(settings.vol);
+    voice.onStatus=renderVoiceStatus;
   }
   updateMicButton();
+  renderVoiceStatus();
   renderLobby();
 }
 
@@ -361,11 +431,67 @@ function renderLobby() {
   voice?.connectAll(roster.map((r) => r.id));
 }
 
-function updateMicButton() {
-  const b = $('btn-mic');
-  if (!voice?.stream) b.textContent = t('micAsk');
-  else b.textContent = voice.muted ? t('micOff') : t('micOn');
+function networkError(e){
+  const vi=getLang()==='vi';const code=e?.message||e?.code||String(e);
+  const msgs={
+    'network-service-startup-timeout':vi?'Máy chủ chưa khởi động kịp. Hãy thử lại hoặc chơi một mình.':'The server did not start in time. Retry or play solo.',
+    'relay-provider-unavailable':vi?'Máy chủ chuyển tiếp đang gián đoạn. Hãy thử lại hoặc chơi một mình.':'Relay service unavailable. Retry or play solo.',
+    closed:vi?'Đã hủy kết nối.':'Connection cancelled.',
+    'network-service-unavailable':vi?'Chưa kết nối được máy chủ phòng. Thử lại hoặc chơi một mình.':'Room service unavailable. Retry or play solo.',
+    'relay-not-configured':vi?'Máy chủ chưa sẵn sàng chuyển tiếp kết nối internet. Chơi một mình vẫn hoạt động.':'Internet relay is not configured. Solo remains available.',
+    'relay-unavailable':vi?'Máy chủ chưa có relay internet.':'Internet relay is unavailable.',
+    'origin-denied':vi?'Máy chủ phòng chưa cho phép địa chỉ web này.':'Room service does not allow this website yet.',
+    'room-full':t('errFull'),'room-started':t('errStarted'),'room-not-found':t('errJoin'),
+  };return msgs[code]||(vi?'Kết nối phòng chưa thành công':'Room connection failed')+' · '+code;
 }
+function renderNetworkStatus(session,state){
+  if(net!==session)return;
+  const vi=getLang()==='vi';
+  const labels={
+    'connecting-service':vi?'Đang kết nối máy chủ phòng…':'Connecting to room service…',
+    'service-ready':vi?'Máy chủ đã sẵn sàng. Đang nối phòng…':'Server ready. Connecting to the room…',
+    'connecting-signaling':vi?'Đang nối phòng…':'Connecting to the room…',
+    hosting:vi?'Phòng đã sẵn sàng.':'Room ready.',joined:vi?'Đã vào phòng.':'Joined room.',
+    'reconnecting-signaling':vi?'Đang nối lại phòng…':'Reconnecting to the room…',
+    'service-interrupted':vi?'Kết nối máy chủ đang gián đoạn.':'Room service interrupted.',
+    'development-direct':vi?'Kết nối thử nghiệm local.':'Local development connection.',
+    expired:vi?'Phiên phòng đã hết hạn.':'Room session expired.',
+  };
+  let text=labels[state.phase]||(vi?'Đang cập nhật kết nối phòng…':'Updating room connection…');
+  if(state.phase==='warming-service'){
+    const limit=Number.isFinite(state.timeoutMs)&&state.timeoutMs>0?Math.ceil(state.timeoutMs/1000):90;
+    const elapsed=Number.isFinite(state.elapsedMs)?Math.min(limit,Math.max(0,Math.floor(state.elapsedMs/1000))):0;
+    text=(vi?'Đang kết nối máy chủ miễn phí… Lần đầu có thể mất khoảng một phút.':'Connecting to the free server… The first connection may take about a minute.')+` (${elapsed}/${limit} s)`;
+  }
+  const el=current==='lobby'?$('lobby-msg'):current==='loading'?$('load-status'):$('title-msg');
+  el.textContent=text;
+  if(state.phase==='warming-service'&&current==='title'&&pendingConnection&&!connectionStatusRevealed){
+    connectionStatusRevealed=true;el.scrollIntoView?.({block:'nearest'});
+  }
+  el.classList.toggle('pending',['connecting-service','warming-service','service-ready','connecting-signaling'].includes(state.phase));
+}
+function wireNetworkStatus(){
+  const session=net;
+  net.on('status',state=>{if(net!==session)return;lastNetworkStatus={session,state};renderNetworkStatus(session,state);});
+}
+function updateMicButton() {
+  const b=$('btn-mic');b.textContent=!voice?.stream?t('micAsk'):voice.muted?t('micOff'):t('micOn');
+}
+function renderVoiceStatus(){
+  if(!voice)return;const s=voice.status?.();if(!s)return;
+  $('btn-deafen').textContent=voice.deafened?'Bật nghe / Undeafen':'Tắt nghe / Deafen';
+  const parts=[s.micState||s.mic,s.micError||s.error,s.playbackBlocked?'Nhấn Thử phát âm / Retry audio':'',s.deviceError].filter(Boolean);
+  $('voice-status').textContent=parts.join(' · ');$('voice-output').disabled=!s.outputSelectionSupported;updateMicButton();
+}
+$('btn-deafen').onclick=()=>{if(voice)voice.setDeafened(!voice.deafened);renderVoiceStatus();};
+$('btn-audio-retry').onclick=async()=>{audio.resume();await voice?.retryPlayback?.();voice?.retry?.();renderVoiceStatus();};
+$('btn-voice-devices').onclick=async()=>{
+  try{const devices=await voice?.devices?.()||[];for(const [id,kind] of [['voice-input','audioinput'],['voice-output','audiooutput']]){
+    const el=$(id),selected=el.value;el.replaceChildren(new Option('Mặc định / Default',''),...devices.filter(d=>d.kind===kind).map((d,i)=>new Option(d.label||`${kind} ${i+1}`,d.deviceId)));el.value=selected;
+  }}catch{$('voice-status').textContent='Không đọc được thiết bị / Devices unavailable';}
+};
+$('voice-input').onchange=async e=>{await voice?.setInputDevice?.(e.target.value);renderVoiceStatus();};
+$('voice-output').onchange=async e=>{await voice?.setOutputDevice?.(e.target.value);renderVoiceStatus();};
 $('btn-mic').onclick = async () => {
   audio.resume();
   if (!voice) return;
@@ -373,7 +499,7 @@ $('btn-mic').onclick = async () => {
     const ok = await voice.enableMic();
     if (!ok) $('lobby-msg').textContent = t('micDenied');
   } else voice.setMuted(!voice.muted);
-  updateMicButton();
+  updateMicButton();renderVoiceStatus();
 };
 $('btn-copy').onclick = async () => {
   try {
@@ -388,7 +514,7 @@ $('btn-start').onclick = () => {
   if (!net?.isHost) return;
   net.locked = true;
   const seed = randomSeed();
-  net.broadcast({ t: 'start', seed, roster, mapVersion: MAP_VERSION });
+  net.broadcast({ t: 'start', seed, roster, mode:settings.mode, mapVersion: MAP_VERSION });
   startRound(seed);
 };
 
@@ -398,17 +524,19 @@ function broadcastLobby() {
 }
 
 function wireNet() {
+  const session=net;
   net.on('message', (msg, from) => {
+    if(net!==session)return;
     if (net.isHost) {
       if (msg.t === 'hello') {
         if (net.locked) {
           net.sendTo(from, { t: 'reject', reason: 'started' });
-          setTimeout(() => net?.kick(from), 300);
+          setTimeout(() => {if(net===session)session.kick(from);}, 300);
           return;
         }
         if (msg.mapVersion !== MAP_VERSION) {
           net.sendTo(from, { t: 'reject', reason: 'map' });
-          setTimeout(() => net?.kick(from), 300);
+          setTimeout(() => {if(net===session)session.kick(from);}, 300);
           return;
         }
         if (roster.find((r) => r.id === from)) return;
@@ -441,6 +569,7 @@ function wireNet() {
       if (msg.t === 'start') {
         if (msg.mapVersion !== MAP_VERSION) return leaveAll(t('errMap'));
         roster = msg.roster;
+        settings.mode=msg.mode==='horror'?'horror':'casual';
         startRound(msg.seed);
         return;
       }
@@ -457,6 +586,7 @@ function wireNet() {
     if (game?.started) game.onMessage(msg, from);
   });
   net.on('leave', (id) => {
+    if(net!==session)return;
     const r = roster.find((x) => x.id === id);
     roster = roster.filter((x) => x.id !== id);
     voice?.drop(id);
@@ -467,19 +597,19 @@ function wireNet() {
     } else if (r && current === 'lobby') broadcastLobby();
     if (!game && net.isHost) net.locked = false;
   });
-  net.on('hostlost', () => leaveAll(t('hostLost')));
+  net.on('reconnected',id=>{if(net!==session)return;const p=game?.players.get(id);if(p)p.heard=performance.now()/1000;if(game?.started&&net.isHost)net.sendTo(id,game.makeSnap(true));});
+  net.on('hostlost', () => {if(net===session)leaveAll(t('hostLost'));});
 }
 
 // ---------- round ----------
 function disposeRound() {
   endingFrozen = false;
+  endingNeedsRender=false;
   roundGeneration++;
   activeRoundSeed = null;
   localReady = false;
   if (!game) return;
   game.destroy();
-  game.mview.dispose();
-  for (const p of game.players.values()) p.view?.dispose();
   game = null;
 }
 
@@ -508,6 +638,7 @@ async function startRound(seed) {
     human: assets.human,
     tex: assets.tex,
     quality: settings.quality,
+    mode:settings.mode,
     net,
     voice,
     roster,
@@ -558,19 +689,33 @@ function enterPlay() {
 
 canvas.addEventListener('click', () => {
   audio.resume();
-  if (game && game.started && !game.finished && current === null && !input.locked) input.requestLock();
+  if (game && game.started && !game.finished && current === null && !input.locked){if(game.journalOpen)game.toggleJournal();else if(!game.naming)input.requestLock();}
 });
 input.onLockChange = (locked) => {
   $('lock-hint').classList.add('hidden');
   if (!game || !game.started || game.finished) return;
-  if (!locked && current === null) openPause();
+  if (!locked && current === null && !game.naming && !game.journalOpen) openPause();
 };
 
 function openPause() {
   input.enabled = false;
+  input.keys.clear();input.edges.clear();input.resetTouchState();game?.cancelHold();
+  if(voice)$('pause').querySelector('.panel').append($('voice-options'));
   show('pause');
 }
 $('btn-resume').onclick = () => enterPlay();
+// Silence a background tab/webview while preserving mute choice and the room.
+function appForeground(active){
+  appInForeground=!!active&&!document.hidden;
+  input.resetTouchState();input.keys.clear();
+  voice?.setForeground?.(appInForeground);
+  if(audio.setForeground)audio.setForeground(appInForeground);
+  else if(!appInForeground)audio.ctx?.suspend().catch(()=>{});
+  else audio.resume();
+}
+document.addEventListener('visibilitychange',()=>appForeground(!document.hidden));
+addEventListener('chillnight:background',()=>appForeground(false));
+addEventListener('chillnight:foreground',()=>appForeground(!document.hidden));
 $('btn-pause-settings').onclick = () => {
   returnTo = 'pause';
   openSettings();
@@ -580,14 +725,16 @@ $('btn-quit').onclick = () => leaveAll();
 function onRoundEnd(ev) {
   if (!game) return;
   endingFrozen = true;
+  endingNeedsRender=true;
   const generation = roundGeneration;
   const showResult = () => {
     if (generation !== roundGeneration || !game) return;
-    $('end-title').textContent = ev.win ? t('win') : t('lose');
+    $('end-title').textContent = nt(ev.win?'ending_winTitle':'ending_loseTitle');
     $('end-title').style.color = ev.win ? 'var(--accent)' : 'var(--danger)';
     const mm = String((ev.time / 60) | 0).padStart(2, '0');
     const ss = String(ev.time % 60).padStart(2, '0');
-    $('end-stats').innerHTML = `<p>${t(ev.win ? 'ending_saved' : 'ending_trapped')}</p><p>${t('time')}: ${mm}:${ss}</p><p>${t('survivors')}: ${ev.escaped.length}/${ev.total}${ev.escaped.length ? ` — ${ev.escaped.map(escapeHtml).join(', ')}` : ''}</p>`;
+    let book=[];try{const parsed=JSON.parse(localStorage.getItem('cnd.namebook')||'[]');book=Array.isArray(parsed)?[...new Set(parsed.filter(id=>['hanh','loc','sunja','donghyun'].includes(id)))]:[];}catch{}
+    $('end-stats').innerHTML = `<p>${escapeHtml(nt(ev.win?'ending_win':'ending_lose'))}</p><p>${t('time')}: ${mm}:${ss}</p><p>${escapeHtml(nt('soTen',{n:book.length}))}${book.length>=4?' · '+escapeHtml(nt('soTenAll')):''}${game.storageUnavailable?' · Trình duyệt chưa cho lưu tiến trình.':''}</p>`;
     show('end');
   };
   input.enabled = false;
@@ -599,6 +746,7 @@ function onRoundEnd(ev) {
   $('hide-overlay').className = 'hidden';
   $('journal').classList.add('hidden');
   $('fade').style.opacity = 0;
+  $('night-rim').style.opacity=0;
   audio.stopAmbience();
   audio.setTension(0, false);
   game.mbreath?.setVol(0);
@@ -629,6 +777,8 @@ function backToLobby() {
 }
 
 function leaveAll(msg) {
+  connectionAttempt++;pendingConnection=null;lastNetworkStatus=null;updateConnectionCancel();
+  $('title-msg').classList.remove('pending');
   disposeRound();
   voice?.close();
   voice = null;
@@ -643,7 +793,7 @@ function leaveAll(msg) {
 }
 
 // Dev-only handle for automated testing in the browser console.
-if (import.meta.env.DEV) window.__cnd = { get game() { return game; }, input, audio, renderNow: () => step(true) };
+if (import.meta.env.DEV) window.__cnd = { get game() { return game; }, get post(){return post;}, get renderSettings(){return {...settings,scale:dyn.scale,pixelRatio:pixelRatio()};}, input, audio, renderNow: () => step(true), renderScene:()=>{renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,camera);} };
 
 // ---------- loop ----------
 // rAF drives rendering. When the tab is hidden, browsers stop rAF, which would freeze
@@ -661,7 +811,11 @@ function step(render) {
   last = now;
   elapsed += raw;
   // Keep the finished round frozen behind the result panel.
-  if (endingFrozen) { input.takeActions(); return; }
+  if (endingFrozen) {
+    input.takeActions();
+    if(render&&endingNeedsRender){post?.render(elapsed,game?.fear??0,0,0);endingNeedsRender=false;}
+    return;
+  }
   if (game && game.started) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
@@ -676,7 +830,7 @@ function step(render) {
       alive: game.local.alive && !game.local.escaped && !game.jumpscare,
       chasing: game.mon.s === 'chase' || game.mon.s === 'grab',
       hidden: !!game.me.hidden,
-      enabled: render && current === null && !document.hidden && !game.over && game.quest.stage !== 'arrive',
+      enabled: false,
       realMonster: game.mon.s === 'dormant' ? null : game.mon,
       questStage: game.quest?.stage ?? null,
     });

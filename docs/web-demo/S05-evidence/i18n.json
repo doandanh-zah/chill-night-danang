@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "checks": 452,
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "unsupportedLanguageFallback": "vi",
+  "activeKeysPerLanguage": 110,
+  "gpuUsed": false
+}

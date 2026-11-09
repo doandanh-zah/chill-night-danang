@@ -756,3 +756,70 @@ select:focus {
 @media (pointer: coarse) and (max-height: 340px) {
   #nav-status { display: none; }
 }
+
+/* Night 1: short objective, separate status, captions and accessible name choices. */
+.night-title{font-size:clamp(40px,8vh,76px);line-height:.9;letter-spacing:.035em}
+.mode-label{font:14px Arial,sans-serif;display:block;text-align:left;margin:8px 0 4px}
+#night-mode{width:100%;min-height:44px;background:#101923;color:#f2f3f5;border:1px solid #6c7d8d;padding:8px;font:15px Arial,sans-serif;margin-bottom:10px}
+#night-hint{position:absolute;left:22px;top:112px;max-width:330px;color:#c7dce9;font:13px/1.45 Arial,sans-serif;text-shadow:0 2px 3px #000}
+#night-caption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(620px,80vw);text-align:center;white-space:normal;color:#fff;font:18px/1.5 Arial,sans-serif;text-shadow:0 2px 4px #000;background:#070c14dd;padding:10px 16px;pointer-events:none}
+#night-caption:empty{display:none}
+#night-skip{position:absolute;right:20px;bottom:20%;width:auto;pointer-events:auto}
+#night-naming{position:absolute;z-index:30;left:50%;top:45%;transform:translate(-50%,-50%);width:min(480px,86vw);max-height:70vh;overflow:auto;padding:20px;background:#101923;border:1px solid #a6bccb;pointer-events:auto;color:#e8f0f5;font:16px/1.5 Arial,sans-serif}
+#night-naming h2{font-size:22px;margin:0 0 8px}
+#night-naming .btn{min-height:48px;font:16px Arial,sans-serif;margin:8px 0;width:100%;white-space:normal}
+button:focus-visible,select:focus-visible{outline:3px solid #f1d493;outline-offset:3px}
+#night-rim{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 35px #a8d4f1;transition:opacity .15s linear}
+#feed{max-height:110px;overflow:hidden}
+@media(max-width:700px),(max-height:500px){#night-caption{bottom:17%;font-size:14px;padding:7px 10px;width:65vw}#night-hint{top:85px;font-size:12px;max-width:230px}#night-naming{padding:12px;top:44%}#night-naming p{font-size:13px;margin:4px}#night-naming .btn{margin:4px 0}#night-skip{bottom:25%;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#night-rim{transition:none}}
+@media(min-width:701px) and (min-height:501px){#objective{left:20px;top:58px;width:min(360px,45vw);text-align:left;font:16px/1.4 Arial,sans-serif;color:#e6eef4}#night-hint{top:87px;font-size:12px}#btn-map,#btn-journal{top:130px}#nav-guide{top:182px}#feed{top:278px;left:20px;right:auto;text-align:left;max-width:330px}}
+#night-street-caption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(600px,72vw);text-align:center;font:16px/1.5 Arial,sans-serif;color:#ebf2f6;background:#070c14dd;padding:9px 14px;text-shadow:0 2px 4px #000}
+#night-street-caption:empty{display:none}
+@media(max-height:500px){#night-street-caption{bottom:17%;font-size:13px;width:65vw}}
+#voice-options{text-align:left;font:15px/1.4 Arial,sans-serif;margin:10px 0;max-height:30vh;overflow:auto;padding:8px;border:1px solid #526475}
+#voice-options summary{cursor:pointer;min-height:32px;padding:6px}
+#voice-options label{display:block;margin:8px 0}
+#voice-options select{display:block;width:100%;min-height:44px;color:#f2f4f6;background:#101923;border:1px solid #64788a;font:14px Arial,sans-serif;padding:6px}
+#voice-status{font:13px/1.4 Arial,sans-serif;color:#d9e7f0;overflow-wrap:anywhere}
+@media(pointer:coarse){#night-hint{top:calc(var(--row) + var(--btn) + 66px * var(--ui));left:var(--L);width:240px;max-width:35vw;font-size:max(11px,calc(12px * var(--ui)));line-height:1.25}#night-caption,#night-street-caption{max-height:4.6em;overflow:hidden}}
+/* Normal play uses S04's clean output; the menu can retain its tape motif. */
+body.ingame #scan{display:none}
+/* Let long Night 1 clock text and carried items share the header's real width.
+   Absolute centre placement allowed their text to overlap during grace. */
+#hud {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+}
+#rec, #inv { position: static; transform: none; }
+#rec { flex: 1; min-width: 0; font-size: clamp(15px, 2vw, 24px); line-height: 1.3; }
+#inv {
+  max-width: 45%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: clamp(13px, 1.8vw, 20px);
+  white-space: normal;
+}
+#inv span { max-width: 100%; overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  /* Attribution occupies the first line; keep touch actions below the header. */
+  #hud, #touch { --row: calc(var(--T) + 78px); }
+  #hud { padding: calc(var(--T) + 14px) var(--R) 0 var(--L); }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #hud { flex-direction: column; gap: 4px; }
+  #rec { flex: none; width: 100%; font-size: clamp(12px, 3.8vw, 15px); }
+  #inv { max-width: 100%; justify-content: flex-start; font-size: 13px; }
+}
+@media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
+  #hud, #touch { --row: calc(var(--T) + 128px); }
+  #objective { top: calc(var(--T) + 94px); left: var(--L); right: var(--R); }
+}
+
+/* Free-server readiness can outlast a short phone viewport; retain every exit. */
+#title { justify-content: flex-start; overflow-y: auto; }
+#title .title-wrap { flex-shrink: 0; margin-block: auto; }
+#btn-network-cancel { min-height: 44px; }
+.msg.pending { color: var(--dim); }

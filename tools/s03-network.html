@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>S03 network fixture — isolated transport test</title>
+<body><h1>S03: transport fixture, không phải gameplay</h1><div id="controls"></div>
+<script type="module">
+import { Net } from '/src/net.js';
+import { Voice } from '/src/voice.js';
+import { mountNetworkControls } from '/src/web-demo/network/controls.js';
+const query = new URLSearchParams(location.search);
+const audio = {ctx: new AudioContext()};
+let net, voice, roster = [], dispose;
+window.s03 = {
+  get net(){return net}, get voice(){return voice}, get roster(){return roster}, messages:[], statuses:[],
+  async open(code, extra={}) {
+    net = new Net({serviceUrl:query.get('service'), requireRelay:query.get('relay')==='true', relayOnly:query.get('relay')==='true', ...extra});
+    net.on('status',s=>window.s03.statuses.push(s));
+    net.on('message',(msg,id)=>{
+      window.s03.messages.push({msg,id});
+      if(net.isHost && msg.t==='hello') {roster.push({id,name:msg.name});net.broadcast({t:'lobby',roster});voice?.connectAll(roster.map(r=>r.id));}
+      if(!net.isHost && msg.t==='lobby'){roster=msg.roster;voice?.connectAll(roster.map(r=>r.id));}
+      if(net.isHost && msg.t==='fixture')net.broadcast({t:'echo',from:id,n:msg.n});
+    });
+    net.on('leave',id=>{roster=roster.filter(r=>r.id!==id);voice?.connectAll(roster.map(r=>r.id));net.broadcast({t:'lobby',roster});});
+    if(code)await net.join(code,{name:'Fixture'});else{await net.host();roster=[{id:net.id,name:'Host'}];}
+    voice=new Voice(audio,net.peer,net.id);voice.connectAll(roster.map(r=>r.id));
+    dispose=mountNetworkControls(document.querySelector('#controls'),net,voice);
+    return net.code;
+  },
+  close(){dispose?.();voice?.close();net?.close();audio.ctx.close();},
+};
+</script></body></html>

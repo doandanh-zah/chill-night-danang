@@ -7,6 +7,7 @@ import { BIKE_SIZE, navigationClear, wallSite } from './object-placement.js';
 import { placeQuestSites, SITE_SIZE } from './quest-sites.js';
 import { pavingHeight } from './ground-surface.js';
 import { inCarriageway, onFootway, isWalkingStreet, riversidePark, inParkLawn, bankDistance, PARK_WALK } from './street-space.js';
+import { UNITY_CITY_SEED, prepareNight1Map, finishNight1Map } from './web-demo/map/layout.js';
 
 export const BUILDING = 0,
   STREET = 1,
@@ -25,8 +26,8 @@ const OPEN_KINDS = new Set([STREET, ALLEY, PROMENADE, BRIDGE, PIER]);
 export const bridgeFrame = dragonFrame;
 
 // Real geography is static. Seed only controls objectives, hiding and blackout.
-export function generateLevel(seed) {
-  const rng = mulberry32(seed),
+export function generateLevel(seed, { night1 = true } = {}) {
+  const rng = mulberry32(night1 ? UNITY_CITY_SEED : seed),
     L = new Level(MAP.W, MAP.H, seed),
     K = L.kind;
   L.geography = CITY;
@@ -305,6 +306,7 @@ export function generateLevel(seed) {
   L.lampCells = [...lampCells];
   // A normal night first. Opening the bag, not loading the map, starts the blackout.
   for (const c of L.lampCells) L.light[c] = LIGHT_ON;
+  if (night1) prepareNight1Map(L);
   L.buildColliders();
   // Keep pickups off the lantern release points: their prompt would win there.
   for (const r of L.quest.release)
@@ -339,6 +341,7 @@ export function generateLevel(seed) {
       n++;
     }
   }
+  if (night1) finishNight1Map(L);
   return L;
 }
 
@@ -889,7 +892,8 @@ export class Level {
     this.dream = true;
     this.light.fill(LIGHT_OFF);
     for (const m of this.quest.machines) this.light[m.cell] = LIGHT_ON;
-    this.light[this.quest.ferry.cell] = LIGHT_FLICKER;
+    if (this.night1) for (const s of this.night1.stalls) this.light[this.cellAt(s.x, s.z)] = LIGHT_ON;
+    else this.light[this.quest.ferry.cell] = LIGHT_FLICKER;
   }
 }
 

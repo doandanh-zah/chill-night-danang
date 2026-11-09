@@ -1,0 +1,599 @@
+{
+  "fixture": "Isolated production World/Level, fixed seed 48271, no gameplay/AI, no microphone/signaling.",
+  "qualities": {
+    "high": {
+      "captures": [
+        {
+          "name": "spawn",
+          "path": "docs/web-demo/S01-evidence/high-spawn.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 654,
+          "triangles": 477411
+        },
+        {
+          "name": "river-view",
+          "path": "docs/web-demo/S01-evidence/high-river-view.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 712,
+          "triangles": 485250
+        },
+        {
+          "name": "clear-view",
+          "path": "docs/web-demo/S01-evidence/high-clear-view.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 709,
+          "triangles": 479870
+        },
+        {
+          "name": "failed-fire",
+          "path": "docs/web-demo/S01-evidence/high-failed-fire.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 1,
+            "smoke": true,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 698,
+          "triangles": 483969
+        },
+        {
+          "name": "failed-smoke",
+          "path": "docs/web-demo/S01-evidence/high-failed-smoke.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": true,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 690,
+          "triangles": 483953
+        },
+        {
+          "name": "led-wipe",
+          "path": "docs/web-demo/S01-evidence/high-led-wipe.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 786.6786255106965,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 712,
+          "triangles": 485250
+        },
+        {
+          "name": "blackout",
+          "path": "docs/web-demo/S01-evidence/high-blackout.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.001296,
+          "calls": 712,
+          "triangles": 485250
+        },
+        {
+          "name": "safe-stall",
+          "path": "docs/web-demo/S01-evidence/high-safe-stall.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.001296,
+          "calls": 509,
+          "triangles": 295123
+        },
+        {
+          "name": "dawn",
+          "path": "docs/web-demo/S01-evidence/high-dawn.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 1
+          },
+          "fog": 0.0005832,
+          "calls": 719,
+          "triangles": 485264
+        },
+        {
+          "name": "dawn-ember",
+          "path": "docs/web-demo/S01-evidence/high-dawn-ember.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 0.669209313658415
+          },
+          "fog": 0.0008189876012242817,
+          "calls": 678,
+          "triangles": 483929
+        },
+        {
+          "name": "bridge-surface",
+          "path": "docs/web-demo/S01-evidence/high-bridge-surface.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 1
+          },
+          "fog": 0.0005832,
+          "calls": 692,
+          "triangles": 476378
+        },
+        {
+          "name": "west-bank",
+          "path": "docs/web-demo/S01-evidence/high-west-bank.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 1
+          },
+          "fog": 0.0005832,
+          "calls": 983,
+          "triangles": 657453
+        }
+      ],
+      "checks": {
+        "a": [
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ]
+        ],
+        "b": [
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ]
+        ],
+        "unsafeEmitters": 0,
+        "alpha": [
+          0,
+          0,
+          0
+        ],
+        "blackoutFog": 0.001296,
+        "dawnFog": 0.0005832,
+        "resetFog": 0.00054,
+        "emberVisible": 7,
+        "emberScreenError": 1.4081277892886834e-17,
+        "stack": {
+          "dragon-approach-surface": [
+            -2,
+            -2
+          ],
+          "dragon-approach-markings": [
+            -3,
+            -4
+          ],
+          "street-asphalt": [
+            -1,
+            -1
+          ]
+        },
+        "furniture": [
+          98.32356646532236,
+          70.47116221542602,
+          80.00424430454935,
+          1.0865656767538971,
+          99.00001917792517,
+          79.07318868308741,
+          81.33226848135341,
+          89.89450079603654,
+          1.0865656767538971,
+          70.85867642549233,
+          1.0865656767538971,
+          1.0865656767538971,
+          1.0865656767538971,
+          1.0865656767538971,
+          1.0865656767538971,
+          98.15870633739648,
+          70.59195194193248,
+          79.95983982803273,
+          1.0421612002372909,
+          98.95561470140854,
+          79.0174388929935,
+          81.0896996382429,
+          89.97866273403966,
+          1.0421612002372909,
+          71.08103268386296,
+          1.0421612002372909,
+          1.0421612002372909,
+          1.0421612002372909,
+          1.0421612002372909,
+          1.0421612002372909,
+          95.81175319286632,
+          64.65101591415822,
+          141.8539832053666,
+          0.7858474947164776,
+          88.44427549796099,
+          0.7858474947164776,
+          0.7858474947164776,
+          0.7858474947164776,
+          96.13599836744814,
+          64.80489071148722,
+          142.05897284967642,
+          1.1772464876989968,
+          88.76140492434112,
+          1.1772770052771218,
+          1.1772770052771218,
+          1.1772464876989968
+        ],
+        "stableObjects": true,
+        "detached": true,
+        "remainingPointLights": 0
+      },
+      "errors": []
+    },
+    "low": {
+      "captures": [
+        {
+          "name": "spawn",
+          "path": "docs/web-demo/S01-evidence/low-spawn.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 544,
+          "triangles": 410567
+        },
+        {
+          "name": "river-view",
+          "path": "docs/web-demo/S01-evidence/low-river-view.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 574,
+          "triangles": 436766
+        },
+        {
+          "name": "clear-view",
+          "path": "docs/web-demo/S01-evidence/low-clear-view.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 571,
+          "triangles": 428563
+        },
+        {
+          "name": "failed-fire",
+          "path": "docs/web-demo/S01-evidence/low-failed-fire.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 1,
+            "smoke": true,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 567,
+          "triangles": 397619
+        },
+        {
+          "name": "failed-smoke",
+          "path": "docs/web-demo/S01-evidence/low-failed-smoke.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 1000000,
+            "fire": 0,
+            "smoke": true,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 561,
+          "triangles": 397607
+        },
+        {
+          "name": "led-wipe",
+          "path": "docs/web-demo/S01-evidence/low-led-wipe.png",
+          "state": {
+            "blackout": false,
+            "ledCut": 786.6786255106965,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.00054,
+          "calls": 574,
+          "triangles": 436766
+        },
+        {
+          "name": "blackout",
+          "path": "docs/web-demo/S01-evidence/low-blackout.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.001296,
+          "calls": 574,
+          "triangles": 436766
+        },
+        {
+          "name": "safe-stall",
+          "path": "docs/web-demo/S01-evidence/low-safe-stall.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": false,
+            "dawn": 0
+          },
+          "fog": 0.001296,
+          "calls": 443,
+          "triangles": 229076
+        },
+        {
+          "name": "dawn",
+          "path": "docs/web-demo/S01-evidence/low-dawn.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 1
+          },
+          "fog": 0.0005832,
+          "calls": 581,
+          "triangles": 436780
+        },
+        {
+          "name": "dawn-ember",
+          "path": "docs/web-demo/S01-evidence/low-dawn-ember.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 0.669209313658415
+          },
+          "fog": 0.0008189876012242817,
+          "calls": 556,
+          "triangles": 397597
+        },
+        {
+          "name": "bridge-surface",
+          "path": "docs/web-demo/S01-evidence/low-bridge-surface.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 1
+          },
+          "fog": 0.0005832,
+          "calls": 569,
+          "triangles": 429641
+        },
+        {
+          "name": "west-bank",
+          "path": "docs/web-demo/S01-evidence/low-west-bank.png",
+          "state": {
+            "blackout": true,
+            "ledCut": -1000000,
+            "fire": 0,
+            "smoke": false,
+            "ember": true,
+            "dawn": 1
+          },
+          "fog": 0.0005832,
+          "calls": 778,
+          "triangles": 524032
+        }
+      ],
+      "checks": {
+        "a": [
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ]
+        ],
+        "b": [
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ],
+          [
+            255,
+            140,
+            50
+          ]
+        ],
+        "unsafeEmitters": 0,
+        "alpha": [
+          0,
+          0,
+          0
+        ],
+        "blackoutFog": 0.001296,
+        "dawnFog": 0.0005832,
+        "resetFog": 0.00054,
+        "emberVisible": 7,
+        "emberScreenError": 1.4081277892886834e-17,
+        "stack": {
+          "dragon-approach-surface": [
+            -2,
+            -2
+          ],
+          "dragon-approach-markings": [
+            -3,
+            -4
+          ],
+          "street-asphalt": [
+            -1,
+            -1
+          ]
+        },
+        "furniture": [
+          98.32356646532236,
+          70.47116221542602,
+          80.00424430454935,
+          1.0865656767538971,
+          99.00001917792517,
+          79.07318868308741,
+          81.33226848135341,
+          89.89450079603654,
+          1.0865656767538971,
+          70.85867642549233,
+          1.0865656767538971,
+          1.0865656767538971,
+          1.0865656767538971,
+          1.0865656767538971,
+          1.0865656767538971,
+          98.15870633739648,
+          70.59195194193248,
+          79.95983982803273,
+          1.0421612002372909,
+          98.95561470140854,
+          79.0174388929935,
+          81.0896996382429,
+          89.97866273403966,
+          1.0421612002372909,
+          71.08103268386296,
+          1.0421612002372909,
+          1.0421612002372909,
+          1.0421612002372909,
+          1.0421612002372909,
+          1.0421612002372909,
+          95.81175319286632,
+          64.65101591415822,
+          141.8539832053666,
+          0.7858474947164776,
+          88.44427549796099,
+          0.7858474947164776,
+          0.7858474947164776,
+          0.7858474947164776,
+          96.13599836744814,
+          64.80489071148722,
+          142.05897284967642,
+          1.1772464876989968,
+          88.76140492434112,
+          1.1772770052771218,
+          1.1772770052771218,
+          1.1772464876989968
+        ],
+        "stableObjects": true,
+        "detached": true,
+        "remainingPointLights": 0
+      },
+      "errors": []
+    }
+  }
+}
