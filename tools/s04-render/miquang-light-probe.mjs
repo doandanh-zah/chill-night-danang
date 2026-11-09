@@ -9,6 +9,8 @@ if (process.env.S04_GPU_GRANTED !== '1') {
   await access(marker).catch(() => { throw new Error(`GPU reserved for S01; wait for ${marker} or explicit coordinator grant`); });
 }
 const out = resolve(ROOT,process.env.OUT || 'raw/verification/s04-render/miquang-light');
+const quality = process.env.QUALITY || 'high';
+assert(['low','high'].includes(quality));
 await mkdir(out,{recursive:true});
 const runtime = await openRuntime();
 try {
@@ -18,14 +20,14 @@ try {
   page.on('console',m=>{if(m.type()==='error'&&/shader|WebGL|THREE/.test(m.text()))errors.push(m.text());});
   // An empty diagnostic page, not a claim of integrated gameplay.
   await page.goto(`${runtime.url}/tools/s04-render/miquang-light-fixture.html`);
-  const results = await page.evaluate(async () => {
+  const results = await page.evaluate(async quality => {
     const THREE = await import('/node_modules/three/build/three.module.js');
     const {createFlashlightPool} = await import('/src/miquang/render/index.js');
     const {PostFX} = await import('/src/postfx.js');
     const {patchLightmap} = await import('/src/world.js');
     const renderer = new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
     renderer.setSize(960,640);renderer.setPixelRatio(1);
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
     document.body.append(renderer.domElement);
     const scene = new THREE.Scene();scene.background=new THREE.Color(0x030609);
     const camera = new THREE.PerspectiveCamera(72,1.5,.12,100);
@@ -35,15 +37,16 @@ try {
     const uniforms={uLightMap:{value:texture},uLMWorld:{value:new THREE.Vector2(100,100)},uLMSize:{value:new THREE.Vector2(1,1)},uLMStrength:{value:1.2},uLMSmooth:{value:0}};
     const mat=patchLightmap(new THREE.MeshStandardMaterial({color:0x888079,roughness:.85}),uniforms);
     const wall=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat);scene.add(wall);
-    const post=new PostFX(renderer,scene,camera,'high');post.setSize(960,640,1);
-    const gl=renderer.getContext(), pixels=new Uint8Array(960*640*4);
-    function draw(){post.render(0,0,0,0);gl.readPixels(0,0,960,640,gl.RGBA,gl.UNSIGNED_BYTE,pixels);}
+    const post=new PostFX(renderer,scene,camera,quality);post.setSize(960,640,quality==='low'?.75:1);
+    const width=renderer.domElement.width,height=renderer.domElement.height;
+    const gl=renderer.getContext(), pixels=new Uint8Array(width*height*4);
+    function draw(){post.render(0,0,0,0);gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);}
     function sample(){
       let luma=0,white=0,black=0,n=0;
       // Center 15% patch on same receiver at every distance. Whole frame also
       // measures clipping; no exposure/ambient/material changes between A/B.
-      for(let y=272;y<368;y++)for(let x=408;x<552;x++){
-        const i=(y*960+x)*4;
+      for(let y=Math.floor(height*.425);y<height*.575;y++)for(let x=Math.floor(width*.425);x<width*.575;x++){
+        const i=(y*width+x)*4;
         luma+=(.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2])/255;n++;
       }
       for(let i=0;i<pixels.length;i+=4){
@@ -57,19 +60,21 @@ try {
     const before=[];
     for(const distance of [1,3,8,12,20,30]){wall.position.z=-distance;draw();before.push({distance,...sample()});}
     old.removeFromParent();old.target.removeFromParent();old.dispose();
-    const pool=createFlashlightPool({scene,camera});pool.update({local:{on:true}});
+    const pool=createFlashlightPool({scene,camera,quality});pool.update({local:{on:true}});
     const after=[];
     for(const distance of [1,3,8,12,20,30]){wall.position.z=-distance;draw();after.push({distance,...sample()});}
     const programCount=renderer.info.programs.length;
     pool.update({local:{on:false}});draw();
     pool.update({local:{on:true},remotes:Array.from({length:7},(_,i)=>({id:`peer${i}`,on:true,origin:[(i-3)*.3,1.6,0],direction:[0,0,-1]}))});
-    draw();const eight={...sample(),programs:renderer.info.programs.length,expectedPrograms:programCount,lights:pool.lights.length};
+    const eightDistances=[];
+    for(const distance of [1,3,8,12,20,30]){wall.position.z=-distance;draw();eightDistances.push({distance,...sample()});}
+    const eight={distances:eightDistances,programs:renderer.info.programs.length,expectedPrograms:programCount,lights:pool.lights.length};
     function percentile(values,p){return values.toSorted((a,b)=>a-b)[Math.floor((values.length-1)*p)];}
     const costs=[];for(let i=0;i<90;i++){const start=performance.now();draw();if(i>=15)costs.push(performance.now()-start);}
     const timing={p50:percentile(costs,.5),p95:percentile(costs,.95),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
     window.__lightProbe={renderer,scene,camera,pool,post,wall,draw};
-    return {before,after,eight,timing,glError:gl.getError(),renderer:gl.getParameter(gl.RENDERER),label:'Synthetic fixed PBR+existing patchLightmap+current PostFX receiver fixture. No Game, AI or physical phone performance claim.'};
-  });
+    return {quality,canvas:[width,height],before,after,eight,timing,glError:gl.getError(),renderer:gl.getParameter(gl.RENDERER),label:'Synthetic fixed PBR+existing patchLightmap+current PostFX receiver fixture. No Game, AI or physical phone performance claim.'};
+  }, quality);
   await page.screenshot({path:resolve(out,'eight-torches.png')});
   await writeFile(resolve(out,'results.json'),JSON.stringify({...results,errors},null,2));
   assert.equal(errors.length,0,errors.join('\n'));
