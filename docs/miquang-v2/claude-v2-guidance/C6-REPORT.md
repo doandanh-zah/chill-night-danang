@@ -1,7 +1,7 @@
 # C6 — Vietnamese gameplay guidance
 
 Base checkpoint: `d554c53d7d8067fc8e85d1569ea400967f9f1a10`, branch `codex/miquang-v2-claude-c6`.
-PR: PR_URL_PLACEHOLDER
+PR: https://github.com/doandanh-zah/chill-night-danang/pull/64
 
 ## What changed
 
