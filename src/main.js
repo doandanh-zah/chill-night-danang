@@ -10,6 +10,7 @@ import {loadGameplayProviders,providerGaps} from './miquang/gameplay/providers.j
 import { loadBridgeModel } from './dragon.js';
 import { PostFX } from './postfx.js';
 import { Net } from './net.js';
+import { NETWORK_VERSION } from './web-demo/network/protocol.js';
 import { Voice } from './voice.js';
 import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
@@ -100,7 +101,7 @@ function rebuildPost() {
   if(game)game.post=post;
   resize();
 }
-function applyAnalogSettings(){post?.setAnalog?.({enabled:settings.analog!=='off',intensity:({off:0,light:.35,retro:.7})[settings.analog]??.35,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});}
+function applyAnalogSettings(){const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;post?.setAnalog?.({enabled:settings.analog!=='off',intensity:({off:0,light:.35,retro:.7})[settings.analog]??.35,reducedMotion});game?.capture?.setReducedMotion(reducedMotion);}
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',applyAnalogSettings);
 addEventListener('resize', resize);
 
@@ -129,6 +130,7 @@ const newRoundId=()=>crypto.randomUUID();
 const validRoundId=value=>typeof value==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{7,95}$/.test(value);
 let endingFrozen = false;
 let endingNeedsRender=false;
+let pendingEndPresentation=null;
 let connectionAttempt=0;
 let pendingConnection=null;
 let lastNetworkStatus=null;
@@ -525,7 +527,10 @@ function wireNet() {
         return;
       }
       if (msg.t === 'reject') {
-        leaveAll(msg.reason === 'map' ? t('errMap') : msg.reason === 'full' ? t('errFull') : t('errStarted'));
+        const rejection=['map','full','started','version-mismatch','unauthorized','resume-expired'].includes(msg.reason)?msg.reason:'other';
+        try{lastTransportFailure=Object.freeze({...sanitizeFailureSummary(session.failureSummary?.('admission-rejected')??{reason:'admission-rejected'}),applicationReject:rejection});}
+        catch{lastTransportFailure=Object.freeze({...sanitizeFailureSummary({reason:'admission-rejected'}),applicationReject:rejection});}
+        leaveAll(msg.reason==='version-mismatch'?(getLang()==='vi'?'Phiên bản trò chơi không khớp. Hãy tải lại cả hai máy.':'Game versions do not match. Reload both clients.'):msg.reason === 'map' ? t('errMap') : msg.reason === 'full' ? t('errFull') : t('errStarted'));
         return;
       }
       if (msg.t === 'start') {
@@ -562,7 +567,7 @@ function wireNet() {
   });
   net.on('reconnected',id=>{
     if(net!==session||!net.isHost||!activeRoundId||!net.admissions?.has(id))return;
-    net.sendTo(id,{t:'start',seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
+    net.sendTo(id,{t:'start',network:NETWORK_VERSION,seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
     game?.reconnect(id);
     if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
   });
@@ -577,6 +582,8 @@ function wireNet() {
 
 // ---------- round ----------
 function disposeRound() {
+  if(pendingEndPresentation)clearTimeout(pendingEndPresentation.timer);
+  pendingEndPresentation=null;
   endingFrozen = false;
   endingNeedsRender=false;
   roundGeneration++;
@@ -620,6 +627,7 @@ async function startRound(seed,roundId=newRoundId()) {
     level:levelAPI['generate'+'MiquangLevel'](seed),post,
     tex: assets.tex,
     quality: settings.quality,
+    reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
     net,
     voice,
     roster,
@@ -632,8 +640,11 @@ async function startRound(seed,roundId=newRoundId()) {
   const loadingText=()=>{if(generation===roundGeneration&&game&&net)$('load-status').textContent=(getLang()==='vi'?'Đang chuẩn bị cảnh và ánh đèn… ':'Preparing the scene and lighting… ')+Math.floor((performance.now()-loadingAt)/1000)+' s';};
   loadingText();const loadingTimer=setInterval(loadingText,500);
   try{
-   if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
-   else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+   const preparingGame=game;
+   ready=await preparingGame.preparePresentation();
+   if(generation!==roundGeneration||game!==preparingGame||!net)return;
+   if(ready!==false){if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
+   else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);}
   }finally{clearInterval(loadingTimer);}
   if(!ready||generation!==roundGeneration||!game||!net)return;
   setBar('load-bar', 1);
@@ -698,6 +709,7 @@ $('btn-resume').onclick = () => enterPlay();
 // Silence a background tab/webview while preserving mute choice and the room.
 function appForeground(active){
   appInForeground=!!active&&!document.hidden;
+  if(!appInForeground){game?.capture?.cancel();audio.atmosphere?.stop();finishEndPresentation();}
   input.resetTouchState();input.keys.clear();
   voice?.setForeground?.(appInForeground);
   if(audio.setForeground)audio.setForeground(appInForeground);
@@ -735,10 +747,19 @@ function onRoundEnd(ev) {
   $('big').className = 'hidden';
   $('hide-overlay').className = 'hidden';
   $('fade').style.opacity = 0;
-  audio.stopAmbience();
+  if(audio.atmosphere)audio.atmosphere.stop({preserveCapture:!ev.win});else audio.stopAmbience();
   audio.setTension(0, false);
-  audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.run.roundId}:${ev.win}` });
-  showResult();
+  if(!ev.win&&appInForeground&&game.capture?.active){
+    const round=game;
+    pendingEndPresentation={generation,round,showResult,timer:setTimeout(finishEndPresentation,1100)};
+  }else showResult();
+}
+
+function finishEndPresentation(){
+  const pending=pendingEndPresentation;if(!pending)return;
+  pendingEndPresentation=null;clearTimeout(pending.timer);
+  if(pending.generation!==roundGeneration||game!==pending.round)return;
+  game.capture?.cancel();endingNeedsRender=true;pending.showResult();
 }
 
 $('btn-again').onclick = () => {
@@ -818,7 +839,8 @@ function step(render) {
   // Keep the finished round frozen behind the result panel.
   if (endingFrozen) {
     input.takeActions();
-    if(render&&endingNeedsRender){post?.render(elapsed,game?.fear??0,0,0);endingNeedsRender=false;}
+    if(render&&(endingNeedsRender||game?.capture?.active)){post?.render(elapsed,game?.fear??0,0,0);endingNeedsRender=false;game?.capture?.render(elapsed);}
+    if(pendingEndPresentation&&!game?.capture?.active)finishEndPresentation();
     return;
   }
   // Loading UI remains responsive while shader variants compile. Avoid a
@@ -832,6 +854,7 @@ function step(render) {
       // Skip what would cover under a couple of pixels (far bikes, props, furniture).
       cullTiny(scene, camera, innerHeight, settings.quality === 'low' ? 3 : settings.quality === 'medium' ? 2 : 1.5);
       post.render(elapsed, game.fear, game.hit, game.deadFx);
+      game.capture?.render(elapsed);
     }
   } else {
     input.takeActions();

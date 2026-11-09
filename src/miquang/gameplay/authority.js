@@ -13,7 +13,7 @@ export class GameAuthority {
  constructor({seed,roundId,playerIds,anchors,modules={},catalog,recipe,world={}}){
   if(!id(roundId)||!Array.isArray(playerIds)||playerIds.length<1||playerIds.length>8||new Set(playerIds).size!==playerIds.length||playerIds.some(p=>!id(p)))throw Error('Invalid round identity/party');
   this.seed=seed;this.modules=modules;this.worldAuthority=world;this.anchors=anchors||{};this.now=0;this.actions=new Map();this.penalties=new Map();this.notifications=[];this.endCount=0;this.hostTickId=0;
-  this.run={version:MIQUANG_VERSION,roundId,revision:0,phase:'explore',teamLives:TEAM_LIVES,
+  this.run={version:MIQUANG_VERSION,roundId,revision:0,phase:'explore',teamLives:TEAM_LIVES,lifeEvents:[],
    economy:modules.economy?.createEconomy({seed,playerIds,catalog,anchors:this.anchors,roundId})??null,
    ritual:modules.ritual?.createRitual({seed,anchors:this.anchors,recipe})??null,
    street:modules.street?.createStreetSimulation({seed,routes:{vendor:this.anchors.vendorRoute,convoys:this.anchors.convoyRoutes},anchors:this.anchors})??null,
@@ -106,6 +106,9 @@ export class GameAuthority {
   const p=this.run.players[actorId];if(!p?.connected||this.terminal)return this.reject('round_finished');
   if(p.protectedUntil>this.now||p.recoverUntil>this.now)return this.reject('damage_grace');
   this.run.teamLives=Math.max(0,this.run.teamLives-1);this.run.revision++;
+  // Retain the accepted cause/victim before either recovery or terminal finish.
+  // Rejected/replayed contacts never reach this bounded, round-long ledger.
+  this.run.lifeEvents.push({eventId,actorId,reason,remaining:this.run.teamLives,at:this.now});
   const result={accepted:true,teamLives:this.run.teamLives,reason,actorId,revision:this.run.revision};this.penalties.set(eventId,result);
   this.notifications.push({kind:'team_life_lost',eventId,reason,actorId,remaining:this.run.teamLives});
   if(this.run.teamLives===0)this.finish('lost');

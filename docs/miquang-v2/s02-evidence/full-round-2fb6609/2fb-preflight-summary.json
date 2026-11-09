@@ -1,0 +1,11 @@
+{
+  "source": "2fb660908656b07246a8d1008ce54080c6fa91ce",
+  "pristineDetached": true,
+  "helpers": "Committed tools from same frozen worktree; no overlay",
+  "actualPlayerRadius": 0.3,
+  "actualShopRadius": 0.65,
+  "recordedWaterRoutePoints": 32,
+  "allRecordedRouteEdgesClear": true,
+  "launchGuardPassed": true,
+  "gpuLaunchedDuringPreflight": false
+}
