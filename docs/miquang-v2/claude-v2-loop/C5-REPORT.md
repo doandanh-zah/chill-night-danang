@@ -1,6 +1,6 @@
 # C5 report: economy, cooking and altar loop
 
-- PR: PR_URL_PLACEHOLDER
+- PR: https://github.com/doandanh-zah/chill-night-danang/pull/70
 - Branch: `codex/miquang-v2-claude-c5`, base `codex/miquang-v2-integration`
 - Checkpoint audited: `d554c53d7d8067fc8e85d1569ea400967f9f1a10`
 - Evidence label: **CPU reducer simulation** (no browser, no GPU). A CPU reducer win below is not a played round.
