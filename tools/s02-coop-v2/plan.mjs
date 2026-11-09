@@ -92,3 +92,12 @@ export function selectIntent({s,id,chefId,role,targets,memory={},vendorPlan}){
  return{kind:'lookout',target:point('altar')};
 }
 export function requireGrant({sourceRef,grant}){if(!/^[a-f0-9]{40}$/.test(sourceRef||'')||grant!==sourceRef)throw Error('No GPU launch: require root-issued S02_COOP_GPU_GRANT equal to exact frozen S02_COOP_SOURCE_REF');}
+
+// A missing final stack is zero. Bind sale proof to a recent actual trade click,
+// cash/water delta and the same tourist's completed window, never recovery alone.
+export function canonicalSaleObserved({baseline,s,id}){
+ if(!baseline||s.elapsed-baseline.at<0||s.elapsed-baseline.at>10)return false;
+ const player=s.players[id],inv=s.economy.inventories[id]||{},tourist=s.economy.tourists[baseline.touristId];
+ if(!player?.connected||(player.recoverUntil??0)>s.elapsed*1000)return false;
+ return (inv.bottled_water??0)<baseline.bottles&&(s.economy.wallets[id]??0)>baseline.wallet&&tourist?.window>baseline.window&&!tourist.offer;
+}

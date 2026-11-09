@@ -15,7 +15,7 @@ export async function installController({role,chefId,sourceRef}){
  const allButtons=()=>[...document.querySelectorAll('#mq-form button')];
  const matches=(b,a)=>{try{const key=JSON.parse(b.dataset.actionKey);return Object.entries(a).every(([k,v])=>key[k]===v);}catch{return false;}};
  const close=()=>document.getElementById('mq-close').click();
- function clickAction(b,intent){if(!b||b.disabled||g.elapsed-state.lastAction<.35)return false;b.click();state.lastAction=g.elapsed;event('ui-intent',{intent});return true;}
+ function clickAction(b,intent){if(!b||b.disabled||g.elapsed-state.lastAction<.35)return false;if(['offer_water','trade_reply'].includes(intent.kind)){const s=g.projection(),touristId=g.ui.target.id;memory.tradeBefore={touristId,at:g.elapsed,window:s.economy.tourists[touristId].window,bottles:s.economy.inventories[g.myId]?.bottled_water??0,wallet:s.economy.wallets[g.myId]};}b.click();state.lastAction=g.elapsed;event('ui-intent',{intent});return true;}
  function chooseMapTarget(id){if(g.navigation.selected===id)return true;document.getElementById('btn-map').click();const index=(g.navigation.targets||[]).findIndex(t=>t.id===id);const b=allButtons()[index+1];if(index<0||!b){close();return false;}b.click();return true;}
  function dialog(intent,s){
   input.keys.clear();if(g.ui.pending)return;
@@ -36,7 +36,7 @@ export async function installController({role,chefId,sourceRef}){
  }
  function sample(s){
   const inv=s.economy.inventories[g.myId]||{},wallet=s.economy.wallets[g.myId]||0;
-  if(memory.tradeBefore&&inv.bottled_water<(memory.tradeBefore.bottles||0)&&wallet>memory.tradeBefore.wallet){memory.tradeCompleted=true;trace.milestones.typedSale??=g.elapsed;event('typed-sale-observed',{wallet});memory.tradeBefore=null;}
+  if(plan.canonicalSaleObserved({baseline:memory.tradeBefore,s,id:g.myId})){memory.tradeCompleted=true;trace.milestones.typedSale??=g.elapsed;event('typed-sale-observed',{wallet});memory.tradeBefore=null;}
   const k=s.ritual.kitchen,a=s.ritual.altar;
   for(const[key,ready]of Object.entries({fuelCollected:!!(inv.firewood||inv.charcoal),stove:k.stove,pot:k.pot,fuel:!!k.fuel,lit:k.lit,stockCooking:k.stage==='cooking',garnishCooking:k.stage==='finishing',served:k.served,altar:a.items.length===5,bun:!!inv.banh_bao||a.offerings.includes('banh_bao'),offerings:a.offerings.length===2,won:s.phase==='won'}))if(ready&&trace.milestones[key]===undefined){trace.milestones[key]=g.elapsed;event('milestone',{key});}
   const key=JSON.stringify([s.economy.wallets,s.economy.inventories,k,a,s.teamLives,memory.tradeCompleted]);if(key!==state.progressKey){state.progressKey=key;state.lastProgress=Date.now();event('canonical-progress',{wallet,inv:{...inv},kitchen:k.stage,altar:a.items.length,offerings:a.offerings.length,lives:s.teamLives});}
@@ -49,7 +49,7 @@ export async function installController({role,chefId,sourceRef}){
   sample(s);if(document.querySelector('#pause.show')){document.getElementById('btn-resume').click();event('resume-ui');return;}memory.me={x:g.me.x,z:g.me.z};
   const fov=2*Math.atan(Math.tan(g.camera.fov*Math.PI/360)*g.camera.aspect),seen=tactics.observeThreat({me:g.me,mon:g.mon,elapsed:g.elapsed,world,horizontalFov:fov});
   if(seen){state.seen=seen;if(g.elapsed-(state.lastSeenLog??-1)>1){state.lastSeenLog=g.elapsed;event('ghost-seen',{point:seen});}}
-  const p=s.players[g.myId];if(p.recoverUntil>g.now){if(p.recoverUntil!==state.lastRecovery){state.lastRecovery=p.recoverUntil;state.recoveries++;state.path=[];state.cover=null;event('recovery',{count:state.recoveries});}input.keys.clear();return;}
+  const p=s.players[g.myId];if(p.recoverUntil>g.now){if(p.recoverUntil!==state.lastRecovery){state.lastRecovery=p.recoverUntil;state.recoveries++;memory.tradeBefore=null;state.path=[];state.cover=null;event('recovery',{count:state.recoveries});}input.keys.clear();return;}
   // Ordinary flashlight switch limits detection range; no light/AI parameter edit.
   if(g.me.flash){input.edges.add('KeyF');return;}
   if(state.cover&&seen&&state.path.some(p=>plan.dist(p,seen)<Math.min(8,plan.dist(g.me,seen)-2))){state.cover=null;state.path=[];event('cover-route-reconsidered');}
@@ -92,7 +92,6 @@ export async function installController({role,chefId,sourceRef}){
    input.keys.clear();if(intent.kind.startsWith('wait')||['lookout','vendor-stage'].includes(intent.kind))return;
    if(intent.kind==='hold'){input.keys.add('KeyE');if(!s.ritual.final.actorId)input.edges.add('KeyE');return;}
    if(!chooseMapTarget(target.id))return;
-   if(intent.kind==='trade')memory.tradeBefore??={wallet:s.economy.wallets[g.myId],bottles:s.economy.inventories[g.myId]?.bottled_water||0};
    if(g.elapsed-state.lastAction>.4){input.edges.add('KeyE');state.lastAction=g.elapsed;}return;
   }
   if(state.segmentID!==target.id){state.segmentID=target.id;state.stalls=0;state.pathFailures=0;state.failedPathAt=0;state.positionMark=null;}
