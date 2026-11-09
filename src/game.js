@@ -41,9 +41,15 @@ export class Game extends GameAuthority{
   this.mon={x:0,z:0,yaw:0,s:'grace',a:'idle',v:0,t:null};this.monTrack=new PoseTrack();
   this.mview=modules.actors.createMiquangActor({kind:'pursuer',id:'pursuer',assets:this.actorAssets,quality:this.quality});this.scene.add(this.mview.root);
   this.flashPool=modules.render.createFlashlightPool({scene:this.scene,camera:this.camera,maxPlayers:8,quality:this.quality});
-  this.fuelView=fuelSites.length&&modules.props&&this.propAssets?modules.worldFuel.createWorldFuelView({scene:this.scene,sites:fuelSites,createItemVisual:modules.props.createItemVisual,assets:this.propAssets,quality:this.quality,heightAt:(x,z)=>level.heightAt(x,z),prepareRoot:root=>this.flashPool.prepare?.(root)}):null;
-  this.props=new QuestProps({scene:this.scene,modules,assets:this.propAssets||{},quality:this.quality,onAssetGap:gap=>console.info('[miquang] prop gap',gap)});
-  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.heightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
+  this.fuelView=fuelSites.length&&modules.props&&this.propAssets?modules.worldFuel.createWorldFuelView({scene:this.scene,sites:fuelSites,createItemVisual:modules.props.createItemVisual,assets:this.propAssets,quality:this.quality,heightAt:(x,z)=>level.visualHeightAt(x,z),prepareRoot:root=>this.flashPool.prepare?.(root)}):null;
+  this.economyView=modules.cityEconomy&&modules.props&&this.propAssets?modules.cityEconomy.createEconomyView({scene:this.scene,anchors:rawAnchors,assets:this.propAssets,createItemVisual:modules.props.createItemVisual,quality:this.quality,heightAt:(x,z)=>level.visualHeightAt(x,z),prepare:root=>this.flashPool.prepare?.(root),onAssetGap:gap=>console.info('[miquang] economy art gap',gap)}):null;
+  // The approved counter footprint is solid; keep every approach clear. No
+  // fuelAnchors go into economyView: fuelView is the sole world-pile renderer.
+  const shopRadius=modules.cityEconomy?.ECONOMY_VIEW_LIMITS?.shopRadius;
+  this.shopColliders=this.economyView&&Number.isFinite(shopRadius)?rawAnchors.shops.map(s=>({x:s.x,z:s.z,r:shopRadius})):[];
+  level.dynamic.push(...this.shopColliders);
+  this.props=new QuestProps({scene:this.scene,modules,heightAt:(x,z)=>level.visualHeightAt(x,z),assets:this.propAssets||{},quality:this.quality,onAssetGap:gap=>console.info('[miquang] prop gap',gap)});
+  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.visualHeightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
   this.ui=new GameplayUI(this);this.navigation=new NavigationHud(level,anchors);
   const n=modules.network,sectionValidators=createSectionValidators({anchors,playerIds:roster.map(p=>p.id),streetVersion:modules.street.STREET_VERSION,fuelSites,networkValidators:modules.network});this.sectionValidators=sectionValidators;
   const payloadValidators=n.createPayloadValidators();
@@ -60,11 +66,11 @@ export class Game extends GameAuthority{
  async request(action){
   if(!this.started||this.finished)return{accepted:false,reason:'round_finished'};
   const snapshot=this.projection(),envelope={roundId:this.run.roundId,actionId:`a:${++this.actionSerial}`,...action};
-  if(ECONOMIC.has(action.kind))envelope.expectedRevision=snapshot.economy.revision;
+  if(ECONOMIC.has(action.kind)&&!Object.hasOwn(action,'expectedRevision'))envelope.expectedRevision=snapshot.economy.revision;
   return this.network.sendAction(envelope);
  }
  receiveSnapshot(s){
-  if(this.isHost||this.destroyed||!this.restore(s))return;const hadProjection=!!this.renderProjection;this.renderProjection=s;if(this.ui.needsRefresh&&this.ui.target){this.ui.needsRefresh=false;this.ui.render();}
+  if(this.isHost||this.destroyed||!this.restore(s))return;const hadProjection=!!this.renderProjection;this.renderProjection=s;
   for(const pose of Object.values(s.players)){const p=this.players.get(pose.id);if(!p)continue;Object.assign(p,pose);p.track.push(s.elapsed*1000,pose.x,pose.z,pose.yaw);}
   const mine=s.players[this.myId];if(mine&&(mine.recoverUntil!==this.lastRecovery||Math.hypot(mine.x-this.me.x,mine.z-this.me.z)>4))this.correctLocal(mine);
   if(hadProjection&&s.teamLives<this.displayLives)this.onLifePresentation(s);this.displayLives=s.teamLives;this.checkEnd();
@@ -111,7 +117,7 @@ export class Game extends GameAuthority{
    if(this.run.teamLives<this.displayLives){this.publish();this.onLifePresentation(this.snapshot());}this.displayLives=this.run.teamLives;
   }
   const state=this.projection();if(!state.economy||!state.ritual||!state.street)return;
-  const objectives=this.modules.ritual.getObjectives(state.ritual,state.economy),targets=nearbyTargets(state,this.anchors,this.me,this.modules,getLang()),near=targets.find(t=>t.distance<=(t.type==='drop'?2.5:2.8)&&this.worldAuthority.lineOfSight(this.me,t));
+  const objectives=this.modules.ritual.getObjectives(state.ritual,state.economy),targets=nearbyTargets(state,this.anchors,this.me,this.modules,getLang()),near=targets.find(t=>t.distance<=(t.range??(t.type==='drop'?2.5:2.8))&&this.worldAuthority.lineOfSight(this.me,t));
   $('prompt').textContent=near&&!this.dialogOpen?`E · ${near.title}`:'';
   if(actions.interact&&controls&&!recovering&&near){
    if(near.type==='altar'&&objectives.final.ready&&!objectives.final.holdingActorId)this.request({kind:'ritual_start'});
@@ -123,12 +129,14 @@ export class Game extends GameAuthority{
   for(const p of this.players.values()){
    const actual=state.players[p.id];if(!actual)continue;if(this.isHost)Object.assign(p,actual);if(p.id===this.myId)continue;
    const shown={x:actual.x,z:actual.z,yaw:actual.yaw};if(!this.isHost)p.track.sample(shown,performance.now(),dt);
-   p.view?.update({x:shown.x,y:this.level.heightAt(shown.x,shown.z),z:shown.z,yaw:shown.yaw+Math.PI,pitch:actual.pitch,speed:actual.speed,torchOn:actual.flash,visible:actual.connected,cameraDistance:Math.hypot(this.me.x-shown.x,this.me.z-shown.z)},dt);
+   p.view?.update({x:shown.x,y:this.level.visualHeightAt(shown.x,shown.z),z:shown.z,yaw:shown.yaw+Math.PI,pitch:actual.pitch,speed:actual.speed,torchOn:actual.flash,visible:actual.connected,cameraDistance:Math.hypot(this.me.x-shown.x,this.me.z-shown.z)},dt);
   }
   const ghost={...this.mon};if(!this.isHost)this.monTrack.sample(ghost,performance.now(),dt);
-  this.mview.update({x:ghost.x,y:this.level.heightAt(ghost.x,ghost.z),z:ghost.z,yaw:ghost.yaw+Math.PI,speed:ghost.v,animation:ghost.a,state:ghost.s,visible:state.elapsed>=30,cameraDistance:Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z)},dt);
-  this.flashPool.update({local:{on:this.me.flash},remotes:[...this.players.values()].filter(p=>p.id!==this.myId&&p.connected).map(p=>({id:p.id,on:p.flash===true,origin:p.view.lightOrigin,direction:p.view.lightDir}))});
-  this.fuelView?.update(state.economy);this.props.update(state,dt);for(const root of this.props.view?.root.children||[])if(!this.preparedProps.has(root)){this.flashPool.prepare?.(root);this.preparedProps.add(root);}this.streetView.update(state.street,dt,this.camera);this.navigation.update(this,state,getLang());this.ui.update(state,objectives);
+  this.mview.update({x:ghost.x,y:this.level.visualHeightAt(ghost.x,ghost.z),z:ghost.z,yaw:ghost.yaw+Math.PI,speed:ghost.v,animation:ghost.a,state:ghost.s,visible:state.elapsed>=30,cameraDistance:Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z)},dt);
+  this.economyView?.update(state.economy,dt,this.camera);this.fuelView?.update(state.economy);this.props.update(state,dt);for(const root of this.props.view?.root.children||[])if(!this.preparedProps.has(root)){this.flashPool.prepare?.(root);this.preparedProps.add(root);}this.streetView.update(state.street,dt,this.camera);
+  const playerBeams=[...this.players.values()].filter(p=>p.id!==this.myId&&p.connected).map(p=>({id:p.id,on:p.flash===true,origin:p.view.lightOrigin,direction:p.view.lightDir}));
+  const streetBeams=(this.streetView.lightSources?.()||[]).sort((a,b)=>Math.hypot(a.lightOrigin.x-this.me.x,a.lightOrigin.z-this.me.z)-Math.hypot(b.lightOrigin.x-this.me.x,b.lightOrigin.z-this.me.z)).map(a=>({id:a.id,on:a.on===true,origin:a.lightOrigin,direction:a.lightDir}));
+  this.flashPool.update({local:{on:this.me.flash},remotes:[...playerBeams,...streetBeams].slice(0,7)});this.navigation.update(this,state,getLang());this.ui.update(state,objectives);
   this.world.monsterPos=state.elapsed>=30?ghost:null;this.world.update(this.time,this.camera.position);
   const threat=ghost.s==='chase',distance=Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z);this.fear+=(Math.max(threat?.65:0,state.elapsed>=30?Math.max(0,1-distance/20)*.6:0)-this.fear)*Math.min(1,dt*3);this.hit=Math.max(0,this.hit-dt*2);this.deadFx=recovering?.35:0;
   if(threat&&!this.lastThreat)this.post?.triggerAnalog?.('threat');this.lastThreat=threat;this.audio.updateListener(this.camera);this.audio.setTension(this.fear,threat);this.audio.heartbeat?.(dt,this.fear);
@@ -136,5 +144,5 @@ export class Game extends GameAuthority{
   this.audio.atmosphere?.update({speaking:voiceLevel>.1,interaction:this.dialogOpen,ghostPosition:state.elapsed>=30?ghost:null,pursuit:threat,kitchen:{position:site,burning:k.lit&&!k.served,simmering:['cooking','finishing'].includes(k.stage)}});
   $('stamina').firstElementChild.style.width=`${this.me.stamina*100}%`;$('mic-ind').classList.toggle('hidden',!this.voice?.stream);$('mic-ind').classList.toggle('muted',!!this.voice?.muted);if(this.time>this.captionUntil)$('feed').textContent='';this.checkEnd();
  }
- destroy(){if(this.destroyed)return;this.destroyed=true;this.network?.close();this.ui?.dispose();this.flashPool?.dispose();this.streetView?.dispose();this.fuelView?.dispose();this.props?.dispose();$('mq-street-caption').textContent='';this.navigation?.dispose();for(const p of this.players.values())p.view?.dispose();this.mview?.dispose();this.world?.dispose();this.audio.stopAmbience();this.audio.setTension(0,false);$('hud').classList.add('hidden');$('touch').classList.add('hidden');document.body.classList.remove('ingame');}
+ destroy(){if(this.destroyed)return;this.destroyed=true;this.network?.close();this.ui?.dispose();this.flashPool?.dispose();this.streetView?.dispose();this.fuelView?.dispose();this.economyView?.dispose();this.props?.dispose();if(this.shopColliders?.length)this.level.dynamic=this.level.dynamic.filter(o=>!this.shopColliders.includes(o));$('mq-street-caption').textContent='';this.navigation?.dispose();for(const p of this.players.values())p.view?.dispose();this.mview?.dispose();this.world?.dispose();this.audio.stopAmbience();this.audio.setTension(0,false);$('hud').classList.add('hidden');$('touch').classList.add('hidden');document.body.classList.remove('ingame');}
 }

@@ -7,6 +7,7 @@ import {economyAnchors} from '../src/miquang/gameplay/adapters.js';
 import {createSectionValidators} from '../src/miquang/gameplay/validation.js';
 import {MIQUANG_VERSION} from '../src/miquang/contract.js';
 import {MonsterAI} from '../src/monsterAI.js';
+import {nearbyTargets,chooseNavigationTarget} from '../src/quest.js';
 import {parsePrice} from '../src/miquang/gameplay/ui.js';
 // Read-only owner imports; this test never copies or edits their implementation.
 const ownerRoot=process.env.MIQUANG_OWNER_ROOT;
@@ -79,11 +80,11 @@ test('actual recovery projection accepts cash above item cap and pooled team cas
 test('actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage',()=>{
  const priorDocument=globalThis.document,nodes=new Map();globalThis.document={visibilityState:'visible',getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',style:{},firstElementChild:{style:{}},classList:{toggle(){}}});return nodes.get(id);}};
  try{
-  const g=create(2);Object.setPrototypeOf(g,Game.prototype);const snapshots=[],motions=[];
-  Object.assign(g,{started:true,destroyed:false,finished:false,time:0,netT:0,snapshotT:0,motionSerial:0,myId:'p0',poseSerial:0,displayLives:3,lastRecovery:0,fear:0,hit:0,lastThreat:false,preparedProps:new WeakSet(),input:{enabled:false,takeLook:()=>[0,0]},me:{x:0,z:0,yaw:0,pitch:0,speed:0,flash:true,stamina:1,applyCamera(){},settle(){}},camera:{},level:{heightAt:()=>0},audio:{updateListener(){},setTension(){},heartbeat(){}},ui:{openNow:false,update(){}},navigation:{update(){}},props:{update(){},view:{root:{children:[]}}},streetView:{update(){}},flashPool:{update(){}},world:{update(){}},mview:{update(){}},ai:{update(){},takeEvents:()=>[],snapshot:()=>({x:100,z:100,yaw:0,s:'wander',a:'walk',v:1})},net:{broadcast:m=>motions.push(m)},network:{publishSnapshot:s=>{snapshots.push({at:g.now,state:s});return{accepted:true};}}});
+  const g=create(2);Object.setPrototypeOf(g,Game.prototype);const snapshots=[],motions=[],beams=[];
+  Object.assign(g,{started:true,destroyed:false,finished:false,time:0,netT:0,snapshotT:0,motionSerial:0,myId:'p0',poseSerial:0,displayLives:3,lastRecovery:0,fear:0,hit:0,lastThreat:false,preparedProps:new WeakSet(),input:{enabled:false,takeLook:()=>[0,0]},me:{x:0,z:0,yaw:0,pitch:0,speed:0,flash:true,stamina:1,applyCamera(){},settle(){}},camera:{},level:{heightAt:()=>0,visualHeightAt:()=>.14},audio:{updateListener(){},setTension(){},heartbeat(){}},ui:{openNow:false,update(){}},navigation:{update(){}},props:{update(){},view:{root:{children:[]}}},streetView:{update(){},lightSources:()=>Array.from({length:10},(_,i)=>({id:'vehicle'+i,on:true,lightOrigin:{x:i,y:1,z:0},lightDir:{x:0,y:0,z:1}}))},flashPool:{update:b=>beams.push(b)},world:{update(){}},mview:{update(){}},ai:{update(){},takeEvents:()=>[],snapshot:()=>({x:100,z:100,yaw:0,s:'wander',a:'walk',v:1})},net:{broadcast:m=>motions.push(m)},network:{publishSnapshot:s=>{snapshots.push({at:g.now,state:s});return{accepted:true};}}});
   g.players=new Map(Object.values(g.run.players).map(p=>[p.id,{...p,view:{update(){},lightOrigin:[0,1,0],lightDir:[0,0,1]}}]));
   for(let i=0;i<120;i++)g.update(1/60);
-  assert.ok(snapshots.length>=8&&snapshots.length<=10);assert.ok(motions.length>=25);assert.ok(motions.every((m,i)=>Number.isSafeInteger(m.seq)&&(i===0||m.seq>motions[i-1].seq)));for(let i=1;i<snapshots.length;i++)assert.ok(snapshots[i].at-snapshots[i-1].at>=199.999);
+  assert.ok(snapshots.length>=8&&snapshots.length<=10);assert.ok(motions.length>=25);assert.equal(beams.at(-1).remotes.length,7);assert.equal(beams.at(-1).remotes[0].id,'p1','Teammate beams take priority over street headlights within the same eight-light pool');assert.ok(motions.every((m,i)=>Number.isSafeInteger(m.seq)&&(i===0||m.seq>motions[i-1].seq)));for(let i=1;i<snapshots.length;i++)assert.ok(snapshots[i].at-snapshots[i-1].at>=199.999);
   g.publish();const before=snapshots.length;hit(g,'cadence-damage');g.update(1/60);assert.equal(snapshots.length,before+1);assert.equal(snapshots.at(-1).state.teamLives,2);
  }finally{globalThis.document=priorDocument;}
 });
@@ -101,4 +102,23 @@ test('derived penalty IDs fit a valid 96-character round without widening action
  const roundId='r'+'a'.repeat(95),g=new GameAuthority({seed:3,roundId,playerIds:['p0'],anchors,world,modules:{economy,ritual,street}}),eventId='economy:'+roundId+':1234567890';
  assert.ok(eventId.length>96&&eventId.length<=128);assert.equal(g.loseTeamLife({eventId,actorId:'p0',reason:'tourist_overprice',at:0}).accepted,true);assert.equal(g.loseTeamLife({eventId,actorId:'p0',reason:'tourist_overprice',at:0}).reason,'event_replayed');assert.equal(g.loseTeamLife({eventId:'e'.repeat(129),actorId:'p0',reason:'ghost_capture',at:0}).reason,'invalid_penalty');
  assert.equal(g.action('p0',{version:MIQUANG_VERSION,roundId,actionId:'a'.repeat(97),kind:'cash_pickup',cashSiteId:'cash0',expectedRevision:0}).reason,'invalid_action');
+});
+
+test('default navigation starts at cash, then water and live tourists, and uses carried supplies first',()=>{
+ const g=create(),s=g.snapshot(),targets=()=>nearbyTargets(s,anchors,{x:0,z:0},g.modules);
+ assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).action.kind,'cash_pickup');
+ s.economy.wallets.p0=5000;assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).id,'s0');
+ s.economy.wallets.p0=0;s.economy.inventories.p0={bottled_water:1};s.street.tourists[0].state='wandering';assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).type,'tourist');
+ s.economy.inventories.p0.stove_frame=1;assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).type,'kitchen');
+});
+
+test('actual Game request preserves a UI quote revision and only fills fresh non-dialog intents',async()=>{
+ const g=Object.create(Game.prototype),sent=[];Object.assign(g,{started:true,finished:false,actionSerial:0,run:{roundId:'round-quoted-ui'},projection:()=>({economy:{revision:11}}),network:{sendAction:async action=>{sent.push(action);return{accepted:true};}}});
+ await g.request({kind:'offer_water',touristId:'t0',price:90000,confirmRisk:true,expectedRevision:7});await g.request({kind:'cash_pickup',cashSiteId:'cash0'});assert.equal(sent[0].expectedRevision,7);assert.equal(sent[1].expectedRevision,11);assert.notEqual(sent[0].actionId,sent[1].actionId);
+});
+
+test('vendor signal UI covers the actual safe braking range and dispatches the real S05 action',()=>{
+ const g=create();g.run.street.vendor.speed=3.2;g.run.street.vendor.state='driving';g.setPose('p0',{x:24,z:0});const snapshot=g.snapshot(),target=nearbyTargets(snapshot,anchors,{x:24,z:0},g.modules).find(t=>t.type==='vendor');
+ assert.equal(target.action.kind,'vendor_stop');assert.equal(target.range,9);assert.ok(target.distance>2.8&&target.distance<=target.range);assert.equal(action(g,target.action.kind).accepted,true);assert.equal(g.run.street.vendor.state,'braking');assert.equal(g.run.teamLives,3);
+ g.run.street.vendor.state='stopped';const stopped=nearbyTargets(g.snapshot(),anchors,{x:24,z:0},g.modules).find(t=>t.type==='vendor');assert.equal(stopped.range,2.8);assert.equal(stopped.action,undefined);
 });
