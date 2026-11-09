@@ -133,10 +133,7 @@ export class QuestProps {
     this.machines = [];
     quest.sites.machines.forEach((s) => this.buildMachine(s));
     quest.sites.stations.forEach((s) => this.buildStation(s));
-    this.buildHome(quest.sites.home);
-    this.buildBag(quest.sites.bag);
-    this.buildFerry(quest.sites.ferry);
-    this.hairpin = this.buildHairpin();
+
     this.lantern = this.buildLantern();
     this.floater = this.buildLantern(true);
     this.floater.visible = false;
@@ -617,36 +614,7 @@ export class QuestProps {
       // The lamp glow would blind the rider's own first-person view.
       v.glow.visible = b.rider !== null && b.rider !== me;
     });
-    // Bag opened: flap folded back, ticket gone.
-    const opened = q.stage !== 'arrive';
-    this.bag.flap.rotation.x = opened ? -2.4 : 0;
-    this.bag.flap.position.y = opened ? 0.25 : 0.22;
-    this.bag.ticket.visible = !opened;
-    this.machines.forEach((m, i) => {
-      m.coins.visible = false;
-      m.face.material.emissiveIntensity = q.shakenMachines.includes(i) ? 0.12 : 0.5;
-    });
-    this.ferryLamp.material.opacity = 0.65 + Math.sin(time * 9 + Math.sin(time * 3.1)) * 0.25;
-    this.containers.forEach((c, i) => {
-      const target = q.searched.includes(i) ? 1 : 0;
-      c.t += (target - c.t) * Math.min(1, dt * 4);
-      c.open(c.t);
-    });
-    // Hairpin: on the ground, on the altar, or with a carrier (hidden).
-    const hp = q.items.hairpin;
-    const anchor = this.world.questAnchors?.shrineOffering;
-    const s = q.sites.shrine;
-    if (q.placed) {
-      this.hairpin.group.visible = true;
-      this.hairpin.ring.visible = false;
-      const ax = anchor?.x ?? s.x + s.nx * 0.12,
-        az = anchor?.z ?? s.z + s.nz * 0.12;
-      this.hairpin.group.position.set(ax, anchor?.y ?? L.heightAt(s.x, s.z) + 1.1, az);
-    } else {
-      this.hairpin.group.visible = hp.ground;
-      this.hairpin.ring.visible = true;
-      if (hp.ground) this.hairpin.group.position.set(hp.x, L.visualHeightAt(hp.x, hp.z) + 0.01, hp.z);
-    }
+    this.machines.forEach((m, i) => { m.coins.visible=false; m.face.material.emissiveIntensity=q.shakenMachines.includes(i)?.12:.5; });
     // Lantern: on the ground, carried by someone else (held in front), or floating away.
     const ln = q.items.lantern;
     this.setLit(this.lantern, ln.lit);
@@ -662,8 +630,9 @@ export class QuestProps {
       this.lantern.group.position.set(holder.x + fx * 0.45, (holder.gy ?? L.heightAt(holder.x, holder.z)) + 1.0, holder.z + fz * 0.45);
     } else this.lantern.group.visible = false;
     if (ln.lit) this.lantern.flame.material.opacity = 0.75 + Math.sin(time * 13) * 0.15;
-    if (q.stage === 'dawn' && q.releasedAt >= 0) {
-      const r = q.sites.release[q.releasedAt];
+    if(q.stage==='call'){const r=q.river;this.floater.group.visible=true;this.floater.group.position.set(r.x-r.nx*2,MAP.waterY+.05+Math.sin(time*1.3)*.04,r.z-r.nz*2);}
+    if (q.stage === 'dawn') {
+      const r = q.river;
       this.floatT += dt;
       const out = 1.5 + this.floatT * 0.45;
       this.floater.group.visible = true;
