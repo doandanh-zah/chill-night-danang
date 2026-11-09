@@ -40,7 +40,7 @@ export class Game extends GameAuthority{
   this.mview=modules.actors.createMiquangActor({kind:'pursuer',id:'pursuer',assets:this.actorAssets,quality:this.quality});this.scene.add(this.mview.root);
   this.flashPool=modules.render.createFlashlightPool({scene:this.scene,camera:this.camera,maxPlayers:8,quality:this.quality});
   this.props=new QuestProps({scene:this.scene,modules,assets:this.propAssets||{},quality:this.quality,onAssetGap:gap=>console.info('[miquang] prop gap',gap)});
-  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.heightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
+  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.heightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
   this.ui=new GameplayUI(this);this.navigation=new NavigationHud(level,anchors);
   const n=modules.network,sectionValidators=createSectionValidators({anchors,playerIds:roster.map(p=>p.id),streetVersion:modules.street.STREET_VERSION});this.sectionValidators=sectionValidators;
   const payloadValidators=n.createPayloadValidators();
@@ -89,11 +89,11 @@ export class Game extends GameAuthority{
   }
  }
  cancelHold(){const p=this.run.players[this.myId];if(p)p.holding=false;}
- onLifePresentation(snapshot){this.hit=1;this.post?.triggerAnalog?.('capture',this.time);this.audio.event?.('failure',{pos:[this.me.x,1.6,this.me.z],id:`${this.run.roundId}:life:${snapshot.teamLives}`});this.caption(getLang()==='vi'?'Cả đội mất một mạng. Đồ và tiền ở điểm tiền đầu tiên.':'One shared life lost. Holdings are at the first cash point.');}
+ onLifePresentation(snapshot){this.hit=1;this.post?.triggerAnalog?.('capture');this.audio.event?.('failure',{pos:[this.me.x,1.6,this.me.z],id:`${this.run.roundId}:life:${snapshot.teamLives}`});this.caption(getLang()==='vi'?'Cả đội mất một mạng. Đồ và tiền ở điểm tiền đầu tiên.':'One shared life lost. Holdings are at the first cash point.');}
  caption(text){$('feed').textContent=text;this.captionUntil=this.time+6;}
  checkEnd(){if(this.finished||!this.terminal)return;this.finished=true;this.ui.close(false);this.onEnd?.({win:this.run.phase==='won',time:Math.floor(this.elapsed),teamLives:this.run.teamLives});}
  update(dt,actions={}){
-  if(!this.started||this.destroyed||this.finished)return;this.time+=dt;if(this.audio.atmosphere&&this.audio.ctx.state==='running'&&!this.audio.atmosphere.diagnostics().running)this.audio.atmosphere.start({roundId:this.run.roundId});if(!this.isHost)this.now+=dt*1000;
+  if(!this.started||this.destroyed||this.finished)return;this.time+=dt;const voiceLevel=this.voice?.sample?.()??0;if(this.audio.atmosphere&&this.audio.ctx.state==='running'&&!this.audio.atmosphere.diagnostics().running)this.audio.atmosphere.start({roundId:this.run.roundId});if(!this.isHost)this.now+=dt*1000;
   const snapshot=this.projection(),mine=snapshot.players[this.myId];if(!mine)return;
   const controls=this.input.enabled&&!this.dialogOpen&&document.visibilityState!=='hidden',recovering=mine.recoverUntil>this.now;
   if(controls&&!recovering){const [dx,dy]=this.input.takeLook();this.me.look(dx,dy);if(actions.crouch)this.me.toggleCrouch();if(actions.flash)this.me.toggleFlash();this.me.update(dt,this.input,this.time,this.fear>.4);}else{this.input.takeLook();this.me.vx=this.me.vz=0;this.me.applyCamera(this.time);}
@@ -128,9 +128,9 @@ export class Game extends GameAuthority{
   this.props.update(state,dt);for(const root of this.props.view?.root.children||[])if(!this.preparedProps.has(root)){this.flashPool.prepare?.(root);this.preparedProps.add(root);}this.streetView.update(state.street,dt,this.camera);this.navigation.update(this,state,getLang());this.ui.update(state,objectives);
   this.world.monsterPos=state.elapsed>=30?ghost:null;this.world.update(this.time,this.camera.position);
   const threat=ghost.s==='chase',distance=Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z);this.fear+=(Math.max(threat?.65:0,state.elapsed>=30?Math.max(0,1-distance/20)*.6:0)-this.fear)*Math.min(1,dt*3);this.hit=Math.max(0,this.hit-dt*2);this.deadFx=recovering?.35:0;
-  if(threat&&!this.lastThreat)this.post?.triggerAnalog?.('threat',this.time);this.lastThreat=threat;this.audio.updateListener(this.camera);this.audio.setTension(this.fear,threat);this.audio.heartbeat?.(dt,this.fear);
+  if(threat&&!this.lastThreat)this.post?.triggerAnalog?.('threat');this.lastThreat=threat;this.audio.updateListener(this.camera);this.audio.setTension(this.fear,threat);this.audio.heartbeat?.(dt,this.fear);
   const k=state.ritual.kitchen,site=this.anchors.kitchenSites.find(s=>s.id===k.siteId);
-  this.audio.atmosphere?.update({speaking:(this.voice?.level??0)>.1,interaction:this.dialogOpen,ghostPosition:state.elapsed>=30?ghost:null,pursuit:threat,kitchen:{position:site,burning:k.lit&&!k.served,simmering:['cooking','finishing'].includes(k.stage)}});
+  this.audio.atmosphere?.update({speaking:voiceLevel>.1,interaction:this.dialogOpen,ghostPosition:state.elapsed>=30?ghost:null,pursuit:threat,kitchen:{position:site,burning:k.lit&&!k.served,simmering:['cooking','finishing'].includes(k.stage)}});
   $('stamina').firstElementChild.style.width=`${this.me.stamina*100}%`;$('mic-ind').classList.toggle('hidden',!this.voice?.stream);$('mic-ind').classList.toggle('muted',!!this.voice?.muted);if(this.time>this.captionUntil)$('feed').textContent='';this.checkEnd();
  }
  destroy(){if(this.destroyed)return;this.destroyed=true;this.network?.close();this.ui?.dispose();this.flashPool?.dispose();this.streetView?.dispose();this.props?.dispose();$('mq-street-caption').textContent='';this.navigation?.dispose();for(const p of this.players.values())p.view?.dispose();this.mview?.dispose();this.world?.dispose();this.audio.stopAmbience();this.audio.setTension(0,false);$('hud').classList.add('hidden');$('touch').classList.add('hidden');document.body.classList.remove('ingame');}

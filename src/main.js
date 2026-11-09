@@ -13,6 +13,7 @@ import { Voice } from './voice.js';
 import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
 import { t, applyI18n, getLang, setLang } from './i18n.js';
+import * as i18nAPI from './i18n.js';
 import { PLAYER_COLORS, MAX_PLAYERS, CELL } from './config.js';
 import { MAP_VERSION } from './geography.js';
 import { boundedPixelRatio } from './web-demo/render/quality.js';
@@ -147,6 +148,7 @@ function setBar(id, v) {
 
 // ---------- boot ----------
 async function boot() {
+  i18nAPI.enableMiquangCopy?.();
   applyI18n();
   rebuildPost();
   modules=await loadGameplayProviders();integrationGaps=providerGaps(modules);
