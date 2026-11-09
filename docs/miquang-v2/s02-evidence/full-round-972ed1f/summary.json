@@ -1,0 +1,797 @@
+{
+  "source": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "seed": 2543071047,
+  "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+  "status": "won",
+  "fullPlaythrough": true,
+  "wallSeconds": 1228.956,
+  "gameSeconds": 1225.3671000000015,
+  "finalHoldMs": 6034.9000000059605,
+  "sharedLives": 2,
+  "baseline": [
+    {
+      "id": "noclip-lvl0-WWHWH",
+      "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+      "seed": 2543071047,
+      "vendorSpeechReady": true,
+      "horrorReady": true,
+      "captureHasScream": true,
+      "requireRelay": true,
+      "relayReady": true,
+      "serviceUrl": "http://127.0.0.1:60441",
+      "version": "cnd-mi-quang-2"
+    },
+    {
+      "id": "cnd-712a6a32b2712f3601cf67b0",
+      "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+      "seed": 2543071047,
+      "vendorSpeechReady": true,
+      "horrorReady": true,
+      "captureHasScream": true,
+      "requireRelay": true,
+      "relayReady": true,
+      "serviceUrl": "http://127.0.0.1:60441",
+      "version": "cnd-mi-quang-2"
+    }
+  ],
+  "actors": [
+    {
+      "role": "chef",
+      "samples": 1226,
+      "events": 349,
+      "milestones": {
+        "fuelCollected": 56.69710000000149,
+        "stove": 320.56819999999556,
+        "pot": 320.97,
+        "fuel": 321.3686000000015,
+        "lit": 321.77,
+        "stockCooking": 708.571,
+        "altar": 1011.1742999999971,
+        "bun": 1122.9711000000016,
+        "garnishCooking": 1200.5678999999984,
+        "served": 1209.066,
+        "offerings": 1219.2006000000015,
+        "won": 1225.3671000000015
+      },
+      "uiActions": [
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262205161,
+          "at": 239.27329999999702,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "cookware-west",
+            "itemId": "stove_frame",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262205561,
+          "at": 239.67319999999552,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "cookware-west",
+            "itemId": "pot",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262205959,
+          "at": 240.07319999999552,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "cookware-west",
+            "itemId": "lighter",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262286359,
+          "at": 320.4691999999955,
+          "intent": {
+            "kind": "place_stove",
+            "siteId": "kitchen-0"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262286760,
+          "at": 320.87,
+          "intent": {
+            "kind": "place_pot"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262287159,
+          "at": 321.26929999999703,
+          "intent": {
+            "kind": "add_fuel",
+            "itemId": "firewood"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262287562,
+          "at": 321.6698999999985,
+          "intent": {
+            "kind": "light_stove"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262482460,
+          "at": 516.5786000000015,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "pork",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262482859,
+          "at": 516.9786000000015,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "shrimp",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262483259,
+          "at": 517.3786000000015,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "seasoning",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262672765,
+          "at": 706.871,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "bottled_water"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262673165,
+          "at": 707.2711000000015,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "pork"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262673565,
+          "at": 707.6711000000015,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "shrimp"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262673965,
+          "at": 708.071,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "seasoning"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262674361,
+          "at": 708.471,
+          "intent": {
+            "kind": "cook_start"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262848968,
+          "at": 883.0973999999985,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "rice_noodles",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262849368,
+          "at": 883.497299999997,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "herbs",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262849769,
+          "at": 883.897299999997,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "peanuts",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262850168,
+          "at": 884.297299999997,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "ingredients-tran-phu",
+            "itemId": "sesame_cracker",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262991665,
+          "at": 1025.7748999999985,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "fuel-west",
+            "itemId": "bowl_set",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263164769,
+          "at": 1198.8666999999955,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "rice_noodles"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263165170,
+          "at": 1199.2665,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "herbs"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263165575,
+          "at": 1199.7007999999971,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "peanuts"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263165966,
+          "at": 1200.068,
+          "intent": {
+            "kind": "add_ingredient",
+            "itemId": "sesame_cracker"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263166369,
+          "at": 1200.468,
+          "intent": {
+            "kind": "cook_start"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263174869,
+          "at": 1208.9676000000015,
+          "intent": {
+            "kind": "serve"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263184975,
+          "at": 1219.1006000000016,
+          "intent": {
+            "kind": "place_offering",
+            "itemId": "mi_quang"
+          }
+        }
+      ],
+      "stallsAndErrors": [
+        {
+          "kind": "route-stall",
+          "epoch": 1794262790264,
+          "at": 824.3663999999985,
+          "count": 1,
+          "target": "ingredients-tran-phu"
+        }
+      ],
+      "lifecycle": {
+        "activeGameMatches": true,
+        "gameDestroyed": false,
+        "closed": false,
+        "reason": null
+      },
+      "diagnostics": {
+        "phase": "hosting",
+        "host": true,
+        "mode": "managed",
+        "relayReady": true,
+        "relayOnly": false,
+        "peers": 1,
+        "counters": {
+          "received": 15011,
+          "sent": 20026,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "transportTrace": [
+          {
+            "at": 1794261962808,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          }
+        ],
+        "lastTransportFailure": null,
+        "links": [
+          {
+            "id": "cnd-712a6a32b2712f3601cf67b0",
+            "admitted": true,
+            "ageMs": 632,
+            "state": "connected",
+            "ice": "connected",
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp",
+            "rttMs": 1,
+            "bytesSent": 61293405,
+            "bytesReceived": 5818955
+          }
+        ]
+      },
+      "transportFailure": null
+    },
+    {
+      "role": "provisioner",
+      "samples": 1226,
+      "events": 365,
+      "milestones": {
+        "typedSale": 192.70719999999554,
+        "stove": 320.56749999999255,
+        "pot": 320.97,
+        "fuel": 321.3725,
+        "lit": 321.770299999997,
+        "stockCooking": 708.5711000000015,
+        "altar": 1011.1743999999985,
+        "bun": 1110.6716999999956,
+        "garnishCooking": 1200.568099999994,
+        "served": 1209.0676000000014,
+        "offerings": 1219.1988000000044,
+        "won": 1225.3671000000015
+      },
+      "uiActions": [
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262003943,
+          "at": 38.06329999999702,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 1000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262006250,
+          "at": 40.41629999999702,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262112358,
+          "at": 146.5101000000015,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 1000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262115455,
+          "at": 149.6083999999985,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262157858,
+          "at": 192.008,
+          "intent": {
+            "kind": "offer_water",
+            "price": 20000
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262158260,
+          "at": 192.40839999999852,
+          "intent": {
+            "kind": "trade_reply",
+            "reply": "accept"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262158659,
+          "at": 192.80829999999702,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 5000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262199457,
+          "at": 233.60680000000448,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 5000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262204658,
+          "at": 238.77319999999554,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 10000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262286557,
+          "at": 320.70319999999555,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 10000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262291960,
+          "at": 326.104,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 5000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262370860,
+          "at": 405.00020000000296,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 5000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262376057,
+          "at": 410.19970000000296,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 7000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262674565,
+          "at": 708.6711000000015,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 23000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262875964,
+          "at": 910.0796999999956,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "altar-supplies-west",
+            "itemId": "altar_table",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262876363,
+          "at": 910.4797000000029,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "altar-supplies-west",
+            "itemId": "incense",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262876763,
+          "at": 910.8796000000015,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "altar-supplies-west",
+            "itemId": "candles",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262877163,
+          "at": 911.2795,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "altar-supplies-west",
+            "itemId": "flowers",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262877563,
+          "at": 911.6795,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "altar-supplies-west",
+            "itemId": "offering_plate",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262975365,
+          "at": 1009.4756999999955,
+          "intent": {
+            "kind": "place_altar",
+            "itemId": "altar_table"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262975766,
+          "at": 1009.874,
+          "intent": {
+            "kind": "place_altar",
+            "itemId": "incense"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262976166,
+          "at": 1010.2756000000015,
+          "intent": {
+            "kind": "place_altar",
+            "itemId": "candles"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262976566,
+          "at": 1010.6755000000074,
+          "intent": {
+            "kind": "place_altar",
+            "itemId": "flowers"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794262976966,
+          "at": 1011.0756000000015,
+          "intent": {
+            "kind": "place_altar",
+            "itemId": "offering_plate"
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263076465,
+          "at": 1110.6051000000016,
+          "intent": {
+            "kind": "vendor_buy",
+            "shopId": "street:banh-bao",
+            "itemId": "banh_bao",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794263088766,
+          "at": 1122.906,
+          "intent": {
+            "kind": "place_offering",
+            "itemId": "banh_bao"
+          }
+        }
+      ],
+      "stallsAndErrors": [],
+      "lifecycle": {
+        "activeGameMatches": true,
+        "gameDestroyed": false,
+        "closed": false,
+        "reason": null
+      },
+      "diagnostics": {
+        "phase": "joined",
+        "host": false,
+        "mode": "managed",
+        "relayReady": true,
+        "relayOnly": false,
+        "peers": 0,
+        "counters": {
+          "received": 20026,
+          "sent": 15011,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "transportTrace": [
+          {
+            "at": 1794261962809,
+            "reason": "data-admitted",
+            "role": "guest",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          }
+        ],
+        "lastTransportFailure": null,
+        "links": [
+          {
+            "id": "noclip-lvl0-WWHWH",
+            "admitted": true,
+            "ageMs": 819,
+            "state": "connected",
+            "ice": "connected",
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp",
+            "rttMs": 1,
+            "bytesSent": 5818955,
+            "bytesReceived": 61293405
+          }
+        ]
+      },
+      "transportFailure": null
+    }
+  ],
+  "finalProjectionBoundary": {
+    "equalExceptHostHolding": true,
+    "hostHolding": false,
+    "guestHolding": true,
+    "explanation": "Source-backed inference: host UI close clears local holding after final publication; final outcome/resources/ritual/street match. Raw projections are preserved separately."
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "viteClosed": true,
+    "roomLeaseReleaseConfirmed": [
+      true,
+      true
+    ],
+    "externalS03ServiceStopped": false
+  },
+  "boundary": "One actual normal-rAF/authority scripted Input/DOM local two-context co-op win. No fake resources/lives/poses/time/win, retry or in-run source/harness edits. Not WAN/relay, microphone/voice,8 rendered devices, physical phone, human difficulty or perceptual audio/capture acceptance.",
+  "holdSamples": [
+    {
+      "at": 1220.0005,
+      "intent": "hold",
+      "target": "altar",
+      "pose": {
+        "x": 489.8370945367491,
+        "z": 632.6944113367498,
+        "yaw": -1854.1411500757717,
+        "stamina": 1
+      }
+    },
+    {
+      "at": 1221.0006000000014,
+      "intent": "hold",
+      "target": "altar",
+      "pose": {
+        "x": 489.8370945367491,
+        "z": 632.6944113367498,
+        "yaw": -1854.1411500757717,
+        "stamina": 1
+      }
+    },
+    {
+      "at": 1222.1005,
+      "intent": "hold",
+      "target": "altar",
+      "pose": {
+        "x": 489.8370945367491,
+        "z": 632.6944113367498,
+        "yaw": -1854.1411500757717,
+        "stamina": 1
+      }
+    },
+    {
+      "at": 1223.0005,
+      "intent": "hold",
+      "target": "altar",
+      "pose": {
+        "x": 489.8370945367491,
+        "z": 632.6944113367498,
+        "yaw": -1854.1411500757717,
+        "stamina": 1
+      }
+    },
+    {
+      "at": 1224.0003999999985,
+      "intent": "hold",
+      "target": "altar",
+      "pose": {
+        "x": 489.8370945367491,
+        "z": 632.6944113367498,
+        "yaw": -1854.1411500757717,
+        "stamina": 1
+      }
+    },
+    {
+      "at": 1225.067,
+      "intent": "hold",
+      "target": "altar",
+      "pose": {
+        "x": 489.8370945367491,
+        "z": 632.6944113367498,
+        "yaw": -1854.1411500757717,
+        "stamina": 1
+      }
+    }
+  ]
+}

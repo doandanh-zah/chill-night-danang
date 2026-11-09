@@ -1,7 +1,7 @@
 {
   "released": true,
-  "source": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
-  "harness": "84218b419143215ed1dab965137016a9682885e1",
+  "source": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "runnerSource": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
   "browserClosed": true,
   "viteClosed": true,
   "roomLeaseReleaseConfirmed": [
@@ -9,11 +9,7 @@
     true
   ],
   "externalS03ServiceStopped": false,
-  "exitCode": 1,
-  "outcome": "partial; root requested shopping-policy review; runner ended by existing180s guard",
-  "rawStopReason": [
-    "no-canonical-progress-180s",
-    "no-canonical-progress-180s"
-  ],
+  "exitCode": 0,
+  "outcome": "won; one normal scripted local co-op full round",
   "retry": false
 }
