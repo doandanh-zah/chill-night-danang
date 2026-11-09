@@ -1,3 +1,4 @@
+import { MIQUANG_COPY, MIQUANG_SHELL_KEYS } from './miquang/street/shell-copy.js';
 import { NIGHT1_STRINGS } from './web-demo/vietnam/content.js';
 
 const STRINGS = {
@@ -404,6 +405,12 @@ const STRINGS = {
 // Night 1 keys supersede the retired ferry/house story at the runtime boundary.
 for (const l of ['vi', 'en']) Object.assign(STRINGS[l], NIGHT1_STRINGS[l]);
 
+let miquangCopy = null;
+// S02 calls once before applying lobby/game text; no old-story fallback in V2.
+export function enableMiquangCopy(overrides={}) {
+  miquangCopy={vi:{...MIQUANG_COPY.vi,...overrides.vi},en:{...MIQUANG_COPY.en,...overrides.en}};
+}
+
 let lang = 'vi';
 try {
   const stored = localStorage.getItem('cnd.lang');
@@ -423,8 +430,10 @@ export function setLang(l) {
 }
 
 export function t(key, vars) {
-  let s = STRINGS[lang][key] ?? STRINGS.en[key] ?? key;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+  let s = miquangCopy
+    ? (miquangCopy[lang][key] ?? miquangCopy.en[key] ?? (MIQUANG_SHELL_KEYS.has(key) ? (STRINGS[lang][key] ?? STRINGS.en[key] ?? '') : ''))
+    : (STRINGS[lang][key] ?? STRINGS.en[key] ?? key);
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }
 

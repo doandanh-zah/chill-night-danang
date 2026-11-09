@@ -1,0 +1,14 @@
+{
+  "boundary": "CPU actual S01 city/S05 simulation; no WebGL",
+  "seed": 31415,
+  "previous_s02_source": "60ea86e7a35cec73b6a7eb8bb881c41135ea0a88",
+  "s02_escape": {
+    "attempts": 102,
+    "spawned": 102
+  },
+  "official_s01_queries": {
+    "attempts": 102,
+    "spawned": 58
+  },
+  "conclusion": "C3 stale draft never-fire finding not reproduced on committed source; production now uses official verified-sidewalk queries"
+}

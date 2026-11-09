@@ -105,7 +105,7 @@ function env() {
   const ext=gl.getExtension('WEBGL_debug_renderer_info');
   return {gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),quality,seed:48271,canvas:[renderer.domElement.width,renderer.domElement.height],dpr:renderer.getPixelRatio(),heapMB:performance.memory?.usedJSHeapSize/1048576,memory:{...renderer.info.memory},programs:renderer.info.programs?.length,shadowMap:renderer.shadowMap.enabled};
 }
-window.s04={THREE,renderer,scene,camera,level,tex,chunkResult,chunkOversized,get world(){return world;},get post(){return post;},resize,route,place,draw,sync,survey,env,
+window.s04={THREE,renderer,scene,camera,level,tex,chunkResult,chunkOversized,get world(){return world;},get post(){return post;},setPost(value){post=value;},resize,route,place,draw,sync,survey,env,
   measure(points,n=5) {
     const rows=[];
     for(const p of points){

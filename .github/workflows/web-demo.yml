@@ -24,24 +24,53 @@ jobs:
       - run: npm ci
       - name: Compile the combined web demo
         run: npm run build
-      - name: Validate Night 1 gameplay and malformed packets
+      - name: Install Chromium for module boot verification
+        run: npx playwright install --with-deps chromium
+      - name: Discover actual Vite providers with WebGL disabled
+        run: node tools/miquang-provider-discovery.mjs
+      - name: Validate shared team lives atomic actions and the new city loop
         run: |
-          node tools/verify-night1-rules.mjs
-          node tools/s02-quest-logic.mjs
-          node tools/s02-packets.mjs
-          node tools/s02-game-regressions.mjs
-          node tools/s02-main-lifecycle.mjs
+          node --test tools/miquang-gameplay.test.mjs
+          node --test tools/miquang-world-fuel.test.mjs
+          node tools/miquang-gameplay-city-smoke.mjs
           node tools/s02-input-reset.mjs
           node tools/s02-warmup.mjs
-      - name: Validate map using recorded Unity hashes when the source volume is absent
-        run: node tools/verify-s01-map.mjs
+      - name: Validate coherent city map geometry and reachable gameplay anchors
+        run: |
+          node tools/verify-s01-map.mjs
+          node tools/miquang-fuel-verify.mjs
+      - name: Verify real street-facing thin facades against the known before-fix source
+        run: |
+          git fetch --no-tags --depth=1 origin 80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6
+          node tools/miquang-facade-regression.mjs
       - name: Validate room admission, ICE and voice lifecycle without external services
         run: npm run verify:s03
       - name: Validate render bounds and budgets without a GPU
-        run: node tools/s04-render/verify.mjs
-      - name: Validate Vietnamese content, runtime events and walking corridor
         run: |
-          node src/web-demo/vietnam/S05-verify.mjs
-          node src/web-demo/vietnam/S05-i18n.mjs
-          node src/web-demo/vietnam/S05-runtime.mjs
-          node src/web-demo/vietnam/S05-verify-map.mjs
+          node tools/s04-render/verify.mjs
+          node --test tools/s04-render/miquang-game-plan.test.mjs tools/s04-render/miquang-game-metrics.test.mjs
+      - name: Validate Vietnamese street events vendor speed and safe convoy routes
+        run: |
+          node --test src/miquang/street/S05-test.mjs src/miquang/street/S05-view-test.mjs src/miquang/street/S05-copy-test.mjs src/miquang/street/S05-interpolation-test.mjs
+          node src/miquang/street/S05-city-test.mjs "$GITHUB_WORKSPACE"
+          node src/miquang/street/S05-vendor-audio-test.mjs
+      - name: Validate recorded audio routing and lifecycle with WebGL disabled
+        run: node src/miquang/audio/verification/S05-offline-test.mjs raw/verification/ci-audio
+      - name: Validate Mi Quang atomic economy and parallel kitchen altar
+        run: |
+          node tools/miquang-economy-test.mjs
+          node --test tools/miquang-ritual-logic.test.mjs tools/miquang-ritual-view.test.mjs
+          node tools/miquang-ritual-s07-smoke.mjs "$GITHUB_WORKSPACE/src/miquang/economy/index.js"
+      - name: Validate analog clock torch ownership and injected catalog without GPU
+        run: |
+          node --test tools/s04-render/miquang-analog.test.mjs tools/s04-render/miquang-render.test.mjs
+          node --test tools/s04-render/miquang-warmup.test.mjs
+          node --test src/miquang/claude/catalog/catalog.test.mjs
+          node tools/miquang-c1-integration.mjs
+          node --test tools/miquang-catalog-injection.test.mjs
+      - name: Validate finished economy prop placement and shared resource cleanup
+        run: node tools/miquang-economy-view-verify.mjs "$GITHUB_WORKSPACE"
+      - name: Validate portable actor geometry skin motion and cleanup
+        run: |
+          node tools/miquang-actors/verify.mjs
+          node --test tools/miquang-actors/source-audit.test.mjs

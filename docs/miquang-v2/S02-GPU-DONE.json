@@ -1,0 +1,13 @@
+{
+  "released": true,
+  "at": "2026-11-09T18:17:16.220847+00:00",
+  "source": "a3242aa2dd017ae9deaf615af1cfaacc4a91247b",
+  "status": "stopped",
+  "browserClosed": true,
+  "localServersClosed": true,
+  "fullPlaythrough": false,
+  "result": "Controller-limited failure: extra alternative-fuel target after wood pickup, plus repeated zero-point routes. Shared3lives retained; cash5000/transfer1000/wood confirmed; no water purchase/trade/cooking/altar/vendor/win. No rerun.",
+  "evidence": "s02-evidence/full-round-a3242aa/summary.json",
+  "next": "GPU released to root; S02 only evidence diagnosis/docs",
+  "runnerProcessStopped": true
+}

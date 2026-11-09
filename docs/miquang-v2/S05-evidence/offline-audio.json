@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "fixture": "Chromium OfflineAudioContext; GPU disabled; no WebGL, physical mic, human listening or live multiplayer",
+  "legacyBefore": {
+    "peak": 0.732281506061554,
+    "rms": 0.08129028387930852,
+    "seconds": 16
+  },
+  "mix": {
+    "peak": 0.10394052416086197,
+    "rms": 0.007754980680214278,
+    "seconds": 36
+  },
+  "spatial": {
+    "leftRMS": 0.010717473422187372,
+    "rightRMS": 0.009072344326951174
+  },
+  "masterMuteRMS": 0,
+  "duckRatio": 0.3799999600476277,
+  "expectedDuck": 0.38,
+  "voiceDuckSampleDifference": 0,
+  "peakSources": 6,
+  "teardownRMS": 0,
+  "boundedEvents": 256,
+  "humanListening": "PENDING",
+  "vendor": "CC0 candidate in audition only; default runtime disabled pending intelligibility approval"
+}

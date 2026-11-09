@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-09T16:26:34.304Z",
+  "mode": "readiness-only-no-room",
+  "servicePlanPreviouslyReadBack": "free",
+  "instancesPreviouslyReadBack": 1,
+  "deployedCommit": "03e33400fa37ecd1b9152bc87852680168f50d61",
+  "statuses": [
+    {
+      "phase": "warming-service",
+      "code": "cold-start",
+      "attempt": 1,
+      "elapsedMs": 0,
+      "timeoutMs": 90000
+    },
+    {
+      "phase": "service-ready",
+      "elapsedMs": 220
+    }
+  ],
+  "ready": true,
+  "relayReady": true,
+  "exactCors": true,
+  "unauthenticatedIceStatus": 401,
+  "managementEnvRead": false
+}
