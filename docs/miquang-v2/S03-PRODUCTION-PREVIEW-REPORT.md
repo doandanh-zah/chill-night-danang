@@ -1,5 +1,7 @@
 # S03: one production preview attempt, incomplete
 
+Historical first attempt. A separately authorized attempt with the committed recorder correction subsequently passes the narrow two-Game relay smoke; see [second-attempt report](S03-PRODUCTION-PREVIEW-SECOND-REPORT.md). The original first-attempt result remains unchanged.
+
 **GPU released. Browser/contexts/PCs/tracks and the owned room are closed. No automatic rerun.** [Release marker](S03-PRODUCTION-PREVIEW-DONE.json).
 
 The requested two-Game public acceptance is **not established**. Exactly one live attempt used committed harness `a934bcad17ea69ea187140a463f571f1ca17800f` against the existing public preview at source `8dfeb0476515f70495fa73d6bd892683ee763293`. Read-only Render get_deploy immediately before launch confirmed `dep-dbp1b9ff3r2c73ctrc30` live at that exact source. No bundle/source/provider/env/deploy/restart change was performed by S03. No development Game handle, pose/clock/AI fixture or packet rewrite was used.

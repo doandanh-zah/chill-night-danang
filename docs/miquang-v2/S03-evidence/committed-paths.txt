@@ -4,6 +4,8 @@ docs/miquang-v2/S03-LIVE-REPORT.md
 docs/miquang-v2/S03-PRODUCTION-PREVIEW-DONE.json
 docs/miquang-v2/S03-PRODUCTION-PREVIEW-PLAN.md
 docs/miquang-v2/S03-PRODUCTION-PREVIEW-REPORT.md
+docs/miquang-v2/S03-PRODUCTION-PREVIEW-SECOND-DONE.json
+docs/miquang-v2/S03-PRODUCTION-PREVIEW-SECOND-REPORT.md
 docs/miquang-v2/S03-PRODUCTION-RECORDER-DIAGNOSIS.md
 docs/miquang-v2/S03-REPORT.md
 docs/miquang-v2/S03-REVIEW-AF5C1A8.md
@@ -19,6 +21,8 @@ docs/miquang-v2/S03-evidence/owner-api-probe.json
 docs/miquang-v2/S03-evidence/production-preview-analysis.json
 docs/miquang-v2/S03-evidence/production-preview-deploy.json
 docs/miquang-v2/S03-evidence/production-preview-one-attempt.json
+docs/miquang-v2/S03-evidence/production-preview-second-deploy.json
+docs/miquang-v2/S03-evidence/production-preview-second-pass.json
 docs/miquang-v2/S03-evidence/production-recorder-tests.txt
 docs/miquang-v2/S03-evidence/protocol-tests.txt
 docs/miquang-v2/S03-evidence/s02-wire-retest-596dcc9.json
