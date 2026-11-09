@@ -21,3 +21,5 @@ let fakeCalls=0;const noVoice=createStreetView({scene,assets,audio:{playVendorCa
 assert.equal(STREET_VERSION,'cnd-mi-quang-1/street1');console.log('PASS street view CPU: silent baseline, dedupe, time ordering, moving source, range stop, missing art, unapproved voice, teardown');
 
 const distantCaps=[];const distant=createStreetView({scene,assets,localActorId:()=> 'me',onCaption:c=>distantCaps.push(c)});distant.update(snap(),0,{x:150,z:0});distant.update(snap(.1,1,[{...cue('far',.1),kind:'convoy_approach',position:{x:0,z:0},actorIds:['me']}]),.1,{x:150,z:0});assert(distantCaps.at(-1)?.text.includes('vỉa hè'),'warning reaches affected actor far from route spawn');distant.dispose();
+
+const malformed=createStreetView({scene,assets});malformed.update(snap(),0,{x:0,z:0});const bad={...cue('bad',.1)};delete bad.kind;assert.equal(malformed.update(snap(.1,1,[bad]),.1,{x:0,z:0}),false,'missing cue kind fails closed');assert.equal(malformed.update(snap(-1,1),0,{x:0,z:0}),false,'negative host time fails closed');malformed.dispose();
