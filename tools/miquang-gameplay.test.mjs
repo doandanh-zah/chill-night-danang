@@ -76,3 +76,13 @@ test('actual recovery projection accepts cash above item cap and pooled team cas
  snapshot=g.snapshot();const cash=Object.values(snapshot.economy.drops).find(d=>d.itemId===null);assert.equal(cash.qty,80000000);assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,true);
  cash.qty=80000001;assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,false);
 });
+
+test('approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron',()=>{
+ const g=create(),fuelSites=[{id:'fuel:wood:west',itemId:'firewood',qty:2,x:1,z:0,approach:{x:0,z:0}}];
+ const seeded=economy.seedWorldFuelDrops(g.run.economy,fuelSites,{roundId:g.run.roundId,now:g.now,approvedFuelSiteIds:fuelSites.map(s=>s.id)});assert.equal(seeded.accepted,true,seeded.reason);g.run.economy=seeded.state;
+ const validators=createSectionValidators({anchors,playerIds:['p0'],streetVersion:street.STREET_VERSION,fuelSites,networkValidators:network}),check=s=>network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(s),{sectionValidators:validators});
+ let snapshot=g.snapshot();assert.equal(check(snapshot).accepted,true);const drop=Object.values(g.run.economy.drops)[0];
+ const taken=economy.reduceEconomy(g.run.economy,'p0',{kind:'take_item',roundId:g.run.roundId,actionId:'fuel-take',expectedRevision:g.run.economy.revision,dropId:drop.id,qty:1},{roundId:g.run.roundId,now:300,playerPos:{x:1,z:0},alivePlayers:['p0'],nearDropIds:[drop.id]});assert.equal(taken.accepted,true,taken.reason);g.run.economy=taken.state;g.now=300;g.recoverPlayer('p0','incapacitated');snapshot=g.snapshot();assert.equal(check(snapshot).accepted,true);assert.ok(Object.values(snapshot.economy.drops).some(d=>d.itemId==='firewood'&&d.siteId==='cash0'));
+ snapshot.economy.fuelSites[fuelSites[0].id].x=100;assert.equal(check(snapshot).accepted,false,'Wire-valid coordinates still must match S01 approved sites');
+ snapshot=g.snapshot();Object.values(snapshot.economy.drops)[0].siteId='unapproved-fuel';assert.equal(check(snapshot).accepted,false);
+});

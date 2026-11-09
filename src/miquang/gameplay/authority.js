@@ -31,9 +31,10 @@ export class GameAuthority {
   const shops=(this.anchors.shops||[]).filter(a=>a.id!==vendorId);
   if(vendor&&vendorId)shops.push({...vendor,id:vendorId});
   const sites=near(this.anchors.cashSites||[],2.5);
+  const fuelIds=this.modules.worldFuel?.getNearbyWorldFuelTargets(economy,p,{canReach:(a,b)=>this.worldAuthority.lineOfSight?.(a,b)===true&&this.worldAuthority.canMove?.(a,b,{radius:.3})===true}).map(t=>t.dropId)||[];
   const dropIds=Object.values(economy?.drops||{}).filter(d=>sites.includes(d.siteId)).map(d=>d.id);
   return{...extra,now:this.now,phase:this.run.phase,roundId:this.run.roundId,getItemCount:(owner,item)=>economy?.inventories?.[owner]?.[item]??0,playerPos:{x:p.x,z:p.z},alivePlayers:Object.values(this.run.players).filter(p=>p.connected&&p.recoverUntil<=this.now).map(p=>p.id),
-   nearShopIds:near(shops.filter(visible),2.8),nearTouristIds:near((street?.tourists||[]).filter(a=>a.state==='waiting'&&visible(a)),3),nearDropIds:[...sites,...dropIds],dropSiteId:sites[0],stoppedVendorIds:vendor?.state==='stopped'&&vendor.stoppedUntil>this.now/1000&&vendor.speed<=.02&&visible(vendor)?[vendorId]:[],anchors:this.anchors,economy};
+   nearShopIds:near(shops.filter(visible),2.8),nearTouristIds:near((street?.tourists||[]).filter(a=>a.state==='waiting'&&visible(a)),3),nearDropIds:[...sites,...dropIds,...fuelIds],dropSiteId:sites[0],stoppedVendorIds:vendor?.state==='stopped'&&vendor.stoppedUntil>this.now/1000&&vendor.speed<=.02&&visible(vendor)?[vendorId]:[],anchors:this.anchors,economy};
  }
  streetContext(now=this.now/1000){return{isHost:true,roundId:this.run.roundId,now,phase:this.run.phase,teamLives:this.run.teamLives,
   actors:Object.values(this.run.players).filter(p=>p.connected).map(p=>({id:p.id,x:p.x,z:p.z,alive:true,incapacitated:p.recoverUntil>this.now,invulnerableUntil:p.protectedUntil/1000})),world:this.worldAuthority};}
