@@ -19,5 +19,12 @@
     "bitrate": "64k",
     "filter": "loudnorm=I=-22:TP=-6:LRA=8,afade=t=in:st=0:d=0.03,afade=t=out:st=11.85:d=0.15"
   },
-  "status": "Longer onset/context audition only. Not approved for words or production use; not imported by runtime."
+  "status": "Rejected by actual user: unclear or incorrect. Historical context only; not a current audition or runtime candidate.",
+  "userDecision": {
+    "date": "2026-11-10",
+    "status": "rejected",
+    "reviewer": "user",
+    "reason": "Không rõ hoặc không đúng — tìm bản khác",
+    "scope": "Freesound642289 source family, including candidate/context cuts; do not offer recuts as a replacement"
+  }
 }
