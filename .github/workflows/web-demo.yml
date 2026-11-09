@@ -31,7 +31,9 @@ jobs:
           node tools/s02-input-reset.mjs
           node tools/s02-warmup.mjs
       - name: Validate coherent city map geometry and reachable gameplay anchors
-        run: node tools/verify-s01-map.mjs
+        run: |
+          node tools/verify-s01-map.mjs
+          node tools/miquang-fuel-verify.mjs
       - name: Validate room admission, ICE and voice lifecycle without external services
         run: npm run verify:s03
       - name: Validate render bounds and budgets without a GPU
