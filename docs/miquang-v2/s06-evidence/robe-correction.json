@@ -1,9 +1,9 @@
 {
-  "scope": "CPU-only restrained glide, front-half robe probe, cuff retarget and source feature/capture preservation; fresh visual retest pending",
-  "limits": "Front-half XY envelope probe is not a cloth collision simulation. Missing front-envelope samples explicitly reported; each phase requires >=99% coverage. No GPU was used.",
+  "scope": "CPU correction with known Low residual island included through0.90m; High unchanged, Low only four joint owners changed; single Low visual retest pending",
+  "limits": "Pose-local front-half projection, not full cloth physics. Missing projections reported; >=99% coverage required.",
   "assetHashes": {
     "pursuer-high": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
-    "pursuer-low": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984"
+    "pursuer-low": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817"
   },
   "lods": {
     "high": {
@@ -738,6 +738,22 @@
           ],
           "bones": {
             "LeftForeArm": 6
+          }
+        },
+        {
+          "vertices": 4,
+          "min": [
+            0.21160970628261566,
+            0.8304122686386108,
+            -0.05941712111234665
+          ],
+          "max": [
+            0.21993306279182434,
+            0.8906239867210388,
+            -0.011350439861416817
+          ],
+          "bones": {
+            "LeftForeArm": 4
           }
         },
         {

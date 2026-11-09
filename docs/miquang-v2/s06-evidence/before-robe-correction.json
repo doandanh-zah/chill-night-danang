@@ -738,6 +738,22 @@
           }
         },
         {
+          "vertices": 4,
+          "min": [
+            0.21160970628261566,
+            0.8304122686386108,
+            -0.05941712111234665
+          ],
+          "max": [
+            0.21993306279182434,
+            0.8906239867210388,
+            -0.011350439861416817
+          ],
+          "bones": {
+            "LeftSkirt": 4
+          }
+        },
+        {
           "vertices": 3,
           "min": [
             0.2124958634376526,
@@ -837,5 +853,5 @@
       "assetSha256": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa"
     }
   },
-  "method": "Pose-local +Z front-half cloth envelope (not 3D collision),9 phases per locomotion clip; projection misses explicitly counted"
+  "method": "Pose-local +Z front-half cloth envelope (not 3D collision),9 phases per locomotion clip; projection misses explicitly counted; cuff audit now includes the CPU-located residual Low island through0.90m (validation region expanded, not relaxed)."
 }
