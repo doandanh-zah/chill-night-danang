@@ -53,9 +53,15 @@ for (const [id, item] of Object.entries(manifest.items)) {
 const script = readFileSync(join(C2, 'tools/miquang-claude-props-build.py')), scriptSha = sha(script);
 for (const [id, item] of Object.entries(manifest.items)) if (item.scriptSha256 !== scriptSha) problems.push(`${id} scriptSha256 ${item.scriptSha256.slice(0, 12)} != current build script ${scriptSha.slice(0, 12)}`);
 const totals = { bytes: Object.values(packs).reduce((a, p) => a + p.bytes, 0), lod0Sum: Object.values(measured).reduce((a, m) => a + m.lod0.triangles, 0), maxLod0: Math.max(...Object.values(measured).map(m => m.lod0.triangles)), maxLod1: Math.max(...Object.values(measured).map(m => m.lod1.triangles)), maxDraws: Math.max(...Object.values(measured).flatMap(m => [m.lod0.drawCalls, m.lod1.drawCalls])) };
-const claimed = { bytes: 3417896, lod0Sum: 57710, maxLod0: 5960, maxLod1: 2202 };
+// Totals are read from C2's own report, so this check follows whatever head is under test.
+const c2Report = readFileSync(join(C2, 'docs/miquang-v2/C2-REPORT.md'), 'utf8'), reported = label => Number(c2Report.match(new RegExp(`\\| ${label} \\| ([\\d,]+)`))?.[1].replaceAll(',', ''));
+const claimed = { bytes: reported('Total GLB bytes'), lod0Sum: reported('Geometry total'), maxLod0: reported('Highest lod0'), maxLod1: reported('Highest lod1') };
 for (const [k, v] of Object.entries(claimed)) if (totals[k] !== v) problems.push(`report ${k} ${v} != measured ${totals[k]}`);
 add('C2-01', 'Manifest bytes, sha256, triangles, draw calls, script hash and report totals recomputed from GLB bytes', problems.length ? 'FAIL' : 'PASS', problems.join('; ') || null, { totals, packs: Object.fromEntries(Object.entries(packs).map(([k, v]) => [k, { bytes: v.bytes, sha256: v.sha }])), scriptSha });
+// Vertex colours: read straight from the GLB primitives. Absent COLOR_0 means no authored shade can reach the renderer.
+const colorPrims = Object.fromEntries(Object.entries(packs).map(([k, p]) => { const prims = p.json.meshes.flatMap(m => m.primitives); return [k, { primitives: prims.length, withColor0: prims.filter(x => Object.keys(x.attributes).some(a => a.startsWith('COLOR_'))).length }]; }));
+const shadeArgs = (script.toString('utf8').match(/\bshade=(?!None)/g) ?? []).length, color0Total = Object.values(colorPrims).reduce((a, c) => a + c.withColor0, 0);
+add('C2-08', 'Vertex colours reach the shipped GLBs (C2 self-report: no pack has COLOR_0)', color0Total ? 'PASS' : 'NOTE', color0Total ? null : `0 of ${Object.values(colorPrims).reduce((a, c) => a + c.primitives, 0)} primitives have COLOR_0, so the ${shadeArgs} shade= arguments in the build script have no runtime effect`, { colorPrims, shadeArgs });
 const texts = Object.values(packs).flatMap(p => [p.json.asset?.generator, p.json.asset?.copyright]).filter(Boolean);
 const brand = /lavie|la vie|aquafina|dasani|vĩnh hảo|vinh hao|chin-?su|nam ngư|nam ngu|knorr|maggi|ajinomoto|vissan|zippo|\bbic\b|coca|pepsi|nestl|ngân hàng|state bank|hồ chí minh|ho chi minh/i;
 const build = script.toString('utf8'), hit = build.match(brand);
@@ -89,6 +95,11 @@ const report = await page.evaluate(async () => {
   const { ITEM_IDS } = await import('/s08/src/miquang/contract.js');
   const assets = await P.loadPropAssets({ baseUrl: '/c2/public/assets/miquang/claude/' });
   const result = {};
+
+  // Runtime confirmation of the COLOR_0 reading: nothing the loader built carries a colour attribute.
+  { let meshes = 0, withColor = 0, vertexColorMaterials = 0;
+    for (const itemId of ITEM_IDS) for (const quality of ['low', 'high']) { const v = P.createItemVisual({ itemId, assets, quality }); v.root.traverse(o => { if (!o.isMesh) return; meshes++; if (o.geometry.attributes.color) withColor++; for (const m of [o.material].flat()) if (m.vertexColors) vertexColorMaterials++; }); v.dispose(); }
+    result.vertexColors = { meshes, withColor, vertexColorMaterials }; }
 
   // Every contract id, every quality, straight through the factory.
   const direct = {}, bad = [];
@@ -199,6 +210,10 @@ add('C2-05', 'Fuel swap replaces the visual, round reset empties the view, libra
 add('C2-06', 'Negative control: a factory that throws for pot is reported as an asset gap, so C2-04 can fail', N.assetGaps.join() === 'pot' && N.gaps.join() === 'pot' ? 'PASS' : 'FAIL', null, N, 'scripted-browser');
 const G = R.geometry, over = Object.entries(G.altar).filter(([, a]) => a.overX > .005 || a.overZ > .005).map(([id, a]) => `${id} overhangs table by x ${a.overX}, z ${a.overZ}`);
 add('C2-07', 'Placed altar pieces stay on the table top', over.length ? 'FAIL' : 'PASS', over.join('; ') || null, { tableTop: G.tableTop, altar: G.altar }, 'scripted-browser');
+const potOnStove = Math.abs(G.potBox[1] - G.stoveBox[4]) < .012, fuelClear = Object.values(G.fuelBand).every(f => f.box[4] <= G.potBox[1]), fuelInside = Object.values(G.fuelBand).every(f => f.band.rMax <= (G.stoveBox[3] - G.stoveBox[0]) / 2);
+add('C2-09', 'Placed stove stack: pot rests on the stove top, each fuel stays below the pot and inside the stove radius', potOnStove && fuelClear && fuelInside ? 'PASS' : 'FAIL', potOnStove && fuelClear && fuelInside ? null : JSON.stringify({ potOnStove, fuelClear, fuelInside }), { pot: G.potBox, stove: G.stoveBox, fuel: G.fuelBand }, 'scripted-browser');
+const VC = R.vertexColors;
+add('C2-10', 'Runtime confirmation: no mesh built by the adapter has a colour attribute or a vertex-colour material', VC.withColor ? 'FAIL' : 'NOTE', `${VC.withColor} of ${VC.meshes} meshes have a colour attribute, ${VC.vertexColorMaterials} materials use vertex colours`, VC, 'scripted-browser');
 const counts = rows.reduce((a, r) => (a[r.status] = (a[r.status] || 0) + 1, a), {});
 if (stills) { mkdirSync(stills, { recursive: true }); for (const [k, u] of Object.entries(report.shots)) writeFileSync(join(stills, `c2-${k}.jpg`), Buffer.from(u.split(',')[1], 'base64')); }
 const payload = { c2Head: head(C2), s08Head: head(S08), renderer: 'SwiftShader via headless Chromium, stills only', counts, pageErrors, results: rows, geometry: G, sizes: R.direct.sizes };

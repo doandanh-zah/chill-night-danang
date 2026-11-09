@@ -386,7 +386,7 @@ suite.case('E18b', 'A round actually offers gatherable fuel without host action'
   for (let i = 0; i < 40; i++) { h.tick(30000); h.state = m.advanceEconomy(h.state, h.ctx()).state; }
   const fuel = Object.values(h.state.drops).filter(d => ['firewood', 'charcoal'].includes(d.itemId));
   if (fuel.length) return { detail: `${fuel.length} fuel drops appeared` };
-  return { status: 'NOTE', detail: 'S07 keeps world fuel off until the host calls seedWorldFuelDrops. It needs S01 fuel anchors, the S03 fuelSites snapshot section and a S02 call. Until then fuel is shop-only in a round.' };
+  return { status: 'NOTE', detail: 'S07 keeps world fuel off until the host calls seedWorldFuelDrops. Fuel is shop-only in a round unless S02 makes that call.' };
 });
 
 suite.case('E19', 'Pricing has real negotiation risk (asking high is not a free oracle)', { ...opts, severity: 'low' }, async () => {

@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-11-09T15:44:35.520Z",
+ "generatedAt": "2026-11-09T16:02:40.844Z",
  "node": "v22.23.2",
- "qaHarnessBase": "d5c4cec7683c773c8799ed4d9211aef4b642a651",
+ "qaHarnessBase": "66d5237077aafcfb175862bc64e74aa1cafd635b",
  "phase1Rerun": {
   "counts": {
    "PASS": 76,
@@ -14,10 +14,10 @@
    "city": {
     "stream": "s01",
     "root": "/private/tmp/chillnight-miquang-v2-20261109/s01",
-    "head": "51d086facabd2e9cfc88f45843c1b687320ed31d",
-    "wipFiles": 1,
+    "head": "4a9aae86186d3071c0d60bbb8ac27f2c668ef3a7",
+    "wipFiles": 0,
     "files": {
-     "src/miquang/city/anchors.js": "01bb3c94bf3803efbc389d15d8979ccd16d76104ce21f6c66117297db96ef3d3",
+     "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374",
      "src/miquang/city/queries.js": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0",
      "src/level.js": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f",
      "src/street-space.js": "89b8c15c43baeb539d218e87764a4f44cfbc02c940004d7409a43cc5cc3b1ac0"
@@ -27,12 +27,12 @@
    "game": {
     "stream": "s02",
     "root": "/private/tmp/chillnight-miquang-v2-20261109/s02",
-    "head": "c5f0b116f8198d3f94e42e19bbdbc7596ba3c7f5",
+    "head": "c80afe39fb58b1ab30b7d3c95090593edef9a702",
     "wipFiles": 0,
     "files": {
      "src/miquang/gameplay/authority.js": "84a004026cd84c9b35c5fe956830f8c8de3233d0825d38f6194e4b0e0843d760",
      "src/miquang/gameplay/adapters.js": "022984890ba550a55227a7c55ea7f8f3fd0ad9d90a39dedb51966e172a9eab0a",
-     "src/miquang/gameplay/validation.js": "e38671e95f378b1d7b53ed1d018073abeb6136830e381fabf8fa364f20773701",
+     "src/miquang/gameplay/validation.js": "a57ec46b0efd9dd6bb5652e8b7dbef658117834c1d8ae90248cbed1b9e33b60b",
      "src/config.js": "e5a1d21e8cd140079e421071806889d05522bca5fa1794091f1f2863c3fcb8ce"
     },
     "mode": "moving-WIP-worktree"
@@ -40,12 +40,12 @@
    "network": {
     "stream": "s03",
     "root": "/private/tmp/chillnight-miquang-v2-20261109/s03",
-    "head": "a998a6844a4988be1339e98cd4629725530b35e1",
+    "head": "1be9bbca9d94b584c36edf381a82fc963c426bfe",
     "wipFiles": 0,
     "files": {
-     "src/miquang/network/index.js": "b97a62d21792e90b8edee93336e1abdb19f7ec010019b48fafc69994a3e34106",
-     "src/miquang/network/authority.js": "78c2f65cde8fca8dfcf9b73483b7863cb5e9fbc8b5763988fd5b703dfec58513",
-     "src/miquang/network/validation.js": "b38fe5cc5f5272e1a3e83df110268bcf06c754ccf83cee68a0a145aebb2f838e",
+     "src/miquang/network/index.js": "566be6eb5bcbafd994a1188955e0852e4e89e4423e11cc958ab28b45b05c9198",
+     "src/miquang/network/authority.js": "a8f28df80bc478dcfbec362b024deae2441e93573caa31c014f16cb96aec4457",
+     "src/miquang/network/validation.js": "74c6129593cf08509823dce264ec84facfb448db03bee2df4337e48109fa2f20",
      "src/miquang/network/snapshots.js": "3e05fe6551fd727c8cd591ffa52db4884d09c5a156038c76e922a4e9ef62c700",
      "src/miquang/network/payloads.js": "fc8cb7b6e062a4db4cf1e9a9091f1c9b0a7f0b30d50fc6bca3a3ac9ae126e42d"
     },
@@ -54,7 +54,7 @@
    "street": {
     "stream": "s05",
     "root": "/private/tmp/chillnight-miquang-v2-20261109/s05",
-    "head": "a5b47af0e0a0b881c2115286a3249b0811779101",
+    "head": "566e594c0d842bb0bad1c1c29cd76eafa5434c4e",
     "wipFiles": 0,
     "files": {
      "src/miquang/street/index.js": "50411417aa4d00a70bcac4e70626e14f7433a3a358e7d183145711f0c9051249",
@@ -67,7 +67,7 @@
    "economy": {
     "stream": "s07",
     "root": "/private/tmp/chillnight-miquang-v2-20261109/s07",
-    "head": "195314c96a898e580403c228fc495db8b26e7f27",
+    "head": "30b599463dabcbcd0d492aac6122772c3b39be02",
     "wipFiles": 0,
     "files": {
      "src/miquang/economy/index.js": "42b6a8c64c4e72af8aa634236db5cc383d4fe876858ba0c5628153f443393b42",
@@ -101,7 +101,7 @@
      "economy"
     ],
     "status": "PASS",
-    "ms": 93
+    "ms": 98
    },
    {
     "suite": "economy",
@@ -185,7 +185,7 @@
      "accepted": 4120,
      "refused": 5734
     },
-    "ms": 4478
+    "ms": 4590
    },
    {
     "suite": "economy",
@@ -229,7 +229,7 @@
      "maxDrops": 2,
      "maxBytes": 3840
     },
-    "ms": 225
+    "ms": 227
    },
    {
     "suite": "economy",
@@ -352,7 +352,7 @@
      "economy"
     ],
     "status": "NOTE",
-    "detail": "S07 keeps world fuel off until the host calls seedWorldFuelDrops. It needs S01 fuel anchors, the S03 fuelSites snapshot section and a S02 call. Until then fuel is shop-only in a round.",
+    "detail": "S07 keeps world fuel off until the host calls seedWorldFuelDrops. Fuel is shop-only in a round unless S02 makes that call.",
     "ms": 2
    },
    {
@@ -381,7 +381,7 @@
      "economy"
     ],
     "status": "PASS",
-    "ms": 77
+    "ms": 76
    },
    {
     "suite": "ritual",
@@ -633,7 +633,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1473
+    "ms": 1466
    },
    {
     "suite": "street",
@@ -647,15 +647,15 @@
      "city"
     ],
     "status": "PASS",
-    "detail": "{\"maxSpeed\":12,\"avgSpeed\":9.37,\"playerSprint\":5.8,\"crossingFraction\":0.223,\"routePoints\":144}",
+    "detail": "{\"maxSpeed\":12,\"avgSpeed\":9.63,\"playerSprint\":5.8,\"crossingFraction\":0.223,\"routePoints\":21}",
     "metrics": {
      "maxSpeed": 12,
-     "avgSpeed": 9.37,
+     "avgSpeed": 9.63,
      "playerSprint": 5.8,
      "crossingFraction": 0.223,
-     "routePoints": 144
+     "routePoints": 21
     },
-    "ms": 1350
+    "ms": 1257
    },
    {
     "suite": "street",
@@ -669,11 +669,11 @@
      "city"
     ],
     "status": "PASS",
-    "detail": "stopped at t=157.8s for player at route midpoint",
+    "detail": "stopped at t=37s for player at route midpoint",
     "metrics": {
-     "arrival": 157.8
+     "arrival": 37
     },
-    "ms": 1276
+    "ms": 1101
    },
    {
     "suite": "street",
@@ -687,72 +687,72 @@
      "city"
     ],
     "status": "NOTE",
-    "detail": "Straight-line distance shop→nearest vendor-route vertex. Route is one open road path of 144 vertices, 5506 m, on the west bank. Shops within 150 m: 7/10; worst fuel-west 288 m (50s sprint, no stamina). East-bank teams must cross the river to meet the rider. Straight-line lower bound; needs a walked route for real timing.",
+    "detail": "Straight-line distance shop→nearest vendor-route vertex. Route is one open road path of 21 vertices, 790 m, spanning x 478 to 1250. Shops within 150 m: 1/10; worst fuel-east 409 m (71s sprint, no stamina). Straight-line lower bound; needs a walked route for real timing.",
     "metrics": {
      "rows": [
       {
        "id": "water-bach-dang",
-       "m": 20,
-       "walkS": 7,
-       "sprintS": 3
+       "m": 125,
+       "walkS": 42,
+       "sprintS": 22
       },
       {
        "id": "ingredients-tran-phu",
-       "m": 74,
-       "walkS": 25,
-       "sprintS": 13
+       "m": 252,
+       "walkS": 84,
+       "sprintS": 43
       },
       {
        "id": "cookware-west",
-       "m": 208,
-       "walkS": 69,
-       "sprintS": 36
+       "m": 218,
+       "walkS": 73,
+       "sprintS": 38
       },
       {
        "id": "fuel-west",
-       "m": 288,
-       "walkS": 96,
-       "sprintS": 50
+       "m": 323,
+       "walkS": 108,
+       "sprintS": 56
       },
       {
        "id": "altar-supplies-west",
-       "m": 260,
-       "walkS": 87,
-       "sprintS": 45
+       "m": 252,
+       "walkS": 84,
+       "sprintS": 44
       },
       {
        "id": "water-east",
-       "m": 145,
-       "walkS": 48,
-       "sprintS": 25
+       "m": 157,
+       "walkS": 52,
+       "sprintS": 27
       },
       {
        "id": "ingredients-east",
-       "m": 62,
-       "walkS": 21,
-       "sprintS": 11
+       "m": 226,
+       "walkS": 75,
+       "sprintS": 39
       },
       {
        "id": "cookware-east",
-       "m": 13,
-       "walkS": 4,
-       "sprintS": 2
+       "m": 156,
+       "walkS": 52,
+       "sprintS": 27
       },
       {
        "id": "fuel-east",
-       "m": 72,
-       "walkS": 24,
-       "sprintS": 12
+       "m": 409,
+       "walkS": 136,
+       "sprintS": 71
       },
       {
        "id": "altar-supplies-east",
-       "m": 92,
-       "walkS": 31,
-       "sprintS": 16
+       "m": 349,
+       "walkS": 116,
+       "sprintS": 60
       }
      ]
     },
-    "ms": 1223
+    "ms": 1079
    },
    {
     "suite": "street",
@@ -766,7 +766,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1187
+    "ms": 1047
    },
    {
     "suite": "street",
@@ -785,7 +785,7 @@
      "lead": 6,
      "need": 0.6034482758620661
     },
-    "ms": 1230
+    "ms": 1352
    },
    {
     "suite": "street",
@@ -799,7 +799,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1223
+    "ms": 1582
    },
    {
     "suite": "street",
@@ -830,7 +830,7 @@
       }
      ]
     },
-    "ms": 1275
+    "ms": 1453
    },
    {
     "suite": "street",
@@ -853,7 +853,7 @@
       768.8
      ]
     },
-    "ms": 1399
+    "ms": 1455
    },
    {
     "suite": "street",
@@ -867,12 +867,12 @@
      "city"
     ],
     "status": "PASS",
-    "detail": "max 2849 of 12000",
+    "detail": "max 2848 of 12000",
     "metrics": {
-     "maxBytes": 2849,
+     "maxBytes": 2848,
      "limit": 12000
     },
-    "ms": 1239
+    "ms": 1269
    },
    {
     "suite": "street",
@@ -886,7 +886,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1218
+    "ms": 1323
    },
    {
     "suite": "authority",
@@ -901,7 +901,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 2
+    "ms": 6
    },
    {
     "suite": "authority",
@@ -916,7 +916,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 1
+    "ms": 2
    },
    {
     "suite": "authority",
@@ -931,7 +931,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 1
+    "ms": 2
    },
    {
     "suite": "authority",
@@ -946,7 +946,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 7
+    "ms": 20
    },
    {
     "suite": "authority",
@@ -991,7 +991,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 27
+    "ms": 32
    },
    {
     "suite": "authority",
@@ -1006,7 +1006,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 42
+    "ms": 46
    },
    {
     "suite": "authority",
@@ -1022,7 +1022,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1208
+    "ms": 1262
    },
    {
     "suite": "authority",
@@ -1039,7 +1039,7 @@
     ],
     "status": "PASS",
     "detail": "vendor driving at 12.0 m/s after 10 s",
-    "ms": 6
+    "ms": 8
    },
    {
     "suite": "authority",
@@ -1056,7 +1056,7 @@
     ],
     "status": "PASS",
     "detail": "stopped after 13.8 s; vendor stock now 3",
-    "ms": 12
+    "ms": 13
    },
    {
     "suite": "authority",
@@ -1071,7 +1071,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 1
+    "ms": 3
    },
    {
     "suite": "authority",
@@ -1086,7 +1086,7 @@
      "ritual"
     ],
     "status": "PASS",
-    "ms": 1
+    "ms": 2
    },
    {
     "suite": "authority",
@@ -1151,7 +1151,7 @@
     "metrics": {
      "minutes": 7.570833333333334
     },
-    "ms": 476
+    "ms": 530
    },
    {
     "suite": "authority",
@@ -1168,15 +1168,15 @@
      "city"
     ],
     "status": "PASS",
-    "detail": "{\"vendorDistanceM\":2639,\"maxSpeed\":12,\"convoyWavesIn300s\":1,\"escapeForHitsOf24RoutePoints\":24,\"rejected\":0}",
+    "detail": "{\"vendorDistanceM\":3072,\"maxSpeed\":12,\"convoyWavesIn300s\":1,\"escapeForHitsOf24RoutePoints\":24,\"rejected\":0}",
     "metrics": {
-     "vendorDistanceM": 2639,
+     "vendorDistanceM": 3072,
      "maxSpeed": 12,
      "convoyWavesIn300s": 1,
      "escapeForHitsOf24RoutePoints": 24,
      "rejected": 0
     },
-    "ms": 2303
+    "ms": 2259
    },
    {
     "suite": "authority",
@@ -1192,7 +1192,7 @@
      "street"
     ],
     "status": "PASS",
-    "ms": 2
+    "ms": 3
    },
    {
     "suite": "authority",
@@ -1222,7 +1222,7 @@
      "ratePerPlayerPerSec": 0.5,
      "projectionAgeMs": 150
     },
-    "ms": 224
+    "ms": 275
    },
    {
     "suite": "authority",
@@ -1250,7 +1250,7 @@
      "network"
     ],
     "status": "PASS",
-    "ms": 105
+    "ms": 149
    },
    {
     "suite": "network",
@@ -1316,7 +1316,7 @@
     ],
     "status": "PASS",
     "detail": "41 anchors",
-    "ms": 1175
+    "ms": 1217
    },
    {
     "suite": "world",
@@ -1330,7 +1330,7 @@
     ],
     "status": "PASS",
     "detail": "reachable cells 48981",
-    "ms": 1188
+    "ms": 1221
    },
    {
     "suite": "world",
@@ -1346,7 +1346,7 @@
      "street"
     ],
     "status": "PASS",
-    "ms": 1178
+    "ms": 1237
    },
    {
     "suite": "world",
@@ -1363,7 +1363,7 @@
     "metrics": {
      "dist": 28.234730386529364
     },
-    "ms": 1196
+    "ms": 1338
    },
    {
     "suite": "world",
@@ -1376,7 +1376,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1189
+    "ms": 1246
    },
    {
     "suite": "world",
@@ -1389,7 +1389,7 @@
      "city"
     ],
     "status": "PASS",
-    "ms": 1171
+    "ms": 1255
    },
    {
     "suite": "not-runnable-yet",
@@ -1518,7 +1518,7 @@
        "maxWaterSalesForTeamRecipe": 24
       }
      },
-     "ms": 147
+     "ms": 227
     },
     {
      "id": "C1-02",
@@ -1544,7 +1544,7 @@
       "ritual"
      ],
      "status": "PASS",
-     "ms": 3
+     "ms": 4
     },
     {
      "id": "C1-04",
@@ -1564,7 +1564,7 @@
       "firewoodCost": 115000,
       "charcoalCost": 116000
      },
-     "ms": 278
+     "ms": 339
     },
     {
      "id": "C1-05",
@@ -1597,7 +1597,7 @@
       "margin": 5000,
       "sales": 24
      },
-     "ms": 0
+     "ms": 1
     },
     {
      "id": "C1-07",
@@ -1631,7 +1631,7 @@
       "banh_bao": 3,
       "firewood": 3
      },
-     "ms": 10
+     "ms": 13
     },
     {
      "id": "C1-08",
@@ -1644,7 +1644,7 @@
      "metrics": {
       "strings": 609
      },
-     "ms": 1
+     "ms": 2
     },
     {
      "id": "C1-09",
@@ -1720,7 +1720,7 @@
        "unknown_source_cited"
       ]
      },
-     "ms": 4
+     "ms": 6
     }
    ]
   },
@@ -1758,13 +1758,14 @@
   ]
  },
  "c2": {
-  "head": "6c1f00267d5039b31d9a14fecd3bc8124a282f9b",
+  "head": "610f3c6a5e5945b089e7c5479d8cb673f75d82c6",
   "s08Head": "65eb43bfe583de30ba4ef6d50acb1dd7df9a11b7",
   "verifierRunByC3": "tools/miquang-claude-props-verify.mjs exited VERIFY OK at this head on 2026-11-09",
-  "c2Head": "6c1f00267d5039b31d9a14fecd3bc8124a282f9b",
+  "c2Head": "610f3c6a5e5945b089e7c5479d8cb673f75d82c6",
   "renderer": "SwiftShader via headless Chromium, stills only",
   "counts": {
-   "PASS": 7
+   "PASS": 8,
+   "NOTE": 2
   },
   "pageErrors": [],
   "results": [
@@ -1775,8 +1776,8 @@
     "detail": null,
     "metrics": {
      "totals": {
-      "bytes": 3417896,
-      "lod0Sum": 57710,
+      "bytes": 3492796,
+      "lod0Sum": 58312,
       "maxLod0": 5960,
       "maxLod1": 2202,
       "maxDraws": 2
@@ -1787,19 +1788,47 @@
        "sha256": "d57b1aa74d984884d4e297f997d9ba13185e0190e7b4909eb85d3eff630a0c4e"
       },
       "food": {
-       "bytes": 1492924,
-       "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559"
+       "bytes": 1515184,
+       "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21"
       },
       "kitchen": {
-       "bytes": 726320,
-       "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91"
+       "bytes": 780376,
+       "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3"
       },
       "street": {
-       "bytes": 207788,
-       "sha256": "2d67aa743a9da8322ce9b82d014264be1283d2d20afca394deb81ec850221c24"
+       "bytes": 206372,
+       "sha256": "47683a5763246724d6cc3a4e3e9000237d32c344135228966ee28cb68f6826d2"
       }
      },
-     "scriptSha": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+     "scriptSha": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
+    },
+    "evidence": "cpu-fixture"
+   },
+   {
+    "id": "C2-08",
+    "title": "Vertex colours reach the shipped GLBs (C2 self-report: no pack has COLOR_0)",
+    "status": "NOTE",
+    "detail": "0 of 50 primitives have COLOR_0, so the 26 shade= arguments in the build script have no runtime effect",
+    "metrics": {
+     "colorPrims": {
+      "altar": {
+       "primitives": 12,
+       "withColor0": 0
+      },
+      "food": {
+       "primitives": 18,
+       "withColor0": 0
+      },
+      "kitchen": {
+       "primitives": 14,
+       "withColor0": 0
+      },
+      "street": {
+       "primitives": 6,
+       "withColor0": 0
+      }
+     },
+     "shadeArgs": 26
     },
     "evidence": "cpu-fixture"
    },
@@ -1972,17 +2001,84 @@
      }
     },
     "evidence": "scripted-browser"
+   },
+   {
+    "id": "C2-09",
+    "title": "Placed stove stack: pot rests on the stove top, each fuel stays below the pot and inside the stove radius",
+    "status": "PASS",
+    "detail": null,
+    "metrics": {
+     "pot": [
+      4.789,
+      0.43,
+      -0.164,
+      5.211,
+      0.679,
+      0.164
+     ],
+     "stove": [
+      4.775,
+      0,
+      -0.228,
+      5.225,
+      0.43,
+      0.236
+     ],
+     "fuel": {
+      "firewood": {
+       "box": [
+        4.817,
+        0.293,
+        -0.108,
+        5.189,
+        0.419,
+        0.108
+       ],
+       "band": {
+        "rMax": 0.204,
+        "n": 816
+       }
+      },
+      "charcoal": {
+       "box": [
+        4.82,
+        0.286,
+        -0.146,
+        5.167,
+        0.399,
+        0.142
+       ],
+       "band": {
+        "rMax": 0.182,
+        "n": 2641
+       }
+      }
+     }
+    },
+    "evidence": "scripted-browser"
+   },
+   {
+    "id": "C2-10",
+    "title": "Runtime confirmation: no mesh built by the adapter has a colour attribute or a vertex-colour material",
+    "status": "NOTE",
+    "detail": "0 of 48 meshes have a colour attribute, 0 materials use vertex colours",
+    "metrics": {
+     "meshes": 48,
+     "withColor": 0,
+     "vertexColorMaterials": 0
+    },
+    "evidence": "scripted-browser"
    }
   ],
   "geometry": {
    "boxes": {
     "stove_frame": [
-     4.773,
+     4.775,
      0,
-     -0.227,
-     5.227,
+     -0.228,
+     5.225,
      0.43,
-     0.227
+     0.236
     ],
     "firewood": [
      4.817,
@@ -2161,11 +2257,14 @@
     ]
    },
    "stoveBoreHistogram": {
-    "18": 12,
-    "20": 36,
-    "21": 36,
-    "22": 154,
-    "23": 110
+    "13": 9,
+    "14": 18,
+    "17": 18,
+    "19": 48,
+    "20": 96,
+    "21": 106,
+    "22": 85,
+    "23": 18
    },
    "fuelBand": {
     "firewood": {
@@ -2206,12 +2305,12 @@
     0.164
    ],
    "stoveBox": [
-    4.773,
+    4.775,
     0,
-    -0.227,
-    5.227,
+    -0.228,
+    5.225,
     0.43,
-    0.227
+    0.236
    ]
   },
   "sizes": {
@@ -2276,9 +2375,9 @@
     0.2878
    ],
    "stove_frame": [
-    0.454,
+    0.45,
     0.43,
-    0.454
+    0.4636
    ],
    "lighter": [
     0.1366,
