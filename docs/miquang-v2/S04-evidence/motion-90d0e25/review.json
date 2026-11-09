@@ -1,0 +1,361 @@
+{
+  "sourceRef": "90d0e250ea66acb9aa785bdd64e9c2437e2c2c20",
+  "fixturePlanSha256": "08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555",
+  "harnessHashes": {
+    "capture-game-run.mjs": "9771c305f6e1fd7833fdd6710aa4f1697465819449b6a4ab71ce48f130ae0128",
+    "capture-game-observer.mjs": "0bf7070ab119f1c746c8a7711b6309658ca839fda44dc0bf32e8ee16da6bbd99",
+    "capture-game-policy.mjs": "9bad291e229d93ae919b36acef16d0036c32fe37784f435ba65cf091c720fbdb"
+  },
+  "rawRoot": "/Volumes/ChillNightDev/artifacts/s04-motion-90d0e25-attempt1",
+  "rawReportSha256": "fc8fa06f56752ec850291d87c1f615a389358618a07070c710d2264e242069b4",
+  "gpuDoneSha256": "71aaad81c709956f8c8a4d75f8a7e1b8a1c3efffe2fd6262e0b979ee005a221a",
+  "attempts": 1,
+  "scenarioWallMs": 96941,
+  "cleanup": {
+    "contextsClosed": [
+      true,
+      true
+    ],
+    "videos": [
+      {
+        "path": "/Volumes/ChillNightDev/artifacts/s04-motion-90d0e25-attempt1/host-continuous.webm",
+        "saved": true,
+        "audioRecorded": false,
+        "bytes": 8306002,
+        "sha256": "563752235db2510a2d37e53b8247a20293f4678d523edd6a05e293bb74d1f62f",
+        "container": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "vp8",
+              "codec_type": "video",
+              "width": 1000,
+              "height": 700,
+              "avg_frame_rate": "25/1"
+            }
+          ],
+          "format": {
+            "duration": "98.160000"
+          }
+        }
+      },
+      {
+        "path": "/Volumes/ChillNightDev/artifacts/s04-motion-90d0e25-attempt1/guest-continuous.webm",
+        "saved": true,
+        "audioRecorded": false,
+        "bytes": 9041495,
+        "sha256": "e07874f5c2f24e1dbdf0b92d8f6a291dd4de9853bec6dc4460ae474f320e4541",
+        "container": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "vp8",
+              "codec_type": "video",
+              "width": 1000,
+              "height": 700,
+              "avg_frame_rate": "25/1"
+            }
+          ],
+          "format": {
+            "duration": "98.160000"
+          }
+        }
+      }
+    ],
+    "serverExited": true,
+    "audioRecorded": false,
+    "uiReturnedToTitle": [
+      true,
+      true
+    ],
+    "viteClosed": true,
+    "wallMs": 10149
+  },
+  "nativeRenderers": [
+    {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "lost": false
+    },
+    {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "lost": false
+    }
+  ],
+  "sourceStillFrozen": true,
+  "structuralAssessment": {
+    "structuralPassed": true,
+    "checks": {
+      "sameRound": true,
+      "threeGhostCaptures": true,
+      "guestLedgerConverged": true,
+      "realTerminalLives": true,
+      "normalClocksAndAI": true,
+      "actor0LocalFaceOnly": true,
+      "actor0NoReplay": true,
+      "actor0SelectedGhostLow": true,
+      "actor0NoFaceOverEndPanel": true,
+      "actor0AudioReady": true,
+      "actor0CaptureAudio": true,
+      "actor0AudioTimestamps": true,
+      "actor0NoControllerFailure": true,
+      "actor1LocalFaceOnly": true,
+      "actor1NoReplay": true,
+      "actor1SelectedGhostLow": true,
+      "actor1NoFaceOverEndPanel": true,
+      "actor1AudioReady": true,
+      "actor1CaptureAudio": true,
+      "actor1AudioTimestamps": true,
+      "actor1NoControllerFailure": true,
+      "thirdLifeFaceBeforeEnd": true
+    },
+    "issues": [],
+    "visualReviewRequired": true,
+    "audioListeningProven": false
+  },
+  "motionVisualAccepted": false,
+  "skinVisualAccepted": false,
+  "visualStatus": "open: planned gait interval is not established in decoded video; partial farther world approach available for independent review",
+  "roundId": "524ae121-8664-4d46-bfa1-5819668530f5",
+  "seed": 1381091723,
+  "ledger": [
+    {
+      "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:1",
+      "actorId": "noclip-lvl0-V2KYK",
+      "reason": "ghost_capture",
+      "remaining": 2,
+      "at": 30007.40000000596
+    },
+    {
+      "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:2",
+      "actorId": "cnd-3fa9092559773fb2e97eac28",
+      "reason": "ghost_capture",
+      "remaining": 1,
+      "at": 68950.40000001341
+    },
+    {
+      "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:3",
+      "actorId": "cnd-3fa9092559773fb2e97eac28",
+      "reason": "ghost_capture",
+      "remaining": 0,
+      "at": 79645
+    }
+  ],
+  "gait": {
+    "status": "ended",
+    "targetMs": 4000,
+    "startedPerfMs": 72601.79999999702,
+    "maxDistanceMetres": 9.709833061738125,
+    "minDistanceMetres": 3.0006789479385274,
+    "durationMs": 4059.9000000059605,
+    "endReason": "window-elapsed"
+  },
+  "gaitEvents": [
+    {
+      "kind": "gait-start",
+      "epochMs": 1794260908027,
+      "perfMs": 72601.89999999851,
+      "gameSeconds": 64.69360000000894,
+      "authorityMs": 64693.60000000895,
+      "distanceMetres": 9.709833061738125,
+      "targetMs": 4000
+    },
+    {
+      "kind": "gait-end",
+      "epochMs": 1794260912086,
+      "perfMs": 76661.79999999702,
+      "gameSeconds": 68.53440000000968,
+      "authorityMs": 68534.40000000969,
+      "reason": "window-elapsed",
+      "distanceMetres": 3.122478947943013,
+      "durationMs": 4059.9000000059605,
+      "minDistanceMetres": 3.0006789479385274,
+      "maxDistanceMetres": 9.709833061738125
+    }
+  ],
+  "distanceSamples": {
+    "activeSamples": 34,
+    "sixToTenMetreSamples": 14,
+    "firstInBandPerfMs": 72728.79999999702,
+    "lastInBandPerfMs": 74195.89999999851,
+    "inBandSampleSpanMs": 1467.1000000014901,
+    "boundary": "Sample span only, not visual footage or exact integrated duration"
+  },
+  "decodedFrames": [
+    {
+      "name": "guest-video-79s.png",
+      "sha256": "bbb54aa73d5748a449d0286a2d895b7c2e57a0a67ae47443918236520dd64c2b",
+      "notes": "HUD01:01; no clear near ghost gait",
+      "method": "CPU ffmpeg -hwaccel none"
+    },
+    {
+      "name": "guest-video-81.2s.png",
+      "sha256": "f430b8f3714b1f4e887c2d78c90111f0b2ff97ad3829124889892c7bbf5f1e6a",
+      "notes": "HUD01:12; second loss already happened",
+      "method": "CPU ffmpeg -hwaccel none"
+    },
+    {
+      "name": "guest-video-86s.png",
+      "sha256": "a20be7a580547ed7ebd8ae61ce0380bbdb2c2218434829e397d872756868382f",
+      "notes": "HUD01:16; distant world ghost visible",
+      "method": "CPU ffmpeg -hwaccel none"
+    },
+    {
+      "name": "guest-video-88s.png",
+      "sha256": "dd9f9abb0509d3839e64d935d76219bfc7b0bd4b5447d00a3c025154ff46c4df",
+      "notes": "HUD01:17; world ghost visible, partial alternate approach",
+      "method": "CPU ffmpeg -hwaccel none"
+    }
+  ],
+  "errors": [],
+  "ice": {
+    "requested": false,
+    "status": "not-run"
+  },
+  "boundaries": {
+    "audioRecorded": false,
+    "humanAudibilityProven": false,
+    "trustedPublicPointerLock": false,
+    "reducedMotionNativeRun": false,
+    "language": "English default",
+    "note": "Browser performance-clock seconds are not interchangeable with WebM PTS. No cause for held frames is established."
+  },
+  "localEffects": [
+    {
+      "role": "host",
+      "actorId": "noclip-lvl0-V2KYK",
+      "pointerLockObserved": false,
+      "faces": [
+        {
+          "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:1",
+          "start": {
+            "kind": "face-start",
+            "epochMs": 1794260873169,
+            "perfMs": 37745.5,
+            "gameSeconds": 30.007400000005962,
+            "authorityMs": 30007.40000000596,
+            "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:1",
+            "remaining": 1.0667999999970221
+          },
+          "end": {
+            "kind": "face-end",
+            "epochMs": 1794260874246,
+            "perfMs": 38822.20000000298,
+            "gameSeconds": 31.1055,
+            "authorityMs": 31105.5,
+            "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:1"
+          },
+          "observedDurationMs": 1076.7000000029802,
+          "cueObservationLagMs": 0.0
+        }
+      ],
+      "audio": {
+        "version": "cnd-mi-quang-1/audio1",
+        "prepared": true,
+        "running": false,
+        "roundId": "524ae121-8664-4d46-bfa1-5819668530f5",
+        "activeSources": 0,
+        "peakSources": 4,
+        "ambience": 0,
+        "events": 4,
+        "missing": [],
+        "vendorSpeechReady": true,
+        "vendorClipId": "maenavarro0929.Tt-banh-bao-A",
+        "vendorDuration": 9.999977324263039,
+        "horrorReady": true,
+        "horrorState": "calm",
+        "captureCount": 1,
+        "captureHasScream": true,
+        "horrorLoop": false,
+        "ducked": false,
+        "ctxState": "running",
+        "ctxSeconds": 89.91927437641723
+      }
+    },
+    {
+      "role": "guest",
+      "actorId": "cnd-3fa9092559773fb2e97eac28",
+      "pointerLockObserved": false,
+      "faces": [
+        {
+          "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:2",
+          "start": {
+            "kind": "face-start",
+            "epochMs": 1794260912488,
+            "perfMs": 77063.39999999851,
+            "gameSeconds": 68.99210000000895,
+            "authorityMs": 68992.10000000894,
+            "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:2",
+            "remaining": 1.0583000000044707
+          },
+          "end": {
+            "kind": "face-end",
+            "epochMs": 1794260913536,
+            "perfMs": 78111.39999999851,
+            "gameSeconds": 70.08910000000894,
+            "authorityMs": 70089.10000000894,
+            "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:2"
+          },
+          "observedDurationMs": 1048.0,
+          "cueObservationLagMs": 0.0
+        },
+        {
+          "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:3",
+          "start": {
+            "kind": "face-start",
+            "epochMs": 1794260924266,
+            "perfMs": 88841.20000000298,
+            "gameSeconds": 79.645,
+            "authorityMs": 79645,
+            "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:3",
+            "remaining": 1.1
+          },
+          "end": {
+            "kind": "face-end",
+            "epochMs": 1794260925370,
+            "perfMs": 89945.5,
+            "gameSeconds": 79.645,
+            "authorityMs": 79645,
+            "eventId": "ghost:524ae121-8664-4d46-bfa1-5819668530f5:3"
+          },
+          "observedDurationMs": 1104.2999999970198,
+          "cueObservationLagMs": 0.0
+        }
+      ],
+      "audio": {
+        "version": "cnd-mi-quang-1/audio1",
+        "prepared": true,
+        "running": false,
+        "roundId": "524ae121-8664-4d46-bfa1-5819668530f5",
+        "activeSources": 0,
+        "peakSources": 4,
+        "ambience": 0,
+        "events": 3,
+        "missing": [],
+        "vendorSpeechReady": true,
+        "vendorClipId": "maenavarro0929.Tt-banh-bao-A",
+        "vendorDuration": 9.999977324263039,
+        "horrorReady": true,
+        "horrorState": "calm",
+        "captureCount": 2,
+        "captureHasScream": true,
+        "horrorLoop": false,
+        "ducked": false,
+        "ctxState": "running",
+        "ctxSeconds": 89.91927437641723
+      }
+    }
+  ],
+  "heldFrameExample": {
+    "79": "bbb54aa73d5748a449d0286a2d895b7c2e57a0a67ae47443918236520dd64c2b",
+    "81": "bbb54aa73d5748a449d0286a2d895b7c2e57a0a67ae47443918236520dd64c2b"
+  },
+  "independentRootFeedback": "Root relayed S01 CPU review: motion remains inconclusive; clearer actor at84\u201390.5PTS has many near-repeat frames and insufficient stride evidence."
+}
