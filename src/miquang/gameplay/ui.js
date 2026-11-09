@@ -26,7 +26,7 @@ export class GameplayUI{
  dialogSignature(s){
   if(!this.target||!s.economy)return null;const t=this.target,e=s.economy,id=this.game.myId,inv=e.inventories[id]||{};
   let value;
-  if(t.type==='shop'||t.type==='vendor')value=[e.wallets[id],inv,e.shops[t.id]?.stock,t.type==='vendor'?[s.street?.vendor.state,s.street?.vendor.stoppedUntil]:null];
+  if(t.type==='shop'||t.type==='vendor')value=[e.wallets[id],inv,e.shops[t.id]?.stock,t.type==='vendor'?[s.street?.vendor.state,s.street?.vendor.stoppedUntil,s.street?.vendor.state==='driving'&&s.street.vendor.speed<=4.5&&s.street.vendor.crossing]:null];
   else if(t.type==='tourist'){const tourist=e.tourists[t.id];value=[e.wallets[id],inv.bottled_water,tourist?.offer,tourist?.window,(tourist?.availableAt??0)<=(this.game.now??0),s.street?.tourists?.find(x=>x.id===t.id)?.state];}
   else if(t.type==='kitchen')value=[s.ritual.kitchen,inv];
   else if(t.type==='altar')value=[s.ritual.altar,s.ritual.kitchen?.served,inv];
@@ -55,7 +55,7 @@ export class GameplayUI{
   const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.dataset.actionKey=JSON.stringify(action);b.onclick=()=>this.send(action);this.form.append(b);return b;};
   if(target.type==='shop'||target.type==='vendor'){
    const shop=e.shops[target.id];if(shop)for(const [item,n] of Object.entries(shop.stock)){const cost=e.items[item]?.price;const b=button(`${label(item,lang)} · ${money(cost)} · ${this.vi?'Còn':'Stock'} ${n}`,{kind:target.type==='vendor'?'vendor_buy':'shop_buy',shopId:target.id,itemId:item,qty:1});b.disabled=n<1||e.wallets[id]<cost;}
-   if(target.type==='vendor'&&snapshot.street.vendor.state!=='stopped'){this.form.replaceChildren(p);button(this.vi?'Ra hiệu dừng ở chỗ giao đường':'Signal at crossing',{kind:'vendor_stop'});}
+   if(target.type==='vendor'&&snapshot.street.vendor.state!=='stopped'){this.form.replaceChildren(p);const signal=button(this.vi?'Ra hiệu dừng ở chỗ giao đường':'Signal at crossing',{kind:'vendor_stop'});const v=snapshot.street.vendor;signal.disabled=v.state!=='driving'||v.speed>4.5||!v.crossing;}
   }else if(target.type==='tourist'){
    const tourist=e.tourists[target.id],offer=tourist?.offer;
    if(offer?.actorId===id){const info=document.createElement('p');info.textContent=(this.vi?'Khách trả: ':'Counteroffer: ')+money(offer.counterPrice);this.form.append(info);for(const reply of ['accept','reject'])button(reply==='accept'?(this.vi?'Đồng ý':'Accept'):(this.vi?'Từ chối':'Reject'),{kind:'trade_reply',touristId:target.id,offerId:offer.id,reply});}

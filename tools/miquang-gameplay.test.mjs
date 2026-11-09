@@ -116,3 +116,9 @@ test('actual Game request preserves a UI quote revision and only fills fresh non
  const g=Object.create(Game.prototype),sent=[];Object.assign(g,{started:true,finished:false,actionSerial:0,run:{roundId:'round-quoted-ui'},projection:()=>({economy:{revision:11}}),network:{sendAction:async action=>{sent.push(action);return{accepted:true};}}});
  await g.request({kind:'offer_water',touristId:'t0',price:90000,confirmRisk:true,expectedRevision:7});await g.request({kind:'cash_pickup',cashSiteId:'cash0'});assert.equal(sent[0].expectedRevision,7);assert.equal(sent[1].expectedRevision,11);assert.notEqual(sent[0].actionId,sent[1].actionId);
 });
+
+test('vendor signal UI covers the actual safe braking range and dispatches the real S05 action',()=>{
+ const g=create();g.run.street.vendor.speed=3.2;g.run.street.vendor.state='driving';g.setPose('p0',{x:24,z:0});const snapshot=g.snapshot(),target=nearbyTargets(snapshot,anchors,{x:24,z:0},g.modules).find(t=>t.type==='vendor');
+ assert.equal(target.action.kind,'vendor_stop');assert.equal(target.range,9);assert.ok(target.distance>2.8&&target.distance<=target.range);assert.equal(action(g,target.action.kind).accepted,true);assert.equal(g.run.street.vendor.state,'braking');assert.equal(g.run.teamLives,3);
+ g.run.street.vendor.state='stopped';const stopped=nearbyTargets(g.snapshot(),anchors,{x:24,z:0},g.modules).find(t=>t.type==='vendor');assert.equal(stopped.range,2.8);assert.equal(stopped.action,undefined);
+});

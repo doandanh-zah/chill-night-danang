@@ -7,7 +7,9 @@ export function nearbyTargets(snapshot,anchors,position,modules,lang='vi'){
  for(const d of Object.values(snapshot.economy?.drops||{})){const a=modules.worldFuel?.getWorldDropPosition(d,snapshot.economy,anchors.cashSites)??anchors.cashSites.find(s=>s.id===d.siteId);if(a)add({x:a.x,z:a.z,id:d.id},'drop',d.itemId?label(d.itemId,lang):lang==='vi'?'Tiền để lại':'Dropped cash',{itemId:d.itemId,action:d.itemId?{kind:'take_item',dropId:d.id,qty:1}:{kind:'cash_pickup',dropId:d.id}});}
  for(const a of anchors.shops.filter(s=>s.kind!=='vendor'))add(a,'shop',lang==='vi'?'Mở quầy hàng':'Browse shop');
  for(const a of snapshot.street?.tourists||[])add(a,'tourist',lang==='vi'?'Chào bán nước':'Offer water');
- const v=snapshot.street?.vendor;if(v)add(v,'vendor',v.state==='stopped'?(lang==='vi'?'Mua bánh bao':'Buy a steamed bun'):(lang==='vi'?'Đón xe tại chỗ giao đường':'Intercept at crossing'));
+ const v=snapshot.street?.vendor;if(v){const canSignal=v.state==='driving'&&v.speed<=4.5&&v.crossing;
+  add(v,'vendor',v.state==='stopped'?(lang==='vi'?'Mua bánh bao':'Buy a steamed bun'):canSignal?(lang==='vi'?'Ra hiệu dừng xe':'Signal to stop'):(lang==='vi'?'Đón xe ở đoạn cua':'Intercept at a slow bend'),{range:v.state==='stopped'?2.8:canSignal?9:0,...(canSignal?{action:{kind:'vendor_stop'}}:{})});
+ }
  const objectives=snapshot.ritual&&modules.ritual?.getObjectives(snapshot.ritual,snapshot.economy);
  const kitchen=snapshot.ritual?.kitchen;
  for(const a of anchors.kitchenSites)if(!kitchen?.siteId||kitchen.siteId===a.id)add(a,'kitchen',lang==='vi'?'Nấu mì Quảng':'Cook mì Quảng',{steps:objectives?.kitchen.steps||[]});

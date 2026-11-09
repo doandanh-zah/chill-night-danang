@@ -117,7 +117,7 @@ export class Game extends GameAuthority{
    if(this.run.teamLives<this.displayLives){this.publish();this.onLifePresentation(this.snapshot());}this.displayLives=this.run.teamLives;
   }
   const state=this.projection();if(!state.economy||!state.ritual||!state.street)return;
-  const objectives=this.modules.ritual.getObjectives(state.ritual,state.economy),targets=nearbyTargets(state,this.anchors,this.me,this.modules,getLang()),near=targets.find(t=>t.distance<=(t.type==='drop'?2.5:2.8)&&this.worldAuthority.lineOfSight(this.me,t));
+  const objectives=this.modules.ritual.getObjectives(state.ritual,state.economy),targets=nearbyTargets(state,this.anchors,this.me,this.modules,getLang()),near=targets.find(t=>t.distance<=(t.range??(t.type==='drop'?2.5:2.8))&&this.worldAuthority.lineOfSight(this.me,t));
   $('prompt').textContent=near&&!this.dialogOpen?`E · ${near.title}`:'';
   if(actions.interact&&controls&&!recovering&&near){
    if(near.type==='altar'&&objectives.final.ready&&!objectives.final.holdingActorId)this.request({kind:'ritual_start'});
