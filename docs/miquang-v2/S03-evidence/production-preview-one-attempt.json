@@ -1,0 +1,238 @@
+{
+  "site": "https://chillnight-miquang-preview-20261110.onrender.com",
+  "backend": "https://chillnight-network-test-20261109.onrender.com",
+  "declaredDeployedSource": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "limits": {
+    "wallMs": 120000,
+    "scenarioMs": 103000,
+    "candidateBytes": 25165824,
+    "stopCandidateBytes": 23068672,
+    "httpBytes": 67108864,
+    "stopHttpBytes": 62914560
+  },
+  "contexts": 2,
+  "fakeMicrophones": 2,
+  "forceRelay": "Browser RTCPeerConnection configuration override only; app bundles and packets unchanged",
+  "evidence": "Production DOM/HUD + native RTC/media observations; no private Game handle, teleports, clock/AI changes or completion claim",
+  "harnessCommit": "a934bcad17ea69ea187140a463f571f1ca17800f",
+  "harnessSha256": "7048adadef5f6b20c0b1e32ae91709ab44c5007e6a17c7ec2c230498efb4e1bc",
+  "startedAt": "2026-11-09T19:06:54.511Z",
+  "passed": false,
+  "checks": {
+    "productionWithoutPrivateHandle": true,
+    "uiCreateJoinAndTwoPlayerRoster": true,
+    "twoFakeMicsRelayRtpInLobby": true
+  },
+  "issues": [
+    {
+      "stage": "start-two-games",
+      "kind": "console-error",
+      "category": "browser",
+      "fingerprint": "d3896fd78f62c1f3"
+    },
+    {
+      "stage": "start-two-games",
+      "kind": "console-error",
+      "category": "browser",
+      "fingerprint": "d3896fd78f62c1f3"
+    }
+  ],
+  "http": {
+    "encodedBytes": 54193167,
+    "bytesByKind": {
+      "static": 54150200,
+      "third-party": 38790,
+      "backend-other": 900,
+      "room-create": 852,
+      "room-join": 871,
+      "session-api": 1554
+    },
+    "statuses": {
+      "static:200": 262,
+      "third-party:200": 8,
+      "backend-other:200": 2,
+      "room-create:201": 1,
+      "room-join:201": 1,
+      "session-api:200": 2,
+      "session-api:401": 2
+    },
+    "cache": {
+      "servedFromCacheEvents": 0,
+      "diskResponses": 0,
+      "serviceWorkerResponses": 0,
+      "prefetchResponses": 0
+    }
+  },
+  "cleanup": {
+    "ui": [
+      {
+        "handler": "btn-quit"
+      },
+      {
+        "handler": "btn-quit"
+      }
+    ],
+    "leases": [
+      {
+        "deleteStatus": 204,
+        "oldHostLeaseRevoked": true
+      }
+    ],
+    "media": [
+      {
+        "allCapturedTracksEnded": true,
+        "allPcsClosed": true
+      },
+      {
+        "allCapturedTracksEnded": true,
+        "allPcsClosed": true
+      }
+    ],
+    "contextsClosed": true,
+    "browserClosed": true,
+    "noLocalServerStarted": true,
+    "contextsRequestedClosed": 2
+  },
+  "sampledCandidateBytes": 24324,
+  "last": [
+    {
+      "pcs": [
+        {
+          "index": 0,
+          "kind": "data",
+          "connection": "closed",
+          "ice": "closed",
+          "policy": "relay",
+          "selected": null,
+          "rtpSent": 0,
+          "rtpReceived": 0,
+          "messagesSent": 0,
+          "messagesReceived": 0
+        },
+        {
+          "index": 1,
+          "kind": "data",
+          "connection": "connected",
+          "ice": "connected",
+          "policy": "relay",
+          "selected": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "rtpSent": 0,
+          "rtpReceived": 0,
+          "messagesSent": 1,
+          "messagesReceived": 2
+        },
+        {
+          "index": 2,
+          "kind": "audio",
+          "connection": "connected",
+          "ice": "connected",
+          "policy": "relay",
+          "selected": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "rtpSent": 446,
+          "rtpReceived": 446,
+          "messagesSent": 0,
+          "messagesReceived": 0
+        }
+      ],
+      "candidateBytes": 11674,
+      "tracks": [
+        {
+          "kind": "audio",
+          "ready": "live",
+          "enabled": true
+        }
+      ],
+      "raf": 289,
+      "ui": {
+        "screen": "lobby",
+        "ingame": false,
+        "hud": false,
+        "clock": "00:00",
+        "lives": 3,
+        "roster": 2,
+        "privateDevHookPresent": false
+      }
+    },
+    {
+      "pcs": [
+        {
+          "index": 0,
+          "kind": "data",
+          "connection": "closed",
+          "ice": "closed",
+          "policy": "relay",
+          "selected": null,
+          "rtpSent": 0,
+          "rtpReceived": 0,
+          "messagesSent": 0,
+          "messagesReceived": 0
+        },
+        {
+          "index": 1,
+          "kind": "data",
+          "connection": "connected",
+          "ice": "connected",
+          "policy": "relay",
+          "selected": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "rtpSent": 0,
+          "rtpReceived": 0,
+          "messagesSent": 3,
+          "messagesReceived": 1
+        },
+        {
+          "index": 2,
+          "kind": "audio",
+          "connection": "connected",
+          "ice": "connected",
+          "policy": "relay",
+          "selected": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "rtpSent": 626,
+          "rtpReceived": 536,
+          "messagesSent": 0,
+          "messagesReceived": 0
+        }
+      ],
+      "candidateBytes": 12650,
+      "tracks": [
+        {
+          "kind": "audio",
+          "ready": "live",
+          "enabled": true
+        }
+      ],
+      "raf": 289,
+      "ui": {
+        "screen": "loading",
+        "ingame": false,
+        "hud": false,
+        "clock": "00:00",
+        "lives": 3,
+        "roster": 2,
+        "privateDevHookPresent": false
+      }
+    }
+  ],
+  "failure": {
+    "stage": "start-two-games",
+    "code": "metrics-timeout"
+  },
+  "completedAt": "2026-11-09T19:07:11.499Z",
+  "elapsedMs": 17005,
+  "byteBoundary": "Separate counters: HTTP CDP encoded bytes (all requests from two contexts, classified by origin role, with cache flags); RTC candidate-pair sent+received on both endpoints with closed-pair maxima. Not provider invoice or unique egress. Stop early at60MiB HTTP/22MiB RTC against64/24MiB caps. In-flight bytes between samples may exceed a threshold. No full-dist download, reload or automatic scenario retry."
+}

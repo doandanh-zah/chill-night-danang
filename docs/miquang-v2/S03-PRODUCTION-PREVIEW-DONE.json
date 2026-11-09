@@ -1,0 +1,15 @@
+{
+  "completedAt": "2026-11-09T19:07:11.499Z",
+  "gpuReleased": true,
+  "attempts": 1,
+  "browserClosed": true,
+  "contextsClosed": 2,
+  "allCapturedTracksEnded": true,
+  "allPcsClosed": true,
+  "ownHostLeaseRevoked": true,
+  "noLocalServerStarted": true,
+  "passed": false,
+  "reason": "metrics-timeout while observing two-game start; no retry",
+  "source": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "harness": "a934bcad17ea69ea187140a463f571f1ca17800f"
+}

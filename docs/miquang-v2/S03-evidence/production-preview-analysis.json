@@ -1,0 +1,10 @@
+{
+  "originalResultUnmodified": true,
+  "resultSha256": "c3216690df5fd1762fb3347a59625251f2d665c7242db7a05f0b49884e8aaef0",
+  "cpuFingerprintMatch": {
+    "fingerprint": "d3896fd78f62c1f3",
+    "message": "Failed to load resource: the server responded with a status of 401 ()"
+  },
+  "recordedPageErrors": 0,
+  "limitation": "Stage remained start-two-games during cleanup. The two console errors match standard HTTP401 resource errors, consistent with own lease revocation; their exact timing was not captured. Do not infer a startup Game exception. Metrics timeout is a harness abort, not proof of game failure."
+}
