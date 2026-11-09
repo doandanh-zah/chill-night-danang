@@ -96,3 +96,7 @@ lease.restore(); // on owner teardown, idempotent
 ```
 
 Pool.dispose restores its material leases automatically, and refcounts nested leases/shared materials. If a later owner replaced hook/cache callbacks, neither callback is overwritten on restore. Avoid preparing every frame. No direct world/characters edit is needed: the central pool can register roots. TORCH_SHADER_SUPPORT exports Three revision/layout status. CPU tests use actual world.patchLightmap, cache key, shared lease, clone and late-owner teardown. Native-vs-optimized receiver pixels for1/8 active lights at High/Low differ at most1byte/channel, with no pixels differing>1byte. Final geometry costs are still a labelled static basecity fixture until combined S01 source is available; do not claim actual integrated-city/V2 AI movement from these tests.
+
+## Correct HDR shader warmup (CPU-only follow-up)
+
+Use `const ready = await post.compileSceneAsync(scene,camera)` after final initial pool preparation, replacing the direct renderer compile call. It prewarms world shaders against composer.renderTarget1 (RenderPass readBuffer) and immediately restores caller target/cube/mip before awaiting. Keep S02's loading render guard and round/generation checks; false means PostFX was disposed. Failure propagates after restoration. This optional method preserves existing constructor/render/pool/disposal APIs. It does not cancel native driver compilation or prove faster startup.4/4 no-GPU tests passed; see S04-WARMUP-AUDIT.md for ac127a0 source findings, exact counts and validation limits.

@@ -91,6 +91,27 @@ export class PostFX {
   triggerAnalog(kind = 'threat') { return !this.disposed && this.analog.trigger(kind); }
   resetAnalog() { if (!this.disposed) this.analog.reset(); }
 
+  // Match render()'s RenderPass input target, not the default framebuffer.
+  // In local r186 compileAsync dispatches compile() synchronously, then only
+  // polls readiness. Restore target immediately before awaiting that promise;
+  // never leave shared renderer state bound across event-loop turns.
+  async compileSceneAsync(scene, camera) {
+    if (this.disposed) return false;
+    const renderer = this.renderer;
+    const previous = renderer.getRenderTarget();
+    const cubeFace = renderer.getActiveCubeFace?.() ?? 0;
+    const mipLevel = renderer.getActiveMipmapLevel?.() ?? 0;
+    let pending;
+    try {
+      renderer.setRenderTarget(this.composer.renderTarget1);
+      pending = typeof renderer.compileAsync === 'function' ? renderer.compileAsync(scene, camera) : renderer.compile(scene, camera);
+    } finally {
+      renderer.setRenderTarget(previous, cubeFace, mipLevel);
+    }
+    await pending;
+    return !this.disposed;
+  }
+
   setSize(w, h, pr) {
     if (this.disposed) return;
     w = Number.isFinite(w) ? Math.max(1, Math.round(w)) : 1;
