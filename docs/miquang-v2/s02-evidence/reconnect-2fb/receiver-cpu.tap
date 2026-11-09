@@ -1,0 +1,36 @@
+TAP version 13
+# {
+#   "kind": "V2 main lifecycle VM, no GPU/mic",
+#   "endcardRedrawOnce": true,
+#   "qualityScopeFeedback": true,
+#   "staleHostJoinAndStatus": true,
+#   "cancelAndHostlost": true,
+#   "mainDelegatesDisposal": true,
+#   "reconnectStartGoSnapshot": true,
+#   "earlyGoRetained": true,
+#   "duplicateStartKeepsGame": true,
+#   "staleCompileCannotReviveOrOverwrite": true
+# }
+# {"kind":"host loss local diagnostic retention","retainedBeforeClose":true,"bounded16Events":true,"noRawIdentityOrCredentialFields":true,"staleSessionIgnored":true}
+# {"kind":"reconnect direct-start stamp and application reject retention","transportStamp":true,"rejectRetainedBeforeDispose":true,"versionMismatchHasAccurateCopy":true}
+# Subtest: recorded reconnect omission becomes a local version-mismatch reject in the actual receiver
+ok 1 - recorded reconnect omission becomes a local version-mismatch reject in the actual receiver
+  ---
+  duration_ms: 6.603
+  type: 'test'
+  ...
+# Subtest: actual main reconnect-start payload now passes the unchanged S03 version guard
+ok 2 - actual main reconnect-start payload now passes the unchanged S03 version guard
+  ---
+  duration_ms: 6.248208
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.121375

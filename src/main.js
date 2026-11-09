@@ -10,6 +10,7 @@ import {loadGameplayProviders,providerGaps} from './miquang/gameplay/providers.j
 import { loadBridgeModel } from './dragon.js';
 import { PostFX } from './postfx.js';
 import { Net } from './net.js';
+import { NETWORK_VERSION } from './web-demo/network/protocol.js';
 import { Voice } from './voice.js';
 import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
@@ -525,7 +526,10 @@ function wireNet() {
         return;
       }
       if (msg.t === 'reject') {
-        leaveAll(msg.reason === 'map' ? t('errMap') : msg.reason === 'full' ? t('errFull') : t('errStarted'));
+        const rejection=['map','full','started','version-mismatch','unauthorized','resume-expired'].includes(msg.reason)?msg.reason:'other';
+        try{lastTransportFailure=Object.freeze({...sanitizeFailureSummary(session.failureSummary?.('admission-rejected')??{reason:'admission-rejected'}),applicationReject:rejection});}
+        catch{lastTransportFailure=Object.freeze({...sanitizeFailureSummary({reason:'admission-rejected'}),applicationReject:rejection});}
+        leaveAll(msg.reason==='version-mismatch'?(getLang()==='vi'?'Phiên bản trò chơi không khớp. Hãy tải lại cả hai máy.':'Game versions do not match. Reload both clients.'):msg.reason === 'map' ? t('errMap') : msg.reason === 'full' ? t('errFull') : t('errStarted'));
         return;
       }
       if (msg.t === 'start') {
@@ -562,7 +566,7 @@ function wireNet() {
   });
   net.on('reconnected',id=>{
     if(net!==session||!net.isHost||!activeRoundId||!net.admissions?.has(id))return;
-    net.sendTo(id,{t:'start',seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
+    net.sendTo(id,{t:'start',network:NETWORK_VERSION,seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
     game?.reconnect(id);
     if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
   });
