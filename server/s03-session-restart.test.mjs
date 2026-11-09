@@ -1,4 +1,7 @@
 // Real loopback service/session/Net plus Main's exact hostlost callback; no RTC/DOM.
+// Standalone: node --test --test-force-exit server/s03-session-restart.test.mjs
+// peer@1.0.2 retains private 300ms/1000ms recursive timers per server after HTTP
+// close (four across this restart); use verify:s03's existing forced-exit boundary.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
