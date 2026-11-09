@@ -44,7 +44,7 @@ window.s03v2={statuses,results,rejections,closed,get roster(){return roster},get
   receiver=protocol.createSnapshotReceiver({hostPeerId:net.hostConn.peer,roundId,sectionValidators:sections});
   bridge=protocol.attachMiquangNetwork(net,{snapshotReceiver:receiver,payloadValidators:protocol.createPayloadValidators(),sectionValidators:sections,onSnapshot:s=>projection=s,onResult:r=>results.push(r),onRejected:r=>rejections.push(r.reason)});
  },publish(){publish();},
- sendAction:a=>bridge.sendAction(a),sendRaw:m=>net.send(m),
+ sendAction:a=>bridge.sendAction(a),sendRaw:m=>net.send(m.t?m:protocol.makeActionEnvelope(m)),
  audit(){const s=authority.snapshot();return{revision:s.revision,walletTotal:Object.values(s.economy.wallets).reduce((a,b)=>a+b,0),itemTotal:Object.values(s.economy.inventories).flatMap(Object.values).reduce((a,b)=>a+b,0),teamLives:s.teamLives,players:Object.keys(s.players).length,kitchen:s.ritual.kitchen.stage,altarItems:s.ritual.altar.items.length,vendor:s.street.vendor.state};},
  purchasePlan(actorIndex){const actorId=roster[actorIndex].id,s=economy.economySnapshot(authority.run.economy),wallet=s.wallets[actorId];
   const itemId=['bottled_water','incense','candles','seasoning'].find(id=>s.items[id].price<=wallet&&s.items[id].price>0);if(!itemId)throw Error('fixture-no-affordable-item');
