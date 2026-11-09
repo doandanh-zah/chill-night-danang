@@ -8,14 +8,21 @@ import {createProbeSupervisor,redactDiagnostic} from './s03-production-recorder.
 
 const site='https://chillnight-miquang-preview-20261110.onrender.com';
 const backend='https://chillnight-network-test-20261109.onrender.com';
-const source='8dfeb0476515f70495fa73d6bd892683ee763293';
+const defaults={source:'588b78cc08a78957963b4d8145e6898cd7dbc1b1',entry:'./assets/index-DzknV6DQ.js',sha256:'7e5255fddb639168f326275ed865b43070262c6cd1901dc37947afa1561c9d8c'};
+const overrides=['S03_PREVIEW_SOURCE_SHA','S03_PREVIEW_ENTRY_PATH','S03_PREVIEW_ENTRY_SHA256'].map(key=>process.env[key]);
+if(overrides.some(value=>value!==undefined)&&!overrides.every(value=>typeof value==='string'&&value.length>0))throw Error('incomplete-public-source-pin');
+const [source,entry,entrySha256]=overrides.every(value=>value!==undefined)?overrides:[defaults.source,defaults.entry,defaults.sha256];
+if(!/^[a-f0-9]{40}$/.test(source)||!/^[a-f0-9]{64}$/.test(entrySha256))throw Error('invalid-public-source-pin');
+const entryUrl=new URL(entry,site+'/');
+if(entryUrl.origin!==site||entryUrl.username||entryUrl.password||entryUrl.search||entryUrl.hash||!/^\/assets\/[A-Za-z0-9_-]+\.js$/.test(entryUrl.pathname))throw Error('invalid-public-entry-path');
+const expectedEntry={path:entryUrl.pathname,sha256:entrySha256,bytes:source===defaults.source&&entrySha256===defaults.sha256?466361:null};
 const limits={wallMs:120000,scenarioMs:103000,candidateBytes:24*1024*1024,stopCandidateBytes:22*1024*1024,httpBytes:64*1024*1024,stopHttpBytes:60*1024*1024};
-const plan={site,backend,declaredDeployedSource:source,limits,contexts:2,fakeMicrophones:2,
+const plan={site,backend,declaredDeployedSource:source,expectedEntry,limits,contexts:2,fakeMicrophones:2,
  forceRelay:'Browser RTCPeerConnection configuration override only; app bundles and packets unchanged',
  evidence:'Production DOM/HUD + native RTC/media observations; no private Game handle, teleports, clock/AI changes or completion claim'};
-if(execFileSync('git',['rev-parse',source+'^{commit}'],{encoding:'utf8'}).trim()!==source)throw Error('source-commit-unavailable');
 if(process.argv.includes('--prepare')){console.log(JSON.stringify({...plan,prepared:true,liveRun:false},null,2));process.exit(0);}
 if(process.env.S03_GPU_RELEASED!=='yes')throw Error('root-gpu-release-required');
+if(execFileSync('git',['rev-parse',source+'^{commit}'],{encoding:'utf8'}).trim()!==source)throw Error('source-commit-unavailable');
 
 // This is injected before app scripts, but never imports app modules or touches Game state.
 function observeBrowser(){
@@ -79,6 +86,7 @@ report.recorderSha256=createHash('sha256').update(readFileSync(new URL('./s03-pr
 const resultDir=resolve('raw/verification/s03-production-preview-'+started);await mkdir(resultDir,{recursive:true});
 console.log(JSON.stringify({started:true,artifact:resolve(resultDir,'result.json'),declaredDeployedSource:source,limits}));
 const pages=[],contexts=[],pendingResponses=new Set(),hostTokens=new Set();
+report.sourcePin={expectedEntry,entries:[],verified:false,boundary:'Actual browser entry bytes matched root-reviewed source/build pin; no replacement response or extra HTTP download.'};
 const diagnosticSecrets=new Set();
 let browser,server,meter,timer,stage='launch',meterBusy=false,fatal;
 report.recorder={waitMs:500,maxGapMs:15000,pendingReads:0,lastSuccessfulAtMs:null};report.timeline=[];
@@ -129,8 +137,16 @@ async function tab(label){
  page.on('pageerror',error=>issue('pageerror',error.message));
  page.on('console',message=>{if(['error','warning'].includes(message.type()))issue('console-'+message.type(),message.text());});
  page.on('requestfailed',request=>issue('requestfailed',routeKind(request.url())));
+ const entryTasks=[],entryProof={context:label==='S03 Host'?'host':'guest',path:entryUrl.pathname,verified:false};report.sourcePin.entries.push(entryProof);
  page.on('response',response=>{
   const category=routeKind(response.url()),key=category+':'+response.status();report.http.statuses[key]=(report.http.statuses[key]||0)+1;
+  if(response.url()===entryUrl.href&&response.request().resourceType()==='script'){
+   const task=response.body().then(body=>{
+    Object.assign(entryProof,{status:response.status(),bytes:body.length,sha256:createHash('sha256').update(body).digest('hex')});
+    entryProof.verified=entryProof.status===200&&entryProof.sha256===entrySha256&&(expectedEntry.bytes===null||entryProof.bytes===expectedEntry.bytes);
+    if(!entryProof.verified)fatal('public-entry-hash-mismatch');
+   }).catch(()=>{entryProof.readFailed=true;fatal('public-entry-read-failed');});entryTasks.push(task);
+  }
   if(['room-create','room-join'].includes(category)&&response.request().method()==='POST'&&response.status()===201){
    const pending=response.json().then(body=>{
     for(const value of [body.token,body.signalToken,body.code,body.peerId,body.hostId,...(body.ice?.iceServers||[]).flatMap(s=>[s.username,s.credential])])if(typeof value==='string'&&value)diagnosticSecrets.add(value);
@@ -149,7 +165,12 @@ async function tab(label){
  cdp.on('Network.dataReceived',event=>record(event.requestId,Math.max(0,event.encodedDataLength||0)));
  cdp.on('Network.loadingFinished',event=>record(event.requestId,Math.max(0,event.encodedDataLength||0),true));
  await page.goto(site,{waitUntil:'domcontentloaded',timeout:timeout(30000)});
+ const moduleEntries=await page.locator('script[type="module"][src]').evaluateAll(nodes=>nodes.map(node=>node.src));
+ entryProof.domReferenceMatches=moduleEntries.length===1&&moduleEntries[0]===entryUrl.href;
+ check(entryProof.domReferenceMatches,'public-entry-reference-mismatch');
  await page.locator('#title.show').waitFor({timeout:timeout(35000)});await page.locator('#name').fill(label);
+ check(entryTasks.length>0,'public-entry-not-observed');
+ await bound(Promise.all(entryTasks),timeout(3000),'public-entry-check-timeout');check(entryProof.verified,'public-entry-hash-mismatch');
  return page;
 }
 try{
@@ -161,6 +182,8 @@ try{
    '--disable-background-timer-throttling','--disable-renderer-backgrounding']});
   browser=await chromium.connect(server.wsEndpoint());
   markStage('production-boot');const [host,guest]=await Promise.all([tab('S03 Host'),tab('S03 Guest')]);
+  check(report.sourcePin.entries.length===2&&report.sourcePin.entries.every(entry=>entry.verified&&entry.domReferenceMatches),'public-source-pin-unverified');
+  report.sourcePin.verified=true;report.checks.publicEntryIdentity=true;
   await waitFor(rows=>rows.every(r=>!r.ui.privateDevHookPresent),5000,'production-dev-hook-or-recorder-unavailable');report.checks.productionWithoutPrivateHandle=true;
   meter=setInterval(async()=>{if(meterBusy)return;meterBusy=true;try{await sample();}catch{fatal('recorder-metrics-unavailable');}finally{meterBusy=false;}},800);
   markStage('host-ui');await host.locator('#btn-host').click();await host.locator('#lobby.show').waitFor({timeout:timeout(30000)});
