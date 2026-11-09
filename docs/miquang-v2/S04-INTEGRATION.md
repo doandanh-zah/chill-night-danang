@@ -1,6 +1,6 @@
 # S04 render integration — V2
 
-Checkpoint e153ad058f0a7024e8dfb075e19fff33a0e41e71; implementation 3a2a249b4557daca04b2cb12eb2415ce11f9f0e5. No changes to Game, main, world, city or actors. Coordinator integrates the adapter; this branch alone does not change the active game's torches.
+Checkpoint e153ad058f0a7024e8dfb075e19fff33a0e41e71; torch implementation 3a2a249b4557daca04b2cb12eb2415ce11f9f0e5; analog/source follow-up e6119d9d17329d58e5393f9989523de717c094ba. No changes to Game, main, world, city or actors. Coordinator integrates the torch adapter; this branch alone does not change the active game's torches. The compatible PostFX update supplies light analog texture by default.
 
 ## S02 exact hooks
 
@@ -51,3 +51,30 @@ Equivalent existing `mesh.userData.keepVisible = true` is supported. This opts v
 ## Validation boundary
 
 `node --test tools/s04-render/miquang-render.test.mjs` and `node tools/s04-render/verify.mjs` pass CPU checks. `node tools/s04-render/miquang-light-probe.mjs` is guarded by S01-GPU-DONE marker (or explicit coordinator grant). It uses a labelled synthetic PBR+lightmap receiver fixture; its result is not V2 gameplay acceptance. Integrated before/after must use identical actual movement, current AI, scene, quality and dimensions, identify the exact combined head, and report captures/AI movement rather than freezing them. Viewport/CPU throttling is not real-phone FPS. Shader camera UV warp remains absent; existing postfx is unchanged.
+
+## Analog/VHS addition — ATMOSPHERE.md adopted
+
+Read owner addition baba01c at coordinator/docs/miquang-v2/ATMOSPHERE.md. Existing four-argument PostFX constructor and render(t,fear,hit,dead) remain compatible. Default is light, observable grain/scan/color bleed; no extra pass, bloom or barrel distortion. Small horizontal tracking/colored sampling stays within half-texel bounds. Only world canvas is processed, never DOM HUD/modal/mic. No gameplay or actor IDs are added.
+
+```js
+import { ANALOG_PRESETS } from './miquang/render/index.js';
+// Optional fifth argument at creation; S02 owns persistence/settings UI.
+const post = new PostFX(renderer, scene, camera, quality, {
+  analog: { enabled: true, intensity: ANALOG_PRESETS.light, reducedMotion },
+});
+// Live settings change; light=.35, retro=.7, off=0 (or enabled:false).
+post.setAnalog({ enabled: true, intensity: ANALOG_PRESETS[selectedMode], reducedMotion });
+// Accepted event uses INTERNAL last-render clock. Do not pass game/network time.
+post.triggerAnalog('threat'); // also 'capture' or 'stress'; returns accepted boolean
+// Once at pause, once before resume, and on round replacement/replay if reusing
+// PostFX. Clears queued events/envelope/old clock. No stale high-stress edge.
+post.resetAnalog();
+// Existing disposal unchanged; all analog methods harmless after dispose.
+post.dispose();
+```
+
+Triggers are visual-only, no acknowledgement/network/replayed snapshot side effects. Global cooldown6s; one smooth0.36s envelope. Sustained render fear/stress >=.75 triggers only once until below.4 and a new rising edge after cooldown. A reset disarms this automatic edge until calm, while explicit fresh events remain allowed. Low quality and reduced-motion use static mild grain/scan, zero chroma offset/tracking/burst. Changing reducedMotion live is immediate. The system matchMedia preference is read at construction; S02's media-change listener should call setAnalog with the new boolean (and persist only a deliberate override). Set enabled:false/intensity:0 for completely clean output; turning off cancels a pending burst.
+
+CPU `node --test tools/s04-render/miquang-analog.test.mjs tools/s04-render/miquang-render.test.mjs` passes8 cases including20/30/60/144fps envelope/cooldown, stress gating, bad clocks/parameters and resume/reset. GPU fixture tools/s04-render/miquang-analog-preview.html has Off/Light/Retro, reduced-motion, event and route-camera controls; it is a map fixture without gameplay/AI. GPU regression and Low/High ×1/8 light/off/light/burst benchmark remain gated by S01 marker. Earlier statement 'existing postfx is unchanged' applies only to the initial torch commit and is superseded by this owner-requested addition.
+
+Absurd render times (<0, >1e9 seconds, NaN/Infinity) are ignored without advancing/poisoning the cooldown clock or generating a stress edge. Grain phase wraps every1024s and stays below12288; normal frames recover after invalid clocks. The unused legacy time uniform is bounded too. This hardening is not evidence about the previously reported black panel.
