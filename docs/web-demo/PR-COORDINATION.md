@@ -22,7 +22,7 @@ Owner instruction, 2026-11-09: continuously check the five chats, assign remaini
 ## Coordinator review findings sent back
 
 1. **Gameplay malformed-state crash, reproduced:** `validMessage({t:'st',x:1,z:2})` passes generic transport checks. `Game.onMessage` then assigns missing yaw/pitch to the remote player, and `Game.makeSnap` throws on `.toFixed()`. S02 owns semantic message validation and regression; S03 was informed that structural transport validation is insufficient. No claim of fix until the resulting commit is checked.
-2. **Character cleanup missing:** `Game.destroy` removes remote PlayerView and MonsterView roots but does not invoke their existing `dispose()` methods. Those methods release owned material/geometry/tag/mixer resources while preserving shared assets. S02 owns the correction and Game-level replay cleanup evidence. World/PostFX-only cleanup tests do not cover this path.
+2. **Cleanup suspicion withdrawn after caller inspection:** `Game.destroy` alone does not dispose character views, but `main.js::disposeRound()` already invokes MonsterView/PlayerView disposal immediately afterward. Normal replay leakage was not established; S02 was informed of the correction. Verify the complete caller lifecycle before changing cleanup ownership or asserting a leak.
 
 ## Review acceptance
 
