@@ -1,55 +1,56 @@
 import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {resolve,dirname} from 'node:path';
-import {fileURLToPath,pathToFileURL} from 'node:url';
-import {LIMITS,requireGrant} from './plan.mjs';
+import {resolve} from 'node:path';
+import {LIMITS} from './plan.mjs';
+import {RUN_BUDGET,requireRunConfig,readBrokerPlan,frontendOptions} from './runner-config.mjs';
 import {installController} from './browser-controller.mjs';
-const ownRoot=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const proposal={preparedOnly:true,gpuLaunched:false,roles:{host:'chef: wood first, batch cookware, stock, garnish/bowl, meal and hold',guest:'provisioner: typed trade, cash/transfer, altar, real vendor'},limits:LIMITS,requires:['root approval AFTER S04 GPU release','pristine composed source with approved vendor audio A and credits','S02_COOP_SOURCE_REF 40-character SHA plus identical root-issued S02_COOP_GPU_GRANT','separate frozen worktree; no HMR or source patching'],boundary:'CPU preparation only; no game playthrough proven'};
+const proposal={preparedOnly:true,gpuLaunched:false,roles:{host:'chef: wood first, batch cookware, stock, garnish/bowl, meal and hold',guest:'provisioner: typed trade, cash/transfer, altar, real vendor'},limits:{...LIMITS,bootMs:RUN_BUDGET.bootMs,cleanupMs:RUN_BUDGET.cleanupMs},network:'S03-owned reviewed normal relay-ready service; Vite env configuration; no Net override',requires:['root approval AFTER S04 GPU release','pristine composed source with approved vendor audio A and credits','S03 fixture JSON path + reviewed SHA256, explicit SSD source/output paths','S02_COOP_SOURCE_REF 40-character SHA plus identical root-issued S02_COOP_GPU_GRANT','separate frozen worktree; no HMR or source patching'],boundary:'CPU preparation only; no game playthrough proven'};
 if(process.argv.includes('--prepare')){console.log(JSON.stringify(proposal,null,2));}
 else{
  // This hard gate occurs before Vite, Playwright, servers or browser imports.
- const sourceRef=process.env.S02_COOP_SOURCE_REF,root=process.env.S02_COOP_SOURCE_ROOT;
- requireGrant({sourceRef,grant:process.env.S02_COOP_GPU_GRANT});if(!root)throw Error('No frozen S02_COOP_SOURCE_ROOT');
+ const {sourceRef,root,out,fixturePath,fixtureHash}=requireRunConfig(process.env);
+ const network=readBrokerPlan(await readFile(fixturePath),fixtureHash);
  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
  const assertFrozen=()=>{if(git('rev-parse','HEAD')!==sourceRef)throw Error('Frozen SHA changed');git('diff','--exit-code','HEAD','--');if(git('ls-files','--others','--exclude-standard','--','src','public','index.html','tools/s02-coop-v2'))throw Error('Untracked served source');};
  assertFrozen();
- const out=resolve(process.env.S02_COOP_OUT||ownRoot+'/raw/verification/s02-coop-'+sourceRef.slice(0,8));await mkdir(out,{recursive:true});
  const paths=git('ls-files','src','public','index.html','package.json','package-lock.json','tools/s02-coop-v2').split('\n').filter(Boolean),hashes={};
  for(const p of paths)hashes[p]=createHash('sha256').update(await readFile(resolve(root,p))).digest('hex');
- const report={sourceRef,sourceRoot:root,sourceHashes:hashes,roles:proposal.roles,limits:LIMITS,status:'starting',gpuLaunched:false,fullPlaythrough:false,errors:[],consoleErrors:[],boundary:'two browser contexts, actual normal wall-clock Game; local managed PeerJS DIRECT, not WAN/TURN/real mic/physical device; scripted Input and DOM UI; observed camera/LOS callouts are test-side cooperation, not voice verification'};
+ const report={sourceRef,sourceRoot:root,sourceHashes:hashes,fixturePlanSha256:fixtureHash,network:{...network,owner:'S03',serviceStoppedByHarness:false,rotationAdapterExecuted:false},roomReleases:[],roomAdmissions:[false,false],roles:proposal.roles,limits:proposal.limits,status:'starting',gpuLaunched:false,fullPlaythrough:false,errors:[],consoleErrors:[],boundary:'two browser contexts, actual normal wall-clock Game; S03 normal local relay-ready broker, default requireRelay; candidate route observed separately, not WAN/TURN/real mic/physical device; scripted Input and DOM UI; observed camera/LOS callouts are test-side cooperation, not voice verification'};
  const save=()=>writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2));
- let browser,vite,network,pages=[];
+ report.harnessHashes={};for(const name of ['run.mjs','runner-config.mjs','plan.mjs','browser-controller.mjs','lifecycle.mjs'])report.harnessHashes[name]=createHash('sha256').update(await readFile(new URL(name,import.meta.url))).digest('hex');
+ report.harnessHashes['s04-fixture-policy']=createHash('sha256').update(await readFile(new URL('../s04-render/capture-game-policy.mjs',import.meta.url))).digest('hex');
+ for(const name of ['plan.mjs','browser-controller.mjs'])if(report.harnessHashes[name]!==hashes['tools/s02-coop-v2/'+name])throw Error('External controller/policy differs from frozen served source: '+name);
+ await mkdir(out,{recursive:true});await writeFile(resolve(out,'ATTEMPT-STARTED'),'One root-granted co-op attempt; preserve failures.\n',{flag:'wx'});
+ let browser,vite,pages=[];
  const pause=ms=>new Promise(r=>setTimeout(r,ms));
  const bounded=(job,ms,what)=>Promise.race([job,new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error(what+' timed out')),ms);t.unref();})]);
  try{
   const{createServer}=await import('vite'),{chromium}=await import('playwright');
-  vite=await createServer({root,configFile:false,cacheDir:resolve(out,'vite-cache'),logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false}});await vite.listen();
-  const origin='http://127.0.0.1:'+vite.httpServer.address().port;
-  const{createNetworkService}=await import(pathToFileURL(resolve(root,'server/network.mjs'))),{readConfig}=await import(pathToFileURL(resolve(root,'server/network-config.mjs')));
-  network=createNetworkService({...readConfig({NETWORK_ALLOW_DIRECT:'true'}),origins:[origin]});await new Promise(r=>network.server.listen(0,'127.0.0.1',r));
-  const backend='http://127.0.0.1:'+network.server.address().port;
-  browser=await chromium.launch({headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']});report.gpuLaunched=true;
-  const bootStarted=Date.now();
+  const bootStarted=Date.now(),remainingBoot=(max=15000)=>{const left=RUN_BUDGET.bootMs-(Date.now()-bootStarted);if(left<=0)throw Error('120-second boot budget');return Math.min(max,left);};
+  vite=await createServer(frontendOptions({root,out,network}));await bounded(vite.listen(),remainingBoot(15000),'frontend listen');
+  const origin=network.origin;
+  browser=await chromium.launch({headless:true,timeout:remainingBoot(15000),args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']});report.gpuLaunched=true;
   for(let i=0;i<2;i++){
-   const context=await browser.newContext({viewport:{width:1000,height:700},deviceScaleFactor:1}),page=await context.newPage();pages.push(page);page.setDefaultTimeout(15_000);
+   const context=await bounded(browser.newContext({viewport:{width:1000,height:700},deviceScaleFactor:1}),remainingBoot(),'context'),page=await bounded(context.newPage(),remainingBoot(),'page');pages.push(page);page.setDefaultTimeout(15_000);
    page.on('pageerror',e=>report.errors.push({actor:i,message:e.message.slice(0,300)}));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push({actor:i,message:m.text().slice(0,300)});});
    await page.addInitScript(()=>localStorage.setItem('cnd.settings',JSON.stringify({quality:'low',fps:30,analog:'light',vol:.3,ambVol:.4})));
-   await bounded((async()=>{await page.goto(origin);await page.waitForSelector('#title.show');})(),LIMITS.bootMs,'boot');
-   await page.evaluate(async backend=>{(await import('/src/i18n.js')).setLang('vi');const{Net}=await import('/src/net.js'),setup=Net.prototype.setup;Net.prototype.setup=function(code){this.options.serviceUrl=backend;this.options.requireRelay=false;return setup.call(this,code);};},backend);
+   page.on('response',response=>{try{const url=new URL(response.url());if(url.origin===network.serviceUrl&&url.pathname==='/api/session'&&response.request().method()==='DELETE')report.roomReleases.push({actor:i,status:response.status()});}catch{}});
+   await page.goto(origin,{timeout:remainingBoot(LIMITS.bootMs)});await page.waitForSelector('#title.show',{timeout:remainingBoot(LIMITS.bootMs)});
+   await bounded(page.evaluate(async()=>{(await import('/src/i18n.js')).setLang('vi');}),remainingBoot(),'language');
    const renderer=await page.evaluate(()=>{const gl=__cnd.post.renderer.getContext(),d=gl.getExtension('WEBGL_debug_renderer_info');return d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);});
    if(!/Metal|Apple/.test(renderer))throw Error('Software/unexpected renderer: '+renderer);(report.renderers??=[]).push(renderer);
   }
-  report.bootMs=Date.now()-bootStarted;
-  await pages[0].locator('#name').fill('S02 Chef');await pages[0].locator('#btn-host').click();await pages[0].waitForSelector('#lobby.show');
-  const code=await pages[0].locator('#lobby-code').textContent();await pages[1].locator('#name').fill('S02 Provisioner');await pages[1].locator('#code').fill(code);await pages[1].locator('#btn-join').click();await pages[1].waitForSelector('#lobby.show');
-  await pages[0].waitForFunction(()=>document.querySelectorAll('#lobby-players li').length===2);
-  report.roundStartEpoch=Date.now();await pages[0].locator('#btn-start').click();
-  await bounded(Promise.all(pages.map(p=>p.waitForFunction(()=>window.__cnd?.game?.started))),LIMITS.bootMs,'round readiness');
-  const baseline=await Promise.all(pages.map(p=>p.evaluate(()=>({id:__cnd.game.myId,roundId:__cnd.game.run.roundId,seed:__cnd.game.seed,vendorSpeechReady:__cnd.audio.atmosphere?.vendorSpeechReady===true,version:__cnd.game.run.version}))));report.baseline=baseline;
+  await pages[0].locator('#name').fill('S02 Chef',{timeout:remainingBoot()});await pages[0].locator('#btn-host').click({timeout:remainingBoot()});await pages[0].waitForSelector('#lobby.show',{timeout:remainingBoot()});report.roomAdmissions[0]=true;
+  const code=await pages[0].locator('#lobby-code').textContent({timeout:remainingBoot()});await pages[1].locator('#name').fill('S02 Provisioner',{timeout:remainingBoot()});await pages[1].locator('#code').fill(code,{timeout:remainingBoot()});await pages[1].locator('#btn-join').click({timeout:remainingBoot()});await pages[1].waitForSelector('#lobby.show',{timeout:remainingBoot()});report.roomAdmissions[1]=true;
+  await pages[0].waitForFunction(()=>document.querySelectorAll('#lobby-players li').length===2,null,{timeout:remainingBoot()});
+  report.roundStartEpoch=Date.now();await pages[0].locator('#btn-start').click({timeout:remainingBoot()});
+  await bounded(Promise.all(pages.map(p=>p.waitForFunction(()=>window.__cnd?.game?.started))),remainingBoot(LIMITS.bootMs),'round readiness');report.bootMs=Date.now()-bootStarted;
+  const baseline=await Promise.all(pages.map(p=>p.evaluate(()=>({id:__cnd.game.myId,roundId:__cnd.game.run.roundId,seed:__cnd.game.seed,vendorSpeechReady:__cnd.audio.atmosphere?.vendorSpeechReady===true,horrorReady:__cnd.audio.atmosphere?.diagnostics().horrorReady===true,captureHasScream:__cnd.audio.atmosphere?.diagnostics().captureHasScream===true,requireRelay:__cnd.game.net.session?.requireRelay===true,relayReady:__cnd.game.net.session?.ice?.relayReady===true,serviceUrl:__cnd.game.net.session?.base,version:__cnd.game.run.version}))));report.baseline=baseline;
   if(baseline[0].roundId!==baseline[1].roundId||baseline[0].seed!==baseline[1].seed)throw Error('Round identity mismatch');
   if(!baseline.every(b=>b.vendorSpeechReady))throw Error('Approved vendor audio A not ready in frozen source; no silent substitution');
+  if(!baseline.every(b=>b.requireRelay&&b.relayReady&&b.serviceUrl===network.serviceUrl))throw Error('Normal S03 requireRelay/relay-ready broker not confirmed');
+  if(!baseline.every(b=>b.horrorReady&&b.captureHasScream))throw Error('Horror score or capture scream is not ready');
   const chefId=baseline[0].id;
   await Promise.all(pages.map((p,i)=>p.evaluate(installController,{role:i===0?'chef':'provisioner',chefId,sourceRef})));
   report.status='running';let lastMilestones='',lastSnapshot=0,victoryDeadline=0;
@@ -68,14 +69,20 @@ else{
   if(report.status==='running'){report.status='stopped';report.stopReason='wall-budget';}
  }catch(error){report.status='failed';report.failure=String(error.stack);}
  finally{
-  report.endedEpoch=Date.now();
-  for(let i=0;i<pages.length;i++)try{await bounded(pages[i].evaluate(()=>window.__s02Coop?.stop('driver-teardown')),3000,'controller stop');const evidence=await bounded(pages[i].evaluate(async()=>({...await window.__s02Coop?.evidence(),transportFailure:window.__cnd?.transportFailure})),5000,'final evidence');await writeFile(resolve(out,`actor-${i}.json`),JSON.stringify(evidence,null,2));await bounded(pages[i].screenshot({path:resolve(out,`final-${i}.png`)}),5000,'final screenshot');}catch(error){(report.teardownErrors??=[]).push(String(error.message));}
-  for(const [key,cleanup]of [['browserClosed',()=>browser?.close()],['viteClosed',()=>vite?.close()],['localRoomClosed',async()=>{if(network){network.server.closeAllConnections();await network.close();}}]]){try{await bounded(Promise.resolve().then(cleanup),10000,key);report[key]=true;}catch(error){report[key]=false;report.status='failed';(report.teardownErrors??=[]).push(String(error.message));}}
+  report.endedEpoch=Date.now();const cleanupDeadline=Date.now()+RUN_BUDGET.cleanupMs,cleanupBound=(job,max,label)=>bounded(job,Math.max(1,Math.min(max,cleanupDeadline-Date.now())),label);
+  for(let i=0;i<pages.length;i++)try{await cleanupBound(pages[i].evaluate(()=>window.__s02Coop?.stop('driver-teardown')),3000,'controller stop');const evidence=await cleanupBound(pages[i].evaluate(async()=>({...await window.__s02Coop?.evidence(),transportFailure:window.__cnd?.transportFailure})),5000,'final evidence');await writeFile(resolve(out,`actor-${i}.json`),JSON.stringify(evidence,null,2));await cleanupBound(pages[i].screenshot({path:resolve(out,`final-${i}.png`)}),5000,'final screenshot');}catch(error){(report.teardownErrors??=[]).push(String(error.message));}
+  // Collect both final states first, then normal UI quit guest before host.
+  for(const page of [...pages].reverse())try{await cleanupBound(page.evaluate(()=>{const id=window.__cnd?.game?.finished?'btn-end-menu':'btn-quit';document.getElementById(id)?.click();}),3000,'UI quit');}catch(error){(report.teardownErrors??=[]).push(String(error.message));}
+  const releaseDeadline=Math.min(Date.now()+5000,cleanupDeadline);
+  while(Date.now()<releaseDeadline&&report.roomAdmissions.some((admitted,actor)=>admitted&&!report.roomReleases.some(r=>r.actor===actor&&r.status===204)))await pause(100);
+  report.roomLeaseReleaseConfirmed=[0,1].map(actor=>report.roomReleases.some(r=>r.actor===actor&&r.status===204));
+  if(report.roomAdmissions.some((admitted,actor)=>admitted&&!report.roomLeaseReleaseConfirmed[actor])){report.status='failed';(report.teardownErrors??=[]).push('Admitted room lease DELETE204 not confirmed');}
+  for(const [key,cleanup]of [['browserClosed',()=>browser?.close()],['viteClosed',()=>vite?.close()]]){try{await cleanupBound(Promise.resolve().then(cleanup),10000,key);report[key]=true;}catch(error){report[key]=false;report.status='failed';(report.teardownErrors??=[]).push(String(error.message));}}
   try{assertFrozen();for(const[p,hash]of Object.entries(hashes))if(createHash('sha256').update(await readFile(resolve(root,p))).digest('hex')!==hash)throw Error('Source bytes changed: '+p);}catch(error){report.status='failed';report.failure=String(error.message);report.fullPlaythrough=false;}
-  await save();console.log(JSON.stringify({status:report.status,fullPlaythrough:report.fullPlaythrough,out,browserClosed:report.browserClosed,viteClosed:report.viteClosed,localRoomClosed:report.localRoomClosed}));
+  await save();console.log(JSON.stringify({status:report.status,fullPlaythrough:report.fullPlaythrough,out,browserClosed:report.browserClosed,viteClosed:report.viteClosed,roomLeaseReleaseConfirmed:report.roomLeaseReleaseConfirmed,networkServiceStoppedByHarness:false}));
  }
- if(!report.fullPlaythrough||report.status!=='won'||report.errors.length)process.exitCode=1;
+ if(!report.fullPlaythrough||report.status!=='won'||report.errors.length||report.consoleErrors.length)process.exitCode=1;
  // Standalone owned CLI: all evidence/cleanup above is awaited before leaving
  // any residual library handles. Do not force-exit after failed GPU cleanup.
- if(report.browserClosed&&report.viteClosed&&report.localRoomClosed){await new Promise(r=>process.stdout.write('',r));process.exit(process.exitCode||0);}
+ if(report.browserClosed&&report.viteClosed){await new Promise(r=>process.stdout.write('',r));process.exit(process.exitCode||0);}
 }
