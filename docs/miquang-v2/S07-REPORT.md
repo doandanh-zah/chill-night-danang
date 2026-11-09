@@ -1,0 +1,43 @@
+# S07 delivery report
+
+Date: 2026-11-09 (Asia/Ho_Chi_Minh). Worktree: `/private/tmp/chillnight-miquang-v2-20261109/s07`. Branch: `codex/miquang-v2-s07`, based on `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. **Tested implementation SHA: `bd46055ecf7c92012436a2d3e18cb768c680b9a7`** (delivery docs committed separately). PR metadata follows after publication.
+
+## Implemented
+
+- Pure host economy exports, wallets, seeded shop capacities and stable tourist valuations; atomic stock/cash/goods receipts; strict action/context validation; compare-and-swap revision and bounded replay/receipt caches.
+- Water purchase → entered offer → immediate accept / counteroffer accept / reject / expiry. Above 60,000 game VND requires explicit risky confirmation then requests **one life from S02's shared team authority**. No independent life counter or per-player three-life pool.
+- Six distinct inventory slots, bounded stacks, aggregate batch validation, slot reuse, item drops/pickup, team cash transfers, vendor-stop authority hook, immutable snapshot data.
+- Bounded stock/cash recovery; consolidated persistent safe-site drops after capture or all eight players disconnect; join/rejoin hooks without duplicated starting resources. World resource caps bound pool size while retaining recoverability.
+- Complete fallback catalog using canonical contract IDs, optional injected/validated Claude data with no hard imports. All monetary values are game balance, not real shopping guidance.
+- Headless HUD controller and optional isolated DOM adapter for buy/deal/inventory: numeric input, announced errors, counteroffers, reject, explicit shared-life confirmation/cancel, keyboard focus preservation, touch targets and disposal.
+- No Game/main/net/life counter/other owner's module edits. Original shared WIP untouched. No merge or production deployment.
+
+## Actual verification
+
+1. `node --test tools/miquang-economy-test.mjs`: **20/20 pass**. Meaningful sequences include concurrent cash/last-stock/drop pickup, water double-spend, detached immutable rejection, cash conservation, missing-goods counteroffer rejection, single central-life request, strict invalid/NaN/negative/noninteger/oversize/version/round/proximity/dead-actor checks, prototype-coercion attack payloads, stale replay after cache eviction, recovery caps and all-player disconnect/rejoin. Deterministic hostile sequence: 1,200 operations across eight actors.
+2. `node tools/miquang-economy-balance.mjs`: **128/128 runs pass**, 32 seeds × 1/8 players × standard/sparse cash/tourist anchors. Each run earns funds via actual pickup/buy/sale/reply/transfer reducers, recovers a captured actor's holdings, and buys all 19 fixed purchases for 199,000 game VND. Explicit fake ritual sink consumes each delivered item to model six-slot staged delivery; no ghost/navigation/cooking/network timing is simulated.
+
+| Players | Cash sites / tourists | Sales | Fixture clock to full shopping | Max completed snapshot |
+|---|---|---|---|---|
+| 1 | 3 / 4 | 27–30 | 97–111.25s | 4,837 bytes |
+| 1 | 1 / 1 | 29–32 | 361.25–400.50s | 4,407 bytes |
+| 8 | 3 / 4 | 27–30 | 102.75–117.00s | 4,845 bytes |
+| 8 | 1 / 1 | 29–32 | 369.50–408.75s | 4,415 bytes |
+
+These are economy-only lower bounds with zero path travel, not 20-minute playable-round evidence. Sparse anchors verify even one reachable cash pile and one tourist keep positive progression; budget remains fixed across party sizes. Actual cost/timing must be revisited with S08 recipe quantities, real routes, vendor interception, chase and final injected C1 catalog.
+
+3. Standalone UI test command:
+
+```sh
+MIQUANG_PLAYWRIGHT_MODULE=/Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game/node_modules/playwright/index.mjs node tools/miquang-economy-ui-smoke.mjs
+```
+
+**PASS** headless Chromium with `--disable-gpu`, 1280×800 and 360×740: keyboard invalid input, counteroffer accept/reject, focus survives same-revision update, risk cancel/confirm, exactly one life request, buying, 44px minimum button height, no horizontal overflow, no page exceptions, dispose removes DOM. This is a standalone module DOM fixture, not a whole-game benchmark, physical phone test or GPU slot claim. Portable usage in an installed checkout: `node tools/miquang-economy-ui-smoke.mjs`; environment override only locates the existing shared Playwright installation without changing package manifests.
+
+4. `git diff --check`: pass. Node ESM imports exercise all economy modules and browser module imports exercise the DOM adapter. No new dependencies or package changes. Full game bundle/integrated quest test is reserved for the combined S02 integration; no claim it has been run here.
+
+## Integration requirements and limits
+
+See [S07-INTEGRATION.md](./S07-INTEGRATION.md) for payload tables and exact hooks. Coordinator acceptance required for the `expectedRevision` economy envelope extension and host-only `dropSiteId`/`stoppedVendorIds` fields; S07 deliberately did not mutate shared contract/schema. Adapt real S01 shop kinds/anchors and S05 vendor ID, use host-observed proximity and stopped state, route life events to centralized deduplicating shared-three-life authority, call capture/disconnect/join hooks, and commit S08 consumption/grants with ritual state atomically. Do not stamp a fresh revision onto an old/replayed client intent.
+
+Final visual assets, ghost pursuit, cook/altar simulation, mic/network replication, central event ordering, real-map reachability, physical-device FPS and a full solo/co-op win/loss/replay remain unverified here. Existing production was not touched.
