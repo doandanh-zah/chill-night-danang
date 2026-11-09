@@ -1,6 +1,6 @@
 # S05 integration — street and organic audio
 
-Implementation commit `9923fa47eb7a65c0726e58abd7810461daf36fcf`, draft [PR43](https://github.com/doandanh-zah/chill-night-danang/pull/43), base `main`; coordination ancestor `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Root/S02 assembles other owners. No central Game, lives, economy, network, city or actor files are changed by S05.
+Implementation commit `91a77ca26708154ff46f0b817c31bdabf93ecc0a`, draft [PR43](https://github.com/doandanh-zah/chill-night-danang/pull/43), base `main`; coordination ancestor `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Root/S02 assembles other owners. No central Game, lives, economy, network, city or actor files are changed by S05.
 
 ## Host simulation and time
 
