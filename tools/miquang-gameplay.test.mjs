@@ -111,3 +111,8 @@ test('default navigation starts at cash, then water and live tourists, and uses 
  s.economy.wallets.p0=0;s.economy.inventories.p0={bottled_water:1};s.street.tourists[0].state='wandering';assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).type,'tourist');
  s.economy.inventories.p0.stove_frame=1;assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).type,'kitchen');
 });
+
+test('actual Game request preserves a UI quote revision and only fills fresh non-dialog intents',async()=>{
+ const g=Object.create(Game.prototype),sent=[];Object.assign(g,{started:true,finished:false,actionSerial:0,run:{roundId:'round-quoted-ui'},projection:()=>({economy:{revision:11}}),network:{sendAction:async action=>{sent.push(action);return{accepted:true};}}});
+ await g.request({kind:'offer_water',touristId:'t0',price:90000,confirmRisk:true,expectedRevision:7});await g.request({kind:'cash_pickup',cashSiteId:'cash0'});assert.equal(sent[0].expectedRevision,7);assert.equal(sent[1].expectedRevision,11);assert.notEqual(sent[0].actionId,sent[1].actionId);
+});

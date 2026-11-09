@@ -2,6 +2,7 @@ import {getLang} from '../../i18n.js';
 import {label,money,errorText} from './text.js';
 export const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function parsePrice(value,max){if(typeof value!=='string'||!/^\d{1,7}$/.test(value.trim()))return null;const n=Number(value);return Number.isSafeInteger(n)&&n>0&&n<=max?n:null;}
+const ECONOMIC=new Set(['cash_pickup','shop_buy','vendor_buy','offer_water','trade_reply','drop_item','take_item','transfer_cash']);
 export class GameplayUI{
  constructor(game){this.game=game;this.dialog=document.getElementById('mq-dialog');this.form=document.getElementById('mq-form');this.target=null;this.pending=false;this.lastError='';
   this.closeHandler=()=>this.close();document.getElementById('mq-close').onclick=this.closeHandler;
@@ -26,7 +27,7 @@ export class GameplayUI{
   if(!this.target||!s.economy)return null;const t=this.target,e=s.economy,id=this.game.myId,inv=e.inventories[id]||{};
   let value;
   if(t.type==='shop'||t.type==='vendor')value=[e.wallets[id],inv,e.shops[t.id]?.stock,t.type==='vendor'?[s.street?.vendor.state,s.street?.vendor.stoppedUntil]:null];
-  else if(t.type==='tourist'){const tourist=e.tourists[t.id];value=[inv.bottled_water,tourist?.offer,tourist?.window,(tourist?.availableAt??0)<=(this.game.now??0),s.street?.tourists?.find(x=>x.id===t.id)?.state];}
+  else if(t.type==='tourist'){const tourist=e.tourists[t.id];value=[e.wallets[id],inv.bottled_water,tourist?.offer,tourist?.window,(tourist?.availableAt??0)<=(this.game.now??0),s.street?.tourists?.find(x=>x.id===t.id)?.state];}
   else if(t.type==='kitchen')value=[s.ritual.kitchen,inv];
   else if(t.type==='altar')value=[s.ritual.altar,s.ritual.kitchen?.served,inv];
   else if(t.type==='inventory')value=[e.wallets,inv,Object.values(s.players).map(p=>[p.id,p.connected])];
@@ -38,15 +39,17 @@ export class GameplayUI{
   if(this.dialogSignature(snapshot)!==this.renderSignature)this.render();
   for(const el of this.form.querySelectorAll('[data-wait-until]')){const seconds=Math.max(0,Math.ceil((Number(el.dataset.waitUntil)-(this.game.now??0))/1000)),text=(this.vi?'Đang nấu · ':'Cooking · ')+seconds+'s';if(el.textContent!==text)el.textContent=text;}
  }
- open(target){this.lastRenderedKey=null;this.lastError='';this.target=target;this.game.cancelHold();this.game.input.enabled=false;this.game.input.keys.clear();this.game.input.resetTouchState();this.render();if(!this.dialog.open)this.dialog.showModal();this.game.input.releaseLock();this.form.querySelector('input,button,select')?.focus();}
+ open(target){if(this.disposed)return;this.lastRenderedKey=null;this.lastError='';this.target=target;this.game.cancelHold();this.game.input.enabled=false;this.game.input.keys.clear();this.game.input.resetTouchState();this.render();if(!this.dialog.open)this.dialog.showModal();this.game.input.releaseLock();this.form.querySelector('input,button,select')?.focus();}
  close(resume=true){this.dialog.close();this.target=null;this.lastRenderedKey=null;this.lastError='';this.game.cancelHold();this.game.input.keys.clear();this.game.input.resetTouchState();if(resume&&!this.game.finished){this.game.input.enabled=true;this.game.input.requestLock();}}
- feedback(result){this.pending=false;const el=document.getElementById('mq-error');if(!result.accepted){this.lastError=errorText(result.reason,getLang());if(el)el.textContent=this.lastError;this.form.querySelectorAll('button').forEach(b=>b.disabled=false);}else if(this.target){this.lastError='';this.needsRefresh=true;this.render();}}
- async send(action){if(this.pending)return;this.pending=true;this.lastError='';this.form.querySelectorAll('button').forEach(b=>b.disabled=true);const result=await this.game.request(action);if(!result.accepted||this.game.isHost)this.feedback(result);}
+ feedback(result){if(this.disposed)return;this.pending=false;const el=document.getElementById('mq-error');if(!result.accepted){this.lastError=errorText(result.reason,getLang());if(el)el.textContent=this.lastError;this.form.querySelectorAll('button').forEach(b=>b.disabled=false);}else if(this.target){this.lastError='';this.render();}}
+ async send(action){if(this.disposed||this.pending)return;this.pending=true;this.lastError='';this.form.querySelectorAll('button').forEach(b=>b.disabled=true);const intent=ECONOMIC.has(action.kind)?{...action,expectedRevision:this.quoteRevision}:action;const result=await this.game.request(intent);if(!result.accepted||this.game.isHost)this.feedback(result);}
  render(){
-  const snapshot=this.game.projection(),target=this.target;if(!target)return;const e=snapshot.economy,id=this.game.myId,inv=e.inventories[id]||{},L=s=>escapeHtml(s),lang=getLang();
+  if(this.disposed)return;const snapshot=this.game.projection(),target=this.target;if(!target)return;const e=snapshot.economy,id=this.game.myId,inv=e.inventories[id]||{},L=s=>escapeHtml(s),lang=getLang();
   const key=target.type+':'+(target.id??''),draft=this.lastRenderedKey===key?[...this.form.querySelectorAll('input[name],select[name]')].map(el=>({name:el.name,value:el.value,checked:el.checked,active:el===document.activeElement,start:el.selectionStart,end:el.selectionEnd})):[];
   const activeButton=document.activeElement?.dataset?.actionKey;
-  this.lastRenderedKey=key;this.renderSignature=this.dialogSignature(snapshot);
+  const nextSignature=this.dialogSignature(snapshot),changed=this.lastRenderedKey===key&&this.renderSignature!==nextSignature;
+  if(changed&&target.type==='tourist')for(const saved of draft)if(saved.name==='risk'&&saved.checked){saved.checked=false;this.lastError=this.vi?'Khách hoặc túi đồ đã đổi. Kiểm tra và xác nhận lại giá.':'The tourist or your holdings changed. Review and confirm the price again.';}
+  this.lastRenderedKey=key;this.renderSignature=nextSignature;this.quoteRevision=e.revision;
   document.getElementById('mq-heading').textContent=target.title;this.form.replaceChildren();
   const p=document.createElement('p');p.textContent=money(e.wallets[id])+' · '+Object.keys(inv).length+'/6';this.form.append(p);
   const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.dataset.actionKey=JSON.stringify(action);b.onclick=()=>this.send(action);this.form.append(b);return b;};
@@ -84,5 +87,5 @@ export class GameplayUI{
   const priceInput=this.form.querySelector('input[name=price]'),risk=this.form.querySelector('.mq-risk');if(priceInput&&risk)risk.classList.toggle('hidden',(parsePrice(priceInput.value,e.limits.price)||0)<=e.limits.riskyAbove);
   if(activeButton&&this.dialog.open)[...this.form.querySelectorAll('button')].find(b=>b.dataset.actionKey===activeButton)?.focus();
  }
- dispose(){this.close(false);this.dialog.removeEventListener('cancel',this.cancelHandler);document.getElementById('mq-close').onclick=null;document.getElementById('btn-inventory').onclick=null;}
+ dispose(){if(this.disposed)return;this.disposed=true;this.close(false);this.dialog.removeEventListener('cancel',this.cancelHandler);document.getElementById('mq-close').onclick=null;document.getElementById('btn-inventory').onclick=null;}
 }

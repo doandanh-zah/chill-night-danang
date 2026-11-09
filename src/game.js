@@ -66,11 +66,11 @@ export class Game extends GameAuthority{
  async request(action){
   if(!this.started||this.finished)return{accepted:false,reason:'round_finished'};
   const snapshot=this.projection(),envelope={roundId:this.run.roundId,actionId:`a:${++this.actionSerial}`,...action};
-  if(ECONOMIC.has(action.kind))envelope.expectedRevision=snapshot.economy.revision;
+  if(ECONOMIC.has(action.kind)&&!Object.hasOwn(action,'expectedRevision'))envelope.expectedRevision=snapshot.economy.revision;
   return this.network.sendAction(envelope);
  }
  receiveSnapshot(s){
-  if(this.isHost||this.destroyed||!this.restore(s))return;const hadProjection=!!this.renderProjection;this.renderProjection=s;if(this.ui.needsRefresh&&this.ui.target){this.ui.needsRefresh=false;this.ui.render();}
+  if(this.isHost||this.destroyed||!this.restore(s))return;const hadProjection=!!this.renderProjection;this.renderProjection=s;
   for(const pose of Object.values(s.players)){const p=this.players.get(pose.id);if(!p)continue;Object.assign(p,pose);p.track.push(s.elapsed*1000,pose.x,pose.z,pose.yaw);}
   const mine=s.players[this.myId];if(mine&&(mine.recoverUntil!==this.lastRecovery||Math.hypot(mine.x-this.me.x,mine.z-this.me.z)>4))this.correctLocal(mine);
   if(hadProjection&&s.teamLives<this.displayLives)this.onLifePresentation(s);this.displayLives=s.teamLives;this.checkEnd();
