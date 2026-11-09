@@ -6,8 +6,8 @@ const target='https://chillnight-network-test-20261109.onrender.com',origin='htt
 const plan=sourcePlan(process.env.S03_SOURCE_ROOT,process.env.S03_EXPECTED_SOURCE_SHA,process.env.S03_NET_TRACE_SHA);
 if(process.argv.includes('--prepare')){console.log(JSON.stringify({prepared:true,...plan,liveRun:false}));process.exit(0);}
 if(process.env.S03_CPU_RELEASED!=='yes')throw Error('root-cpu-release-required');
-const faultOnly=process.argv.includes('--fault-only');
-const report={mode:faultOnly?'controlled-delivery-only':'eight-data-plus-two-media',invokesGameClass:false,at:new Date().toISOString(),source:plan,target,scope:'Eight admitted peers / real domain projection and synthetic host poses-clock, then two forced-TURN fake mics; no Game rendering, physical devices, listening or complete cooking-loop claim',
+const faultOnly=process.argv.includes('--fault-only'),mediaOnly=process.argv.includes('--media-only');
+const report={mode:mediaOnly?'two-media-only':faultOnly?'controlled-delivery-only':'eight-data-plus-two-media',invokesGameClass:false,at:new Date().toISOString(),source:plan,target,scope:'Eight admitted peers / real domain projection and synthetic host poses-clock, then two forced-TURN fake mics; no Game rendering, physical devices, listening or complete cooking-loop claim',
  limits:{seconds:210,sampledCandidateBytes:24*1024*1024},checks:{},phases:[],errors:[],cleanup:[],providerEnvironmentRead:false,environmentBoundary:'Connector has no env-read capability. Verify effective readiness/CORS/auth/ICE; no secret retrieval or mutation.'};
 let browser,vite,hard,meter,reading=false,stage='source-freeze',stopped=false;const allPages=[],active=[],leases=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -60,7 +60,7 @@ try{
  // A cold host may need the actual client's90s idempotent warmup below; fail
  // immediately only on explicit policy errors, never retry an allocating POST.
  check(![401,403,404,429].includes(r.status),'readiness-policy-failed');
- if(!faultOnly){
+ if(!faultOnly&&!mediaOnly){
  stage='eight-admission';const host=await tab(),code=await open(host,null,false);
  report.ice=await host.evaluate(()=>s03v2.iceMetadata());check(report.ice.relayReady&&report.ice.relayPolicy==='relay','relay-not-configured');
  for(const body of [{network:'cnd-internet-1',gameplay:'gameplay-6-night1',mapVersion:plan.mapVersion},{network:'cnd-internet-1',gameplay:plan.gameplayVersion,mapVersion:'incompatible-map-fixture'}]){
@@ -99,6 +99,7 @@ try{
  report.checks.completeResumeAndStaleSnapshotRefusal=true;report.phases.push({phase:'eight-peer-data',peers:8,mediaPairs:0,purchaseItem:purchase.itemId,authority:await host.evaluate(()=>s03v2.audit()),hostTransport:data,guestTransport:await transport(guests[0])});
  await cleanPhase();
  }
+ if(!mediaOnly){
  stage='two-peer-controlled-freeze-trace';
  const faultHost=await tab(),faultCode=await open(faultHost,null,false),faultGuest=await tab();await open(faultGuest,faultCode,false);
  await wait(faultHost,()=>s03v2.roster.length===2);const faultBinding=await faultHost.evaluate(()=>s03v2.setupRound());await faultGuest.evaluate(d=>s03v2.bindGuest(d),faultBinding);await faultHost.evaluate(()=>s03v2.publish());await wait(faultGuest,()=>!!s03v2.projection);
@@ -110,6 +111,7 @@ try{
   observedGuestRateRejection:!!faultTrace?.traces.some(e=>e.reason==='packet-rate-limit'),guestTransport:faultTrace,hostTransport:await transport(faultHost),
   boundary:'Deliberate owned-fixture application delivery hold under15Hz full snapshots +15Hz motion. A reproduced mechanism is not proof of the earlier S02 incident, whose guest trace was absent.'});
  await cleanPhase();
+ }
  if(!faultOnly){
  stage='two-peer-fake-mic';const a=await tab(),voiceCode=await open(a,null,true),b=await tab();await open(b,voiceCode,true);
  await Promise.all([a,b].map(p=>wait(p,()=>s03v2.voice.remotes.size===1&&[...s03v2.voice.remotes.values()].every(r=>r.call.peerConnection?.connectionState==='connected'),null,45000)));
@@ -121,7 +123,9 @@ try{
  check(media.every(r=>r.sentDelta>0&&r.receivedDelta>0&&r.localType==='relay'&&r.remoteType==='relay'),'voice-not-forced-relay');
  check(Object.values(await a.evaluate(()=>s03v2.privacyCheck())).every(Boolean),'voice-privacy-failed');check(await b.evaluate(()=>s03v2.deafenCheck()),'deafen-failed');check(await a.evaluate(()=>s03v2.replaceInput()),'input-replace-failed');
  await a.evaluate(()=>s03v2.retryVoice());await Promise.all([a,b].map(p=>wait(p,()=>s03v2.voice.remotes.size===1&&[...s03v2.voice.remotes.values()].every(r=>r.call.peerConnection?.connectionState==='connected'),null,25000)));
- report.checks.twoPeerTurnMicMuteDeafenBackgroundReplaceRetry=true;report.phases.push({phase:'two-peer-fake-microphone',peers:2,voicePairs:1,media,transports:await Promise.all([a,b].map(transport))});
+ await Promise.all([a,b].map(p=>wait(p,async()=>{const rows=await s03v2.mediaDiagnostics();return rows.length===1&&rows[0].sent>0&&rows[0].received>0&&rows[0].localType==='relay'&&rows[0].remoteType==='relay';},null,20000)));
+ const postRetryMedia=await Promise.all([a,b].map(p=>p.evaluate(async()=>{const [r]=await s03v2.mediaDiagnostics();return{sent:r.sent,received:r.received,localType:r.localType,remoteType:r.remoteType,relayProtocol:r.relayProtocol};})));
+ report.checks.twoPeerTurnMicMuteDeafenBackgroundReplaceRetry=true;report.checks.rtpAfterMediaRetry=true;report.phases.push({phase:'two-peer-fake-microphone',peers:2,voicePairs:1,media,postRetryMedia,transports:await Promise.all([a,b].map(transport))});
  }await meterBytes();check(report.errors.length===0,'browser-errors');report.passed=true;}
 }catch(error){report.failure={stage,code:redactError(error)};report.failureDiagnostics=await Promise.all(active.map(p=>Promise.race([p.evaluate(()=>s03v2.summary()).catch(()=>({fixtureUnavailable:true})),sleep(5000).then(()=>({diagnosticTimeout:true}))])));report.failureTransports=await Promise.all(active.map(p=>Promise.race([transport(p).catch(()=>null),sleep(5000).then(()=>null)])));process.exitCode=1;}
 finally{
