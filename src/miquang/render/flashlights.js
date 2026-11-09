@@ -10,7 +10,7 @@ export const FLASHLIGHT_PROFILE = Object.freeze({
 
 function readVector(value, out) {
   const x = value?.x ?? value?.[0], y = value?.y ?? value?.[1], z = value?.z ?? value?.[2];
-  if (![x, y, z].every(Number.isFinite)) return false;
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return false;
   out.set(x, y, z);
   return true;
 }
@@ -43,7 +43,8 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
       origin.copy(offset).applyMatrix4(camera.matrixWorld);
       direction.copy(localTarget).applyMatrix4(camera.matrixWorld).sub(origin);
     } else if (!readVector(data.origin, origin) || !readVector(data.direction, direction)) return;
-    if (direction.lengthSq() < 1e-12) return;
+    const lengthSq = direction.lengthSq();
+    if (!Number.isFinite(lengthSq) || lengthSq < 1e-12) return;
     direction.normalize();
     light.position.copy(origin);
     light.target.position.copy(origin).addScaledVector(direction, 5);
