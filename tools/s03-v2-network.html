@@ -1,0 +1,64 @@
+<!doctype html><html><meta charset="utf-8"><title>S03 V2 isolated protocol fixture</title><body>
+<p>Protocol / fake-microphone fixture. No Game scene or physical-device claim.</p><button id="mic">Enable fake mic</button>
+<script type="module">
+import {Net} from '/src/net.js';import {Voice} from '/src/voice.js';
+import {GAMEPLAY_VERSION} from '/src/config.js';import {MAP_VERSION} from '/src/geography.js';import {MIQUANG_VERSION} from '/src/miquang/contract.js';
+import * as protocol from '/src/miquang/network/index.js';import {GameAuthority} from '/src/miquang/gameplay/authority.js';
+import {createSectionValidators} from '/src/miquang/gameplay/validation.js';import {economyAnchors} from '/src/miquang/gameplay/adapters.js';
+import * as economy from '/src/miquang/economy/index.js';import * as ritual from '/src/miquang/ritual/index.js';import * as street from '/src/miquang/street/index.js';
+import {generateMiquangLevel} from '/src/level.js';import {buildMiquangAnchors} from '/src/miquang/city/anchors.js';import {createMiquangWorldQueries} from '/src/miquang/city/queries.js';
+const cfg=window.__s03Config;if(GAMEPLAY_VERSION!==MIQUANG_VERSION||GAMEPLAY_VERSION!==cfg.gameplayVersion||MAP_VERSION!==cfg.mapVersion)throw Error('fixture-version-mismatch');
+let net,voice,audio,roster=[],bridge,authority,receiver,anchors,roundId,lastEnvelope,projection,soakTimer,soakSent=0;
+const statuses=[],results=[],rejections=[];const closed=[];
+function bindHost(){
+ const payloadValidators=protocol.createPayloadValidators(),sections=createSectionValidators({anchors,playerIds:roster.map(r=>r.id),streetVersion:street.STREET_VERSION});
+ const gate=protocol.createHostActionGate({roundId,getRun:()=>authority.run,actorForPeer:id=>authority.run.players[id]?.connected&&(id===net.id||net.admissions.has(id))?id:null,
+  buildContext:id=>authority.context(id),applyAction:(id,a)=>{const r=authority.action(id,{version:MIQUANG_VERSION,...a});if(r.accepted)queueMicrotask(()=>publish());return r;},payloadValidators});
+ bridge=protocol.attachMiquangNetwork(net,{hostGate:gate,payloadValidators,sectionValidators:sections,onResult:r=>results.push(r),onRejected:r=>rejections.push(r.reason)});
+}
+function publish(id){authority.run.revision++;lastEnvelope=protocol.makeSnapshotEnvelope(authority.snapshot());const r=bridge.publishSnapshot(authority.snapshot(),id);if(!r.accepted)throw Error('fixture-snapshot-refused');}
+async function close(){
+ clearInterval(soakTimer);const tracks=voice?.stream?.getTracks()||[];bridge?.close();voice?.close();net?.close();if(audio?.ctx.state!=='closed')await audio?.ctx.close();
+ const summary={netClosed:net?.closed===true,peerDestroyed:net?.peer?.destroyed===true,micTracksEnded:tracks.every(t=>t.readyState==='ended'),audioClosed:!audio||audio.ctx.state==='closed'};closed.push(summary);return summary;
+}
+window.s03v2={statuses,results,rejections,closed,get roster(){return roster},get net(){return net},get voice(){return voice},get projection(){return projection},
+ async open(code,media=false){
+  net=new Net({serviceUrl:cfg.serviceUrl,gameplayVersion:GAMEPLAY_VERSION,mapVersion:MAP_VERSION,relayOnly:true,requireRelay:true});
+  net.on('status',s=>statuses.push(s));
+  net.on('message',(m,id)=>{if(net.isHost&&m.t==='hello'){roster.push({id,name:'Fixture'});net.broadcast({t:'lobby',roster});voice?.connectAll(roster.map(r=>r.id));}
+   if(!net.isHost&&m.t==='lobby'){roster=m.roster;voice?.connectAll(roster.map(r=>r.id));}});
+  net.on('reconnected',id=>{if(net.isHost&&bridge)publish(id);});
+  if(code)await net.join(code,{name:'Fixture'});else{await net.host();roster=[{id:net.id,name:'Fixture host'}];}
+  if(media){audio={ctx:new AudioContext()};voice=new Voice(audio,net.peer,net.id);voice.connectAll(roster.map(r=>r.id));}
+  return {code:net.code,token:net.session.member.token}; // runner memory only, never serialized/logged
+ },
+ startSoak(){soakSent=0;soakTimer=setInterval(()=>{publish();net.broadcast({t:'mq_motion',version:MIQUANG_VERSION,roundId,seq:authority.run.revision,at:authority.now,mon:{x:0,z:0,yaw:0,s:'idle',a:'idle',v:0,t:null,w:0}});soakSent+=2;},1000/15);},stopSoak(){clearInterval(soakTimer);return soakSent;},
+ setupRound(){
+  const level=generateMiquangLevel(48271);anchors=economyAnchors(buildMiquangAnchors(level),street);roundId=crypto.randomUUID();
+  authority=new GameAuthority({seed:48271,roundId,playerIds:roster.map(r=>r.id),anchors,modules:{economy,ritual,street},world:createMiquangWorldQueries(level)});authority.isHost=true;
+  const site=anchors.cashSites[0],p=site.approach??site;
+  for(const r of roster){authority.setPose(r.id,{x:p.x,z:p.z});Object.assign(authority.run.players[r.id],{yaw:0,pitch:0,flash:true,holding:false,poseSeq:0,speed:0});}
+  authority.tick(0);bindHost();return{roundId,anchors,playerIds:roster.map(r=>r.id),cashSiteId:site.id,expectedRevision:authority.run.economy.revision};
+ },
+ bindGuest(data){roundId=data.roundId;anchors=data.anchors;const sections=createSectionValidators({anchors,playerIds:data.playerIds,streetVersion:street.STREET_VERSION});
+  receiver=protocol.createSnapshotReceiver({hostPeerId:net.hostConn.peer,roundId,sectionValidators:sections});
+  bridge=protocol.attachMiquangNetwork(net,{snapshotReceiver:receiver,payloadValidators:protocol.createPayloadValidators(),sectionValidators:sections,onSnapshot:s=>projection=s,onResult:r=>results.push(r),onRejected:r=>rejections.push(r.reason)});
+ },publish(){publish();},
+ sendAction:a=>bridge.sendAction(a),sendRaw:m=>net.send(m),
+ audit(){const s=authority.snapshot();return{revision:s.revision,walletTotal:Object.values(s.economy.wallets).reduce((a,b)=>a+b,0),itemTotal:Object.values(s.economy.inventories).flatMap(Object.values).reduce((a,b)=>a+b,0),teamLives:s.teamLives,players:Object.keys(s.players).length,kitchen:s.ritual.kitchen.stage,altarItems:s.ritual.altar.items.length,vendor:s.street.vendor.state};},
+ purchasePlan(actorIndex){const actorId=roster[actorIndex].id,s=economy.economySnapshot(authority.run.economy),wallet=s.wallets[actorId];
+  const itemId=['bottled_water','incense','candles','seasoning'].find(id=>s.items[id].price<=wallet&&s.items[id].price>0);if(!itemId)throw Error('fixture-no-affordable-item');
+  const shop=anchors.shops.find(x=>x.kind===s.items[itemId].shopKind),p=shop.approach??shop;authority.setPose(actorId,{x:p.x,z:p.z});
+  authority.now+=1000;return{roundId,actionId:'one-real-purchase',kind:'shop_buy',expectedRevision:s.revision,shopId:shop.id,itemId,qty:1};
+ },
+ staleSnapshots(peerIndex){const id=roster[peerIndex].id;net.sendTo(id,lastEnvelope);net.sendTo(id,{...lastEnvelope,roundId:'obsolete-round-fixture'});net.sendTo(id,{...lastEnvelope,version:'gameplay-6-night1'});},
+ async mediaDiagnostics(){return voice.diagnostics();},
+ privacyCheck(){voice.setMuted(true);voice.setForeground(false);voice.setForeground(true);const keptMute=voice.muted&&voice.stream.getTracks().every(t=>!t.enabled);voice.setMuted(false);voice.setForeground(false);const background=voice.stream.getTracks().every(t=>!t.enabled)&&voice.sample()===0;voice.setForeground(true);return{keptMute,background,resumed:voice.stream.getTracks().every(t=>t.enabled)};},
+ deafenCheck(){voice.setDeafened(true);const muted=[...voice.remotes.values()].every(r=>r.el?.muted);voice.setDeafened(false);return muted&&[...voice.remotes.values()].every(r=>!r.el?.muted);},
+ async replaceInput(){const old=voice.stream;await voice.setInputDevice('');return old!==voice.stream&&old.getTracks().every(t=>t.readyState==='ended');},
+ retryVoice(){voice.retry();},
+ iceMetadata(){const ice=net.session.ice;const urls=ice.iceServers.flatMap(s=>Array.isArray(s.urls)?s.urls:[s.urls]);return{relayReady:ice.relayReady===true,expiresInSeconds:Math.floor((ice.expiresAt-Date.now())/1000),cloudflareUrls:urls.some(u=>typeof u==='string'&&/\.cloudflare\.com(?::|\/|$)/.test(u)),relayPolicy:net.peer.options.config.iceTransportPolicy};},
+ close,
+};
+document.querySelector('#mic').onclick=async()=>{await audio.ctx.resume();await voice.enableMic();};
+</script></body></html>
