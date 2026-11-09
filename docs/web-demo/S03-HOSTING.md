@@ -1,5 +1,7 @@
 # S03 free hosting checkpoint — 09 Nov 2026
 
+> **Current idle-wake follow-up (09 Nov, 21:31 Asia/Saigon):** one natural provider sleep → readiness observation passed in 13.0 s, including cancel and retry after a 10 s request timeout. [Exact proof, method and limits](S03-IDLE-WAKE.md). The older preparation/deployment checkpoints below are historical; this follow-up supersedes their unmeasured-idle-wake statement.
+
 ## Workspace access status (for root coordination)
 
 Render MCP authentication works. The user has now explicitly confirmed **zah** through the coordinating chat; request-scoped workspace ID is `tea-d7ffeoa8qa3s73di13i0` (no global selector mutation needed).
