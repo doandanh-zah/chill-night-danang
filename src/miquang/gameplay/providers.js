@@ -10,4 +10,4 @@ export async function loadGameplayProviders(injected={}){
  for(const [name,path] of Object.entries(names))if(!result[name]&&loaders[path])result[name]=await loaders[path]();
  return result;
 }
-export function providerGaps(p){return ['economy','ritual','street','network','actors','city','cityQueries','render'].filter(k=>!p[k]);}
+export function providerGaps(p){const gaps=['economy','ritual','street','network','actors','city','cityQueries','render'].filter(k=>!p[k]);if(p.render&&typeof p.render.createCapturePresentation!=='function')gaps.push('render.createCapturePresentation');return gaps;}
