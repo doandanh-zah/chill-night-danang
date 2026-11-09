@@ -49,13 +49,17 @@ jobs:
         run: |
           node tools/s04-render/verify.mjs
           node --test tools/s04-render/miquang-game-plan.test.mjs tools/s04-render/miquang-game-metrics.test.mjs
+          node --test tools/s04-render/miquang-capture.test.mjs
       - name: Validate Vietnamese street events vendor speed and safe convoy routes
         run: |
           node --test src/miquang/street/S05-test.mjs src/miquang/street/S05-view-test.mjs src/miquang/street/S05-copy-test.mjs src/miquang/street/S05-interpolation-test.mjs
           node src/miquang/street/S05-city-test.mjs "$GITHUB_WORKSPACE"
           node src/miquang/street/S05-vendor-audio-test.mjs
       - name: Validate recorded audio routing and lifecycle with WebGL disabled
-        run: node src/miquang/audio/verification/S05-offline-test.mjs raw/verification/ci-audio
+        run: |
+          node src/miquang/audio/verification/S05-offline-test.mjs raw/verification/ci-audio
+          node src/miquang/audio/verification/S05-horror-sources.mjs
+          node src/miquang/audio/verification/S05-horror-test.mjs raw/verification/ci-horror
       - name: Validate Mi Quang atomic economy and parallel kitchen altar
         run: |
           node tools/miquang-economy-test.mjs
@@ -74,3 +78,4 @@ jobs:
         run: |
           node tools/miquang-actors/verify.mjs
           node --test tools/miquang-actors/source-audit.test.mjs
+          node --test tools/miquang-actors/pursuer-motion.test.mjs
