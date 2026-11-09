@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ITEM_IDS, INVENTORY_SLOTS } from '../src/miquang/contract.js';
 import { createEconomy, reduceEconomy, applyInventoryTransaction, economySnapshot, advanceEconomy,
-  recoverPlayerEconomy, registerEconomyPlayer, DEFAULT_CATALOG, LIMITS } from '../src/miquang/economy/index.js';
+  recoverPlayerEconomy, registerEconomyPlayer, seedWorldFuelDrops, DEFAULT_CATALOG, LIMITS } from '../src/miquang/economy/index.js';
 import { createEconomyUI, parseOfferPrice, getEconomyViewModel } from '../src/miquang/economy/ui.js';
 
 import { harness } from './miquang-economy-fixtures.mjs';
@@ -304,4 +304,189 @@ test('long deterministic hostile sequence preserves integral bounds and immutabl
     }
     for (const shop of Object.values(h.state.shops)) for (const qty of Object.values(shop.stock)) assert.ok(Number.isSafeInteger(qty) && qty >= 0);
   }
+});
+
+function fundedPair() {
+  const h = harness(2); h.cash();
+  h.must({ kind: 'transfer_cash', recipientId: 'p1', amount: 5000 });
+  return h;
+}
+
+test('independent players buy different shops from ONE observed snapshot without rebasing either intent', () => {
+  const h = fundedPair();
+  const a = h.envelope({ kind: 'shop_buy', shopId: 'fixture_drinks', itemId: 'bottled_water', qty: 1 });
+  const b = h.envelope({ kind: 'shop_buy', shopId: 'fixture_ingredients', itemId: 'herbs', qty: 1 });
+  const ctx = h.context({ now: h.state.now + 250 });
+  const first = reduceEconomy(h.state, 'p0', a, ctx); assert.ok(first.accepted);
+  const second = reduceEconomy(first.state, 'p1', b, ctx); assert.ok(second.accepted, second.reason);
+  assert.equal(b.expectedRevision, a.expectedRevision); assert.ok(b.expectedRevision < first.state.revision);
+  assert.equal(second.state.wallets.p0, 5000); assert.equal(second.state.wallets.p1, 0);
+  assert.equal(second.state.inventories.p0.bottled_water, 1); assert.equal(second.state.inventories.p1.herbs, 1);
+  assert.equal(reduceEconomy(second.state, 'p1', b, ctx).reason, 'replay');
+});
+
+test('eight funded actors can commit eight independent purchases from the same snapshot', () => {
+  const initial = harness();
+  const anchors = { shops: [...Object.values(initial.state.shops).map(({ id, kind }) => ({ id, kind })),
+    ...Array.from({ length: 7 }, (_, i) => ({ id: `extra_ingredients_${i + 1}`, kind: 'ingredients' }))],
+  cashSites: Object.values(initial.state.cashSites), tourists: Object.values(initial.state.tourists) };
+  const h = harness(8, { anchors });
+  for (let i = 0; i < 3; i++) { if (i) h.wait(45000); h.cash(); }
+  for (const recipientId of h.ids.slice(1)) h.must({ kind: 'transfer_cash', recipientId, amount: 5000 });
+  const actions = h.ids.map((actorId, i) => ({ actorId, action: h.envelope({ kind: 'shop_buy',
+    shopId: i ? `extra_ingredients_${i}` : 'fixture_ingredients', itemId: 'herbs', qty: 1 }) }));
+  const ctx = h.context({ now: h.state.now + 250 });
+  for (const { actorId, action } of actions) {
+    const result = reduceEconomy(h.state, actorId, action, ctx);
+    assert.ok(result.accepted, `${actorId}: ${result.reason}`); h.state = result.state;
+  }
+  assert.equal(new Set(actions.map(row => row.action.expectedRevision)).size, 1);
+  for (const actorId of h.ids) assert.equal(h.state.inventories[actorId].herbs, 1);
+});
+
+test('same-shop different SKUs commute, same stock or same owner remains a real conflict', () => {
+  const h = fundedPair();
+  const a = h.envelope({ kind: 'shop_buy', shopId: 'fixture_altar', itemId: 'candles', qty: 1 });
+  const b = h.envelope({ kind: 'shop_buy', shopId: 'fixture_altar', itemId: 'incense', qty: 1 });
+  const ctx = h.context({ now: h.state.now + 250 });
+  const first = reduceEconomy(h.state, 'p0', a, ctx); assert.ok(first.accepted);
+  assert.ok(reduceEconomy(first.state, 'p1', b, ctx).accepted);
+  assert.equal(reduceEconomy(first.state, 'p1', { ...b, itemId: 'candles' }, ctx).reason, 'stale_revision');
+  assert.equal(reduceEconomy(first.state, 'p0', { ...b, actionId: 'same_actor' }, { ...ctx, now: ctx.now + 250 }).reason, 'stale_revision');
+});
+
+test('live quote can be accepted while another player shops; tourist mutation invalidates stale quotes', () => {
+  const h = fundedPair(); h.grant([['bottled_water', 1]]);
+  h.must({ kind: 'offer_water', touristId: 'fixture_tourist_1', price: 50000 });
+  const offer = h.state.tourists.fixture_tourist_1.offer;
+  const reply = h.envelope({ kind: 'trade_reply', touristId: 'fixture_tourist_1', offerId: offer.id, reply: 'accept' });
+  h.must({ kind: 'shop_buy', shopId: 'fixture_ingredients', itemId: 'herbs', qty: 1 }, 'p1');
+  const accepted = reduceEconomy(h.state, 'p0', reply, h.context());
+  assert.ok(accepted.accepted, accepted.reason);
+  assert.equal(accepted.state.wallets.p0, h.state.wallets.p0 + offer.counterPrice);
+  h.state = accepted.state;
+  h.wait(45000);
+  const staleOffer = h.envelope({ kind: 'offer_water', touristId: 'fixture_tourist_1', price: 9000 });
+  h.grant([['bottled_water', 1]], 'p1');
+  h.must({ kind: 'offer_water', touristId: 'fixture_tourist_1', price: 9000 }, 'p1');
+  assert.equal(reduceEconomy(h.state, 'p0', staleOffer, h.context()).reason, 'stale_revision');
+});
+
+test('ritual grants/consumption, incoming cash, recovery and rejoin stamp the affected owner watermark', () => {
+  const h = fundedPair();
+  const intent = () => h.envelope({ kind: 'shop_buy', shopId: 'fixture_ingredients', itemId: 'herbs', qty: 1 });
+  const unrelated = intent(); h.grant([['pot', 1]], 'p1');
+  assert.ok(reduceEconomy(h.state, 'p0', unrelated, h.context({ now: h.state.now + 250 })).accepted);
+  const ownInventory = intent(); h.grant([['pot', 1]], 'p0');
+  assert.equal(reduceEconomy(h.state, 'p0', ownInventory, h.context()).reason, 'stale_revision');
+  const incoming = intent(); h.must({ kind: 'transfer_cash', recipientId: 'p0', amount: 1 }, 'p1');
+  assert.equal(reduceEconomy(h.state, 'p0', incoming, h.context()).reason, 'stale_revision');
+  const beforeCapture = intent(); h.state = recoverPlayerEconomy(h.state, 'p0', h.context(), { disconnect: true }).state;
+  h.state = registerEconomyPlayer(h.state, 'p0', h.context()).state;
+  assert.equal(reduceEconomy(h.state, 'p0', beforeCapture, h.context()).reason, 'stale_revision');
+});
+
+test('restock invalidates an old stock quote even if the quantity returns to the same value', () => {
+  const h = fundedPair();
+  const action = h.envelope({ kind: 'shop_buy', shopId: 'fixture_ingredients', itemId: 'herbs', qty: 1 });
+  const count = h.state.shops.fixture_ingredients.stock.herbs;
+  h.wait(45000);
+  assert.equal(h.state.shops.fixture_ingredients.stock.herbs, count);
+  assert.equal(reduceEconomy(h.state, 'p0', action, h.context()).reason, 'stale_revision');
+});
+
+test('bounded per-resource history keeps a monotonic replay floor after ephemeral drop churn', () => {
+  const h = harness();
+  let original;
+  for (let i = 0; i < 300; i++) {
+    h.grant([['pot', 1]]);
+    const drop = h.must({ kind: 'drop_item', itemId: 'pot', qty: 1 });
+    original ||= drop.action;
+    const dropId = Object.keys(h.state.drops)[0];
+    h.must({ kind: 'take_item', dropId, qty: 1 });
+    const consume = applyInventoryTransaction(h.state, { take: [{ ownerId: 'p0', itemId: 'pot', qty: 1 }] });
+    assert.ok(consume.accepted); h.state = consume.state;
+  }
+  assert.equal(h.state.processed.length, LIMITS.replayCount);
+  assert.ok(h.state.replayFloor > original.expectedRevision);
+  assert.ok(Object.keys(h.state.resourceRevisions).length < LIMITS.replayCount * 2);
+  assert.equal(reduceEconomy(h.state, 'p0', original, h.context()).reason, 'stale_revision');
+  const oldFuture = h.envelope({ kind: 'drop_item', itemId: 'pot', qty: 1, expectedRevision: h.state.revision + 1 });
+  assert.equal(reduceEconomy(h.state, 'p0', oldFuture, h.context()).reason, 'stale_revision');
+});
+
+test('legacy host state upgrade fences unreconstructable old resource history', () => {
+  const h = fundedPair();
+  const legacyHead = h.state.revision;
+  delete h.state.resourceRevisions; delete h.state.replayFloor;
+  const stale = h.envelope({ kind: 'shop_buy', shopId: 'fixture_ingredients', itemId: 'herbs', qty: 1, expectedRevision: 0 });
+  assert.equal(reduceEconomy(h.state, 'p1', stale, h.context()).reason, 'stale_revision');
+  h.wait(1);
+  assert.equal(h.state.replayFloor, legacyHead);
+  assert.equal(reduceEconomy(h.state, 'p1', stale, h.context()).reason, 'stale_revision');
+  const fresh = h.envelope({ kind: 'shop_buy', shopId: 'fixture_ingredients', itemId: 'herbs', qty: 1 });
+  assert.ok(reduceEconomy(h.state, 'p1', fresh, h.context()).accepted);
+});
+
+test('host-approved finite world fuel uses existing take_item, costs no cash and stays recoverable', () => {
+  const h = harness(2);
+  const sites = [
+    { id: 'world_wood', itemId: 'firewood', qty: 1, x: 12, z: 24 },
+    { id: 'world_coal', itemId: 'charcoal', qty: 1, x: 16, z: 24, approach: { x: 16, z: 25 } },
+  ];
+  const before = structuredClone(h.state);
+  assert.equal(seedWorldFuelDrops(h.state, sites, h.context()).reason, 'invalid_fuel_sites');
+  assert.equal(seedWorldFuelDrops(h.state, sites, h.context({ approvedFuelSiteIds: [] })).reason, 'fuel_site_not_approved');
+  assert.deepEqual(h.state, before);
+  const seeded = seedWorldFuelDrops(h.state, sites, h.context({ approvedFuelSiteIds: sites.map(s => s.id) }));
+  assert.ok(seeded.accepted); h.state = seeded.state;
+  const snapshot = economySnapshot(h.state);
+  assert.equal(snapshot.fuelSites.world_wood.x, 12);
+  const wood = Object.values(h.state.drops).find(drop => drop.itemId === 'firewood');
+  rejectedWithoutMutation(h, { kind: 'take_item', dropId: wood.id, qty: 1 }, 'not_near_drop', 'p0', { nearDropIds: [] });
+  h.must({ kind: 'take_item', dropId: wood.id, qty: 1 });
+  assert.equal(h.state.wallets.p0, 0); assert.equal(h.state.inventories.p0.firewood, 1);
+  assert.equal(seedWorldFuelDrops(h.state, sites, h.context({ approvedFuelSiteIds: sites.map(s => s.id) })).reason, 'fuel_site_already_seeded');
+  h.state = recoverPlayerEconomy(h.state, 'p0', h.context(), { disconnect: true }).state;
+  const recoveredWood = Object.values(h.state.drops).find(drop => drop.itemId === 'firewood');
+  assert.equal(recoveredWood.siteId, h.state.recoverySiteId);
+  h.must({ kind: 'take_item', dropId: recoveredWood.id, qty: 1 }, 'p1');
+  h.wait(45000);
+  assert.equal(Object.values(h.state.drops).filter(drop => drop.itemId === 'firewood').length, 0);
+  // The fallback shop stock is still available independently of finite world fuel.
+  h.must({ kind: 'cash_pickup', cashSiteId: 'fixture_cash_1' }, 'p1');
+  h.must({ kind: 'shop_buy', shopId: 'fixture_kitchen', itemId: 'charcoal', qty: 1 }, 'p1');
+});
+
+test('world fuel rejects unsafe/unapproved/oversize/unknown grants atomically', () => {
+  const h = harness();
+  const site = { id: 'wood', itemId: 'firewood', qty: 1, x: 1, z: 2 };
+  const context = h.context({ approvedFuelSiteIds: ['wood'] });
+  for (const bad of [{ ...site, qty: NaN }, { ...site, qty: 21 }, { ...site, x: Infinity },
+    { ...site, itemId: 'mi_quang' }, { ...site, approach: { x: 0 } }]) {
+    const result = seedWorldFuelDrops(h.state, [site, bad], context);
+    assert.equal(result.accepted, false); assert.equal(result.state, h.state); assert.deepEqual(h.state.drops, {});
+  }
+  rejectedWithoutMutation(h, { kind: 'seed_world_fuel', fuelSites: [site] }, 'invalid_action');
+});
+
+test('risk confirmation survives unrelated team updates, preserves original quote revision and invalidates relevant changes', () => {
+  const h = harness(2); h.grant([['bottled_water', 1]]);
+  const sent = [];
+  const ui = createEconomyUI({ actorId: 'p0', sendAction: action => sent.push(action), nextActionId: () => 'risk_scoped' });
+  ui.update(economySnapshot(h.state));
+  const quotedRevision = h.state.revision;
+  ui.offer('fixture_tourist_1', '60001');
+  h.must({ kind: 'cash_pickup', cashSiteId: 'fixture_cash_1' }, 'p1');
+  ui.update(economySnapshot(h.state));
+  assert.equal(ui.hasRiskConfirmation(), true);
+  assert.ok(ui.confirmRisk().accepted);
+  assert.equal(sent[0].expectedRevision, quotedRevision);
+  assert.ok(sent[0].expectedRevision < h.state.revision);
+  const result = reduceEconomy(h.state, 'p0', sent[0], h.context());
+  assert.ok(result.accepted, result.reason);
+  assert.equal(result.events.filter(e => e.type === 'life_loss_requested').length, 1);
+  ui.offer('fixture_tourist_2', '60001');
+  h.grant([['pot', 1]]); ui.update(economySnapshot(h.state));
+  assert.equal(ui.hasRiskConfirmation(), false); ui.dispose();
 });

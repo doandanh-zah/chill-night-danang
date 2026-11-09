@@ -1,5 +1,6 @@
 import { INVENTORY_SLOTS, ITEM_IDS } from '../contract.js';
 import { LIMITS } from './catalog.js';
+import { stampEconomyChange } from './concurrency.js';
 
 export const validId = value => typeof value === 'string' && /^[A-Za-z0-9_.:-]{1,96}$/.test(value) &&
   !['__proto__', 'constructor', 'prototype'].includes(value);
@@ -54,5 +55,5 @@ export function planInventory(state, transaction = {}) {
 export function applyInventoryTransaction(state, transaction) {
   const result = planInventory(state, transaction);
   if (!result.accepted) return { accepted: false, state, events: [], reason: result.reason };
-  return { accepted: true, state: { ...state, inventories: result.inventories, revision: state.revision + 1 }, events: [] };
+  return { accepted: true, state: stampEconomyChange(state, { ...state, inventories: result.inventories, revision: state.revision + 1 }), events: [] };
 }

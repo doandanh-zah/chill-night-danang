@@ -6,12 +6,22 @@ import { pathToFileURL } from 'node:url';
 import { harness } from './miquang-economy-fixtures.mjs';
 import { applyInventoryTransaction, recoverPlayerEconomy, economySnapshot, REQUIRED_PURCHASES, FIXTURE_ANCHORS } from '../src/miquang/economy/index.js';
 
-export function simulateBalance(playerCount, seed, { recoverAtSale = 5, sparse = false } = {}) {
+export function simulateBalance(playerCount, seed, {
+  recoverAtSale = 5, sparse = false, catalog, offerPrice = 15000,
+  shoppingList = REQUIRED_PURCHASES.map(itemId => ({ itemId, qty: 1 })),
+} = {}) {
   const anchors = structuredClone(FIXTURE_ANCHORS);
   if (sparse) { anchors.cashSites = anchors.cashSites.slice(0, 1); anchors.tourists = anchors.tourists.slice(0, 1); }
-  const h = harness(playerCount, { seed, anchors });
-  const totalCost = REQUIRED_PURCHASES.reduce((sum, id) => sum + h.state.catalog.items[id].price, 0);
+  const h = harness(playerCount, { seed, anchors, ...(catalog ? { catalog } : {}) });
+  assert.ok(Array.isArray(shoppingList) && shoppingList.length > 0);
+  for (const row of shoppingList) assert.ok(row && h.state.catalog.items[row.itemId]?.price > 0 &&
+    Number.isSafeInteger(row.qty) && row.qty > 0 && row.qty <= 20, 'invalid candidate shopping row');
+  assert.equal(new Set(shoppingList.map(row => row.itemId)).size, shoppingList.length, 'duplicate candidate shopping rows');
+  assert.ok(Number.isSafeInteger(offerPrice) && offerPrice > 0 && offerPrice <= 60000, 'invalid candidate safe offer');
+  const totalCost = shoppingList.reduce((sum, row) => sum + h.state.catalog.items[row.itemId].price * row.qty, 0);
+  const waterCost = h.state.catalog.items.bottled_water.price;
   let sales = 0, purchases = 0, counters = 0, cashPickups = 0, retries = 0, recoveryCount = 0;
+  let shoppingRestockWaits = 0, shoppingRestockMs = 0;
   let actionCount = 0;
   const act = (payload, actorId) => {
     actionCount++;
@@ -26,8 +36,8 @@ export function simulateBalance(playerCount, seed, { recoverAtSale = 5, sparse =
   while (total() < totalCost + 15000) {
     assert.ok(turn++ < 2000, 'economy must not softlock');
     const actorId = h.ids[(turn - 1) % playerCount];
-    if (h.state.wallets[actorId] < 5000) {
-      const deficit = 5000 - h.state.wallets[actorId];
+    if (h.state.wallets[actorId] < waterCost) {
+      const deficit = waterCost - h.state.wallets[actorId];
       const donor = h.ids.find(id => id !== actorId && h.state.wallets[id] >= deficit);
       if (donor) assert.ok(act({ kind: 'transfer_cash', recipientId: actorId, amount: deficit }, donor).accepted);
       else {
@@ -44,8 +54,8 @@ export function simulateBalance(playerCount, seed, { recoverAtSale = 5, sparse =
       h.wait(1000); retries++;
       tourist = Object.values(h.state.tourists).find(t => t.availableAt <= h.state.now && !t.offer);
     }
-    // Deliberately use a valid high offer to exercise deterministic counteroffers.
-    const offered = act({ kind: 'offer_water', touristId: tourist.id, price: 15000 }, actorId);
+    // Default high offer exercises counters; callers can also test the guaranteed floor.
+    const offered = act({ kind: 'offer_water', touristId: tourist.id, price: offerPrice }, actorId);
     assert.ok(offered.accepted, offered.reason);
     const offer = h.state.tourists[tourist.id].offer;
     if (offer) {
@@ -71,22 +81,32 @@ export function simulateBalance(playerCount, seed, { recoverAtSale = 5, sparse =
     assert.ok(act({ kind: 'transfer_cash', recipientId: 'p0', amount: h.state.wallets[actorId] }, actorId).accepted);
   }
   const purchased = [];
-  for (const [index, itemId] of REQUIRED_PURCHASES.entries()) {
+  for (const [index, { itemId, qty }] of shoppingList.entries()) {
     const actorId = h.ids[index % playerCount];
     const item = h.state.catalog.items[itemId];
-    if (actorId !== 'p0') assert.ok(act({ kind: 'transfer_cash', recipientId: actorId, amount: item.price }, 'p0').accepted);
-    const buy = act({ kind: item.shopKind === 'vendor' ? 'vendor_buy' : 'shop_buy', shopId: `fixture_${item.shopKind}`, itemId, qty: 1 }, actorId);
+    if (actorId !== 'p0') assert.ok(act({ kind: 'transfer_cash', recipientId: actorId, amount: item.price * qty }, 'p0').accepted);
+    const shopId = `fixture_${item.shopKind}`;
+    const intent = { kind: item.shopKind === 'vendor' ? 'vendor_buy' : 'shop_buy', shopId, itemId, qty };
+    let buy = act(intent, actorId);
+    if (!buy.accepted && buy.reason === 'out_of_stock') {
+      const waitMs = Math.max(0, h.state.shops[shopId].nextRestockAt - h.context().now);
+      assert.ok(waitMs <= 45000, 'candidate shop restock must remain bounded');
+      h.wait(waitMs); shoppingRestockWaits++; shoppingRestockMs += waitMs;
+      buy = act(intent, actorId);
+    }
     assert.ok(buy.accepted, buy.reason);
     purchased.push(itemId);
     // Fake ritual sink: S08 owns actual stages and grants. Allows solo 6-slot delivery.
-    const consume = applyInventoryTransaction(h.state, { take: [{ ownerId: actorId, itemId, qty: 1 }] });
+    const consume = applyInventoryTransaction(h.state, { take: [{ ownerId: actorId, itemId, qty }] });
     assert.ok(consume.accepted); h.state = consume.state;
   }
-  assert.equal(purchased.length, 19);
-  assert.equal(new Set(purchased).size, 19);
+  assert.equal(purchased.length, shoppingList.length);
+  assert.equal(new Set(purchased).size, shoppingList.length);
   assert.ok(Object.values(h.state.inventories).every(items => Object.keys(items).length === 0));
-  return { playerCount, seed, sparse, totalCost, gameSeconds: h.state.now / 1000, sales, counters, cashPickups, purchases,
-    retries, recoveryCount, actionCount, leftoverCash: total(), snapshotBytes: Buffer.byteLength(JSON.stringify(economySnapshot(h.state))) };
+  return { playerCount, seed, sparse, totalCost, waterCost, offerPrice, shoppingRows: shoppingList.length,
+    gameSeconds: h.state.now / 1000, sales, counters, cashPickups, purchases,
+    retries, recoveryCount, shoppingRestockWaits, shoppingRestockMs, actionCount,
+    leftoverCash: total(), snapshotBytes: Buffer.byteLength(JSON.stringify(economySnapshot(h.state))) };
 }
 
 export function runBalanceSuite() {
