@@ -7,6 +7,7 @@ export const RESULT_TYPE = 'mq_result';
 // Wire safety ceilings, not shop prices, stock, recipe quantities or balance rules.
 export const WIRE_LIMITS = Object.freeze({ price: 1_000_000_000, qty: 99, actionsPerActor: 2048, eventsPerRound: 4096 });
 export const validId = (v) => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,95}$/.test(v) && !['__proto__','constructor','prototype'].includes(v);
+export const validEventId = (v) => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,127}$/.test(v) && !['__proto__','constructor','prototype'].includes(v);
 export const validRoundId = (v) => validId(v) && v.length >= 8;
 export const positiveInt = (v, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v > 0 && v <= max;
 export const nonnegativeInt = (v) => Number.isSafeInteger(v) && v >= 0;

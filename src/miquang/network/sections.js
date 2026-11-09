@@ -1,4 +1,5 @@
 import { MIQUANG_VERSION, ITEM_IDS, INVENTORY_SLOTS } from '../contract.js';
+import { validateWorldFuelSites, validateEconomyDrop } from './fuel.js';
 import { validId, isRecord, nonnegativeInt, positiveInt, isItemId } from './validation.js';
 const time = (v) => Number.isFinite(v) && v >= 0 && v <= 1e12;
 const point = (v) => isRecord(v) && [v.x,v.z].every(n=>Number.isFinite(n)&&Math.abs(n)<=1e6);
@@ -26,13 +27,17 @@ export function createSectionValidators({ maxWallet=10_000_000, maxStack=20, max
     economy(s,run) {
       if(!header(s,run)||!time(s.now)||!bool(s.fixtureAnchors))return false;
       const roster=memberIds(run);
-      if(!dict(s.wallets,8,(n,id)=>roster.includes(id)&&nonnegativeInt(n)&&n<=maxWallet,roster.length)||
-        !dict(s.inventories,8,(items,id)=>roster.includes(id)&&dict(items,INVENTORY_SLOTS,(n,item)=>isItemId(item)&&positiveInt(n,maxStack)),roster.length))return false;
+      const active=(Array.isArray(run.players)?run.players:Object.values(run.players)).filter(p=>p.connected!==false).map(p=>p.id);
+      if(!dict(s.wallets,8,(n,id)=>roster.includes(id)&&nonnegativeInt(n)&&n<=maxWallet,active.length)||
+        !dict(s.inventories,8,(items,id)=>roster.includes(id)&&dict(items,INVENTORY_SLOTS,(n,item)=>isItemId(item)&&positiveInt(n,maxStack)),active.length)||
+        active.some(id=>!Object.hasOwn(s.wallets,id)||!Object.hasOwn(s.inventories,id))||
+        Object.keys(s.wallets).some(id=>!Object.hasOwn(s.inventories,id))||Object.keys(s.inventories).some(id=>!Object.hasOwn(s.wallets,id)))return false;
       if(!dict(s.shops,32,(shop,id)=>isRecord(shop)&&shop.id===id&&['drinks','ingredients','kitchen','altar','vendor'].includes(shop.kind)&&time(shop.nextRestockAt)&&
-        dict(shop.stock,ITEM_IDS.length,(n,item)=>isItemId(item)&&nonnegativeInt(n)&&n<=maxStack),1))return false;
+        dict(shop.stock,ITEM_IDS.length,(n,item)=>isItemId(item)&&nonnegativeInt(n)&&n<=maxStack)&&
+        (shop.capacity===undefined||dict(shop.capacity,ITEM_IDS.length,(n,item)=>isItemId(item)&&nonnegativeInt(n)&&n<=maxStack)),1))return false;
       if(!dict(s.cashSites,8,(site,id)=>isRecord(site)&&site.id===id&&bool(site.available)&&time(site.nextSpawnAt),1))return false;
-      if(!dict(s.drops,256,(d,id)=>isRecord(d)&&d.id===id&&Object.hasOwn(s.cashSites,d.siteId)&&
-        (d.itemId===null||isItemId(d.itemId))&&positiveInt(d.qty,d.itemId===null?maxWallet*8:maxDropQty)))return false;
+      if(!validateWorldFuelSites(s.fuelSites,s.cashSites)||!dict(s.drops,256,(d,id)=>d?.id===id&&
+        validateEconomyDrop(d,{cashSites:s.cashSites,fuelSites:s.fuelSites,maxCashQty:maxWallet*8,maxItemQty:maxDropQty,maxFuelQty:20})))return false;
       if(!dict(s.tourists,32,(t,id)=>isRecord(t)&&t.id===id&&nonnegativeInt(t.window)&&time(t.availableAt)&&
         (t.offer===null||(isRecord(t.offer)&&validId(t.offer.id)&&roster.includes(t.offer.actorId)&&positiveInt(t.offer.price,maxPrice)&&positiveInt(t.offer.counterPrice,maxPrice)&&time(t.offer.expiresAt))),1))return false;
       if(!list(s.receipts,128,r=>isRecord(r)&&validId(r.id)&&roster.includes(r.actorId)&&validId(r.actionId)&&time(r.at)&&
@@ -62,7 +67,7 @@ export function createSectionValidators({ maxWallet=10_000_000, maxStack=20, max
       if(!point(v)||!validId(v.id)||!Number.isFinite(v.yaw)||!Number.isFinite(v.speed)||v.speed<0||v.speed>100||
         !['driving','braking','stopped','departing'].includes(v.state)||!bool(v.crossing)||!time(v.stoppedUntil)||!isRecord(c)||!nonnegativeInt(c.serial)||
         !['idle','approaching','passing','cleared'].includes(c.state))return false;
-      return list(s.tourists,32,t=>point(t)&&validId(t.id)&&Number.isFinite(t.yaw)&&['wandering','noticing','waiting','leaving'].includes(t.state)&&nonnegativeInt(t.window)&&time(t.until))&&
+      return list(s.tourists,32,t=>point(t)&&validId(t.id)&&Number.isFinite(t.yaw)&&['wandering','noticing','waiting','thanking','refusing','leaving'].includes(t.state)&&nonnegativeInt(t.window)&&time(t.until))&&
         list(c.riders,8,r=>isRecord(r)&&validId(r.id)&&bool(r.active)&&(!r.active||(point(r)&&Number.isFinite(r.yaw)&&Number.isFinite(r.speed)&&r.speed>=0&&r.speed<=100)))&&
         list(s.cues,12,e=>isRecord(e)&&validId(e.eventId)&&typeof e.kind==='string'&&/^[a-z][a-z_]{0,63}$/.test(e.kind)&&time(e.at)&&time(e.expiresAt)&&e.expiresAt>=e.at&&(e.position===undefined||point(e.position)));
     },
