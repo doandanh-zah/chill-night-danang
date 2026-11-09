@@ -42,3 +42,6 @@ Actual browser attempt details and the latest GPU release state are recorded in 
 ## Post-playtest handoff
 
 Played source remains `1eac2a5`. Subsequent separate commits: `2a5802b` supplies S04's requested DEV-only benchmarkV1 hooks (real seeded solo start; manual rAF/worker guards and fresh resume clocks); `5fcdafa` fixes populated recovery-feed overlap with a three-viewport DOM regression; `0be466a` retains up to16 sanitized S03 host-loss events before teardown, inspectable locally through DEV `__cnd.transportFailure`. These pass CPU/lifecycle/build checks; they have not been exercised in another whole-Game WebGL run. S04 should freeze the new composed source for its own matrix and retain that distinction. No S02 GPU processes remain.
+
+
+PR41 CI caveat: its inherited workflow still calls the retired `tools/s02-quest-logic.mjs`, which fails importing `CLUE_KINDS` from the replaced quest module (run42665554260 at8ae6918). PR CI is red; later commands in that step are not evidence. Root owns the migrated V2 integration workflow and its merge gate. S02 changes no shared workflow and adds no legacy compatibility exports to satisfy this obsolete test. See the report's Individual PR CI boundary for the verified job link.
