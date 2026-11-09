@@ -65,43 +65,45 @@
     {
       "lod": "low",
       "state": "idle",
-      "maxVertexLocalRadius": 1.8239539836629692
+      "maxVertexLocalRadius": 1.8239539889270613
     },
     {
       "lod": "low",
       "state": "walk",
-      "maxVertexLocalRadius": 1.8239539836629692
+      "maxVertexLocalRadius": 1.834778364941554
     },
     {
       "lod": "low",
       "state": "run",
-      "maxVertexLocalRadius": 1.8315617395766648
+      "maxVertexLocalRadius": 1.8436634216941878
     },
     {
       "lod": "low",
       "state": "turn",
-      "maxVertexLocalRadius": 1.8239539836629692
+      "maxVertexLocalRadius": 1.8361275978773903
     },
     {
       "lod": "low",
       "state": "chase",
-      "maxVertexLocalRadius": 1.8315617395766648
+      "maxVertexLocalRadius": 1.8436634216941878
     },
     {
       "lod": "low",
       "state": "capture",
-      "maxVertexLocalRadius": 1.8239539836629692
+      "maxVertexLocalRadius": 1.836127593429625
     },
     {
       "lod": "low",
       "state": "death",
-      "maxVertexLocalRadius": 1.8239539836629692
+      "maxVertexLocalRadius": 1.8191947071616554
     }
   ],
   "lifecycle": {
     "actors": 7,
     "sharedGeometries": 14,
     "disposedExactlyOnce": true,
-    "deferredBundleDestruction": true
+    "deferredBundleDestruction": true,
+    "failedSelectedLoadRejectsWithoutFallback": true,
+    "partialLoadCleaned": true
   }
 }

@@ -49,12 +49,18 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
  if(!vehicleKind&&!assets?.templates)throw Error('loadMiquangCharacterAssets must finish before creating characters');
  const release=assets?.acquire?.()||(()=>{}),root=new THREE.Group();root.name=`miquang:${kind}:${id??''}`;root.userData.actorId=id;root.userData.kind=kind;
  const lightOrigin=new THREE.Vector3(),lightDir=new THREE.Vector3(0,0,1),revealAnchor=new THREE.Vector3();let on=false,disposed=false,active;
- const variants=[];let vehicle;
+ const variants=[],ownMaterials=new Set();let vehicle;
  if(vehicleKind){vehicle=createVendorVehicle({cargo:kind==='vendor_rider',quality,color:appearance.color});root.add(vehicle.root);}
  else if(kind==='pursuer'){
   for(const key of ['high','low']){const v=animatedClone(assets.templates[key],1.85);variants.push(v);root.add(v.holder);}active=variants[0];
  }else{active=animatedClone(assets.templates.player,kind==='tourist'?1.7:1.75);variants.push(active);root.add(active.holder);}
- for(const v of variants)v.model.traverse(o=>{if(o.isMesh){o.castShadow=quality!=='low';o.receiveShadow=true;o.frustumCulled=false;}});
+ const tinted=new Map();
+ for(const v of variants)v.model.traverse(o=>{if(o.isMesh){o.castShadow=quality!=='low';o.receiveShadow=true;o.frustumCulled=false;
+  if(kind==='player'&&appearance.color!==undefined){
+   const tint=m=>{if(!/casual|shirt|cloth/i.test(m.name))return m;if(!tinted.has(m)){const c=m.clone();c.color.set(appearance.color);tinted.set(m,c);ownMaterials.add(c);}return tinted.get(m);};
+   o.material=Array.isArray(o.material)?o.material.map(tint):tint(o.material);
+  }
+ }});
  // Mat/geometry remain bundle-owned. Each clone owns its skeleton/mixer only.
  const localLight=new THREE.Vector3(),worldQ=new THREE.Quaternion(),head=new THREE.Vector3();
  const actor={root,id,kind,lightOrigin,lightDir,revealAnchor,cameraClearance:.55,assetStatus:vehicleKind?'original-authored-stylized':assets.status[kind==='pursuer'?'pursuer':kind==='tourist'?'tourist':'player'],
@@ -70,7 +76,7 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
     const state=({capturing:'capture',attack:'capture',chasing:'chase',dead:'death',turning:'turn'})[pose.state]||pose.state;const speed=Math.abs(finite(pose.speed));
     const known=['idle','walk','run','turn','chase','capture','death'];
     const motion=known.includes(pose.animation)?pose.animation:known.includes(state)?state:(speed>3?'run':speed>.12?'walk':'idle');
-    for(const v of variants){v.holder.visible=v===active;v.play(motion);if(v===active)v.mixer.update(dt);v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
+    for(const v of variants){v.holder.visible=v===active;v.play(motion);v.mixer.update(dt);v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
     localLight.set(.19,1.24,.18);
    }
    root.updateMatrixWorld(true);lightOrigin.copy(localLight);root.localToWorld(lightOrigin);
@@ -78,7 +84,7 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
    // Capture camera should look at this point from >=cameraClearance; never parent camera to head.
    head.set(0,kind==='pursuer'?1.67:1.58,.09);revealAnchor.copy(head);root.localToWorld(revealAnchor);
   },
-  dispose(){if(disposed)return;disposed=true;root.removeFromParent();vehicle?.dispose();variants.forEach(v=>v.dispose());root.clear();release();}
+  dispose(){if(disposed)return;disposed=true;root.removeFromParent();vehicle?.dispose();variants.forEach(v=>v.dispose());ownMaterials.forEach(m=>m.dispose());root.clear();release();}
  };
  actor.update({},0);return actor;
 }

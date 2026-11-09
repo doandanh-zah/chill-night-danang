@@ -3,7 +3,7 @@ import {chromium} from 'playwright';import fs from 'node:fs/promises';
 const url=process.env.S06_URL||'http://127.0.0.1:5266/tools/miquang-actors/studio.html';const dir='docs/miquang-v2/s06-evidence';const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});const shots=[];
 try{
- await page.goto(url);await page.waitForFunction(()=>window.s06Ready,{timeout:90000});
+ await page.goto(url);await page.waitForFunction(()=>window.s06Ready,undefined,{timeout:90000});
  for(const [name,opts] of [['selected-ghost-idle',{kind:'pursuer'}],['selected-ghost-walk',{kind:'pursuer',state:'walk',time:.25}],['selected-ghost-chase',{kind:'pursuer',state:'chase',time:.33}],['selected-ghost-capture',{kind:'pursuer',state:'capture',time:.65}],['selected-ghost-low',{kind:'pursuer',quality:'low'}],['selected-ghost-torch',{kind:'pursuer',night:true}],['vendor-underbone',{kind:'vendor_rider',heading:.8}],['vendor-rear',{kind:'vendor_rider',heading:3.1}],['convoy-underbone',{kind:'rowdy_rider',heading:.8}],['fallback-player',{kind:'player'}]]){
   const stats=await page.evaluate(o=>window.s06.render(o),opts);await page.screenshot({path:`${dir}/${name}.png`});shots.push({name,...opts,...stats});
  }

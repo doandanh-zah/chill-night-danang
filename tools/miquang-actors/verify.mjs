@@ -27,6 +27,10 @@ export async function verify(){
  for(const key of ['high','low']){
   const t=assets.templates[key];assert.deepEqual(Object.keys(t.clips).sort(),['capture','chase','death','idle','run','turn','walk']);
   assert.ok(t.height>1.8&&t.height<2.0);
+  const probeMixer=new T.AnimationMixer(t.root);const bonePoint=(name,clip,time)=>{probeMixer.stopAllAction();const action=probeMixer.clipAction(t.clips[clip]);action.setLoop(T.LoopOnce,1).play();action.time=time;probeMixer.update(0);t.root.updateMatrixWorld(true);return t.root.getObjectByName(name).getWorldPosition(new T.Vector3());};
+  const hand0=bonePoint('LeftHand','capture',0),hand1=bonePoint('LeftHand','capture',.6);assert.ok(hand0.distanceTo(hand1)>.4,'Capture must reach forward');
+  const foot0=bonePoint('LeftFoot','walk',0),foot1=bonePoint('LeftFoot','walk',.30);assert.ok(foot0.distanceTo(foot1)>.10,'Walk must animate limbs');
+  probeMixer.stopAllAction();probeMixer.uncacheRoot(t.root);
   const skinMeshes=[];t.root.traverse(o=>{if(o.isSkinnedMesh)skinMeshes.push(o);});assert.equal(skinMeshes.length,4);
   for(const m of skinMeshes){const w=m.geometry.attributes.skinWeight;for(let i=0;i<w.count;i++){const sum=w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i);assert.ok(Math.abs(sum-1)<.002);}}
   const actor=createMiquangActor({kind:'pursuer',id:key,assets,quality:key==='low'?'low':'high'});
@@ -42,8 +46,11 @@ export async function verify(){
   actor.dispose();
  }
  let sharedDisposals=0;const shared=new Set();for(const t of Object.values(assets.templates))t.root.traverse(o=>{if(o.isMesh&&!shared.has(o.geometry)){shared.add(o.geometry);o.geometry.addEventListener('dispose',()=>sharedDisposals++);}});
- const actors=ACTOR_KINDS.map((kind,i)=>createMiquangActor({kind,id:i,assets}));const survivor=actors[1];actors[0].dispose();assert.equal(sharedDisposals,0);survivor.update({speed:5,state:'chasing'},.1);assets.dispose();assert.equal(assets.disposed,false);assert.throws(()=>createMiquangActor({kind:'player',assets}),/disposed/);
+ const actors=ACTOR_KINDS.map((kind,i)=>createMiquangActor({kind,id:i,assets,appearance:kind==='player'?{color:0x886622}:{}}));const survivor=actors[1];actors[0].dispose();assert.equal(sharedDisposals,0);survivor.update({speed:5,state:'chasing'},.1);assets.dispose();assert.equal(assets.disposed,false);assert.throws(()=>createMiquangActor({kind:'player',assets}),/disposed/);
  for(const a of actors){a.dispose();a.dispose();}assert.equal(assets.activeActors,0);assert.equal(assets.disposed,true);assert.equal(sharedDisposals,shared.size);report.lifecycle={actors:ACTOR_KINDS.length+2,sharedGeometries:shared.size,disposedExactlyOnce:true,deferredBundleDestruction:true};
+ let cleanedAfterFailure=0;const partial=[];
+ await assert.rejects(loadMiquangCharacterAssets({onProgress:()=>{throw Error('UI callback');},loader:{async loadAsync(url){if(url.endsWith('pursuer-low.glb'))throw Error('missing selected ghost LOD');const g=await cpuGLTF('public/'+url);g.scene.traverse(o=>{if(o.isMesh){partial.push(o.geometry);o.geometry.addEventListener('dispose',()=>cleanedAfterFailure++);}});return g;}}}),/Selected ghost assets could not load/);
+ assert.equal(cleanedAfterFailure,new Set(partial).size);report.lifecycle.failedSelectedLoadRejectsWithoutFallback=true;report.lifecycle.partialLoadCleaned=true;
  const src=await inspect('raw/miquang-actors/originals/ghost_3d-inktober2019.glb');assert.equal(src.sha256,'23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed');
  for(const [lod,budget] of [['high',52000],['low',14000]]){const p=await inspect(`public/assets/miquang/actors/pursuer-${lod}.glb`);assert.ok(p.triangles<budget);assert.ok(p.bytes<5e6);assert.ok(p.images.every(i=>i.width<=(lod==='high'?1024:512)));assert.ok(p.materials.every(m=>!m.alphaMode||m.alphaMode==='OPAQUE'));}
  await fs.writeFile('docs/miquang-v2/s06-evidence/cpu-verification.json',JSON.stringify(report,null,2)+'\n');return report;
