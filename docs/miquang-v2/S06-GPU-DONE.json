@@ -1,6 +1,6 @@
 {
-  "status": "released-to-coordinator-residual-four-vertex-low-CPU-fix-awaits-regrant",
-  "sourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
+  "status": "released-to-S04-one-low-cuff-recapture-passed",
+  "sourceHead": "2a0e355eaec146842073a6b9dec238a1d6313df5",
   "historicalCaptureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
   "browserFixturesClosed": true,
   "devServerClosed": true,
@@ -8,19 +8,19 @@
   "requiresCoordinatorRegrant": true,
   "readyForRootS03Relay": true,
   "appearanceAcceptancePassed": false,
-  "currentAssetVisualCaptured": false,
+  "currentAssetVisualCaptured": true,
   "cpuCaptureStretchPassed": true,
   "captureClipBytesUnchanged": true,
   "protectedFaceHandGeometryUvUnchanged": true,
   "cpuRobeProbePassed": true,
   "cuffIslandsOwnedByArmChain": true,
   "readyForTargetedRecapture": true,
-  "scope": "Six affected poses were captured. High and robe motion passed; remaining Low island was located by CPU screen projection (4 vertices at height0.8304..0.8906). Audit/retarget band now extends through0.90m. Exactly four Low joint owners changed; all geometry/UV/normals/index/bind buffers and seven clips are identical to the captured c536 asset. High hash unchanged. No further browser opened; await fresh root grant for one cuff-low late-capture shot.",
+  "scope": "Explicit root grant used for exactly ONE Low late-capture screenshot on frozen2a0e355/28e6772 bytes. Actual GLB response hashes match manifest/disk. Image inspected; residual waist triangle absent. High blob remains identical to previous six-pose pass; Low all non-skin buffers/seven clips and all but four joint owners unchanged. No repeated vehicle/full-gallery/FPS/whole-game suite. Browser and owned Vite5266 closed; GPU explicitly released to S04.",
   "currentAssetHashes": {
     "assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
     "assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817"
   },
-  "evidence": "docs/miquang-v2/s06-evidence/robe-studio-verification.json and robe-{walk,chase}-{high,low}.png / robe-cuff-capture-late-{high,low}.png",
+  "evidence": "docs/miquang-v2/s06-evidence/robe-low-verification.json and robe-cuff-capture-late-low.png; before-residual-low-island.png / before-residual-six-pose-verification.json preserve failed before.",
   "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
   "actorAssetSourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
   "cpuCorrectionEvidenceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
@@ -28,11 +28,11 @@
   "robeWalkChaseRegressionPassed": true,
   "cuffHighRegressionPassed": true,
   "cuffLowRegressionPassed": false,
-  "captureCount": 6,
+  "captureCount": 1,
   "manifestHashesMatched": true,
   "remainingVisualFindings": [
-    "Low late capture still shows one detached waist triangle; High late capture is clear.",
-    "Low faceting remains a quality tradeoff; new selected player still missing."
+    "Low face/shoulder faceting remains a documented LOD quality limit, not identical close-up fidelity.",
+    "Newly selected player still missing; no finished human replacement or full-game/phone validation claim."
   ],
   "historicalSixPoseAssetHashes": {
     "/assets/miquang/actors/pursuer-low.glb": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984",
@@ -40,11 +40,26 @@
     "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
   },
   "currentHighVisualRegressionPassed": true,
-  "currentLowVisualCaptured": false,
+  "currentLowVisualCaptured": true,
   "lowNonSkinBuffersAndAllSevenClipsUnchanged": true,
   "lowChangedVertexOwnerCount": 4,
   "highBlobUnchanged": true,
   "readyForOneLowLateCapture": true,
   "sixPoseActorAssetCheckpoint": "dea3c5335170b6eac930444f31a099f775849ddc",
-  "sixPoseEvidenceCheckpoint": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b"
+  "sixPoseEvidenceCheckpoint": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
+  "readyForRootS04Bench": true,
+  "lowResidualIslandRegressionPassed": true,
+  "targetedRobeCuffRegressionPassed": true,
+  "selectedGhostTargetedAppearancePassed": true,
+  "overallAppearanceAcceptanceScope": "Overall S06 art is still gated by missing newly selected player and combined-game acceptance; selected-ghost robe/cuff targeted regression passed.",
+  "assetHashes": {
+    "/assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+    "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+    "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+  },
+  "errors": [],
+  "captureExecutionHead": "2a0e355eaec146842073a6b9dec238a1d6313df5",
+  "observedScopedResult": "Residual Low waist triangle absent in the single current17f late-capture image; root independently inspected the same image and agreed limited cuff regression pass.",
+  "proofEvidenceHead": "94b5b53d7c81673f8d6117611232eca4ab7c353d",
+  "rootScopedResultConfirmed": true
 }

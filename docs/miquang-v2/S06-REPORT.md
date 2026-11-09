@@ -1,6 +1,8 @@
-# S06 actors report — CPU robe/island correction, fresh visual retest pending
+# S06 actors — scoped robe/cuff retest passed; player and integration limits remain
 
 2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current CPU residual-island code/assets SHA: `28e6772085c7ed9444009e0cbcfeaeda519e7a5b` (prior sleeve correction: `e425da30b348f55f18a0491a8b3ab0fa314d6097`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
+
+**Latest scoped result:** the final17f Low late-cuff retest passed after exactly one actual screenshot; response bytes matched manifest, the residual waist triangle is absent, and browser/Vite are closed. GPU is explicitly released to S04. Current High252f remains identical to its previous six-pose pass; the Low-only four-owner delta left geometry/binds and all clips unchanged. Overall S06 art acceptance remainsfalse because the newly selected player is missing and combined-game acceptance is separate. Earlier queued/failure sections below are recorded diagnostic history, not the current robe/cuff result.
 
 ## Completed
 
@@ -67,7 +69,7 @@ Reviewed all13 images. **PASS, scoped**: long sleeve fans are gone in capture an
 The owned browser and port5266 dev server are closed. `S06-GPU-DONE.json` releases GPU to root/S03 with `isolatedSleeveFanRegressionPassed:true`, `appearanceAcceptancePassed:false`, `furtherGpuWorkPlanned:false`, exact asset hashes and remaining findings. Any additional visual retest requires a new coordinator grant. Evidence: `studio-verification.json`, thirteen named PNGs, and original `before-capture-skin-defect.png`. This concludes the requested bounded capture; remaining garment/island work stays explicit for the next art correction, without holding the relay/gameplay queue.
 
 
-## Latest CPU-only robe/island correction — root-authorized restrained glide
+## Recorded CPU robe/island correction — root-authorized restrained glide
 
 Code/assets/evidence checkpoint `dea3c5335170b6eac930444f31a099f775849ddc`.
 
@@ -99,6 +101,23 @@ CPU screen projection located that exact Low fragment at screenshot centre(714.5
 
 `before-residual-low.json` preserves the actual captured c536 asset's metrics and non-skin buffer/all-clip fingerprints. It passes glide/front-depth checks but is rejected **specifically for wrong cuff ownership** by the expanded audit. Current Low has byte-identical positions, normals, UVs, tangents, indices, binds and all seven clip tracks; only those four joint assignments differ. `residual-low-delta.json` records exact vertex positions/before/after bones. Default and fresh-no-raw CPU verification PASS, including this independent negative control; capture max/p99 thresholds and signature remain unchanged.
 
-Current High hash remains252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a. Low is now **17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817**, with unchanged1,486,808bytes/12,439triangles. `robe-studio-verification.json` and `before-residual-six-pose-verification.json` explicitly refer to the recorded-before c536 Low hash; failed Low image is preserved as `before-residual-low-island.png`. No new Low GPU pass is claimed yet.
+Current High hash remains252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a. Low is now **17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817**, with unchanged1,486,808bytes/12,439triangles. `robe-studio-verification.json` and `before-residual-six-pose-verification.json` explicitly refer to the recorded-before c536 Low hash; failed Low image is preserved as `before-residual-low-island.png`. At that checkpoint no new Low GPU pass had been claimed; the final17f one-shot result below supersedes this queued status.
 
 A fresh grant can run **one** screenshot: `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`. It writes robe-low-verification.json and retests only late capture Low, retaining strict actual-response hashes. No browser is opened until that grant. GPU remains released; source marker records High unchanged/pass, current Low not captured, four-owner CPU correction and appearanceAcceptancePassedfalse. New selected player remains missing.
+
+
+## Final one-shot Low cuff recapture — scoped PASS, GPU released to S04
+
+Proof/evidence checkpoint `94b5b53d7c81673f8d6117611232eca4ab7c353d`. Root independently opened the same PNG and agreed the limited cuff regression passes; this is not overall Game/new-player acceptance.
+
+Root granted GPU solely for this target after S02 explicitly closed its browser/Vite/local-room fixtures. Frozen source was2a0e355eaec146842073a6b9dec238a1d6313df5; runtime asset correction28e6772085c7ed9444009e0cbcfeaeda519e7a5b. Command: `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`. It produced **exactly one** Low late-capture image at0.99s with a fresh actor and no unrelated vehicle/gallery/FPS/whole-game rerun.
+
+The actual response body Low SHA256 was **17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817**, matching both current manifest and disk. Loaded High252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a and the existing player template also matched disk; only the pursuer was rendered. Page/console/request errors:0. The image was opened and inspected: the remaining waist triangle visible in `before-residual-low-island.png` is no longer visible in `robe-cuff-capture-late-low.png`; the cuff follows the raised arm, with no sleeve fan.
+
+**PASS scope:** this final Low island regression, combined with the prior unchanged-High and walk/chase robe checks plus byte-level delta proofs. The earlier six-pose Low walk/chase images refer to c536; current Low differs only at four cuff joint owners, with geometry/binds and all seven clips unchanged. This is not a claim that six fresh frames or camera/first-person cases were rerun. No new root/AI/model hiding changes were made.
+
+Browser closed in the harness finally block; owned Vite was stopped (port5266 no longer listening). `S06-GPU-DONE.json` explicitly releases GPU to S04 and records selectedGhostTargetedAppearancePassed/targetedRobeCuffRegressionPassed true. No further GPU work is planned; another grant is required for any additional browser work.
+
+**Separate limits remain:** overall appearanceAcceptancePassed staysfalse for the missing newly selected player and combined-game/release acceptance. Player/tourist remain labelled MPFB development fallback; no finished new human claim. Low face/shoulder faceting remains the documented LOD tradeoff. Physical phone/FPS, integrated torch/night-camera collision and multiplayer acceptance are not supplied by this isolated target. No merge or production deploy.
+
+Evidence: `robe-low-verification.json`, current `robe-cuff-capture-late-low.png`, `one-low-release-proof.json`, before-residual image/report, current manifest and GPU marker. Asset files themselves were not changed by this capture; this handoff adds proof/status only.

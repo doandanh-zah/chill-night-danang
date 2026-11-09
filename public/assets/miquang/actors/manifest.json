@@ -168,7 +168,15 @@
     "physicalDeviceTested": false,
     "firstPersonSelfModelHidden": true,
     "appearanceAcceptancePassed": false,
-    "currentAssetVisualCaptured": false,
-    "visualReview": "current asset hashes await a fresh isolated visual capture; CPU correction is not appearance acceptance"
+    "currentAssetVisualCaptured": true,
+    "visualReview": "isolated targeted robe/cuff regression passed; overall release acceptance separate",
+    "visualEvidence": "docs/miquang-v2/s06-evidence/robe-low-verification.json",
+    "selectedGhostTargetedAppearancePassed": true,
+    "targetedRobeCuffRegressionPassed": true,
+    "appearanceAcceptanceScope": "Overall S06 art is still gated by missing newly selected player and combined-game acceptance; selected-ghost robe/cuff targeted regression passed.",
+    "remainingLimits": [
+      "Low face/shoulder faceting remains a documented LOD quality limit, not identical close-up fidelity.",
+      "Newly selected player still missing; no finished human replacement or full-game/phone validation claim."
+    ]
   }
 }
