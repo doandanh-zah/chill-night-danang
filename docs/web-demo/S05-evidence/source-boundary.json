@@ -4,7 +4,7 @@
   "boundary": "Content/i18n/runtime use S05 paths; map check uses frozen aggregate snapshot including uncommitted S01/S02 source. No GPU tests rerun in PR pass.",
   "sourceSha256": {
     "src/web-demo/vietnam/events.js": "44189d05d4fc04f3d55fe57c706f034ff922c13f535969f3e627c887ffa7767e",
-    "src/web-demo/vietnam/index.js": "af54fa21740838de10cb0d3af0717259f69086ec09c3961a33163dd9fd0f6fc9",
+    "src/web-demo/vietnam/index.js": "02a4d7f8edfdfc44876ac36c048e0c927776cee153e304890b998360b8a98014",
     "src/web-demo/vietnam/night1-base.json": "e7940b6736b27d72a666b6fb411e54e1d8d7897543cc50f61584edc0d3fe33c3",
     "src/level.js": "960392e220ce84028a98549f1a6e6b89fff1d712c888af732c48e18157dd6037",
     "src/web-demo/map/layout.js": "343ef2cd7d25d12b761c1efc996e9aaf58822526116a38a51583911f8aced947",
@@ -14,9 +14,10 @@
   "testResults": {
     "contentEvents": 2110,
     "i18n": 452,
-    "runtimeNoGPU": 63,
+    "runtimeNoGPU": 98,
     "mapSweep": 582,
     "mapVendorX": 451,
-    "missedPrologueFallback": "quiet seek; host-nearest endpoint; no overlap; optional skip"
+    "missedPrologueFallback": "quiet seek; host-nearest endpoint; no overlap; optional skip",
+    "freshEventLatency": "120ms=one cue; 500ms=none; snapshot120ms=none; later rest after snapshot=one"
   }
 }

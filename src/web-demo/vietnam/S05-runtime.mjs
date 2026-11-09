@@ -58,6 +58,21 @@ const immediateLate = fixture({ stage: 'seek' });
 check(immediateLate.life.restore(rowdy.life.snapshot()), 'snapshot at cue zero accepted');
 immediateLate.update(22.01, { listener: { x: 450, z: 550 } });
 check(immediateLate.voices.length === 0, 'snapshot at cue zero does not replay fresh-start audio'); immediateLate.dispose();
+for (const delay of [.12, .5]) {
+  const delayed = fixture({ stage: 'seek' });
+  check(delayed.life.applyEvent(rowdy.packets.at(-1)), 'fresh authoritative rowdy event accepted');
+  delayed.update(22 + delay, { listener: { x: 450, z: 550 } });
+  check(delayed.voices.length === (delay < .3 ? 1 : 0), `fresh event grace at ${delay}s`);
+  delayed.setLanguage('en'); delayed.update(22 + delay + .01, { listener: { x: 450, z: 550 } });
+  check(delayed.voices.length === (delay < .3 ? 1 : 0), 'language changes do not duplicate a delayed cue'); delayed.dispose();
+}
+const snapshot120 = fixture({ stage: 'seek' });
+snapshot120.life.restore(rowdy.life.snapshot()); snapshot120.update(22.12, { listener: { x: 450, z: 550 } });
+check(snapshot120.voices.length === 0, '120ms snapshot join remains silent'); snapshot120.dispose();
+const distantFresh = fixture({ stage: 'seek' });
+distantFresh.life.applyEvent(rowdy.packets.at(-1)); distantFresh.update(22.12, { listener: { x: 1000, z: 1000 } });
+distantFresh.update(22.2, { listener: { x: 450, z: 550 } });
+check(distantFresh.voices.length === 0, 'entering range after missing fresh cue does not replay it'); distantFresh.dispose();
 rowdy.setLanguage('en'); rowdy.update(22.01, { listener: { x: 450, z: 550 } });
 rowdy.setLanguage('vi'); rowdy.update(22.02, { listener: { x: 450, z: 550 } });
 check(rowdy.voices.length === 1, 'language changes never duplicate audio at cue start');
@@ -67,6 +82,17 @@ check(rowdy.voices[0].ended && rowdy.captions.at(-1) === null, 'out of audible r
 check(rowdy.life.root.children.every(g => !g.visible), 'offscreen presentation culled');
 rowdy.update(40, { listener: { x: 1000, z: 1000 } });
 check(rowdy.life.snapshot().active === null, 'offscreen authority still finishes event'); rowdy.dispose();
+// A newer fresh event must not inherit an earlier snapshot's silent-join flag.
+const sequenceHost = fixture({ isHost: true, stage: 'seek' });
+sequenceHost.update(22, { players: [{ id: 'a', x: 450, z: 550 }], listener: { x: 450, z: 550 } });
+const repairedThenFresh = fixture({ stage: 'seek' }); repairedThenFresh.life.restore(sequenceHost.life.snapshot());
+sequenceHost.update(40); const pairActors = [{ id: 'a', x: 450, z: 550 }, { id: 'b', x: 450, z: 550 }];
+sequenceHost.update(200, { players: pairActors }); sequenceHost.update(204, { players: pairActors });
+check(sequenceHost.life.snapshot().active?.kind === 'rest', 'later host rest cue available after rowdy cooldown');
+check(repairedThenFresh.life.applyEvent(sequenceHost.packets.at(-1)), 'fresh later event accepted after snapshot repair');
+repairedThenFresh.update(204.12, { listener: { x: 450, z: 550 } });
+check(repairedThenFresh.voices.length === 1 && repairedThenFresh.voices[0].kind === 'stool', '120ms fresh rest cue stays audible after earlier silent snapshot');
+sequenceHost.dispose(); repairedThenFresh.dispose();
 const missed = fixture({ isHost: true });
 missed.update(20, { captionsBusy: true }); missed.update(30, { showActive: true });
 missed.update(51, { stage: 'dark' }); missed.update(55, { stage: 'seek', captionsBusy: true });
