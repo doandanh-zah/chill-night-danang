@@ -1,6 +1,6 @@
 # S06 actors report — implementation ready, visual verification queued
 
-2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Reviewed implementation SHA: `832c1dfcbef1489f4d01455b44bd419d069862f7` (includes initial `fe43fd5af5b5d93a1e28e760c1adc379eab2c203`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . The report-only commit after this SHA does not change runtime/assets. Original shared WIP and SSD originals were preserved.
+2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Reviewed implementation SHA: `832c1dfcbef1489f4d01455b44bd419d069862f7` (includes initial `fe43fd5af5b5d93a1e28e760c1adc379eab2c203`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
 ## Completed
 
@@ -21,6 +21,9 @@
 - `npm run build` PASS (117 modules); inherited main-bundle size warning remains. The base game's build does not prove S02 wired these new adapters; gallery imports and CPU imports validate them independently.
 - `git diff --check` PASS; CPU Blender build and 21 deformation-bound samples recorded. Hand reaches >0.4m in capture and walk foot moves >0.1m; failed selected-asset loads reject and clean partial resources even when the progress callback throws. Same source hashes before/after. No original repo reset/stash/clean or SSD mutation.
 
+- Portable default CPU run PASS both with staging present and in a fresh fixture without it: no raw/SSD path is probed. Report is explicitly `originalSourceVerified:false`, historical `recordedSourceHash`, `actualSourceHash:null`.
+- Explicit strict source audit PASS with the actual staged original through `--source` and `S06_ACTOR_SOURCE`; SHA/bytes match the original evidence. Runtime+strict-source mode also PASS. Missing-path/hash-mismatch audit tests: 2/2 PASS. Commands/options are documented in S06-INTEGRATION and tools README; no original source was committed.
+- Capture GPU gate tested: expected rejection before browser launch while S04 holds the slot.
 - HTTP fixture: gallery HTML/JS, adapter JS, both ghost GLBs, fallback player and credit sidecar return200; fetched GLB hashes match disk. No browser/GPU interpretation implied.
 - Actual S05 view/simulation snapshot → S06 adapter CPU boundary: 30 ticks PASS, vendor/tourist created with no missing kinds, injected ground height/headlights/cleanup work. Synthetic road/collision callbacks; exact imported S05 source hashes recorded.
 
@@ -30,5 +33,5 @@ Evidence: `s06-evidence/http-verification.json`, `street-cpu-integration.json`, 
 
 - **Missing selected player**: supplied glb new contains this ghost plus withdrawn N1, with no new player file. Old model document has proposals, no approved selection. Player/tourist stay explicitly labelled MPFB development fallback; do not claim player replaced.
 - New geometric skin/motion requires visual/art/gait review. Rider is original **stylized** authored art; not photorealism or a scanned person/vehicle. No finished-art acceptance claim before review.
-- S01 retains GPU priority. No GPU preview/full-game benchmark was run concurrently. Studio capture is ready and queued; no screenshot invented. No phone/FPS/thermal, combined chase/capture, S05 street audio/interception or co-op acceptance proof yet.
+- S01 has released; S04 currently holds GPU priority. No GPU preview/full-game benchmark was run concurrently. Capture script now enforces S04-GPU-DONE.json or an explicit root grant before launching WebGL. Studio capture is ready and queued; no screenshot invented. No phone/FPS/thermal, combined chase/capture, S05 street audio/interception or co-op acceptance proof yet.
 - S02 integrates adapters, actual camera clearance/collision and player-accessible CC BY credit; S05 owns audio/simulation; S04 owns actual pooled illumination. Root assembles/reviews release. No merge/deploy production.

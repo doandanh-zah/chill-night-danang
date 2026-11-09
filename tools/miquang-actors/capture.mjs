@@ -1,5 +1,7 @@
 // Run only after the coordinator releases the GPU slot. This is a studio art check, never an FPS benchmark.
 import {chromium} from 'playwright';import fs from 'node:fs/promises';
+const gpuMarker='/private/tmp/chillnight-miquang-v2-20261109/s04/docs/miquang-v2/S04-GPU-DONE.json';
+if(process.env.S06_GPU_GRANTED!=='1'){try{await fs.access(gpuMarker);}catch{throw Error('S06 GPU capture gated: wait for S04-GPU-DONE.json or explicit root grant (S06_GPU_GRANTED=1).');}}
 const url=process.env.S06_URL||'http://127.0.0.1:5266/tools/miquang-actors/studio.html';const dir='docs/miquang-v2/s06-evidence';const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});const shots=[];
 try{

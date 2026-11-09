@@ -17,9 +17,34 @@ S05_DIRECTORY=/path/to/s05 node tools/miquang-actors/verify-street.mjs
 
 `inspect.mjs` uses sharp to decode every embedded image; outputs structural inventory, not rendered appearance. `ghost-probe.py` and `geometry-map.py` are optional CPU diagnostics. `build-ghost.py` uses Blender 4.5.7 CPU geometry operations (21-joint geometric skin, authored motion, collapse decimation) and exports uncompressed GLB. `package.mjs` preserves all animation/skin/geometry buffer views while repacking only images, then restores attribution metadata. `manifest.mjs` writes actual final hashes and dimensions. Estimated texture bytes are RGBA8+mips, not measured peak VRAM.
 
-`verify.mjs` parses exact geometry/skin/motion buffers with GLTFLoader on CPU, excluding only image references (decoded separately with sharp). It checks budgets, finite weighted deformations, real hand/foot motion, light vectors, first-person visibility and idempotent/deferred lifetime. No WebGL render, FPS, audio, real-map or network acceptance is implied. `verify-street.mjs` never edits S05 sources; records hashes of the files it actually imported and explicitly labels its synthetic road/collision fixture.
+`verify.mjs` parses exact geometry/skin/motion buffers with GLTFLoader on CPU, excluding only image references (decoded separately with sharp). It checks budgets, finite weighted deformations, real hand/foot motion, light vectors, first-person visibility and idempotent/deferred lifetime. The portable default never probes raw/SSD paths, even when staging exists. It reports `originalSourceVerified:false`, `recordedSourceHash` (historical provenance only), `actualSourceHash:null`, `sourceAuditMode:"not-requested"`. An explicit source enables a strict streaming SHA256 audit; missing/mismatched source fails, rather than silently skipping. No WebGL render, FPS, audio, real-map or network acceptance is implied. `verify-street.mjs` never edits S05 sources; records hashes of the files it actually imported and explicitly labels its synthetic road/collision fixture.
 
-After the coordinator releases the GPU slot, run the **isolated art gallery**, not a simultaneous game benchmark:
+
+## Portable CI versus explicit original audit
+
+Run in a clean checkout after normal project dependency installation. Only committed `public/` assets are required:
+
+```sh
+node tools/miquang-actors/verify.mjs
+node --test tools/miquang-actors/source-audit.test.mjs
+# Optional report destination (parent directory must already exist):
+node tools/miquang-actors/verify.mjs --report /tmp/s06-runtime-check.json
+```
+
+To verify an actual owner-provided original, opt in with a path. Every explicit-source audit is strict; a missing file or SHA256 mismatch exits nonzero. No 56MB original is committed for CI.
+
+```sh
+# Runtime checks plus strict original-source audit:
+node tools/miquang-actors/verify.mjs --source 'raw/miquang-actors/originals/ghost_3d-inktober2019.glb' --report /tmp/s06-runtime-with-source.json
+# Source-only streaming audit, no runtime/model image parsing:
+node tools/miquang-actors/source-audit.mjs --source 'raw/miquang-actors/originals/ghost_3d-inktober2019.glb'
+# Equivalent explicit environment option, supported by both CLIs:
+S06_ACTOR_SOURCE='/Volumes/Extreme SSD/ChillNightDanang-realism/glb new/ghost_3d-inktober2019.glb' node tools/miquang-actors/source-audit.mjs
+```
+
+A successful strict audit reports `originalSourceVerified:true`, `actualSourceHash`, `sourceBytes` and `sourceAuditMode:"explicit-strict"`. The committed `source-sha-audit.json` is historical evidence from this owner's actual original; portable runs never present that old audit as fresh verification. Programmatic `verify({source,reportPath})` likewise audits only an explicitly supplied source; `auditOriginalSource(path)` always requires a path.
+
+After S04 writes `docs/miquang-v2/S04-GPU-DONE.json` (absolute S04 worktree path checked by capture.mjs), or the root explicitly grants an earlier slot with `S06_GPU_GRANTED=1`, run the **isolated art gallery**, not a simultaneous game benchmark:
 
 ```sh
 npm run dev -- --port 5266 --strictPort

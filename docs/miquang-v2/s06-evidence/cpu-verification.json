@@ -1,5 +1,9 @@
 {
   "scope": "CPU import/geometry/skin/motion/lifecycle. No GPU/FPS or gameplay validation.",
+  "originalSourceVerified": false,
+  "recordedSourceHash": "23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed",
+  "actualSourceHash": null,
+  "sourceAuditMode": "not-requested",
   "vehicles": [
     {
       "quality": "high",

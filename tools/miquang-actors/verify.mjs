@@ -5,6 +5,9 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS} from '../../src/miquang/actors/index.js';
 import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
 import {inspect} from './inspect.mjs';
+import {parseArgs} from 'node:util';
+import {pathToFileURL} from 'node:url';
+import {RECORDED_SOURCE_HASH,auditOriginalSource} from './source-audit.mjs';
 // CPU-only parser: keep exact runtime geometry/skin/motion, strip image references.
 // Embedded image integrity/dimensions are checked independently by sharp/inspect.
 export async function cpuGLTF(path){
@@ -14,8 +17,9 @@ export async function cpuGLTF(path){
  const out=Buffer.concat([h,json,bh,binary]);return new GLTFLoader().parseAsync(out.buffer.slice(out.byteOffset,out.byteOffset+out.length),'');
 }
 const triangles=root=>{let n=0,draws=0;root.traverse(o=>{if(o.isMesh){n+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;draws+=Array.isArray(o.material)?o.material.length:1;assert.ok([...o.geometry.attributes.position.array].every(Number.isFinite));}});return {triangles:n,draws};};
-export async function verify(){
- const report={scope:'CPU import/geometry/skin/motion/lifecycle. No GPU/FPS or gameplay validation.',vehicles:[],motions:[],lifecycle:{}};
+export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cpu-verification.json'}={}){
+ const sourceAudit=source===undefined?{originalSourceVerified:false,recordedSourceHash:RECORDED_SOURCE_HASH,actualSourceHash:null,sourceAuditMode:'not-requested'}:await auditOriginalSource(source);
+ const report={scope:'CPU import/geometry/skin/motion/lifecycle. No GPU/FPS or gameplay validation.',...sourceAudit,vehicles:[],motions:[],lifecycle:{}};
  for(const quality of ['high','low'])for(const cargo of [true,false]){
   const v=createVendorVehicle({quality,cargo}),stats=triangles(v.root);report.vehicles.push({quality,cargo,...stats});assert.ok(stats.triangles<ACTOR_BUDGETS[quality==='high'?'vehicleHighTriangles':'vehicleLowTriangles']);
   const b=new T.Box3().setFromObject(v.root),d=b.getSize(new T.Vector3());assert.ok(d.y>1.4&&d.y<1.8);assert.ok(d.z>1.6&&d.z<2.2);assert.ok(d.x<1.1);
@@ -51,8 +55,10 @@ export async function verify(){
  let cleanedAfterFailure=0;const partial=[];
  await assert.rejects(loadMiquangCharacterAssets({onProgress:()=>{throw Error('UI callback');},loader:{async loadAsync(url){if(url.endsWith('pursuer-low.glb'))throw Error('missing selected ghost LOD');const g=await cpuGLTF('public/'+url);g.scene.traverse(o=>{if(o.isMesh){partial.push(o.geometry);o.geometry.addEventListener('dispose',()=>cleanedAfterFailure++);}});return g;}}}),/Selected ghost assets could not load/);
  assert.equal(cleanedAfterFailure,new Set(partial).size);report.lifecycle.failedSelectedLoadRejectsWithoutFallback=true;report.lifecycle.partialLoadCleaned=true;
- const src=await inspect('raw/miquang-actors/originals/ghost_3d-inktober2019.glb');assert.equal(src.sha256,'23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed');
  for(const [lod,budget] of [['high',52000],['low',14000]]){const p=await inspect(`public/assets/miquang/actors/pursuer-${lod}.glb`);assert.ok(p.triangles<budget);assert.ok(p.bytes<5e6);assert.ok(p.images.every(i=>i.width<=(lod==='high'?1024:512)));assert.ok(p.materials.every(m=>!m.alphaMode||m.alphaMode==='OPAQUE'));}
- await fs.writeFile('docs/miquang-v2/s06-evidence/cpu-verification.json',JSON.stringify(report,null,2)+'\n');return report;
+ await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\n');return report;
 }
-if(process.argv[1]?.endsWith('verify.mjs'))console.log(JSON.stringify(await verify(),null,2));
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const {values}=parseArgs({options:{source:{type:'string'},report:{type:'string'}}});
+ console.log(JSON.stringify(await verify({source:values.source??process.env.S06_ACTOR_SOURCE,reportPath:values.report}),null,2));
+}
