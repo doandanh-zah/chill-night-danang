@@ -15,6 +15,11 @@ function readVector(value, out) {
   return true;
 }
 
+function smoothWeight(low, high, value) {
+  const t = Math.max(0, Math.min(1, (value - low) / (high - low)));
+  return t * t * (3 - 2 * t);
+}
+
 export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 'high' }) {
   if (!scene?.isScene || !camera?.isCamera) throw new TypeError('A Three scene and camera are required');
   if (!Number.isInteger(maxPlayers) || maxPlayers < 1 || maxPlayers > 8) throw new RangeError('maxPlayers must be 1..8');
@@ -85,13 +90,17 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
         pose(lights[slot], remote, false, slot);
       }
       // Co-located parallel teammate torches must not wash a nearby wall white.
-      // Share one remote energy budget only inside a 3m/20deg cluster. Local
-      // navigation stays unchanged; separated/divergent beams retain full gain.
+      // Continuous overlap weights avoid a brightness step as peers cross a
+      // distance/angle boundary. Full sharing below2m/10deg fades to none at
+      // 4m/30deg. Local and separated/divergent beams retain their full gain.
       for (let i = 1; i < lights.length; i++) {
         if (!lights[i].intensity) continue;
-        let overlap = 0;
+        let overlap = 1;
         for (let j = 1; j < lights.length; j++) {
-          if (lights[j].intensity && lights[i].position.distanceToSquared(lights[j].position) <= 9 && aims[i].dot(aims[j]) > 0.94) overlap++;
+          if (j === i || !lights[j].intensity) continue;
+          const distance = 1 - smoothWeight(4, 16, lights[i].position.distanceToSquared(lights[j].position));
+          const angle = smoothWeight(Math.cos(Math.PI / 6), Math.cos(Math.PI / 18), aims[i].dot(aims[j]));
+          overlap += distance * angle;
         }
         lights[i].intensity = profile.intensity * profile.remoteGain / Math.max(1, overlap);
       }

@@ -72,6 +72,20 @@ test('only overlapping parallel remote beams share brightness, local and separat
   assert(pool.lights.every(l=>l.intensity>0));
   pool.update({local:{on:true},remotes:remotes.map((p,i)=>({...p,origin:[i*10,1.5,0]}))});
   assert(pool.lights.slice(1).every(l=>l.intensity===FLASHLIGHT_PROFILE.intensity*FLASHLIGHT_PROFILE.remoteGain));
+  const boundary = distance => {
+    pool.update({local:{on:true},remotes:[{...remotes[0],origin:[0,1.5,0]},{...remotes[1],origin:[distance,1.5,0]}]});
+    return pool.lights[1].intensity;
+  };
+  for(const distance of [2,3,4])assert(Math.abs(boundary(distance-.0001)-boundary(distance+.0001))<.005,'continuous spatial boundary');
+  const angle = theta => {
+    pool.update({local:{on:true},remotes:[{...remotes[0],origin:[0,1.5,0]},{...remotes[1],origin:[0,1.5,0],direction:[Math.sin(theta),0,-Math.cos(theta)]}]});
+    return pool.lights[1].intensity;
+  };
+  for(const theta of [Math.PI/18,Math.acos(.94),Math.PI/6])assert(Math.abs(angle(theta-.00001)-angle(theta+.00001))<.005,'continuous angular boundary');
+  pool.update({local:{on:true},remotes});const before=pool.lights.map(l=>l.intensity);
+  pool.update({local:{on:true},remotes:remotes.toReversed()});assert.deepEqual(pool.lights.map(l=>l.intensity),before);
+  pool.update({local:{on:true},remotes:remotes.slice(1)});
+  assert(Math.abs(pool.lights.slice(1).reduce((sum,l)=>sum+l.intensity,0)-total)<1e-6,'cluster budget stable after disconnect');
   pool.dispose();
 });
 
