@@ -108,3 +108,7 @@ Committed MP3 auditions: `src/miquang/audio/audition/before-legacy.mp3` and `aft
 ### Compact bridge test follow-up
 
 S01 PR44 source4a9aae8 changes the selected vendor route to21 points/790.156m across both banks. Supply `heightAt:(x,z)=>level.heightAt(x,z)` for elevated bridge placement as shown above; integration Game already supplies this callback. The CPU city test derives a duration budget from2.1 route lengths at slow-window speed plus turn headroom, capped600s. It requires both real endpoint visits/braking and preserves/adds per-step swept collision checks. Its fake actor also verifies every view y equals actual level.heightAt, including ground and elevated bridge samples. Latest evidence is `S05-evidence/compact-bridge-cpu.json`; the original352m evidence remains labelled historical in S05-REPORT. Runtime APIs are unchanged.
+
+### Neutral shell copy regression fix
+
+V2 now retains neutral networking/lobby/settings/mic labels including hostLost, errJoin/errHost/errFull/errStarted, connecting/creating/loading and volume/quality controls. Ready/retry/device labels and eleven current voice error-code translations are available through t(). Retired story keys still return empty. See S05-SHELL-HANDOFF.md for the hostlost trace and S02/S03 ownership boundary; no main/Game/voice edit is required for the existing hostLost path. Optional CPU coverage against current shell source: `node src/miquang/street/S05-copy-test.mjs /absolute/integration-source`.
