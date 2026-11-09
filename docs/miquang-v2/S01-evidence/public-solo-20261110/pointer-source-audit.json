@@ -1,0 +1,60 @@
+{
+  "sourceRef": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "mechanism": "git show exact SHA; hashes match detached frozen worktree",
+  "files": {
+    "src/main.js": {
+      "sha256": "18e4659f663012b29e344e16e24431d10003b87ca73245feb55230d69106e725",
+      "frozenWorktreeMatches": true,
+      "snippets": [
+        {
+          "start": 676,
+          "end": 699,
+          "text": "    $('lock-hint').classList.toggle('hidden', input.locked);\n  }\n}\n\ncanvas.addEventListener('click', () => {\n  audio.resume();\n  if (game && game.started && !game.finished && current === null && !input.locked){if(!game.dialogOpen)input.requestLock();}\n});\ninput.onLockChange = (locked) => {\n  $('lock-hint').classList.add('hidden');\n  if (!game || !game.started || game.finished) return;\n  if (!locked && current === null && !game.dialogOpen) openPause();\n};\n\nfunction openPause() {\n  game?.ui.close(false);\n  input.enabled = false;\n  input.keys.clear();input.edges.clear();input.resetTouchState();game?.cancelHold();\n  if(voice)$('pause').querySelector('.panel').append($('voice-options'));\n  show('pause');\n}\n$('btn-resume').onclick = () => enterPlay();\n// Silence a background tab/webview while preserving mute choice and the room.\nfunction appForeground(active){"
+        },
+        {
+          "start": 823,
+          "end": 831,
+          "text": "  }\n  // Loading UI remains responsive while shader variants compile. Avoid a\n  // concurrent HDR render of the same unfinished scene during compileAsync.\n  if(current==='loading'&&game&&!game.started){input.takeActions();return;}\n  if (game && game.started) {\n    const actions = input.takeActions();\n    if (actions.menu && isTouch) openPause();\n    for (let i = 0; i < steps; i++) game.update(dt, i === 0 ? actions : NO_ACTIONS);\n    if (render) {"
+        }
+      ]
+    },
+    "src/input.js": {
+      "sha256": "0432d3276761488daa35f2df4e4fda95b6d92f7dfb3d5319e50e6dd10549d389",
+      "frozenWorktreeMatches": true,
+      "snippets": [
+        {
+          "start": 1,
+          "end": 3,
+          "text": "export const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;\n\nexport class Input {"
+        },
+        {
+          "start": 36,
+          "end": 57,
+          "text": "    document.addEventListener('pointerlockchange', () => {\n      this.locked = document.pointerLockElement === this.canvas;\n      this.onLockChange?.(this.locked);\n    });\n\n    if (isTouch) this.bindTouch();\n  }\n\n  requestLock() {\n    if (isTouch) return;\n    // Browsers may refuse (embedded frames, no recent gesture); the lock hint stays up then.\n    const ignore = () => {};\n    try {\n      const p = this.canvas.requestPointerLock({ unadjustedMovement: true });\n      p?.catch?.(() => this.canvas.requestPointerLock()?.catch?.(ignore));\n    } catch {\n      try {\n        this.canvas.requestPointerLock()?.catch?.(ignore);\n      } catch {}\n    }\n  }\n"
+        }
+      ]
+    },
+    "src/style.css": {
+      "sha256": "6b5a223f68b367f97d8b17e2c7a1147109fef4ce7caafba72e497193f690aff2",
+      "frozenWorktreeMatches": true,
+      "snippets": [
+        {
+          "start": 33,
+          "end": 41,
+          "text": "canvas#game {\n  position: fixed;\n  inset: 0;\n  width: 100vw;\n  height: 100vh;\n  height: 100dvh;\n  display: block;\n}\n"
+        },
+        {
+          "start": 301,
+          "end": 307,
+          "text": "#hud {\n  position: fixed;\n  inset: 0;\n  pointer-events: none;\n  z-index: 10;\n  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);\n}"
+        },
+        {
+          "start": 494,
+          "end": 506,
+          "text": "#lock-hint {\n  position: fixed;\n  left: 50%;\n  top: 66%;\n  transform: translateX(-50%);\n  z-index: 12;\n  padding: 8px 16px;\n  border: 1px solid var(--line);\n  background: rgba(0, 0, 0, 0.6);\n  font-size: 24px;\n  pointer-events: none;\n  animation: blink 1.6s infinite steps(2);\n}"
+        }
+      ]
+    }
+  },
+  "limits": "Source audit only. No pointerlockerror/user-activation/isTouch runtime observations were collected in the original attempt."
+}

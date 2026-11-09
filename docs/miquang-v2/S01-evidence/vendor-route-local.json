@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "mode": "local",
+  "sources": {
+    "city": {
+      "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374",
+      "src/miquang/city/routes.js": "4c1cf095761cac8cf3343568316f308f7a95c911132e9470ed07db9f7110aeb5",
+      "src/miquang/city/queries.js": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0"
+    },
+    "street": {
+      "src/miquang/street/index.js": "50411417aa4d00a70bcac4e70626e14f7433a3a358e7d183145711f0c9051249",
+      "src/miquang/street/routes.js": "4ac706b350fa3f2a8ca2590ad9c322cc9a688b2d463c2ecdd5bfbac3ce438bbb",
+      "src/miquang/street/simulation.js": "2e8444104c6133ec9b90a96236eb5eacf858a42994c363cc4f7f881810d2d373"
+    },
+    "streetCommit": "a5b47af0e0a0b881c2115286a3249b0811779101"
+  },
+  "length": 352,
+  "points": 89,
+  "staticSweptSamples": 1496,
+  "bridgeSamples": 0,
+  "maxGrade": 0,
+  "slowWindows": [
+    0,
+    228,
+    232,
+    352
+  ],
+  "roundTripSimSeconds": 93.99999999999893,
+  "forwardEndAt": 47.0000000000004,
+  "maxSpeed": 12,
+  "travelled": 703.8125483399605,
+  "fastSeconds": 41.6,
+  "limits": "CPU actual S05 simulation and S01 city colliders, no actors/convoys, no GPU. Not player interception, final station prop collision or physical-device proof. S05 owns crossing semantics/speed policy; these are derived slow windows, not surveyed OSM junction markers."
+}
