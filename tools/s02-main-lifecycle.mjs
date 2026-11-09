@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {setTimeout as pause} from 'node:timers/promises';
+import {sanitizeFailureSummary} from '../src/miquang/gameplay/transport-diagnostics.js';
 import {MIQUANG_VERSION} from '../src/miquang/contract.js';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
@@ -28,7 +29,7 @@ class PostFX{constructor(renderer){this.renderer=renderer;this.renders=0;}setSiz
 class Input{constructor(){this.keys=new Set();this.edges=new Set();}resetTouchState(){}releaseLock(){}requestLock(){}takeActions(){return{};}}
 class Audio{setVolume(){}setAmbientVolume(){}resume(){}stopAmbience(){}setTension(){}event(){}play(){}}
 class RoundGame{constructor(opts){Object.assign(this,opts);this.me={camOverride:false};this.run={roundId:opts.roundId};this.started=false;this.finished=false;this.elapsed=0;this.updates=0;this.players=new Map();this.reconnections=0;this.publications=0;}begin(){this.started=true;this.begins=(this.begins||0)+1;}update(dt){this.elapsed+=dt;this.updates++;}destroy(){this.destroyed=true;}publish(){this.publications++;}reconnect(){this.reconnections++;}playerLeft(){}onMessage(){} }
-const ctx=vm.createContext({console,THREE:{WebGLRenderer:Renderer,Scene,Color:class{},FogExp2:class{},AmbientLight:class{},PerspectiveCamera:Camera},PostFX,Input,AudioEngine:Audio,Net,Game:RoundGame,isTouch:false,window:{devicePixelRatio:1},document:{hidden:false,body:{},getElementById:element,querySelectorAll(){return[];},addEventListener:(type,fn)=>listen(documentEvents,type,fn)},localStorage:{getItem(){return null;},setItem(){}},innerWidth:1000,innerHeight:700,addEventListener:(type,fn)=>listen(windowEvents,type,fn),matchMedia:()=>({matches:false,addEventListener(){}}),crypto:{randomUUID},i18nAPI:{enableMiquangCopy(){}},levelAPI:{generateMiquangLevel:()=>({})},MIQUANG_VERSION,Worker:class{},URL:{createObjectURL(){return'fixture';}},Blob:class{},setTimeout,clearTimeout,setInterval,clearInterval,performance,requestAnimationFrame(){},boundedPixelRatio:(w,h,p)=>p,getLang:()=> 'vi',setLang(){},t:x=>x,escapeHtml:x=>x,MAP_VERSION:'fixture-map',MAX_PLAYERS:8});
+const ctx=vm.createContext({console,sanitizeFailureSummary,THREE:{WebGLRenderer:Renderer,Scene,Color:class{},FogExp2:class{},AmbientLight:class{},PerspectiveCamera:Camera},PostFX,Input,AudioEngine:Audio,Net,Game:RoundGame,isTouch:false,window:{devicePixelRatio:1},document:{hidden:false,body:{},getElementById:element,querySelectorAll(){return[];},addEventListener:(type,fn)=>listen(documentEvents,type,fn)},localStorage:{getItem(){return null;},setItem(){}},innerWidth:1000,innerHeight:700,addEventListener:(type,fn)=>listen(windowEvents,type,fn),matchMedia:()=>({matches:false,addEventListener(){}}),crypto:{randomUUID},i18nAPI:{enableMiquangCopy(){}},levelAPI:{generateMiquangLevel:()=>({})},MIQUANG_VERSION,Worker:class{},URL:{createObjectURL(){return'fixture';}},Blob:class{},setTimeout,clearTimeout,setInterval,clearInterval,performance,requestAnimationFrame(){},boundedPixelRatio:(w,h,p)=>p,getLang:()=> 'vi',setLang(){},t:x=>x,escapeHtml:x=>x,MAP_VERSION:'fixture-map',MAX_PLAYERS:8});
 const devMode=process.env.S02_TEST_DEV==='true';
 let source=await readFile(new URL('../src/main.js',import.meta.url),'utf8');source=source.replace(/^import .*;\n/gm,'').replaceAll('import.meta.env.DEV',String(devMode));source=source.slice(0,source.lastIndexOf('\nboot()'));vm.runInContext(source,ctx);
 const run=code=>vm.runInContext(code,ctx);
@@ -49,6 +50,14 @@ run("renderer.compileAsync=undefined;game=null;net=null;current='title';");
 console.log(JSON.stringify({kind:'V2 main lifecycle VM, no GPU/mic',endcardRedrawOnce:true,qualityScopeFeedback:true,staleHostJoinAndStatus:true,cancelAndHostlost:true,mainDelegatesDisposal:true,reconnectStartGoSnapshot:true,earlyGoRetained:true,duplicateStartKeepsGame:true,staleCompileCannotReviveOrOverwrite:true},null,2));
 export {ctx,run,element,documentEvents,windowEvents};
 
+// A current host-loss event retains only safe local diagnostics before close.
+run('net=new Net();wireNet();');const failureNet=run('net');
+const secret='DO_NOT_RETAIN_token_peer_room_SDP';failureNet.fire('hostlost',{reason:'host-recovery-exhausted',priorFailure:'stale-link-timeout',token:secret,peerId:secret,counters:{received:12,sent:15,rejected:1,backpressure:0,stateThrottled:2,room:secret},trace:Array.from({length:20},()=>({at:123,reason:'data-channel-error',role:'guest',connection:'failed',ice:'failed',admitted:true,failure:true,peerId:secret,error:secret}))});
+assert.equal(failureNet.closed,true);assert.equal(run('net'),null);const retained=run('lastTransportFailure');assert.equal(retained.reason,'host-recovery-exhausted');assert.equal(retained.trace.length,16);assert.equal(retained.counters.received,12);assert.equal(JSON.stringify(retained).includes(secret),false);assert.equal(element('title-msg').textContent,'hostLost');
+failureNet.fire('hostlost',{reason:'session-expired'});assert.equal(run('lastTransportFailure'),retained,'Obsolete session cannot replace current diagnostics');
+assert(Object.isFrozen(retained)&&Object.isFrozen(retained.trace)&&Object.isFrozen(retained.trace[0]));
+const unknown=sanitizeFailureSummary({reason:secret,trace:[{reason:secret,connection:secret,ice:secret,role:secret,at:Infinity}],counters:{received:Infinity}});assert.equal(JSON.stringify(unknown).includes(secret),false);assert.equal(unknown.counters.received,0);assert.equal(unknown.trace[0].connection,'unknown');
+console.log(JSON.stringify({kind:'host loss local diagnostic retention',retainedBeforeClose:true,bounded16Events:true,noRawIdentityOrCredentialFields:true,staleSessionIgnored:true}));
 if(devMode){
  const bench=ctx.window.__cnd.benchmarkV1;assert.equal(bench.version,1);
  for(const seed of [-1,1.2,0x100000000,NaN,Infinity,'12'])await assert.rejects(()=>bench.startSolo({seed}),/uint32/);

@@ -4,6 +4,7 @@ import { AudioEngine } from './audio.js';
 import { Input, isTouch } from './input.js';
 import { loadTextures, World } from './world.js';
 import * as levelAPI from './level.js';
+import {sanitizeFailureSummary} from './miquang/gameplay/transport-diagnostics.js';
 import {MIQUANG_VERSION} from './miquang/contract.js';
 import {loadGameplayProviders,providerGaps} from './miquang/gameplay/providers.js';
 import { loadBridgeModel } from './dragon.js';
@@ -482,6 +483,7 @@ function broadcastLobby() {
   renderLobby();
 }
 
+let lastTransportFailure=null;
 function wireNet() {
   const session=net;
   net.on('message', (msg, from) => {
@@ -564,7 +566,13 @@ function wireNet() {
     game?.reconnect(id);
     if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
   });
-  net.on('hostlost', () => {if(net===session)leaveAll(t('hostLost')||(getLang()==='vi'?'Mất kết nối với chủ phòng.':'Lost connection to the host.'));});
+  net.on('hostlost', summary => {
+    if(net!==session)return;
+    // Capture the bounded S03 summary before leaveAll closes and discards Net.
+    try{lastTransportFailure=sanitizeFailureSummary(summary??session.failureSummary?.('host-disconnected'));}
+    catch{lastTransportFailure=sanitizeFailureSummary(null);}
+    leaveAll(t('hostLost')||(getLang()==='vi'?'Mất kết nối với chủ phòng.':'Lost connection to the host.'));
+  });
 }
 
 // ---------- round ----------
@@ -777,7 +785,7 @@ let benchmarkManualFrames=false;
 function manualBenchmarkActive(){return import.meta.env.DEV&&benchmarkManualFrames&&(!net||net.solo);}
 function resetFrameSchedule(){last=performance.now();lastFrame=0;nextFrame=0;lastRaf=last;dyn.acc=dyn.n=dyn.slow=dyn.fast=0;}
 // Dev-only handle for automated testing in the browser console.
-if (import.meta.env.DEV) window.__cnd = {benchmarkV1:{
+if (import.meta.env.DEV) window.__cnd = {get transportFailure(){return lastTransportFailure;},benchmarkV1:{
  version:1,
  setManualFrames(enabled){
   if(typeof enabled!=='boolean')throw new TypeError('Manual frames requires a boolean');
