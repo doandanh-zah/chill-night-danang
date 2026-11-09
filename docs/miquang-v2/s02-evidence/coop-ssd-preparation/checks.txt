@@ -1,0 +1,29 @@
+✔ disposed/replaced Game is immediately closed even when stale started/phase stay true (0.503833ms)
+✔ final evidence retains last canonical projection and closed Net diagnostics after main clears Game (0.185708ms)
+✔ no grant fails before server/browser imports; prepare launches no GPU (73.681834ms)
+✔ chef opens south with finite fuel, then waits for an affordable cookware batch (0.655125ms)
+✔ cooking window plans four garnishes plus a bowl while keeping the reusable lighter: six slots (0.529958ms)
+✔ provisioner needs a canonical observed typed sale, reserves water money and uses UI bank transfers (0.161416ms)
+✔ funding excludes delivered/held supplies without inventing cash or replaying the recipe (0.223458ms)
+✔ altar/bun belong to provisioner; cooked meal belongs to chef; final hold is normal input intent (0.152167ms)
+✔ hidden/behind-camera/grace-period ghost poses never become navigation knowledge (0.147667ms)
+✔ interception candidate satisfies actual front/side/braking geometry without stopping the vendor (0.09425ms)
+✔ weighted path and cover use collision-valid geometry, with no position writes (2.980334ms)
+✔ no nearby cover backs away on a swept-clear segment instead of continuing toward the observed ghost (0.399875ms)
+✔ one held fuel alternative suppresses the other original pile (0.132875ms)
+✔ a clear world-space shop approach is usable when the nearest grid connector clips a stand (0.097375ms)
+✔ a detoured approach connects to a neighbouring clear node when the nearest centre clips the stand (0.373916ms)
+✔ sale proof handles deletion of the last bottle and requires a recent completed tourist window (0.08725ms)
+✔ launch needs fresh exact grant, reviewed fixture hash, absolute external evidence paths (0.567542ms)
+✔ broker plan bytes are pinned and use the same S03 relay-ready fixture contract as S04 (0.459125ms)
+✔ actual Net.setup with ordinary service config rejects missing relay readiness before room allocation (9.757625ms)
+✔ actual Net.setup accepts relay-ready membership with default requireRelay, no prototype override (0.66925ms)
+✔ real Vite env configuration reaches actual Net.setup without prototype or options overrides (254.887125ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 493.000625
