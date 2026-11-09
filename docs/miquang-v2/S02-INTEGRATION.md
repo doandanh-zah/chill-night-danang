@@ -1,6 +1,6 @@
 # S02 V2 central integration
 
-Source checkpoint: `60ea86e7a35cec73b6a7eb8bb881c41135ea0a88`; base e153ad058f0a7024e8dfb075e19fff33a0e41e71. Only S02 owned files changed. No production/provider/account mutation. Root assembles owner commits; this branch deliberately does not copy other owners' modules.
+Source checkpoint: `e94539cc09b7cfc6a0e5d077d63ce0122401f48f` (initial source60ea86e, official city-query/late-material follow-up included); base e153ad058f0a7024e8dfb075e19fff33a0e41e71. Only S02 owned files changed. No production/provider/account mutation. Root assembles owner commits; this branch deliberately does not copy other owners' modules.
 
 ## Runtime and authority
 

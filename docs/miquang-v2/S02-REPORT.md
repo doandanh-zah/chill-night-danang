@@ -1,6 +1,6 @@
 # S02 delivery report — Mì Quảng V2
 
-Runtime/source commit `60ea86e7a35cec73b6a7eb8bb881c41135ea0a88` on `codex/miquang-v2-s02`, base coordination `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Follow-up documentation commit identifies itself via git HEAD. PR targets main and remains draft for assembled integration. No merge, deploy or paid/provider operation.
+Latest runtime/source commit `e94539cc09b7cfc6a0e5d077d63ce0122401f48f` (initial60ea86e) on `codex/miquang-v2-s02`, base coordination `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Follow-up documentation commit identifies itself via git HEAD. PR targets main and remains draft for assembled integration. No merge, deploy or paid/provider operation.
 
 ## Implemented
 
@@ -28,4 +28,6 @@ Evidence: `s02-evidence/cpu.tap`, `city-cpu.json`, `dom-results.json`, three DOM
 
 Original shared WIP and all earlier worktrees preserved. No GPU slot used. Prior production remains unchanged. This is a CPU/UI-tested integration delivery, not production acceptance.
 
-Follow-up after root/C3 request: switched to official S01 city/queries.js injection (no custom collision fallback). Reproduced current60ea86e at102/102 convoy road probes; S01 verified-sidewalk API permits58/102 and six actual passing-stage snapshots validate. Fixed inactive-rider snapshot records, which legitimately omit coordinates while waiting to enter the route. Added S04 helper436efd0 prepare-once hooks for late street actors and newly placed ritual visuals, releasing material leases before asset disposal. No GPU use. Exact follow-up source is the next git commit;60ea86e remains initial runtime checkpoint.
+Follow-up after root/C3 request: switched to official S01 city/queries.js injection (no custom collision fallback). Reproduced current60ea86e at102/102 convoy road probes; S01 verified-sidewalk API permits58/102 and six actual passing-stage snapshots validate. Fixed inactive-rider snapshot records, which legitimately omit coordinates while waiting to enter the route. Added S04 helper436efd0 prepare-once hooks for late street actors and newly placed ritual visuals, releasing material leases before asset disposal. No GPU use. Exact follow-up source is `e94539cc09b7cfc6a0e5d077d63ce0122401f48f`;60ea86e remains initial runtime checkpoint.
+
+Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/41 (base main). Ready for root source assembly; full-game GPU slot follows S06.
