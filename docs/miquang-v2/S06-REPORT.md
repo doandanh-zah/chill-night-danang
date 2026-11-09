@@ -1,6 +1,6 @@
 # S06 actors report — CPU robe/island correction, fresh visual retest pending
 
-2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current CPU robe/island code/assets SHA: `dea3c5335170b6eac930444f31a099f775849ddc` (prior sleeve correction: `e425da30b348f55f18a0491a8b3ab0fa314d6097`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
+2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current CPU residual-island code/assets SHA: `28e6772085c7ed9444009e0cbcfeaeda519e7a5b` (prior sleeve correction: `e425da30b348f55f18a0491a8b3ab0fa314d6097`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
 ## Completed
 
@@ -90,6 +90,8 @@ Evidence: `before-robe-correction.json`, `robe-correction.json`, updated CPU/bui
 
 
 ## Six-pose visual retest and the final four-vertex Low correction
+
+Correction/evidence checkpoint `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`; six-pose actor assets were dea3c53.
 
 After the next explicit root grant, `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=robe node tools/miquang-actors/capture.mjs` ran **exactly six changed poses**, walk/chase/late capture at High/Low. The gallery created only the pursuer, reset it for matched High/Low clip times, verified actual GLB response hashes against disk+manifest, and closed browser/server. No vehicle, first-person, FPS or whole-game suite was rerun. All six PNGs were inspected: robe motion and High cuff passed; Low retained one visible detached triangle. This was reported as FAIL/open and GPU immediately released to S02.
 

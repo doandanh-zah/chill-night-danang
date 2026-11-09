@@ -1,6 +1,6 @@
 # S06 actors — integration contract
 
-Current CPU robe/island code/assets SHA `dea3c5335170b6eac930444f31a099f775849ddc`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+Current CPU residual-island code/assets SHA `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
 
 ## Frozen entry points
 
@@ -94,6 +94,8 @@ High hash252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a; Lowc5
 
 
 ## Final Low residual — one-shot retest pending
+
+Correction/evidence checkpoint `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`.
 
 The six-pose robe profile was run and images inspected: High cuff and High/Low glide passed, but Low late capture still had one detached four-vertex triangle. GPU/browser/server were released immediately; no pass was claimed. CPU projection located it at height0.8304–0.8906m. Expanding the **audited** cloth-only cuff band through0.90m catches the missed fragment and retargets LeftSkirt→LeftForeArm. This is four Low joint-owner records only; High unchanged, all Low non-skin buffers/binds and all seven animation clips byte-identical. Physical/deformation gates are unchanged.
 

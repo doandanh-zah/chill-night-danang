@@ -1,6 +1,6 @@
 {
   "status": "released-to-coordinator-residual-four-vertex-low-CPU-fix-awaits-regrant",
-  "sourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "sourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
   "historicalCaptureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
   "browserFixturesClosed": true,
   "devServerClosed": true,
@@ -22,8 +22,8 @@
   },
   "evidence": "docs/miquang-v2/s06-evidence/robe-studio-verification.json and robe-{walk,chase}-{high,low}.png / robe-cuff-capture-late-{high,low}.png",
   "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
-  "actorAssetSourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
-  "cpuCorrectionEvidenceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "actorAssetSourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
+  "cpuCorrectionEvidenceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
   "readyForRootS02Gameplay": true,
   "robeWalkChaseRegressionPassed": true,
   "cuffHighRegressionPassed": true,
@@ -44,5 +44,7 @@
   "lowNonSkinBuffersAndAllSevenClipsUnchanged": true,
   "lowChangedVertexOwnerCount": 4,
   "highBlobUnchanged": true,
-  "readyForOneLowLateCapture": true
+  "readyForOneLowLateCapture": true,
+  "sixPoseActorAssetCheckpoint": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "sixPoseEvidenceCheckpoint": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b"
 }
