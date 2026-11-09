@@ -16,14 +16,19 @@ export function readConfig(env = process.env) {
   const turnSecret = env.TURN_SHARED_SECRET_FILE ? readFileSync(env.TURN_SHARED_SECRET_FILE, 'utf8').trim() : env.TURN_SHARED_SECRET || '';
   if (turnSecret && turnSecret.length < 32) throw new Error('turn-secret-too-short');
   const turnProvider = env.TURN_PROVIDER || 'coturn';
-  if (!['coturn', 'cloudflare'].includes(turnProvider)) throw new Error('invalid-turn-provider');
+  if (!['coturn', 'cloudflare', 'broker'].includes(turnProvider)) throw new Error('invalid-turn-provider');
+  const turnCredentialEndpoint = env.TURN_CREDENTIAL_ENDPOINT || '';
+  if (turnCredentialEndpoint) {
+    let url; try { url = new URL(turnCredentialEndpoint); } catch { throw new Error('invalid-turn-credential-endpoint'); }
+    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw new Error('invalid-turn-credential-endpoint');
+  }
   const turnKeyId = env.TURN_KEY_ID || '';
   const turnApiToken = env.TURN_KEY_API_TOKEN_FILE ? readFileSync(env.TURN_KEY_API_TOKEN_FILE, 'utf8').trim() : env.TURN_KEY_API_TOKEN || '';
   if (turnKeyId && !/^[A-Za-z0-9_-]{1,160}$/.test(turnKeyId)) throw new Error('invalid-turn-key-id');
   const config = {
     production: env.NODE_ENV === 'production', direct, turnHost, turnSecret,
-    turnProvider, turnKeyId, turnApiToken,
-    turnReady: turnProvider === 'cloudflare' ? !!(turnKeyId && turnApiToken) : !!(turnHost && turnSecret),
+    turnProvider, turnKeyId, turnApiToken, turnCredentialEndpoint,
+    turnReady: turnProvider === 'broker' ? !!turnCredentialEndpoint : turnProvider === 'cloudflare' ? !!(turnKeyId && turnApiToken) : !!(turnHost && turnSecret),
     turnTlsPort: integer(env, 'TURN_TLS_PORT', 5349, 1, 65535),
     turnTtl: integer(env, 'TURN_TTL_SECONDS', 600, 120, 3600),
     origins: (env.NETWORK_ORIGINS || 'http://127.0.0.1:5173,http://localhost:5173').split(',').map((x) => x.trim()),

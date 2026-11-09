@@ -1,10 +1,10 @@
 import { iceConfig } from './network-config.mjs';
 
-export function validateIssuedIce(value, now = Date.now()) {
+export function validateIssuedIce(value, now = Date.now(), { maxTtlMs = 3605000 } = {}) {
   const servers = value?.iceServers;
   const expiresAt = value?.expiresAt;
   if (!Array.isArray(servers) || !servers.length || servers.length > 8 || !Number.isFinite(expiresAt) ||
-      expiresAt < now + 60000 || expiresAt > now + 3605000) throw new Error('invalid-relay-response');
+      expiresAt < now + 60000 || expiresAt > now + maxTtlMs) throw new Error('invalid-relay-response');
   let relay = false;
   for (const entry of servers) {
     const urls = typeof entry.urls === 'string' ? [entry.urls] : entry.urls;
@@ -19,6 +19,15 @@ export function validateIssuedIce(value, now = Date.now()) {
 }
 
 export function makeIceProvider(config, { fetchImpl = fetch, now = Date.now } = {}) {
+  if (config.turnProvider === 'broker') return async () => {
+    try {
+      const response = await fetchImpl(config.turnCredentialEndpoint, { signal: AbortSignal.timeout(5000), redirect: 'error', cache: 'no-store' });
+      if (!response.ok) throw new Error('upstream-failed');
+      // Preserve the broker's actual expiry. This path never retrieves/copies a
+      // provider master token and does not pretend its 2-hour credentials are 600 s.
+      return validateIssuedIce(await response.json(), now(), { maxTtlMs: 7205000 });
+    } catch { throw new Error('relay-provider-unavailable'); }
+  };
   if (config.turnProvider !== 'cloudflare') return async (peerId) => iceConfig(config, peerId, now());
   return async () => {
     const issuedAt = now();
