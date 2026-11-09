@@ -34,72 +34,72 @@
     {
       "lod": "high",
       "state": "idle",
-      "maxVertexLocalRadius": 1.8239539889270613
+      "maxVertexLocalRadius": 1.823954017394226
     },
     {
       "lod": "high",
       "state": "walk",
-      "maxVertexLocalRadius": 1.834778364941554
+      "maxVertexLocalRadius": 1.8347783946816436
     },
     {
       "lod": "high",
       "state": "run",
-      "maxVertexLocalRadius": 1.8436634216941878
+      "maxVertexLocalRadius": 1.8436634526720646
     },
     {
       "lod": "high",
       "state": "turn",
-      "maxVertexLocalRadius": 1.8361275978773903
+      "maxVertexLocalRadius": 1.836127628237866
     },
     {
       "lod": "high",
       "state": "chase",
-      "maxVertexLocalRadius": 1.8436634216941878
+      "maxVertexLocalRadius": 1.8436634526720646
     },
     {
       "lod": "high",
       "state": "capture",
-      "maxVertexLocalRadius": 1.836127593429625
+      "maxVertexLocalRadius": 1.8361276237901027
     },
     {
       "lod": "high",
       "state": "death",
-      "maxVertexLocalRadius": 1.8191947071616554
+      "maxVertexLocalRadius": 1.8191947384632878
     },
     {
       "lod": "low",
       "state": "idle",
-      "maxVertexLocalRadius": 1.8239539889270613
+      "maxVertexLocalRadius": 1.823954017394226
     },
     {
       "lod": "low",
       "state": "walk",
-      "maxVertexLocalRadius": 1.834778364941554
+      "maxVertexLocalRadius": 1.8347783946816436
     },
     {
       "lod": "low",
       "state": "run",
-      "maxVertexLocalRadius": 1.8436634216941878
+      "maxVertexLocalRadius": 1.8436634526720646
     },
     {
       "lod": "low",
       "state": "turn",
-      "maxVertexLocalRadius": 1.8361275978773903
+      "maxVertexLocalRadius": 1.836127628237866
     },
     {
       "lod": "low",
       "state": "chase",
-      "maxVertexLocalRadius": 1.8436634216941878
+      "maxVertexLocalRadius": 1.8436634526720646
     },
     {
       "lod": "low",
       "state": "capture",
-      "maxVertexLocalRadius": 1.836127593429625
+      "maxVertexLocalRadius": 1.8361276237901027
     },
     {
       "lod": "low",
       "state": "death",
-      "maxVertexLocalRadius": 1.8191947071616554
+      "maxVertexLocalRadius": 1.8191947384632878
     }
   ],
   "lifecycle": {
@@ -109,5 +109,92 @@
     "deferredBundleDestruction": true,
     "failedSelectedLoadRejectsWithoutFallback": true,
     "partialLoadCleaned": true
+  },
+  "beforeDefectRejected": true,
+  "captureStretch": {
+    "high": [
+      {
+        "time": 0.25,
+        "checkedEdges": 146356,
+        "omittedSub2mmEdges": 2975,
+        "maxStretch": 1.9785281797679113,
+        "p99Stretch": 1.1026748250843437,
+        "edgesAbove3x": 0
+      },
+      {
+        "time": 0.5,
+        "checkedEdges": 146356,
+        "omittedSub2mmEdges": 2975,
+        "maxStretch": 2.999990479301477,
+        "p99Stretch": 1.2171974523305493,
+        "edgesAbove3x": 0
+      },
+      {
+        "time": 0.65,
+        "checkedEdges": 146356,
+        "omittedSub2mmEdges": 2975,
+        "maxStretch": 3.4359403598625584,
+        "p99Stretch": 1.2678283235857477,
+        "edgesAbove3x": 1
+      },
+      {
+        "time": 0.85,
+        "checkedEdges": 146356,
+        "omittedSub2mmEdges": 2975,
+        "maxStretch": 3.780385648397736,
+        "p99Stretch": 1.3061610006920172,
+        "edgesAbove3x": 6
+      },
+      {
+        "time": 0.99,
+        "checkedEdges": 146356,
+        "omittedSub2mmEdges": 2975,
+        "maxStretch": 3.8576535210475162,
+        "p99Stretch": 1.3136475788807431,
+        "edgesAbove3x": 6
+      }
+    ],
+    "low": [
+      {
+        "time": 0.25,
+        "checkedEdges": 37191,
+        "omittedSub2mmEdges": 126,
+        "maxStretch": 1.331286423745724,
+        "p99Stretch": 1.0878420194223342,
+        "edgesAbove3x": 0
+      },
+      {
+        "time": 0.5,
+        "checkedEdges": 37191,
+        "omittedSub2mmEdges": 126,
+        "maxStretch": 1.7807252460165066,
+        "p99Stretch": 1.1907413693188527,
+        "edgesAbove3x": 0
+      },
+      {
+        "time": 0.65,
+        "checkedEdges": 37191,
+        "omittedSub2mmEdges": 126,
+        "maxStretch": 1.9471688353772143,
+        "p99Stretch": 1.2317229077926974,
+        "edgesAbove3x": 0
+      },
+      {
+        "time": 0.85,
+        "checkedEdges": 37191,
+        "omittedSub2mmEdges": 126,
+        "maxStretch": 2.0544276206585934,
+        "p99Stretch": 1.267625587243944,
+        "edgesAbove3x": 0
+      },
+      {
+        "time": 0.99,
+        "checkedEdges": 37191,
+        "omittedSub2mmEdges": 126,
+        "maxStretch": 2.074723791648607,
+        "p99Stretch": 1.2740938563364912,
+        "edgesAbove3x": 0
+      }
+    ]
   }
 }

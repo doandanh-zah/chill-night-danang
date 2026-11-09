@@ -34,21 +34,16 @@ for name,a,b,parent in spec:
  bone=adata.edit_bones.new(name);bone.head=a;bone.tail=b
  if parent:bone.parent=adata.edit_bones[parent]
 bpy.ops.object.mode_set(mode='OBJECT')
-# Distance weights with anatomical candidate sets prevent nearest-arm spill into dress.
-def distance(p,a,b):
- d=b-a;t=max(0,min(1,(p-a).dot(d)/d.length_squared));return (p-(a+d*t)).length
-segments={n:(a,b) for n,a,b,_ in spec}
+# Reduce the source once, then solve skinning on its actual connected surfaces.
+# Euclidean hard arm/dress partitions produced sleeve fans; surface distance avoids that shortcut.
 for o in ms:
- groups={n:o.vertex_groups.new(name=n) for n in segments};cloth='28' in o.data.materials[0].name
- for v in o.data.vertices:
-  x,y,z=v.co;side='Left' if x>0 else 'Right'
-  if z>1.56:candidates=['Head','Neck']
-  elif abs(x)>.22 and z>.60:candidates=[side+'Arm',side+'ForeArm',side+'Hand',side+'Shoulder']
-  elif cloth and z<1.02:candidates=['Hips',side+'Skirt']
-  elif z<.96:candidates=[side+'UpLeg',side+'Leg',side+'Foot','Hips']
-  else:candidates=['Hips','Spine','Chest','Neck',side+'Shoulder']
-  ds=sorted([(distance(v.co,*segments[n]),n) for n in candidates])[:2];ws=[1/(d+.028)**4 for d,n in ds];total=sum(ws)
-  for (_,n),w in zip(ds,ws):groups[n].add([v.index],w/total,'REPLACE')
+ bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
+ mod=o.modifiers.new('Source to high LOD','DECIMATE');mod.ratio=.14;bpy.ops.object.modifier_apply(modifier=mod.name)
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+from skin_geodesic import assign_surface_weights
+segments={n:(a,b) for n,a,b,_ in spec}
+skin_report=assign_surface_weights(ms,segments)
+for o in ms:
  o.parent=arm;mod=o.modifiers.new('Selected ghost deformation','ARMATURE');mod.object=arm
 # Authored motions: clear provenance, no invented source animations.
 arm.animation_data_create();samples=[]
@@ -88,7 +83,7 @@ for name,end in [('idle',48),('walk',26),('run',18),('turn',30),('chase',18),('c
    if b.name=='Hips':b.keyframe_insert('location',frame=f,group=b.name)
  track=arm.animation_data.nla_tracks.new();track.name=name;track.strips.new(name,1,act)
 arm.animation_data.action=None
-report={'source':pathlib.Path(src).name,'heightMetres':1.85,'skinJoints':len(spec),'animationProvenance':'Seven original authored in-place motions. Source was static, no supplied rig or animations. Geometric skin weights; human art review still required.','lods':[]}
+report={'source':pathlib.Path(src).name,'heightMetres':1.85,'skinJoints':len(spec),'skinWeights':skin_report,'animationProvenance':'Seven original authored in-place motions. Source was static, no supplied rig or animations. Geometric skin weights; human art review still required.','lods':[]}
 for tr in arm.animation_data.nla_tracks:tr.mute=True
 for tr in arm.animation_data.nla_tracks:
  tr.mute=False
@@ -99,13 +94,16 @@ for tr in arm.animation_data.nla_tracks:
  tr.mute=True
 for b in arm.pose.bones:b.rotation_quaternion=Quaternion();b.location=(0,0,0)
 for tr in arm.animation_data.nla_tracks:tr.mute=False
-for label,ratio in [('high',.14),('low',.035)]:
+for label,ratio in [('high',1.0),('low',.25)]:
  copies=[]
  for o in ms:
   dup=o.copy();dup.data=o.data.copy();scene.collection.objects.link(dup);copies.append(dup);o.hide_set(True);o.hide_render=True
   bpy.ops.object.select_all(action='DESELECT');dup.select_set(True);bpy.context.view_layer.objects.active=dup
   mod=dup.modifiers.new('Runtime reduction','DECIMATE');mod.ratio=ratio;bpy.ops.object.modifier_move_up(modifier=mod.name);bpy.ops.object.modifier_apply(modifier=mod.name)
   for p in dup.data.polygons:p.use_smooth=True
+ if label=='low':
+  for dup in copies:dup.vertex_groups.clear()
+  low_skin_report=assign_surface_weights(copies,segments)
  bpy.ops.object.select_all(action='DESELECT');arm.select_set(True)
  for o in copies:o.select_set(True)
  path=out/('pursuer-'+label+'.glb')

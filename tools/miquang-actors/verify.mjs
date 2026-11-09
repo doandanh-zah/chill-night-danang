@@ -5,6 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS} from '../../src/miquang/actors/index.js';
 import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
 import {inspect} from './inspect.mjs';
+import {measureCaptureStretch,assertCaptureStretch} from './stretch.mjs';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {RECORDED_SOURCE_HASH,auditOriginalSource} from './source-audit.mjs';
@@ -55,6 +56,8 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
  let cleanedAfterFailure=0;const partial=[];
  await assert.rejects(loadMiquangCharacterAssets({onProgress:()=>{throw Error('UI callback');},loader:{async loadAsync(url){if(url.endsWith('pursuer-low.glb'))throw Error('missing selected ghost LOD');const g=await cpuGLTF('public/'+url);g.scene.traverse(o=>{if(o.isMesh){partial.push(o.geometry);o.geometry.addEventListener('dispose',()=>cleanedAfterFailure++);}});return g;}}}),/Selected ghost assets could not load/);
  assert.equal(cleanedAfterFailure,new Set(partial).size);report.lifecycle.failedSelectedLoadRejectsWithoutFallback=true;report.lifecycle.partialLoadCleaned=true;
+ const before=JSON.parse(await fs.readFile('docs/miquang-v2/s06-evidence/before-capture-stretch.json','utf8'));assert.throws(()=>assertCaptureStretch(before.samples),/stretch/);report.beforeDefectRejected=true;report.captureStretch={};
+ for(const lod of ['high','low']){const samples=measureCaptureStretch(await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`));assertCaptureStretch(samples);report.captureStretch[lod]=samples;}
  for(const [lod,budget] of [['high',52000],['low',14000]]){const p=await inspect(`public/assets/miquang/actors/pursuer-${lod}.glb`);assert.ok(p.triangles<budget);assert.ok(p.bytes<5e6);assert.ok(p.images.every(i=>i.width<=(lod==='high'?1024:512)));assert.ok(p.materials.every(m=>!m.alphaMode||m.alphaMode==='OPAQUE'));}
  await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\n');return report;
 }
