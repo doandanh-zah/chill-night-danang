@@ -19,7 +19,7 @@
     },
     {
       "key": "NETWORK_MAX_ROOMS",
-      "value": "1"
+      "value": "10"
     },
     {
       "key": "NETWORK_TRUST_PROXY",
@@ -27,7 +27,7 @@
     },
     {
       "key": "NETWORK_ORIGINS",
-      "value": "http://127.0.0.1:5193,https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app"
+      "value": "http://127.0.0.1:5193,https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app,https://chillnight.thezah.space"
     },
     {
       "key": "TURN_PROVIDER",

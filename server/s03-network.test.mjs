@@ -174,3 +174,16 @@ test('existing HTTPS broker reuses issued credentials without a provider master 
   assert.equal(request.url, config.turnCredentialEndpoint);
   for (const endpoint of ['http://game.example/api/ice', 'https://user:secret@game.example/api/ice', 'https://game.example/api/ice?token=secret']) assert.throws(() => readConfig({ TURN_CREDENTIAL_ENDPOINT: endpoint }));
 });
+
+test('broker coalesces simultaneous room bursts and refreshes after 30 seconds', async () => {
+  const { makeIceProvider } = await import('./turn-provider.mjs'); let time = 1700000000000, requests = 0;
+  const config = readConfig({ TURN_PROVIDER: 'broker', TURN_CREDENTIAL_ENDPOINT: 'https://game.test.example/api/ice' });
+  const provider = makeIceProvider(config, { now: () => time, fetchImpl: async () => {
+    requests++; await new Promise((r) => setTimeout(r, 2));
+    return { ok: true, json: async () => ({ iceServers: [{ urls: ['turns:turn.cloudflare.com:443?transport=tcp'], username: 'temporary-user', credential: 'temporary-pass' }], expiresAt: time + 7200000 }) };
+  } });
+  const burst = await Promise.all(Array.from({ length: 80 }, () => provider()));
+  assert.equal(requests, 1); assert(burst.every((x) => x.expiresAt === time + 7200000));
+  time += 29999; await provider(); assert.equal(requests, 1);
+  time += 2; await Promise.all([provider(), provider()]); assert.equal(requests, 2);
+});

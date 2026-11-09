@@ -19,15 +19,25 @@ export function validateIssuedIce(value, now = Date.now(), { maxTtlMs = 3605000 
 }
 
 export function makeIceProvider(config, { fetchImpl = fetch, now = Date.now } = {}) {
-  if (config.turnProvider === 'broker') return async () => {
-    try {
-      const response = await fetchImpl(config.turnCredentialEndpoint, { signal: AbortSignal.timeout(5000), redirect: 'error', cache: 'no-store' });
-      if (!response.ok) throw new Error('upstream-failed');
-      // Preserve the broker's actual expiry. This path never retrieves/copies a
-      // provider master token and does not pretend its 2-hour credentials are 600 s.
-      return validateIssuedIce(await response.json(), now(), { maxTtlMs: 7205000 });
-    } catch { throw new Error('relay-provider-unavailable'); }
-  };
+  if (config.turnProvider === 'broker') {
+    let cached, cachedUntil = 0, pending;
+    return async () => {
+      if (cached && now() < cachedUntil && cached.expiresAt > now() + 60000) return cached;
+      if (!pending) pending = (async () => {
+        try {
+          const response = await fetchImpl(config.turnCredentialEndpoint, { signal: AbortSignal.timeout(5000), redirect: 'error', cache: 'no-store' });
+          if (!response.ok) throw new Error('upstream-failed');
+          // Broker credentials are deliberately shared briefly in server memory
+          // to respect the existing issuer's burst guard. Session bearer checks
+          // still run on every client request; preserve the real issued expiry.
+          cached = validateIssuedIce(await response.json(), now(), { maxTtlMs: 7205000 });
+          cachedUntil = Math.min(now() + 30000, cached.expiresAt - 60000);
+          return cached;
+        } catch { throw new Error('relay-provider-unavailable'); }
+      })().finally(() => { pending = null; });
+      return pending;
+    };
+  }
   if (config.turnProvider !== 'cloudflare') return async (peerId) => iceConfig(config, peerId, now());
   return async () => {
     const issuedAt = now();
