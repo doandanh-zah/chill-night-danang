@@ -9,14 +9,15 @@ import {NETWORK_VERSION} from '../src/web-demo/network/protocol.js';
 import {validRoundId} from '../src/miquang/network/validation.js';
 import {sanitizeFailureSummary} from '../src/miquang/gameplay/transport-diagnostics.js';
 
-export async function reproduceResumeStart({corruptNetwork=false}={}){
+export async function reproduceResumeStart({corruptNetwork=false,hostInLobby=false,deadLink=false,
+ memberCheckFailures=0,memberCheckStatus,memberAllowed=true}={}){
  const main=await readFile(new URL('../src/main.js',import.meta.url),'utf8');
  const from=main.indexOf("  net.on('reconnected',id=>{"),to=main.indexOf("  net.on('hostlost',",from);
  const rejectFrom=main.indexOf("      if (msg.t === 'reject') {"),rejectTo=main.indexOf("      if (msg.t === 'go') {",rejectFrom);
  if(from<0||to<0||rejectFrom<0||rejectTo<0)throw Error('source-handler-not-found');
  const report={boundary:'CPU paired data links, actual Net/recorded Main reconnect and reject/start callbacks; no Game/renderer/provider or real full-round claim',
   mainSha256:createHash('sha256').update(main).digest('hex'),netSha256:createHash('sha256').update(await readFile(new URL('../src/net.js',import.meta.url))).digest('hex'),
-  corruptNetwork,frames:[],guestDelivered:[],hostReceived:[]};
+  corruptNetwork,hostInLobby,memberCheckCalls:0,frames:[],guestDelivered:[],hostReceived:[]};
  const host=new Net({gameplayVersion:MIQUANG_VERSION,mapVersion:'fixture-map'}),guest=new Net({gameplayVersion:MIQUANG_VERSION,mapVersion:'fixture-map'});
  host.isHost=true;host.id='fixture-host';host.locked=true;guest.id='fixture-guest';
  const peers=[];
@@ -33,26 +34,46 @@ export async function reproduceResumeStart({corruptNetwork=false}={}){
  const [oldGuest,oldHost]=pair({resume:false});oldGuest.open=oldHost.open=true;
  guest.hostConn=oldGuest;guest.link(oldGuest,false).admitted=true;
  host.conns.set(guest.id,oldHost);host.admissions.set(guest.id,true);host.link(oldHost,true).admitted=true;
- host.session={checkMember:async()=>({allowed:true}),removeMember:async()=>{},close(){}};
+ host.session={checkMember:async()=>{
+  if(++report.memberCheckCalls<=memberCheckFailures)throw Object.assign(Error('fixture-member-check-failure'),{status:memberCheckStatus});
+  return{allowed:memberAllowed};
+ },removeMember:async()=>{},close(){}};
  guest.session={member:{hostId:host.id},close(){}};
  guest.peer=new EventEmitter();Object.assign(guest.peer,{options:{},destroy(){},connect(_id,options){
   const [local,remote]=pair(options.metadata);
   setTimeout(()=>{host.accept(remote);remote.open=local.open=true;remote.emit('open');local.emit('open');},0);return local;
  }});
  const roundId='opaque-recorded-round',seed=42,roster=[{id:host.id},{id:guest.id}];
- const game={roster,started:true,reconnect(){report.reconnectProjectionRequested=true;}};
+ const game=hostInLobby?null:{roster,started:true,reconnect(){report.reconnectProjectionRequested=true;}};
+ if(hostInLobby){host.locked=false;host.code='ABCDE';}
  Function('net','session','activeRoundId','activeRoundSeed','game','roster','MIQUANG_VERSION','MAP_VERSION','NETWORK_VERSION',main.slice(from,to))
-  (host,host,roundId,seed,game,roster,MIQUANG_VERSION,'fixture-map',NETWORK_VERSION);
+  (host,host,hostInLobby?null:roundId,seed,game,roster,MIQUANG_VERSION,'fixture-map',NETWORK_VERSION);
+ const lobbyBackFrom=main.indexOf("      if (msg.t === 'lobbyback') {"),lobbyBackTo=main.indexOf('\n    }\n    // Only loading readiness',lobbyBackFrom);
+ const backFrom=main.indexOf('function backToLobby() {'),backTo=main.indexOf('\nfunction leaveAll(',backFrom);
+ if(lobbyBackFrom<0||lobbyBackTo<0||backFrom<0||backTo<0)throw Error('source-lobby-handler-not-found');
+ const backToLobby=Function('disposeRound','input','net','broadcastLobby','startAttract','enterLobby',main.slice(backFrom,backTo)+'\nreturn backToLobby;')
+  (()=>{report.oldRoundDisposed=true;},{enabled:true,releaseLock(){}},guest,()=>{},()=>{},()=>{report.returnedToLobby=true;});
+ const guestLobbyBack=Function('msg','backToLobby',main.slice(lobbyBackFrom,lobbyBackTo));
  const guestHandler=Function('msg','net','leaveAll','t','MAP_VERSION','MIQUANG_VERSION','validRoundId','activeRoundId','activeRoundSeed','localReady','startRound','getLang','sanitizeFailureSummary','let roster=[],lastTransportFailure=null;const session=net;\n'+main.slice(rejectFrom,rejectTo));
  let hostlost=0;guest.on('hostlost',()=>hostlost++);
  guest.on('message',msg=>{
   report.guestDelivered.push({type:msg.t,reason:msg.reason||null,networkPresent:Object.hasOwn(msg,'network')});
+  if(msg.t==='lobbyback')guestLobbyBack(msg,backToLobby);
+  if(msg.t==='lobby')report.lobbyRoster=msg.roster?.map(p=>p.id);
   guestHandler(msg,guest,message=>{report.leftUi=true;report.uiMessage=message;guest.close();},key=>key==='errStarted'?'Ván đã bắt đầu.':key,
    'fixture-map',MIQUANG_VERSION,validRoundId,roundId,seed,true,()=>{report.unexpectedNewRound=true;},()=> 'vi',sanitizeFailureSummary);
  });
  host.on('message',msg=>report.hostReceived.push(msg.t));
  try{
-  await guest.connectHost(true,1000);await new Promise(resolve=>setTimeout(resolve,30));
+  if(deadLink){
+   // Paired links stand in for PeerJS; actual close/recover/admit and exact Main
+   // callbacks execute. This fixture stubs ICE retrieval at the method boundary.
+   guest.refreshIce=async()=>({});oldGuest.close();
+   const until=Date.now()+12000;
+   while(guest.recovering&&Date.now()<until)await new Promise(resolve=>setTimeout(resolve,10));
+   if(guest.recovering)throw Error('fixture-recovery-timeout');
+  }else await guest.connectHost(true,1000).catch(error=>{report.connectError=error.message;});
+  await new Promise(resolve=>setTimeout(resolve,30));
   report.hostResumeAdmitted=host.transportTrace.some(e=>e.reason==='data-admitted'&&e.resumed===true);
   report.hostRemoteBye=host.transportTrace.some(e=>e.reason==='remote-bye');
   report.hostRejected=host.counters.rejected;report.guestRejected=guest.counters.rejected;

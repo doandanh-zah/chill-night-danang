@@ -566,7 +566,14 @@ function wireNet() {
     if (!game && net.isHost) net.locked = false;
   });
   net.on('reconnected',id=>{
-    if(net!==session||!net.isHost||!activeRoundId||!net.admissions?.has(id))return;
+    if(net!==session||!net.isHost||!net.admissions?.has(id))return;
+    // A guest can miss Again while its link is down. Replay the current lobby
+    // transition before its roster, rather than leaving the guest in an old run.
+    if(!activeRoundId){
+      net.sendTo(id,{t:'lobbyback'});
+      net.sendTo(id,{t:'lobby',roster,code:net.code,mapVersion:MAP_VERSION});
+      return;
+    }
     net.sendTo(id,{t:'start',network:NETWORK_VERSION,seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
     game?.reconnect(id);
     if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
