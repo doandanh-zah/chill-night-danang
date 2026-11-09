@@ -101,7 +101,7 @@ function rebuildPost() {
   if(game)game.post=post;
   resize();
 }
-function applyAnalogSettings(){post?.setAnalog?.({enabled:settings.analog!=='off',intensity:({off:0,light:.35,retro:.7})[settings.analog]??.35,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});}
+function applyAnalogSettings(){const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;post?.setAnalog?.({enabled:settings.analog!=='off',intensity:({off:0,light:.35,retro:.7})[settings.analog]??.35,reducedMotion});game?.capture?.setReducedMotion(reducedMotion);}
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',applyAnalogSettings);
 addEventListener('resize', resize);
 
@@ -130,6 +130,7 @@ const newRoundId=()=>crypto.randomUUID();
 const validRoundId=value=>typeof value==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{7,95}$/.test(value);
 let endingFrozen = false;
 let endingNeedsRender=false;
+let pendingEndPresentation=null;
 let connectionAttempt=0;
 let pendingConnection=null;
 let lastNetworkStatus=null;
@@ -581,6 +582,8 @@ function wireNet() {
 
 // ---------- round ----------
 function disposeRound() {
+  if(pendingEndPresentation)clearTimeout(pendingEndPresentation.timer);
+  pendingEndPresentation=null;
   endingFrozen = false;
   endingNeedsRender=false;
   roundGeneration++;
@@ -624,6 +627,7 @@ async function startRound(seed,roundId=newRoundId()) {
     level:levelAPI['generate'+'MiquangLevel'](seed),post,
     tex: assets.tex,
     quality: settings.quality,
+    reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
     net,
     voice,
     roster,
@@ -636,8 +640,11 @@ async function startRound(seed,roundId=newRoundId()) {
   const loadingText=()=>{if(generation===roundGeneration&&game&&net)$('load-status').textContent=(getLang()==='vi'?'Đang chuẩn bị cảnh và ánh đèn… ':'Preparing the scene and lighting… ')+Math.floor((performance.now()-loadingAt)/1000)+' s';};
   loadingText();const loadingTimer=setInterval(loadingText,500);
   try{
-   if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
-   else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+   const preparingGame=game;
+   ready=await preparingGame.preparePresentation();
+   if(generation!==roundGeneration||game!==preparingGame||!net)return;
+   if(ready!==false){if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
+   else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);}
   }finally{clearInterval(loadingTimer);}
   if(!ready||generation!==roundGeneration||!game||!net)return;
   setBar('load-bar', 1);
@@ -702,6 +709,7 @@ $('btn-resume').onclick = () => enterPlay();
 // Silence a background tab/webview while preserving mute choice and the room.
 function appForeground(active){
   appInForeground=!!active&&!document.hidden;
+  if(!appInForeground){game?.capture?.cancel();finishEndPresentation();}
   input.resetTouchState();input.keys.clear();
   voice?.setForeground?.(appInForeground);
   if(audio.setForeground)audio.setForeground(appInForeground);
@@ -739,10 +747,19 @@ function onRoundEnd(ev) {
   $('big').className = 'hidden';
   $('hide-overlay').className = 'hidden';
   $('fade').style.opacity = 0;
-  audio.stopAmbience();
+  if(audio.atmosphere)audio.atmosphere.stop({preserveCapture:!ev.win});else audio.stopAmbience();
   audio.setTension(0, false);
-  audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.run.roundId}:${ev.win}` });
-  showResult();
+  if(!ev.win&&appInForeground&&game.capture?.active){
+    const round=game;
+    pendingEndPresentation={generation,round,showResult,timer:setTimeout(finishEndPresentation,1100)};
+  }else showResult();
+}
+
+function finishEndPresentation(){
+  const pending=pendingEndPresentation;if(!pending)return;
+  pendingEndPresentation=null;clearTimeout(pending.timer);
+  if(pending.generation!==roundGeneration||game!==pending.round)return;
+  game.capture?.cancel();endingNeedsRender=true;pending.showResult();
 }
 
 $('btn-again').onclick = () => {
@@ -822,7 +839,8 @@ function step(render) {
   // Keep the finished round frozen behind the result panel.
   if (endingFrozen) {
     input.takeActions();
-    if(render&&endingNeedsRender){post?.render(elapsed,game?.fear??0,0,0);endingNeedsRender=false;}
+    if(render&&(endingNeedsRender||game?.capture?.active)){post?.render(elapsed,game?.fear??0,0,0);endingNeedsRender=false;game?.capture?.render(elapsed);}
+    if(pendingEndPresentation&&!game?.capture?.active)finishEndPresentation();
     return;
   }
   // Loading UI remains responsive while shader variants compile. Avoid a
@@ -836,6 +854,7 @@ function step(render) {
       // Skip what would cover under a couple of pixels (far bikes, props, furniture).
       cullTiny(scene, camera, innerHeight, settings.quality === 'low' ? 3 : settings.quality === 'medium' ? 2 : 1.5);
       post.render(elapsed, game.fear, game.hit, game.deadFx);
+      game.capture?.render(elapsed);
     }
   } else {
     input.takeActions();

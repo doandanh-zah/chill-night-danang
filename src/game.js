@@ -57,8 +57,10 @@ export class Game extends GameAuthority{
   this.hostGate=this.isHost?n.createHostActionGate({roundId,getRun:()=>this.run,actorForPeer:peer=>this.run.players[peer]?.connected&&(peer===net.id||net.admissions?.has(peer))?peer:null,buildContext:actor=>this.context(actor),applyAction:(actor,action)=>{const result=this.action(actor,{version:MIQUANG_VERSION,...action});if(result.accepted)this.publish();return result;},payloadValidators}):null;
   this.snapshotReceiver=this.isHost?null:n.createSnapshotReceiver({hostPeerId:net.hostConn?.peer||net.session?.member.hostId,roundId,sectionValidators});
   this.network=n.attachMiquangNetwork(net,{hostGate:this.hostGate,snapshotReceiver:this.snapshotReceiver,payloadValidators,sectionValidators,onSnapshot:s=>this.receiveSnapshot(s),onResult:r=>this.ui.feedback(r),onRejected:r=>{if(import.meta.env.DEV)console.debug('[miquang] network rejection',r.reason);}});
+  this.capture=modules.render.createCapturePresentation({renderer:this.renderer,assets:this.actorAssets,roundId,localActorId:this.myId,quality:this.quality,reducedMotion:opts.reducedMotion===true});
   if(this.isHost)this.tick(0);
  }
+ preparePresentation(){return this.capture.prepare();}
  get local(){return this.players.get(this.myId);}
  get elapsed(){return this.now/1000;}
  get dialogOpen(){return this.ui?.openNow===true;}
@@ -145,5 +147,5 @@ export class Game extends GameAuthority{
   this.audio.atmosphere?.update({speaking:voiceLevel>.1,interaction:this.dialogOpen,ghostPosition:state.elapsed>=30?ghost:null,pursuit:threat,kitchen:{position:site,burning:k.lit&&!k.served,simmering:['cooking','finishing'].includes(k.stage)}});
   $('stamina').firstElementChild.style.width=`${this.me.stamina*100}%`;$('mic-ind').classList.toggle('hidden',!this.voice?.stream);$('mic-ind').classList.toggle('muted',!!this.voice?.muted);if(this.time>this.captionUntil)$('feed').textContent='';this.checkEnd();
  }
- destroy(){if(this.destroyed)return;this.destroyed=true;this.network?.close();this.ui?.dispose();this.flashPool?.dispose();this.streetView?.dispose();this.fuelView?.dispose();this.economyView?.dispose();this.props?.dispose();if(this.shopColliders?.length)this.level.dynamic=this.level.dynamic.filter(o=>!this.shopColliders.includes(o));$('mq-street-caption').textContent='';this.navigation?.dispose();for(const p of this.players.values())p.view?.dispose();this.mview?.dispose();this.world?.dispose();this.audio.stopAmbience();this.audio.setTension(0,false);$('hud').classList.add('hidden');$('touch').classList.add('hidden');document.body.classList.remove('ingame');}
+ destroy(){if(this.destroyed)return;this.destroyed=true;this.capture?.dispose();this.network?.close();this.ui?.dispose();this.flashPool?.dispose();this.streetView?.dispose();this.fuelView?.dispose();this.economyView?.dispose();this.props?.dispose();if(this.shopColliders?.length)this.level.dynamic=this.level.dynamic.filter(o=>!this.shopColliders.includes(o));$('mq-street-caption').textContent='';this.navigation?.dispose();for(const p of this.players.values())p.view?.dispose();this.mview?.dispose();this.world?.dispose();this.audio.stopAmbience();this.audio.setTension(0,false);$('hud').classList.add('hidden');$('touch').classList.add('hidden');document.body.classList.remove('ingame');}
 }
