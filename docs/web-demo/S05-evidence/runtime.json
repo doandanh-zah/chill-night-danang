@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "checks": 63,
+  "gpuUsed": false,
+  "fixture": "Two in-process peers, real Three geometry, fake audio handles; not network or audible audio evidence",
+  "routeX": 451
+}

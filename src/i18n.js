@@ -1,3 +1,5 @@
+import { NIGHT1_STRINGS } from './web-demo/vietnam/content.js';
+
 const STRINGS = {
   vi: {
     tagline: 'Rằm tháng Bảy, 2 giờ sáng. Cả khu cúp điện. Có người vẫn đợi chuyến đò cuối.',
@@ -399,9 +401,13 @@ const STRINGS = {
   },
 };
 
+// Night 1 keys supersede the retired ferry/house story at the runtime boundary.
+for (const l of ['vi', 'en']) Object.assign(STRINGS[l], NIGHT1_STRINGS[l]);
+
 let lang = 'vi';
 try {
-  lang = localStorage.getItem('cnd.lang') || (navigator.language?.startsWith('vi') ? 'vi' : 'en');
+  const stored = localStorage.getItem('cnd.lang');
+  lang = Object.hasOwn(STRINGS, stored) ? stored : (navigator.language?.startsWith('vi') ? 'vi' : 'en');
 } catch {}
 
 export function getLang() {
@@ -409,9 +415,9 @@ export function getLang() {
 }
 
 export function setLang(l) {
-  lang = l;
+  lang = Object.hasOwn(STRINGS, l) ? l : 'vi';
   try {
-    localStorage.setItem('cnd.lang', l);
+    localStorage.setItem('cnd.lang', lang);
   } catch {}
   applyI18n();
 }

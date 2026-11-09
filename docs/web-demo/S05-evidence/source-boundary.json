@@ -1,0 +1,22 @@
+{
+  "base": "3aa8be7274339bcdc73161251b81d9a9ed1dc9d7",
+  "branch": "codex/web-demo-s05-review",
+  "boundary": "Content/i18n/runtime use S05 paths; map check uses frozen aggregate snapshot including uncommitted S01/S02 source. No GPU tests rerun in PR pass.",
+  "sourceSha256": {
+    "src/web-demo/vietnam/events.js": "44189d05d4fc04f3d55fe57c706f034ff922c13f535969f3e627c887ffa7767e",
+    "src/web-demo/vietnam/index.js": "af54fa21740838de10cb0d3af0717259f69086ec09c3961a33163dd9fd0f6fc9",
+    "src/web-demo/vietnam/night1-base.json": "e7940b6736b27d72a666b6fb411e54e1d8d7897543cc50f61584edc0d3fe33c3",
+    "src/level.js": "960392e220ce84028a98549f1a6e6b89fff1d712c888af732c48e18157dd6037",
+    "src/web-demo/map/layout.js": "343ef2cd7d25d12b761c1efc996e9aaf58822526116a38a51583911f8aced947",
+    "src/config.js": "b9277bb9a9bcb1eeb412c61fcddde6da507f3d6758afaae25da319695fa784e8",
+    "src/geography.js": "2f845089200f106a6cb57c785347d40a7f4d3431a0f2c3c0ee02252261145ea7"
+  },
+  "testResults": {
+    "contentEvents": 2110,
+    "i18n": 452,
+    "runtimeNoGPU": 63,
+    "mapSweep": 582,
+    "mapVendorX": 451,
+    "missedPrologueFallback": "quiet seek; host-nearest endpoint; no overlap; optional skip"
+  }
+}
