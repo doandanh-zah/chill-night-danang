@@ -67,6 +67,7 @@ export class Net {
   async initialize(code) {
     try {
       const setup = await this.setup(code);
+      this.status({ phase: 'connecting-signaling' });
       this.peer = await openPeer(setup.peerId, setup.options, this.abort.signal);
       if (this.closed) { this.peer.destroy(); throw new Error('closed'); }
       this.id = this.peer.id;
