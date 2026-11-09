@@ -52,7 +52,7 @@ export class Game extends GameAuthority{
  get local(){return this.players.get(this.myId);}
  get elapsed(){return this.now/1000;}
  get dialogOpen(){return this.ui?.openNow===true;}
- begin(){if(this.started)return;this.started=true;if(this.audio.atmosphere)this.audio.atmosphere.start({roundId:this.run.roundId});else this.audio.startAmbience();document.body.classList.add('ingame');$('hud').classList.remove('hidden');if(isTouch)$('touch').classList.remove('hidden');if(this.isHost)this.publish();}
+ begin(){if(this.started||this.finished)return;this.started=true;if(this.audio.atmosphere)this.audio.atmosphere.start({roundId:this.run.roundId});else this.audio.startAmbience();document.body.classList.add('ingame');$('hud').classList.remove('hidden');if(isTouch)$('touch').classList.remove('hidden');if(this.isHost)this.publish();}
  projection(){return this.isHost?this.snapshot():this.renderProjection??this.run;}
  async request(action){
   if(!this.started||this.finished)return{accepted:false,reason:'round_finished'};
@@ -67,7 +67,7 @@ export class Game extends GameAuthority{
   if(hadProjection&&s.teamLives<this.displayLives)this.onLifePresentation(s);this.displayLives=s.teamLives;this.checkEnd();
  }
  correctLocal(p){this.lastRecovery=p.recoverUntil;this.me.x=p.x;this.me.z=p.z;this.me.vx=this.me.vz=0;this.me.settle(0);this.me.applyCamera(this.time);this.cancelHold();}
- publish(peer){if(!this.isHost||this.destroyed)return;this.run.revision++;const result=this.network.publishSnapshot(this.snapshot(),peer);if(!result.accepted&&import.meta.env.DEV)console.warn('[miquang] snapshot refused',result.reason);}
+ publish(peer){if(!this.isHost||this.destroyed)return;this.run.revision++;const result=this.network.publishSnapshot(this.snapshot(),peer);if(!result.accepted&&import.meta.env.DEV)console.warn('[miquang] snapshot refused',result.reason);if(result.accepted&&peer==null&&this.terminal)this.finalSnapshotPublished=true;return result;}
  makeSnap(){return this.modules.network.makeSnapshotEnvelope(this.snapshot());}
  reconnect(id){if(!this.isHost)return;const p=this.run.players[id];if(!p)return;if(!p.connected){const r=this.modules.economy.registerEconomyPlayer(this.run.economy,id,this.context(id));if(!r.accepted)return;this.run.economy=r.state;p.connected=true;p.holding=false;}this.publish(id);}
  playerLeft(id){if(this.isHost){this.playerUnavailable(id);this.publish();}const p=this.players.get(id);if(p){p.connected=false;p.view&&(p.view.root.visible=false);}}
@@ -91,7 +91,7 @@ export class Game extends GameAuthority{
  cancelHold(){const p=this.run.players[this.myId];if(p)p.holding=false;}
  onLifePresentation(snapshot){this.hit=1;this.post?.triggerAnalog?.('capture');this.audio.event?.('failure',{pos:[this.me.x,1.6,this.me.z],id:`${this.run.roundId}:life:${snapshot.teamLives}`});this.caption(getLang()==='vi'?'Cả đội mất một mạng. Đồ và tiền ở điểm tiền đầu tiên.':'One shared life lost. Holdings are at the first cash point.');}
  caption(text){$('feed').textContent=text;this.captionUntil=this.time+6;}
- checkEnd(){if(this.finished||!this.terminal)return;this.finished=true;this.ui.close(false);this.onEnd?.({win:this.run.phase==='won',time:Math.floor(this.elapsed),teamLives:this.run.teamLives});}
+ checkEnd(){if(this.finished||!this.terminal)return;if(this.isHost&&!this.finalSnapshotPublished){const sent=this.publish();if(!sent?.accepted)return;}this.finished=true;this.ui.close(false);this.onEnd?.({win:this.run.phase==='won',time:Math.floor(this.elapsed),teamLives:this.run.teamLives});}
  update(dt,actions={}){
   if(!this.started||this.destroyed||this.finished)return;this.time+=dt;const voiceLevel=this.voice?.sample?.()??0;if(this.audio.atmosphere&&this.audio.ctx.state==='running'&&!this.audio.atmosphere.diagnostics().running)this.audio.atmosphere.start({roundId:this.run.roundId});if(!this.isHost)this.now+=dt*1000;
   const snapshot=this.projection(),mine=snapshot.players[this.myId];if(!mine)return;

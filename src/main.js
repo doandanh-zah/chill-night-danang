@@ -121,6 +121,7 @@ let localReady = false;
 let roundGeneration = 0;
 let activeRoundSeed = null;
 let activeRoundId = null;
+let pendingGoRoundId=null;
 let modules = {};
 let integrationGaps = [];
 const newRoundId=()=>crypto.randomUUID();
@@ -507,7 +508,7 @@ function wireNet() {
       if (msg.t === 'ready') {
         if (msg.seed !== activeRoundSeed || msg.roundId!==activeRoundId || !roster.some((r) => r.id === from)) return;
         readySet.add(from);
-        maybeGo();
+        if(game?.started){net.sendTo(from,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});game.publish(from);}else maybeGo();
         return;
       }
     } else {
@@ -525,11 +526,12 @@ function wireNet() {
         if (msg.mapVersion !== MAP_VERSION) return leaveAll(t('errMap'));
         roster = msg.roster;
         if(msg.gameplay!==MIQUANG_VERSION||!validRoundId(msg.roundId)||!Number.isSafeInteger(msg.seed))return;
+        if(msg.roundId===activeRoundId){if(localReady)net.send({t:'ready',seed:activeRoundSeed,roundId:activeRoundId});return;}
         startRound(msg.seed,msg.roundId);
         return;
       }
       if (msg.t === 'go') {
-        if (game && msg.seed === activeRoundSeed && msg.roundId===activeRoundId && localReady) beginRound();
+        if(msg.seed===activeRoundSeed&&msg.roundId===activeRoundId){pendingGoRoundId=msg.roundId;if(game&&localReady)beginRound();}
         return;
       }
       if (msg.t === 'lobbyback') {
@@ -552,7 +554,12 @@ function wireNet() {
     } else if (r && current === 'lobby') broadcastLobby();
     if (!game && net.isHost) net.locked = false;
   });
-  net.on('reconnected',id=>{if(net===session&&game?.started&&net.isHost)game.reconnect(id);});
+  net.on('reconnected',id=>{
+    if(net!==session||!net.isHost||!activeRoundId||!net.admissions?.has(id))return;
+    net.sendTo(id,{t:'start',seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
+    game?.reconnect(id);
+    if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
+  });
   net.on('hostlost', () => {if(net===session)leaveAll(t('hostLost'));});
 }
 
@@ -563,6 +570,7 @@ function disposeRound() {
   roundGeneration++;
   activeRoundSeed = null;
   activeRoundId=null;
+  pendingGoRoundId=null;
   localReady = false;
   if (!game) return;
   game.destroy();
@@ -570,6 +578,7 @@ function disposeRound() {
 }
 
 async function startRound(seed,roundId=newRoundId()) {
+ let generation;
  try {
   if(integrationGaps.length)throw Error('Missing V2 modules: '+integrationGaps.join(', '));
   if(!validRoundId(roundId))throw Error('Invalid round identity');
@@ -577,7 +586,7 @@ async function startRound(seed,roundId=newRoundId()) {
   setBar('load-bar', 0.2);
   stopAttract();
   disposeRound();
-  const generation = roundGeneration;
+  generation = roundGeneration;
   activeRoundSeed = seed;
   activeRoundId=roundId;
   readySet = new Set();
@@ -608,6 +617,7 @@ async function startRound(seed,roundId=newRoundId()) {
   });
   // Compile shaders up front so the first frames don't hitch.
   if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+  if(generation!==roundGeneration||!game||!net)return;
   setBar('load-bar', 1);
   if (voice && !net.solo) voice.connectAll(roster.map((r) => r.id));
   if (isTouch) {
@@ -620,8 +630,8 @@ async function startRound(seed,roundId=newRoundId()) {
   localReady = true;
   if (net.solo) beginRound();
   else if (net.isHost) { readySet.add(net.id); maybeGo(); }
-  else net.send({ t: 'ready', seed, roundId });
- }catch(error){console.error(error);disposeRound();input.enabled=false;show('title');$('title-msg').textContent=error.message; if(net?.isHost)net.locked=false;}
+  else{net.send({t:'ready',seed,roundId});if(pendingGoRoundId===roundId)beginRound();}
+ }catch(error){if(generation!==undefined&&generation!==roundGeneration)return;console.error(error);disposeRound();input.enabled=false;show('title');$('title-msg').textContent=error.message; if(net?.isHost)net.locked=false;}
 }
 
 function maybeGo() {
@@ -633,7 +643,7 @@ function maybeGo() {
 }
 
 function beginRound() {
-  if (!game || game.started) return;
+  if (!game || game.started || game.finished) return;
   post?.resetAnalog?.();
   game.begin();
   enterPlay();
@@ -707,7 +717,6 @@ function onRoundEnd(ev) {
   $('big').className = 'hidden';
   $('hide-overlay').className = 'hidden';
   $('fade').style.opacity = 0;
-  $('night-rim').style.opacity=0;
   audio.stopAmbience();
   audio.setTension(0, false);
   audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.run.roundId}:${ev.win}` });
