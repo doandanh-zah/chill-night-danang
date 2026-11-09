@@ -1,0 +1,34 @@
+# S06 actors report — implementation ready, visual verification queued
+
+2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Reviewed implementation SHA: `832c1dfcbef1489f4d01455b44bd419d069862f7` (includes initial `fe43fd5af5b5d93a1e28e760c1adc379eab2c203`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . The report-only commit after this SHA does not change runtime/assets. Original shared WIP and SSD originals were preserved.
+
+## Completed
+
+- Read BRIEF/CONTRACT/WORKSTREAMS/contract.js before code, and read correction `a1a45c2`. **No Cô Ba/N1 in V2.** Early N1 trial was stopped, retained only in ignored staging, and excluded from shipping.
+- Copied source originals to local ignored staging, inspected GLB structure/metadata/textures, and compared selected ghost SHA256 with the untouched SSD file: `23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed`.
+- Correct ghost: Ghost (3d-inktober2019), rocco_caprio, embedded CC BY 4.0 author/source/licence. Source is a **static** 56,081,920-byte sculpture, 355,584 triangles, four primitives, six 4096px images, **no supplied rig/skin/animations**.
+- Added a new 21-joint skin and seven authored in-place motions (idle/walk/run/turn/chase/capture/death) to the selected mesh. Source look/texture retained; opaque material repair removes global transparent sorting, no white emissive overlay. These are original authored motions, not supplied/mocap clips.
+- High: 4,462,444 bytes / 49,777 triangles / six 1024 textures. Low: 1,467,112 bytes / 12,442 triangles / six 512 textures. Estimated decoded RGBA textures with mips: 32 MiB High + 8 MiB Low; player fallback adds its existing texture budget. Both loaded for the switchable ghost LOD; this is not peak measured browser memory.
+- Added frozen actor adapters; shared-resource/deferred-disposal lifetime; LOD/shadow/cull thresholds; world light vectors and on for S04; first-person self-hide and reveal/camera-clearance metadata for S02.
+- Original unbranded underbone/rider assembly: spoked wheels, fork/shocks, step-through shield, saddle, engine/exhaust, mirrors/lights, helmeted clothed rider, rear rack, two-tier stainless steamer with seams/handles/lid/fasteners, cargo box, horn, Vietnamese rear sign. Convoy variant carries a fictional noninteractive prop. Original authored geometry/motion additions CC0, source ghost remains CC BY.
+- Vendor geometry: High 16,744 triangles; Low 6,496; 21 CPU mesh draws / 22 with browser sign. Convoy: 10,556 / 5,360 triangles. No paid assets/software and no model downloads.
+- Prepared isolated art-review gallery/capture harness, separated from full game and any FPS benchmark.
+
+## Actual checks
+
+- `node tools/miquang-actors/verify.mjs` PASS: all vehicle meshes finite/in-budget and sensible bounds; rotating wheels; both real GLB LODs parsed on CPU with real geometry/skin/motion and separately decoded image metadata; expected 21-joint skins/7 clips, normalized skin weights, sampled finite deformations; first-person hide/world light vectors; 7 actor instances including five kinds; deferred shared destruction and exactly-once geometry dispose.
+- CPU GLTF test removes texture references only to avoid DOM image decode; image data and size are checked separately using sharp. This is not WebGL shading proof.
+- `npm run build` PASS (117 modules); inherited main-bundle size warning remains. The base game's build does not prove S02 wired these new adapters; gallery imports and CPU imports validate them independently.
+- `git diff --check` PASS; CPU Blender build and 21 deformation-bound samples recorded. Hand reaches >0.4m in capture and walk foot moves >0.1m; failed selected-asset loads reject and clean partial resources even when the progress callback throws. Same source hashes before/after. No original repo reset/stash/clean or SSD mutation.
+
+- HTTP fixture: gallery HTML/JS, adapter JS, both ghost GLBs, fallback player and credit sidecar return200; fetched GLB hashes match disk. No browser/GPU interpretation implied.
+- Actual S05 view/simulation snapshot → S06 adapter CPU boundary: 30 ticks PASS, vendor/tourist created with no missing kinds, injected ground height/headlights/cleanup work. Synthetic road/collision callbacks; exact imported S05 source hashes recorded.
+
+Evidence: `s06-evidence/http-verification.json`, `street-cpu-integration.json`, `source-ghost.json`, `runtime-inventory.json`, `blender-build.json`, `cpu-verification.json`. Reproducible tooling in `tools/miquang-actors/`.
+
+## Outstanding / acceptance limits
+
+- **Missing selected player**: supplied glb new contains this ghost plus withdrawn N1, with no new player file. Old model document has proposals, no approved selection. Player/tourist stay explicitly labelled MPFB development fallback; do not claim player replaced.
+- New geometric skin/motion requires visual/art/gait review. Rider is original **stylized** authored art; not photorealism or a scanned person/vehicle. No finished-art acceptance claim before review.
+- S01 retains GPU priority. No GPU preview/full-game benchmark was run concurrently. Studio capture is ready and queued; no screenshot invented. No phone/FPS/thermal, combined chase/capture, S05 street audio/interception or co-op acceptance proof yet.
+- S02 integrates adapters, actual camera clearance/collision and player-accessible CC BY credit; S05 owns audio/simulation; S04 owns actual pooled illumination. Root assembles/reviews release. No merge/deploy production.

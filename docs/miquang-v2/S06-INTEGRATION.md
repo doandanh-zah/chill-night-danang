@@ -1,0 +1,55 @@
+# S06 actors — integration contract
+
+Implementation SHA `832c1dfcbef1489f4d01455b44bd419d069862f7`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+
+## Frozen entry points
+
+`src/miquang/actors/index.js` exports `loadMiquangCharacterAssets({onProgress,baseUrl?})` and `createMiquangActor({kind,id,appearance?,assets,quality?})`. Extra optional exports `ACTOR_KINDS`, `ACTOR_BUDGETS`. No changes to shared contract, Game or old character classes.
+
+```js
+import { loadMiquangCharacterAssets, createMiquangActor } from './miquang/actors/index.js';
+const actorAssets = await loadMiquangCharacterAssets({ onProgress: ratio => {} });
+const pursuer = createMiquangActor({kind:'pursuer', id:'main-ghost', assets:actorAssets, quality:'high'});
+scene.add(pursuer.root);
+pursuer.update({x:ghost.x, y:heightAt(ghost.x,ghost.z), z:ghost.z,
+  yaw:ghost.yaw, state:'chasing', speed:5, cameraDistance:12}, dt);
+```
+
+Kinds: `player`, `pursuer`, `tourist`, `vendor_rider`, `rowdy_rider`. Vehicle kinds include their rider and complete vehicle; do not add a separate standing person. Vehicle geometry is original stylized authored art and still needs art review. Optional player `appearance.color` tints a per-instance clothing material without modifying shared materials/textures. Player/tourist use the **existing development MPFB fallback**, not a new selected player. Read `actor.assetStatus` and `actorAssets.status`; do not claim selected-player replacement completed.
+
+`update(pose,dt)` accepts world-metre `{x,y,z,yaw,pitch,speed,state,animation,cameraDistance,visible,firstPerson,on,torchOn,headlights,steer}`; y is ground/road height, yaw 0 faces +Z, positive pitch points upward. `animation` accepts idle/walk/run/turn/chase/capture/death; recognized simulation states map capturing/attack→capture, chasing→chase, dead→death, turning→turn. Unknown simulation states fall back to a known animation or speed. No network or authoritative state is mutated. Time steps are clamped to 0.1s for view-only motion.
+
+## S05 call site
+
+S05 may inject the frozen factory directly, or provide assets.createActor. Keep its view-facing wrapper separate from the shared bundle:
+
+```js
+const streetAssets = {
+  ...actorAssets, heightAt,
+  createActor: opts => createMiquangActor({...opts, assets:actorAssets})
+};
+const view = createStreetView({scene, assets:streetAssets, audio, quality:'low'});
+// alternatively createStreetView({scene, assets:actorAssets, createActor:createMiquangActor, heightAt, audio})
+```
+
+S05's x/y/z/yaw/speed/state/animation/headlights pose works. Vendor has recognisable two-tier stainless steamer, rack, cargo, horn and rear Vietnamese sign. Convoy has attached fictional carriage prop and helmeted rider. S05 retains routes/interception/collision/audio; this module provides no call audio and no engine simulation. No imported Claude props are required or copied. Tourist uses fallback MPFB, with no final tourist art claim.
+
+## S04 lights and camera
+
+After every update actor exposes stable world-space `lightOrigin` and normalized `lightDir` Vector3, boolean getter `on`, stable `id`. Pass to S04 pooled lights; vehicles expose headlight position by the same fields. All materials are ordinary MeshStandardMaterial with no custom shader hook or opaque volumetric cone. No actual light is allocated by this adapter.
+
+`firstPerson:true` hides the entire self model while preserving light data, so local camera cannot see inside the face. `revealAnchor` is a world-space target (head region), and `cameraClearance=0.55` metres is a requested camera stand-off. S02 must place/clamp the camera outside that radius and walls; this adapter does not own camera movement/collision. Passing firstPerson only on the local player is required.
+
+Pursuer LOD changes at 24m, low quality always uses low LOD. Visible cast shadows stop at 32m, actor visuals cull at 125m. These affect visuals only; S02/S05 must continue simulation while hidden. Call update with cameraDistance for the main ghost/remote players. S05 already applies its own distance culling.
+
+## Lifetime, progress and errors
+
+One bundle spans rounds. Actor dispose is idempotent, releases its skeletal clone/mixer or generated vehicle, and never disposes shared mesh/material/texture resources. Dispose all actors/views at round exit. `actorAssets.dispose()` prevents new actors and defers shared destruction until its last live actor releases; bundle disposal is also idempotent. A failed selected ghost load rejects (no silent old-ghost fallback). `onProgress` receives 0–1 for three files; callback exceptions do not strand model resources.
+
+## Credits and outstanding hooks
+
+S02 must expose **Ghost (3d-inktober2019), rocco_caprio, CC BY 4.0**, source and derivative-change disclosure from `public/assets/miquang/actors/LICENCE.md` in player-accessible credits. Metadata/sidecar alone is not the UI credit. Runtime hashes and budgets: `public/assets/miquang/actors/manifest.json`.
+
+No newly selected player file was found in the supplied SSD folder. `docs/CHARACTER_MODELS.md` contains old proposals awaiting approval, not a user selection. The current source contains this ghost and an unrelated withdrawn N1 folder. This blocks claiming full selected-player acceptance; it does not block integration of the ghost/vehicle pipeline.
+
+CPU verification, build, HTTP-delivered GLB hashes and actual S05-view/snapshot CPU-boundary fixture passed. S05 test source file hashes are recorded in `s06-evidence/street-cpu-integration.json`; roads/collision were synthetic. GPU preview slot requested via status; isolated studio capture harness is prepared but must run only after S01 releases its slot. Combined game integration, first-person capture collision in actual gameplay, network/phone/frame-time validation and final art/gait approval remain coordinator-owned acceptance gates. No merge or production deployment.

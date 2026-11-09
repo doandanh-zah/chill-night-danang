@@ -1,0 +1,270 @@
+{
+  "file": "ghost_3d-inktober2019.glb",
+  "bytes": 56081920,
+  "sha256": "23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed",
+  "asset": {
+    "extras": {
+      "author": "rocco_caprio (https://sketchfab.com/rocco_caprio)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
+      "title": "Ghost (3d-inktober2019)"
+    },
+    "generator": "Sketchfab-12.68.0",
+    "version": "2.0"
+  },
+  "extensionsRequired": [],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2.220446049250313e-16,
+        -1,
+        0,
+        0,
+        1,
+        2.220446049250313e-16,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "name": "eb51239b084f493881a194aaf836447d.fbx"
+    },
+    {
+      "children": [
+        3
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "matrix": [
+        25.661575317382812,
+        0,
+        0,
+        0,
+        0,
+        25.661575317382788,
+        0.000001121703128331605,
+        0,
+        0,
+        -0.000001121703128331605,
+        25.661575317382788,
+        0,
+        0,
+        25.774185180664062,
+        0,
+        1
+      ],
+      "name": "lisaex"
+    },
+    {
+      "mesh": 0,
+      "name": "lisaex_Material #25_0"
+    },
+    {
+      "mesh": 1,
+      "name": "lisaex_Material #25_0"
+    },
+    {
+      "mesh": 2,
+      "name": "lisaex_Material #28_0"
+    },
+    {
+      "mesh": 3,
+      "name": "lisaex_Material #28_0"
+    }
+  ],
+  "skins": [],
+  "animations": [],
+  "materials": [
+    {
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "name": "Material_25",
+      "normalTexture": {
+        "index": 2
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.9590320121951219
+        ],
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicFactor": 0,
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      }
+    },
+    {
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "name": "Material_28",
+      "normalTexture": {
+        "index": 5
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.9102515243902439
+        ],
+        "baseColorTexture": {
+          "index": 3
+        },
+        "metallicFactor": 0,
+        "metallicRoughnessTexture": {
+          "index": 4
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/png",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 4660098
+    },
+    {
+      "mimeType": "image/png",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 1419085
+    },
+    {
+      "mimeType": "image/png",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 12465863
+    },
+    {
+      "mimeType": "image/png",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 6984860
+    },
+    {
+      "mimeType": "image/png",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 2635860
+    },
+    {
+      "mimeType": "image/png",
+      "width": 4096,
+      "height": 4096,
+      "bytes": 14288138
+    }
+  ],
+  "meshes": [
+    {
+      "name": "lisaex_Material #25_0",
+      "primitives": [
+        {
+          "vertices": 65532,
+          "triangles": 122219,
+          "attributes": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "lisaex_Material #25_0",
+      "primitives": [
+        {
+          "vertices": 39019,
+          "triangles": 67477,
+          "attributes": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "lisaex_Material #28_0",
+      "primitives": [
+        {
+          "vertices": 65532,
+          "triangles": 124256,
+          "attributes": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "material": 1
+        }
+      ]
+    },
+    {
+      "name": "lisaex_Material #28_0",
+      "primitives": [
+        {
+          "vertices": 24782,
+          "triangles": 41632,
+          "attributes": [
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0"
+          ],
+          "material": 1
+        }
+      ]
+    }
+  ],
+  "triangles": 355584
+}
