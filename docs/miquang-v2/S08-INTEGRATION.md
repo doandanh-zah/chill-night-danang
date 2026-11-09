@@ -1,0 +1,44 @@
+# S08 integration hooks (revision 1)
+
+Source checkpoint: e153ad058f0a7024e8dfb075e19fff33a0e41e71. Owned entrypoint `src/miquang/ritual/index.js`; data-only consumers should import `state.js` to avoid loading Three. S02 owns all game/main/quest-props wiring, phases, shared THREE lives, ghost tick and end-card authority. This module never pauses AI, opens menus, mutates lives/money/inventory, or imports Claude artifacts.
+
+## Host transaction boundary — required
+
+1. Create `createRitual({seed,anchors:buildMiquangAnchors(level)})`. Invalid/missing kitchen/altar anchors throw rather than place a table in a guessed road/river. The first accepted host action binds the opaque roundId.
+2. Validate the authenticated sender, protocol, root action dedupe and expected run revision. Call `reduceRitual(run.ritual,actorId,action,context)` with **host-created** `{now,roundId,phase,alivePlayers,playerPos,getItemCount(ownerId,itemId)}`. `now` is monotonic milliseconds. `phase` must be explore or offering. `alivePlayers` lists actors eligible to interact, excluding incapacitated/disconnected actors. Root may adapt S07 inventory layout behind getItemCount; no guessed shape dependency.
+3. If accepted, call `applyInventoryTransaction(run.economy,{take:plan.consume,give:plan.grant})`. Commit BOTH `run.economy=tx.state` AND `run.ritual=plan.state` only when transaction accepted. If slots are full, serving fails atomically and can retry after freeing a slot. On failure, do not commit ritual state, action receipt, or events. Serialize this entire sequence on host; never await between plan and commit. Root action dedupe covers all actions within bounded round cache. S08 additionally remembers last 256 actions, and progression rejects repeated placements even when older receipt expires.
+4. Only after both commits publish snapshot and process plan.events. `won_requested` has stable `eventId=ritual:<roundId>`; S02 serializes it with capture/damage events and confirms victory only if run still active. Final signal is latched, never emitted twice. No separate life counter exists here.
+
+## Actions and timings
+
+All actions include `{roundId,actionId,kind}`. Payloads: place_stove `{siteId}`; add_fuel `{itemId:firewood|charcoal}`; add_ingredient `{itemId}`; place_altar `{itemId}`; place_offering `{itemId:mi_quang|banh_bao}`. place_pot/light_stove/cook_start/serve/ritual_start require no payload. Inputs use IDs from frozen contract.
+
+Bếp: stove_frame → pot and either fuel → reusable lighter; bottled_water + pork + shrimp + seasoning; cook_start; 45 seconds host cook → rice_noodles + herbs + peanuts + sesame_cracker; cook_start; 8 seconds finish → serve consumes bowl_set and grants one portable mi_quang. Fuel is consumed on installation and lasts the fixed recipe, never requires both kinds or relighting. All placed ingredients persist and cannot spoil/burn into a softlock. Timers continue without a player guarding the pot.
+
+Altar runs in parallel from the beginning: place altar_table at S01 altar.approach; incense/candles/flowers/offering_plate in any order; offer purchased banh_bao and cooked mi_quang in either order once plate placed. Cooking never waits for altar. Final hold requires all five altar pieces and both offerings.
+
+Host tick: call kind `tick` with a unique root actionId, `actorId=null`, context above plus `hostTick:true`, `playerPositions:{[actorId]:{x,z}}`, `interactingActorIds:[...]`. These arrays must come from host's current input/health/pose observations. Tick at 100–250ms while final hold active. ritual_start sets hold actor; ticks accumulate six continuous seconds only while that actor remains alive, present, within 2.8m of altar approach and holding input. Any input release, capture/disconnect, absent observation or tick gap >500ms cancels hold. Start again normally. A giant elapsed delta can complete cooking but never final hold. `abort` is host-only and clears final hold without returning ingredients; menu/quit/capture must remove actor from observed held inputs. Neither abort nor menu grants a win. Reset via fresh createRitual and NEW roundId, discard old snapshots/actions at root. No autonomous intervals/listeners or unbounded catchup loops.
+
+## Recoverability / S07
+
+Stove/fuel/pot/ingredients/altar/offering state is communal and persists if contributor leaves. Before placement, and for served portable mi_quang, S07 must drop carrier items into approved reachable `nearDropIds`/safe recovery sites on disconnect or capture; host must serialize disconnect against ritual transaction. S08 cannot manufacture another mi_quang after it has granted one (prevents duplication). If S07 deletes the last carried meal rather than making a recovery drop, that is an integration softlock. Tests explicitly recover the meal using a labelled S07-shaped fixture; actual provider integration remains root verification.
+
+## UI / rendering
+
+`ritualSnapshot(state)` returns isolated JSON-safe data, never Three objects; include as run.ritual. It includes static anchors, but excludes host receipt cache and seed. Cache anchors at root if the coordinated wire schema supports this. `getObjectives(state,economy)` returns independent `{kitchen:{stage,complete,steps},altar:{complete,steps},final:{ready,holdingActorId,progress,requested,label}}`. Each step includes kind/itemId or fuel alternatives, label and host readyAt for wait. economy is reserved; do not expose raw implementation labels to players. Show only current few relevant steps per branch, host-time progress, final hold and shared lives through S02 HUD.
+
+`createRitualView({scene,assets,quality,createItemVisual,onAssetGap})` → `{root,update(snapshot,dt),dispose(),assetGaps}`. Pass C2 `createItemVisual({itemId,assets,quality})` factory; absent props use original detailed procedural silhouettes (turned-leg altar, round brazier, handled pot, incense censer, candles, vase flowers, pleated buns, shallow-broth pork/shrimp noodles). Every missing finished C2 prop raises onAssetGap and is listed; this is interim art, not selected/approved final art. Factory visuals own disposal; caller owns asset library. Call dispose on round teardown, update with fresh snapshot on reset. No new lights/audio/network/browser dependencies. Legacy quest-props remains untouched.
+
+## Exact S02 changes required when integrating
+
+Observed S02 `authority.js` during parallel development; recheck its final head. Its first draft uses seconds, strips action metadata and has no ritual host tick yet. Required callsites:
+
+- `GameAuthority.action`: pass full `{...action,roundId,actionId}` into reduceRitual, never the destructured payload alone. Retain expected run revision check at root before processing (the envelope revision is not the ritual module revision).
+- `GameAuthority.context`: include `phase:this.run.phase`, `now:this.now*1000` if internal clock stays seconds, and `getItemCount:(id,item)=>this.run.economy.inventories[id]?.[item]??0`. All S07 timers also use milliseconds, so prefer one explicit unit conversion at module boundary.
+- `GameAuthority.tick`: dispatch host-only ritual `tick` every 100–250ms with fresh opaque actionId and current observed held inputs/poses/eligible actor IDs. Commit S07 transaction and ritual result just as for player actions; then process `won_requested` via the existing centralized finish. Keep street and ghost updates active while cooking and holding.
+- Input/main UI: `ritual_start` initiates hold; retain host-observed per-actor held input, release on keyup/touchend/menu/blur/disconnect/capture. For remote guests, input heartbeat expiry must clear held state so a lost release packet cannot hold forever. Do not accept these pose/time/input authority arrays in the client action payload.
+- `Game`/world render creation: `this.ritualView=createRitualView({scene:world.group,assets:propAssets,createItemVisual:claudeFactory,onAssetGap:reportGap})` after props loaded. Each snapshot/frame: `this.ritualView.update(run.ritual,dt)`. Teardown/reset: `this.ritualView.dispose()` before disposing shared prop asset library; new round can construct new view. Use S01 anchors that represent world coordinates in same parent transform.
+- `recoverPlayer`: S07 actual lifecycle export is `recoverPlayerEconomy(economy,actorId,{now,roundId},{disconnect})`, not `recoverPlayer`. S08 cross-smoke uses that export and recovers the single served meal through actual take_item. Keep placed state unchanged on contributor departure.
+- `restore`: ritualSnapshot intentionally excludes the host receipt cache and is render-only. Never promote a guest render snapshot into reducer authority without root's replay/version protection; host migration/recovery requires an explicit authority-state strategy owned by S02/S03.
+
+No patch to S02 files is included. These are integration hooks, not a claim that current S02 already calls them.

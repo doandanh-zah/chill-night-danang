@@ -1,0 +1,27 @@
+{
+  "implementationCommit": "76e9aae48562eb53eadbefc94c2ca6f030cbf262",
+  "coordinationCheckpoint": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+  "branch": "codex/miquang-v2-s03",
+  "scope": "Owned protocol/adapters only; V2 main/Game/domain integration pending root",
+  "files": {
+    "server/s03-miquang.test.mjs": "8e84311f511083f28d2022d8c1fa43bb66a9685513325bfeed64c8a81b2c307d",
+    "src/miquang/network/authority.js": "78c2f65cde8fca8dfcf9b73483b7863cb5e9fbc8b5763988fd5b703dfec58513",
+    "src/miquang/network/cues.js": "dbd0485c2fdcdf8ca03004051776aca2cc0571aa87b3c94e6a07edf1a50ee865",
+    "src/miquang/network/index.js": "b97a62d21792e90b8edee93336e1abdb19f7ec010019b48fafc69994a3e34106",
+    "src/miquang/network/payloads.js": "fc8cb7b6e062a4db4cf1e9a9091f1c9b0a7f0b30d50fc6bca3a3ac9ae126e42d",
+    "src/miquang/network/sections.js": "8c6e6dc13199e501c57e18c9db8e10dbf79a5d2ba70b0fcc349816cd8d5a5710",
+    "src/miquang/network/snapshots.js": "3e05fe6551fd727c8cd591ffa52db4884d09c5a156038c76e922a4e9ef62c700",
+    "src/miquang/network/validation.js": "b38fe5cc5f5272e1a3e83df110268bcf06c754ccf83cee68a0a145aebb2f838e",
+    "src/net.js": "feea05c42ffacbcfa9d71a028e8345531d79de5e68129f3c078451771a7b3096"
+  },
+  "unchangedVoiceSha256": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+  "checks": {
+    "allS03Tests": 36,
+    "v2Tests": 14,
+    "existingTransportVoiceTests": 22,
+    "build": "pass with existing chunk-size warning",
+    "ownerApiProbe": "in-progress owner source hashes recorded, artificial world/anchors"
+  },
+  "providerMutations": false,
+  "productionDeployment": false
+}

@@ -1,0 +1,111 @@
+<!doctype html><meta charset="utf-8"><title>props</title>
+<style>html,body{margin:0;background:#050506;color:#ddd;font:12px system-ui}#c{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { loadPropAssets, createItemVisual, PROP_VISUAL_IDS } from '/src/miquang/claude/props/index.js';
+const q = new URLSearchParams(location.search);
+window.props = { THREE, loadPropAssets, createItemVisual, PROP_VISUAL_IDS };
+const canvas = document.getElementById('c');
+let renderer;
+function ensure(w, h) {
+  renderer ??= new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(w, h, true);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setScissorTest(true); renderer.setClearColor(0x050506, 1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  return renderer;
+}
+window.ensureRenderer = ensure;
+function asphalt() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'); g.fillStyle = '#3b3b3e'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 9000; i++) { const v = 30 + Math.random() * 60; g.fillStyle = `rgb(${v},${v},${v + 2})`; g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(30, 30); return t;
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: asphalt(), roughness: .92 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+
+function buildScene(mode, size, target) {
+  const s = new THREE.Scene(); s.add(ground); s.background = new THREE.Color(mode === 'neutral' ? 0x2a2a2d : 0x030407);
+  const R = Math.max(size.x, size.y, size.z);
+  if (mode === 'street') {
+    s.add(new THREE.HemisphereLight(0x3a4150, 0x14100c, .55));
+    const lamp = new THREE.SpotLight(0xffc27a, 32 * R * R + 4.5, 40, .62, .8, 1.6);
+    lamp.position.set(target.x + R * 1.1, R * 3.2 + .35, target.z + R * 1.7);
+    lamp.target.position.copy(target); s.add(lamp, lamp.target);
+    lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.0006; lamp.shadow.normalBias = .004 * Math.max(R, .2);
+  } else if (mode === 'flash') {
+    s.add(new THREE.HemisphereLight(0x161a22, 0x08080a, .35));
+    window.__flash = true;
+  } else {
+    s.add(new THREE.HemisphereLight(0xdfe7f5, 0x3a3630, 1.1));
+    const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(R * 2, R * 3.5, R * 2.5); d.target.position.copy(target); s.add(d, d.target);
+    d.castShadow = true; d.shadow.mapSize.set(1024, 1024); d.shadow.camera.left = -R * 2; d.shadow.camera.right = R * 2; d.shadow.camera.top = R * 2; d.shadow.camera.bottom = -R * 2; d.shadow.normalBias = .01 * Math.max(R, .2);
+  }
+  return s;
+}
+// Contact sheet: renders each id in its own viewport cell and captions it.
+window.contactSheet = async function ({ ids, mode, quality, cell = 300, cols = 6, view = 'three-quarter', assets, zoom = 1 }) {
+  const rows = Math.ceil(ids.length / cols);
+  const w = cols * cell, h = rows * cell;
+  const r = ensure(w, h); r.setScissorTest(true);
+  r.setViewport(0, 0, w, h); r.setScissor(0, 0, w, h); r.clear();
+  const captions = [];
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    const vis = createItemVisual({ itemId: id, assets, quality });
+    vis.root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(vis.root); const size = box.getSize(new THREE.Vector3()); const c = box.getCenter(new THREE.Vector3());
+    const scene = buildScene(mode, size, c); scene.add(vis.root);
+    const radius = Math.max(size.x, size.z, size.y * .9) * .72 + .012;
+    const camera = new THREE.PerspectiveCamera(30, 1, .01, 80);
+    const dist = radius / Math.sin(15 * Math.PI / 180) * 1.04 / zoom;
+    const elev = view === 'top' ? 1.2 : .52; const az = .62;
+    camera.position.set(c.x + Math.sin(az) * Math.cos(elev) * dist, c.y + Math.sin(elev) * dist, c.z + Math.cos(az) * Math.cos(elev) * dist);
+    camera.lookAt(c);
+    if (mode === 'flash') {
+      const f = new THREE.SpotLight(0xdfeaff, 2.2 * dist * dist + 3, 80, .34, .62, 1.7);
+      f.position.copy(camera.position).add(new THREE.Vector3(.0, .05, .0)); f.target.position.copy(c); scene.add(f, f.target);
+      f.castShadow = true; f.shadow.mapSize.set(1024, 1024); f.shadow.bias = -.0006; f.shadow.normalBias = .004 * Math.max(radius, .2);
+    }
+    const col = i % cols, row = Math.floor(i / cols);
+    const px = col * cell, py = h - (row + 1) * cell;
+    r.setViewport(px, py, cell, cell); r.setScissor(px, py, cell, cell);
+    r.render(scene, camera);
+    scene.remove(ground); vis.dispose();
+    captions.push({ id, x: px, y: row * cell });
+  }
+  document.querySelectorAll('.cap').forEach(n => n.remove());
+  for (const c of captions) {
+    const d = document.createElement('div'); d.className = 'cap';
+    d.style.cssText = `position:absolute;left:${c.x + 5}px;top:${c.y + 4}px;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;font:600 13px system-ui`;
+    d.textContent = c.id; document.body.append(d);
+  }
+  return { w, h };
+};
+// Assembled altar and stove, at the offsets S08's ritual view uses.
+window.assemblyShot = async function ({ assets, quality = 'high', mode = 'street', fuel = 'firewood', cell = 760 }) {
+  const r = ensure(cell * 2, cell); r.setScissorTest(true);
+  const place = [
+    { center: [0, .75, 0], at: [['altar_table', 0, 0, 0], ['incense', 0, .98, -.16], ['candles', -.43, .98, -.12], ['flowers', .46, .98, -.12], ['offering_plate', 0, .98, .2], ['mi_quang', -.16, 1.03, .2], ['banh_bao', .19, 1.03, .2]] },
+    { center: [0, .36, 0], at: [['stove_frame', 0, 0, 0], [fuel, 0, .3, 0], ['pot', 0, .43, 0]] },
+  ];
+  for (let i = 0; i < 2; i++) {
+    const group = new THREE.Group(); const made = [];
+    for (const [id, x, y, z] of place[i].at) { const v = createItemVisual({ itemId: id, assets, quality }); v.root.position.set(x, y, z); group.add(v.root); made.push(v); }
+    group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(group), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const scene = buildScene(mode, size, c); scene.add(group);
+    const dist = Math.max(size.x, size.y, size.z) * 2.55;
+    const camera = new THREE.PerspectiveCamera(32, 1, .02, 60); camera.position.set(c.x + dist * .5, c.y + dist * .34, c.z + dist * .78); camera.lookAt(c);
+    r.setViewport(i * cell, 0, cell, cell); r.setScissor(i * cell, 0, cell, cell); r.render(scene, camera);
+    scene.remove(ground); made.forEach(v => v.dispose());
+  }
+  document.querySelectorAll('.cap').forEach(n => n.remove());
+  return { w: cell * 2, h: cell };
+};
+window.ready = true;
+</script>

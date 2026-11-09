@@ -1,19 +1,19 @@
-import { loadRealismAssets } from './realism-assets.js';
 import * as THREE from 'three';
 import './style.css';
 import { AudioEngine } from './audio.js';
 import { Input, isTouch } from './input.js';
 import { loadTextures, World } from './world.js';
-import { loadHuman, MonsterView } from './characters.js';
-import { generateLevel } from './level.js';
+import * as levelAPI from './level.js';
+import {MIQUANG_VERSION} from './miquang/contract.js';
+import {loadGameplayProviders,providerGaps} from './miquang/gameplay/providers.js';
 import { loadBridgeModel } from './dragon.js';
 import { PostFX } from './postfx.js';
 import { Net } from './net.js';
 import { Voice } from './voice.js';
-import { nt } from './web-demo/gameplay/text.js';
 import { Game, escapeHtml } from './game.js';
 import { randomSeed } from './rng.js';
 import { t, applyI18n, getLang, setLang } from './i18n.js';
+import * as i18nAPI from './i18n.js';
 import { PLAYER_COLORS, MAX_PLAYERS, CELL } from './config.js';
 import { MAP_VERSION } from './geography.js';
 import { boundedPixelRatio } from './web-demo/render/quality.js';
@@ -22,7 +22,7 @@ import { cullTiny } from './culling.js';
 const $ = (id) => document.getElementById(id);
 
 // ---------- settings ----------
-const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', fps: isTouch ? 30 : 60, name: '', mode:'casual' };
+const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', fps: isTouch ? 30 : 60, name: '', analog:'light' };
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem('cnd.settings') || '{}'));
 } catch {}
@@ -95,8 +95,12 @@ function resize() {
 function rebuildPost() {
   post?.dispose();
   post = new PostFX(renderer, scene, camera, settings.quality);
+  applyAnalogSettings();
+  if(game)game.post=post;
   resize();
 }
+function applyAnalogSettings(){post?.setAnalog?.({enabled:settings.analog!=='off',intensity:({off:0,light:.35,retro:.7})[settings.analog]??.35,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',applyAnalogSettings);
 addEventListener('resize', resize);
 
 const audio = new AudioEngine();
@@ -116,6 +120,12 @@ let readySet = new Set();
 let localReady = false;
 let roundGeneration = 0;
 let activeRoundSeed = null;
+let activeRoundId = null;
+let pendingGoRoundId=null;
+let modules = {};
+let integrationGaps = [];
+const newRoundId=()=>crypto.randomUUID();
+const validRoundId=value=>typeof value==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{7,95}$/.test(value);
 let endingFrozen = false;
 let endingNeedsRender=false;
 let connectionAttempt=0;
@@ -139,90 +149,35 @@ function setBar(id, v) {
 
 // ---------- boot ----------
 async function boot() {
+  i18nAPI.enableMiquangCopy?.();
   applyI18n();
   rebuildPost();
-  let p = [0, 0, 0, 0];
-  const upd = () => setBar('boot-bar', p[0] * 0.25 + p[1] * 0.25 + p[2] * 0.2 + p[3] * 0.3);
-  const [tex, human, , bridge] = await Promise.all([
-    loadTextures(renderer, (v) => ((p[0] = v), upd())),
-    loadHuman((v) => ((p[1] = v), upd())),
-    audio.load((v) => ((p[2] = v), upd())),
-    loadBridgeModel((v) => ((p[3] = v), upd())),
-    loadRealismAssets(),
+  modules=await loadGameplayProviders();integrationGaps=providerGaps(modules);
+  if(typeof levelAPI['generate'+'MiquangLevel']!=='function')integrationGaps.push('city-level');
+  const [tex,,bridge,actors,props]=await Promise.all([
+    loadTextures(renderer,v=>setBar('boot-bar',v*.4)),audio.load(),loadBridgeModel(),
+    modules.actors?.loadMiquangCharacterAssets({onProgress:v=>setBar('boot-bar',.4+v*.5)}),
+    modules.props?.loadPropAssets({onProgress:()=>{}})
   ]);
-  tex.bridgeModel = bridge;
-  assets = { tex, human };
-  console.info('[cnd] animations:', human.clipNames.join(', '));
-  startAttract();
-  $('name').value = settings.name || '';
-  $('night-mode').value=settings.mode==='horror'?'horror':'casual';
-  show('title');
-}
-
-// Menu background: a slow walk from the alleys toward the Dragon Bridge, with her standing ahead.
-function startAttract() {
-  stopAttract();
-  camera.fov=innerWidth/innerHeight<1?85:72;camera.updateProjectionMatrix();
-  const level = generateLevel(randomSeed());
-  const world = new World(scene, level, assets.tex, settings.quality);
-  const start = level.spawnCell;
-  const path = level.path(start, level.exit.cell) || [start];
-  const pts = path.map((c) => level.center(c));
-  const monster = new MonsterView(assets.human);
-  monster.play('idle', 0, 0.5);
-  scene.add(monster.root);
-  attract = { level, world, pts, s: 0, monster, mIdx: Math.min(pts.length - 1, 7), t: 0 };
-  placeAttractMonster();
-}
-function placeAttractMonster() {
-  const a = attract;
-  const [x, z] = a.pts[a.mIdx];
-  a.monster.root.position.set(x, a.level.heightAt(x, z), z);
-  a.monster.root.visible = true;
-}
-function stopAttract() {
-  if (!attract) return;
-  attract.world.dispose();
-  scene.remove(attract.monster.root);
-  attract.monster.dispose();
-  attract = null;
-}
-function updateAttract(dt) {
-  const a = attract;
-  a.t += dt;
-  a.s += dt * 1.1;
-  // Walk along the path, cell to cell.
-  const seg = Math.floor(a.s / CELL);
-  if (seg >= a.pts.length - 2) {
-    startAttract();
-    return;
+  tex.bridgeModel=bridge;assets={tex,actors,props};
+  // Optional until S05's audio implementation is assembled/reviewed. This
+  // adapter owns world sound only; the Voice graph is never passed to it.
+  if(modules.audio&&typeof audio.installAtmosphere==='function'){
+    const atmosphere=modules.audio.createMiquangAudio({engine:audio});await atmosphere.prepare();audio.installAtmosphere(atmosphere);
   }
-  const f = (a.s % CELL) / CELL;
-  const [x0, z0] = a.pts[seg];
-  const [x1, z1] = a.pts[seg + 1];
-  const [x2, z2] = a.pts[Math.min(seg + 2, a.pts.length - 1)];
-  const x = x0 + (x1 - x0) * f;
-  const z = z0 + (z1 - z0) * f;
-  const lx = x1 + (x2 - x1) * f;
-  const lz = z1 + (z2 - z1) * f;
-  camera.position.set(x, a.level.heightAt(x, z) + 1.6 + Math.sin(a.t * 1.7) * 0.02, z);
-  const yaw = Math.atan2(-(lx - x), -(lz - z));
-  camera.rotation.set(Math.sin(a.t * 0.3) * 0.04, yaw + Math.sin(a.t * 0.23) * 0.12, 0, 'YXZ');
-  const m = a.monster;
-  const mp = m.root.position;
-  m.root.rotation.y = Math.atan2(x - mp.x, z - mp.z);
-  m.update(dt);
-  if (Math.hypot(mp.x - x, mp.z - z) < 9 && a.mIdx < a.pts.length - 1) {
-    a.world.disturb = 0.5;
-    a.mIdx = Math.min(a.pts.length - 1, a.mIdx + 6);
-    placeAttractMonster();
-  }
-  a.world.monsterPos = { x: mp.x, z: mp.z };
-  a.world.update(a.t, camera.position);
+  $('name').value=settings.name||'';show('title');updateV2Copy();
+  if(integrationGaps.length){$('title-msg').textContent='Bản ghép đang chờ mô-đun: '+integrationGaps.join(', ');for(const id of ['btn-solo','btn-host','btn-join'])$(id).disabled=true;}
+  setBar('boot-bar',1);
 }
-
-$('night-mode').onchange=()=>{settings.mode=$('night-mode').value;saveSettings();};
-addEventListener('keydown',e=>{if(game?.naming){if(['1','2','3'].includes(e.key)){e.preventDefault();game.hideNaming();game.request({k:'name',pick:Number(e.key)-1});}else if(e.key==='Tab'){const b=[...$('night-naming').querySelectorAll('button')];const i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus();}else if(e.key==='Escape')game.hideNaming();}});
+// V2 never launches the retired quest as a menu background.
+function startAttract(){}
+function stopAttract(){}
+function updateAttract(){}
+function updateV2Copy(){const vi=getLang()==='vi';
+ $('mq-title').textContent=vi?'MÌ QUẢNG\nLÚC HAI GIỜ':'MÌ QUẢNG\nAT TWO AM';
+ $('mq-tagline').textContent=vi?'Một đêm Đà Nẵng · 1–8 người · 3 mạng chung':'A Đà Nẵng night · 1–8 players · 3 shared lives';
+ $('mq-howto').textContent=vi?'Nhặt tiền gần quầy nước, mua nước rồi tự nhập giá chào bán cho khách. Chia nhau mua đồ nấu mì tôm thịt và dựng bàn thờ trước Cầu Rồng. Đón xe để mua bánh bao. Dâng đủ lễ rồi giữ tương tác 6 giây. Sau 30 giây, ma bắt đầu săn dù đội đang làm gì. Bị bắt, hét giá quá cao hoặc va đoàn xe đều trừ cùng 3 mạng. Đồ và tiền được giữ tại điểm tiền đầu tiên. WASD đi · Shift chạy · F đèn · E tương tác · J túi đồ · M bản đồ · V tắt mic.':'Collect cash near drink shops; buy water and type an offer to tourists. Split shopping, pork-and-shrimp cooking and altar preparation. Intercept the bun vendor. Offer the meal and bun, then hold Interact for six seconds. Pursuit begins after 30 seconds regardless of progress. Capture, outrageous prices and convoy impacts spend the same three lives. Holdings recover to the first cash point. WASD move · Shift sprint · F torch · E interact · J inventory · M map · V mute mic.';
+}
 // ---------- title ----------
 function playerName() {
   const n = $('name').value.trim().slice(0, 14) || `Wanderer${(Math.random() * 90 + 10) | 0}`;
@@ -239,14 +194,11 @@ document.addEventListener('click', (e) => {
 });
 
 $('btn-lang').onclick = () => {
-  setLang(getLang() === 'vi' ? 'en' : 'vi');
+  setLang(getLang() === 'vi' ? 'en' : 'vi');updateV2Copy();
   updateConnectionCancel();
   if(lastNetworkStatus)renderNetworkStatus(lastNetworkStatus.session,lastNetworkStatus.state);
 };
-$('btn-map').onclick = (e) => {
-  e.stopPropagation();
-  if(game?.started)game.navigation.open=!game.navigation.open;
-};
+$('btn-map').onclick=e=>{e.stopPropagation();if(game?.started)game.ui.open({type:'map',title:getLang()==='vi'?'Chọn điểm đến':'Choose destination'});};
 $('btn-howto').onclick = () => {cancelPendingConnection();show('howto');};
 $('btn-settings').onclick = () => {
   cancelPendingConnection();
@@ -261,9 +213,11 @@ function openSettings() {
   $('set-amb-vol').value = settings.ambVol;
   $('set-quality').value = settings.quality;
   $('set-fps').value = String(settings.fps);
+  $('set-analog').value=settings.analog;
   updateQualityNote();
   show('settings');
 }
+$('set-analog').onchange=e=>{settings.analog=e.target.value;saveSettings();applyAnalogSettings();};
 $('set-sens').oninput = (e) => {
   settings.sens = +e.target.value;
   input.sensitivity = settings.sens;
@@ -325,7 +279,7 @@ $('btn-solo').onclick = () => {
   connectionAttempt++;
   voice?.close();net?.close();
   const name = playerName();
-  net = Net.solo();
+  net = Net.solo({gameplayVersion:MIQUANG_VERSION});
   voice = null;
   roster = [{ id: 'solo', name, index: 0 }];
   startRound(randomSeed());
@@ -334,7 +288,7 @@ $('btn-solo').onclick = () => {
 $('btn-host').onclick = async () => {
   if(current!=='title')return;
   const attempt=++connectionAttempt;
-  net?.close();const candidate=new Net();net=candidate;
+  net?.close();const candidate=new Net({gameplayVersion:MIQUANG_VERSION});net=candidate;
   pendingConnection=candidate;lastNetworkStatus=null;connectionStatusRevealed=false;updateConnectionCancel();
   const name = playerName();
   $('title-msg').textContent = t('creating');
@@ -369,7 +323,7 @@ $('btn-join').onclick = async () => {
   const name = playerName();
   $('title-msg').textContent = t('connecting');
   const attempt=++connectionAttempt;
-  net?.close();const candidate=new Net();net=candidate;
+  net?.close();const candidate=new Net({gameplayVersion:MIQUANG_VERSION});net=candidate;
   pendingConnection=candidate;lastNetworkStatus=null;connectionStatusRevealed=false;updateConnectionCancel();
   wireNetworkStatus();
   wireNet();
@@ -514,8 +468,9 @@ $('btn-start').onclick = () => {
   if (!net?.isHost) return;
   net.locked = true;
   const seed = randomSeed();
-  net.broadcast({ t: 'start', seed, roster, mode:settings.mode, mapVersion: MAP_VERSION });
-  startRound(seed);
+  const roundId=newRoundId();
+  net.broadcast({ t: 'start', seed, roundId, roster, gameplay:MIQUANG_VERSION, mapVersion: MAP_VERSION });
+  startRound(seed,roundId);
 };
 
 function broadcastLobby() {
@@ -527,6 +482,7 @@ function wireNet() {
   const session=net;
   net.on('message', (msg, from) => {
     if(net!==session)return;
+    if(!net.isHost&&from!==(net.hostConn?.peer||net.session?.member.hostId))return;
     if (net.isHost) {
       if (msg.t === 'hello') {
         if (net.locked) {
@@ -550,9 +506,9 @@ function wireNet() {
         return;
       }
       if (msg.t === 'ready') {
-        if (msg.seed !== activeRoundSeed || !roster.some((r) => r.id === from)) return;
+        if (msg.seed !== activeRoundSeed || msg.roundId!==activeRoundId || !roster.some((r) => r.id === from)) return;
         readySet.add(from);
-        maybeGo();
+        if(game?.started){net.sendTo(from,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});game.publish(from);}else maybeGo();
         return;
       }
     } else {
@@ -569,12 +525,13 @@ function wireNet() {
       if (msg.t === 'start') {
         if (msg.mapVersion !== MAP_VERSION) return leaveAll(t('errMap'));
         roster = msg.roster;
-        settings.mode=msg.mode==='horror'?'horror':'casual';
-        startRound(msg.seed);
+        if(msg.gameplay!==MIQUANG_VERSION||!validRoundId(msg.roundId)||!Number.isSafeInteger(msg.seed))return;
+        if(msg.roundId===activeRoundId){if(localReady)net.send({t:'ready',seed:activeRoundSeed,roundId:activeRoundId});return;}
+        startRound(msg.seed,msg.roundId);
         return;
       }
       if (msg.t === 'go') {
-        if (game && msg.seed === activeRoundSeed && localReady) beginRound();
+        if(msg.seed===activeRoundSeed&&msg.roundId===activeRoundId){pendingGoRoundId=msg.roundId;if(game&&localReady)beginRound();}
         return;
       }
       if (msg.t === 'lobbyback') {
@@ -597,7 +554,12 @@ function wireNet() {
     } else if (r && current === 'lobby') broadcastLobby();
     if (!game && net.isHost) net.locked = false;
   });
-  net.on('reconnected',id=>{if(net!==session)return;const p=game?.players.get(id);if(p)p.heard=performance.now()/1000;if(game?.started&&net.isHost)net.sendTo(id,game.makeSnap(true));});
+  net.on('reconnected',id=>{
+    if(net!==session||!net.isHost||!activeRoundId||!net.admissions?.has(id))return;
+    net.sendTo(id,{t:'start',seed:activeRoundSeed,roundId:activeRoundId,roster:game?.roster??roster,gameplay:MIQUANG_VERSION,mapVersion:MAP_VERSION});
+    game?.reconnect(id);
+    if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
+  });
   net.on('hostlost', () => {if(net===session)leaveAll(t('hostLost'));});
 }
 
@@ -607,19 +569,26 @@ function disposeRound() {
   endingNeedsRender=false;
   roundGeneration++;
   activeRoundSeed = null;
+  activeRoundId=null;
+  pendingGoRoundId=null;
   localReady = false;
   if (!game) return;
   game.destroy();
   game = null;
 }
 
-async function startRound(seed) {
+async function startRound(seed,roundId=newRoundId()) {
+ let generation;
+ try {
+  if(integrationGaps.length)throw Error('Missing V2 modules: '+integrationGaps.join(', '));
+  if(!validRoundId(roundId))throw Error('Invalid round identity');
   show('loading');
   setBar('load-bar', 0.2);
   stopAttract();
   disposeRound();
-  const generation = roundGeneration;
+  generation = roundGeneration;
   activeRoundSeed = seed;
+  activeRoundId=roundId;
   readySet = new Set();
   input.enabled = false;
   input.releaseLock();
@@ -635,10 +604,10 @@ async function startRound(seed) {
     camera,
     audio,
     input,
-    human: assets.human,
+    actorAssets:assets.actors,propAssets:assets.props,modules,roundId,
+    level:levelAPI['generate'+'MiquangLevel'](seed),post,
     tex: assets.tex,
     quality: settings.quality,
-    mode:settings.mode,
     net,
     voice,
     roster,
@@ -647,7 +616,8 @@ async function startRound(seed) {
     onEnd: (ev) => { if (generation === roundGeneration) onRoundEnd(ev); },
   });
   // Compile shaders up front so the first frames don't hitch.
-  renderer.compile(scene, camera);
+  if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+  if(generation!==roundGeneration||!game||!net)return;
   setBar('load-bar', 1);
   if (voice && !net.solo) voice.connectAll(roster.map((r) => r.id));
   if (isTouch) {
@@ -660,19 +630,21 @@ async function startRound(seed) {
   localReady = true;
   if (net.solo) beginRound();
   else if (net.isHost) { readySet.add(net.id); maybeGo(); }
-  else net.send({ t: 'ready', seed });
+  else{net.send({t:'ready',seed,roundId});if(pendingGoRoundId===roundId)beginRound();}
+ }catch(error){if(generation!==undefined&&generation!==roundGeneration)return;console.error(error);disposeRound();input.enabled=false;show('title');$('title-msg').textContent=error.message; if(net?.isHost)net.locked=false;}
 }
 
 function maybeGo() {
   if (!net?.isHost || !game || game.started || !localReady) return;
   if (roster.every((r) => readySet.has(r.id))) {
-    net.broadcast({ t: 'go', seed: activeRoundSeed });
+    net.broadcast({ t: 'go', seed: activeRoundSeed,roundId:activeRoundId });
     beginRound();
   }
 }
 
 function beginRound() {
-  if (!game || game.started) return;
+  if (!game || game.started || game.finished) return;
+  post?.resetAnalog?.();
   game.begin();
   enterPlay();
 }
@@ -689,15 +661,16 @@ function enterPlay() {
 
 canvas.addEventListener('click', () => {
   audio.resume();
-  if (game && game.started && !game.finished && current === null && !input.locked){if(game.journalOpen)game.toggleJournal();else if(!game.naming)input.requestLock();}
+  if (game && game.started && !game.finished && current === null && !input.locked){if(!game.dialogOpen)input.requestLock();}
 });
 input.onLockChange = (locked) => {
   $('lock-hint').classList.add('hidden');
   if (!game || !game.started || game.finished) return;
-  if (!locked && current === null && !game.naming && !game.journalOpen) openPause();
+  if (!locked && current === null && !game.dialogOpen) openPause();
 };
 
 function openPause() {
+  game?.ui.close(false);
   input.enabled = false;
   input.keys.clear();input.edges.clear();input.resetTouchState();game?.cancelHold();
   if(voice)$('pause').querySelector('.panel').append($('voice-options'));
@@ -729,12 +702,11 @@ function onRoundEnd(ev) {
   const generation = roundGeneration;
   const showResult = () => {
     if (generation !== roundGeneration || !game) return;
-    $('end-title').textContent = nt(ev.win?'ending_winTitle':'ending_loseTitle');
-    $('end-title').style.color = ev.win ? 'var(--accent)' : 'var(--danger)';
-    const mm = String((ev.time / 60) | 0).padStart(2, '0');
-    const ss = String(ev.time % 60).padStart(2, '0');
-    let book=[];try{const parsed=JSON.parse(localStorage.getItem('cnd.namebook')||'[]');book=Array.isArray(parsed)?[...new Set(parsed.filter(id=>['hanh','loc','sunja','donghyun'].includes(id)))]:[];}catch{}
-    $('end-stats').innerHTML = `<p>${escapeHtml(nt(ev.win?'ending_win':'ending_lose'))}</p><p>${t('time')}: ${mm}:${ss}</p><p>${escapeHtml(nt('soTen',{n:book.length}))}${book.length>=4?' · '+escapeHtml(nt('soTenAll')):''}${game.storageUnavailable?' · Trình duyệt chưa cho lưu tiến trình.':''}</p>`;
+    const vi=getLang()==='vi';
+    $('end-title').textContent=ev.win?(vi?'Đêm đã qua':'The night is over'):(vi?'Hết mạng chung':'No shared lives left');
+    $('end-title').style.color=ev.win?'var(--accent)':'var(--danger)';
+    const mm=String(Math.floor(ev.time/60)).padStart(2,'0'),ss=String(ev.time%60).padStart(2,'0');
+    $('end-stats').textContent=(ev.win?(vi?'Mì Quảng và bánh bao đã dâng đủ.':'The meal and bun have been offered.'):(vi?'Cả đội đã dùng hết ba mạng.':'The team used all three lives.'))+` ${mm}:${ss}`;
     show('end');
   };
   input.enabled = false;
@@ -744,13 +716,10 @@ function onRoundEnd(ev) {
   $('lock-hint').classList.add('hidden');
   $('big').className = 'hidden';
   $('hide-overlay').className = 'hidden';
-  $('journal').classList.add('hidden');
   $('fade').style.opacity = 0;
-  $('night-rim').style.opacity=0;
   audio.stopAmbience();
   audio.setTension(0, false);
-  game.mbreath?.setVol(0);
-  audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.seed}:${ev.win}` });
+  audio.event(ev.win ? 'escape' : 'failure', { id: `round-end:${game.run.roundId}:${ev.win}` });
   showResult();
 }
 
@@ -820,20 +789,6 @@ function step(render) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();
     for (let i = 0; i < steps; i++) game.update(dt, i === 0 ? actions : NO_ACTIONS);
-    const dragon=game.world.dragon;
-    if(dragon.show.mode==='water'&&dragon.lastWaterAudioKey!==dragon.show.key){
-      dragon.lastWaterAudioKey=dragon.show.key;
-      audio.waterWhoosh(dragon.mouth.x,dragon.mouth.y,dragon.mouth.z);
-    }
-    game.world.updateHorror(dt, camera, {
-      viewerId: game.myId,
-      alive: game.local.alive && !game.local.escaped && !game.jumpscare,
-      chasing: game.mon.s === 'chase' || game.mon.s === 'grab',
-      hidden: !!game.me.hidden,
-      enabled: false,
-      realMonster: game.mon.s === 'dormant' ? null : game.mon,
-      questStage: game.quest?.stage ?? null,
-    });
     if (render) {
       // Skip what would cover under a couple of pixels (far bikes, props, furniture).
       cullTiny(scene, camera, innerHeight, settings.quality === 'low' ? 3 : settings.quality === 'medium' ? 2 : 1.5);
@@ -866,6 +821,8 @@ ticker.onmessage = () => {
   // painting, and stepping from both doubled the simulation rate.
   if (document.hidden && performance.now() - lastRaf > 200) step(false);
 };
+
+addEventListener('beforeunload',()=>{disposeRound();voice?.close();net?.close();audio.atmosphere?.dispose();assets?.actors?.dispose();assets?.props?.dispose?.();post?.dispose();});
 
 boot()
   .then(() => requestAnimationFrame(frame))

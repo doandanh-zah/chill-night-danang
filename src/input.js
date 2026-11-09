@@ -17,7 +17,7 @@ export class Input {
 
     addEventListener('keydown', (e) => {
       if (e.repeat) return;
-      if (!this.enabled) return;
+      if (!this.enabled || e.target.closest?.('dialog,input,select,textarea')) return;
       if (e.target instanceof HTMLInputElement) return;
       this.keys.add(e.code);
       this.edges.add(e.code);
@@ -77,7 +77,7 @@ export class Input {
     window.visualViewport?.addEventListener('resize', fit);
     let R = 55;
     const onStart = (e) => {
-      if (!this.enabled) return;
+      if (!this.enabled || e.target.closest?.('dialog,input,select,textarea,button,summary,a')) return;
       for (const t of e.changedTouches) {
         const el = t.target;
         if (el.closest && el.closest('[data-act]')) continue;
@@ -183,7 +183,7 @@ export class Input {
     return Math.hypot(this.joy.x, this.joy.y) > 0.97 && this.joy.y < -0.5;
   }
 
-  // Night 1 clue/light holds; amenities use the same interaction button.
+  // Sustained V2 ritual interaction.
   get interactHeld() {
     return this.keys.has('KeyE') || this.touchHeld.has('interact');
   }

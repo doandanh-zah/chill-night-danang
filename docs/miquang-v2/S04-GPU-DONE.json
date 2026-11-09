@@ -1,0 +1,10 @@
+{
+  "status": "released-to-coordinator",
+  "sourceHead": "436efd0c7edd3351e4f3598a3a3e356a6132587c",
+  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s04",
+  "browserFixturesClosed": true,
+  "furtherGpuWorkPlanned": false,
+  "checks": "High/Low 1/8 torch PBR+lightmap receiver brightness/clip/native-pixel-equivalence; moving-cluster continuity and disconnect; 48 analog full-frame/resize/max-burst cases; Low/High six-camera interleaved reversed-order World cost; Off/Light/Retro static street captures visually inspected.",
+  "limits": "Legacy committed city e153ad0 geometry fixture, no S01 uncommitted city copy; no Game/AI/V2 path, physical phone, cross-network or exact historical black-panel acceptance. Root owns combined-scene playtest.",
+  "evidence": "docs/miquang-v2/S04-evidence and S04-REPORT.md"
+}

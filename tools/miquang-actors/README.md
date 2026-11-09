@@ -1,0 +1,54 @@
+# S06 offline model tools
+
+Sources stay on the owner's SSD. Stage copies under ignored `raw/miquang-actors/originals/`; never run an output path against the SSD source directory. N1/Cô Ba is withdrawn and must not enter this pipeline. No new model or paid software download is required.
+
+```sh
+# Read-only source inspection / compare with manifest's originalSha256.
+node tools/miquang-actors/inspect.mjs 'raw/miquang-actors/originals/ghost_3d-inktober2019.glb'
+'/Volumes/Extreme SSD/ChillNightDanang-realism/tools/Blender.app/Contents/MacOS/Blender' \
+  --background --threads 2 --python tools/miquang-actors/build-ghost.py -- \
+  raw/miquang-actors/originals/ghost_3d-inktober2019.glb raw/miquang-actors/ghost-built
+node tools/miquang-actors/package.mjs
+node tools/miquang-actors/manifest.mjs
+node tools/miquang-actors/verify.mjs
+# Optional read-only boundary check against S05's actual current module:
+S05_DIRECTORY=/path/to/s05 node tools/miquang-actors/verify-street.mjs
+```
+
+`inspect.mjs` uses sharp to decode every embedded image; outputs structural inventory, not rendered appearance. `ghost-probe.py` and `geometry-map.py` are optional CPU diagnostics. `build-ghost.py` uses Blender 4.5.7 CPU geometry operations (21-joint geometric skin, authored motion, collapse decimation with separately solved Low weights) and exports uncompressed GLB. `package.mjs` preserves all animation/skin/geometry buffer views while repacking only images, then restores attribution metadata. `manifest.mjs` writes actual final hashes and dimensions. Estimated texture bytes are RGBA8+mips, not measured peak VRAM.
+
+`verify.mjs` parses exact geometry/skin/motion buffers with GLTFLoader on CPU, excluding only image references (decoded separately with sharp). It checks budgets, finite weighted deformations, real hand/foot motion, light vectors, first-person visibility and idempotent/deferred lifetime. After a studio capture exposed sleeve fans, `stretch.mjs` adds full-edge capture checks at five times: max≤4x/p99≤2x on edges≥2mm, with tiny-edge omissions reported. It rejects the real-before metric fixture and tests both actual committed LODs. `skin_geodesic.py` uses surface sleeve/body regions, bone-chain seeds and CPU NumPy inverse-edge harmonic smoothing on each final LOD; it needs no GPU or downloaded dependency. The portable default never probes raw/SSD paths, even when staging exists. It reports `originalSourceVerified:false`, `recordedSourceHash` (historical provenance only), `actualSourceHash:null`, `sourceAuditMode:"not-requested"`. An explicit source enables a strict streaming SHA256 audit; missing/mismatched source fails, rather than silently skipping. No WebGL render, FPS, audio, real-map or network acceptance is implied. `verify-street.mjs` never edits S05 sources; records hashes of the files it actually imported and explicitly labels its synthetic road/collision fixture.
+
+
+## Portable CI versus explicit original audit
+
+Run in a clean checkout after normal project dependency installation. Only committed `public/` assets are required:
+
+```sh
+node tools/miquang-actors/verify.mjs
+node --test tools/miquang-actors/source-audit.test.mjs
+# Optional report destination (parent directory must already exist):
+node tools/miquang-actors/verify.mjs --report /tmp/s06-runtime-check.json
+```
+
+To verify an actual owner-provided original, opt in with a path. Every explicit-source audit is strict; a missing file or SHA256 mismatch exits nonzero. No 56MB original is committed for CI.
+
+```sh
+# Runtime checks plus strict original-source audit:
+node tools/miquang-actors/verify.mjs --source 'raw/miquang-actors/originals/ghost_3d-inktober2019.glb' --report /tmp/s06-runtime-with-source.json
+# Source-only streaming audit, no runtime/model image parsing:
+node tools/miquang-actors/source-audit.mjs --source 'raw/miquang-actors/originals/ghost_3d-inktober2019.glb'
+# Equivalent explicit environment option, supported by both CLIs:
+S06_ACTOR_SOURCE='/Volumes/Extreme SSD/ChillNightDanang-realism/glb new/ghost_3d-inktober2019.glb' node tools/miquang-actors/source-audit.mjs
+```
+
+A successful strict audit reports `originalSourceVerified:true`, `actualSourceHash`, `sourceBytes` and `sourceAuditMode:"explicit-strict"`. The committed `source-sha-audit.json` is historical evidence from this owner's actual original; portable runs never present that old audit as fresh verification. Programmatic `verify({source,reportPath})` likewise audits only an explicitly supplied source; `auditOriginalSource(path)` always requires a path.
+
+After S04 writes `docs/miquang-v2/S04-GPU-DONE.json` (absolute S04 worktree path checked by capture.mjs), or the root explicitly grants an earlier slot with `S06_GPU_GRANTED=1`, run the **isolated art gallery**, not a simultaneous game benchmark:
+
+```sh
+npm run dev -- --port 5266 --strictPort
+S06_URL=http://127.0.0.1:5266/tools/miquang-actors/studio.html node tools/miquang-actors/capture.mjs
+```
+
+The gallery loads selected ghost High/Low plus the existing MPFB development fallback player, assembles vendor/convoy views, captures normal/torch lighting and motion poses, checks first-person self-hide and disposes. Every screenshot labels its scope and fallback status. The capture harness hashes the actual three GLB response bodies and compares them with disk, recording assetHashes to prevent stale screenshots being attributed to a new model revision. The close face fixture checks 0.55m stand-off plus the minimum camera-to-triangle surface distance against its near plane. Review face, hand/cloth/leg deformation and vehicle recognition manually; structural tests do not establish final art quality. This fixture owns its own isolated lights and is not the S04 pooled-light implementation or combined game acceptance.

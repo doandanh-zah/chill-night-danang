@@ -1,0 +1,1230 @@
+[
+  {
+    "file": "pursuer-high.glb",
+    "bytes": 4462444,
+    "sha256": "22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f",
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v4.5.51",
+      "version": "2.0",
+      "extras": {
+        "author": "rocco_caprio (https://sketchfab.com/rocco_caprio)",
+        "license": "CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
+        "title": "Ghost (3d-inktober2019)",
+        "changes": "S06: metre scale, 21-joint geometric skin, seven authored motions, decimated geometry, opaque materials, reduced embedded textures."
+      }
+    },
+    "extensionsRequired": [],
+    "nodes": [
+      {
+        "name": "Head",
+        "rotation": [
+          -0.048062410205602646,
+          0,
+          0,
+          0.9988443851470947
+        ],
+        "scale": [
+          1,
+          1,
+          0.9999999403953552
+        ],
+        "translation": [
+          0,
+          0.11065264791250229,
+          -2.7939677238464355e-9
+        ]
+      },
+      {
+        "children": [
+          0
+        ],
+        "name": "Neck",
+        "rotation": [
+          0.05430387705564499,
+          0,
+          0,
+          0.9985244870185852
+        ],
+        "translation": [
+          0,
+          0.20000004768371582,
+          0
+        ]
+      },
+      {
+        "name": "LeftHand",
+        "rotation": [
+          -0.036843474954366684,
+          -0.031002042815089226,
+          0.028256671503186226,
+          0.9984403252601624
+        ],
+        "scale": [
+          1,
+          0.9999999403953552,
+          0.9999998807907104
+        ],
+        "translation": [
+          5.7159923017024994e-8,
+          0.3406597375869751,
+          0
+        ]
+      },
+      {
+        "children": [
+          2
+        ],
+        "name": "LeftForeArm",
+        "rotation": [
+          0.001787650748156011,
+          -0.07727744430303574,
+          0.07594159990549088,
+          0.9941116571426392
+        ],
+        "scale": [
+          0.9999999403953552,
+          1,
+          0.9999999403953552
+        ],
+        "translation": [
+          -1.0477378964424133e-8,
+          0.3376757800579071,
+          -1.8742866814136505e-8
+        ]
+      },
+      {
+        "children": [
+          3
+        ],
+        "name": "LeftArm",
+        "rotation": [
+          -0.4998626112937927,
+          -0.4998626708984375,
+          0.38273707032203674,
+          0.5948000550270081
+        ],
+        "scale": [
+          0.9999999403953552,
+          0.9999998807907104,
+          0.9999998807907104
+        ],
+        "translation": [
+          -7.105427357601002e-15,
+          0.20999999344348907,
+          0
+        ]
+      },
+      {
+        "children": [
+          4
+        ],
+        "name": "LeftShoulder",
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.4999999701976776,
+          0.5
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999997615814209,
+          0.9999999403953552
+        ],
+        "translation": [
+          0,
+          0.1499999761581421,
+          0
+        ]
+      },
+      {
+        "name": "RightHand",
+        "rotation": [
+          -0.036843474954366684,
+          0.031002042815089226,
+          -0.028256671503186226,
+          0.9984403252601624
+        ],
+        "scale": [
+          1,
+          0.9999999403953552,
+          0.9999998807907104
+        ],
+        "translation": [
+          -5.7159923017024994e-8,
+          0.3406597375869751,
+          0
+        ]
+      },
+      {
+        "children": [
+          6
+        ],
+        "name": "RightForeArm",
+        "rotation": [
+          0.001787650748156011,
+          0.07727744430303574,
+          -0.07594159990549088,
+          0.9941116571426392
+        ],
+        "scale": [
+          0.9999999403953552,
+          1,
+          0.9999999403953552
+        ],
+        "translation": [
+          1.0477378964424133e-8,
+          0.3376757800579071,
+          -1.8742866814136505e-8
+        ]
+      },
+      {
+        "children": [
+          7
+        ],
+        "name": "RightArm",
+        "rotation": [
+          -0.4998626112937927,
+          0.4998626708984375,
+          -0.38273707032203674,
+          0.5948000550270081
+        ],
+        "scale": [
+          0.9999999403953552,
+          0.9999998807907104,
+          0.9999998807907104
+        ],
+        "translation": [
+          7.105427357601002e-15,
+          0.20999999344348907,
+          0
+        ]
+      },
+      {
+        "children": [
+          8
+        ],
+        "name": "RightShoulder",
+        "rotation": [
+          -0.5,
+          0.5,
+          0.4999999701976776,
+          0.5
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999997615814209,
+          0.9999999403953552
+        ],
+        "translation": [
+          0,
+          0.1499999761581421,
+          0
+        ]
+      },
+      {
+        "children": [
+          1,
+          5,
+          9
+        ],
+        "name": "Chest",
+        "translation": [
+          0,
+          0.19999992847442627,
+          0
+        ]
+      },
+      {
+        "children": [
+          10
+        ],
+        "name": "Spine",
+        "translation": [
+          0,
+          0.1600000262260437,
+          0
+        ]
+      },
+      {
+        "name": "LeftFoot",
+        "rotation": [
+          -0.5089603066444397,
+          3.184152108648419e-10,
+          -5.385263346369129e-10,
+          0.8607900142669678
+        ],
+        "translation": [
+          -1.2512373082085304e-10,
+          0.4000000059604645,
+          1.0842021724855044e-19
+        ]
+      },
+      {
+        "children": [
+          12
+        ],
+        "name": "LeftLeg",
+        "rotation": [
+          -0.000033798496588133276,
+          0.00581354321911931,
+          -0.005813554394990206,
+          0.9999662041664124
+        ],
+        "translation": [
+          5.122274160385132e-9,
+          0.43002909421920776,
+          7.275957614183426e-12
+        ]
+      },
+      {
+        "children": [
+          13
+        ],
+        "name": "LeftUpLeg",
+        "rotation": [
+          -0.9999662041664124,
+          0.005813554860651493,
+          0.005813543684780598,
+          0.000033798496588133276
+        ],
+        "translation": [
+          0.10499999672174454,
+          0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "name": "LeftSkirt",
+        "rotation": [
+          -0.9998648762702942,
+          -0.011624771170318127,
+          -0.011624795384705067,
+          0.00013515383761841804
+        ],
+        "scale": [
+          1,
+          1.0000001192092896,
+          1
+        ],
+        "translation": [
+          0.12999999523162842,
+          -0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "name": "RightFoot",
+        "rotation": [
+          -0.5089603066444397,
+          -3.184152108648419e-10,
+          5.385263346369129e-10,
+          0.8607900142669678
+        ],
+        "translation": [
+          1.2512373082085304e-10,
+          0.4000000059604645,
+          1.0842021724855044e-19
+        ]
+      },
+      {
+        "children": [
+          16
+        ],
+        "name": "RightLeg",
+        "rotation": [
+          -0.000033798496588133276,
+          -0.00581354321911931,
+          0.005813554394990206,
+          0.9999662041664124
+        ],
+        "translation": [
+          -5.122274160385132e-9,
+          0.43002909421920776,
+          7.275957614183426e-12
+        ]
+      },
+      {
+        "children": [
+          17
+        ],
+        "name": "RightUpLeg",
+        "rotation": [
+          -0.9999662041664124,
+          -0.005813554860651493,
+          -0.005813543684780598,
+          0.000033798496588133276
+        ],
+        "translation": [
+          -0.10499999672174454,
+          0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "name": "RightSkirt",
+        "rotation": [
+          -0.9998648762702942,
+          0.011624771170318127,
+          0.011624795384705067,
+          0.00013515383761841804
+        ],
+        "scale": [
+          1,
+          1.0000001192092896,
+          1
+        ],
+        "translation": [
+          -0.12999999523162842,
+          -0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "children": [
+          11,
+          14,
+          15,
+          18,
+          19
+        ],
+        "name": "Hips",
+        "translation": [
+          0,
+          0.9200000166893005,
+          0
+        ]
+      },
+      {
+        "mesh": 0,
+        "name": "lisaex_Material #25_0.002",
+        "skin": 0
+      },
+      {
+        "mesh": 1,
+        "name": "lisaex_Material #25_0.003",
+        "skin": 0
+      },
+      {
+        "mesh": 2,
+        "name": "lisaex_Material #28_0.002",
+        "skin": 0
+      },
+      {
+        "mesh": 3,
+        "name": "lisaex_Material #28_0.003",
+        "skin": 0
+      },
+      {
+        "children": [
+          21,
+          22,
+          23,
+          24,
+          20
+        ],
+        "name": "SelectedGhostRig"
+      }
+    ],
+    "skins": [
+      {
+        "name": "SelectedGhostRig",
+        "joints": 21
+      }
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "channels": 63,
+        "duration": 2
+      },
+      {
+        "name": "walk",
+        "channels": 63,
+        "duration": 1.0833333333333333
+      },
+      {
+        "name": "run",
+        "channels": 63,
+        "duration": 0.75
+      },
+      {
+        "name": "turn",
+        "channels": 63,
+        "duration": 1.25
+      },
+      {
+        "name": "chase",
+        "channels": 63,
+        "duration": 0.75
+      },
+      {
+        "name": "capture",
+        "channels": 63,
+        "duration": 1
+      },
+      {
+        "name": "death",
+        "channels": 63,
+        "duration": 1.3333333333333333
+      }
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Material_25",
+        "normalTexture": {
+          "index": 0
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Material_28",
+        "normalTexture": {
+          "index": 3
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      }
+    ],
+    "images": [
+      {
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 587487
+      },
+      {
+        "mimeType": "image/jpeg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 149861
+      },
+      {
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 201906
+      },
+      {
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 739534
+      },
+      {
+        "mimeType": "image/jpeg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 130585
+      },
+      {
+        "mimeType": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 306716
+      }
+    ],
+    "meshes": [
+      {
+        "name": "lisaex_Material #25_0.002",
+        "primitives": [
+          {
+            "vertices": 11193,
+            "triangles": 17110,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 0
+          }
+        ]
+      },
+      {
+        "name": "lisaex_Material #25_0.003",
+        "primitives": [
+          {
+            "vertices": 8927,
+            "triangles": 9445,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 0
+          }
+        ]
+      },
+      {
+        "name": "lisaex_Material #28_0.002",
+        "primitives": [
+          {
+            "vertices": 11080,
+            "triangles": 17395,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 1
+          }
+        ]
+      },
+      {
+        "name": "lisaex_Material #28_0.003",
+        "primitives": [
+          {
+            "vertices": 6228,
+            "triangles": 5827,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 1
+          }
+        ]
+      }
+    ],
+    "triangles": 49777
+  },
+  {
+    "file": "pursuer-low.glb",
+    "bytes": 1486700,
+    "sha256": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa",
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v4.5.51",
+      "version": "2.0",
+      "extras": {
+        "author": "rocco_caprio (https://sketchfab.com/rocco_caprio)",
+        "license": "CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
+        "title": "Ghost (3d-inktober2019)",
+        "changes": "S06: metre scale, 21-joint geometric skin, seven authored motions, decimated geometry, opaque materials, reduced embedded textures."
+      }
+    },
+    "extensionsRequired": [],
+    "nodes": [
+      {
+        "name": "Head",
+        "rotation": [
+          -0.048062410205602646,
+          0,
+          0,
+          0.9988443851470947
+        ],
+        "scale": [
+          1,
+          1,
+          0.9999999403953552
+        ],
+        "translation": [
+          0,
+          0.11065264791250229,
+          -2.7939677238464355e-9
+        ]
+      },
+      {
+        "children": [
+          0
+        ],
+        "name": "Neck",
+        "rotation": [
+          0.05430387705564499,
+          0,
+          0,
+          0.9985244870185852
+        ],
+        "translation": [
+          0,
+          0.20000004768371582,
+          0
+        ]
+      },
+      {
+        "name": "LeftHand",
+        "rotation": [
+          -0.036843474954366684,
+          -0.031002042815089226,
+          0.028256671503186226,
+          0.9984403252601624
+        ],
+        "scale": [
+          1,
+          0.9999999403953552,
+          0.9999998807907104
+        ],
+        "translation": [
+          5.7159923017024994e-8,
+          0.3406597375869751,
+          0
+        ]
+      },
+      {
+        "children": [
+          2
+        ],
+        "name": "LeftForeArm",
+        "rotation": [
+          0.001787650748156011,
+          -0.07727744430303574,
+          0.07594159990549088,
+          0.9941116571426392
+        ],
+        "scale": [
+          0.9999999403953552,
+          1,
+          0.9999999403953552
+        ],
+        "translation": [
+          -1.0477378964424133e-8,
+          0.3376757800579071,
+          -1.8742866814136505e-8
+        ]
+      },
+      {
+        "children": [
+          3
+        ],
+        "name": "LeftArm",
+        "rotation": [
+          -0.4998626112937927,
+          -0.4998626708984375,
+          0.38273707032203674,
+          0.5948000550270081
+        ],
+        "scale": [
+          0.9999999403953552,
+          0.9999998807907104,
+          0.9999998807907104
+        ],
+        "translation": [
+          -7.105427357601002e-15,
+          0.20999999344348907,
+          0
+        ]
+      },
+      {
+        "children": [
+          4
+        ],
+        "name": "LeftShoulder",
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.4999999701976776,
+          0.5
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999997615814209,
+          0.9999999403953552
+        ],
+        "translation": [
+          0,
+          0.1499999761581421,
+          0
+        ]
+      },
+      {
+        "name": "RightHand",
+        "rotation": [
+          -0.036843474954366684,
+          0.031002042815089226,
+          -0.028256671503186226,
+          0.9984403252601624
+        ],
+        "scale": [
+          1,
+          0.9999999403953552,
+          0.9999998807907104
+        ],
+        "translation": [
+          -5.7159923017024994e-8,
+          0.3406597375869751,
+          0
+        ]
+      },
+      {
+        "children": [
+          6
+        ],
+        "name": "RightForeArm",
+        "rotation": [
+          0.001787650748156011,
+          0.07727744430303574,
+          -0.07594159990549088,
+          0.9941116571426392
+        ],
+        "scale": [
+          0.9999999403953552,
+          1,
+          0.9999999403953552
+        ],
+        "translation": [
+          1.0477378964424133e-8,
+          0.3376757800579071,
+          -1.8742866814136505e-8
+        ]
+      },
+      {
+        "children": [
+          7
+        ],
+        "name": "RightArm",
+        "rotation": [
+          -0.4998626112937927,
+          0.4998626708984375,
+          -0.38273707032203674,
+          0.5948000550270081
+        ],
+        "scale": [
+          0.9999999403953552,
+          0.9999998807907104,
+          0.9999998807907104
+        ],
+        "translation": [
+          7.105427357601002e-15,
+          0.20999999344348907,
+          0
+        ]
+      },
+      {
+        "children": [
+          8
+        ],
+        "name": "RightShoulder",
+        "rotation": [
+          -0.5,
+          0.5,
+          0.4999999701976776,
+          0.5
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999997615814209,
+          0.9999999403953552
+        ],
+        "translation": [
+          0,
+          0.1499999761581421,
+          0
+        ]
+      },
+      {
+        "children": [
+          1,
+          5,
+          9
+        ],
+        "name": "Chest",
+        "translation": [
+          0,
+          0.19999992847442627,
+          0
+        ]
+      },
+      {
+        "children": [
+          10
+        ],
+        "name": "Spine",
+        "translation": [
+          0,
+          0.1600000262260437,
+          0
+        ]
+      },
+      {
+        "name": "LeftFoot",
+        "rotation": [
+          -0.5089603066444397,
+          3.184152108648419e-10,
+          -5.385263346369129e-10,
+          0.8607900142669678
+        ],
+        "translation": [
+          -1.2512373082085304e-10,
+          0.4000000059604645,
+          1.0842021724855044e-19
+        ]
+      },
+      {
+        "children": [
+          12
+        ],
+        "name": "LeftLeg",
+        "rotation": [
+          -0.000033798496588133276,
+          0.00581354321911931,
+          -0.005813554394990206,
+          0.9999662041664124
+        ],
+        "translation": [
+          5.122274160385132e-9,
+          0.43002909421920776,
+          7.275957614183426e-12
+        ]
+      },
+      {
+        "children": [
+          13
+        ],
+        "name": "LeftUpLeg",
+        "rotation": [
+          -0.9999662041664124,
+          0.005813554860651493,
+          0.005813543684780598,
+          0.000033798496588133276
+        ],
+        "translation": [
+          0.10499999672174454,
+          0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "name": "LeftSkirt",
+        "rotation": [
+          -0.9998648762702942,
+          -0.011624771170318127,
+          -0.011624795384705067,
+          0.00013515383761841804
+        ],
+        "scale": [
+          1,
+          1.0000001192092896,
+          1
+        ],
+        "translation": [
+          0.12999999523162842,
+          -0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "name": "RightFoot",
+        "rotation": [
+          -0.5089603066444397,
+          -3.184152108648419e-10,
+          5.385263346369129e-10,
+          0.8607900142669678
+        ],
+        "translation": [
+          1.2512373082085304e-10,
+          0.4000000059604645,
+          1.0842021724855044e-19
+        ]
+      },
+      {
+        "children": [
+          16
+        ],
+        "name": "RightLeg",
+        "rotation": [
+          -0.000033798496588133276,
+          -0.00581354321911931,
+          0.005813554394990206,
+          0.9999662041664124
+        ],
+        "translation": [
+          -5.122274160385132e-9,
+          0.43002909421920776,
+          7.275957614183426e-12
+        ]
+      },
+      {
+        "children": [
+          17
+        ],
+        "name": "RightUpLeg",
+        "rotation": [
+          -0.9999662041664124,
+          -0.005813554860651493,
+          -0.005813543684780598,
+          0.000033798496588133276
+        ],
+        "translation": [
+          -0.10499999672174454,
+          0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "name": "RightSkirt",
+        "rotation": [
+          -0.9998648762702942,
+          0.011624771170318127,
+          0.011624795384705067,
+          0.00013515383761841804
+        ],
+        "scale": [
+          1,
+          1.0000001192092896,
+          1
+        ],
+        "translation": [
+          -0.12999999523162842,
+          -0.009999990463256836,
+          0
+        ]
+      },
+      {
+        "children": [
+          11,
+          14,
+          15,
+          18,
+          19
+        ],
+        "name": "Hips",
+        "translation": [
+          0,
+          0.9200000166893005,
+          0
+        ]
+      },
+      {
+        "mesh": 0,
+        "name": "lisaex_Material #25_0.002",
+        "skin": 0
+      },
+      {
+        "mesh": 1,
+        "name": "lisaex_Material #25_0.003",
+        "skin": 0
+      },
+      {
+        "mesh": 2,
+        "name": "lisaex_Material #28_0.002",
+        "skin": 0
+      },
+      {
+        "mesh": 3,
+        "name": "lisaex_Material #28_0.003",
+        "skin": 0
+      },
+      {
+        "children": [
+          21,
+          22,
+          23,
+          24,
+          20
+        ],
+        "name": "SelectedGhostRig"
+      }
+    ],
+    "skins": [
+      {
+        "name": "SelectedGhostRig",
+        "joints": 21
+      }
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "channels": 63,
+        "duration": 2
+      },
+      {
+        "name": "walk",
+        "channels": 63,
+        "duration": 1.0833333333333333
+      },
+      {
+        "name": "run",
+        "channels": 63,
+        "duration": 0.75
+      },
+      {
+        "name": "turn",
+        "channels": 63,
+        "duration": 1.25
+      },
+      {
+        "name": "chase",
+        "channels": 63,
+        "duration": 0.75
+      },
+      {
+        "name": "capture",
+        "channels": 63,
+        "duration": 1
+      },
+      {
+        "name": "death",
+        "channels": 63,
+        "duration": 1.3333333333333333
+      }
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Material_25",
+        "normalTexture": {
+          "index": 0
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Material_28",
+        "normalTexture": {
+          "index": 3
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      }
+    ],
+    "images": [
+      {
+        "mimeType": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 196503
+      },
+      {
+        "mimeType": "image/jpeg",
+        "width": 512,
+        "height": 512,
+        "bytes": 48576
+      },
+      {
+        "mimeType": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 72121
+      },
+      {
+        "mimeType": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 209603
+      },
+      {
+        "mimeType": "image/jpeg",
+        "width": 512,
+        "height": 512,
+        "bytes": 39861
+      },
+      {
+        "mimeType": "image/png",
+        "width": 512,
+        "height": 512,
+        "bytes": 95575
+      }
+    ],
+    "meshes": [
+      {
+        "name": "lisaex_Material #25_0.004",
+        "primitives": [
+          {
+            "vertices": 3723,
+            "triangles": 4276,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 0
+          }
+        ]
+      },
+      {
+        "name": "lisaex_Material #25_0.005",
+        "primitives": [
+          {
+            "vertices": 3083,
+            "triangles": 2361,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 0
+          }
+        ]
+      },
+      {
+        "name": "lisaex_Material #28_0.004",
+        "primitives": [
+          {
+            "vertices": 3499,
+            "triangles": 4347,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 1
+          }
+        ]
+      },
+      {
+        "name": "lisaex_Material #28_0.005",
+        "primitives": [
+          {
+            "vertices": 2165,
+            "triangles": 1455,
+            "attributes": [
+              "POSITION",
+              "NORMAL",
+              "TEXCOORD_0",
+              "JOINTS_0",
+              "WEIGHTS_0"
+            ],
+            "material": 1
+          }
+        ]
+      }
+    ],
+    "triangles": 12439
+  }
+]

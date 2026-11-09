@@ -1,0 +1,71 @@
+# S06 actors — integration contract
+
+Corrected code/assets SHA `e425da30b348f55f18a0491a8b3ab0fa314d6097`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+
+## Frozen entry points
+
+`src/miquang/actors/index.js` exports `loadMiquangCharacterAssets({onProgress,baseUrl?})` and `createMiquangActor({kind,id,appearance?,assets,quality?})`. Extra optional exports `ACTOR_KINDS`, `ACTOR_BUDGETS`. No changes to shared contract, Game or old character classes.
+
+```js
+import { loadMiquangCharacterAssets, createMiquangActor } from './miquang/actors/index.js';
+const actorAssets = await loadMiquangCharacterAssets({ onProgress: ratio => {} });
+const pursuer = createMiquangActor({kind:'pursuer', id:'main-ghost', assets:actorAssets, quality:'high'});
+scene.add(pursuer.root);
+pursuer.update({x:ghost.x, y:heightAt(ghost.x,ghost.z), z:ghost.z,
+  yaw:ghost.yaw, state:'chasing', speed:5, cameraDistance:12}, dt);
+```
+
+Kinds: `player`, `pursuer`, `tourist`, `vendor_rider`, `rowdy_rider`. Vehicle kinds include their rider and complete vehicle; do not add a separate standing person. Vehicle geometry is original stylized authored art and still needs art review. Optional player `appearance.color` tints a per-instance clothing material without modifying shared materials/textures. Player/tourist use the **existing development MPFB fallback**, not a new selected player. Read `actor.assetStatus` and `actorAssets.status`; do not claim selected-player replacement completed.
+
+`update(pose,dt)` accepts world-metre `{x,y,z,yaw,pitch,speed,state,animation,cameraDistance,visible,firstPerson,on,torchOn,headlights,steer}`; y is ground/road height, yaw 0 faces +Z, positive pitch points upward. `animation` accepts idle/walk/run/turn/chase/capture/death; recognized simulation states map capturing/attack→capture, chasing→chase, dead→death, turning→turn. Unknown simulation states fall back to a known animation or speed. No network or authoritative state is mutated. Time steps are clamped to 0.1s for view-only motion.
+
+## S05 call site
+
+S05 may inject the frozen factory directly, or provide assets.createActor. Keep its view-facing wrapper separate from the shared bundle:
+
+```js
+const streetAssets = {
+  ...actorAssets, heightAt,
+  createActor: opts => createMiquangActor({...opts, assets:actorAssets})
+};
+const view = createStreetView({scene, assets:streetAssets, audio, quality:'low'});
+// alternatively createStreetView({scene, assets:actorAssets, createActor:createMiquangActor, heightAt, audio})
+```
+
+S05's x/y/z/yaw/speed/state/animation/headlights pose works. Vendor has recognisable two-tier stainless steamer, rack, cargo, horn and rear Vietnamese sign. Convoy has attached fictional carriage prop and helmeted rider. S05 retains routes/interception/collision/audio; this module provides no call audio and no engine simulation. No imported Claude props are required or copied. Tourist uses fallback MPFB, with no final tourist art claim.
+
+## S04 lights and camera
+
+After every update actor exposes stable world-space `lightOrigin` and normalized `lightDir` Vector3, boolean getter `on`, stable `id`. Pass to S04 pooled lights; vehicles expose headlight position by the same fields. All materials are ordinary MeshStandardMaterial with no custom shader hook or opaque volumetric cone. No actual light is allocated by this adapter.
+
+`firstPerson:true` hides the entire self model while preserving light data, so local camera cannot see inside the face. `revealAnchor` is a world-space target (head region), and `cameraClearance=0.55` metres is a requested camera stand-off. S02 must place/clamp the camera outside that radius and walls; this adapter does not own camera movement/collision. Passing firstPerson only on the local player is required.
+
+Pursuer LOD changes at 24m, low quality always uses low LOD. Visible cast shadows stop at 32m, actor visuals cull at 125m. These affect visuals only; S02/S05 must continue simulation while hidden. Call update with cameraDistance for the main ghost/remote players. S05 already applies its own distance culling.
+
+## Lifetime, progress and errors
+
+One bundle spans rounds. Actor dispose is idempotent, releases its skeletal clone/mixer or generated vehicle, and never disposes shared mesh/material/texture resources. Dispose all actors/views at round exit. `actorAssets.dispose()` prevents new actors and defers shared destruction until its last live actor releases; bundle disposal is also idempotent. A failed selected ghost load rejects (no silent old-ghost fallback). `onProgress` receives 0–1 for three files; callback exceptions do not strand model resources.
+
+## Credits and outstanding hooks
+
+S02 must expose **Ghost (3d-inktober2019), rocco_caprio, CC BY 4.0**, source and derivative-change disclosure from `public/assets/miquang/actors/LICENCE.md` in player-accessible credits. Metadata/sidecar alone is not the UI credit. Runtime hashes and budgets: `public/assets/miquang/actors/manifest.json`.
+
+No newly selected player file was found in the supplied SSD folder. `docs/CHARACTER_MODELS.md` contains old proposals awaiting approval, not a user selection. The current source contains this ghost and an unrelated withdrawn N1 folder. This blocks claiming full selected-player acceptance; it does not block integration of the ghost/vehicle pipeline.
+
+CPU verification, build, HTTP-delivered GLB hashes and actual S05-view/snapshot CPU-boundary fixture passed. S05 test source file hashes are recorded in `s06-evidence/street-cpu-integration.json`; roads/collision were synthetic. GPU preview slot requested via status; isolated studio capture harness is prepared but must run only after S04 releases its slot (S01 has released; S04 now owns GPU). Combined game integration, first-person capture collision in actual gameplay, network/phone/frame-time validation and final art/gait approval remain coordinator-owned acceptance gates. No merge or production deployment.
+
+
+## Portable CI follow-up
+
+Default `node tools/miquang-actors/verify.mjs` uses committed runtime files only. It does not probe ignored raw/SSD staging and explicitly reports `originalSourceVerified:false`, historical `recordedSourceHash`, `actualSourceHash:null`, `sourceAuditMode:"not-requested"`. Add `node --test tools/miquang-actors/source-audit.test.mjs` for strict-audit failure cases. Both passed in a fresh fixture with no raw source. No workflow/package files outside S06 ownership were changed.
+
+Optional strict audit: `node tools/miquang-actors/verify.mjs --source '/path/to/original.glb' --report /tmp/s06-runtime-with-source.json`. Source-only: `node tools/miquang-actors/source-audit.mjs --source '/path/to/original.glb'`. Both CLIs also accept `S06_ACTOR_SOURCE`. Missing source or a mismatched hash fails nonzero; supplied source is never silently skipped. Success explicitly reports true/actual SHA/bytes. Default `--report` path is the committed CPU evidence location; CI may pass an output path whose parent exists. Original 56MB stays off Git; `source-sha-audit.json` preserves the actual local strict audit as historical evidence. Complete commands in tools README.
+
+
+## Actor skin blocker and corrected CPU gate
+
+Initial permitted studio capture found sleeve/body fans in the first asset revision. Keep `before-capture-skin-defect.png` as before evidence; do not ship the old `f7fd145` GLBs as accepted animation. The derivative was reweighted with surface-separated sleeve/body regions, bone-chain constraints and inverse-short-edge harmonic smoothing separately for High and Low. `verify.mjs` now measures every triangle edge≥2mm at five capture times and requires max≤4x/p99≤2x. Corrected High is3.8577/1.3137; Low2.0748/1.2741; actual-before fixture554.03/43.13 is rejected. Budget changed only Low:1,486,700bytes/12,439triangles. No source model change and no capture-angle/reach reduction.
+
+Visual recapture is still required; S06 released GPU to root/S02 during CPU authoring. Capture script checks the S06 release marker and requires **new explicit root grant** via `S06_GPU_GRANTED=1` before reopening a browser. S06-GPU-DONE records `appearanceAcceptancePassed:false` until that review. Do not infer final art acceptance from the CPU fix.
+
+S04 final hook received at436efd0: after final actor/LOD/material attachment call `torchPool.prepare(actor.root)` once. Standard material cloning does not retain shader callbacks; prepare final clones, and let S04 restore leases when its pool is disposed. This actor adapter does not install a second shader patch. Optional player tint materials are already attached before the factory returns.
