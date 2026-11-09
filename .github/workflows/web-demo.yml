@@ -45,3 +45,12 @@ jobs:
           node src/web-demo/vietnam/S05-i18n.mjs
           node src/web-demo/vietnam/S05-runtime.mjs
           node src/web-demo/vietnam/S05-verify-map.mjs
+      - name: Validate Mi Quang atomic economy and parallel kitchen altar
+        run: |
+          node tools/miquang-economy-test.mjs
+          node --test tools/miquang-ritual-logic.test.mjs tools/miquang-ritual-view.test.mjs
+          node tools/miquang-ritual-s07-smoke.mjs "$GITHUB_WORKSPACE/src/miquang/economy/index.js"
+      - name: Validate analog clock torch ownership and injected catalog without GPU
+        run: |
+          node --test tools/s04-render/miquang-analog.test.mjs tools/s04-render/miquang-render.test.mjs
+          node --test src/miquang/claude/catalog/catalog.test.mjs
