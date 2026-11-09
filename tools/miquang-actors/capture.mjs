@@ -60,7 +60,7 @@ const fullShots=[
  ['fallback-player',{kind:'player'}],
 ];
 if(motion){await fs.mkdir(dir,{recursive:true});await fs.writeFile(`${dir}/ATTEMPT-STARTED`,'Single root-granted synthetic asset attempt; preserve partial frames.\n',{flag:'wx'});}
-const started=Date.now(),errors=[],shots=[],responseJobs=[],assetHashes={};let nativeRenderer=null,failure=null,browser;
+const started=Date.now(),errors=[],shots=[],responseJobs=[],assetHashes={},servedModuleHashes={},servedRuntimeRawHashes={};let nativeRenderer=null,failure=null,browser;
 const expectedAssets=['/assets/miquang/actors/pursuer-high.glb','/assets/miquang/actors/pursuer-low.glb','/assets/models/realism/player.glb'];
 try{
 browser=await chromium.launch({headless:true,...(motion?{args:['--enable-gpu','--ignore-gpu-blocklist','--use-angle=metal']}:{})});
@@ -69,8 +69,9 @@ page.on('pageerror',error=>errors.push(error.message));
 page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
 page.on('requestfailed',request=>errors.push(`Failed asset request ${request.url()}: ${request.failure()?.errorText}`));
 page.on('response',response=>{
- const path=new URL(response.url()).pathname;
+ const u=new URL(response.url()),path=u.pathname;
  if(expectedAssets.includes(path))responseJobs.push(response.body().then(bytes=>{assetHashes[path]=createHash('sha256').update(bytes).digest('hex');}));
+ if(motion&&path.startsWith('/src/miquang/actors/')&&path.endsWith('.js'))responseJobs.push(response.body().then(bytes=>{servedModuleHashes[path+u.search]=hash(bytes);}));
 });
  await page.goto(url.href);
  await page.waitForFunction(()=>window.s06Ready,undefined,{timeout:90000});
@@ -82,6 +83,14 @@ page.on('response',response=>{
   if(assetHashes[path]!==actual)throw Error(`Browser loaded stale/wrong asset ${path}`);
  }
  if(motion){
+  // GLBs alone cannot detect accidentally serving the other runtime: both
+  // sources share identical skin bytes. Verify source text from this origin,
+  // and retain hashes of the executed Vite-transformed actor modules too.
+  for(const path of ['src/miquang/actors/index.js','src/miquang/actors/pursuer-motion.js','src/miquang/actors/vehicle.js','tools/miquang-actors/studio.js']){
+   const source=await page.evaluate(async p=>(await import('/'+p+'?raw')).default,path);
+   servedRuntimeRawHashes[path]=hash(source);if(servedRuntimeRawHashes[path]!==({...motion.runtimeHashes,...motion.toolHashes})[path])throw Error(`Wrong served runtime/tool origin: ${path}`);
+  }
+  await Promise.all(responseJobs);
   nativeRenderer=await page.evaluate(()=>{const gl=window.s06.renderer.getContext(),d=gl.getExtension('WEBGL_debug_renderer_info');return gl.getParameter(d?d.UNMASKED_RENDERER_WEBGL:gl.RENDERER);});
   if(!/Metal/.test(nativeRenderer)||/SwiftShader|software/i.test(nativeRenderer))throw Error('Native Metal required for matched asset review');
   for(const cameraMetres of [6,3])for(const [i,travelFrame]of motion.poses.frames.entries()){
@@ -110,5 +119,5 @@ page.on('response',response=>{
  await fs.writeFile(`${dir}/${reportName}`,JSON.stringify({profile,scope:'Isolated local Chromium WebGL art review only; no gameplay, FPS benchmark or physical device verification',errors,assetHashes,manifestHashesMatched:true,shots,firstPersonSelfHidden},null,2)+'\n');
  if(errors.length)throw Error(errors.join('\n'));
 }catch(error){failure=String(error.message);throw error;}
-finally{let browserClosed=false;try{await browser?.close();browserClosed=true;}finally{if(motion){let sourceStillMatched=true;for(const [path,expected]of Object.entries({...motion.runtimeHashes,...motion.toolHashes}))if(hash(await fs.readFile(path))!==expected)sourceStillMatched=false;if(!sourceStillMatched){failure??='Runtime/tool changed during review';process.exitCode=1;}await fs.writeFile(`${dir}/${reportName}`,JSON.stringify({profile,scope:'SYNTHETIC asset visual only; explicit fixed24fps stepping and tool-follow camera, not Game/AI/lives/round/FPS evidence',motion,nativeRenderer,errors,failure,assetHashes,shots,wallMs:Date.now()-started,sourceStillMatched,visualAccepted:false,browserClosed},null,2)+'\n');await fs.writeFile(`${dir}/GPU-DONE.json`,JSON.stringify({sourceRef:motion.sourceRef,status:browserClosed?'released':'cleanup-required',browserClosed,failure,visualAccepted:false},null,2)+'\n');}}}
+finally{let browserClosed=false;try{await browser?.close();browserClosed=true;}finally{if(motion){let sourceStillMatched=true;for(const [path,expected]of Object.entries({...motion.runtimeHashes,...motion.toolHashes}))if(hash(await fs.readFile(path))!==expected)sourceStillMatched=false;if(!sourceStillMatched){failure??='Runtime/tool changed during review';process.exitCode=1;}await fs.writeFile(`${dir}/${reportName}`,JSON.stringify({profile,scope:'SYNTHETIC asset visual only; explicit fixed24fps stepping and tool-follow camera, not Game/AI/lives/round/FPS evidence',motion,nativeRenderer,errors,failure,assetHashes,servedModuleHashes,servedRuntimeRawHashes,shots,wallMs:Date.now()-started,sourceStillMatched,visualAccepted:false,browserClosed},null,2)+'\n');await fs.writeFile(`${dir}/GPU-DONE.json`,JSON.stringify({sourceRef:motion.sourceRef,status:browserClosed?'released':'cleanup-required',browserClosed,failure,visualAccepted:false},null,2)+'\n');}}}
 console.log(`S06 ${profile} capture completed: ${shots.length} screenshots; ${reportName}`);
