@@ -47,7 +47,7 @@ Only host `life_loss_requested` calls central `loseTeamLife(eventId,...)`, reaso
 
 ```js
 const view=createStreetView({scene,assets:actorAssets,
-  createActor:createMiquangActor,heightAt,
+  createActor:createMiquangActor,heightAt:(x,z)=>level.heightAt(x,z),
   audio:atmosphere,quality:'low',localActorId:()=>localPeerId,
   language:getLang,onCaption:caption=>setStreetCaption(caption),
   isSuppressed:()=>document.hidden||!roundActive});
@@ -103,3 +103,8 @@ node node_modules/vite/bin/vite.js build --configLoader native --config src/miqu
 ```
 
 Committed MP3 auditions: `src/miquang/audio/audition/before-legacy.mp3` and `after-candidate.mp3`. Local WAVs: `/private/tmp/chillnight-miquang-v2-20261109/s05-evidence/audio/S05-before-legacy.wav` and `S05-audition-candidate.wav`. Timeline after: calm0–8s, candidate vendor8–15s, voice duck9s, kitchen/interactions12–24s, convoy18s, sparse pursuit24–28s, stop32s, silent33–36s. Before16s is old ambience/motorbike/tension/heartbeat; illustrative, not a loudness-matched blind A/B. **Human listening/intelligibility approval pending.** No WebGL/GPU run, physical phone, real co-op economy/voice or integrated final-art acceptance is claimed.
+
+
+### Compact bridge test follow-up
+
+S01 PR44 source4a9aae8 changes the selected vendor route to21 points/790.156m across both banks. Supply `heightAt:(x,z)=>level.heightAt(x,z)` for elevated bridge placement as shown above; integration Game already supplies this callback. The CPU city test derives a duration budget from2.1 route lengths at slow-window speed plus turn headroom, capped600s. It requires both real endpoint visits/braking and preserves/adds per-step swept collision checks. Its fake actor also verifies every view y equals actual level.heightAt, including ground and elevated bridge samples. Latest evidence is `S05-evidence/compact-bridge-cpu.json`; the original352m evidence remains labelled historical in S05-REPORT. Runtime APIs are unchanged.

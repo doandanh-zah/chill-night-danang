@@ -1,6 +1,6 @@
 # S05 delivery report
 
-Code source commit **91a77ca26708154ff46f0b817c31bdabf93ecc0a**, branch `codex/miquang-v2-s05`, draft [PR43](https://github.com/doandanh-zah/chill-night-danang/pull/43), base main. Documentation/evidence follow-up commits do not change that implementation tree. Coordination base e153ad058f0a7024e8dfb075e19fff33a0e41e71. Original shared checkout/WIP was not edited, reset, stashed or cleaned. Owned changes: src/miquang/street/**, src/miquang/audio/**, src/audio.js, src/i18n.js and S05 reports. The PR's inherited coordinator checkpoint files relative to main are not claimed as S05 ownership. No merge/production/provider mutation.
+Runtime source commit **91a77ca26708154ff46f0b817c31bdabf93ecc0a**, branch `codex/miquang-v2-s05`, draft [PR43](https://github.com/doandanh-zah/chill-night-danang/pull/43), base main. Documentation/evidence/test-only follow-up commits preserve that runtime behavior. Coordination base e153ad058f0a7024e8dfb075e19fff33a0e41e71. Original shared checkout/WIP was not edited, reset, stashed or cleaned. Owned changes: src/miquang/street/**, src/miquang/audio/**, src/audio.js, src/i18n.js and S05 reports. The PR's inherited coordinator checkpoint files relative to main are not claimed as S05 ownership. No merge/production/provider mutation.
 
 ## Delivered
 
@@ -46,3 +46,14 @@ Generated WAVs currently available at `/private/tmp/chillnight-miquang-v2-202611
 S02/S03 must wire the exact S05 API/snapshot and authenticated actions, seconds↔milliseconds conversion, shared central life dedupe, S07 atomic vendor transaction, current tourist proximity/results, S06 asset factory, S04 light pool, i18n bootstrap and audio prepare/start/stop/dispose. Full signatures/example calls and event schema are in S05-INTEGRATION.md. Read-only speaking levels must drive ambience duck without altering existing mic lifecycle.
 
 Pending: actual combined-game solo/two-context co-op shop→trade→ingredients→cook→altar loop; eight-player packet/voice clarity; relay/mic/mute/deafen/background/autoplay/device regression; real phone and representative final-art playtest; final speech/human mix approval. No claim of those checks or final public deployment. Draft PR is intentionally available now for code integration while these named product acceptance gaps remain.
+
+
+## Compact bridge route follow-up — PR44
+
+S01 committed source `4a9aae86186d3071c0d60bbb8ac27f2c668ef3a7` selects a21-point790.156m two-bank bridge route. The earlier352m/125s evidence above is historical; a fixed125s test is insufficient for the new round trip. Only the owned CPU test and handoff/evidence are changed in this follow-up; street/audio runtime stays unchanged.
+
+`S05-city-test.mjs` now runs until at least2.1 route lengths AND proven visits to both endpoints, with a route-derived budget capped at600s. Each step still checks centre clearance and now independently checks the full movement segment through actual world.canMove. Every direction reversal must occur within0.01m of its real endpoint at speed0. There is no skipped collision or relaxed escape requirement.
+
+Actual run: speed12m/s,1659.846m in173.9s (target1659.327m; budget556.540s). Far endpoint79.5s, return endpoint159.0s. The real level.heightAt callback was injected through createStreetView with a fake actor;3478 vendor placements exactly matched source heights, ranging0–10.818m across ground/bridge, and all created actors were released. This matches the level.heightAt injection currently present in integration Game; no model/camera/GPU height acceptance is claimed. Convoy retained1 early warning,1 near warning,0 cancellations and1 centralized life request using S01's actual verified escape.
+
+Evidence: `S05-evidence/compact-bridge-cpu.json` includes committed S01 head, empty tracked-change status, callback hash and exact test-file SHA256. Command: `node src/miquang/street/S05-city-test.mjs /absolute/S01-source /tmp/compact-bridge.json`. CPU only; no audio, GPU or unrelated physics rerun.
