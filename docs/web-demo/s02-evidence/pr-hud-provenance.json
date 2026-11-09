@@ -1,0 +1,11 @@
+{
+  "baseHead": "e6a6de2da2e3330bbcf92cd9a69346f36d7b30b4",
+  "preview": "/private/tmp/chillnight-pr-20261109-162955/s02-hud-qa",
+  "previewDeltasFromBase": [
+    "src/style.css"
+  ],
+  "originalQASourceDeltas": [],
+  "cssSha256": "da02cdb061e814e51d09e890e366d3e2e5f59b30825e52af86417fb7eee09541",
+  "foreignTrackedWipUnchanged": 17,
+  "gameplayRuntimeChanged": false
+}

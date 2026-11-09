@@ -14,6 +14,15 @@ docs/web-demo/s02-evidence/party.json
 docs/web-demo/s02-evidence/pr-build.txt
 docs/web-demo/s02-evidence/pr-commit-only.txt
 docs/web-demo/s02-evidence/pr-game-regressions.json
+docs/web-demo/s02-evidence/pr-hud-after-960.png
+docs/web-demo/s02-evidence/pr-hud-before-960.png
+docs/web-demo/s02-evidence/pr-hud-before.json
+docs/web-demo/s02-evidence/pr-hud-build.txt
+docs/web-demo/s02-evidence/pr-hud-landscape.png
+docs/web-demo/s02-evidence/pr-hud-layout.json
+docs/web-demo/s02-evidence/pr-hud-portrait-guard.png
+docs/web-demo/s02-evidence/pr-hud-portrait-underlay.png
+docs/web-demo/s02-evidence/pr-hud-provenance.json
 docs/web-demo/s02-evidence/pr-logic.json
 docs/web-demo/s02-evidence/pr-main-lifecycle.json
 docs/web-demo/s02-evidence/source-manifest-authority.json
@@ -38,6 +47,7 @@ tools/s02-camera-sweep.mjs
 tools/s02-coop.mjs
 tools/s02-driver.js
 tools/s02-game-regressions.mjs
+tools/s02-hud-layout.mjs
 tools/s02-interactions.mjs
 tools/s02-main-lifecycle.mjs
 tools/s02-owned-paths.txt
