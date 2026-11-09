@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { createVendorVehicle } from './vehicle.js';
+import { createPursuerAnimation, createPursuerPresentation, createPursuerArticulation } from './pursuer-motion.js';
 
 export const ACTOR_KINDS = Object.freeze(['player','pursuer','tourist','vendor_rider','rowdy_rider']);
 export const ACTOR_BUDGETS = Object.freeze({pursuerHighTriangles:52000,pursuerLowTriangles:14000,vehicleHighTriangles:18000,vehicleLowTriangles:11000,lodDistance:24,shadowDistance:32,cullDistance:125});
@@ -34,13 +35,22 @@ export async function loadMiquangCharacterAssets({onProgress,baseUrl='',loader=n
   dispose(){closing=true;maybeDestroy();},get activeActors(){return refs;},get disposed(){return destroyed;}
  };
 }
-function animatedClone(t,height){
+function animatedClone(t,height,pursuer=false){
  const model=cloneSkeleton(t.root),scale=height/t.height;
  const holder=new THREE.Group();holder.add(model);model.scale.multiplyScalar(scale);model.position.x-=t.centerX*scale;model.position.y-=t.floor*scale;model.position.z-=t.centerZ*scale;
  const mixer=new THREE.AnimationMixer(model),actions={};for(const [name,c] of Object.entries(t.clips))actions[name]=mixer.clipAction(c);
  for(const name of ['death','capture','attack'])if(actions[name]){actions[name].setLoop(THREE.LoopOnce,1);actions[name].clampWhenFinished=true;}
+ const animation=pursuer?createPursuerAnimation(mixer,actions):null,articulate=pursuer?createPursuerArticulation(model):null;
  let current;
- return {holder,model,mixer,actions,play(name){const a=actions[name]||actions[name==='chase'?'run':name==='capture'?'attack':'idle']||actions.idle;if(!a||a===current)return;a.reset().fadeIn(.18).play();current?.fadeOut(.18);current=a;},dispose(){mixer.stopAllAction();mixer.uncacheRoot(model);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();});}};
+ return {holder,model,mixer,actions,articulate,
+  play(name){
+   if(animation){animation.play(name);return;}
+   const a=actions[name]||actions[name==='chase'?'run':name==='capture'?'attack':'idle']||actions.idle;
+   if(!a||a===current)return;a.reset().fadeIn(.18).play();current?.fadeOut(.18);current=a;
+  },
+  advance(dt,speed){articulate?.restore();if(animation)animation.update(dt,speed);else mixer.update(dt);},
+  dispose(){mixer.stopAllAction();mixer.uncacheRoot(model);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();});}
+ };
 }
 /** Data-in/view-out. Pose positions are world metres on road/ground: {x,y,z,yaw,pitch,speed,state,on,cameraDistance,firstPerson}. */
 export function createMiquangActor({kind,id,appearance={},assets,quality='high'}={}){
@@ -50,9 +60,10 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
  const release=assets?.acquire?.()||(()=>{}),root=new THREE.Group();root.name=`miquang:${kind}:${id??''}`;root.userData.actorId=id;root.userData.kind=kind;
  const lightOrigin=new THREE.Vector3(),lightDir=new THREE.Vector3(0,0,1),revealAnchor=new THREE.Vector3();let on=false,disposed=false,active;
  const variants=[],ownMaterials=new Set();let vehicle;
+ const presentation=kind==='pursuer'?createPursuerPresentation():null;
  if(vehicleKind){vehicle=createVendorVehicle({cargo:kind==='vendor_rider',quality,color:appearance.color});root.add(vehicle.root);}
  else if(kind==='pursuer'){
-  for(const key of ['high','low']){const v=animatedClone(assets.templates[key],1.85);variants.push(v);root.add(v.holder);}active=variants[0];
+  for(const key of ['high','low']){const v=animatedClone(assets.templates[key],1.85,true);variants.push(v);root.add(v.holder);}active=variants[0];
  }else{active=animatedClone(assets.templates.player,kind==='tourist'?1.7:1.75);variants.push(active);root.add(active.holder);}
  const tinted=new Map();
  for(const v of variants)v.model.traverse(o=>{if(o.isMesh){o.castShadow=quality!=='low';o.receiveShadow=true;o.frustumCulled=false;
@@ -67,6 +78,7 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
   get on(){return on;},
   update(pose={},dt=0){
    if(disposed)return;dt=Math.min(.1,Math.max(0,finite(dt)));
+   const jumped=Math.hypot(finite(pose.x,root.position.x)-root.position.x,finite(pose.z,root.position.z)-root.position.z)>3;
    root.position.set(finite(pose.x,root.position.x),finite(pose.y,root.position.y),finite(pose.z,root.position.z));root.rotation.y=finite(pose.yaw,root.rotation.y);
    const distance=Math.max(0,finite(pose.cameraDistance));root.visible=pose.visible!==false&&!pose.firstPerson&&distance<ACTOR_BUDGETS.cullDistance;
    on=pose.on===true||pose.torchOn===true;
@@ -76,7 +88,8 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
     const state=({capturing:'capture',attack:'capture',chasing:'chase',dead:'death',turning:'turn'})[pose.state]||pose.state;const speed=Math.abs(finite(pose.speed));
     const known=['idle','walk','run','turn','chase','capture','death'];
     const motion=known.includes(pose.animation)?pose.animation:known.includes(state)?state:(speed>3?'run':speed>.12?'walk':'idle');
-    for(const v of variants){v.holder.visible=v===active;v.play(motion);v.mixer.update(dt);v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
+    const viewMotion=presentation?.update(root.rotation.y,motion,speed,dt,jumped||!root.visible);
+    for(const v of variants){v.holder.visible=v===active;v.play(motion);v.advance(dt,speed);if(viewMotion){v.holder.rotation.y=viewMotion.yawOffset;v.articulate.apply(viewMotion);}v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
     localLight.set(.19,1.24,.18);
    }
    root.updateMatrixWorld(true);lightOrigin.copy(localLight);root.localToWorld(lightOrigin);
