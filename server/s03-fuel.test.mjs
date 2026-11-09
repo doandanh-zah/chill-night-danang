@@ -29,7 +29,7 @@ function projection(){
   wallets:{p0:0},inventories:{p0:{}},shops:{shop:{id:'shop',kind:'drinks',nextRestockAt:0,stock:{bottled_water:20},capacity:{bottled_water:20}}},cashSites,
   drops:{drop:drop()},fuelSites,tourists:{tourist:{id:'tourist',window:0,availableAt:0,offer:null}},receipts:[],
   items:Object.fromEntries(ITEM_IDS.map(id=>[id,{label:'Fixture '+id,price:id==='mi_quang'?null:1,shopKind:id==='mi_quang'?null:'drinks',stock:id==='mi_quang'?0:20}])),limits:{stack:20,price:1_000_000,riskyAbove:60_000}};
- return{t:'mq_snapshot',version:MIQUANG_VERSION,roundId:'opaque-fuel-round',revision:1,phase:'explore',teamLives:3,players,economy,ritual:{},street:{}};
+ return{t:'mq_snapshot',version:MIQUANG_VERSION,roundId:'opaque-fuel-round',revision:1,phase:'explore',teamLives:3,elapsed:0,lifeEvents:[],players,economy,ritual:{},street:{}};
 }
 test('complete snapshot accepts finite fuel and removed disconnected slots; active/ghost/mismatched slots reject',()=>{
  const validators={...createSectionValidators(),ritual:()=>true,street:()=>true};
