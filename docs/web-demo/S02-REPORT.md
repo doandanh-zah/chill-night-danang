@@ -4,7 +4,7 @@
 
 ## Free-host warmup UI and main-branch lifecycle preservation
 
-New S03 readiness contract is read from committed `e3ad6000e8e84deb0f4a2b0c9cefa7efb711fcd2`. S02 renders warming-service in VI/EN with elapsed/budget, service-ready and connecting-signaling, startup-timeout retry/Solo guidance and concrete relay/closed errors. Cancel/Escape close the current attempt; Solo, Howto and Settings cancel before switching, and existing generation/session guards discard stale callbacks. Language changes refresh the active warmup/cancel copy. Long title content scrolls on short viewports; initial warmup scrolls its status into view once, without dragging the view again on every elapsed update.
+Warmup/input/foreground implementation commit: `174dd81f43b8b6852295ff3f954f8fc57994584a`. New S03 readiness contract is read from committed `e3ad6000e8e84deb0f4a2b0c9cefa7efb711fcd2`. S02 renders warming-service in VI/EN with elapsed/budget, service-ready and connecting-signaling, startup-timeout retry/Solo guidance and concrete relay/closed errors. Cancel/Escape close the current attempt; Solo, Howto and Settings cancel before switching, and existing generation/session guards discard stale callbacks. Language changes refresh the active warmup/cancel copy. Long title content scrolls on short viewports; initial warmup scrolls its status into view once, without dragging the view again on every elapsed update.
 
 **Integration requirement:** carry the new `#btn-network-cancel` node from `index.html` alongside main/style/input. When preserving origin/main branding/APK metadata, retain this small title-control addition and status aria attributes; taking main without that node will fail. No i18n.js edit or dependency-owned file was committed.
 
