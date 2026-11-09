@@ -34,4 +34,5 @@ Rendered through the real adapter in headless Chromium with three.js, on a neutr
 | `contact-streetlight-high.jpg`, `contact-streetlight-low.jpg` | warm, dim streetlight, high and low quality |
 | `contact-flashlight-high.jpg`, `contact-flashlight-low.jpg` | cool flashlight cone from the camera, high and low quality |
 | `contact-hero-closeups.jpg` | closer view of the main food and kitchen items |
+| `focus-*.jpg` | `bottled_water`, `stove_frame` and `rice_noodles` in each light at high and low quality, plus a back view |
 | `assembly-altar-stove-*.jpg` | altar and stove assembled at the offsets used by S08's ritual view |

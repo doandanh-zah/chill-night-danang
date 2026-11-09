@@ -1,6 +1,6 @@
 # C2 report: finished item props
 
-Source checkpoint: `a1a45c2bd471c2d0f8e0efa67c32e5afdfcd73f1`. Art head: `53f9409e1c6b32b1d690fe0ca2ddf3616267556b`. PR: https://github.com/doandanh-zah/chill-night-danang/pull/42
+Source checkpoint: `a1a45c2bd471c2d0f8e0efa67c32e5afdfcd73f1`. Art head: `439cb984a88815e5cb4ce602cf579779a339ae34` (includes the C3 fixes below). PR: https://github.com/doandanh-zah/chill-night-danang/pull/42
 
 This stream delivers item art and its adapter. It does not touch `Game`, `main`, world code or any Codex-owned file. Nothing here means the full game is integrated.
 
@@ -51,12 +51,24 @@ Headless Chromium with three.js 0.186, assets loaded through the adapter. `tools
 
 | Measure | Result |
 |---|---|
-| Total GLB bytes | 3,417,896 (target ≤ 12 MB) |
+| Total GLB bytes | 3,492,796 (target ≤ 12 MB) |
 | Highest lod0 | 5,960 triangles (`mi_quang`) |
 | Highest lod1 | 2,202 triangles |
 | Draw calls per item | 1 or 2 |
 | Atlases | street 1024, food 1536, kitchen 1536, altar 1792 px colour, normal and metal-roughness at half size |
-| Geometry total | 57,710 triangles if one of every item is drawn at lod0 |
+| Geometry total | 58,312 triangles if one of every item is drawn at lod0 |
+
+## C3 review
+
+C3 reviewed head `6c1f002` and found no high or medium issues and three low ones. All three are fixed in `439cb98`, which was rebuilt and passed the verifier. The placement checks read grate 0.290 m and pot rest 0.430 m.
+
+| Finding | Fix | Checked on the sheets |
+|---|---|---|
+| L1, `bottled_water` label: "500 ml" overlapped "UỐNG", side text cut at the seam | Three front lines fit a wider white band, and the side text moved clear of the seam. `text_cov` now fails the build if a line is clipped or touches another. | Fixed. No overlap from the front, and no text at the seam from the back. |
+| L2, `stove_frame` read as a wooden tub | Rebuilt as a fired-clay brazier: bellied body, rolled lip, arched firebox mouth, dark interior, inward pot rests. No iron hoops or vertical streaks. Terracotta with soot painted near the rim and the mouth. | Fixed at high and low quality. |
+| L3, `rice_noodles` lod1 showed the leaf through gaps | lod1 has a noodle bed under the skein, 11 wider ribbons instead of 7. 1,794 triangles, 0.34 of lod0. | Fixed. No leaf visible through the skein at low quality. |
+
+The new text check also caught the same crowding on the fish sauce label, so that label's lines were respaced. `focus-*.jpg` in `docs/miquang-v2/claude-art/` show these three items in neutral, streetlight and flashlight at high and low quality, plus a back view.
 
 ## Provenance
 
@@ -69,4 +81,5 @@ Original work, no third-party models or images. Label text is rasterised from In
 - No collider data. `interaction` is a prompt and radius hint only.
 - The candle flame and incense embers are static meshes. Smoke and flicker belong to the render side.
 - The door of the stove is a true opening with a static interior. Fire and embers while cooking are not modelled.
+- Vertex colours never reach the shipped GLBs. All four packs have no `COLOR_0`, so every `shade=` value in the build script has no effect at runtime, and any darkening in the sheets comes from painted tiles. The stove fix uses tiles for this reason. Exporting them would change the look of every item, so it was left for a separate reviewed pass.
 - No contract change was needed. `cash_drop` is a visual key only, so if the coordinator wants it in `ITEM_IDS`, that is a contract decision.
