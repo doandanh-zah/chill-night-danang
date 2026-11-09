@@ -3,9 +3,10 @@ const ACTIONS=new Set(ACTION_KINDS),REASONS=new Set(['ghost_capture','tourist_ov
 const ECONOMY=new Set(['cash_pickup','shop_buy','offer_water','trade_reply','drop_item','take_item','transfer_cash','vendor_buy']);
 export const GAME_LIMITS=Object.freeze({graceSeconds:30,recoverSeconds:2.5,damageGraceSeconds:8,actionCache:16384,eventCache:4096,maxActionId:100,maxPrice:1000000});
 const clone=x=>JSON.parse(JSON.stringify(x));
-const id=x=>typeof x==='string'&&/^[A-Za-z0-9_.:-]{1,96}$/.test(x)&&!['__proto__','prototype','constructor'].includes(x);
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,95}$/.test(x)&&!['__proto__','prototype','constructor'].includes(x);
 const primitive=(v,depth=0)=>depth<6&&(v===null||typeof v==='boolean'||typeof v==='string'&&v.length<=256||typeof v==='number'&&Number.isFinite(v)||Array.isArray(v)&&v.length<=32&&v.every(x=>primitive(x,depth+1))||v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length<=24&&Object.entries(v).every(([k,x])=>!['__proto__','prototype','constructor'].includes(k)&&primitive(x,depth+1)));
 
+const eventIdValid=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,127}$/.test(x)&&!['__proto__','prototype','constructor'].includes(x);
 // The browser Game inherits this authority. This is the sole team-life writer;
 // injected module reducers never receive a writable reference to run.teamLives.
 export class GameAuthority {
@@ -98,7 +99,7 @@ export class GameAuthority {
   this.notifications=this.notifications.slice(-64);
  }
  loseTeamLife({eventId,reason,actorId,at}){
-  if(!id(eventId)||!REASONS.has(reason)||!Number.isFinite(at)||at!==this.now)return this.reject('invalid_penalty');
+  if(!eventIdValid(eventId)||!REASONS.has(reason)||!Number.isFinite(at)||at!==this.now)return this.reject('invalid_penalty');
   if(this.penalties.has(eventId))return this.reject('event_replayed');
   if(this.penalties.size>=GAME_LIMITS.eventCache)return this.reject('event_ledger_full');
   this.penalties.set(eventId,this.reject('event_reserved'));

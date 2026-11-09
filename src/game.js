@@ -27,7 +27,7 @@ export class Game extends GameAuthority{
   super({seed:opts.seed,roundId,playerIds:roster.map(p=>p.id),anchors,modules:net.isHost?modules:{},world});
   Object.assign(this,opts);this.modules=modules;this.anchors=anchors;this.worldAuthority=world;this.isHost=net.isHost;this.fuelSites=fuelSites;
   if(this.isHost&&fuelSites.length){const seeded=modules.worldFuel.seedWorldFuelOnce(this.run.economy,{sites:fuelSites,context:{roundId,now:this.now,approvedFuelSiteIds:fuelSites.map(s=>s.id)},seedWorldFuelDrops:modules.economy.seedWorldFuelDrops});if(!seeded.accepted)throw Error('World fuel setup refused: '+seeded.reason);this.run.economy=seeded.state;if(seeded.seeded)this.run.revision++;}
-  this.started=false;this.finished=false;this.destroyed=false;this.time=0;this.fear=0;this.hit=0;this.deadFx=0;this.netT=0;this.actionSerial=0;this.poseSerial=0;this.motionSeq=-1;this.renderProjection=null;this.preparedProps=new WeakSet();this.displayLives=3;this.lastThreat=false;this.lastRecovery=0;
+  this.started=false;this.finished=false;this.destroyed=false;this.time=0;this.fear=0;this.hit=0;this.deadFx=0;this.netT=0;this.snapshotT=0;this.actionSerial=0;this.poseSerial=0;this.motionSeq=-1;this.motionSerial=0;this.renderProjection=null;this.preparedProps=new WeakSet();this.displayLives=3;this.lastThreat=false;this.lastRecovery=0;
   this.players=new Map();this.world=new World(this.scene,level,this.tex,this.quality);
   this.me=new LocalPlayer(level,this.camera,this.audio,{noise:(x,z,r)=>this.ai?.hear(x,z,r,{now:this.now})});this.me.spawnOffset(roster.findIndex(p=>p.id===this.myId));this.me.applyCamera(0);
   const spawn=level.spawn??{x:level.center(level.spawnCell)[0],z:level.center(level.spawnCell)[1]};
@@ -47,7 +47,7 @@ export class Game extends GameAuthority{
   this.ui=new GameplayUI(this);this.navigation=new NavigationHud(level,anchors);
   const n=modules.network,sectionValidators=createSectionValidators({anchors,playerIds:roster.map(p=>p.id),streetVersion:modules.street.STREET_VERSION,fuelSites,networkValidators:modules.network});this.sectionValidators=sectionValidators;
   const payloadValidators=n.createPayloadValidators();
-  this.hostGate=this.isHost?n.createHostActionGate({roundId,getRun:()=>this.run,actorForPeer:peer=>this.run.players[peer]?.connected&&(peer===net.id||net.admissions?.has(peer))?peer:null,buildContext:actor=>this.context(actor),applyAction:(actor,action)=>this.action(actor,{version:MIQUANG_VERSION,...action}),payloadValidators}):null;
+  this.hostGate=this.isHost?n.createHostActionGate({roundId,getRun:()=>this.run,actorForPeer:peer=>this.run.players[peer]?.connected&&(peer===net.id||net.admissions?.has(peer))?peer:null,buildContext:actor=>this.context(actor),applyAction:(actor,action)=>{const result=this.action(actor,{version:MIQUANG_VERSION,...action});if(result.accepted)this.publish();return result;},payloadValidators}):null;
   this.snapshotReceiver=this.isHost?null:n.createSnapshotReceiver({hostPeerId:net.hostConn?.peer||net.session?.member.hostId,roundId,sectionValidators});
   this.network=n.attachMiquangNetwork(net,{hostGate:this.hostGate,snapshotReceiver:this.snapshotReceiver,payloadValidators,sectionValidators,onSnapshot:s=>this.receiveSnapshot(s),onResult:r=>this.ui.feedback(r),onRejected:r=>{if(import.meta.env.DEV)console.debug('[miquang] network rejection',r.reason);}});
   if(this.isHost)this.tick(0);
@@ -61,7 +61,7 @@ export class Game extends GameAuthority{
   if(!this.started||this.finished)return{accepted:false,reason:'round_finished'};
   const snapshot=this.projection(),envelope={roundId:this.run.roundId,actionId:`a:${++this.actionSerial}`,...action};
   if(ECONOMIC.has(action.kind))envelope.expectedRevision=snapshot.economy.revision;
-  const result=await this.network.sendAction(envelope);if(this.isHost&&result.accepted)this.publish();return result;
+  return this.network.sendAction(envelope);
  }
  receiveSnapshot(s){
   if(this.isHost||this.destroyed||!this.restore(s))return;const hadProjection=!!this.renderProjection;this.renderProjection=s;if(this.ui.needsRefresh&&this.ui.target){this.ui.needsRefresh=false;this.ui.render();}
@@ -69,8 +69,8 @@ export class Game extends GameAuthority{
   const mine=s.players[this.myId];if(mine&&(mine.recoverUntil!==this.lastRecovery||Math.hypot(mine.x-this.me.x,mine.z-this.me.z)>4))this.correctLocal(mine);
   if(hadProjection&&s.teamLives<this.displayLives)this.onLifePresentation(s);this.displayLives=s.teamLives;this.checkEnd();
  }
- correctLocal(p){this.lastRecovery=p.recoverUntil;this.me.x=p.x;this.me.z=p.z;this.me.vx=this.me.vz=0;this.me.settle(0);this.me.applyCamera(this.time);this.cancelHold();}
- publish(peer){if(!this.isHost||this.destroyed)return;this.run.revision++;const result=this.network.publishSnapshot(this.snapshot(),peer);if(!result.accepted&&import.meta.env.DEV)console.warn('[miquang] snapshot refused',result.reason);if(result.accepted&&peer==null&&this.terminal)this.finalSnapshotPublished=true;return result;}
+ correctLocal(p){this.lastRecovery=p.recoverUntil;this.me.x=p.x;this.me.z=p.z;this.me.vx=this.me.vz=0;this.me.settle(0);this.me.applyCamera(this.time);if(this.dialogOpen)this.ui.close();this.cancelHold();}
+ publish(peer){if(!this.isHost||this.destroyed)return;this.run.revision++;const result=this.network.publishSnapshot(this.snapshot(),peer);if(!result.accepted&&import.meta.env.DEV)console.warn('[miquang] snapshot refused',result.reason);if(result.accepted&&peer==null){this.snapshotT=0;if(this.terminal)this.finalSnapshotPublished=true;}return result;}
  makeSnap(){return this.modules.network.makeSnapshotEnvelope(this.snapshot());}
  reconnect(id){if(!this.isHost)return;const p=this.run.players[id];if(!p)return;if(!p.connected){const r=this.modules.economy.registerEconomyPlayer(this.run.economy,id,this.context(id));if(!r.accepted)return;this.run.economy=r.state;p.connected=true;p.holding=false;}this.publish(id);}
  playerLeft(id){if(this.isHost){this.playerUnavailable(id);this.publish();}const p=this.players.get(id);if(p){p.connected=false;p.view&&(p.view.root.visible=false);}}
@@ -108,7 +108,7 @@ export class Game extends GameAuthority{
    this.ai.update(dt,Object.values(this.run.players),{now:this.now,phase:this.run.phase});this.mon=this.ai.snapshot();
    for(const event of this.ai.takeEvents())if(event.type==='capture_requested')this.loseTeamLife({eventId:`ghost:${this.run.roundId}:${event.serial}`,reason:'ghost_capture',actorId:event.actorId,at:this.now});
    const current=this.run.players[this.myId];if(current.recoverUntil!==this.lastRecovery)this.correctLocal(current);
-   if(this.run.teamLives<this.displayLives)this.onLifePresentation(this.snapshot());this.displayLives=this.run.teamLives;
+   if(this.run.teamLives<this.displayLives){this.publish();this.onLifePresentation(this.snapshot());}this.displayLives=this.run.teamLives;
   }
   const state=this.projection();if(!state.economy||!state.ritual||!state.street)return;
   const objectives=this.modules.ritual.getObjectives(state.ritual,state.economy),targets=nearbyTargets(state,this.anchors,this.me,this.modules,getLang()),near=targets.find(t=>t.distance<=(t.type==='drop'?2.5:2.8)&&this.worldAuthority.lineOfSight(this.me,t));
@@ -118,7 +118,7 @@ export class Game extends GameAuthority{
    else if(near.action)this.request(near.action).then(r=>{if(!r.accepted)this.caption(errorText(r.reason,getLang()));});else this.ui.open(near);
   }
   // The main ghost is replicated separately as motion, never as a life event.
-  this.netT+=dt;if(this.netT>=1/NET_HZ){this.netT=0;if(this.isHost){this.publish();this.net.broadcast({t:'mq_motion',version:MIQUANG_VERSION,roundId:this.run.roundId,seq:this.run.revision,at:this.now,mon:this.mon});}
+  this.netT+=dt;this.snapshotT=(this.snapshotT??0)+dt;if(this.netT>=1/NET_HZ){this.netT=0;if(this.isHost){if(this.snapshotT+1e-6>=.2)this.publish();this.net.broadcast({t:'mq_motion',version:MIQUANG_VERSION,roundId:this.run.roundId,seq:++this.motionSerial,at:this.now,mon:this.mon});}
    else this.net.send({t:'mq_pose',version:MIQUANG_VERSION,roundId:this.run.roundId,pose});}
   for(const p of this.players.values()){
    const actual=state.players[p.id];if(!actual)continue;if(this.isHost)Object.assign(p,actual);if(p.id===this.myId)continue;
