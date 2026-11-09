@@ -73,7 +73,7 @@ S04 final hook received at436efd0: after final actor/LOD/material attachment cal
 
 ## Final isolated capture result and GPU release
 
-Root regrant after S02 marker46bbb00 was used for exactly13 studio screenshots on corrected e425 assets. Actual browser response hashes match manifest; no page/console/request errors. Sleeve fans are gone in late capture High/Low, and camera fixture passes0.55m stand-off /0.283029m minimum surface gap /0.1m near plane. The self player model is hidden in first person. All13 images were inspected, including vehicle front/rear and ordinary/torch material response.
+Capture/evidence checkpoint `c7e3857ae8630fb07674eef1f36c19eb7d001edc`. Root regrant after S02 marker46bbb00 was used for exactly13 studio screenshots on corrected e425 assets. Low means the Low actor LOD in the same fixed studio renderer, not full game-quality performance. Actual browser response hashes match manifest; no page/console/request errors. Sleeve fans are gone in late capture High/Low, and camera fixture passes0.55m stand-off /0.283029m minimum surface gap /0.1m near plane. The self player model is hidden in first person. All13 images were inspected, including vehicle front/rear and ordinary/torch material response.
 
 **Do not mark global appearance accepted**: walking/chasing thigh/front-skirt overlap and small floating waist fragments remain visible. Low is visibly more faceted close up. `appearanceAcceptancePassed:false`; `isolatedSleeveFanRegressionPassed:true`. New player still missing. See PNGs and studio-verification.json; no physical-phone, full-game camera/collision or co-op art acceptance is implied.
 

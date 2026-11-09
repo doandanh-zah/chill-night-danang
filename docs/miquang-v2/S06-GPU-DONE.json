@@ -1,6 +1,6 @@
 {
   "status": "released-to-coordinator-targeted-capture-complete-with-visual-findings",
-  "sourceHead": "d9a0c23b18e3e0d2a97a9765c056346ca6e74447",
+  "sourceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
   "actorAssetSourceHead": "e425da30b348f55f18a0491a8b3ab0fa314d6097",
   "browserFixturesClosed": true,
   "furtherGpuWorkPlanned": false,
@@ -30,5 +30,6 @@
   "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
   "devServerClosed": true,
   "devServerPort5266Listening": false,
-  "readyForRootS03Relay": true
+  "readyForRootS03Relay": true,
+  "captureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc"
 }

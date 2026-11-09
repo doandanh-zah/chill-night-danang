@@ -52,6 +52,8 @@ GPU was released to root/S02 while CPU authoring continued. At that point S06-GP
 
 ## Final bounded isolated recapture — completed, no overall appearance pass
 
+Capture/evidence checkpoint `c7e3857ae8630fb07674eef1f36c19eb7d001edc`; actor asset checkpoint remains `e425da30b348f55f18a0491a8b3ab0fa314d6097`. Gallery Low selects the Low actor LOD within a fixed isolated renderer; it is not a full Low game-quality/performance run.
+
 Command under explicit root regrant after S02 marker46bbb00: `S06_GPU_GRANTED=1 node tools/miquang-actors/capture.mjs`. One bounded gallery pass captured13 screenshots; no page/console/request errors. Browser GLB response bodies were SHA256 hashed and matched both disk and manifest:
 
 - High `22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f`.
