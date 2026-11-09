@@ -74,6 +74,7 @@ jobs:
           node --test src/miquang/claude/catalog/catalog.test.mjs
           node tools/miquang-c1-integration.mjs
           node --test tools/miquang-catalog-injection.test.mjs
+          node --test tools/claude-v2-guidance/selector.test.mjs
       - name: Validate finished economy prop placement and shared resource cleanup
         run: node tools/miquang-economy-view-verify.mjs "$GITHUB_WORKSPACE"
       - name: Validate portable actor geometry skin motion and cleanup
