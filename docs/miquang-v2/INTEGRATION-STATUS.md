@@ -1,23 +1,33 @@
-# Combined V2 checkpoint — 9 November 2026
+# Combined V2 checkpoint — 10 November 2026
 
-This is a review checkpoint, not a production-release claim. Combined source `4112533` contains S01 city/bridge/fuel anchors, S02 central gameplay and reconnect fixes, S03 semantic network/fuel validation, S04 analog/torch optimization, S05 streets/recorded sound, S06 corrected ghost weights, S07 scoped economy, S08 ritual and Claude C1/C2/C3 namespaces. Original checkout WIP is not part of this assembly.
+Integration runtime checkpoint: `972ed1f8ae17b115bbae21f7db154b171e9a604b`. Hosted CI run [42708202514](https://github.com/doandanh-zah/chill-night-danang/actions/runs/42708202514) passed. This report supersedes the older 4112533 integration summary; owner reports remain source-pinned historical evidence.
 
-## Independently checked by the coordinator
+## Playable loop verified
 
-- Production build passes. Integration CI runs committed modules, not sibling owner worktrees.
-- 48 gameplay/economy tests pass, including shared lives, atomic ritual commit, terminal delivery, replay, concurrency and pooled recovery cash. Ported lifecycle/warm-up HTTP checks pass.
-- 41 network tests pass, including optional finite fuel sites and valid recovery projections.
-- Actual-city CPU vendor sweep passes: 790.16m, 21 route points, 158.6 simulated seconds for a round trip, max12m/s, 3,182 envelope samples. Street test also verifies the real bridge height callback and both endpoint stops. These are not player interception or rendered-motion proofs.
-- Four fuel-site footprint/approach/reachability checks pass. Actual gather interaction still needs Game/view wiring.
-- Portable ghost verification passes, including complete capture-edge checks on both LODs and rejection of the recorded broken-before fixture. Corrected worst max/p99 edge ratios: High3.8577/1.3137; Low2.0747/1.2741. Visual recapture remains required.
-- Real C2 adapter Chromium verifier passes mesh/material/winding/budget/disposal checks. Coordinator inspected the item closeup sheet. This is separate from final Game placement/readability.
-- GPU-disabled OfflineAudioContext checks pass: mix peak0.10394, mute/teardown RMS0, ambient duck ratio0.38, unchanged voice-chain samples, peak6 sources. Human listening is not established by these tests. Vendor voice is an audition candidate disabled by default.
-- C3 CPU rerun initially produced74PASS/2FAIL/4NOTE/11BLOCKED. A18 was an outdated harness call; it now uses the exact production S01 world-query API and passes independently. E18 remains an actual missing integration path until gather wiring lands. Browser/device entries in that runner are explicitly unexecuted; they do not mean current modules are absent.
+Two actual native Metal Games completed a normal-clock cooperative round at this checkpoint. Both won at 1225.367 seconds with the same round ID and two shared lives remaining. The script used ordinary Input and DOM interactions; it did not grant items, money, lives, positions, accelerated time or AI changes.
 
-## Owner browser evidence and active work
+The retained progression includes finite wood gathering, a typed water sale, stove/pot/fuel/ignition, stock cooking, a complete altar, intercepting the moving bánh-bao vendor, garnish cooking, serving, placing offerings and the six-second hold. Page/console error arrays are empty. Both room leases returned DELETE 204; browser and frontend closed.
 
-S02 reports an actual solo browser scene at frozen `ac127a0`: live pursuit, three distinct captures and a lost round, with no JavaScript error. That scene uses the earlier ghost asset. This is a scripted lose-path, not a complete shopping/cooking/offering playthrough. HUD overlap and shader warm-up work were observed and assigned to S02/S04. Final combined browser, two-context Net and readable item/torch/retro checks remain open.
+Evidence: `/Volumes/ChillNightDev/artifacts/s02-coop-972ed1f-attempt1/report.json` and the adjacent raw actor traces/screenshots. This was two browser contexts on one Mac using a local managed broker and a host-to-host data route. It does not prove eight physical networks, TURN for this full round, human input, microphone clarity or completion time for people.
 
-S01/S03/S07 provide the data/API for finite fuel gathering; S02 must connect startup seeding, proximity, targets and finished GLB visuals. S06 awaits a bounded recapture slot after S02 releases GPU. No new player model has been selected. Familiar vendor-call intelligibility and human mix review remain open. Eight physical devices on different networks, physical phone performance and human mic clarity cannot be claimed from local CPU/one-machine fixtures.
+## Other verified behavior
 
-Draft integration PR33 is the assembly review. Production continues to use the prior release until the playable combined loop and its remaining acceptance checks are resolved.
+- At `588b78c`, two actual native Metal Games exercised three normal-AI captures: host, guest, guest; shared lives converged 2/1/0. All 22 structural checks passed. The final victim's supplied-model face lasted 1100.1 ms before the end panel. Root inspected screenshots and decoded video frames. Videos have no audio track. See `S04-CAPTURE-GAME-RESULTS.md`.
+- At `fdf6399`, closing one admitted guest data link exercised the actual resume path: new link, unchanged Game/round/player identity, advancing clock/revisions and no rejection. Cleanup revoked leases and closed owned resources. The capture history was empty; capture replay across that resume was not exercised.
+- Public preview `26edf62` passed a short two-production-Game test with two fake microphones and bidirectional RTP. Both data and audio selected relay/relay paths. Both served entry hashes matched the pinned build. See `PUBLIC-PREVIEW-20261110.md` for errors and limits.
+- Finite fuel, catalog/recipe, 21 item models plus cash visual/two LODs, authority/atomic economy/ritual rules, directed-start headers, capture ledger, audio routing and restrained analog/render policies have source-pinned CPU checks in CI.
+- C6 Vietnamese guidance is integrated. Coordinator independently passed its 35 reducer-driven tests and 18 DOM cases with WebGL disabled. The guide is visible in the completed actual Game round. Physical touch and capture-time layout acceptance remain open.
+
+## Open work and release boundary
+
+A later short-step ghost gait is integrated, but the first actual Game recording was inconclusive for visual cadence. S04 is comparing identical synthetic travel, camera and lighting against the earlier runtime. Synthetic asset review does not replace Game, human or device verification.
+
+Claude's independent C4/C5 audits are PR69/PR70. They are being reviewed at their exact heads. C4 reports reconnect edge cases, including a guest resuming after the host selects Again and capture suppression during healthy rotation; runtime owners are triaging these separately. Do not treat all CPU audit findings as already fixed. C5's no-ghost reducer timing is not human play time.
+
+The human replacement model is still unselected; the current player is the labeled development fallback. Human listening to the complete mix, trusted public pointer lock/continuous rotation, eight actual Game clients on different networks and representative phone performance remain unverified. A coarse-pointer MIC/pause overlap was reported by C6 and remains assigned for follow-up.
+
+Main and canonical production have not been promoted. Draft PR33 is the assembly review. The current isolated preview deliberately uses an earlier frozen runtime plus the loader retry; it does not yet contain every integration change.
+
+## Storage
+
+The primary WIP checkout is `/Volumes/ChillNightDev/backrooms-game`; the active integration is `/Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261109/integration`. The SSD migration preserved 50 existing worktrees, WIP and Git state with before/after checks. Other projects remain paused on the Mac; no claim is made that all projects have moved. See `/Volumes/ChillNightDev/PROJECTS-LOCATION.md` for Claude's entry point and the volume mount command.
