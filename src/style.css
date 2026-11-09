@@ -817,3 +817,9 @@ body.ingame #scan{display:none}
   #hud, #touch { --row: calc(var(--T) + 128px); }
   #objective { top: calc(var(--T) + 94px); left: var(--L); right: var(--R); }
 }
+
+/* Free-server readiness can outlast a short phone viewport; retain every exit. */
+#title { justify-content: flex-start; overflow-y: auto; }
+#title .title-wrap { flex-shrink: 0; margin-block: auto; }
+#btn-network-cancel { min-height: 44px; }
+.msg.pending { color: var(--dim); }
