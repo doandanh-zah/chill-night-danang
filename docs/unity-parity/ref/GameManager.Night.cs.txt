@@ -1,0 +1,453 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+
+// Night 1 on every peer: the Dragon Bridge show that fails (prologue), the
+// blackout, Saja Số 15, the egg ghosts you must not stare at, Cô Ba's stall,
+// the cô hồn, the hoa đăng on the river and the Sổ Tên (Book of Names).
+// Host-only parts are marked; everything else is derived from the synced quest
+// state and the round clock, so no extra messages are needed.
+public partial class GameManager
+{
+    CastView saja, coBa;
+    readonly List<CastView> eggs = new List<CastView>(), coHon = new List<CastView>();
+    readonly List<GameObject> nightProps = new List<GameObject>();
+    readonly Dictionary<Color, Material> propMats = new Dictionary<Color, Material>();
+    Transform riverLantern;
+    float[] stareT = new float[0];
+    float crackT, fireT = -1;
+    int jumpsLeft, fireMode = -1;
+    float ledCut = 1e6f;
+    // Fainting: the screen goes pale, then you wake at a stall (after a lunge, when Saja caught you).
+    float faintT = -1;
+    P2 faintTo;
+    bool faintLunge, showSkipped, naming;
+    float NightLen => roundCasual ? 30 * 60 : 22 * 60;
+
+    // Merge note: the real WorldFx.DragonHead is a property; drop the "()" when ManagerStubs.cs goes.
+    Vector3 HeadPos => fx.DragonHead();
+
+    float DeckX0 => (float)L.raw["frame"]["deckX0"];
+    float DeckX1 => (float)L.raw["frame"]["deckX1"];
+    float DeckZ => (float)L.raw["frame"]["zc"];
+
+    // ------------------------------------------------------------ setup
+    void SetupNight()
+    {
+        foreach (var go in nightProps) if (go) Destroy(go);
+        nightProps.Clear();
+        eggs.Clear(); coHon.Clear();
+        saja = coBa = null;
+        GameObject Cast(NightCast.Kind k, int seed)
+        {
+            var go = NightCast.Make(k, playerTemplate, ghost, seed);
+            nightProps.Add(go);
+            return go;
+        }
+        saja = CastView.Wrap(Cast(NightCast.Kind.Saja, 0));
+        saja.gameObject.SetActive(false);
+        coBa = CastView.Wrap(Cast(NightCast.Kind.CoBa, 0));
+        for (int i = 0; i < Q.patrols.Count; i++) { var e = CastView.Wrap(Cast(NightCast.Kind.EggGhost, i)); e.gameObject.SetActive(false); eggs.Add(e); }
+        for (int i = 0; i < Q.clues.Count; i++) { var c = CastView.Wrap(Cast(NightCast.Kind.CoHon, Q.seed + i)); c.gameObject.SetActive(false); coHon.Add(c); }
+        foreach (var s in QuestState.STALLS) BuildStall(s);
+        riverLantern = BuildLantern();
+        riverLantern.gameObject.SetActive(false);
+        stareT = new float[Q.patrols.Count];
+        jumpsLeft = roundCasual ? 0 : 2;
+        faintT = -1; naming = false; showSkipped = false; fireT = -1;
+        hud.ShowNaming(null, null);
+        PaintStalls();
+        fx.ApplyCityLook();
+        SetLed(1e6f);
+        SetFire(0);
+    }
+
+    Material PropMat(Color c, bool glow)
+    {
+        var key = glow ? new Color(c.r, c.g, c.b, 0.5f) : c;
+        if (propMats.TryGetValue(key, out var m) && m) return m;
+        m = new Material(Shader.Find("CND/World"));
+        m.SetColor("_Color", c);
+        if (glow) m.SetFloat("_Unlit", 1);
+        return propMats[key] = m;
+    }
+
+    Transform Prim(PrimitiveType t, Transform parent, Vector3 local, Vector3 scale, Color c, bool glow = false)
+    {
+        var go = GameObject.CreatePrimitive(t);
+        Destroy(go.GetComponent<Collider>());
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = local;
+        go.transform.localScale = scale;
+        var r = go.GetComponent<Renderer>();
+        r.sharedMaterial = PropMat(c, glow);
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        return go.transform;
+    }
+
+    static readonly Color ORANGE = new Color(1f, 0.55f, 0.16f), WOOD = new Color(0.32f, 0.22f, 0.15f), CLOTH = new Color(0.55f, 0.18f, 0.12f);
+
+    // A street cart under a cloth awning with two paper lanterns: the only warm light in the dark.
+    void BuildStall(P2 s)
+    {
+        var root = new GameObject("Stall").transform;
+        nightProps.Add(root.gameObject);
+        root.position = G.U(s.x, L.HeightAt(s.x, s.z), s.z);
+        Prim(PrimitiveType.Cube, root, new Vector3(0, 0.45f, 0), new Vector3(1.8f, 0.9f, 0.8f), WOOD);
+        Prim(PrimitiveType.Cube, root, new Vector3(0, 0.93f, 0), new Vector3(1.9f, 0.06f, 0.9f), new Color(0.75f, 0.7f, 0.6f));
+        foreach (float x in new[] { -0.9f, 0.9f }) Prim(PrimitiveType.Cube, root, new Vector3(x, 1.25f, -0.4f), new Vector3(0.06f, 2.5f, 0.06f), WOOD);
+        Prim(PrimitiveType.Cube, root, new Vector3(0, 2.5f, -0.1f), new Vector3(2.2f, 0.05f, 1.4f), CLOTH);
+        foreach (float x in new[] { -0.7f, 0.7f })
+        {
+            Prim(PrimitiveType.Sphere, root, new Vector3(x, 2.05f, 0.35f), new Vector3(0.36f, 0.44f, 0.36f), ORANGE, true);
+            Prim(PrimitiveType.Cube, root, new Vector3(x, 2.3f, 0.35f), new Vector3(0.02f, 0.2f, 0.02f), Color.black);
+        }
+        // Low stools for anyone catching their breath.
+        foreach (float x in new[] { -0.8f, 0, 0.8f }) Prim(PrimitiveType.Cylinder, root, new Vector3(x, 0.2f, 1.0f), new Vector3(0.3f, 0.2f, 0.3f), new Color(0.2f, 0.35f, 0.55f));
+    }
+
+    // A paper lotus lantern (hoa đăng) with a candle glow.
+    Transform BuildLantern()
+    {
+        var root = new GameObject("HoaDang").transform;
+        nightProps.Add(root.gameObject);
+        for (int i = 0; i < 6; i++)
+        {
+            var petal = Prim(PrimitiveType.Sphere, root, Quaternion.Euler(0, i * 60, 0) * new Vector3(0, 0.08f, 0.14f), new Vector3(0.12f, 0.1f, 0.22f), new Color(1f, 0.75f, 0.8f), true);
+            petal.localRotation = Quaternion.Euler(-25, i * 60, 0);
+        }
+        Prim(PrimitiveType.Sphere, root, new Vector3(0, 0.16f, 0), Vector3.one * 0.1f, ORANGE, true);
+        Prim(PrimitiveType.Cylinder, root, new Vector3(0, 0.02f, 0), new Vector3(0.42f, 0.02f, 0.42f), new Color(0.3f, 0.5f, 0.3f));
+        return root;
+    }
+
+    // The stalls stay lit in the blackout: warm texels in the dream lightmap, which
+    // LampLights also turns into real point lights (bright local maxima).
+    static bool stallsPainted;
+    void PaintStalls()
+    {
+        if (stallsPainted || fx.lmDream == null) return;
+        stallsPainted = true;
+        var lm = fx.lmDreamBytes;
+        foreach (var s in QuestState.STALLS)
+        {
+            int cx = Mathf.FloorToInt(s.x / Level.CELL), cz = Mathf.FloorToInt(s.z / Level.CELL);
+            for (int dz = -2; dz <= 2; dz++)
+                for (int dx = -2; dx <= 2; dx++)
+                {
+                    int x = cx + dx, z = cz + dz;
+                    if (x < 0 || z < 0 || x >= L.W || z >= L.H) continue;
+                    float k = dx == 0 && dz == 0 ? 1 : Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dz)) == 1 ? 0.45f : 0.18f;
+                    int c = (z * L.W + x) * 4;
+                    lm[c] = (byte)Mathf.Min(255, lm[c] + 255 * k);
+                    lm[c + 1] = (byte)Mathf.Min(255, lm[c + 1] + 140 * k);
+                    lm[c + 2] = (byte)Mathf.Min(255, lm[c + 2] + 50 * k);
+                }
+        }
+        fx.lmDream.LoadRawTextureData(lm);
+        fx.lmDream.Apply(false, false);
+    }
+
+    void SetLed(float x) { if (Mathf.Abs(x - ledCut) < 0.01f) return; ledCut = x; fx.SetLedCut(x); }
+    void SetFire(int mode) { if (mode == fireMode) return; fireMode = mode; fx.FireShow(mode); }
+
+    // The city goes dark (the show's end, or a late join): lights, fog, stalls, dead LEDs.
+    void Blackout()
+    {
+        SetLed(DeckX0);
+        SetFire(0);
+        if (L.dream && !fx.power) return;
+        L.EnterDream();
+        foreach (var s in QuestState.STALLS) L.light[L.CellAt(s.x, s.z)] = Level.LIGHT_ON;
+        fx.SetPower(false);
+        // Mist rises off the Han.
+        Shader.SetGlobalFloat("_CND_FogDensity", (float)L.raw["fog"]["density"] * 2.4f);
+    }
+
+    // ------------------------------------------------------------ host
+    void HostNight()
+    {
+        var actors = players.Values.Where(p => !p.escaped).Select(Actor).ToList();
+        var e = Q.ShowDue(actors, elapsed) ?? Q.DarkDue(elapsed) ?? Q.StallReached(actors);
+        if (e != null) HostEvent(QEv(e));
+        // Dawn comes whether or not the soul was named.
+        if (Q.Dark && Q.dreamAt >= 0 && elapsed - Q.dreamAt > NightLen && !over)
+        {
+            over = true;
+            overEv = new JObject { ["t"] = "ev", ["k"] = "over", ["win"] = false, ["time"] = Mathf.RoundToInt(elapsed), ["escaped"] = new JArray(), ["total"] = players.Count };
+            overT = 2.5f;
+        }
+    }
+
+    // ------------------------------------------------------------ every peer
+    // The cutaway of the show: true while it owns the camera.
+    bool ShowCamera()
+    {
+        if (Q.stage != "prologue" || Q.showAt < 0 || showSkipped) return false;
+        float t = elapsed - Q.showAt;
+        return t >= 2.5f && t < 15;
+    }
+
+    void UpdateShow()
+    {
+        if (Q.stage != "prologue") return;
+        if (Q.showAt < 0) { SetLed(1e6f); return; }
+        float t = showSkipped ? Mathf.Max(15, elapsed - Q.showAt) : elapsed - Q.showAt;
+        // LED pulse before the fire; then the fire sputters; then the LEDs die head to tail.
+        if (t < 2.5f) SetLed(Mathf.Repeat(t * 4, 1) < 0.5f ? 1e6f : (DeckX0 + DeckX1) * 0.5f);
+        else if (t < 8) SetLed(1e6f);
+        else SetLed(Mathf.Lerp(DeckX1, DeckX0, Mathf.SmoothStep(0, 1, (t - 8) / 5)));
+        SetFire(t >= 4 && t < 8.5f ? 2 : 0);
+        if (t >= 14) Blackout();
+        bool cut = ShowCamera();
+        if (cut)
+        {
+            hud.Show(TouchHud.Screen.Opening);
+            string cap = t < 4 ? "show_1" : t < 8 ? "show_2" : t < 14 ? "show_3" : "show_4";
+            float shade = Mathf.Max(0, Mathf.Max(1 - (t - 2.5f) / 0.5f, Mathf.Abs(t - 8) < 0.3f ? 1 - Mathf.Abs(t - 8) / 0.3f : 0));
+            hud.SetOpening(Strings.T("title_main"), Strings.T("show_place"), "21:00", Strings.T(cap), Mathf.Max(shade, Mathf.Clamp01((t - 14.5f) / 0.5f)), Mathf.Clamp01(1 - (t - 4) / 2), (t - 2.5f) / 12.5f);
+            if (t < 8)
+            {
+                // Close on the dragon's head, drifting in.
+                var head = HeadPos;
+                float k = (t - 2.5f) / 5.5f;
+                var from = head + new Vector3(-26, -4, 30);
+                var to = head + new Vector3(-16, -2, 18);
+                cam.transform.position = Vector3.Lerp(from, to, k);
+                cam.transform.LookAt(head);
+            }
+            else
+            {
+                // Wide from above the west bank: the lights run down the dragon's back.
+                var mid = G.U((DeckX0 + DeckX1) * 0.5f, 10, DeckZ);
+                var eye = G.U(QuestState.VIEW.x - 30, 34, QuestState.VIEW.z + 60);
+                cam.transform.position = eye + new Vector3(0, -(t - 8) * 0.6f, 0);
+                cam.transform.LookAt(mid);
+            }
+        }
+        else if (hud.OpeningShown) hud.Show(TouchHud.Screen.Game);
+    }
+
+    void SkipShow()
+    {
+        if (Q == null || Q.stage != "prologue" || Q.showAt < 0) return;
+        showSkipped = true;
+        hud.Show(TouchHud.Screen.Game);
+        // Solo has nobody to wait for: the night starts now.
+        if (net.IsHost && net.Solo) HostEvent(QEv(new JObject { ["a"] = "dark", ["by"] = -1, ["at"] = R2(elapsed) }));
+    }
+
+    float Ground(P2 p) => L.HeightAt(p.x, p.z);
+    float YawFace(float x, float z, float tx, float tz) => Mathf.Atan2(-(tx - x), -(tz - z));
+
+    void UpdateNight(float dt)
+    {
+        UpdateShow();
+        bool dark = Q.Dark;
+        // Saja Số 15: lost at the bridgehead while the AI sleeps, then out hunting; at dawn he bows by the river.
+        if (saja)
+        {
+            bool show = dark || Q.stage == "dawn" || (Q.stage == "prologue" && Q.showAt >= 0 && elapsed - Q.showAt > 17);
+            if (saja.gameObject.activeSelf != show) saja.gameObject.SetActive(show);
+            if (show && faintT < 0)
+            {
+                if (Q.stage == "dawn")
+                {
+                    var f = Q.RiverFront();
+                    saja.Pose(G.U(f.x - 2, Ground(f), f.z + 2.5f), YawFace(f.x - 2, f.z + 2.5f, me.x, me.z), "idle", 0);
+                }
+                else if (mon.s == "dormant")
+                {
+                    var p = QuestState.SAJA_AT;
+                    saja.Pose(G.U(p.x, Ground(p), p.z), YawFace(p.x, p.z, me.x, me.z), "idle", 0);
+                }
+                else saja.Pose(G.U(mon.x, L.HeightAt(mon.x, mon.z), mon.z), mon.yaw, mon.a, mon.v, mon.s);
+            }
+        }
+        // Cô Ba behind her cart, watching the street.
+        if (coBa)
+        {
+            var s = QuestState.STALLS[0];
+            coBa.Pose(G.U(s.x, Ground(s), s.z + 1.1f), YawFace(s.x, s.z + 1.1f, me.x, me.z), "idle", 0);
+        }
+        // The cô hồn wait at their sites until they have told what they know.
+        for (int i = 0; i < coHon.Count; i++)
+        {
+            bool show = dark && (Q.stage == "dark" || Q.stage == "seek") && !Q.found.Contains(i);
+            if (coHon[i].gameObject.activeSelf != show) coHon[i].gameObject.SetActive(show);
+            var c = Q.clues[i];
+            if (show) coHon[i].Pose(G.U(c.x, L.HeightAt(c.x, c.z) + 0.15f, c.z), YawFace(c.x, c.z, me.x, me.z), "idle", 0);
+        }
+        UpdateEggs(dt, dark);
+        // The hoa đăng floats at the river edge once lit, and drifts off at dawn.
+        bool lit = Q.items["lantern"].lit;
+        if (riverLantern.gameObject.activeSelf != lit) riverLantern.gameObject.SetActive(lit);
+        if (lit)
+        {
+            var r = Q.river;
+            float drift = Q.stage == "dawn" ? (elapsed - fireT) * 0.5f : 0;
+            float bob = Mathf.Sin(time * 1.3f) * 0.04f;
+            riverLantern.position = G.U(r.x - r.nx * 3 + drift, 0.1f + bob, r.z - r.nz * 3 + drift * 0.3f);
+        }
+        if (Q.stage == "dawn")
+        {
+            if (fireT < 0) fireT = elapsed;
+            SetFire(3);
+        }
+        UpdateFaint(dt);
+        if (naming && (Q.stage != "call" || Q.HolderOf("lantern") != myId || !alive)) { naming = false; hud.ShowNaming(null, null); }
+    }
+
+    // Egg ghosts pace their beats; staring straight at one for 2 s costs a breath.
+    void UpdateEggs(float dt, bool dark)
+    {
+        crackT -= dt;
+        bool control = mode == Mode.Round && alive && !escaped && faintT < 0 && !ShowCamera();
+        float range = Q.casual ? QuestState.RANGE.stareCasual : QuestState.RANGE.stare, need = Q.casual ? 3 : 2;
+        var fwd = cam.transform.forward;
+        float worst = 0;
+        for (int i = 0; i < eggs.Count; i++)
+        {
+            if (eggs[i].gameObject.activeSelf != dark) eggs[i].gameObject.SetActive(dark);
+            if (!dark) { stareT[i] = 0; continue; }
+            var p = Q.EggAt(i, elapsed, out float yaw);
+            var q = Q.EggAt(i, elapsed + 0.1f, out _);
+            float spd = G.Hypot(q.x - p.x, q.z - p.z) * 10;
+            var pos = G.U(p.x, L.HeightAt(p.x, p.z), p.z);
+            eggs[i].Pose(pos, yaw, spd > 0.05f ? "walk" : "idle", spd);
+            float d = G.Hypot(p.x - me.x, p.z - me.z);
+            if (!control) { stareT[i] = Mathf.Max(0, stareT[i] - dt); continue; }
+            // The crack of an eggshell nearby, with a caption for the side it came from.
+            if (d < 14 && crackT <= 0)
+            {
+                crackT = 7;
+                Sfx.PlayAt("creak1", p.x, 1.6f, p.z, 0.7f, 1.6f, 30);
+                float rel = G.Wrap(YawFace(me.x, me.z, p.x, p.z) - me.yaw);
+                string side = Mathf.Abs(rel) < 0.6f ? "dir_ahead" : Mathf.Abs(rel) > 2.4f ? "dir_behind" : rel > 0 ? "dir_left" : "dir_right";
+                hud.Feed(Strings.T("sub_crack", ("d", Strings.T(side))));
+            }
+            if (stareT[i] < 0) { stareT[i] = Mathf.Min(0, stareT[i] + dt); continue; }
+            var to = pos + Vector3.up * 1.5f - cam.transform.position;
+            bool looking = d < range && Vector3.Angle(fwd, to) < 13 && L.Los(me.x, me.z, p.x, p.z);
+            stareT[i] = looking ? stareT[i] + dt : Mathf.Max(0, stareT[i] - dt * 2);
+            worst = Mathf.Max(worst, stareT[i] / need);
+            if (stareT[i] >= need)
+            {
+                stareT[i] = -3; // a breath per stare, then a moment to look away
+                Request(new JObject { ["k"] = "stare", ["id"] = i });
+            }
+        }
+        // A cold rim creeping in: the "don't look" cue is visual, not only sound.
+        stareRim = worst;
+        if (worst > 0.3f) me.shake = Mathf.Max(me.shake, (worst - 0.3f) * 1.2f);
+    }
+    float stareRim;
+
+    // ------------------------------------------------------------ fainting
+    void StartFaint(float x, float z, bool caught)
+    {
+        EndRiding();
+        hold = null;
+        if (me.hidden != null) me.ExitHide();
+        faintTo = new P2(x, z);
+        faintT = 0;
+        faintLunge = caught && jumpsLeft > 0;
+        if (faintLunge) { jumpsLeft--; Sfx.Play("squeal", 0.9f, 0.8f); }
+        else Sfx.Play("gasp", 0.8f, 1.2f);
+        if (naming) { naming = false; hud.ShowNaming(null, null); }
+    }
+
+    void UpdateFaint(float dt)
+    {
+        if (faintT < 0) return;
+        faintT += dt;
+        if (faintLunge && faintT < 1.0f && saja)
+        {
+            // He looms up out of the mist, close enough to see under the brim.
+            float yawTo = Mathf.Atan2(-(mon.x - me.x), -(mon.z - me.z));
+            me.yaw += G.Wrap(yawTo - me.yaw) * Mathf.Min(1, dt * 10);
+            me.pitch = Mathf.Lerp(me.pitch, 0.05f, dt * 6);
+            me.shake = 2.2f;
+            me.ApplyCamera(cam.transform);
+            var camPos = cam.transform.position;
+            var head = camPos + cam.transform.forward * Mathf.Lerp(1.6f, 0.5f, Mathf.Clamp01(faintT / 0.6f));
+            saja.gameObject.SetActive(true);
+            saja.Pose(new Vector3(head.x, camPos.y - 1.6f, head.z), me.yaw + Mathf.PI, "attack", 0);
+        }
+        float start = faintLunge ? 0.7f : 0;
+        hud.SetFade(new Color(0.85f, 0.9f, 0.96f, Mathf.Clamp01((faintT - start) / 0.6f)));
+        if (faintT < start + 0.9f) return;
+        // Wake at the stall: the pale fade lifts.
+        me.x = faintTo.x; me.z = faintTo.z; me.vx = me.vz = 0;
+        me.groundY = me.camY = L.SurfaceAt(faintTo.x, faintTo.z, 0);
+        var st = QuestState.STALLS[QuestState.NearestStall(me.x, me.z)];
+        me.yaw = YawFace(me.x, me.z, st.x, st.z);
+        me.pitch = -0.1f;
+        faintT = -1;
+        fadeIn = 1;
+        hud.SetFade(new Color(0.85f, 0.9f, 0.96f, 1));
+        hud.Feed(Strings.T("woke"));
+    }
+
+    // Host: someone fainted (out of breath, or Saja's hand on their shoulder): wake them at the
+    // nearest stall that Saja is not standing next to. Their bike stays where it was.
+    void HostScare(int id, string why)
+    {
+        if (!players.TryGetValue(id, out var p) || !p.alive || p.escaped) return;
+        float px = p.id == myId ? p.x : p.tx, pz = p.id == myId ? p.z : p.tz;
+        var b = Q.BikeOf(id);
+        if (b != null)
+        {
+            var park = new JObject { ["a"] = "park", ["by"] = id, ["bike"] = b.id, ["x"] = R2(b.x), ["z"] = R2(b.z), ["yaw"] = (float)System.Math.Round(b.yaw, 3) };
+            HostEvent(QEv(park));
+        }
+        var safe = QuestState.STALLS.Select(s => new P2(s.x + 1.5f, s.z + 1.6f)).ToList();
+        var pick = safe.Where(s => !ai.Active || G.Hypot(s.x - ai.x, s.z - ai.z) > 25).OrderBy(s => G.Hypot(s.x - px, s.z - pz)).DefaultIfEmpty(safe[0]).First();
+        float sx = pick.x, sz = pick.z;
+        L.Collide(ref sx, ref sz, PlayerMotor.P.radius);
+        HostEvent(QEv(new JObject { ["a"] = "faint", ["by"] = id }));
+        HostEvent(new JObject { ["k"] = "scare", ["id"] = id, ["x"] = R2(sx), ["z"] = R2(sz), ["why"] = why });
+        if (why == "caught") ai.Retreat(HostSurvivors());
+    }
+
+    // ------------------------------------------------------------ naming
+    void OpenNaming()
+    {
+        if (Q.stage != "call" || Q.HolderOf("lantern") != myId) { Sfx.Play("uierror", 0.4f); return; }
+        naming = true;
+        var opts = Q.options.Select(v => Strings.T("vong_" + QuestState.VONG[v])).ToArray();
+        hud.ShowNaming(Strings.T("name_title") + "\n<size=70%>" + Strings.T("name_hint") + "</size>", opts, pick =>
+        {
+            naming = false;
+            hud.ShowNaming(null, null);
+            Request(new JObject { ["k"] = "name", ["pick"] = pick });
+        });
+    }
+
+    // ------------------------------------------------------------ Sổ Tên (saved on this device)
+    public static int SoTen
+    {
+        get => PlayerPrefs.GetInt("soTen", 0);
+        set { PlayerPrefs.SetInt("soTen", value); PlayerPrefs.Save(); }
+    }
+    static int Count(int mask) { int n = 0; for (; mask != 0; mask &= mask - 1) n++; return n; }
+
+    string NightClock()
+    {
+        // 21:00 at the blackout to 05:00 at the end of the night.
+        float k = Q.dreamAt < 0 ? 0 : Mathf.Clamp01((elapsed - Q.dreamAt) / NightLen);
+        int minutes = (21 * 60 + Mathf.FloorToInt(k * 8 * 60)) % (24 * 60);
+        if (Q.stage == "prologue") minutes = 20 * 60 + 55 + Mathf.Min(5, Mathf.FloorToInt(elapsed / 15));
+        return $"{minutes / 60:00}:{minutes % 60:00}";
+    }
+
+    string EndingText(bool win)
+    {
+        if (!win) return Strings.T("ending_lose");
+        int mask = SoTen, n = Count(mask);
+        var s = Strings.T("face_" + Q.VongId) + "\n\n" + Strings.T("ending_win") + "\n\n" + Strings.T("soTen", ("n", n));
+        if (n >= QuestState.VONG.Length) s += "\n" + Strings.T("soTenAll");
+        return s;
+    }
+}
