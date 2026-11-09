@@ -9,14 +9,21 @@
     "bake:streets": "node tools/bake-streets.mjs",
     "verify:streets": "node tools/verify-streets.mjs",
     "verify:map": "node tools/verify-map.mjs",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "network:dev": "node --env-file-if-exists=infra/network/network.local.env server/network.mjs",
+    "verify:s03": "node --test --test-force-exit server/s03-*.test.mjs",
+    "verify:s03:browser": "node tools/s03-verify-browser.mjs"
   },
   "dependencies": {
+    "express": "5.3.0",
+    "peer": "1.0.2",
     "peerjs": "^1.5.5",
-    "three": "^0.186.1"
+    "three": "^0.186.1",
+    "ws": "8.22.2"
   },
   "devDependencies": {
     "clipper-lib": "^6.4.2",
+    "playwright": "1.62.1",
     "vite": "^8.3.3"
   }
 }
