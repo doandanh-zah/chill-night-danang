@@ -57,3 +57,10 @@ test('weighted path and cover use collision-valid geometry, with no position wri
 });
 
 test('no nearby cover backs away on a swept-clear segment instead of continuing toward the observed ghost',()=>{const me={x:0,z:0},seen={x:0,z:-20},world={canMove:(a,b)=>b.z>=0};const p=chooseBackoff({me,seen,world});assert(p&&p.z>1);assert.deepEqual(me,{x:0,z:0});});
+
+test('one held fuel alternative suppresses the other original pile',()=>{const f=fixture();f.targets.push({id:'coal',type:'drop',itemId:'charcoal',x:1,z:1,distance:1,action:{kind:'take_item',dropId:'coal',qty:1}});f.s.economy.inventories.c.firewood=1;assert.equal(selectIntent(f).kind,'wait-funds');});
+test('a clear world-space shop approach is usable when the nearest grid connector clips a stand',()=>{
+ const level={W:3,H:3,center:c=>[(c%3)*4,Math.floor(c/3)*4],openCellAt:(x,z)=>Math.round(z/4)*3+Math.round(x/4),neighbours:c=>[c-3,c+3,c%3?c-1:-1,c%3<2?c+1:-1].filter(n=>n>=0&&n<9)};
+ const world={lineOfSight:()=>true,canMove(a,b){const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((1-a.x)*dx-a.z*dz)/(dx*dx+dz*dz||1)));return Math.hypot(a.x+dx*t-1,a.z+dz*t)>=.95;}};
+ const from={x:0,z:8},to={x:1,z:1.8};assert(world.canMove(from,to));assert.equal(world.canMove({x:0,z:0},to),false);const route=createNavigator(level,world).path(from,to);assert.deepEqual(route.points,[to]);
+});

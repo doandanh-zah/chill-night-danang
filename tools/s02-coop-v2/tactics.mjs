@@ -21,7 +21,13 @@ export function createNavigator(level,world,{roadPenalty=()=>0,maxExpanded=30000
  const edges=new Map();let replans=0;
  const clear=(a,b)=>{const key=a<b?a+':'+b:b+':'+a;if(!edges.has(key))edges.set(key,world.canMove(point(level,a),point(level,b),{radius:.3}));return edges.get(key);};
  function path(from,to,{seen=null,now=0,cap=maxExpanded}={}){
-  replans++;const start=level.openCellAt(from.x,from.z),goal=level.openCellAt(to.x,to.z),heap=new Heap(),cost=new Map([[start,0]]),prev=new Map(),closed=new Set();
+  replans++;
+  // A clear world-space approach may cut around a stand even when its nearest
+  // grid-centre connector clips the stand. Preserve observed-threat avoidance.
+  const directSamples=Math.max(1,Math.ceil(dist(from,to)/2));let directSafe=true;
+  if(seen)for(let i=0;i<=directSamples;i++){const p={x:from.x+(to.x-from.x)*i/directSamples,z:from.z+(to.z-from.z)*i/directSamples};if(threatRisk(p,seen,now,world)>.5){directSafe=false;break;}}
+  if(directSafe&&world.canMove(from,to,{radius:.3}))return{points:[{x:to.x,z:to.z}],expanded:0,cost:dist(from,to)};
+  const start=level.openCellAt(from.x,from.z),goal=level.openCellAt(to.x,to.z),heap=new Heap(),cost=new Map([[start,0]]),prev=new Map(),closed=new Set();
   heap.push(start,0);let expanded=0;
   while(heap.a.length&&expanded++<cap){const c=heap.pop().cell;if(closed.has(c))continue;closed.add(c);if(c===goal){const cells=[c];while(cells[0]!==start)cells.unshift(prev.get(cells[0]));
     const route=cells.map(c=>point(level,c));

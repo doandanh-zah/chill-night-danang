@@ -45,3 +45,5 @@ Played source remains `1eac2a5`. Subsequent separate commits: `2a5802b` supplies
 
 
 PR41 CI caveat: its inherited workflow still calls the retired `tools/s02-quest-logic.mjs`, which fails importing `CLUE_KINDS` from the replaced quest module (run42665554260 at8ae6918). PR CI is red; later commands in that step are not evidence. Root owns the migrated V2 integration workflow and its merge gate. S02 changes no shared workflow and adds no legacy compatibility exports to satisfy this obsolete test. See the report's Individual PR CI boundary for the verified job link.
+
+The one granted `a3242aa` attempt stopped at239.26s from controller no-progress, still three lives. Root-cause evidence identifies an unnecessary alternate-fuel target and a grid-centre shop-approach assumption; exact-seed CPU old/new comparison and raw canonical traces are in the report. Subsequent harness-only fixes are not part of that played source. No runtime/workflow patch, automatic rerun or successful full round is claimed; GPU/browser/services are released.

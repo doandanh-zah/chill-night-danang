@@ -95,9 +95,10 @@ export async function installController({role,chefId,sourceRef}){
    if(intent.kind==='trade')memory.tradeBefore??={wallet:s.economy.wallets[g.myId],bottles:s.economy.inventories[g.myId]?.bottled_water||0};
    if(g.elapsed-state.lastAction>.4){input.edges.add('KeyE');state.lastAction=g.elapsed;}return;
   }
-  if(state.segmentID!==target.id){state.segmentID=target.id;state.stalls=0;state.positionMark=null;}
+  if(state.segmentID!==target.id){state.segmentID=target.id;state.stalls=0;state.pathFailures=0;state.failedPathAt=0;state.positionMark=null;}
+  if(state.failedPathAt&&g.elapsed-state.failedPathAt<5){input.keys.clear();return;}
   const key=target.id+':'+Math.floor(target.x/4)+':'+Math.floor(target.z/4)+':'+(state.seen?Math.floor(state.seen.at/2):'none');
-  if(state.pathKey!==key||!state.path.length||g.elapsed-state.pathAt>5){const result=navigator.path(g.me,target,{seen:state.seen,now:g.elapsed});state.pathKey=key;state.pathAt=g.elapsed;state.path=result?.points||[];event('route',{target:target.id,points:state.path.length,expanded:result?.expanded??null});}
+  if(state.pathKey!==key||!state.path.length||g.elapsed-state.pathAt>5){const result=navigator.path(g.me,target,{seen:state.seen,now:g.elapsed});state.pathKey=key;state.pathAt=g.elapsed;state.path=result?.points||[];if(!result){state.failedPathAt=g.elapsed;state.pathFailures=(state.pathFailures||0)+1;if(state.pathFailures>=3){event('path-unavailable',{target:target.id,from:{x:g.me.x,z:g.me.z},to:{x:target.x,z:target.z},directClear:world.canMove(g.me,target,{radius:.3})});stop('three-unavailable-paths');return;}}else{state.failedPathAt=0;state.pathFailures=0;}event('route',{target:target.id,points:state.path.length,expanded:result?.expanded??null});}
   if(navigator.diagnostics().replans>plan.LIMITS.maxReplans){stop('replan-budget');return;}
   if(!state.path.length){input.keys.clear();return;}
   const sprint=intent.kind==='vendor-stage'&&target.id==='vendor-intercept';
