@@ -2,6 +2,8 @@
 
 Not a statement that the game works. Phase 1 is CPU-only evidence. No browser, GPU, network, microphone or physical-device test was run, and the whole-game loop has not been played.
 
+Harness commit: `5fc4cecb489e5c2070dc8d8f404eaffb09ce5167`, branch `codex/miquang-v2-claude-c3`, base checkpoint `a1a45c2bd471c2d0f8e0efa67c32e5afdfcd73f1`. PR: https://github.com/doandanh-zah/chill-night-danang/pull/39
+
 ## Done
 
 - Plan mapping every BRIEF/CONTRACT scenario to cases and an evidence level: `docs/miquang-v2/claude-qa/QA-PLAN.md`.
