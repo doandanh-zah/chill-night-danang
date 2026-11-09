@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-09T10:38:13.521Z",
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "deploy": "dep-dboq2uou01pc7382nn30",
+  "commit": "b0ebbd3a0b4f27785336f9f29d1e470c35a78b25",
+  "roomsCreated": 10,
+  "roomsReleased": 10,
+  "checks": {
+    "exactProductionPreviewLocalOrigins": true,
+    "foreignDenied": true,
+    "tenRoomsAcceptedEleventhRefused": true,
+    "brokerBurstCoalesced": true,
+    "ownedRoomsReleased": true
+  },
+  "issuedCredentialGroups": 1,
+  "passed": true
+}

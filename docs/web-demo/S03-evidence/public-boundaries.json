@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-09T10:29:14.630Z",
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "checks": [
+    {
+      "path": "/readyz",
+      "origin": "https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app",
+      "status": 200,
+      "allowOrigin": "https://chill-night-danang-git-codex-web-demo-i-0954af-lilzahs-projects.vercel.app"
+    },
+    {
+      "path": "/readyz",
+      "origin": "http://127.0.0.1:5193",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:5193"
+    },
+    {
+      "path": "/readyz",
+      "origin": "https://unrelated.invalid",
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "path": "/api/ice",
+      "authenticated": false,
+      "status": 401
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-09T10:26:18.877Z",
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "players": 2,
+  "scope": "Public HTTPS/WSS admission + existing managed TURN; one machine, fake microphones, no gameplay/physical-Wi-Fi claim",
+  "relayOnly": true,
+  "maxDurationSeconds": 165,
+  "maxSampledTransportBytes": 33554432,
+  "idleStateBeforeTest": "unknown; no health request is sent before the host browser readiness probe",
+  "checks": {
+    "publicAdmissionAndWss": true,
+    "starRoundTrip": true,
+    "forcedRelayVoice": true,
+    "forcedRelayData": true
+  },
+  "errors": [],
+  "sampledTransportBytes": 181575,
+  "hostReadyAndAdmissionMs": 2435,
+  "warmup": [
+    {
+      "phase": "warming-service",
+      "code": "cold-start",
+      "attempt": 1,
+      "elapsedMs": 0,
+      "timeoutMs": 90000
+    },
+    {
+      "phase": "service-ready",
+      "elapsedMs": 259
+    }
+  ],
+  "voice": [
+    {
+      "connected": 1,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 21611,
+      "receivedDelta": 19741
+    },
+    {
+      "connected": 1,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 19842,
+      "receivedDelta": 21510
+    }
+  ],
+  "voicePairs": 1,
+  "dataPaths": [
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    }
+  ],
+  "health": {
+    "service": "cnd-network",
+    "network": "cnd-internet-1",
+    "relayReady": true
+  },
+  "readiness": {
+    "ready": true,
+    "relayReady": true,
+    "mode": "internet"
+  },
+  "passed": true
+}

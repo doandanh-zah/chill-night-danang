@@ -27,7 +27,7 @@ export class PoseTrack {
 
   // ts: sender performance.now() in ms; now: receiver performance.now().
   push(ts, x, z, yaw, by, now = performance.now()) {
-    if (!Number.isFinite(ts) || ts <= this.lastTs) return;
+    if (![ts, x, z, yaw, now].every(Number.isFinite) || (by !== undefined && !Number.isFinite(by)) || ts <= this.lastTs) return;
     this.lastTs = ts;
     const off = now - ts;
     if (this.offset === null || off < this.offset) this.offset = off;

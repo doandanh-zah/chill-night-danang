@@ -1,0 +1,58 @@
+# Linux host with a public IP. No resource is created by this file alone.
+services:
+  network:
+    build:
+      context: ../..
+      dockerfile: infra/network/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+      NETWORK_ORIGINS: ${NETWORK_ORIGINS:?Set exact Vercel/custom frontend origins}
+      TURN_HOST: ${TURN_HOST:?Set DNS-only TURN hostname}
+      TURN_TLS_PORT: ${TURN_TLS_PORT:-5349}
+      TURN_SHARED_SECRET_FILE: /run/secrets/turn_secret
+      NETWORK_MAX_ROOMS: ${NETWORK_MAX_ROOMS:-1}
+      NETWORK_TRUST_PROXY: 'true'
+    secrets: [turn_secret]
+    ports: ['127.0.0.1:8787:8787']
+    read_only: true
+    tmpfs: ['/tmp']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SIGNAL_HOST: ${SIGNAL_HOST:?Set signaling hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+  turn:
+    image: coturn/coturn:4.6.3
+    restart: unless-stopped
+    network_mode: host
+    entrypoint: ['/bin/sh', '/opt/cnd/turn-entrypoint.sh']
+    environment:
+      TURN_HOST: ${TURN_HOST:?Set TURN hostname}
+      TURN_PUBLIC_IP: ${TURN_PUBLIC_IP:?Set routable server IPv4}
+      TURN_TLS_PORT: ${TURN_TLS_PORT:-5349}
+      TURN_MIN_PORT: ${TURN_MIN_PORT:-49160}
+      TURN_MAX_PORT: ${TURN_MAX_PORT:-49559}
+    secrets: [turn_secret]
+    volumes:
+      - ./turn-entrypoint.sh:/opt/cnd/turn-entrypoint.sh:ro
+      - ${TURN_CERT_DIR:?Directory with fullchain.pem and privkey.pem}:/tls:ro
+    tmpfs: ['/run/cnd:uid=65534,gid=65534,mode=0700']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+secrets:
+  turn_secret:
+    file: ${TURN_SECRET_FILE:?Private file containing 32+ random bytes}
+volumes:
+  caddy_data:
+  caddy_config:

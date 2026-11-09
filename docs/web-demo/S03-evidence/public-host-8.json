@@ -1,0 +1,419 @@
+{
+  "date": "2026-11-09T10:27:37.051Z",
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "players": 8,
+  "scope": "Public HTTPS/WSS admission + existing managed TURN; one machine, fake microphones, no gameplay/physical-Wi-Fi claim",
+  "relayOnly": true,
+  "maxDurationSeconds": 165,
+  "maxSampledTransportBytes": 33554432,
+  "idleStateBeforeTest": "unknown; no health request is sent before the host browser readiness probe",
+  "checks": {
+    "publicAdmissionAndWss": true,
+    "starRoundTrip": true,
+    "forcedRelayVoice": true,
+    "forcedRelayData": true
+  },
+  "errors": [],
+  "sampledTransportBytes": 4847531,
+  "hostReadyAndAdmissionMs": 1503,
+  "warmup": [
+    {
+      "phase": "warming-service",
+      "code": "cold-start",
+      "attempt": 1,
+      "elapsedMs": 0,
+      "timeoutMs": 90000
+    },
+    {
+      "phase": "service-ready",
+      "elapsedMs": 273
+    }
+  ],
+  "voice": [
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 147238,
+      "receivedDelta": 140451
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 143409,
+      "receivedDelta": 141011
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 143409,
+      "receivedDelta": 141011
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 143416,
+      "receivedDelta": 141099
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 143409,
+      "receivedDelta": 141099
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 143409,
+      "receivedDelta": 141099
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 137704,
+      "receivedDelta": 141913
+    },
+    {
+      "connected": 7,
+      "paths": [
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "sentDelta": 137704,
+      "receivedDelta": 141913
+    }
+  ],
+  "voicePairs": 28,
+  "dataPaths": [
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    },
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    },
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    },
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    },
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    },
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    },
+    {
+      "localType": "relay",
+      "remoteType": "relay",
+      "relayProtocol": "udp"
+    }
+  ],
+  "health": {
+    "service": "cnd-network",
+    "network": "cnd-internet-1",
+    "relayReady": true
+  },
+  "readiness": {
+    "ready": true,
+    "relayReady": true,
+    "mode": "internet"
+  },
+  "passed": true
+}
