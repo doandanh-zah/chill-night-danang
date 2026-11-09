@@ -1,5 +1,17 @@
 {
   "pass": true,
+  "convoyAttempts": 102,
+  "convoySpawns": 58,
+  "passingSnapshots": 6,
+  "firstConvoy": {
+    "x": 374,
+    "z": 370,
+    "escape": {
+      "x": 378.5,
+      "z": 370,
+      "reachable": true
+    }
+  },
   "boundary": "actual source CPU only; no rendering or browser gameplay",
   "seed": 31415,
   "elapsed": 30.16666666666743,
@@ -11,7 +23,7 @@
   "tourists": 6,
   "vendorRoute": 89,
   "vendor": "driving",
-  "snapshotBytes": 8860,
+  "snapshotBytes": 8855,
   "legacyCityQuest": true,
   "legacyFuses": 0
 }

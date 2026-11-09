@@ -24,6 +24,6 @@ export function createSectionValidators({anchors,playerIds,streetVersion}){
   street:(s,run)=>rec(s)&&s.version===streetVersion&&s.roundId===run.roundId&&uint(s.revision)&&num(s.now)&&typeof s.active==='boolean'&&['explore','offering','won','lost'].includes(s.phase)&&
    point(s.vendor)&&shopIds.has(s.vendor.id)&&num(s.vendor.yaw)&&num(s.vendor.speed)&&['driving','braking','stopped','departing'].includes(s.vendor.state)&&num(s.vendor.stoppedUntil)&&typeof s.vendor.crossing==='boolean'&&
    Array.isArray(s.tourists)&&s.tourists.length<=12&&s.tourists.every(t=>touristIds.has(t.id)&&point(t)&&num(t.yaw)&&['wandering','noticing','waiting','thanking','refusing','leaving'].includes(t.state)&&uint(t.window)&&num(t.until))&&
-   rec(s.convoy)&&uint(s.convoy.serial)&&['idle','approaching','passing','cleared'].includes(s.convoy.state)&&Array.isArray(s.convoy.riders)&&s.convoy.riders.length<=5&&s.convoy.riders.every(point)&&Array.isArray(s.cues)&&s.cues.length<=12&&s.cues.every(e=>typeof e.eventId==='string'&&typeof e.kind==='string'&&num(e.at)&&num(e.expiresAt))
+   rec(s.convoy)&&uint(s.convoy.serial)&&['idle','approaching','passing','cleared'].includes(s.convoy.state)&&Array.isArray(s.convoy.riders)&&s.convoy.riders.length<=5&&s.convoy.riders.every(r=>rec(r)&&typeof r.id==='string'&&typeof r.active==='boolean'&&(!r.active||point(r)&&num(r.yaw)))&&Array.isArray(s.cues)&&s.cues.length<=12&&s.cues.every(e=>typeof e.eventId==='string'&&typeof e.kind==='string'&&num(e.at)&&num(e.expiresAt))
  };
 }
