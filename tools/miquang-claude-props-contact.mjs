@@ -26,6 +26,11 @@ const shots = [
   ['contact-flashlight-low', { ids: all, mode: 'flash', quality: 'low', cols: 6, cell: 300 }],
   ['contact-hero-closeups', { ids: heroes, mode: 'neutral', quality: 'high', cols: 4, cell: 450, zoom: 1.12 }],
 ];
+const focus = ['bottled_water', 'stove_frame', 'rice_noodles'];
+for (const [label, mode] of [['neutral', 'neutral'], ['streetlight', 'street'], ['flashlight', 'flash']]) {
+  for (const quality of ['high', 'low']) shots.push([`focus-${label}-${quality}`, { ids: focus, mode, quality, cols: 3, cell: 460, zoom: 1.08 }]);
+}
+shots.push(['focus-back-neutral-high', { ids: focus, mode: 'neutral', quality: 'high', cols: 3, cell: 460, zoom: 1.08, az: .62 + Math.PI }]);
 const pick = which === 'all' ? shots : shots.filter(([n]) => n.includes(which));
 for (const [name, opts] of pick) {
   const { w, h } = await page.evaluate(async o => window.contactSheet({ ...o, assets: window.assets }), opts);
