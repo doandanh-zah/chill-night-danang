@@ -1,0 +1,668 @@
+{
+  "date": "2026-11-09T09:49:26.983Z",
+  "scope": "8 contexts / 1 machine / fake microphone / isolated network fixture",
+  "checks": {
+    "concurrentEight": true,
+    "ninthRejected": true,
+    "versionRejected": true,
+    "dataStar": true,
+    "fakeMic28Pairs": true,
+    "muteDeafen": true,
+    "inputReplacement": true,
+    "voiceRetry": true,
+    "signalingReconnect": true,
+    "leaveRejoin": true,
+    "lateJoinBlocked": true,
+    "lockedDataReconnect": true,
+    "iceRotationWithIdentityPreserved": true,
+    "autoplayRecoveryFixture": true,
+    "hostLoss": true,
+    "denialAndCloseDuringPromptFixture": true,
+    "teardown": true
+  },
+  "errors": [],
+  "relayOnly": false,
+  "resources": {
+    "browserCpuSeconds": 11.885351,
+    "cpuCoresAverage": 1.481409821762433,
+    "browserRssMiB": 1783.125,
+    "scope": "Chromium incl. 8 contexts, audio encoding/decoding, controls, ninth/version-rejection pages already closed; no 3D. Other streams/system load can affect timings."
+  },
+  "voice": {
+    "seconds": 8.023,
+    "pairs": 28,
+    "peers": [
+      {
+        "connected": 7,
+        "uploadKbps": 267.09015679769306,
+        "downloadKbps": 265.03048934643584,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 264.93943408368347,
+        "downloadKbps": 265.32261594316395,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 264.9403782104592,
+        "downloadKbps": 265.3235579912037,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 264.9257441868515,
+        "downloadKbps": 265.30890731480844,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 264.8205033512912,
+        "downloadKbps": 265.3233946954306,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 265.15313289107473,
+        "downloadKbps": 265.28884380675595,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 265.1602200532554,
+        "downloadKbps": 265.2959301724323,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      },
+      {
+        "connected": 7,
+        "uploadKbps": 265.14935321503833,
+        "downloadKbps": 265.285062052145,
+        "packetsLostDelta": 0,
+        "maxBitrates": [
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ],
+          [
+            40000
+          ]
+        ],
+        "paths": [
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          },
+          {
+            "localType": "host",
+            "remoteType": "host",
+            "protocol": "udp"
+          }
+        ]
+      }
+    ]
+  },
+  "network": {
+    "phase": "hosting",
+    "host": true,
+    "mode": "managed",
+    "relayReady": false,
+    "relayOnly": false,
+    "peers": 7,
+    "counters": {
+      "received": 66,
+      "sent": 155,
+      "rejected": 0,
+      "backpressure": 0
+    },
+    "links": [
+      {
+        "admitted": true,
+        "ageMs": 163,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 1,
+        "bytesSent": 2756,
+        "bytesReceived": 2573
+      },
+      {
+        "admitted": true,
+        "ageMs": 3104,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 1,
+        "bytesSent": 2757,
+        "bytesReceived": 2620
+      },
+      {
+        "admitted": true,
+        "ageMs": 3098,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 1,
+        "bytesSent": 2757,
+        "bytesReceived": 2623
+      },
+      {
+        "admitted": true,
+        "ageMs": 3103,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 1,
+        "bytesSent": 2757,
+        "bytesReceived": 2624
+      },
+      {
+        "admitted": true,
+        "ageMs": 3094,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 0,
+        "bytesSent": 2722,
+        "bytesReceived": 2623
+      },
+      {
+        "admitted": true,
+        "ageMs": 3101,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 2,
+        "bytesSent": 2723,
+        "bytesReceived": 2622
+      },
+      {
+        "admitted": true,
+        "ageMs": 3104,
+        "state": "connected",
+        "ice": "connected",
+        "localType": "host",
+        "remoteType": "host",
+        "protocol": "udp",
+        "rttMs": 1,
+        "bytesSent": 2757,
+        "bytesReceived": 2621
+      }
+    ]
+  },
+  "passed": true,
+  "validationScope": "Commit-only git archive; no uncommitted S01/S02/S04/S05 snapshot source; transport fixture, not gameplay",
+  "implementationCommit": "24b2247fde6a33337b26635ef5653d868232deb0"
+}

@@ -1,6 +1,8 @@
 docs/web-demo/S03-INTEGRATION.md
 docs/web-demo/S03-REPORT.md
 docs/web-demo/S03-evidence/build.txt
+docs/web-demo/S03-evidence/commit-only-browser.json
+docs/web-demo/S03-evidence/commit-only-build.txt
 docs/web-demo/S03-evidence/committed-paths.txt
 docs/web-demo/S03-evidence/dependency-audit.json
 docs/web-demo/S03-evidence/network-browser.json
