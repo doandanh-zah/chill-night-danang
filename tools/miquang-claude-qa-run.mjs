@@ -10,17 +10,17 @@ const args = process.argv.slice(2), arg = name => { const i = args.indexOf(name)
 const filter = arg('--only'), out = arg('--out');
 const suites = ['economy', 'ritual', 'street', 'authority', 'network', 'world'];
 const NOT_RUNNABLE = [
-  ['V01', 'Closed building walls in every camera heading', 'scripted-browser', 'Needs S01 scene render; GPU queue owned by S01/S04 and C3 was told not to benchmark alongside them.'],
-  ['V02', 'Flashlight readability at distance, on items and faces', 'scripted-browser', 'Needs integrated render plus S04 torch; S04 reports light probe pending visual measurement.'],
-  ['V03', 'Item visuals (C2 adapter) under street light and torch', 'scripted-browser', 'Phase 2, after C2 is pushed.'],
-  ['V04', 'Whole solo round played end to end in the browser, ghost live', 'scripted-browser', 'No integrated Game (S02 Game/main wiring not yet delivered).'],
-  ['V05', 'Two-context co-op in one browser with real Net', 'scripted-browser', 'No integrated build.'],
-  ['V06', 'Eight contexts, one machine: packet and economy regression', 'scripted-browser', 'No integrated build; one-machine contexts are not eight devices.'],
-  ['M01', 'Voice across peers using scripted fake microphones', 'scripted-fake-microphones', 'No integrated build; fake microphones prove signalling only.'],
+  ['V01', 'Closed building walls in every camera heading', 'scripted-browser', 'This CPU runner does not capture the combined scene; inspect separately source-pinned city/game browser evidence.'],
+  ['V02', 'Flashlight readability at distance, on items and faces', 'scripted-browser', 'This CPU runner does not measure readability; inspect source-pinned S04 and combined-game render evidence.'],
+  ['V03', 'Item visuals (C2 adapter) under street light and torch', 'scripted-browser', 'C2 is integrated; this CPU runner does not render props in the actual Game scene.'],
+  ['V04', 'Whole solo round played end to end in the browser, ghost live', 'scripted-browser', 'Game is integrated; this CPU runner does not perform a live browser playthrough.'],
+  ['V05', 'Two-context co-op in one browser with real Net', 'scripted-browser', 'Requires separately recorded real-Net browser verification; not executed by this CPU runner.'],
+  ['V06', 'Eight contexts, one machine: packet and economy regression', 'scripted-browser', 'Requires a separate eight-context run; one-machine contexts are not eight devices.'],
+  ['M01', 'Voice across peers using scripted fake microphones', 'scripted-fake-microphones', 'Requires separate browser verification; scripted fake microphones cannot prove human voice clarity.'],
   ['P01', 'Physical phones: FPS, heat, touch', 'physical-device', 'Requires owner hardware.'],
   ['P02', 'Eight devices on different networks with relay and mic', 'physical-device', 'Requires owner hardware and networks.'],
   ['P03', 'Bánh bao call intelligibility by ear; ghost/convoy audio', 'physical-device', 'Requires listening on real speakers; S05 reports no approved voice asset.'],
-  ['G01', 'Ghost pursuit progresses while culled; capture reaches loseTeamLife once', 'scripted-browser', 'No V2 AI integration delivered yet.'],
+  ['G01', 'Ghost pursuit progresses while culled; capture reaches loseTeamLife once', 'scripted-browser', 'AI is integrated; this CPU runner does not drive the combined browser scene with live culling.'],
 ];
 
 const all = [];
