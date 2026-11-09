@@ -1,0 +1,19 @@
+{
+  "source": "9e68dc0c26cdac96beed261c71cd67abba183666",
+  "files": {
+    "src/game.js": "671a05e4507fa5efd6cf878fbd96f79d2da84976198ef8661153b7d635e12303",
+    "tools/s02-capture-game.test.mjs": "26257c9d36e19e9b14a2facdf37e066b9cd81aba2d8953bf87b666186e7d39f8"
+  },
+  "checks": {
+    "combined": {
+      "passed": 62,
+      "failed": 0
+    },
+    "viteBuild": {
+      "exitCode": 0,
+      "modules": 165
+    },
+    "standaloneS06Motion": "Not executed: local shared dependencies lack sharp; module load failed. No dependency changes."
+  },
+  "boundary": "CPU accepted-authority/full-S03-reader event drives actual Game world-view method; actor delivery is a pose spy. No GPU/AI capture/visual naturalness evidence."
+}
