@@ -27,11 +27,20 @@ export function chooseNavigationTarget(targets,snapshot,actorId,modules){
  const steps=[...(objective?.kitchen.steps||[]).map(step=>({step,branch:'kitchen'})),...(objective?.altar.steps||[]).map(step=>({step,branch:'altar'}))].filter(({step})=>step.kind!=='wait');
  const ready=steps.find(({step})=>{const item=required(step);return item?inv[item]>0:step.kind!=='place_offering';});
  if(ready)return branchTarget(ready.branch);
+ const recovered=targets.find(t=>t.type==='drop'&&t.itemId&&steps.some(({step})=>step.itemId===t.itemId||step.alternatives?.includes(t.itemId)));
+ if(recovered)return recovered;
  const need=steps.find(({step})=>required(step)&&required(step)!=='mi_quang'),item=need&&required(need.step);
  if(need?.step.alternatives){const free=targets.find(t=>t.type==='drop'&&need.step.alternatives.includes(t.itemId));if(free)return free;}
  if(item&&e.items[item]?.price<=wallet){if(item==='banh_bao')return targets.find(t=>t.type==='vendor');const shop=targets.find(t=>t.type==='shop'&&e.shops[t.id]?.stock[item]>0);if(shop)return shop;}
  if(inv.bottled_water>0)return targets.find(t=>t.type==='tourist')??targets[0];
+ const waterDrop=targets.find(t=>t.type==='drop'&&t.itemId==='bottled_water');if(waterDrop)return waterDrop;
  const waterPrice=e.items.bottled_water?.price;
  if(wallet>=waterPrice){const water=targets.find(t=>t.type==='shop'&&e.shops[t.id]?.stock.bottled_water>0);if(water)return water;}
  return targets.find(t=>t.action?.kind==='cash_pickup')??targets[0];
+}
+
+// Co-located recovery drops must remain selectable when an unrelated stack is full.
+export function chooseInteractionTarget(targets,snapshot,actorId,modules,{selectedId,lineOfSight=()=>true}={}){
+ const reachable=targets.filter(t=>t.distance<=(t.range??(t.type==='drop'?2.5:2.8))&&lineOfSight(t));
+ return reachable.find(t=>t.id===selectedId)??reachable.find(t=>t.id===chooseNavigationTarget(targets,snapshot,actorId,modules)?.id)??reachable[0];
 }
