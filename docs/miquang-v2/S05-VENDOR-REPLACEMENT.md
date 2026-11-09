@@ -1,33 +1,34 @@
-# Vendor call replacement auditions — 10 November 2026
+# Approved vendor A — 10 November 2026
 
-Current audition: `src/miquang/audio/audition/vendor-maenavarro-new-10s.mp3`, exactly 0.00–10.00s of the different 42.515351s publisher file. [Original page](https://tiengdong.com/tieng-rao-banh-bao) credits **maenavarro0929.Tt**, via TiếngĐộng.com. Publisher describes a hot-bun street call. Actual words/quality await user listening; no agent-heard or ASR transcript is claimed.
+User selected **A**: “A ok đấy”. `createMiquangAudio({engine:audio})` now defaults to the exact user-heard `src/miquang/audio/audition/vendor-maenavarro-new-10s.mp3`. It is80,950bytes, SHA256 `dd911fd3131451cd732f272de9529322a131d13850898e12b60ad657ed36ac5c`; no re-encode/replacement after selection. `vendorSpeech:null` remains an explicit opt-out. Root's existing prepare/install/start wiring needs no main/Game/RTC edit.
 
-## Immediate paths and source
+The original input is42.515351s/597,729bytes, SHA256 `8194c7a06ebc5bb589ba19f5cbe4d754242282e16cbd6e8227ec4bb89ab3954e`. [Source page](https://tiengdong.com/tieng-rao-banh-bao) credits **maenavarro0929.Tt via TiếngĐộng.com**. Processing:0–10s, mono24kHz/64kbps, -20LUFS/true-peak target-6dB and short edge fades. Original last~2.1s is quiet. Runtime now preserves10s rather than truncating at7.2s.
 
-- MP3: `src/miquang/audio/audition/vendor-maenavarro-new-10s.mp3`.
-- WAV: `/private/tmp/chillnight-miquang-v2-20261109/s05-evidence/vendor-replacement/vendor-maenavarro-new-10s.wav`.
-- One-clip page: `src/miquang/audio/audition/review-maenavarro.html`, no autoplay/WebGL.
-- Current pointer: audition/CURRENT-SOURCE.json → MAENAVARRO-SOURCE.json; backup → MINHTRUONG-SOURCE.json.
+[Publisher usage statement](https://tiengdong.com/copyright) offers free project use, requests source credit and disclaims third-party ownership guarantees. Custom publisher permission, not CC0/CC BY; original performer/date/ownership not independently established. Exact page/input/derived/permission hashes and actual user quote are in MAENAVARRO-SOURCE.json, CURRENT-SOURCE.json and PUBLISHER-PERMISSION.json. Full original inputs/HTML remain local staging. No new recuts of rejected/backup sources, TTS, ASR, contact or paid resource.
 
-The current original file is 597,729 bytes, SHA256 `8194c7a06ebc5bb589ba19f5cbe4d754242282e16cbd6e8227ec4bb89ab3954e`. It came from the observed direct MP3 on that page, not from either rejected input or the 44s backup. Metadata records exact download/page/permission/derived hashes, credited uploader and trim. Processing only: mono24kHz, -20LUFS/true-peak target-6dB, edge fades, 64kbps MP3; no EQ, TTS, added words or recycled cuts. Full inputs/HTML stay in local staging, not Git.
+## Runtime and credits handoff
 
-[Publisher's usage statement](https://tiengdong.com/copyright) offers free project use with requested source credit and disclaims third-party ownership guarantees. This is custom permission, not CC0/CC BY; original performer/date/ownership is not independently established. Shared proof: PUBLISHER-PERMISSION.json. Attribution: **maenavarro0929.Tt via TiếngĐộng.com**, with source link. This is an audition under the stated grant; no automatic runtime activation or invented legal approval process.
+- One-shot10s, never a loop. Adapter minimum18s cooldown; host calls every20s (10s nominal quiet after each full clip). Caption/cue TTL10s.
+- Native panner follows rendered rider position/height. Stopped state fades an existing call over120ms and suppresses fresh call/caption. Range26m/suppression/reset/dispose also stop handles.
+- Separate vendor gain on engine.sfx ducks to40% during speaking/dialog; ambient/kitchen to38%. RTC voice graph is unchanged. Master mute remains effective.
+- `.vendorCredit` returns `{text,sourceURL,permissionURL,license}`. `APPROVED_VENDOR_SPEECH` also exported from audio/index.js. **Root/S02 must render this in the actual game's credits UI**, outside S05 ownership. Text and links: audio/CREDITS.md. No claim that shell credits are already wired.
 
-## Actual user decisions, preserved separately
+## Preserved user decisions
 
-| Source | Actual decision | State |
+| Source | Actual decision | Runtime |
 |---|---|---|
-| Freesound642289; 7.2s/12s cuts | “Không rõ hoặc không đúng — tìm bản khác” | Rejected source family; no recuts. |
-| TiếngĐộng own-credited 94s; 0–8s audition | “Chưa đúng, tìm mẫu khác” | Rejected source family; no recuts. |
-| MinhTruong.Ty 44s; 0–10s audition | “Cũng hơi hơi thôi, giữ làm phương án phụ, tìm cái khác nữa” | **Backup, not rejected, not enabled.** |
-| maenavarro0929.Tt 42.515s; 0–10s audition | Awaiting user listening/selection | Current new audition; runtime off. |
+| Freesound642289 | “Không rõ hoặc không đúng — tìm bản khác” | Rejected, off |
+| TiếngĐộng94s cô bác ơi | “Chưa đúng, tìm mẫu khác” | Rejected, off |
+| MinhTruong.Ty44s | “Cũng hơi hơi thôi, giữ làm phương án phụ, tìm cái khác nữa” | Backup, off |
+| maenavarro0929.Tt42.515s, A0–10s | “A ok đấy” | Approved, default |
 
-Old source/audio/page hashes are retained. SOURCE.json/CONTEXT-SOURCE.json/REJECTIONS.json and old review pages show the two rejections. The historical36s after-candidate mix contains rejected642289, so it is not a current approved demo. MINHTRUONG-SOURCE.json/review-minhtruong.html show the explicit backup decision. REPLACEMENT-SOURCE.json/review-replacement.html retain the rejected94s record. Current source does not reuse any of those audio inputs.
+Historical `after-candidate.mp3`/old36s mix contain rejected642289 and remain historical only. Current pointer explicitly selects approvedA; backup and rejection records remain separate.
 
-Root separately prepared a northern-style option; S05 did not duplicate or select it. This delivery remains the43s-page option requested, with one current short audition and the prior44s backup preserved.
+## Verification
 
-## Actual checks and remaining boundary
+- Actual Chromium OfflineAudioContext, GPU disabled: exact HTTP file hash and only-A fetch; decoded10s/non-looping source; audible PCM beyond7.2s; natural end;18s cooldown; native left/right panner; actual vendor duck ratio0.400000007; unchanged voice bus sample difference0; stop/master/teardown RMS0; replay and stale-ID rejection; actual StreetView stopped/reset/heightAt/dispose bridge. Intentional callback failure drains rendering and propagates; runner watchdog55s with cleanup. Evidence: S05-evidence/approved-A-offline.json.
+-36s actual approved-A mix peak~0.104 (pre-limiter), source peak6/8; no clipping. Caption host timing3 calls at~1/21/41.05s,10s TTL and no stopped calls: approved-vendor-cadence.json. Existing view and899 interpolation checks pass.
+- Exact original/page/permission hash checks and full ffmpeg decode10s: approved-vendor-file.json. Portable check reports primaryFilesVerified:false unless those three input paths are supplied with --probe.
+- Standalone Vite build includes approvedA80,950bytes and the five ambient sources, with no backup/rejected asset in its output.
 
-`node src/miquang/audio/verification/verify-vendor-replacement.mjs` verifies current clip hash, distinct input from rejected sources/backup, attribution/permission metadata, both rejection decisions, backup preservation and runtime-off state. Optional `--probe source.mp3 publisher.html permission.html` checks three actual primary-file hashes, fully decodes current audio and checks10s duration. Strict actual run passed: S05-evidence/vendor-maenavarro-audit.json. Earlier MinhTruong/94s audits are historical states before user feedback, not their current selection status. Portable mode explicitly reports primaryFilesVerified:false/decodeRequested:false.
-
-Legacy642289 check now distinguishes agent-not-heard from actual user rejection: vendor-rejected-audit.json. No GPU, mic/RTC, long ASR, paid resource or unrelated game/mix suite was used. No engine/main/Game/runtime configuration changed. User hearing/choice remains the product acceptance boundary; neither current nor backup voice is enabled automatically.
+Local audio outputs: `/private/tmp/chillnight-miquang-v2-20261109/s05-evidence/audio-approved-A/S05-approved-A-mix.wav` and `S05-approved-A-vendor-lifecycle.wav`. User heard/approved standaloneA; agent/hardware/game-mix listening was not performed. Fake scene/actor fixtures do not prove combined city/model/browser performance, actual mic/RTC, physical devices or multiplayer acceptance. No merge or production deploy.
