@@ -1,6 +1,6 @@
 # S06 actors report — implementation ready, visual verification queued
 
-2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Implementation SHA/PR will be recorded after commit. Original shared WIP and SSD originals were preserved.
+2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Reviewed implementation SHA: `832c1dfcbef1489f4d01455b44bd419d069862f7` (includes initial `fe43fd5af5b5d93a1e28e760c1adc379eab2c203`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . The report-only commit after this SHA does not change runtime/assets. Original shared WIP and SSD originals were preserved.
 
 ## Completed
 
@@ -19,9 +19,12 @@
 - `node tools/miquang-actors/verify.mjs` PASS: all vehicle meshes finite/in-budget and sensible bounds; rotating wheels; both real GLB LODs parsed on CPU with real geometry/skin/motion and separately decoded image metadata; expected 21-joint skins/7 clips, normalized skin weights, sampled finite deformations; first-person hide/world light vectors; 7 actor instances including five kinds; deferred shared destruction and exactly-once geometry dispose.
 - CPU GLTF test removes texture references only to avoid DOM image decode; image data and size are checked separately using sharp. This is not WebGL shading proof.
 - `npm run build` PASS (117 modules); inherited main-bundle size warning remains. The base game's build does not prove S02 wired these new adapters; gallery imports and CPU imports validate them independently.
-- `git diff --check` PASS; CPU Blender build and 21 deformation-bound samples recorded. Same source hashes before/after. No original repo reset/stash/clean or SSD mutation.
+- `git diff --check` PASS; CPU Blender build and 21 deformation-bound samples recorded. Hand reaches >0.4m in capture and walk foot moves >0.1m; failed selected-asset loads reject and clean partial resources even when the progress callback throws. Same source hashes before/after. No original repo reset/stash/clean or SSD mutation.
 
-Evidence: `s06-evidence/source-ghost.json`, `runtime-inventory.json`, `blender-build.json`, `cpu-verification.json`. Reproducible tooling in `tools/miquang-actors/`.
+- HTTP fixture: gallery HTML/JS, adapter JS, both ghost GLBs, fallback player and credit sidecar return200; fetched GLB hashes match disk. No browser/GPU interpretation implied.
+- Actual S05 view/simulation snapshot → S06 adapter CPU boundary: 30 ticks PASS, vendor/tourist created with no missing kinds, injected ground height/headlights/cleanup work. Synthetic road/collision callbacks; exact imported S05 source hashes recorded.
+
+Evidence: `s06-evidence/http-verification.json`, `street-cpu-integration.json`, `source-ghost.json`, `runtime-inventory.json`, `blender-build.json`, `cpu-verification.json`. Reproducible tooling in `tools/miquang-actors/`.
 
 ## Outstanding / acceptance limits
 

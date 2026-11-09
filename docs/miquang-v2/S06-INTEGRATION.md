@@ -1,6 +1,6 @@
 # S06 actors — integration contract
 
-Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+Implementation SHA `832c1dfcbef1489f4d01455b44bd419d069862f7`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
 
 ## Frozen entry points
 
@@ -15,7 +15,7 @@ pursuer.update({x:ghost.x, y:heightAt(ghost.x,ghost.z), z:ghost.z,
   yaw:ghost.yaw, state:'chasing', speed:5, cameraDistance:12}, dt);
 ```
 
-Kinds: `player`, `pursuer`, `tourist`, `vendor_rider`, `rowdy_rider`. Vehicle kinds include their rider and complete vehicle; do not add a separate standing person. Vehicle geometry is original stylized authored art and still needs art review. Player/tourist use the **existing development MPFB fallback**, not a new selected player. Read `actor.assetStatus` and `actorAssets.status`; do not claim selected-player replacement completed.
+Kinds: `player`, `pursuer`, `tourist`, `vendor_rider`, `rowdy_rider`. Vehicle kinds include their rider and complete vehicle; do not add a separate standing person. Vehicle geometry is original stylized authored art and still needs art review. Optional player `appearance.color` tints a per-instance clothing material without modifying shared materials/textures. Player/tourist use the **existing development MPFB fallback**, not a new selected player. Read `actor.assetStatus` and `actorAssets.status`; do not claim selected-player replacement completed.
 
 `update(pose,dt)` accepts world-metre `{x,y,z,yaw,pitch,speed,state,animation,cameraDistance,visible,firstPerson,on,torchOn,headlights,steer}`; y is ground/road height, yaw 0 faces +Z, positive pitch points upward. `animation` accepts idle/walk/run/turn/chase/capture/death; recognized simulation states map capturing/attack→capture, chasing→chase, dead→death, turning→turn. Unknown simulation states fall back to a known animation or speed. No network or authoritative state is mutated. Time steps are clamped to 0.1s for view-only motion.
 
@@ -52,4 +52,4 @@ S02 must expose **Ghost (3d-inktober2019), rocco_caprio, CC BY 4.0**, source and
 
 No newly selected player file was found in the supplied SSD folder. `docs/CHARACTER_MODELS.md` contains old proposals awaiting approval, not a user selection. The current source contains this ghost and an unrelated withdrawn N1 folder. This blocks claiming full selected-player acceptance; it does not block integration of the ghost/vehicle pipeline.
 
-CPU verification, build and source hashes passed. GPU preview slot requested via status; isolated studio capture harness is prepared but must run only after S01 releases its slot. Combined game integration, first-person capture collision in actual gameplay, network/phone/frame-time validation and final art/gait approval remain coordinator-owned acceptance gates. No merge or production deployment.
+CPU verification, build, HTTP-delivered GLB hashes and actual S05-view/snapshot CPU-boundary fixture passed. S05 test source file hashes are recorded in `s06-evidence/street-cpu-integration.json`; roads/collision were synthetic. GPU preview slot requested via status; isolated studio capture harness is prepared but must run only after S01 releases its slot. Combined game integration, first-person capture collision in actual gameplay, network/phone/frame-time validation and final art/gait approval remain coordinator-owned acceptance gates. No merge or production deployment.
