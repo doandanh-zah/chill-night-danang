@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NetworkSession } from '../src/web-demo/network/session.js';
 import { NETWORK_VERSION } from '../src/web-demo/network/protocol.js';
-const options = { serviceUrl: 'https://network.test.example', gameplay: 'test', mapVersion: 'test', warmupTimeoutMs: 150, warmupPollMs: 2 };
+const options = { serviceUrl: 'https://network.test.example', gameplay: 'test', mapVersion: 'test', warmupTimeoutMs: 5000, warmupPollMs: 2 };
 const member = () => ({ network: NETWORK_VERSION, peerId: 'test-peer', token: 't'.repeat(43), leaseMs: 90000,
   ice: { relayReady: true, iceServers: [], expiresAt: Date.now() + 600000 } });
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });

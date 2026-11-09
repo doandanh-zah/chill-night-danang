@@ -41,3 +41,8 @@ Latest coordinator authorization replaces the old no-commit rule: S03 may commit
 
 
 Release hosting adjustment: root relayed explicit user authorization for production origin. The same FREE single-instance service will use `NETWORK_MAX_ROOMS=10` and exact `https://chillnight.thezah.space` in addition to the approved preview and local 5193 origins. This is a room-admission cap, not an 80-simultaneous-device performance proof. Existing broker requests are coalesced/cached in server memory for 30 s to respect its 40/min burst guard; session bearer auth still runs per request and the actual 2-hour credential expiry is unchanged. No runtime master token is cached or copied.
+
+
+Foreground privacy compatibility restored: `Voice.foreground=true` by default; **`setForeground(active)` is supported again**, preserving the user's `muted` preference. Call with `false` before/when the app enters background and with `true` on foreground resume. Background refuses new capture, immediately disables the current sender track, stops pending captured streams and invalidates delayed permission/replacement completions (even if the app resumes before completion). `sample()` returns zero in background. Capture finalization reapplies current mute/foreground state after awaits. A pending cancelled replacement rebuilds calls using the retained input/silence, preventing an ended temporary track from getting stuck in senders. `status().foreground` is exposed. S02/root owns document/Android visibility hook wiring and full Android release verification.
+
+Root-authorized release-preview exact origin is also included: `https://chill-night-danang-git-codex-web-demo-p-7366e5-lilzahs-projects.vercel.app`. No wildcard, DNS change or frontend deploy is performed by S03.
