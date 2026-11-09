@@ -1,0 +1,58 @@
+{
+  "kind": "main-plus-NetworkSession-readiness-HTTP",
+  "renderAndPeer": "spies; no GPU/mic/public service",
+  "checks": {
+    "cancelAbortsReadinessGet": true,
+    "elapsedAndLiveLanguage": true,
+    "staleStatusIgnored": true,
+    "soloSupersedesJoinWarmup": true,
+    "navigationCancelsWarmup": true,
+    "timeoutOffersRetryAndSolo": true,
+    "noRoomPostDuringCancelledOrTimedOutWarmup": true,
+    "visibilityAndNativeAudioHooksPreserveMute": true,
+    "hiddenVoiceCreationStartsInBackground": true
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    }
+  ],
+  "abortedGets": 3
+}

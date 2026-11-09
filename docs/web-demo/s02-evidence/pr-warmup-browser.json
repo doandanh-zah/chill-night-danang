@@ -1,0 +1,43 @@
+{
+  "kind": "actual-browser-cold-start-UI",
+  "readinessFixture": "local HTTP; hangs or ready:false",
+  "timeoutFixture": "100ms session budget only in timeout case",
+  "relay": false,
+  "media": false,
+  "checks": {
+    "desktopCancelAndLanguage": true,
+    "howtoAndBackCancelJoin": true,
+    "soloStartsDuringWarmup": true,
+    "touchCancel844x390": true,
+    "touchCancel390x844": true,
+    "timeoutRetryAndSolo": true
+  },
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz"
+    }
+  ],
+  "abortedGets": 5
+}
