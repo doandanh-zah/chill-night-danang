@@ -2,91 +2,98 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { boundedPixelRatio, renderBudget } from './web-demo/render/quality.js';
 
-// Worn VHS look: grain, vignette, chromatic fringe, rolling band, tracking glitches.
-// `fear` and `hit` are driven by the game (monster proximity, jumpscares).
-// It also does the tone mapping and sRGB output that OutputPass used to do, which
-// saves one full-screen pass per frame (noticeable heat on phones).
+// Clean full-viewport output. Camera motion must never expose a synthetic black
+// border: no barrel distortion, UV displacement, rolling band or tracking mask.
+// Short hit feedback samples only clamped UVs; ordinary play is one texture read.
 const VHSShader = {
   uniforms: {
-    tDiffuse: { value: null },
-    time: { value: 0 },
-    fear: { value: 0 },
-    hit: { value: 0 },
-    dead: { value: 0 },
-    clean: { value: 0 },
-    res: { value: new THREE.Vector2(1, 1) },
+    tDiffuse: { value: null }, time: { value: 0 }, fear: { value: 0 },
+    hit: { value: 0 }, dead: { value: 0 }, res: { value: new THREE.Vector2(1, 1) },
   },
-  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float time, fear, hit, dead, clean; uniform vec2 res; varying vec2 vUv;
-    float rnd(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233))) * 43758.5453); }
+    uniform sampler2D tDiffuse;
+    uniform float time, fear, hit, dead;
+    uniform vec2 res;
+    varying vec2 vUv;
     void main(){
-      vec2 uv = vUv;
-      vec2 cc = uv - 0.5;
-      uv = 0.5 + cc * (1.0 + 0.035 * dot(cc, cc));
-      float band = smoothstep(0.0, 0.02, abs(fract(uv.y * 0.6 - time * 0.07) - 0.5) - 0.47);
-      float glitch = step(0.985 - hit * 0.08 - fear * 0.012, rnd(vec2(floor(time * 20.0), floor(uv.y * 40.0))));
-      uv.x += (glitch * (rnd(vec2(time, uv.y)) - 0.5) * 0.06) + (1.0 - band) * 0.003 + hit * sin(uv.y * 80.0 + time * 50.0) * 0.003;
-      float ab = 0.0003 + fear * 0.004 + hit * 0.006;
-      vec3 col;
-      col.r = texture2D(tDiffuse, uv + vec2(ab, 0.0)).r;
-      col.g = texture2D(tDiffuse, uv).g;
-      col.b = texture2D(tDiffuse, uv - vec2(ab, 0.0)).b;
+      vec2 edge=0.5/max(res,vec2(1.0));
+      vec2 uv=clamp(vUv,edge,vec2(1.0)-edge);
+      vec3 col=texture2D(tDiffuse,uv).rgb;
+      if(hit>0.001){
+        vec2 fringe=vec2(0.0015*hit,0.0);
+        col.r=texture2D(tDiffuse,clamp(uv+fringe,edge,vec2(1.0)-edge)).r;
+        col.b=texture2D(tDiffuse,clamp(uv-fringe,edge,vec2(1.0)-edge)).b;
+      }
       #ifdef TONE_MAPPING
-        col = toneMapping(col);
+        col=toneMapping(col);
       #endif
-      col = sRGBTransferOETF(vec4(clamp(col, 0.0, 1.0), 1.0)).rgb;
-      float n = rnd(uv * res + fract(time * 7.13));
-      // High quality keeps the tape look but with finer grain and scanlines.
-      col += (n - 0.5) * (0.015 * (1.0 - clean * 0.45) + fear * 0.04 + hit * 0.14);
-      col *= 1.0 - 0.015 * (1.0 - clean * 0.6) + 0.015 * (1.0 - clean * 0.6) * sin(uv.y * res.y * 1.4);
-      col *= mix(1.0, 0.82, 1.0 - band);
-      float v = (1.0 - smoothstep(0.2, 0.85, length(cc) * (1.0 + fear * 0.35)));
-      col *= mix(0.52, 1.0, v);
-      col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * vec3(1.0, 0.75, 0.7), dead * 0.85);
-      col = mix(col, vec3(0.5, 0.0, 0.0), hit * 0.18);
-      if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) col = vec3(0.0);
-      gl_FragColor = vec4(col, 1.0);
+      col=sRGBTransferOETF(vec4(max(col,vec3(0.0)),1.0)).rgb;
+      float rim=smoothstep(0.24,0.72,length(vUv-0.5));
+      col*=1.0-rim*clamp(fear,0.0,1.0)*0.18;
+      float luma=dot(col,vec3(0.3,0.59,0.11));
+      col=mix(col,vec3(luma)*vec3(1.0,0.85,0.82),clamp(dead,0.0,1.0)*0.7);
+      col=mix(col,vec3(0.42,0.02,0.015),clamp(hit,0.0,1.0)*0.12);
+      gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
     }`,
 };
 
 export class PostFX {
   constructor(renderer, scene, camera, quality) {
     this.renderer = renderer;
-    // High: 4× MSAA on the scene target (WebGL2) instead of a 2× pixel ratio;
-    // smoother edges for far fewer shaded pixels.
-    const samples = quality === 'high' ? Math.min(4, renderer.capabilities.maxSamples || 0) : 0;
+    this.quality = quality;
+    this.budget = renderBudget(quality);
+    // High retains 2x scene MSAA. No bloom chain: emissive surfaces remain
+    // readable without broad glow or thirteen extra full-screen draw calls.
+    const samples = Math.min(this.budget.samples, renderer.capabilities.maxSamples || 0);
     const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples });
     this.composer = new EffectComposer(renderer, target);
+    // Only RenderPass needs depth/MSAA. Keep its target stable between frames;
+    // the final screen pass otherwise swaps both targets and needlessly creates
+    // two multisampled scene framebuffers over consecutive frames.
+    this.composer.renderTarget2.samples = 0;
+    this.composer.renderTarget2.depthBuffer = false;
     this.composer.addPass(new RenderPass(scene, camera));
-    if (quality === 'high') {
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.18, 0.45, 1.2);
-      this.composer.addPass(this.bloom);
-    }
     this.vhs = new ShaderPass(VHSShader);
     this.composer.addPass(this.vhs);
     this.u = this.vhs.uniforms;
-    this.u.clean.value = quality === 'high' ? 1 : 0;
   }
 
   dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
     for (const pass of this.composer.passes) pass.dispose?.();
     this.composer.dispose();
   }
 
   setSize(w, h, pr) {
-    this.composer.setPixelRatio(pr);
+    if (this.disposed) return;
+    w = Number.isFinite(w) ? Math.max(1, Math.round(w)) : 1;
+    h = Number.isFinite(h) ? Math.max(1, Math.round(h)) : 1;
+    pr = boundedPixelRatio(w, h, pr, this.quality);
+    // Main may request a larger DPR before calling us again. Bound the actual
+    // default framebuffer as well as HDR targets, even on an unchanged resize.
+    if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
+    if (this.width === w && this.height === h && this.pixelRatio === pr) return;
+    const oldRatio = this.pixelRatio;
+    this.width = w;
+    this.height = h;
+    this.pixelRatio = pr;
+    if (oldRatio !== pr) this.composer.setPixelRatio(pr);
     this.composer.setSize(w, h);
     this.u.res.value.set(w * pr, h * pr);
   }
 
   render(t, fear, hit, dead) {
+    if (this.disposed) return;
     this.u.time.value = t;
-    this.u.fear.value = fear;
-    this.u.hit.value = hit;
-    this.u.dead.value = dead;
+    this.u.fear.value = Math.max(0, Math.min(1, Number.isFinite(fear) ? fear : 0));
+    this.u.hit.value = Math.max(0, Math.min(1, Number.isFinite(hit) ? hit : 0));
+    this.u.dead.value = Math.max(0, Math.min(1, Number.isFinite(dead) ? dead : 0));
+    this.composer.readBuffer = this.composer.renderTarget1;
+    this.composer.writeBuffer = this.composer.renderTarget2;
     this.composer.render();
   }
 }
