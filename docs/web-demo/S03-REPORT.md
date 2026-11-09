@@ -1,5 +1,7 @@
 # S03 — admitted internet rooms and microphone (draft PR)
 
+> **Current idle-wake follow-up (09 Nov, 21:31 Asia/Saigon):** one natural provider sleep → readiness observation passed in 13.0 s, including cancel and retry after a 10 s request timeout. [Exact proof, method and limits](S03-IDLE-WAKE.md). The older preparation/deployment checkpoints below are historical; this follow-up supersedes their unmeasured-idle-wake statement.
+
 **09 Nov 2026, Asia/Ho_Chi_Minh. Code + local admission/signaling + actual Cloudflare forced-relay tests pass. A free public TEST admission/signaling host now passes 2-/8-context forced-relay smoke. Release still needs integrated preview UX, actual idle-wake and physical-device listening acceptance.** No production deployment, merge, service purchase or secret download. Publishing authorization now permits S03-only commits/push and a draft PR; earlier no-commit wording is superseded.
 
 Worktree: `/private/tmp/chillnight-pr-20261109-162955/s03`; branch `codex/web-demo-s03-review`; base `3aa8be7274339bcdc73161251b81d9a9ed1dc9d7` / `codex/unity-port`. Other streams' snapshot WIP is excluded from staged/committed files. Package installs were not run against the shared, read-only `node_modules` symlink.
