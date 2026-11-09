@@ -1,0 +1,47 @@
+[
+  {
+    "width": 1280,
+    "height": 800,
+    "pass": true,
+    "checks": [
+      "modal focus",
+      "invalid negative price",
+      "risk requires confirmation",
+      "90k typed offer",
+      "Escape returns controls",
+      "inventory",
+      "dialog bounds"
+    ],
+    "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "pass": true,
+    "checks": [
+      "modal focus",
+      "invalid negative price",
+      "risk requires confirmation",
+      "90k typed offer",
+      "Escape returns controls",
+      "inventory",
+      "dialog bounds"
+    ],
+    "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "pass": true,
+    "checks": [
+      "modal focus",
+      "invalid negative price",
+      "risk requires confirmation",
+      "90k typed offer",
+      "Escape returns controls",
+      "inventory",
+      "dialog bounds"
+    ],
+    "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
+  }
+]
