@@ -4,6 +4,8 @@
 
 ## Confirmed by user
 
+**Latest explicit correction:** the user does NOT request Cô Ba/N1. Do not carry that earlier character selection, ageing/clothing work or named character storyline into this redesign. Use a generic pursuer role with the new ghost asset required by the current brief; inspect the actual ghost GLB in glb new. The coordinator's earlier N1/Cô Ba assignment was an error and is withdrawn.
+
 - Fix half-built/missing city walls; the city must read as Đà Nẵng, with continuous streets/buildings, river and recognizable Cầu Rồng/landmarks. Unity geography is a starting point, not permission to preserve broken walls or old restricted play area.
 - Remove old eggs/naming/soul stories, ritual clues and old victory flow entirely from ACTIVE gameplay. Build conventional ghost pursuit throughout the new loop. No story-selection overload.
 - Use the user's new ghost and player models, with proper animation/rig/materials; source described as Chill Night/glb new on SSD. At kickoff /Volumes listed only Macintosh HD. User has reconnected SSD and says to wait for mounting; discover read-only and preserve originals. Do not substitute an unapproved generic download and claim it is the selected model.
