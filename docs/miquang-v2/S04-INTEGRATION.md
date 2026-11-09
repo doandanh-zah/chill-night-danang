@@ -100,3 +100,7 @@ Pool.dispose restores its material leases automatically, and refcounts nested le
 ## Correct HDR shader warmup (CPU-only follow-up)
 
 Use `const ready = await post.compileSceneAsync(scene,camera)` after final initial pool preparation, replacing the direct renderer compile call. It prewarms world shaders against composer.renderTarget1 (RenderPass readBuffer) and immediately restores caller target/cube/mip before awaiting. Keep S02's loading render guard and round/generation checks; false means PostFX was disposed. Failure propagates after restoration. This optional method preserves existing constructor/render/pool/disposal APIs. It does not cancel native driver compilation or prove faster startup.4/4 no-GPU tests passed; see S04-WARMUP-AUDIT.md for ac127a0 source findings, exact counts and validation limits.
+
+## Pending actual V2 Game benchmark
+
+S04-ACTUAL-GAME-BENCHMARK.md defines the next12case CPU-prepared harness and precise missing S02 DEV-only benchmarkV1 startSolo/setManualFrames hooks. No GPU launch until a fresh root grant after full-round freeze; old static city results are not actual V2 Game performance. No production source/API changes were made for this preparation.
