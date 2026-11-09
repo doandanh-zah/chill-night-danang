@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-09T15:56:43.956Z",
+  "reviewedSource": "af5c1a8e272a7354923a7266112e5098f272b8e1",
+  "scope": "Actual S02 methods with explicit fake DOM/render/authority fixtures; CPU only. Main source handlers extracted from pinned Git object; no edits to S02.",
+  "terminalUpdates": [
+    {
+      "phase": "lost",
+      "dt": 0.016,
+      "localFinished": true,
+      "endCount": 1,
+      "sent": []
+    },
+    {
+      "phase": "won",
+      "dt": 0.016,
+      "localFinished": true,
+      "endCount": 1,
+      "sent": []
+    },
+    {
+      "phase": "lost",
+      "dt": 0.08,
+      "localFinished": true,
+      "endCount": 1,
+      "sent": [
+        "mq_snapshot",
+        "mq_motion"
+      ]
+    }
+  ],
+  "reconnect": {
+    "duringReady": {
+      "sent": [],
+      "gameStarted": false,
+      "localReady": true,
+      "readyCount": 1
+    },
+    "afterGoLost": {
+      "sent": [
+        {
+          "t": "mq_snapshot",
+          "to": "guest"
+        }
+      ],
+      "snapshotRestoredWhileLoading": true,
+      "guestStillNotStarted": true
+    }
+  },
+  "duplicateStart": {
+    "sameRoundDeliveryCount": 2,
+    "startRoundCalls": 2,
+    "gameStarted": false,
+    "localReady": true,
+    "readyCount": 1
+  },
+  "poseGuards": {
+    "forgedIgnored": true,
+    "validPoseAccepted": true,
+    "stalePoseIgnored": true
+  },
+  "cadence": {
+    "fullSnapshotCallInsideEveryNetHzTick": true,
+    "netHz": 15
+  },
+  "voiceLevel": {
+    "sampleCallInGame": false,
+    "sampleCallInMain": false,
+    "readsVoiceLevel": true
+  },
+  "s07": {
+    "ownerHead": "30b599463dabcbcd0d492aac6122772c3b39be02",
+    "cash": {
+      "earnedBeforeRecovery": 105000,
+      "baselineS02Accepted": true,
+      "recoveryCashQty": 105000,
+      "s02AfterRecoveryAccepted": false,
+      "s03AfterRecoveryAccepted": true
+    },
+    "fuel": {
+      "s02Accepted": false,
+      "s03Accepted": true
+    }
+  }
+}
