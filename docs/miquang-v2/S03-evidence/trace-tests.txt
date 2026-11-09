@@ -1,0 +1,284 @@
+
+> noclip-backrooms@0.1.0 verify:s03
+> node --test --test-force-exit server/s03-*.test.mjs
+
+TAP version 13
+# Subtest: optional world fuel public schema is bounded, finite, canonical and separate from cash IDs
+ok 1 - optional world fuel public schema is bounded, finite, canonical and separate from cash IDs
+  ---
+  duration_ms: 2.378333
+  type: 'test'
+  ...
+# Subtest: world fuel pools match item/site and at most20; recovery pools preserve prior bounds
+ok 2 - world fuel pools match item/site and at most20; recovery pools preserve prior bounds
+  ---
+  duration_ms: 0.583875
+  type: 'test'
+  ...
+# Subtest: complete snapshot accepts finite fuel and removed disconnected slots; active/ghost/mismatched slots reject
+ok 3 - complete snapshot accepts finite fuel and removed disconnected slots; active/ghost/mismatched slots reject
+  ---
+  duration_ms: 9.086042
+  type: 'test'
+  ...
+# Subtest: derived host event IDs fit legal96-character round IDs without widening client action IDs
+ok 4 - derived host event IDs fit legal96-character round IDs without widening client action IDs
+  ---
+  duration_ms: 4.437917
+  type: 'test'
+  ...
+# Subtest: public street projection accepts the committed tourist response states
+ok 5 - public street projection accepts the committed tourist response states
+  ---
+  duration_ms: 2.714833
+  type: 'test'
+  ...
+# Subtest: V2 action schemas cover all frozen kinds and reject malformed/priced/forged payloads
+ok 6 - V2 action schemas cover all frozen kinds and reject malformed/priced/forged payloads
+  ---
+  duration_ms: 1.928042
+  type: 'test'
+  ...
+# Subtest: V2 wire clone rejects accessors, prototypes, cycles, secrets and oversized data
+ok 7 - V2 wire clone rejects accessors, prototypes, cycles, secrets and oversized data
+  ---
+  duration_ms: 0.283
+  type: 'test'
+  ...
+# Subtest: eight simulated actors commit serially; same pending/reconnected ID cannot double-spend
+ok 8 - eight simulated actors commit serially; same pending/reconnected ID cannot double-spend
+  ---
+  duration_ms: 3.3255
+  type: 'test'
+  ...
+# Subtest: host gate refuses stale/ended rounds, missing authority, disconnect and queue-after-close
+ok 9 - host gate refuses stale/ended rounds, missing authority, disconnect and queue-after-close
+  ---
+  duration_ms: 0.360875
+  type: 'test'
+  ...
+# Subtest: bounded action ledger never evicts spent IDs; one actor saturation leaves another available
+ok 10 - bounded action ledger never evicts spent IDs; one actor saturation leaves another available
+  ---
+  duration_ms: 0.563625
+  type: 'test'
+  ...
+# Subtest: host-only event IDs dedupe shared three-life penalties and final loss
+ok 11 - host-only event IDs dedupe shared three-life penalties and final loss
+  ---
+  duration_ms: 0.564334
+  type: 'test'
+  ...
+# Subtest: eight snapshot projections and late/reconnected projection replace complete state once
+ok 12 - eight snapshot projections and late/reconnected projection replace complete state once
+  ---
+  duration_ms: 4.509542
+  type: 'test'
+  ...
+# Subtest: snapshot headers and required domain validators reject ghost money, slots, lives and malformed sections
+ok 13 - snapshot headers and required domain validators reject ghost money, slots, lives and malformed sections
+  ---
+  duration_ms: 1.655916
+  type: 'test'
+  ...
+# Subtest: Net adapter enforces host/guest direction, solo host dispatch and teardown
+ok 14 - Net adapter enforces host/guest direction, solo host dispatch and teardown
+  ---
+  duration_ms: 3.31025
+  type: 'test'
+  ...
+# Subtest: actual local HTTP/WS eight-seat V2 admission preserves map/version/auth/reconnect boundaries
+ok 15 - actual local HTTP/WS eight-seat V2 admission preserves map/version/auth/reconnect boundaries
+  ---
+  duration_ms: 64.027
+  type: 'test'
+  ...
+# Subtest: optional one-shot cue gate trusts host, dedupes retransmits and throttles without RTC packets
+ok 16 - optional one-shot cue gate trusts host, dedupes retransmits and throttles without RTC packets
+  ---
+  duration_ms: 0.456042
+  type: 'test'
+  ...
+# Subtest: real Net version override stamps host lobby and preserves solo/default compatibility
+ok 17 - real Net version override stamps host lobby and preserves solo/default compatibility
+  ---
+  duration_ms: 64.173416
+  type: 'test'
+  ...
+# Subtest: async host work can observe close/generation before committing an old round
+ok 18 - async host work can observe close/generation before committing an old round
+  ---
+  duration_ms: 0.296458
+  type: 'test'
+  ...
+# Subtest: owner-shape public section validators enforce money/items/cooking/vendor ranges independently
+ok 19 - owner-shape public section validators enforce money/items/cooking/vendor ranges independently
+  ---
+  duration_ms: 3.310667
+  type: 'test'
+  ...
+# Subtest: atomic eight-seat admission, versions, host locks, release, room cleanup
+ok 20 - atomic eight-seat admission, versions, host locks, release, room cleanup
+  ---
+  duration_ms: 76.777167
+  type: 'test'
+  ...
+# Subtest: lease expiry reclaims pending joins and removes dead hosts without data mutation
+ok 21 - lease expiry reclaims pending joins and removes dead hosts without data mutation
+  ---
+  duration_ms: 9.386541
+  type: 'test'
+  ...
+# Subtest: production readiness fails closed and REST credentials expire with no master secret disclosure
+ok 22 - production readiness fails closed and REST credentials expire with no master secret disclosure
+  ---
+  duration_ms: 3.586375
+  type: 'test'
+  ...
+# Subtest: signaling rejects unleased identities, denied origins and large requests
+ok 23 - signaling rejects unleased identities, denied origins and large requests
+  ---
+  duration_ms: 7.375084
+  type: 'test'
+  ...
+# Subtest: bounded packets and interpolation resist malformed/nonfinite input
+ok 24 - bounded packets and interpolation resist malformed/nonfinite input
+  ---
+  duration_ms: 0.503791
+  type: 'test'
+  ...
+# Subtest: invalid numeric limits and non-origin allowlist entries fail startup
+ok 25 - invalid numeric limits and non-origin allowlist entries fail startup
+  ---
+  duration_ms: 0.228833
+  type: 'test'
+  ...
+# Subtest: managed credential failure releases reservations and does not disclose upstream errors
+ok 26 - managed credential failure releases reservations and does not disclose upstream errors
+  ---
+  duration_ms: 4.389375
+  type: 'test'
+  ...
+# Subtest: one signaling socket per leased ID; cross-room signaling is not forwarded
+ok 27 - one signaling socket per leased ID; cross-room signaling is not forwarded
+  ---
+  duration_ms: 70.568875
+  type: 'test'
+  ...
+# Subtest: unauthenticated API requests are also rate limited
+ok 28 - unauthenticated API requests are also rate limited
+  ---
+  duration_ms: 133.656792
+  type: 'test'
+  ...
+# Subtest: existing HTTPS broker reuses issued credentials without a provider master key
+ok 29 - existing HTTPS broker reuses issued credentials without a provider master key
+  ---
+  duration_ms: 1.660583
+  type: 'test'
+  ...
+# Subtest: broker coalesces simultaneous room bursts and refreshes after 30 seconds
+ok 30 - broker coalesces simultaneous room bursts and refreshes after 30 seconds
+  ---
+  duration_ms: 8.807958
+  type: 'test'
+  ...
+# Subtest: cold-start GET retry reaches readiness before exactly one create POST
+ok 31 - cold-start GET retry reaches readiness before exactly one create POST
+  ---
+  duration_ms: 47.185125
+  type: 'test'
+  ...
+# Subtest: cold-start cancellation aborts readiness and never allocates a room
+ok 32 - cold-start cancellation aborts readiness and never allocates a room
+  ---
+  duration_ms: 6.380625
+  type: 'test'
+  ...
+# Subtest: cold-start deadline is bounded and does not retry allocating POST
+ok 33 - cold-start deadline is bounded and does not retry allocating POST
+  ---
+  duration_ms: 15.163
+  type: 'test'
+  ...
+# Subtest: ready service with missing relay fails immediately before admission
+ok 34 - ready service with missing relay fails immediately before admission
+  ---
+  duration_ms: 0.672125
+  type: 'test'
+  ...
+# Subtest: cancel aborts an in-flight readiness request before any admission POST
+ok 35 - cancel aborts an in-flight readiness request before any admission POST
+  ---
+  duration_ms: 0.268541
+  type: 'test'
+  ...
+# Subtest: failed admission POST is never blindly retried after successful warmup
+ok 36 - failed admission POST is never blindly retried after successful warmup
+  ---
+  duration_ms: 0.3285
+  type: 'test'
+  ...
+# Subtest: local transport trace differentiates schema/rate rejection without packet contents
+ok 37 - local transport trace differentiates schema/rate rejection without packet contents
+  ---
+  duration_ms: 1.274333
+  type: 'test'
+  ...
+# Subtest: trace retains channel error/backpressure and is bounded independently of link churn
+ok 38 - trace retains channel error/backpressure and is bounded independently of link churn
+  ---
+  duration_ms: 0.397417
+  type: 'test'
+  ...
+# Subtest: failed resume exposes sanitized hostlost summary before Net closes
+ok 39 - failed resume exposes sanitized hostlost summary before Net closes
+  ---
+  duration_ms: 904.6655
+  type: 'test'
+  ...
+# Subtest: reliable host backlog over the burst allowance has an observable rate-limit cause (candidate only)
+ok 40 - reliable host backlog over the burst allowance has an observable rate-limit cause (candidate only)
+  ---
+  duration_ms: 2.592458
+  type: 'test'
+  ...
+# Subtest: failed Web Audio setup preserves the working input and stops new capture
+ok 41 - failed Web Audio setup preserves the working input and stops new capture
+  ---
+  duration_ms: 3.692291
+  type: 'test'
+  ...
+# Subtest: close stops pending capture while sender replacement has not settled
+ok 42 - close stops pending capture while sender replacement has not settled
+  ---
+  duration_ms: 4.608666
+  type: 'test'
+  ...
+# Subtest: foreground guard stays silent in background and preserves explicit mute on resume
+ok 43 - foreground guard stays silent in background and preserves explicit mute on resume
+  ---
+  duration_ms: 0.627
+  type: 'test'
+  ...
+# Subtest: background does not request capture and invalidates a permission result even after resume
+ok 44 - background does not request capture and invalidates a permission result even after resume
+  ---
+  duration_ms: 0.409
+  type: 'test'
+  ...
+# Subtest: mute and background also silence pending sender replacement captures
+ok 45 - mute and background also silence pending sender replacement captures
+  ---
+  duration_ms: 5.689083
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1156.847167

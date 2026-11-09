@@ -1,0 +1,120 @@
+{
+  "at": "2026-11-09T16:00:55.328Z",
+  "scope": "Read-only actual S01 approved city/fuel + S07 seed/take/recovery + S08/S05 projections + S03 full eight-player snapshot; artificial player poses/clock, no rendered gameplay or provider calls",
+  "s03Runtime": "1be9bbca9d94b584c36edf381a82fc963c426bfe",
+  "s01ApprovedHead": "4a9aae86186d3071c0d60bbb8ac27f2c668ef3a7",
+  "s07OwnerHead": "30b599463dabcbcd0d492aac6122772c3b39be02",
+  "sourceHashes": {
+    "s01/src/miquang/city/fuel.js": "ddb9f5f430c7da1f681527f98468d229900f1078fda64d63f6831f0e0368da96",
+    "s07/src/miquang/economy/index.js": "42b6a8c64c4e72af8aa634236db5cc383d4fe876858ba0c5628153f443393b42",
+    "s07/src/miquang/economy/concurrency.js": "d70bfcbcb71dedfcf6816f6f83aaddf2ae0e6d080abad0b25bf8e59f2705c3d0",
+    "s08/src/miquang/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac",
+    "s05/src/miquang/street/simulation.js": "2e8444104c6133ec9b90a96236eb5eacf858a42994c363cc4f7f881810d2d373",
+    "s02/src/miquang/gameplay/adapters.js": "022984890ba550a55227a7c55ea7f8f3fd0ad9d90a39dedb51966e172a9eab0a"
+  },
+  "siteCount": 4,
+  "sites": [
+    {
+      "id": "fuel:firewood:west",
+      "itemId": "firewood",
+      "qty": 2,
+      "x": 455,
+      "z": 700,
+      "approach": {
+        "x": 456.6,
+        "z": 700
+      }
+    },
+    {
+      "id": "fuel:charcoal:west",
+      "itemId": "charcoal",
+      "qty": 2,
+      "x": 395,
+      "z": 360,
+      "approach": {
+        "x": 396.6,
+        "z": 360
+      }
+    },
+    {
+      "id": "fuel:firewood:east",
+      "itemId": "firewood",
+      "qty": 2,
+      "x": 1094,
+      "z": 425,
+      "approach": {
+        "x": 1092.4,
+        "z": 425
+      }
+    },
+    {
+      "id": "fuel:charcoal:east",
+      "itemId": "charcoal",
+      "qty": 2,
+      "x": 1250,
+      "z": 808,
+      "approach": {
+        "x": 1251.6,
+        "z": 808
+      }
+    }
+  ],
+  "initialDrops": [
+    {
+      "id": "drop_1",
+      "siteId": "fuel:firewood:west",
+      "itemId": "firewood",
+      "qty": 2
+    },
+    {
+      "id": "drop_2",
+      "siteId": "fuel:charcoal:west",
+      "itemId": "charcoal",
+      "qty": 2
+    },
+    {
+      "id": "drop_3",
+      "siteId": "fuel:firewood:east",
+      "itemId": "firewood",
+      "qty": 2
+    },
+    {
+      "id": "drop_4",
+      "siteId": "fuel:charcoal:east",
+      "itemId": "charcoal",
+      "qty": 2
+    }
+  ],
+  "seededSnapshotBytes": 9367,
+  "initialAccepted": true,
+  "takes": [
+    {
+      "actor": "p0",
+      "itemId": "firewood",
+      "qty": 2,
+      "accepted": true
+    },
+    {
+      "actor": "p1",
+      "itemId": "charcoal",
+      "qty": 2,
+      "accepted": true
+    },
+    {
+      "actor": "p2",
+      "itemId": "firewood",
+      "qty": 2,
+      "accepted": true
+    },
+    {
+      "actor": "p3",
+      "itemId": "charcoal",
+      "qty": 2,
+      "accepted": true
+    }
+  ],
+  "afterAllTakesAccepted": true,
+  "oneTimeSeedRetryRejected": true,
+  "recoveryAtCashSiteAccepted": true,
+  "passed": true
+}
