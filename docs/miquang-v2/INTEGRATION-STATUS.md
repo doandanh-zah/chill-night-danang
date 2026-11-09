@@ -1,6 +1,6 @@
 # Combined V2 checkpoint — 10 November 2026
 
-Integration runtime checkpoint: `972ed1f8ae17b115bbae21f7db154b171e9a604b`. Hosted CI run [42708202514](https://github.com/doandanh-zah/chill-night-danang/actions/runs/42708202514) passed. This report supersedes the older 4112533 integration summary; owner reports remain source-pinned historical evidence.
+Completed-round runtime checkpoint: `972ed1f8ae17b115bbae21f7db154b171e9a604b`. Later reconnect corrections were combined at `a573154` as described below. Hosted CI run [42708202514](https://github.com/doandanh-zah/chill-night-danang/actions/runs/42708202514) passed. This report supersedes the older 4112533 integration summary; owner reports remain source-pinned historical evidence.
 
 ## Playable loop verified
 
@@ -20,9 +20,9 @@ Evidence: `/Volumes/ChillNightDev/artifacts/s02-coop-972ed1f-attempt1/report.jso
 
 ## Open work and release boundary
 
-A later short-step ghost gait is integrated, but the first actual Game recording was inconclusive for visual cadence. S04 is comparing identical synthetic travel, camera and lighting against the earlier runtime. Synthetic asset review does not replace Game, human or device verification.
+A later short-step ghost gait is integrated, but the first actual Game recording was inconclusive for visual cadence. S04 completed a matched synthetic comparison: upper-body movement is more visible, but legs still look close/straight. Gait acceptance remains open; see `S04-SYNTHETIC-588-VS90-RESULTS.md`. S06 identified a Low left-calf weighting discrepancy and is preparing a scoped correction. Synthetic asset review does not replace Game, human or device verification.
 
-Claude's independent C4/C5 audits are PR69/PR70. They are being reviewed at their exact heads. C4 reports reconnect edge cases, including a guest resuming after the host selects Again and capture suppression during healthy rotation; runtime owners are triaging these separately. Do not treat all CPU audit findings as already fixed. C5's no-ghost reducer timing is not human play time.
+Claude's independent C4/C5 audits are PR69/PR70. They are being reviewed at their exact heads. C4 reports reconnect edge cases. Codex integrated `32eb4b0` (PR73: current-lobby replay and transient membership-check classification) and `963b1c7` (preserve capture during a healthy data rotation). Coordinator verified the combined source with 14 focused Net/Main tests, four C4 real-handler CPU bridge cases and a production build. True-gap history remains silent and final-life timing remains bounded. These fixes have not had another native/public run. Loss of authoritative server sessions still ends the room; admission was not weakened. Two C4 prepared-runner issues and two C5 audit issues remain review findings for Claude. Do not treat all audit findings as fixed. C5's no-ghost reducer timing is not human play time.
 
 The human replacement model is still unselected; the current player is the labeled development fallback. Human listening to the complete mix, trusted public pointer lock/continuous rotation, eight actual Game clients on different networks and representative phone performance remain unverified. A coarse-pointer MIC/pause overlap was reported by C6 and remains assigned for follow-up.
 
