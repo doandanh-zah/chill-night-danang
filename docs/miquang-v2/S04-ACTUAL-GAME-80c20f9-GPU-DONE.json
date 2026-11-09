@@ -1,0 +1,15 @@
+{
+  "status": "completed-matrix-and-released",
+  "sourceRef": "80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6",
+  "sourceWorktree": "/private/tmp/chillnight-miquang-v2-20261109/s04-actual-game-80c20f9",
+  "completedCases": 12,
+  "matrixGuardsPassed": true,
+  "uniquePathHashes": 1,
+  "nativeGpuSamplesAfterExclusion": 2520,
+  "disjointSamples": 0,
+  "browserFixturesClosed": true,
+  "vitePort": 60422,
+  "vitePortVerifiedClosed": true,
+  "furtherGpuWorkPlanned": false,
+  "limits": "Actual solo Game +7 kinematic render fixtures for 8-torch cases, not8 network players/phone/production FPS/full playthrough. Normal post-grace AI wander and street motion, no capture/convoy peak or guest100ms interpolation acceptance. Root owns performance/release review."
+}
