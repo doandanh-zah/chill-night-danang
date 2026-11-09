@@ -10,7 +10,8 @@
     "sourceRig": false,
     "sourceAnimationCount": 0,
     "locomotion": "restrained robed-ghost glide; host pursuit/root unchanged",
-    "islandCorrection": "bounded cloth-only cuff/waist islands retargeted from skirt to forearm; no geometry deleted"
+    "islandCorrection": "bounded cloth-only cuff/waist islands retargeted from skirt to forearm; no geometry deleted",
+    "calfCorrection": "Low body left calf skin weights transferred from matching High surface; 45 vertices; geometry, clips and right calf unchanged"
   },
   "assets": [
     {
@@ -73,7 +74,7 @@
       "id": "pursuer-low",
       "url": "assets/miquang/actors/pursuer-low.glb",
       "bytes": 1486808,
-      "sha256": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+      "sha256": "6e4f4dc444677c4dd13d74f0cb6e570b2d35b86aac099aae10a1a8b9e7e9a023",
       "triangles": 12439,
       "skinJoints": 21,
       "clips": [
@@ -168,15 +169,9 @@
     "physicalDeviceTested": false,
     "firstPersonSelfModelHidden": true,
     "appearanceAcceptancePassed": false,
-    "currentAssetVisualCaptured": true,
-    "visualReview": "isolated targeted robe/cuff regression passed; overall release acceptance separate",
-    "visualEvidence": "docs/miquang-v2/s06-evidence/robe-low-verification.json",
-    "selectedGhostTargetedAppearancePassed": true,
-    "targetedRobeCuffRegressionPassed": true,
-    "appearanceAcceptanceScope": "Overall S06 art is still gated by missing newly selected player and combined-game acceptance; selected-ghost robe/cuff targeted regression passed.",
-    "remainingLimits": [
-      "Low face/shoulder faceting remains a documented LOD quality limit, not identical close-up fidelity.",
-      "Newly selected player still missing; no finished human replacement or full-game/phone validation claim."
-    ]
+    "selectedGhostTargetedAppearancePassed": false,
+    "targetedRobeCuffRegressionPassed": false,
+    "currentAssetVisualCaptured": false,
+    "visualReview": "current asset hashes await a fresh isolated visual capture; CPU correction is not appearance acceptance"
   }
 }

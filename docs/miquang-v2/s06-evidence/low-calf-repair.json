@@ -1,0 +1,977 @@
+{
+  "scope": "Only Low body Left calf skin tuples, source-rest y[0.15,0.50), x[0.04,0.20] metres. High surface barycentric transfer. No motion/geometry/material/bind/image/clip bytes changed.",
+  "beforeSha256": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+  "afterSha256": "6e4f4dc444677c4dd13d74f0cb6e570b2d35b86aac099aae10a1a8b9e7e9a023",
+  "highSha256": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+  "bytes": 1486808,
+  "affectedVertices": 45,
+  "changedBytes": 749,
+  "maxSurfaceDistance": 0.002903602181891172,
+  "beforeProfile": [
+    {
+      "side": "Left",
+      "vertices": 45,
+      "meanWeights": {
+        "LeftUpLeg": 0.5876773728264703,
+        "LeftFoot": 0.3025255181723171,
+        "LeftLeg": 0.10643098702033361,
+        "Hips": 0.003366127021662477
+      },
+      "dominant": {
+        "LeftUpLeg": 32,
+        "LeftFoot": 13
+      }
+    },
+    {
+      "side": "Right",
+      "vertices": 194,
+      "meanWeights": {
+        "RightLeg": 0.7519825797566434,
+        "RightUpLeg": 0.17086638317601852,
+        "LeftUpLeg": 0.00005710376282558613,
+        "Hips": 0.0005190294922585119,
+        "RightFoot": 0.07657490473165005
+      },
+      "dominant": {
+        "RightLeg": 159,
+        "RightUpLeg": 24,
+        "RightFoot": 11
+      }
+    }
+  ],
+  "records": [
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 521,
+      "position": [
+        0.12436912953853607,
+        0.34514760971069336,
+        0.013006310909986496
+      ],
+      "surfaceDistance": 0.0010613667643836735,
+      "beforeBytes": [
+        {
+          "offset": 716660,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735244,
+          "hex": "7679123f82e7963e7c6e043e512a773b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 522,
+      "position": [
+        0.11924058943986893,
+        0.1919461190700531,
+        0.000006670895345450845
+      ],
+      "surfaceDistance": 0.0004651227565907363,
+      "beforeBytes": [
+        {
+          "offset": 716664,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735260,
+          "hex": "b0f90a3ff4269f3ef60a143eda34e03a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 523,
+      "position": [
+        0.11172845959663391,
+        0.15307436883449554,
+        0.017924757674336433
+      ],
+      "surfaceDistance": 0.0003678455505016095,
+      "beforeBytes": [
+        {
+          "offset": 716668,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735276,
+          "hex": "b3e8143fa5c8893e9863173e2d29b43a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 524,
+      "position": [
+        0.12649592757225037,
+        0.34841838479042053,
+        0.002332651987671852
+      ],
+      "surfaceDistance": 0.0002731974233687519,
+      "beforeBytes": [
+        {
+          "offset": 716672,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735292,
+          "hex": "68a3133fdce8943eefd0033ef3ed733b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 525,
+      "position": [
+        0.15141943097114563,
+        0.41636523604393005,
+        0.004839806351810694
+      ],
+      "surfaceDistance": 0.0018034611406061497,
+      "beforeBytes": [
+        {
+          "offset": 716676,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735308,
+          "hex": "b057323f3f4e453eace4d63dfc15bc3b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 526,
+      "position": [
+        0.14323250949382782,
+        0.4366130530834198,
+        0.036391422152519226
+      ],
+      "surfaceDistance": 0.0006855768611076519,
+      "beforeBytes": [
+        {
+          "offset": 716680,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735324,
+          "hex": "c9eb303fdbaf473e0306d93d3ae0013c"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 527,
+      "position": [
+        0.1469731330871582,
+        0.49232181906700134,
+        0.03608139604330063
+      ],
+      "surfaceDistance": 0.001561646780919209,
+      "beforeBytes": [
+        {
+          "offset": 716684,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735340,
+          "hex": "578c3e3ffd261a3e7a2dc23daf0e293c"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 528,
+      "position": [
+        0.11361055076122284,
+        0.3390131890773773,
+        -0.03741243854165077
+      ],
+      "surfaceDistance": 0.0013036284204028235,
+      "beforeBytes": [
+        {
+          "offset": 716688,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735356,
+          "hex": "0b831a3f4c8c8d3ee615ef3d1f12543b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 529,
+      "position": [
+        0.15125352144241333,
+        0.4493642747402191,
+        -0.01926242932677269
+      ],
+      "surfaceDistance": 0.002083113783911989,
+      "beforeBytes": [
+        {
+          "offset": 716692,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735372,
+          "hex": "3fa8433f51960f3e1a3cba3d1255953b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 530,
+      "position": [
+        0.13822026550769806,
+        0.45456382632255554,
+        -0.03755315765738487
+      ],
+      "surfaceDistance": 0.001273660217654117,
+      "beforeBytes": [
+        {
+          "offset": 716696,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735388,
+          "hex": "6242493f44c6ff3df9e9ae3dd596673b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 531,
+      "position": [
+        0.10442879796028137,
+        0.4238053262233734,
+        -0.05475443974137306
+      ],
+      "surfaceDistance": 0.00045026634131332445,
+      "beforeBytes": [
+        {
+          "offset": 716700,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735404,
+          "hex": "52484e3f751ff53d3794953dc470c23a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 534,
+      "position": [
+        0.09470357745885849,
+        0.15276843309402466,
+        0.024891261011362076
+      ],
+      "surfaceDistance": 0.00004714649626785611,
+      "beforeBytes": [
+        {
+          "offset": 716712,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735452,
+          "hex": "4e9d163fe049863e279a173edb71ae3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 536,
+      "position": [
+        0.10878301411867142,
+        0.4715065658092499,
+        0.05668707191944122
+      ],
+      "surfaceDistance": 0.0019420938993018383,
+      "beforeBytes": [
+        {
+          "offset": 716720,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735484,
+          "hex": "c8e92e3fe82e4a3e67f6da3d46ec4a3c"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 537,
+      "position": [
+        0.11757489293813705,
+        0.3331345021724701,
+        0.028059452772140503
+      ],
+      "surfaceDistance": 0.0011582951348012552,
+      "beforeBytes": [
+        {
+          "offset": 716724,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735500,
+          "hex": "01ae0d3fe2599f3eb375063ec3d0833b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 538,
+      "position": [
+        0.10159726440906525,
+        0.3964502811431885,
+        0.04219267517328262
+      ],
+      "surfaceDistance": 0.0003261047261871981,
+      "beforeBytes": [
+        {
+          "offset": 716728,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735516,
+          "hex": "c2631a3f5f27893e8c02f83d9c0f023c"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 540,
+      "position": [
+        0.07393880933523178,
+        0.4644987881183624,
+        0.042761608958244324
+      ],
+      "surfaceDistance": 0.0013122806940497173,
+      "beforeBytes": [
+        {
+          "offset": 716736,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735548,
+          "hex": "7a7b2d3fbf224e3e680edd3d3882563c"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 541,
+      "position": [
+        0.07617221027612686,
+        0.4297991096973419,
+        0.038178130984306335
+      ],
+      "surfaceDistance": 0.00006364723630531247,
+      "beforeBytes": [
+        {
+          "offset": 716740,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735564,
+          "hex": "bc05243f8d6d6f3ea74beb3df45a2d3c"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 542,
+      "position": [
+        0.06859298050403595,
+        0.3659436106681824,
+        0.03331243619322777
+      ],
+      "surfaceDistance": 0.0008895082279421944,
+      "beforeBytes": [
+        {
+          "offset": 716744,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735580,
+          "hex": "3f470d3f7a33a03e9f5e033eccade33b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 543,
+      "position": [
+        0.06865803152322769,
+        0.3112799823284149,
+        0.034689005464315414
+      ],
+      "surfaceDistance": 0.00001614402217238111,
+      "beforeBytes": [
+        {
+          "offset": 716748,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735596,
+          "hex": "d241e73e7f44ce3eabab103e4cf6883b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 544,
+      "position": [
+        0.08788836747407913,
+        0.25629952549934387,
+        0.048455480486154556
+      ],
+      "surfaceDistance": 0.001663757011328509,
+      "beforeBytes": [
+        {
+          "offset": 716752,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735612,
+          "hex": "4065e33ef37fd03ea12a153e33be423b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 545,
+      "position": [
+        0.07248549908399582,
+        0.26426026225090027,
+        0.037204235792160034
+      ],
+      "surfaceDistance": 0.00084099948915992,
+      "beforeBytes": [
+        {
+          "offset": 716756,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735628,
+          "hex": "328ee33e6d07d03e3bbf153e2963453b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 546,
+      "position": [
+        0.0941423773765564,
+        0.29610675573349,
+        0.047358088195323944
+      ],
+      "surfaceDistance": 0.00039213524090163805,
+      "beforeBytes": [
+        {
+          "offset": 716760,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735644,
+          "hex": "f231ea3e09d8cb3e5f63103ea82a623b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 547,
+      "position": [
+        0.11211704462766647,
+        0.25684523582458496,
+        0.0457833856344223
+      ],
+      "surfaceDistance": 0.001665622615751468,
+      "beforeBytes": [
+        {
+          "offset": 716764,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735660,
+          "hex": "33a0e13ea5ded23e3d11143ebe443c3b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 548,
+      "position": [
+        0.15574990212917328,
+        0.46524515748023987,
+        0.00827900692820549
+      ],
+      "surfaceDistance": 0.0020684848197750055,
+      "beforeBytes": [
+        {
+          "offset": 716768,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735676,
+          "hex": "cede3d3fdf521f3eecadc43d065fdb3b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 549,
+      "position": [
+        0.0938858687877655,
+        0.1649116575717926,
+        -0.04187169298529625
+      ],
+      "surfaceDistance": 0.002903602181891172,
+      "beforeBytes": [
+        {
+          "offset": 716772,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735692,
+          "hex": "920f143f17d3953ee162033e04ab383a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 551,
+      "position": [
+        0.07299048453569412,
+        0.18000584840774536,
+        -0.034923162311315536
+      ],
+      "surfaceDistance": 0.0018843980700026153,
+      "beforeBytes": [
+        {
+          "offset": 716780,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 735724,
+          "hex": "9c560f3ff188a03ebfd5003ed4ee3d3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 553,
+      "position": [
+        0.05490398406982422,
+        0.3116150200366974,
+        0.0021251128055155277
+      ],
+      "surfaceDistance": 0.0023925989901537564,
+      "beforeBytes": [
+        {
+          "offset": 716788,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735756,
+          "hex": "251d173f9eb5a43e5f83b23dd6805e3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 554,
+      "position": [
+        0.06729661673307419,
+        0.31185299158096313,
+        0.03558407723903656
+      ],
+      "surfaceDistance": 0.0016440656817088796,
+      "beforeBytes": [
+        {
+          "offset": 716792,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735772,
+          "hex": "0c6e163f7f5ea63e4365b13d702c583a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 555,
+      "position": [
+        0.06406137347221375,
+        0.4208391606807709,
+        0.020313866436481476
+      ],
+      "surfaceDistance": 0.000914027274274508,
+      "beforeBytes": [
+        {
+          "offset": 716796,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735788,
+          "hex": "0c2f443f7f212f3ec2c07b3dc010993a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 556,
+      "position": [
+        0.07460764795541763,
+        0.46448102593421936,
+        0.041879672557115555
+      ],
+      "surfaceDistance": 0.00020802412176292782,
+      "beforeBytes": [
+        {
+          "offset": 716800,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 735804,
+          "hex": "3c914b3f2d17163edc26693d3012ad3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 581,
+      "position": [
+        0.09591341763734818,
+        0.48652946949005127,
+        -0.04888223856687546
+      ],
+      "surfaceDistance": 0.00031483898947725264,
+      "beforeBytes": [
+        {
+          "offset": 716900,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 736204,
+          "hex": "ddc9663f10f24f3d11b3403df5432f3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 652,
+      "position": [
+        0.08796101063489914,
+        0.27862560749053955,
+        -0.04598393663764
+      ],
+      "surfaceDistance": 0.0005117383906282751,
+      "beforeBytes": [
+        {
+          "offset": 717184,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 737340,
+          "hex": "ec64163f97389d3e5748d43df37beb3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 653,
+      "position": [
+        0.06032595783472061,
+        0.3835393488407135,
+        -0.04065794497728348
+      ],
+      "surfaceDistance": 0.002535701261988434,
+      "beforeBytes": [
+        {
+          "offset": 717188,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 737356,
+          "hex": "49f7443f4c60203ec3ff943d5157a13a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 654,
+      "position": [
+        0.06468642503023148,
+        0.4778585731983185,
+        -0.03578811138868332
+      ],
+      "surfaceDistance": 0.0009078105961199908,
+      "beforeBytes": [
+        {
+          "offset": 717192,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 737372,
+          "hex": "c664683ffe1f4d3db169293d577d4a3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 655,
+      "position": [
+        0.05779584124684334,
+        0.467041015625,
+        0.0009256284101866186
+      ],
+      "surfaceDistance": 0.0003251526919754712,
+      "beforeBytes": [
+        {
+          "offset": 717196,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 737388,
+          "hex": "34cd563f6beede3da328503de7eaa43a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 656,
+      "position": [
+        0.08930768817663193,
+        0.4206330180168152,
+        -0.05455069616436958
+      ],
+      "surfaceDistance": 0.00036330614879884687,
+      "beforeBytes": [
+        {
+          "offset": 717200,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 737404,
+          "hex": "09e64d3f991efa3d5dd9933dd0f0b53a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 657,
+      "position": [
+        0.0848856195807457,
+        0.3722313642501831,
+        -0.05471494793891907
+      ],
+      "surfaceDistance": 0.001932520116636172,
+      "beforeBytes": [
+        {
+          "offset": 717204,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 737420,
+          "hex": "fbbc453f272f1b3e7606993dbcd9ac3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1130,
+      "position": [
+        0.10521340370178223,
+        0.2204674929380417,
+        0.03102922812104225
+      ],
+      "surfaceDistance": 0.00024128343865493653,
+      "beforeBytes": [
+        {
+          "offset": 719096,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 744988,
+          "hex": "e26b003ffce2b23ed948163e2f6a103b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1131,
+      "position": [
+        0.07373542338609695,
+        0.18728992342948914,
+        0.019092829897999763
+      ],
+      "surfaceDistance": 0.0000427705789925616,
+      "beforeBytes": [
+        {
+          "offset": 719100,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 745004,
+          "hex": "bb41073fd292a43eb5d5173e15defe3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1132,
+      "position": [
+        0.07226758450269699,
+        0.22086010873317719,
+        0.024244291707873344
+      ],
+      "surfaceDistance": 0.0007721009890547812,
+      "beforeBytes": [
+        {
+          "offset": 719104,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 745020,
+          "hex": "cdc8f73e5043bb3ede63173ef7f9203b"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1133,
+      "position": [
+        0.07645170390605927,
+        0.43358832597732544,
+        0.03842252492904663
+      ],
+      "surfaceDistance": 0.00031798363522167857,
+      "beforeBytes": [
+        {
+          "offset": 719108,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 745036,
+          "hex": "8cad453f53052a3e6a2a783d4ef19c3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1134,
+      "position": [
+        0.07133635878562927,
+        0.21995675563812256,
+        0.02433556132018566
+      ],
+      "surfaceDistance": 0.00019348798532698122,
+      "beforeBytes": [
+        {
+          "offset": 719112,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 745052,
+          "hex": "a4ade83ece88e13e43f9d53de57d163a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1135,
+      "position": [
+        0.07469367980957031,
+        0.1840360164642334,
+        0.01832229271531105
+      ],
+      "surfaceDistance": 0.0006278602013048574,
+      "beforeBytes": [
+        {
+          "offset": 719116,
+          "hex": "0f0d0e00"
+        },
+        {
+          "offset": 745068,
+          "hex": "6d71013f57e9c33edfcde33d7caf003a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1137,
+      "position": [
+        0.07176952809095383,
+        0.25822365283966064,
+        0.03796109929680824
+      ],
+      "surfaceDistance": 0.0005235469319550243,
+      "beforeBytes": [
+        {
+          "offset": 719124,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 745100,
+          "hex": "c4b2fc3eb6b6d03e4203c93d2d6c2b3a"
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#25_0003",
+      "vertex": 1138,
+      "position": [
+        0.07128124684095383,
+        0.3755098879337311,
+        0.03110811486840248
+      ],
+      "surfaceDistance": 0.0016282565762025737,
+      "beforeBytes": [
+        {
+          "offset": 719128,
+          "hex": "0d0f0e00"
+        },
+        {
+          "offset": 745116,
+          "hex": "e42a393ff7fc543eda7a8a3d54058d3a"
+        }
+      ]
+    }
+  ],
+  "afterProfile": [
+    {
+      "side": "Left",
+      "vertices": 45,
+      "meanWeights": {
+        "LeftLeg": 0.6304424888557858,
+        "LeftUpLeg": 0.22254040208127762,
+        "LeftFoot": 0.14666795215258996,
+        "Hips": 0.0003491568164059168
+      },
+      "dominant": {
+        "LeftLeg": 39,
+        "LeftFoot": 3,
+        "LeftUpLeg": 3
+      }
+    },
+    {
+      "side": "Right",
+      "vertices": 194,
+      "meanWeights": {
+        "RightLeg": 0.7519825797566434,
+        "RightUpLeg": 0.17086638317601852,
+        "LeftUpLeg": 0.00005710376282558613,
+        "Hips": 0.0005190294922585119,
+        "RightFoot": 0.07657490473165005
+      },
+      "dominant": {
+        "RightLeg": 159,
+        "RightUpLeg": 24,
+        "RightFoot": 11
+      }
+    }
+  ]
+}

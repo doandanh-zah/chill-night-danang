@@ -70,3 +70,26 @@ export function assertRobeCorrection(result,before){
  if(result.cuffIslands.length!==before.cuffIslands.length)throw Error('Cuff island geometry count changed');
  for(const island of result.cuffIslands){const side=island.min[0]+island.max[0]>0?'Left':'Right',armChain=new RegExp('^'+side+'(Shoulder|Arm|ForeArm|Hand)$');if(Object.keys(island.bones).some(n=>!armChain.test(n)))throw Error('Detached cuff island still owned by torso/skirt or opposite arm');}
 }
+
+export function calfWeightProfile(gltf) {
+  gltf.scene.updateMatrixWorld(true); const profiles = [];
+  for (const side of ['Left', 'Right']) {
+    const sums = {}, dominant = {}; let vertices = 0; const p = new T.Vector3();
+    gltf.scene.traverse(mesh => {
+      if (!mesh.isSkinnedMesh || !mesh.material.name.includes('25')) return;
+      const indices = mesh.geometry.attributes.skinIndex, weights = mesh.geometry.attributes.skinWeight;
+      for (let i = 0; i < indices.count; i++) {
+        p.fromBufferAttribute(mesh.geometry.attributes.position, i).applyMatrix4(mesh.matrixWorld);
+        if (p.y < .15 || p.y >= .5 || p.x * (side === 'Left' ? 1 : -1) < .04 || Math.abs(p.x) > .20) continue;
+        vertices++; let max = -1, owner;
+        for (let k = 0; k < 4; k++) {
+          const name = mesh.skeleton.bones[indices.getComponent(i, k)].name, weight = weights.getComponent(i, k);
+          sums[name] = (sums[name] || 0) + weight; if (weight > max) { max = weight; owner = name; }
+        }
+        dominant[owner] = (dominant[owner] || 0) + 1;
+      }
+    });
+    profiles.push({side, vertices, meanWeights: Object.fromEntries(Object.entries(sums).map(([name, total]) => [name, total / vertices])), dominant});
+  }
+  return profiles;
+}

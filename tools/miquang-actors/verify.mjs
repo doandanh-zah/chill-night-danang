@@ -6,7 +6,7 @@ import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS}
 import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
 import {inspect} from './inspect.mjs';
 import {measureCaptureStretch,assertCaptureStretch} from './stretch.mjs';
-import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection,unchangedBufferSignature} from './robe-checks.mjs';
+import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection,unchangedBufferSignature,calfWeightProfile} from './robe-checks.mjs';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {RECORDED_SOURCE_HASH,auditOriginalSource} from './source-audit.mjs';
@@ -32,6 +32,8 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
  const assets=await loadMiquangCharacterAssets({loader});assert.match(assets.status.player,/missing/);
  for(const key of ['high','low']){
   const t=assets.templates[key];assert.deepEqual(Object.keys(t.clips).sort(),['capture','chase','death','idle','run','turn','walk']);
+  const calves=calfWeightProfile({scene:t.root});
+  for(const profile of calves){assert.ok(profile.vertices>=20);assert.ok(profile.meanWeights[profile.side+'Leg']>.5,'Calf must follow its knee bone, not the thigh/foot');assert.ok((profile.dominant[profile.side+'Leg']||0)/profile.vertices>.6,'Calf knee ownership lost');}
   assert.ok(t.height>1.8&&t.height<2.0);
   const probeMixer=new T.AnimationMixer(t.root);const bonePoint=(name,clip,time)=>{probeMixer.stopAllAction();const action=probeMixer.clipAction(t.clips[clip]);action.setLoop(T.LoopOnce,1).play();action.time=time;probeMixer.update(0);t.root.updateMatrixWorld(true);return t.root.getObjectByName(name).getWorldPosition(new T.Vector3());};
   const hand0=bonePoint('LeftHand','capture',0),hand1=bonePoint('LeftHand','capture',.6);assert.ok(hand0.distanceTo(hand1)>.4,'Capture must reach forward');
