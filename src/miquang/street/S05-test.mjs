@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import {createStreetSimulation,stepStreet,reduceStreet,streetSnapshot,STREET_VERSION} from './index.js';
+let checks=0;const check=(v,s)=>{assert(v,s);checks++;};
+const routes={vendor:[{x:0,z:0},{x:100,z:0,crossing:true},{x:200,z:0,crossing:true},{x:300,z:0,crossing:true},{x:400,z:0}],convoys:[[[0,20],[100,20],[200,20],[300,20]]]};
+const world={canMove:()=>true,lineOfSight:()=>true,escapeFor:a=>({x:a.x,z:25,reachable:true})};
+const initial=(seed=7,anchors={})=>createStreetSimulation({seed,routes,anchors});
+const context=(s,extra={})=>({isHost:true,roundId:'round-v2-a',now:s.now,phase:'explore',teamLives:3,actors:[{id:'a',x:150,z:5,alive:true}],world,...extra});
+function tick(s,dt=.05,extra={}){const r=stepStreet(s,dt,context(s,{now:s.now+dt,...extra}));check(r.accepted,r.reason);return r;}
+function freeze(s){Object.freeze(s.vendor);s.tourists.forEach(Object.freeze);Object.freeze(s.tourists);Object.freeze(s.actions);Object.freeze(s.receipts);Object.freeze(s.cues);return Object.freeze(s);}
+let s=initial();check(!stepStreet(s,0,{...context(s),isHost:false}).accepted,'client cannot simulate');
+check(!stepStreet(s,.2,context(s,{now:.2})).accepted,'unbounded dt rejected');
+check(!stepStreet(s,.05,context(s,{now:10})).accepted,'clock skipping rejected');
+check(!stepStreet(s,0,context(s,{world:{}})).accepted,'missing road authority fails closed');
+check(!stepStreet(s,0,context(s,{world:{...world,canMove:()=>false}})).accepted,'blocked spawn fails closed');
+s=tick(s,0).state;check(s.roundId==='round-v2-a','round bound from host');
+let copy=tick(initial(),0).state,maxSpeed=0;
+for(let i=0;i<220;i++){
+ const before=streetSnapshot(s),r=tick(freeze(s));const rr=tick(copy,.05);copy=rr.state;s=r.state;maxSpeed=Math.max(maxSpeed,s.vendor.speed);
+ check(JSON.stringify(streetSnapshot(s))===JSON.stringify(streetSnapshot(copy)),'same seed/clock and actors deterministic');
+ check(Math.hypot(streetSnapshot(s).vendor.x-before.vendor.x,streetSnapshot(s).vendor.z-before.vendor.z)<=12*.05+.001,'no vendor teleport');
+}
+check(maxSpeed>10,'motorbike reaches fast street speed');
+for(let i=0;i<400&&!(streetSnapshot(s).vendor.x>83&&s.vendor.speed<=4.5);i++)s=tick(s).state;
+const pos=streetSnapshot(s).vendor,interceptor={id:'a',x:pos.x+5,z:0,alive:true};
+const action={roundId:s.roundId,actionId:'stop-1',kind:'vendor_stop'};
+check(!reduceStreet(s,'a',action,context(s,{actors:[{...interceptor,z:30}]})).accepted,'cannot stop from across street');
+check(!reduceStreet(s,'b',action,context(s,{actors:[interceptor]})).accepted,'authenticated sender enforced');
+check(!reduceStreet(s,'a',{...action,x:pos.x},context(s,{actors:[interceptor]})).accepted,'client position payload rejected');
+const stopped=reduceStreet(freeze(s),'a',action,context(s,{actors:[interceptor]}));check(stopped.accepted,stopped.reason);s=stopped.state;
+check(!reduceStreet(s,'a',action,context(s,{actors:[interceptor]})).accepted,'duplicate stop has no effects');
+for(let i=0;i<100&&s.vendor.state!=='stopped';i++)s=tick(s,.05,{actors:[interceptor]}).state;
+check(s.vendor.state==='stopped','physically intercepted vendor brakes to full stop');
+check(interceptor.x-streetSnapshot(s).vendor.x>=2.05,'rider/cargo do not clip interceptor');
+const buyer={...interceptor,x:streetSnapshot(s).vendor.x+2.5},buy={kind:'vendor_buy',roundId:s.roundId,actionId:'buy-1',itemId:'banh_bao',qty:1};
+check(!reduceStreet(s,'a',buy,context(s,{world:{...world,lineOfSight:()=>false},actors:[buyer]})).accepted,'cannot buy through wall');
+check(!reduceStreet(s,'a',{...buy,qty:2},context(s,{actors:[buyer]})).accepted,'bounded sale quantity');
+const planned=reduceStreet(freeze(s),'a',buy,context(s,{actors:[buyer]}));check(planned.accepted,'stopped nearby actor can plan sale');
+check(planned.events.length===1&&planned.events[0].kind==='vendor_sale_requested'&&planned.events[0].itemId==='banh_bao','sale delegates item/cash to S07');
+check(!('wallet' in planned.state)&&!('teamLives' in planned.state),'street owns no cash or lives');
+check(!reduceStreet(planned.state,'a',buy,context(planned.state,{actors:[buyer]})).accepted,'committed sale plan deduped');
+check(reduceStreet(s,'a',buy,context(s,{actors:[buyer]})).accepted,'economy rejection can roll back entire uncommitted plan');
+let departure=s;for(let i=0;i<310;i++)departure=tick(departure,.05,{actors:[]}).state;
+check(['departing','driving'].includes(departure.vendor.state),'stop window expires; vendor departs without menu summon');
+check(!reduceStreet(departure,'a',{...buy,actionId:'later'},context(departure,{actors:[buyer]})).accepted,'cannot buy from departing vendor');
+let wall=initial();for(let i=0;i<500;i++)wall=tick(wall,.05,{actors:[],world:{...world,canMove:(a,b)=>a.x<=80&&b.x<=80}}).state;
+check(streetSnapshot(wall).vendor.x<=80,'road sweep blocks vendor before solid');
+let tourists=initial(1,{tourists:[{id:'visitor-1',x:150,z:5}]});tourists=tick(tourists,0).state;
+check(tourists.tourists[0].state==='waiting','nearby tourist waits for offer');
+tourists=tick(tourists,.05,{tradeResults:[{id:'receipt-1',touristId:'visitor-1',outcome:'accepted'}]}).state;
+check(tourists.tourists[0].state==='thanking','committed S07 receipt changes presentation');
+const until=tourists.tourists[0].until;const duplicate=tick(tourists,.05,{tradeResults:[{id:'receipt-1',touristId:'visitor-1',outcome:'overpriced'}]});
+check(duplicate.state.tourists[0].until===until&&!duplicate.events.some(e=>e.reason==='tourist_overprice'),'duplicate outcome cannot change presentation or charge another life');
+let convoy=initial(7),waveEvents=[],warningAt=null,hitAt=null;
+const exposed=[{id:'a',x:150,z:20,alive:true},{id:'b',x:150,z:20,alive:true}];
+for(let i=0;i<2800;i++){const r=tick(convoy,.05,{actors:exposed});convoy=r.state;waveEvents.push(...r.events);for(const e of r.events){if(e.kind==='convoy_approach')warningAt=e.at;if(e.kind==='life_loss_requested')hitAt=e.at;}}
+check(warningAt!==null&&hitAt-warningAt>=6,'convoy telegraphs before a reachable collision');
+const penalties=waveEvents.filter(e=>e.kind==='life_loss_requested');
+check(penalties.length===1&&penalties[0].reason==='convoy_hit','whole convoy requests at most one shared life, not one per rider/player/frame');
+check(!('teamLives' in convoy),'central Game alone changes shared lives');
+check(convoy.convoy.count>=3&&convoy.convoy.count<=5,'three to five riders');
+check(convoy.convoy.state==='cleared','convoy exits instead of looping damage');
+let safe=initial(7),safeEvents=[];for(let i=0;i<2800;i++){const r=tick(safe,.05,{actors:[{id:'a',x:150,z:25,alive:true}]});safe=r.state;safeEvents.push(...r.events);}
+check(!safeEvents.some(e=>e.kind==='life_loss_requested'),'sidewalk escape avoids convoy');
+let unavailable=initial(7);for(let i=0;i<2100;i++)unavailable=tick(unavailable,.05,{actors:exposed,world:{...world,escapeFor:()=>null}}).state;
+check(unavailable.convoy.serial===0,'no verified escape means no hazard spawn');
+const final=stepStreet(convoy,.05,context(convoy,{now:convoy.now+.05,phase:'lost',teamLives:0,actors:exposed}));
+check(final.accepted&&!final.state.active&&!final.events.length,'zero shared lives stops NPC progression and penalties');
+check(!reduceStreet(s,'a',buy,context(s,{roundId:'another-round',actors:[buyer]})).accepted,'opaque round identity rejects stale actions');
+const snapshot=streetSnapshot(convoy);check(snapshot.version===STREET_VERSION&&new TextEncoder().encode(JSON.stringify(snapshot)).length<12000,'bounded data-only render snapshot');
+console.log(JSON.stringify({pass:true,checks,fixture:'CPU fake straight roads and verified sidewalk callbacks; no actual city/model/network or audible voice proof',maxVendorSpeed:maxSpeed,convoyWarnings:waveEvents.filter(e=>e.kind==='convoy_approach').length,convoyLifeRequests:penalties.length,snapshotBytes:JSON.stringify(snapshot).length},null,2));
