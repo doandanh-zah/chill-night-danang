@@ -51,13 +51,18 @@ test('turn presentation follows the short arc, converges, and resets at a discon
   pose = view.update(1, 'run', 4.5, 0, true);
   assert.equal(pose.yawOffset, 0, 'teleport/hidden reset');
   pose = view.update(1, 'capture', 0, 1 / 60);
-  assert.equal(pose.turn, 0); assert.equal(pose.sway, 0); assert.equal(pose.drift, 0);
+  assert.equal(pose.turn, 0); assert.equal(pose.amount, 0);
   const atRate = fps => {
     const view = createPursuerPresentation(); view.update(0, 'run', 4.5, 0);
     let result; for (let frame = 0; frame < fps; frame++) result = view.update(1, 'run', 4.5, 1 / fps);
     return result.yawOffset;
   };
   assert.ok(Math.abs(atRate(30) - atRate(144)) < 1e-10, 'turn timing independent of render rate');
+  const stopped = createPursuerPresentation();
+  for (let i = 0; i < 60; i++) stopped.update(0, 'run', 4.5, 1 / 60);
+  let stoppedPose;
+  for (let i = 0; i < 90; i++) stoppedPose = stopped.update(0, 'run', 4.5, 1 / 60, false, 0);
+  assert.ok(stoppedPose.amount < .0001, 'blocked root suppresses the large shuffle despite intended AI speed');
 });
 
 test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and bounded skin', async () => {
@@ -78,6 +83,11 @@ test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and
     assert.equal(a.root.rotation.y, yaw, 'simulation root yaw remains exact');
     assert.equal(holders[0].rotation.y, holders[1].rotation.y, 'same presentation on both LOD');
     assert.ok(sameQuaternion(bones[0].quaternion, bones[1].quaternion), 'LOD pose clocks agree');
+    for (const name of ['Hips', 'LeftLeg', 'RightLeg', 'LeftArm', 'RightArm']) {
+      const left = models[0].getObjectByName(name), right = models[1].getObjectByName(name);
+      assert.ok(sameQuaternion(left.quaternion, right.quaternion), 'limb LOD rotations agree');
+      assert.ok(left.position.distanceTo(right.position) < 1e-8, 'limb LOD translations agree');
+    }
     a.root.updateMatrixWorld(true);
     if (frame % 6 === 0) for (const model of models) model.traverse(mesh => {
       if (!mesh.isSkinnedMesh) return;
@@ -106,7 +116,11 @@ test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and
     const reference = mixer.clipAction(template.clips.capture);
     reference.setLoop(THREE.LoopOnce, 1); reference.clampWhenFinished = true; reference.play(); mixer.update(1.3);
     models[i].traverse(bone => {
-      if (bone.isBone) assert.ok(sameQuaternion(bone.quaternion, template.root.getObjectByName(bone.name).quaternion), 'authored capture bone rotations preserved');
+      if (bone.isBone) {
+        const source = template.root.getObjectByName(bone.name);
+        assert.ok(sameQuaternion(bone.quaternion, source.quaternion), 'authored capture bone rotations preserved');
+        assert.ok(bone.position.distanceTo(source.position) < 1e-8, 'authored capture bone translations preserved');
+      }
     });
     mixer.stopAllAction(); mixer.uncacheRoot(template.root);
   }
