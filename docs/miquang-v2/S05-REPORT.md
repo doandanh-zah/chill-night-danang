@@ -1,5 +1,7 @@
 # S05 delivery report
 
+Current2026-11-10 vendor update: **user approved A (“A ok đấy”); default runtime is enabled after prepare/start.** Exact unchanged80,950-byte maenavarro0929.Tt10s source, custom publisher permission and requested credit are in audio/CREDITS.md. Native OfflineAudioContext passed actual full-duration/panner/40% vendor duck/stopped/master/replay/dispose checks; voice bus sample difference0. No main/Game/RTC edits. See S05-VENDOR-REPLACEMENT.md and approved-A-offline.json. Older pending/off statements below are historical milestones.
+
 Runtime source commit **91a77ca26708154ff46f0b817c31bdabf93ecc0a**, branch `codex/miquang-v2-s05`, draft [PR43](https://github.com/doandanh-zah/chill-night-danang/pull/43), base main. Documentation/evidence/test-only follow-up commits preserve that runtime behavior. Coordination base e153ad058f0a7024e8dfb075e19fff33a0e41e71. Original shared checkout/WIP was not edited, reset, stashed or cleaned. Owned changes: src/miquang/street/**, src/miquang/audio/**, src/audio.js, src/i18n.js and S05 reports. The PR's inherited coordinator checkpoint files relative to main are not claimed as S05 ownership. No merge/production/provider mutation.
 
 ## Delivered

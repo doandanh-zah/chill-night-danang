@@ -2,7 +2,7 @@ import { MIQUANG_VERSION, TEAM_LIVES } from '../contract.js';
 import { routeGeometry,routePose,distance,segmentDistance,finite,safely } from './routes.js';
 export const STREET_VERSION = `${MIQUANG_VERSION}/street1`;
 export const VENDOR_ID = 'street:banh-bao';
-export const STREET_LIMITS = Object.freeze({cruise:12,crossing:3.2,brake:6,buyRange:2.8,stopCooldown:14,stopSeconds:14,maxTourists:12,maxConvoyRiders:5,maxCues:12,maxSnapshotBytes:12000});
+export const STREET_LIMITS = Object.freeze({cruise:12,crossing:3.2,brake:6,buyRange:2.8,stopCooldown:14,stopSeconds:14,maxTourists:12,maxConvoyRiders:5,maxCues:12,maxSnapshotBytes:12000,vendorCallSeconds:10});
 const idOk = x => typeof x==='string' && x.length>0 && x.length<=96 && !/[\x00-\x1f]/.test(x);
 const copy = s => ({...s,vendor:{...s.vendor},tourists:s.tourists.map(t=>({...t})),convoy:{...s.convoy,riders:s.convoy.riders.map(r=>({...r}))},actions:[...s.actions],receipts:[...s.receipts],cues:s.cues.map(c=>({...c,...(c.actorIds?{actorIds:[...c.actorIds]}:{}),...(c.position?{position:{...c.position}}:{})}))});
 function random(s) {s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296;}
@@ -91,7 +91,7 @@ function advanceVendor(s,dt,c,actors,events) {
     if(s.now-v.lastWindowAt>8||v.lastWindowAt===undefined){v.lastWindowAt=s.now;v.lastWindow=`${v.dir}:${Math.round(v.s-old.fromCrossing)}`;emit(s,events,'vendor_crossing',{position:pose},6);}
   }
   if(v.state!=='stopped'&&s.now>=v.callDue&&s.now-v.lastCallAt>=18&&actors.some(a=>distance(a,pose)<=26)){
-    v.lastCallAt=s.now;v.callDue=s.now+20;emit(s,events,'vendor_call',{position:pose,vendorId:VENDOR_ID},7);
+    v.lastCallAt=s.now;v.callDue=s.now+20;emit(s,events,'vendor_call',{position:pose,vendorId:VENDOR_ID},STREET_LIMITS.vendorCallSeconds);
   }
 }
 function advanceTourists(s,dt,c,actors,events) {

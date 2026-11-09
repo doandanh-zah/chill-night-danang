@@ -1,20 +1,22 @@
-import {RECORDINGS} from './manifest.js';
+import {RECORDINGS,APPROVED_VENDOR_SPEECH} from './manifest.js';
+export {APPROVED_VENDOR_SPEECH} from './manifest.js';
 export const AUDIO_VERSION='cnd-mi-quang-1/audio1';
-export const AUDIO_LIMITS=Object.freeze({sources:8,ambience:2,kitchen:2,oneShots:4,events:256,duck:.38});
+export const AUDIO_LIMITS=Object.freeze({sources:8,ambience:2,kitchen:2,oneShots:4,events:256,duck:.38,vendorCooldown:18,vendorGain:.42,vendorDuck:.4});
 const clamp=(n,lo=0,hi=1)=>Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):lo;
 const position=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.z)&&Math.abs(p.x)<100000&&Math.abs(p.z)<100000;
 const idValid=id=>typeof id==='string'&&id.length>0&&id.length<=160;
 // This graph never connects to engine.voice or MediaStream/RTC nodes.
-export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalThis.fetch,vendorSpeech=null}={}) {
+export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalThis.fetch,vendorSpeech=APPROVED_VENDOR_SPEECH}={}) {
   if(!engine?.ctx||!engine?.sfx||!engine?.ambLevel)throw new TypeError('miquang-audio-engine');
   const c=engine.ctx,buffers=new Map(),sources=new Set(),loops=new Map(),ids=new Set(),times=new Map();
   const ambience=c.createGain();ambience.gain.value=1;ambience.connect(engine.ambLevel);
+  const vendorLevel=c.createGain();vendorLevel.gain.value=1;vendorLevel.connect(engine.sfx);
   let disposed=false,running=false,prepared=false,generation=0,roundId=null,river=0,pursuit=false,ghost=null,lastBreath=-Infinity,ducked=false,speech=false,interactionActive=false,peakSources=0,abort=null;
   const missing=new Set();
   const canRun=()=>!disposed&&running&&(c.state==='running'||typeof c.startRendering==='function');
   const gainTo=(param,value,seconds=.2)=>{param.cancelScheduledValues(c.currentTime);param.setTargetAtTime(value,c.currentTime,seconds);};
   function cleanup(h){if(h.ended)return;h.ended=true;sources.delete(h);if(h.loopKey&&loops.get(h.loopKey)===h)loops.delete(h.loopKey);for(const n of h.nodes)n.disconnect();}
-  function source(name,{group='oneshot',volume=.2,at=c.currentTime,duration,loop=false,pos=null,occluded=false,rate=1,loopKey=null,offset=0,priority=0,ref=3,maxDistance=90}={}) {
+  function source(name,{group='oneshot',volume=.2,at=c.currentTime,duration,loop=false,pos=null,occluded=false,rate=1,loopKey=null,offset=0,priority=0,ref=3,maxDistance=90,attack=.25,release=.25}={}) {
     const buf=buffers.get(name)??engine.buffers?.[name];
     if(!canRun()||!buf)return null;
     const budget=group==='ambience'?2:group==='kitchen'?2:4;
@@ -23,17 +25,17 @@ export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalT
       if(!victim)return null;victim.stop(true);
     }
     const src=c.createBufferSource(),g=c.createGain(),nodes=[src,g];src.buffer=buf;src.loop=loop;src.playbackRate.value=clamp(rate,.7,1.3);
-    const start=Math.max(c.currentTime,at),dur=clamp(duration??buf.duration,.05,buf.duration),vol=clamp(volume,0,.5);g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(vol,start+Math.min(.25,dur*.15));
-    if(!loop){g.gain.setValueAtTime(vol,start+Math.max(dur*.2,dur-.25));g.gain.linearRampToValueAtTime(0,start+dur);}
+    const start=Math.max(c.currentTime,at),dur=clamp(duration??buf.duration,.05,buf.duration),vol=clamp(volume,0,.5);g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(vol,start+Math.min(attack,dur*.15));
+    if(!loop){g.gain.setValueAtTime(vol,start+Math.max(dur*.2,dur-release));g.gain.linearRampToValueAtTime(0,start+dur);}
     let out=src;
     if(occluded){const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;nodes.push(lp);src.connect(lp);out=lp;}
     out.connect(g);out=g;let pan=null;
     if(position(pos)){pan=engine.panner(pos.x,pos.y??1.2,pos.z,ref,maxDistance);pan.panningModel='equalpower';nodes.push(pan);g.connect(pan);out=pan;}
-    out.connect((group==='ambience'||group==='kitchen')?ambience:engine.sfx);
+    out.connect(name==='vendor'?vendorLevel:(group==='ambience'||group==='kitchen')?ambience:engine.sfx);
     const h={group,priority,nodes,src,loopKey,ended:false,stopping:false,
       setPosition(x,y,z){if(h.ended||!pan||!position({x,z}))return;const t=c.currentTime;if(pan.positionX){pan.positionX.setTargetAtTime(x,t,.05);pan.positionY.setTargetAtTime(clamp(y,-1000,1000),t,.05);pan.positionZ.setTargetAtTime(z,t,.05);}else pan.setPosition(x,y,z);},
       setVolume(v){if(!h.ended&&!h.stopping)gainTo(g.gain,clamp(v,0,.5));},
-      stop(immediate=false){if(h.ended)return;if(h.stopping){if(immediate){try{src.stop();}catch{}cleanup(h);}return;}h.stopping=true;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.025);try{src.stop(c.currentTime+(immediate?0:.12));}catch{}if(immediate)cleanup(h);},
+      stop(immediate=false){if(h.ended)return;if(h.stopping){if(immediate){try{src.stop();}catch{}cleanup(h);}return;}h.stopping=true;if(typeof g.gain.cancelAndHoldAtTime==='function')g.gain.cancelAndHoldAtTime(c.currentTime);else{const value=g.gain.value;g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(value,c.currentTime);}g.gain.linearRampToValueAtTime(0,c.currentTime+(immediate?0:.12));try{src.stop(c.currentTime+(immediate?0:.12));}catch{}if(immediate)cleanup(h);},
     };
     src.onended=()=>cleanup(h);sources.add(h);peakSources=Math.max(peakSources,sources.size);if(loopKey)loops.set(loopKey,h);
     src.start(start,clamp(offset,0,Math.max(0,buf.duration-.05)));if(!loop)src.stop(start+dur+.01);return h;
@@ -45,6 +47,7 @@ export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalT
   function syncLoop(key,name,group,volume,pos){let h=loops.get(key);if(volume<=.001){h?.stop();return;}if(!h||h.stopping)h=source(name,{group,volume,loop:true,pos,loopKey:key});else{h.setVolume(volume);if(pos)h.setPosition(pos.x,pos.y??.6,pos.z);}return h;}
   const api={
     version:AUDIO_VERSION,
+    get vendorCredit(){return vendorSpeech?.approved===true?{text:vendorSpeech.attribution??'',sourceURL:vendorSpeech.sourceURL,permissionURL:vendorSpeech.permissionURL??null,license:vendorSpeech.license}:null;},
     get vendorSpeechReady(){return vendorSpeech?.approved===true&&buffers.has('vendor');},
     async prepare(){
       if(disposed)return false;const gen=++generation;abort?.abort();abort=new AbortController();
@@ -55,7 +58,7 @@ export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalT
     start(options={}){
       const next=options.roundId??roundId;if(!idValid(next)||disposed||!prepared)return false;
       if(running&&roundId===next)return true;
-      for(const h of [...sources])h.stop(true);ids.clear();times.clear();lastBreath=-Infinity;river=0;pursuit=false;ghost=null;ducked=false;speech=false;interactionActive=false;ambience.gain.value=1;roundId=next;running=true;
+      for(const h of [...sources])h.stop(true);ids.clear();times.clear();lastBreath=-Infinity;river=0;pursuit=false;ghost=null;ducked=false;speech=false;interactionActive=false;for(const param of [ambience.gain,vendorLevel.gain]){param.cancelScheduledValues(c.currentTime);param.setValueAtTime(1,c.currentTime);}roundId=next;running=true;
       if(c.state!=='running'&&typeof c.startRendering!=='function'){running=false;return false;}
       syncLoop('wind','wind','ambience',.2);syncLoop('river','river','ambience',.03);return true;
     },
@@ -63,13 +66,13 @@ export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalT
       if(!canRun())return false;
       if(riverProximity!==undefined)river=clamp(riverProximity);if(chasing!==undefined)pursuit=!!chasing;if(ghostPosition!==undefined)ghost=position(ghostPosition)?ghostPosition:null;
       if(speaking!==undefined)speech=!!speaking;if(interaction!==undefined)interactionActive=!!interaction;
-      const duck=speech||interactionActive;if(duck!==ducked){ducked=duck;gainTo(ambience.gain,duck?AUDIO_LIMITS.duck:1,duck ? .12 : .45);}
+      const duck=speech||interactionActive;if(duck!==ducked){ducked=duck;gainTo(ambience.gain,duck?AUDIO_LIMITS.duck:1,duck ? .12 : .45);gainTo(vendorLevel.gain,duck?AUDIO_LIMITS.vendorDuck:1,duck ? .08 : .25);}
       syncLoop('river','river','ambience',.03+river*.18);syncLoop('wind','wind','ambience',.2);
       if(kitchen!==undefined){const p=position(kitchen?.position)?kitchen.position:null;syncLoop('fire','fire','kitchen',p&&kitchen.burning ? .22 : 0,p);syncLoop('simmer','simmer','kitchen',p&&kitchen.simmering ? .23 : 0,p);}
       if(pursuit&&ghost&&c.currentTime-lastBreath>=12){lastBreath=c.currentTime;source('moan1',{pos:ghost,volume:.13,duration:1.6,occluded:false,priority:1});}
       return true;
     },
-    playVendorCall({eventId,position:pos}={}){if(!api.vendorSpeechReady||!position(pos)||!event('vendor',eventId,18))return null;return source('vendor',{pos,volume:.42,duration:7.2,priority:2,ref:5});},
+    playVendorCall({eventId,position:pos}={}){if(!api.vendorSpeechReady||!position(pos)||!event('vendor',eventId,AUDIO_LIMITS.vendorCooldown))return null;return source('vendor',{pos,volume:AUDIO_LIMITS.vendorGain,duration:vendorSpeech.duration??buffers.get('vendor').duration,priority:2,ref:5,attack:.02,release:.08});},
     playStreetCue(kind,{eventId,position:pos,occluded=false}={}){
       if(!position(pos)||!['approach','motorbike','pot','coin','package','hinge','breath','water','fire'].includes(kind)||!event(kind,eventId,{approach:12,motorbike:6,breath:12}[kind]??.5))return null;
       const names={approach:'motorbike',motorbike:'motorbike',pot:'metallight',coin:'click',package:'latch',hinge:'creak1',breath:'moan1',water:'river',fire:'fire'};
@@ -85,8 +88,8 @@ export function createMiquangAudio({engine,recordings=RECORDINGS,fetcher=globalT
     },
     event(kind,opts={}){const map={apparition:'breath',jumpscare:'breath',failure:'breath',ritual:'pot',escape:'hinge',clue:'hinge'};if(!map[kind])return false;const pos=Array.isArray(opts.pos)?{x:opts.pos[0],y:opts.pos[1],z:opts.pos[2]}:null;return !!api.playStreetCue(map[kind],{eventId:opts.id,position:pos});},
     stop(){running=false;for(const h of [...sources])h.stop();pursuit=false;ghost=null;},
-    diagnostics(){return {version:AUDIO_VERSION,prepared,running,roundId,activeSources:sources.size,peakSources,ambience:[...sources].filter(h=>h.group==='ambience').length,events:ids.size,missing:[...missing],vendorSpeechReady:api.vendorSpeechReady,ducked};},
-    dispose(){if(disposed)return;api.stop();disposed=true;generation++;abort?.abort();for(const h of [...sources])h.stop(true);for(const h of [...sources])cleanup(h);ambience.disconnect();buffers.clear();ids.clear();times.clear();loops.clear();},
+    diagnostics(){return {version:AUDIO_VERSION,prepared,running,roundId,activeSources:sources.size,peakSources,ambience:[...sources].filter(h=>h.group==='ambience').length,events:ids.size,missing:[...missing],vendorSpeechReady:api.vendorSpeechReady,vendorClipId:vendorSpeech?.approved===true?vendorSpeech.id??null:null,vendorDuration:buffers.get('vendor')?.duration??0,ducked};},
+    dispose(){if(disposed)return;api.stop();disposed=true;generation++;abort?.abort();for(const h of [...sources])h.stop(true);for(const h of [...sources])cleanup(h);ambience.disconnect();vendorLevel.disconnect();buffers.clear();ids.clear();times.clear();loops.clear();},
   };
   return api;
 }

@@ -54,6 +54,7 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
       const candidates=[];
       for(const e of snapshot.cues){
         const first=!seen.has(e.eventId);seen.add(e.eventId);
+        if(e.kind==='vendor_call'&&snapshot.vendor.state==='stopped')continue;
         const convoyCue=['convoy_approach','convoy_near'].includes(e.kind);
         const audible=e.position&&listener&&distance(e.position,listener)<(convoyCue?90:26);
         const relevant=audible||(e.kind==='convoy_approach'&&e.actorIds?.includes(localActorId()));
@@ -62,12 +63,13 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
         // First snapshot is a silent baseline; only newly observed fresh cues play.
         if(initialized&&first&&audible&&snapshot.now-e.at<.3&&handles.size<2){
           let h;
-          if(e.kind==='vendor_call'&&audio?.vendorSpeechReady===true)h=audio.playVendorCall?.({eventId:e.eventId,position:e.position});
+          if(e.kind==='vendor_call'&&snapshot.vendor.state!=='stopped'&&audio?.vendorSpeechReady===true)h=audio.playVendorCall?.({eventId:e.eventId,position:e.position});
           else if(convoyCue)h=audio?.playStreetCue?.('approach',{eventId:e.eventId,position:e.position});
           if(h)handles.set(h,{kind:e.kind,position:e.position});
         }
       }
       for(const [h,meta] of handles){
+        if(meta.kind==='vendor_call'&&snapshot.vendor.state==='stopped'){h.stop?.();handles.delete(h);continue;}
         const authoritative=meta.kind==='vendor_call'?snapshot.vendor:(snapshot.convoy.riders.find(r=>r.active)??(snapshot.convoy.state==='approaching'?meta.position:null));
         const source=authoritative&&(renderedPositions.get(authoritative.id)??authoritative);
         if(h.ended){handles.delete(h);continue;}
