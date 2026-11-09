@@ -2,6 +2,12 @@
 
 The user supplied the C1/C2/C3 completion handoff. Their module-level results are not a completed-game claim. This assembly is on `codex/miquang-v2-integration`, draft PR33; none of these operations merge GitHub PRs into main. The original checkout remains `codex/party-scaling` at `3aa8be7` and was not used for edits.
 
+## Current acceptance boundary
+
+The frozen public preview is `8dfeb0476515f70495fa73d6bd892683ee763293`: https://chillnight-miquang-preview-20261110.onrender.com . Its hosted CI passed. Approved audio A is enabled, the targeted Low cuff image is accepted, and the actual Game facade comparison confirms the street-side opening is closed at the saved headings. Public HTTP/audio hash/backend health/CORS checks pass. Actual public UI lobby admission, relay data and two synthetic microphones are confirmed in S03's bounded first attempt; two active Game scenes remain unconfirmed after a recorder deadline abort. A complete co-op cooking/bun/altar victory remains unverified. PR49's Low default for new profiles is integrated and independently built but not deployed to the frozen preview. See `PUBLIC-PREVIEW-20261110.md` for deployment IDs and precise limits.
+
+The entries below retain source-specific historical results; a pending statement at an older checkpoint is superseded only by the explicit later evidence. No main merge or canonical-production promotion has occurred.
+
 ## Imported checkpoints
 
 - C1 PR36: `408fee2b80c890c8ba040a689676fca5aaad9461`.
@@ -27,7 +33,7 @@ Finite gathering is now connected in Game (`f777ff4`): host-approved S01 sites, 
 
 S03's transport follow-up `1a984be` separates admitted host state bursts from control/final-frame budgets instead of closing a healthy channel. Coordinator CPU network checks:47/47. Owner live evidence reports eight admitted peers and two synthetic microphones over forced TURN, including continued RTP after mic retry and final-state delivery after a deliberate backlog. This is not eight human microphones or eight physical networks; the earlier post-purchase disconnect needs confirmation in the next actual Game run.
 
-Still open: a successful whole browser round with active chase, final two-context gameplay and bandwidth/readability checks, final actor Low appearance, physical-device evidence and human listening/vendor-call intelligibility. The voice audition candidate remains disabled by default. C1 pricing and Vietnamese dialogue remain trial content pending play/voice review. Visit Quang Nam's403 page is not treated as a verified source.
+At that initial integration checkpoint, still open: a successful whole browser round with active chase, final two-context gameplay and bandwidth/readability checks, final actor Low appearance, physical-device evidence and human listening/vendor-call intelligibility. The voice audition candidate remains disabled by default. C1 pricing and Vietnamese dialogue remain trial content pending play/voice review. Visit Quang Nam's403 page is not treated as a verified source.
 
 ### Subsequent source-pinned Game evidence
 
@@ -59,8 +65,8 @@ S04 `ae5587b` completes the corrected12-case actual-Game matrix on80c20f9: Apple
 
 The new co-op attempt at sourcea3242aa stopped after239s without canonical progress, with3lives still remaining. S02 diagnosed two controller defects (redundant fuel choice and a rejected clear shop approach) and fixed only its harness in52e14ad; coordinator passes12/12 CPU controller tests. This attempt is not a failed-game/balance verdict or a completed round.
 
-Actual image review also identified a real street facade normal defect. S01 `d69751c` changes exterior normal selection for thin/clipped polygons. Coordinator reran six actual exterior FrontSide ray cases and the production build: pass; footprint/party-wall spans and mesh/vertex/triangle/geometry-byte totals remain unchanged. This closes the CPU regression; the new source still needs the bounded actual-Game camera capture. The dark canopy in the reference image was separately matched to legitimate geometry and was not removed.
+Actual image review also identified a real street facade normal defect. S01 `d69751c` changes exterior normal selection for thin/clipped polygons. Coordinator reran six actual exterior FrontSide ray cases and the production build: pass; footprint/party-wall spans and mesh/vertex/triangle/geometry-byte totals remain unchanged. This closed the CPU regression. Subsequent capture PR48 at `1995ef6` compares baseline80c20f9 with8dfeb04:36 saved actual Game images, matching path/camera matrices,175 real turn frames per source and no GL/page/shader errors. Coordinator inspected original/+45/+90/180-degree images and accepted the targeted wall closure. Pixels were retained at nine heading keyframes per mode, so transient artifacts between them remain unverified. The dark canopy in the reference image was separately matched to legitimate geometry and was not removed.
 
-GitHub80c20f9 passed hosted CI. The next head's two startup attempts created zero jobs; the user's run-page annotation reports an internal server error (see CI-STARTUP-20261110.md). Keep the source-specific CI boundary and do not infer an application failure or billing cause.
+GitHub80c20f9 and then8dfeb04 passed hosted CI. The next head's two startup attempts created zero jobs; the user's run-page annotation reports an internal server error (see CI-STARTUP-20261110.md). Keep the source-specific CI boundary and do not infer an application failure or billing cause.
 
-Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade or new hosting resource was created. Any alternative hosting still needs its included usage/billing verified.
+Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade was selected. Root subsequently created an isolated free-compute Render static-site preview, pinned to8dfeb04 with auto-deploy disabled. Public pricing states5GB/month bandwidth and500standard build minutes; remaining account allowance/payment state was not inspected. Only its exact origin was added to the existing free backend. The preview remains separate from canonical production; see `PUBLIC-PREVIEW-20261110.md`.
