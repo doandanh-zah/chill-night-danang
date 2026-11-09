@@ -1,4 +1,5 @@
 import { inCarriageway } from '../../street-space.js';
+import { compactRoadSamples, smoothRoadSamples } from './routes.js';
 
 // Anchor IDs are semantic and stable. Selection is deterministic against the
 // shared collision map, never the client camera or rendered visibility.
@@ -12,8 +13,8 @@ const shopTargets = [
 const offsets=[];
 for(let dz=-40;dz<=40;dz++)for(let dx=-40;dx<=40;dx++)offsets.push({dx,dz,d:dx*dx+dz*dz});
 offsets.sort((a,b)=>a.d-b.d||a.dz-b.dz||a.dx-b.dx);
-function clear(level,x,z,r) {
-  if(x<12||z<12||x>level.size.x-12||z>level.size.z-12||level.heightAt(x,z)>.35)return false;
+function clear(level,x,z,r,allowBridge=false) {
+  if(x<12||z<12||x>level.size.x-12||z>level.size.z-12||(!allowBridge&&level.heightAt(x,z)>.35))return false;
   if(!level.isOpen(level.openCellAt(x,z)))return false;
   const p={x,z};level.collide(p,r);
   return Math.hypot(p.x-x,p.z-z)<.001&&!level.solidAt(x,z);
@@ -36,6 +37,17 @@ function site(level,target,{radius=.4,footprint=0,offRoad=true,onRoad=false,sepa
 // Contract revision 1: pure data, no quest/economy/story/Three objects. One
 // coherent 1600×1200m district, distributed across both banks and bridge.
 export function buildMiquangAnchors(level) {
+  return buildAnchors(level,'bridge');
+}
+
+// Explicit opt-in review only. The citywide path is intentionally NOT selected
+// for the demo: a long patrol makes a missed vendor take too long to return.
+export function buildMiquangVendorRouteOption(level,mode) {
+  if(!['local','bridge','citywide'].includes(mode))throw Error('Unknown vendor route option');
+  return buildAnchors(level,mode).vendorRoute;
+}
+
+function buildAnchors(level,vendorMode) {
   const shops=shopTargets.map(([id,kind,x,z])=>{
     const p=site(level,[x,z],{footprint:.65});
     let approach;
@@ -52,23 +64,33 @@ export function buildMiquangAnchors(level) {
   const safeRespawns=[[470.9,562],[450,330],[280,800],[1120,430],[1320,800]].map((p,i)=>({id:`respawn-${i}`,...site(level,p,{radius:1.3,footprint:1.3})}));
   // Road-centre routes are resolved through the actual navigation/collider
   // graph below; do not interpolate a guessed straight line through houses.
-  const roadPath=(id,targets)=>{
+  const roadPath=(id,targets,allowBridge=false)=>{
     const out=[];
     const allowed=new Map(), edgeCache=new Map();
     const roadCell=c=>{
       if(allowed.has(c))return allowed.get(c);
-      const[x,z]=level.center(c),ok=level.isOpen(c)&&inCarriageway(x,z,-.8)&&clear(level,x,z,.8);
+      const[x,z]=level.center(c),ok=level.isOpen(c)&&inCarriageway(x,z,-.8)&&clear(level,x,z,.8,allowBridge);
       allowed.set(c,ok);return ok;
+    };
+    const roadSpan=(a,b)=>{
+      const {x,z}=a,{x:xx,z:zz}=b;
+      const len=Math.hypot(xx-x,zz-z),ux=(xx-x)/len,uz=(zz-z)/len;
+      if(len<.01)return false;
+      const steps=Math.ceil(len/.25);
+      let previousHeight=level.heightAt(x,z);
+      for(let i=0;i<=steps;i++){
+        const t=i/steps;
+        const px=x+(xx-x)*t,pz=z+(zz-z)*t;
+        const height=level.heightAt(px,pz);
+        if(Math.abs(height-previousHeight)>len/steps*.5||!clear(level,px,pz,.8,allowBridge)||!inCarriageway(px,pz,-.5)||!clear(level,px+ux*.9,pz+uz*.9,.35,allowBridge)||!clear(level,px-ux*.9,pz-uz*.9,.35,allowBridge))return false;
+        previousHeight=height;
+      }
+      return true;
     };
     const roadEdge=(a,b)=>{
       const key=a<b?`${a}:${b}`:`${b}:${a}`;
       if(edgeCache.has(key))return edgeCache.get(key);
-      const[x,z]=level.center(a),[xx,zz]=level.center(b);let ok=true;
-      const len=Math.hypot(xx-x,zz-z),ux=(xx-x)/len,uz=(zz-z)/len;
-      for(let t=0;t<=1;t+=1/16){
-        const px=x+(xx-x)*t,pz=z+(zz-z)*t;
-        if(!clear(level,px,pz,.8)||!inCarriageway(px,pz,-.5)||!clear(level,px+ux*.9,pz+uz*.9,.35)||!clear(level,px-ux*.9,pz-uz*.9,.35)){ok=false;break;}
-      }
+      const[x,z]=level.center(a),[xx,zz]=level.center(b),ok=roadSpan({x,z},{x:xx,z:zz});
       edgeCache.set(key,ok);return ok;
     };
     const nearestRoad=p=>{
@@ -85,9 +107,15 @@ export function buildMiquangAnchors(level) {
       const path=[];for(let c=targetCell;c!==start;c=came.get(c))path.push(c);path.reverse();
       for(const cell of path){const[x,z]=level.center(cell);out.push({id:`${id}-${out.length}`,x,z});}
     }
-    return out;
+    return allowBridge?smoothRoadSamples(out,roadSpan):out;
   };
-  const vendorRoute=roadPath('vendor',[[450,210],[440,440],[450,560]]);
+  // Cover both banks via the real Dragon Bridge ramps. Grid stairs can become
+  // diagonal spans only after a full collision/asphalt sweep (within 8m of the
+  // sampled path); cap edges at 64m for S05's 512-point input budget.
+  const targets=vendorMode==='local'?[[450,210],[440,440],[450,560]]:vendorMode==='bridge'?[[480,610],[1250,580]]:[[450,210],[440,440],[450,560],[1200,610],[1250,250],[1400,450],[1380,950],[1120,950],[1100,650]];
+  const sampledVendor=roadPath('vendor',targets,vendorMode!=='local');
+  const vendorRoute=vendorMode==='local'?sampledVendor:compactRoadSamples(sampledVendor);
+  if(vendorRoute.length>512)throw new Error('City vendor route exceeds S05 point budget');
   const convoyRoutes=[roadPath('convoy-west',[[380,280],[365,480],[350,720]]),roadPath('convoy-east',[[1110,240],[1130,480],[1150,820]])];
   return{shops,cashSites,tourists,kitchenSites,altar,vendorRoute,convoyRoutes,safeRespawns};
 }
