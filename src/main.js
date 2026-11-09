@@ -276,6 +276,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&current==='title'&&pendingCo
 
 $('btn-solo').onclick = () => {
   if(current!=='title')return;
+  return startSoloRound(randomSeed());
+};
+async function startSoloRound(seed) {
   cancelPendingConnection();
   connectionAttempt++;
   voice?.close();net?.close();
@@ -283,8 +286,8 @@ $('btn-solo').onclick = () => {
   net = Net.solo({gameplayVersion:MIQUANG_VERSION});
   voice = null;
   roster = [{ id: 'solo', name, index: 0 }];
-  startRound(randomSeed());
-};
+  await startRound(seed);
+}
 
 $('btn-host').onclick = async () => {
   if(current!=='title')return;
@@ -768,8 +771,26 @@ function leaveAll(msg) {
   $('title-msg').textContent = msg || '';
 }
 
+// Manual stepping is confined to a private DEV solo session. Normal rAF stays
+// alive so the benchmark can await frames without a second simulation driver.
+let benchmarkManualFrames=false;
+function manualBenchmarkActive(){return import.meta.env.DEV&&benchmarkManualFrames&&(!net||net.solo);}
+function resetFrameSchedule(){last=performance.now();lastFrame=0;nextFrame=0;lastRaf=last;dyn.acc=dyn.n=dyn.slow=dyn.fast=0;}
 // Dev-only handle for automated testing in the browser console.
-if (import.meta.env.DEV) window.__cnd = { get game() { return game; }, get post(){return post;}, get renderSettings(){return {...settings,scale:dyn.scale,pixelRatio:pixelRatio()};}, input, audio, renderNow: () => step(true), renderScene:()=>{renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,camera);} };
+if (import.meta.env.DEV) window.__cnd = {benchmarkV1:{
+ version:1,
+ setManualFrames(enabled){
+  if(typeof enabled!=='boolean')throw new TypeError('Manual frames requires a boolean');
+  if(enabled&&net&&!net.solo)throw new Error('Manual frames requires a solo session');
+  benchmarkManualFrames=enabled;resetFrameSchedule();
+ },
+ async startSolo({seed}={}){
+  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new TypeError('Benchmark seed must be uint32');
+  if(net&&!net.solo)throw new Error('Benchmark start requires a solo session');
+  await startSoloRound(seed);
+  if(!game?.started||game.seed!==seed||!net?.solo)throw new Error('Benchmark solo start did not complete');
+ },
+}, get game() { return game; }, get post(){return post;}, get renderSettings(){return {...settings,scale:dyn.scale,pixelRatio:pixelRatio()};}, input, audio, renderNow: () => step(true), renderScene:()=>{renderer.setRenderTarget(null);renderer.clear();renderer.render(scene,camera);} };
 
 // ---------- loop ----------
 // rAF drives rendering. When the tab is hidden, browsers stop rAF, which would freeze
@@ -818,6 +839,7 @@ let lastRaf = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   lastRaf = performance.now();
+  if(manualBenchmarkActive())return;
   const budget = 1000 / settings.fps;
   if (now < nextFrame - 1.5) return;
   nextFrame = Math.max(nextFrame + budget, now - budget);
@@ -829,7 +851,7 @@ const ticker = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postM
 ticker.onmessage = () => {
   // Only while rAF is really stalled; some embedded views report hidden but keep
   // painting, and stepping from both doubled the simulation rate.
-  if (document.hidden && performance.now() - lastRaf > 200) step(false);
+  if (!manualBenchmarkActive() && document.hidden && performance.now() - lastRaf > 200) step(false);
 };
 
 addEventListener('beforeunload',()=>{disposeRound();voice?.close();net?.close();audio.atmosphere?.dispose();assets?.actors?.dispose();assets?.props?.dispose?.();post?.dispose();});
