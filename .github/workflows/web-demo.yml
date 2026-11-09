@@ -29,6 +29,7 @@ jobs:
           node --test tools/miquang-gameplay.test.mjs
           node tools/miquang-gameplay-city-smoke.mjs
           node tools/s02-input-reset.mjs
+          node tools/s02-warmup.mjs
       - name: Validate coherent city map geometry and reachable gameplay anchors
         run: node tools/verify-s01-map.mjs
       - name: Validate room admission, ICE and voice lifecycle without external services
