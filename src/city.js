@@ -9,6 +9,7 @@ import { APEC } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
 import { inCarriageway, onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
 import { orientGeometryToNormals } from './miquang/city/geometry.js';
+import { exteriorWallNormal } from './miquang/city/facade.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
 export function polygonGeometry(points, holes = []) {
@@ -373,13 +374,9 @@ export function buildCityBuildings(w) {
       if (len < 0.2) continue;
       const dx = (b[0] - a[0]) / len,
         dz = (b[1] - a[1]) / len,
-        n = [-dz, 0, dx];
+        n = exteriorWallNormal(p,a,b);
       const mx = (a[0] + b[0]) / 2,
         mz = (a[1] + b[1]) / 2;
-      if (inside(mx + n[0] * 0.1, mz + n[2] * 0.1, p)) {
-        n[0] *= -1;
-        n[2] *= -1;
-      }
       // Street-level grime/contact shadow: the bottom 1.4 m darkens toward the
       // pavement, which grounds the boxes. Nearby low-rises get a roof parapet
       // and a concrete ledge at each floor line, so façades read with depth.
@@ -638,14 +635,9 @@ export function buildCityBuildings(w) {
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
         dx = (b[0] - a[0]) / len,
         dz = (b[1] - a[1]) / len;
-      let nx = -dz,
-        nz = dx;
+      const [nx,,nz] = exteriorWallNormal(p,a,b);
       const mx = (a[0] + b[0]) / 2,
         mz = (a[1] + b[1]) / 2;
-      if (inside(mx + nx * 0.1, mz + nz * 0.1, p)) {
-        nx = -nx;
-        nz = -nz;
-      }
       if (len > 2) {
         const si = SIGN_NAMES.indexOf(frontage.name),
           u = (si % SIGN_COLUMNS) / SIGN_COLUMNS,
