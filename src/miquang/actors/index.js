@@ -78,7 +78,7 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
   get on(){return on;},
   update(pose={},dt=0){
    if(disposed)return;dt=Math.min(.1,Math.max(0,finite(dt)));
-   const jumped=Math.hypot(finite(pose.x,root.position.x)-root.position.x,finite(pose.z,root.position.z)-root.position.z)>3;
+   const travel=Math.hypot(finite(pose.x,root.position.x)-root.position.x,finite(pose.z,root.position.z)-root.position.z),jumped=travel>3;
    root.position.set(finite(pose.x,root.position.x),finite(pose.y,root.position.y),finite(pose.z,root.position.z));root.rotation.y=finite(pose.yaw,root.rotation.y);
    const distance=Math.max(0,finite(pose.cameraDistance));root.visible=pose.visible!==false&&!pose.firstPerson&&distance<ACTOR_BUDGETS.cullDistance;
    on=pose.on===true||pose.torchOn===true;
@@ -88,7 +88,8 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
     const state=({capturing:'capture',attack:'capture',chasing:'chase',dead:'death',turning:'turn'})[pose.state]||pose.state;const speed=Math.abs(finite(pose.speed));
     const known=['idle','walk','run','turn','chase','capture','death'];
     const motion=known.includes(pose.animation)?pose.animation:known.includes(state)?state:(speed>3?'run':speed>.12?'walk':'idle');
-    const viewMotion=presentation?.update(root.rotation.y,motion,speed,dt,jumped||!root.visible);
+    const travelSpeed=dt>0&&!jumped?Math.min(7,travel/dt):speed;
+    const viewMotion=presentation?.update(root.rotation.y,motion,speed,dt,jumped||!root.visible,travelSpeed);
     for(const v of variants){v.holder.visible=v===active;v.play(motion);v.advance(dt,speed);if(viewMotion){v.holder.rotation.y=viewMotion.yawOffset;v.articulate.apply(viewMotion);}v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
     localLight.set(.19,1.24,.18);
    }
