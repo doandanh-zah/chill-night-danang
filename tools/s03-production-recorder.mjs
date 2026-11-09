@@ -1,4 +1,9 @@
 // CPU-only recorder primitives. A slow observation is not an application failure.
+export function publicStaticAssetPath(value,origin){
+ try{const url=new URL(value);return url.origin===origin&&!url.username&&!url.password&&url.pathname.startsWith('/assets/')?url.pathname:undefined;}
+ catch{return undefined;}
+}
+
 export function createProbeSupervisor({run,now=Date.now,maxGapMs=15000}){
  let pending=null,last=null,error=null,stopped=false,startedAt=0,serial=0;
  const view=()=>({status:stopped?'stopped':error?'error':pending?(now()-startedAt>=maxGapMs?'gap':'pending'):'ready',
