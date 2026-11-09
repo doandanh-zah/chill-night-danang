@@ -74,22 +74,37 @@ def speckle(w, h, n, seed, rmin, rmax, aspect=1.0):
     return mask
 
 _font = blf.load(os.path.join(bpy.utils.system_resource('DATAFILES'), 'fonts', 'Inter.woff2'))
-def text_cov(w, h, lines):
-    """lines: (text, pixel size, cx 0-1, cy 0-1). Returns a coverage array, row 0 at the bottom."""
+def _text_line(w, h, line):
+    text, size, cx, cy = line
     ib = imbuf.new((w, h))
     with blf.bind_imbuf(_font, ib):
         blf.color(_font, 1, 1, 1, 1)
-        for text, size, cx, cy in lines:
-            blf.size(_font, size)
-            tw, th = blf.dimensions(_font, text)
-            blf.position(_font, cx * w - tw / 2, cy * h - th / 2, 0)
-            blf.draw_buffer(_font, text)
+        blf.size(_font, size)
+        tw, th = blf.dimensions(_font, text)
+        blf.position(_font, cx * w - tw / 2, cy * h - th / 2, 0)
+        blf.draw_buffer(_font, text)
     p = os.path.join(TMP, '_text.png')
     imbuf.write(ib, filepath=p)
     im = bpy.data.images.load(p, check_existing=False)
     a = np.empty(w * h * 4, dtype=np.float32); im.pixels.foreach_get(a)
     bpy.data.images.remove(im)
     return a.reshape(h, w, 4)[..., 0].astype(float)
+def text_cov(w, h, lines, margin=4):
+    """lines: (text, pixel size, cx 0-1, cy 0-1). Returns a coverage array, row 0 at the bottom.
+    Raises if a line is clipped by the tile edge or touches another line."""
+    covs, boxes = [], []
+    for line in lines:
+        cov = _text_line(w, h, line)
+        ys, xs = np.where(cov > .2)
+        if not len(xs): raise RuntimeError(f'text not drawn: {line[0]}')
+        box = (xs.min(), xs.max(), ys.min(), ys.max())
+        if box[0] < margin or box[1] >= w - margin or box[2] < margin or box[3] >= h - margin:
+            raise RuntimeError(f'text clipped by tile edge: {line[0]} {box} in {w}x{h}')
+        for other, b in zip(lines, boxes):
+            if not (box[1] + margin < b[0] or b[1] + margin < box[0] or box[3] + margin < b[2] or b[3] + margin < box[2]):
+                raise RuntimeError(f'text overlaps: {line[0]} / {other[0]}')
+        covs.append(cov); boxes.append(box)
+    return np.maximum.reduce(covs)
 
 # ---------------------------------------------------------------- painters
 def p_solid(c, r=.6, m=0., amp=.06, cells=10, hamp=.25, seed=1, ns=1.0):
@@ -253,7 +268,7 @@ def p_fishlabel(w, h):
     u, v = grids(w, h)
     c = fill(w, h, 0xe9dfbf)
     c = mix(c, 0xb0261c, sstep(.84, .86, v)); c = mix(c, 0xb0261c, sstep(.16, .14, v))
-    t = text_cov(w, h, [('NƯỚC', int(h * .22), .5, .66), ('MẮM', int(h * .22), .5, .44), ('cá cơm', int(h * .08), .5, .27)])
+    t = text_cov(w, h, [('NƯỚC', int(h * .18), .5, .72), ('MẮM', int(h * .18), .5, .47), ('cá cơm', int(h * .08), .5, .26)])
     c = mix(c, 0x7a1810, t)
     return out(c, r=.55)
 def p_jar_powder(hexc, seed):
@@ -286,9 +301,9 @@ def p_board(w, h):
 def p_label_water(w, h):
     u, v = grids(w, h)
     wave = np.sin(u * tau * 5 + 1.1) * .018
-    c = bands(v + wave, [(0, 0x0e4a8e), (.26, 0x1a74c4), (.27, 0xf2f7fa), (.76, 0xf2f7fa), (.77, 0x2a8ad0), (1, 0x0f55a0)])
-    t = text_cov(w, h, [('NƯỚC', int(h * .2), .5, .63), ('UỐNG', int(h * .2), .5, .44), ('500 ml', int(h * .08), .5, .32),
-                        ('NƯỚC UỐNG', int(h * .1), .09, .52), ('NƯỚC UỐNG', int(h * .1), .91, .52)])
+    c = bands(v + wave, [(0, 0x0e4a8e), (.135, 0x1a74c4), (.145, 0xf2f7fa), (.865, 0xf2f7fa), (.875, 0x2a8ad0), (1, 0x0f55a0)])
+    t = text_cov(w, h, [('NƯỚC', int(h * .19), .5, .695), ('UỐNG', int(h * .19), .5, .465), ('500 ml', int(h * .08), .5, .24),
+                        ('NƯỚC UỐNG', int(h * .085), .2, .5), ('NƯỚC UỐNG', int(h * .085), .8, .5)])
     c = mix(c, 0x0f4d97, t)
     return out(c, h=fbm(h, w, 5, 12, 151, 2) * .1, r=.36, ns=.5)
 def p_cap(w, h):
@@ -372,21 +387,23 @@ def p_charcoal(w, h):
     ash = sstep(.7, .82, fbm(h, w, 12, 12, 203, 3))
     c = mix(c, 0x8a857c, ash * .45)
     return out(c, h=(1 - d) * .8 + n * .5, r=.6 - d * .2, ns=2.2)
-def p_clay(w, h):
+def p_clay(w, h, mouth=False):
     u, v = grids(w, h)
-    n = fbm(h, w, 7, 7, 211, 5)
-    throw = np.sin(v * 170 + n * 3) * .5 + .5
-    c = bands(n, [(0, 0xa85a30), (.5, 0xc97a44), (1, 0xe09a68)])
-    c = c * (.96 + .05 * throw)[..., None]
-    burn = sstep(.8, 1.02, v + (fbm(h, w, 4, 16, 212, 3) - .5) * .18)
-    c = mix(c, 0x3a2a22, burn * .85)
-    c = mix(c, 0x5a3722, sstep(.2, .02, v) * .45)
-    c = c * (.9 + .16 * fbm(h, w, 16, 16, 213, 3))[..., None]
-    return out(c, h=n * .6 + throw * .06, r=.88, ns=1.3)
-def p_iron(w, h):
-    n = fbm(h, w, 14, 14, 221, 4); rust = sstep(.48, .68, fbm(h, w, 9, 9, 222, 4))
-    c = mix(fill(w, h, 0x3a3836) * (.85 + .3 * n)[..., None], 0x7a3d1d, rust * .85)
-    return out(c, h=n * .4 + rust * .4, r=.58 + rust * .32, m=.3 - rust * .25, ns=1.3)
+    n = fbm(h, w, 7, 7, 211, 5); m = fbm(h, w, 22, 22, 212, 3)
+    c = bands(n, [(0, 0xa24c2a), (.5, 0xc4663c), (1, 0xdc8c5c)]) * (.9 + .16 * m)[..., None]
+    grit = speckle(w, h, int(1500 * (w / 512) ** 2), 214, .8 * w / 512, 1.8 * w / 512)
+    c = mix(c, 0x6a3519, grit * .4)
+    wob = fbm(h, w, 7, 7, 215, 4) - .5
+    c = mix(c, 0x2a211c, sstep(.74, 1.02, v + wob * .22) * .82)
+    c = mix(c, 0x4f2c1a, sstep(.16, .02, v) * .4)
+    if mouth:   # distance to the arched opening; zero by the sector edges so both tiles join
+        half = 1 / 6   # the mouth spans 60 of the 180 degrees in this tile
+        top = .48 + .18 * (1 - np.clip((u - .5) / half, -1, 1) ** 2)
+        dx = np.maximum(np.abs(u - .5) - half, 0) * 1.67; dy = np.maximum(np.maximum(v - top, .14 - v), 0)
+        d = np.sqrt(dx * dx + dy * dy)
+        c = mix(c, 0x241c18, sstep(.2, .012, d + wob * .12) * .86)
+    return out(c, h=n * .55 + grit * .22, r=.9, ns=1.2)
+def p_clay_mouth(w, h): return p_clay(w, h, mouth=True)
 def p_grate(w, h):
     u, v = grids(w, h)
     n = fbm(h, w, 14, 14, 223, 4)
@@ -700,9 +717,10 @@ def lathe(profile, seg, tile, *, mat='atlas', node='body', sharp=None, urep=None
             i2 = i + 1
             a, b, c, d = rows[j][i], rows[j][i2 % seg], rows[j + 1][i2 % seg], rows[j + 1][i]
             uv = [uvat(i, j), uvat(i2, j), uvat(i2, j + 1), uvat(i, j + 1)]
-            if a == b: P.f((a, c, d), (uv[0], uv[2], uv[3]), tile)
-            elif c == d: P.f((a, b, c), (uv[0], uv[1], uv[2]), tile)
-            else: P.f((a, b, c, d), uv, tile)
+            ft = tile(i, j) if callable(tile) else tile
+            if a == b: P.f((a, c, d), (uv[0], uv[2], uv[3]), ft)
+            elif c == d: P.f((a, b, c), (uv[0], uv[1], uv[2]), ft)
+            else: P.f((a, b, c, d), uv, ft)
     if grid is not None: grid.extend(rows)
     return P
 
@@ -1016,14 +1034,18 @@ def i_cash_drop(q):
 
 def i_rice_noodles(q):
     R = random.Random(31); parts = [banana_leaf(.2, .11, q, seed=3, angle=.05)]
-    loops = S2(q, 22, 7)
+    bed = lathe([(1., .006), (.72, .023), (.42, .033), (0, .036)], S2(q, 24, 14), 'noodle',
+                uvfn=lambda i, j, th, t, r, z: (.5 + .5 * r * cos(th), .5 + .5 * r * sin(th)))
+    bed.xf(Rz(.05) @ Sc(.14, .082, 1))
+    parts.append(bed)
+    loops = S2(q, 22, 11)
     for k in range(loops):
         t = k / max(1, loops - 1)
         fr = (k * .618) % 1
         ax = (.15 - .105 * fr) * R.uniform(.95, 1.04); ay = (.09 - .065 * fr) * R.uniform(.92, 1.05)
         z0 = .011 + .012 * t + .05 * fr ** .7 * (.6 + .4 * t)
-        rot = R.uniform(-.3, .3); ph = R.uniform(0, tau); w = R.uniform(.0095, .0125)
-        n = S2(q, 26, 14)
+        rot = R.uniform(-.3, .3); ph = R.uniform(0, tau); w = R.uniform(.0095, .0125) * S2(q, 1., 1.3)
+        n = S2(q, 26, 18)
         path = []
         for i in range(n + 1):
             th = tau * i / n
@@ -1270,65 +1292,65 @@ def i_charcoal(q):
     return parts
 
 def i_stove_frame(q):
-    seg = S2(q, 36, 16)
-    outer = [(0.16, 0), (.17, .012), (.178, .06), (.19, .12), (.205, .22), (.218, .3), (.225, .345), (.222, .375), (.225, .39)]
-    # door rows are rows 2..3 of the outer and the mirrored rows of the inner wall
-    inner = [(.208, .395), (.198, .375), (.183, .3), (.17, .22), (.157, .12), (.15, .06), (.14, .012)]
-    prof = outer + inner
-    doorcols = S2(q, 6, 3); start = seg // 4 * 3 - doorcols // 2
-    door_i = set(range(start, start + doorcols))
-    def skip(i, j):
-        if i not in door_i: return False
-        return j in (2, 3) or j in (len(outer) + len(inner) - 2 - 3, len(outer) + len(inner) - 2 - 4)
+    """Squat fired-clay brazier with a belly, rolled lip, arched firebox mouth and inward pot rests."""
+    seg = S2(q, 48, 24); doorcols = S2(q, 8, 4)
+    start = seg // 4 * 3 - doorcols // 2; i0, i1 = start, start + doorcols
+    outer = [(.15, 0), (.166, .012), (.192, .055), (.212, .125), (.225, .19), (.225, .29), (.212, .355), (.207, .378), (.219, .39)]
+    # Inner rows at the door mirror the outer rows at the same heights.
+    inner = [(.204, .396), (.192, .378), (.198, .355), (.205, .29), (.204, .19), (.19, .125), (.168, .055), (.14, .014)]
+    prof = outer + inner; nj = len(prof)
+    oj0, oj1 = 2, 4; ij0, ij1 = nj - oj0, nj - oj1
+    door_rows = {oj0, oj0 + 1, ij1, ij1 + 1}
+    arch_h = .07; mid = (i0 + i1) / 2; half = (i1 - i0) / 2
+    def arch(i, j):
+        if j not in (oj1, ij1) or not i0 <= i <= i1: return 0.
+        return arch_h * (1 - ((i - mid) / half) ** 2)
+    # One mirrored wrap, folding at the sides, so u = .5 is the middle of the mouth.
+    # The front half reads the same paint plus a scorch mark that fades out before the folds.
+    sec0, sec1 = seg // 2, seg
+    outer_faces = len(outer) - 1; firebox_row = len(outer) + 3   # inner wall below the grate
+    def tile(i, j):
+        if j >= firebox_row: return 'clay_dark'
+        return 'clay_mouth' if sec0 <= i < sec1 and j < outer_faces else 'clay'
     g = []
-    B = lathe(prof, seg, 'clay', skip=skip, grid=g, urep=3, sharp=.75, uvfn=lambda i, j, th, t, r, z: (tw(i / seg * 3), min(1., z / .395)), shade=lambda th, t, r, z: .55 if t > .55 else 1)
+    B = lathe(prof, seg, tile, skip=lambda i, j: i0 <= i < i1 and j in door_rows, grid=g, sharp=.8,
+              fn=lambda i, j, th, t, r, z: (r, z + arch(i, j)),
+              uvfn=lambda i, j, th, t, r, z: (tw(i / seg + .5), min(1., (z + arch(i, j)) / .396)))
     parts = [B]
-    # door reveal joining outer and inner walls
-    oj0, oj1 = 2, 4
-    nj = len(prof)
-    ij0, ij1 = nj - 1 - 2, nj - 1 - 4
     rev = Part(sharp=.3)
     def link(a, b, c, d):
-        pts = [B.P[g[r][i]] for r, i in (a, b, c, d)]
-        ids = [rev.v(p, .45) for p in pts]
+        ids = [rev.v(B.P[g[r][i]]) for r, i in (a, b, c, d)]
         rev.f(ids, ((0, 0), (1, 0), (1, 1), (0, 1)), 'clay_dark')
-    i0, i1 = start, start + doorcols
     for i in range(i0, i1):
-        link((oj0, i + 1), (oj0, i), (ij0, i), (ij0, i + 1))   # sill
-        link((oj1, i), (oj1, i + 1), (ij1, i + 1), (ij1, i))   # lintel
+        link((oj0, i + 1), (oj0, i), (ij0, i), (ij0, i + 1))
+        link((oj1, i), (oj1, i + 1), (ij1, i + 1), (ij1, i))
     for j in range(oj0, oj1):
-        ij = nj - 1 - j
+        ij = nj - j
         link((j, i0), (j + 1, i0), (ij - 1, i0), (ij, i0))
-        link((j + 1, i1 % seg), (j, i1 % seg), (ij, i1 % seg), (ij - 1, i1 % seg))
+        link((j + 1, i1), (j, i1), (ij, i1), (ij - 1, i1))
     parts.append(rev)
-    # floor, grate, ash and bands
-    parts.append(lathe([(.15, .01), (0, .01)], seg, 'ash', shade=lambda th, t, r, z: .32, uvfn=lambda i, j, th, t, r, z: (.5 + .5 * r / .15 * cos(th), .5 + .5 * r / .15 * sin(th))))
-    parts.append(lathe([(0, .276), (.178, .276), (.181, .29), (0, .29)][1:], seg, 'grate', sharp=.9, uvfn=lambda i, j, th, t, r, z: (.5 + .49 * r / .181 * cos(th), .5 + .49 * r / .181 * sin(th))))
-    for z, rr in ((.04, .176), (.335, .2235)):
-        b = lathe([(rr, z - .012), (rr + .0035, z - .01), (rr + .0035, z + .01), (rr, z + .012)], seg, 'iron', urep=4, sharp=.8)
-        parts.append(b)
-    # three pot rests on the rim
+    parts.append(lathe([(.16, .014), (0, .014)], seg, 'clay_dark', uvfn=lambda i, j, th, t, r, z: (.5 + .5 * r / .16 * cos(th), .5 + .5 * r / .16 * sin(th))))
+    parts.append(lathe([(.205, .278), (.208, .29), (0, .29)], seg, 'grate', sharp=.9, uvfn=lambda i, j, th, t, r, z: (.5 + .49 * r / .208 * cos(th), .5 + .49 * r / .208 * sin(th))))
+    # three pot rests reach inward from the lip so the pot bottom actually sits on them
     for k in range(3):
         a = pi / 2 + k * tau / 3
-        out_l = [(-.034, -.024), (.034, -.024), (.03, .024), (-.03, .024)]
-        lug = prism(out_l, [(0, 0), (.003, .022), (.011, .043)], 'clay', 'clay_dark', planar=(0, 0, .08, .06), bottom=False, sharp=.5)
+        out_l = [(-.03, -.028), (.03, -.028), (.038, -.012), (.034, .03), (.02, .066), (0, .074), (-.02, .066), (-.034, .03), (-.038, -.012)]
+        lug = prism(out_l, [(0, 0), (.002, .03), (.008, .039), (.016, .043)], 'clay', 'clay_dark', planar=(0, .02, .09, .12), bottom=True, bottom_tile='clay_dark', sharp=.75)
         lug.xf(Tr(cos(a) * .2, sin(a) * .2, .387) @ Rz(a + pi / 2))
         parts.append(lug)
-    # clay lip framing the door
-    th0, th1 = (tau * i0 / seg), (tau * i1 / seg)
-    def rim_at(z): return np.interp(z, [p[1] for p in outer], [p[0] for p in outer])
-    frame = []
+    # raised clay lip around the arched mouth
+    def outer_r(z): return float(np.interp(z, [p[1] for p in outer], [p[0] for p in outer]))
+    def at(th, z): return (cos(th) * outer_r(z) * 1.012, sin(th) * outer_r(z) * 1.012, z)
+    th0, th1 = tau * i0 / seg, tau * i1 / seg
     z0, z1 = outer[oj0][1], outer[oj1][1]
-    span = S2(q, 8, 4)
-    for k in range(span + 1):
-        a = th0 + (th1 - th0) * k / span; frame.append((cos(a) * rim_at(z0) * 1.008, sin(a) * rim_at(z0) * 1.008, z0))
-    for k in range(1, 5):
-        z = z0 + (z1 - z0) * k / 4; frame.append((cos(th1) * rim_at(z) * 1.008, sin(th1) * rim_at(z) * 1.008, z))
-    for k in range(1, span + 1):
-        a = th1 + (th0 - th1) * k / span; frame.append((cos(a) * rim_at(z1) * 1.008, sin(a) * rim_at(z1) * 1.008, z1))
-    for k in range(1, 5):
-        z = z1 + (z0 - z1) * k / 4; frame.append((cos(th0) * rim_at(z) * 1.008, sin(th0) * rim_at(z) * 1.008, z))
-    parts.append(tube(frame, .0075, 4, 'clay', caps=True, up=(0, 0, 1), urep=1, sharp=.7))
+    span = S2(q, 16, 8); frame = []
+    for k in range(span + 1): frame.append(at(th0 + (th1 - th0) * k / span, z0))
+    for k in range(1, 4): frame.append(at(th1, z0 + (z1 - z0) * k / 3))
+    for k in range(1, span):
+        x = k / span
+        frame.append(at(th1 + (th0 - th1) * x, z1 + arch_h * (1 - (2 * x - 1) ** 2)))
+    for k in range(0, 4): frame.append(at(th0, z1 + (z0 - z1) * k / 3))
+    parts.append(tube(frame, .0085, S2(q, 6, 4), 'clay_dark', caps=True, up=(0, 0, 1), urep=1, sharp=.9))
     return parts
 
 def i_lighter(q):
@@ -1619,8 +1641,8 @@ ATLASES = {
     'kitchen': dict(size=2048, tiles={
         'alu': (512, 256, p_alu), 'lid': (384, 192, p_lid), 'handle': (64, 128, p_solid(0x1c1a18, r=.5)), 'steel': (128, 128, p_steel),
         'bowl': (384, 512, p_bowl()), 'chopstick': (64, 128, p_solid(0x9a6a3a, r=.5)), 'bark': (384, 384, p_bark), 'endgrain': (256, 256, p_endgrain),
-        'split': (256, 256, p_split), 'rope': (64, 128, p_rope), 'charcoal': (384, 384, p_charcoal), 'clay': (512, 512, p_clay),
-        'clay_dark': (64, 64, p_solid(0x1f1612, r=.95)), 'iron': (256, 128, p_iron), 'grate': (256, 256, p_grate), 'ash': (128, 128, p_ash),
+        'split': (256, 256, p_split), 'rope': (64, 128, p_rope), 'charcoal': (384, 384, p_charcoal), 'clay': (512, 512, p_clay), 'clay_mouth': (512, 512, p_clay_mouth),
+        'clay_dark': (64, 64, p_solid(0x1f1612, r=.95)), 'grate': (256, 256, p_grate), 'ash': (128, 128, p_ash),
         'lighter': (128, 256, p_lighter), 'striker': (64, 64, p_striker), 'striker_side': (128, 64, p_striker), 'cap_flat_k': (64, 64, p_solid(0x1c1a18, r=.5)),
         'matchlabel': (256, 192, p_matchlabel), 'kraft_light': (64, 64, p_solid(0xc9a06e, r=.9)), 'match_inner': (64, 64, p_solid(0x8a6a44, r=.9)), 'match': (32, 128, p_match),
     }, extras={}),

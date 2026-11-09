@@ -25,8 +25,8 @@
   },
   "food": {
    "url": "assets/miquang/claude/food.glb",
-   "bytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "bytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "images": [
     {
      "name": "food_normal",
@@ -36,7 +36,7 @@
     {
      "name": "food_basecolor",
      "mimeType": "image/jpeg",
-     "bytes": 240420
+     "bytes": 239711
     },
     {
      "name": "food_mr",
@@ -47,30 +47,30 @@
   },
   "kitchen": {
    "url": "assets/miquang/claude/kitchen.glb",
-   "bytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "bytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "images": [
     {
      "name": "kitchen_normal",
      "mimeType": "image/jpeg",
-     "bytes": 84327
+     "bytes": 98758
     },
     {
      "name": "kitchen_basecolor",
      "mimeType": "image/jpeg",
-     "bytes": 183903
+     "bytes": 202031
     },
     {
      "name": "kitchen_mr",
      "mimeType": "image/jpeg",
-     "bytes": 34193
+     "bytes": 32051
     }
    ]
   },
   "street": {
    "url": "assets/miquang/claude/street.glb",
-   "bytes": 207788,
-   "sha256": "2d67aa743a9da8322ce9b82d014264be1283d2d20afca394deb81ec850221c24",
+   "bytes": 206372,
+   "sha256": "47683a5763246724d6cc3a4e3e9000237d32c344135228966ee28cb68f6826d2",
    "images": [
     {
      "name": "street_normal",
@@ -80,7 +80,7 @@
     {
      "name": "street_basecolor",
      "mimeType": "image/jpeg",
-     "bytes": 76512
+     "bytes": 75093
     },
     {
      "name": "street_mr",
@@ -93,35 +93,63 @@
  "screenshots": [
   {
    "path": "docs/miquang-v2/claude-art/assembly-altar-stove-neutral.jpg",
-   "bytes": 125230
+   "bytes": 119684
   },
   {
    "path": "docs/miquang-v2/claude-art/assembly-altar-stove-streetlight.jpg",
-   "bytes": 105280
+   "bytes": 100492
   },
   {
    "path": "docs/miquang-v2/claude-art/contact-flashlight-high.jpg",
-   "bytes": 218177
+   "bytes": 214822
   },
   {
    "path": "docs/miquang-v2/claude-art/contact-flashlight-low.jpg",
-   "bytes": 213692
+   "bytes": 210717
   },
   {
    "path": "docs/miquang-v2/claude-art/contact-hero-closeups.jpg",
-   "bytes": 273749
+   "bytes": 268571
   },
   {
    "path": "docs/miquang-v2/claude-art/contact-neutral-high.jpg",
-   "bytes": 265608
+   "bytes": 261908
   },
   {
    "path": "docs/miquang-v2/claude-art/contact-streetlight-high.jpg",
-   "bytes": 254454
+   "bytes": 251149
   },
   {
    "path": "docs/miquang-v2/claude-art/contact-streetlight-low.jpg",
-   "bytes": 250322
+   "bytes": 247350
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-back-neutral-high.jpg",
+   "bytes": 57220
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-flashlight-high.jpg",
+   "bytes": 51636
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-flashlight-low.jpg",
+   "bytes": 51315
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-neutral-high.jpg",
+   "bytes": 63968
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-neutral-low.jpg",
+   "bytes": 63387
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-streetlight-high.jpg",
+   "bytes": 61420
+  },
+  {
+   "path": "docs/miquang-v2/claude-art/focus-streetlight-low.jpg",
+   "bytes": 60642
   }
  ],
  "provenance": {
@@ -131,7 +159,7 @@
   "fictionalMarkings": "Bottle, sauce, matchbox and sachet labels and the 5.000 note are fictional; no real brand or banknote is reproduced.",
   "authoringTool": "Blender 4.5.7 LTS, Python API",
   "buildScript": "tools/miquang-claude-props-build.py",
-  "buildScriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+  "buildScriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
  },
  "items": {
   "bottled_water": {
@@ -156,14 +184,14 @@
     "street_basecolor",
     "street_mr"
    ],
-   "textureBytesShared": 92996,
+   "textureBytesShared": 91577,
    "geometryBytes": 71632,
-   "packBytes": 207788,
-   "sha256": "2d67aa743a9da8322ce9b82d014264be1283d2d20afca394deb81ec850221c24",
+   "packBytes": 206372,
+   "sha256": "47683a5763246724d6cc3a4e3e9000237d32c344135228966ee28cb68f6826d2",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "rice_noodles": {
    "url": "assets/miquang/claude/food.glb",
@@ -175,8 +203,8 @@
     "z": 0.2206
    },
    "triangles": {
-    "lod0": 5120,
-    "lod1": 924
+    "lod0": 5240,
+    "lod1": 1794
    },
    "drawCalls": {
     "lod0": 1,
@@ -187,14 +215,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
-   "geometryBytes": 138856,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "textureBytesShared": 350109,
+   "geometryBytes": 161820,
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "pork": {
    "url": "assets/miquang/claude/food.glb",
@@ -218,14 +246,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 38424,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "shrimp": {
    "url": "assets/miquang/claude/food.glb",
@@ -249,14 +277,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 145128,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "seasoning": {
    "url": "assets/miquang/claude/food.glb",
@@ -280,14 +308,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 67672,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "herbs": {
    "url": "assets/miquang/claude/food.glb",
@@ -311,14 +339,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 149416,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "peanuts": {
    "url": "assets/miquang/claude/food.glb",
@@ -342,14 +370,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 170704,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "sesame_cracker": {
    "url": "assets/miquang/claude/food.glb",
@@ -373,14 +401,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 61368,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "pot": {
    "url": "assets/miquang/claude/kitchen.glb",
@@ -404,14 +432,14 @@
     "kitchen_basecolor",
     "kitchen_mr"
    ],
-   "textureBytesShared": 302423,
+   "textureBytesShared": 332840,
    "geometryBytes": 75748,
-   "packBytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "packBytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "bowl_set": {
    "url": "assets/miquang/claude/kitchen.glb",
@@ -435,14 +463,14 @@
     "kitchen_basecolor",
     "kitchen_mr"
    ],
-   "textureBytesShared": 302423,
+   "textureBytesShared": 332840,
    "geometryBytes": 74044,
-   "packBytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "packBytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "firewood": {
    "url": "assets/miquang/claude/kitchen.glb",
@@ -466,14 +494,14 @@
     "kitchen_basecolor",
     "kitchen_mr"
    ],
-   "textureBytesShared": 302423,
+   "textureBytesShared": 332840,
    "geometryBytes": 47080,
-   "packBytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "packBytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "charcoal": {
    "url": "assets/miquang/claude/kitchen.glb",
@@ -497,27 +525,27 @@
     "kitchen_basecolor",
     "kitchen_mr"
    ],
-   "textureBytesShared": 302423,
+   "textureBytesShared": 332840,
    "geometryBytes": 119576,
-   "packBytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "packBytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "stove_frame": {
    "url": "assets/miquang/claude/kitchen.glb",
    "node": "stove_frame__lod0__*",
    "pack": "kitchen",
    "dimensions": {
-    "x": 0.454,
+    "x": 0.45,
     "y": 0.43,
-    "z": 0.454
+    "z": 0.4636
    },
    "triangles": {
-    "lod0": 1890,
-    "lod1": 918
+    "lod0": 2372,
+    "lod1": 1240
    },
    "drawCalls": {
     "lod0": 1,
@@ -528,14 +556,14 @@
     "kitchen_basecolor",
     "kitchen_mr"
    ],
-   "textureBytesShared": 302423,
-   "geometryBytes": 73616,
-   "packBytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "textureBytesShared": 332840,
+   "geometryBytes": 97256,
+   "packBytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "lighter": {
    "url": "assets/miquang/claude/kitchen.glb",
@@ -559,14 +587,14 @@
     "kitchen_basecolor",
     "kitchen_mr"
    ],
-   "textureBytesShared": 302423,
+   "textureBytesShared": 332840,
    "geometryBytes": 21168,
-   "packBytes": 726320,
-   "sha256": "e3d4916edbde447ab68596ab1ddc9d304b0d2f66d93a3c2896eac43a9fa7bf91",
+   "packBytes": 780376,
+   "sha256": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "altar_table": {
    "url": "assets/miquang/claude/altar.glb",
@@ -597,7 +625,7 @@
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "incense": {
    "url": "assets/miquang/claude/altar.glb",
@@ -628,7 +656,7 @@
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "candles": {
    "url": "assets/miquang/claude/altar.glb",
@@ -659,7 +687,7 @@
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "flowers": {
    "url": "assets/miquang/claude/altar.glb",
@@ -690,7 +718,7 @@
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "offering_plate": {
    "url": "assets/miquang/claude/altar.glb",
@@ -721,7 +749,7 @@
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "banh_bao": {
    "url": "assets/miquang/claude/food.glb",
@@ -745,14 +773,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 129216,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "mi_quang": {
    "url": "assets/miquang/claude/food.glb",
@@ -776,14 +804,14 @@
     "food_basecolor",
     "food_mr"
    ],
-   "textureBytesShared": 350818,
+   "textureBytesShared": 350109,
    "geometryBytes": 225068,
-   "packBytes": 1492924,
-   "sha256": "a53d10d0becb91a8c28190dbbf6af7481ed7361fdeb96a7afab2715db9153559",
+   "packBytes": 1515184,
+   "sha256": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   },
   "cash_drop": {
    "url": "assets/miquang/claude/street.glb",
@@ -807,14 +835,14 @@
     "street_basecolor",
     "street_mr"
    ],
-   "textureBytesShared": 92996,
+   "textureBytesShared": 91577,
    "geometryBytes": 36904,
-   "packBytes": 207788,
-   "sha256": "2d67aa743a9da8322ce9b82d014264be1283d2d20afca394deb81ec850221c24",
+   "packBytes": 206372,
+   "sha256": "47683a5763246724d6cc3a4e3e9000237d32c344135228966ee28cb68f6826d2",
    "source": "original, tools/miquang-claude-props-build.py",
    "licence": "project-original",
    "authoringTool": "Blender 4.5.7 LTS Python",
-   "scriptSha256": "60ca46ddf6bfb8936feb7f382a19657892234753175514fefdc3872dcdc3e408"
+   "scriptSha256": "815899a0c5e7a896a4d66787c68ce71c40170f6a6685d02f96c3dd8137826135"
   }
  }
 }
