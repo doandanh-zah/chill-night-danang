@@ -1,0 +1,149 @@
+{
+  "pass": true,
+  "images": 36,
+  "matrixChecks": [
+    {
+      "index": 0,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 1,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 2,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 3,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 4,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 5,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 6,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 7,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 8,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 9,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 10,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 11,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 12,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 13,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 14,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 15,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 16,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    },
+    {
+      "index": 17,
+      "cameraExactMatch": true,
+      "poseExactMatch": true
+    }
+  ],
+  "turnTraceExactMatch": true,
+  "actualTurnFramesPerSource": 175,
+  "normalCoastMetres": 0.22583256389569817,
+  "changedSourcePaths": [
+    "src/city.js",
+    "src/miquang/city/facade.js"
+  ],
+  "imageHashes": {
+    "before-0-off.png": "af037e508df9f29f436a58f9373b9b4b272a835079848178fba6aeb32a6b673a",
+    "before-0-light.png": "cafdc100e824e727c7f0d37fe31d2b354f19af16d81e1362a8741864ff559ede",
+    "before-1-off.png": "0f8e8c964a30d5b7aac2bb2696cdae8b81ac0659c57773209c25cc759c446289",
+    "before-1-light.png": "f225ec5cb3edc8b68fbec58d9a88382e3f5057ae4a08f3949c79f5854393be64",
+    "before-2-off.png": "0c0fa3394fff04599253fb87c8685d63d446f6d721a9df05c9bb7169957f9619",
+    "before-2-light.png": "b029324d118bf004842a6d3b267d5761a0da57432f4a124f6314871834831de3",
+    "before-3-off.png": "e3961da438d5a4fffd5cbe3018dd29dd317d32dfdc97e9e6dbccce30414e31c0",
+    "before-3-light.png": "72ce80c9f856901f5c18cc4790c35a6d4e5a487649cc8561ed6d2e63619c501f",
+    "before-4-off.png": "e1e72a5fd946a593aa925aa3f7465f41e2fe4f300c1973d6887f009f04384c4e",
+    "before-4-light.png": "eaf46d0e12904059339ba533b426844c25a8151eea92e81aae51cc5cea4d4ad6",
+    "before-5-off.png": "3b611a93ee9d14039421b0cff8062510be0a757244061660e2367b0b23ed3163",
+    "before-5-light.png": "c26db5043150cfaa552a4fda03cc106d8e4262ba9c6b4f94602bcef80fa8eb2a",
+    "before-6-off.png": "6499b751da2746e2467af344ef4e6146cfdebcc0c84e921b15a74151f1b217b4",
+    "before-6-light.png": "7df24690af3bc55324b0c152aa7f71b2487a4b3b7b26aef1fb55396fcfb29b74",
+    "before-7-off.png": "30a84383e2c646167c2c585875e9d9a5137023cb2b54a8e044f3c94a8b19a4ad",
+    "before-7-light.png": "f923ef6687fb98c91e6dc5fd416666bc7cd2b036277e0311317ad6acd1e3a19e",
+    "before-8-off.png": "28ccace034493044b6a3ef48ab074e3722f3ba807042b20088ab5dbdaa9b28f0",
+    "before-8-light.png": "e742b1bc6273fdbc0283fa357d60daf35f037b9554b2470f515e663e1da32e3f",
+    "after-0-off.png": "21c82c2a717a98d30a52cd254552c20110dde57e9578c234a22ec5e292815f84",
+    "after-0-light.png": "fba6ffa055d4953bc08ac7e6ea582f81b4b915d06939b494ac94269fa6266053",
+    "after-1-off.png": "05441272bffb5b516f26bf47a8692253ad700f6a7503019b81de31424377a85c",
+    "after-1-light.png": "882bc147d5b90bd7a40e197b4a1f6c6b77d159b958f5532caa6fb0536d5e7fc6",
+    "after-2-off.png": "b6e9aa220e6ca080b58cc9a3bd8d0501f967210a9f2d256448a0bf8ebe1fd60b",
+    "after-2-light.png": "b5876b71a83d0cf32ab114df123db4fbd9f9fffd36c64024a4c78d0d6ef829bc",
+    "after-3-off.png": "4e9539bec01790c8fe46997dc91343395d8448a1c718740e12983eb63f425cf0",
+    "after-3-light.png": "17d918fdfec2eb659e344096f369cb2dad2b885c28239aebee0edd3ef236210c",
+    "after-4-off.png": "869c5a356f32d5ce9fa1a5ff786f2e85153563199a062fdfd806247101d3903f",
+    "after-4-light.png": "d63b300b760cc92074d7ca55f303d61e0914c87ce3e9b17ee55eddc20bc6d128",
+    "after-5-off.png": "33292fd3a61f9968ef4c79928113b7485d8161abaf3cbbb1d9eb8f1f2573cf6f",
+    "after-5-light.png": "6fb35ea28f1d82b3323056a7d89e20be3577502242aa4dbab15a05a27d21257b",
+    "after-6-off.png": "e3ea23628a9678c3a2db3711426632da3b384970923f10ea0807a9fb339a261c",
+    "after-6-light.png": "7d1a850c3dea21e6a47ad7a72d3d3fd44ee929d1f7fabd40b9d7c36ec4448f8a",
+    "after-7-off.png": "038c2bd82dfd869fe411681b1ecc015a0d9b40255b9ea00b963598db959a2998",
+    "after-7-light.png": "05c000b4d67c19b7a771be6958bc2d67d7ab78a499b9d926283cef73395086c3",
+    "after-8-off.png": "46405f37a9121c52abf482a3fd0023d26de49ef04c880effc3f936bea06527d3",
+    "after-8-light.png": "10447606b21aac2592658e538d4441c13a71a39fd667cf6df729391594567f81"
+  },
+  "cameraMatricesFinite": true,
+  "normalClockStepVerified": true,
+  "maxActualYawStepRadians": 0.08000000000000007,
+  "livesAndPhaseObserved": {
+    "teamLives": 3,
+    "phase": "explore"
+  },
+  "aiTurnDistanceMetres": 5.249999999995225
+}
