@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { createFlashlightPool, FLASHLIGHT_PROFILE, preserveFacadeVisibility } from '../../src/miquang/render/index.js';
 import { cullTiny, resetTinyCulling } from '../../src/culling.js';
+import {prepareTorchMaterials,TORCH_SHADER_SUPPORT} from '../../src/miquang/render/torch-materials.js';
+import {patchLightmap} from '../../src/world.js';
 
 test('eight independent torches retain slots, count and teardown across replay', () => {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera();
@@ -56,9 +58,36 @@ test('camera defaults use current transformed ancestor and PBR callbacks untouch
   assert.equal(pool.lights[0].intensity,FLASHLIGHT_PROFILE.intensity);
   assert(Math.abs(pool.lights[0].position.x-4.92)<1e-6);
   assert(pool.lights[0].target.position.x<pool.lights[0].position.x);
-  assert.equal(mat.onBeforeCompile,patch);
+  const shader={fragmentShader:THREE.ShaderLib.standard.fragmentShader};
+  // Actual callback identity is restored at pool teardown.
+  assert.notEqual(mat.onBeforeCompile,patch);
+  mat.onBeforeCompile(shader);
+  assert(shader.fragmentShader.includes('if ( directLight.visible )'));
   assert.equal(camera.parent,rig);
   pool.dispose();
+  assert.equal(mat.onBeforeCompile,patch);
+});
+
+test('spot shader leases preserve actual world lightmap, cache key, clones and nested teardown',()=>{
+  assert(TORCH_SHADER_SUPPORT.compatible);
+  const root=new THREE.Group(),uniforms={uLightMap:{value:new THREE.DataTexture()},uLMStrength:{value:1.2}};
+  const mat=patchLightmap(new THREE.MeshStandardMaterial(),uniforms);
+  const prior=mat.onBeforeCompile,priorKey=mat.customProgramCacheKey;
+  root.add(new THREE.Mesh(new THREE.BoxGeometry(),mat));
+  const first=prepareTorchMaterials(root),second=prepareTorchMaterials(root);
+  const shader={vertexShader:THREE.ShaderLib.standard.vertexShader,fragmentShader:THREE.ShaderLib.standard.fragmentShader,uniforms:{}};
+  mat.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.uLightMap,uniforms.uLightMap);
+  assert(shader.vertexShader.includes('vLMPos'));
+  assert(shader.fragmentShader.includes('reflectedLight.indirectDiffuse += diffuseColor.rgb'));
+  assert(shader.fragmentShader.includes('spotLight.color != vec3( 0.0 )'));
+  assert(shader.fragmentShader.includes('spotShadowMap'));
+  assert(mat.customProgramCacheKey().startsWith('lightmap-height-v3|'));
+  const clone=mat.clone();assert.equal(clone.onBeforeCompile,THREE.Material.prototype.onBeforeCompile);
+  first.restore();assert.notEqual(mat.onBeforeCompile,prior);
+  second.restore();second.restore();assert.equal(mat.onBeforeCompile,prior);assert.equal(mat.customProgramCacheKey,priorKey);
+  const third=prepareTorchMaterials(root),later=()=>{};mat.onBeforeCompile=later;third.restore();assert.equal(mat.onBeforeCompile,later,'later owner callback preserved');
+  clone.dispose();mat.dispose();uniforms.uLightMap.value.dispose();
 });
 
 test('only overlapping parallel remote beams share brightness, local and separate torches stay useful',()=>{

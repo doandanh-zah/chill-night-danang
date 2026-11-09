@@ -31,7 +31,7 @@ try{
       const percentile=(a,p)=>a.toSorted((x,y)=>x-y)[Math.floor((a.length-1)*p)];
       const baseCases=['released1','pool1-off','released8','pool8-off','pool1-light','pool8-light','pool1-burst','pool8-burst'];
       const direction=new THREE.Vector3();
-      for(let rep=0;rep<2;rep++)for(const mode of rep?baseCases.toReversed():baseCases){
+      for(let rep=0;rep<2;rep++)for(const p of points)for(const mode of rep?baseCases.toReversed():baseCases){
         let pool;const lights=[];
         s.setPost(mode.startsWith('released')?oldPost:currentPost);
         const isEight=mode.startsWith('released')?mode.endsWith('8'):mode.startsWith('pool8');
@@ -44,7 +44,7 @@ try{
         else for(let i=0;i<(quality==='low'?1:4);i++){
           const l=new THREE.SpotLight(0xfff1d6,0,i?20:26,.5,i?.6:.55,1.4);scene.add(l,l.target);lights.push(l);
         }
-        for(const p of points){
+        {
           s.place(p);camera.getWorldDirection(direction);
           const remotes=Array.from({length:7},(_,i)=>({id:`p${i}`,on:isEight,origin:[camera.position.x+(i-3)*.35,camera.position.y-.1,camera.position.z+.1],direction}));
           if(pool)pool.update({local:{on:true},remotes});
@@ -62,7 +62,7 @@ try{
         pool?.dispose();for(const l of lights){l.removeFromParent();l.target.removeFromParent();l.dispose();}
       }
       s.setPost(currentPost);oldPost.dispose();
-      return {env:s.env(),points,rows,glError:renderer.getContext().getError()};
+      return {env:s.env(),releasedNativeSpotSlots:quality==='low'?1:4,points,rows,glError:renderer.getContext().getError()};
     },{quality,baselineUrl});
     assert.equal(data.glError,0);assert.equal(errors.length,0,errors.join('\n'));
     for(const p of data.points){const counts=data.rows.filter(r=>r.id===p.id).map(r=>`${r.calls}/${r.triangles}`);assert.equal(new Set(counts).size,1,'same draws/triangles across light variants');}
