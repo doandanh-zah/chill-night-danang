@@ -5,7 +5,16 @@ import { execFileSync } from 'node:child_process';
 import { generateLevel } from '../src/level.js';
 import { NIGHT1_MAP, UNITY_MAP_COMMIT } from '../src/web-demo/map/layout.js';
 import { night1VisualState } from '../src/web-demo/map/night-look.js';
-import { CITY } from '../src/geography.js';
+import { CITY, MAP_VERSION } from '../src/geography.js';
+
+// V2 intentionally repairs the baked outline spikes; asserting byte-identical
+// Night1 occupancy is no longer the active map contract. Preserve the old
+// comparator below for archived map versions, run the stronger V2 city suite.
+if (MAP_VERSION.startsWith('danang-6-miquang-city-')) {
+  console.log('Mì Quảng V2: validating repaired coherent map, distributed anchors and rider routes.');
+  await import('./miquang-city-verify.mjs');
+  process.exit(0);
+}
 
 const out = new URL('../docs/web-demo/S01-evidence/', import.meta.url);
 await mkdir(out, { recursive: true });

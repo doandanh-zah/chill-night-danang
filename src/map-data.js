@@ -1,4 +1,5 @@
 // Fetch the baked local database once; keep its 1.8 MB out of the JS parser.
+import { cleanBuilding } from './miquang/city/rings.js';
 // Node verification reads the same file, without making a network request.
 async function loadMap() {
   if (typeof document === 'undefined') {
@@ -34,6 +35,6 @@ async function loadMap() {
 function withStreets(data, streets) {
   if (streets.sourceSha256 !== data.sourceSha256 || streets.version !== 1 || !streets.infill?.length)
     throw new Error('Street layout does not match the OSM map; run npm run bake:streets');
-  return { ...data, buildings: [...streets.buildings, ...streets.infill], streets };
+  return { ...data, buildings: [...streets.buildings, ...streets.infill].map(cleanBuilding), streets };
 }
 export default await loadMap();

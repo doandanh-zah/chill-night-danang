@@ -1,0 +1,10 @@
+{
+  "status": "released-to-S04",
+  "base": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s01",
+  "browserFixturesClosed": true,
+  "furtherGpuWorkPlanned": false,
+  "visualEvidence": "docs/miquang-v2/S01-evidence/visual.json",
+  "checks": "Matched source-geometry before/after 5 cameras, 24 yaw headings each; 400 shell meshes, reversed triangle normals 156983 to 0; no page/shader errors. Fixed zero-width footprint spikes for render and collision, shared-edge side test, Float32 roof winding, shell tiny-cull exemption and facade sign UV orientation.",
+  "limits": "Static city fixture, neutral dawn lighting, not new gameplay or physical device proof. Two zero-area wall triangles remain harmless in the current mesh; no nonfinite bounds. CPU anchor/rider work continues without GPU."
+}

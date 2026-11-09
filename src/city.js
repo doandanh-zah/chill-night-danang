@@ -8,6 +8,7 @@ import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
 import { APEC } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
 import { inCarriageway, onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
+import { orientGeometryToNormals } from './miquang/city/geometry.js';
 
 const shapeOf = (points) => new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x, -z)));
 export function polygonGeometry(points, holes = []) {
@@ -303,7 +304,7 @@ export function buildCityBuildings(w) {
     normalMap: t.plaster_normal,
     vertexColors: true,
     roughness: 0.87,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
   });
   // Windows, shutters, signs and trim sit 2–4 cm off the wall: far away that is
   // below depth precision and they flickered through the plaster (z-fighting).
@@ -319,7 +320,7 @@ export function buildCityBuildings(w) {
   const flagRoofMat = w.mat({ color: 0x343b43, roughness: 0.8 });
   const shutterMat = decal(w.mat({ map: t.shutter, roughness: 0.65, side: THREE.DoubleSide }));
   const signMat = decal(w.mat({ map: t.sign, roughness: 0.7, side: THREE.DoubleSide }), 2);
-  const roofMat = w.mat({ color: 0x555852, roughness: 1, side: THREE.DoubleSide });
+  const roofMat = w.mat({ color: 0x555852, roughness: 1, side: THREE.FrontSide });
   const metalMat = decal(w.mat({ color: 0x7f8584, metalness: 0.65, roughness: 0.5, side: THREE.DoubleSide }), 2);
   const awningMat = decal(w.mat({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), 2);
   const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
@@ -653,6 +654,8 @@ export function buildCityBuildings(w) {
           point = (d, y) => [mx + dx * d + nx * 0.08, y, mz + dz * d + nz * 0.08];
         const padU = 2 / (SIGN_COLUMNS * 256),
           padV = 2 / (SIGN_ROWS * 64);
+        const u0=u+padU,u1=u+1/SIGN_COLUMNS-padU;
+        const leftU=dx*nz-dz*nx<0?u1:u0,rightU=dx*nz-dz*nx<0?u0:u1;
         chunk.signs.quad(
           point(-half, 2.9),
           point(half, 2.9),
@@ -660,10 +663,10 @@ export function buildCityBuildings(w) {
           point(-half, 3.7),
           [nx, 0, nz],
           [
-            [u + padU, v + padV],
-            [u + 1 / SIGN_COLUMNS - padU, v + padV],
-            [u + 1 / SIGN_COLUMNS - padU, v + 1 / SIGN_ROWS - padV],
-            [u + padU, v + 1 / SIGN_ROWS - padV],
+            [leftU, v + padV],
+            [rightU, v + padV],
+            [rightU, v + 1 / SIGN_ROWS - padV],
+            [leftU, v + 1 / SIGN_ROWS - padV],
           ],
         );
       }
@@ -678,7 +681,10 @@ export function buildCityBuildings(w) {
         chunk.roof.nor.push(0, 1, 0);
         chunk.roof.uv.push(p[i][0] / 3, p[i][1] / 3);
       }
-      chunk.roof.idx.push(idx, idx + 2, idx + 1);
+      const [a,b,c]=tri.map(i=>p[i]);
+      const up=(b[1]-a[1])*(c[0]-a[0])-(b[0]-a[0])*(c[1]-a[1]);
+      if (up >= 0) chunk.roof.idx.push(idx,idx+1,idx+2);
+      else chunk.roof.idx.push(idx,idx+2,idx+1);
     }
   }
   for (const c of chunks.values()) {
@@ -703,6 +709,12 @@ export function buildCityBuildings(w) {
     ]) {
       if (c[key].empty) continue;
       const mesh = new THREE.Mesh(c[key].build(), mat);
+      if (key === 'roof') orientGeometryToNormals(mesh.geometry);
+      mesh.name = `city-${key}`;
+      if (key === 'walls' || key === 'roof') {
+        mesh.userData.cityShell = true;
+        mesh.userData.keepVisible = true; // retain native frustum, exempt tiny-detail layer masking
+      }
       if (key.startsWith('flag')) mesh.name = `M Landmark ${key}`;
       (key === 'fineMetal' ? fine : isDetail ? detail : group).add(mesh);
     }
