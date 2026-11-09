@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "settings": {
+    "master": 0.8,
+    "ambient": 0.6,
+    "sfx": 0.65
+  },
+  "calmRMS": 0.00776155112582778,
+  "chaseRMS": 0.03792110543838141,
+  "captureRMSAmbientMuted": 0.06201448051664368,
+  "chaseRMSAmbientMuted": 0.010666123125460817,
+  "masterMutedPeak": 0,
+  "speakingDialogWarningSampleDifference": 0,
+  "actualMixPeak": 0.3010876178741455,
+  "coincidentPreLimiterPeak": 0.19713802635669708,
+  "maxSources": 8,
+  "captureIndependentOfBreath": true,
+  "aliasDedupe": true,
+  "localThreatNoChurn": true,
+  "roundReplay": true,
+  "terminalCaptureTailPreserved": true,
+  "suspendedOnlineDoesNotSchedule": true,
+  "stopDisposeRMS": 0,
+  "activeAfterDispose": 0,
+  "vendorAUnchanged": true,
+  "scope": "Actual V2 AudioEngine+adapter OfflineAudioContext; GPU disabled; synthetic state/event inputs, no actual Game/AI binding or human/hardware/multiplayer hearing proof"
+}

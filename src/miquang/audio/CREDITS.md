@@ -9,3 +9,16 @@ User selected A on 2026-11-10: “A ok đấy”. Runtime uses the exact 80,950-
 Integration credit: `atmosphere.vendorCredit` returns `{text,sourceURL,permissionURL,license}`; `APPROVED_VENDOR_SPEECH` is also exported by index.js. Root/S02 must render the returned text and links in the game's actual credits. This S05 delivery does not edit the shell-owned credits UI.
 
 MinhTruong.Ty remains backup only. Freesound642289 and the TiếngĐộng94s input remain rejected. None is referenced by the default runtime manifest. The five ambient CC0 recordings have separate attribution/provenance in SOURCES.json.
+
+# Reactive horror score and capture
+
+The sparse low bowed harmonics in horror-score.js are an original procedural composition authored for this project and dedicated to CC0 1.0. They are generated sound design, not a recorded orchestra or borrowed melody. Field wind is the separately credited CC0 Thimras asset from SOURCES.json.
+
+Reused shipped recordings, with short fades, resampling and in-memory peak control:
+
+- **Female high-pitched scream SFX — WuxiaScrub**, [source](https://opengameart.org/content/female-high-pitched-scream-sfx), CC0: fscream2.mp3 for capture onset/tail.
+- **Ghost Monster Voice Moaning & Growling — qubodup**, [source](https://opengameart.org/content/ghost-monster-voice-moaning-growling), CC0: moan1.mp3 for breath/foley.
+- **Impact Sounds — Kenney**, [source](https://kenney.nl/assets/impact-sounds), CC0: metalhit.mp3 for close contact.
+- **RPG Audio — Kenney**, [source](https://kenney.nl/assets/rpg-audio), CC0: creak1.mp3 for sparse wood creaks.
+
+Existing repository CREDITS.md establishes file-to-pack mapping; primary author/publisher pages were rechecked for CC0 on2026-11-10. No new media was downloaded. HORROR-SOURCES.json pins shipped hashes and processing. Mic/voice graph and approved vendor A are unchanged.
