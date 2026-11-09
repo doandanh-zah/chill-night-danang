@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: V2 action schemas cover all frozen kinds and reject malformed/priced/forged payloads
+ok 1 - V2 action schemas cover all frozen kinds and reject malformed/priced/forged payloads
+  ---
+  duration_ms: 2.299542
+  type: 'test'
+  ...
+# Subtest: V2 wire clone rejects accessors, prototypes, cycles, secrets and oversized data
+ok 2 - V2 wire clone rejects accessors, prototypes, cycles, secrets and oversized data
+  ---
+  duration_ms: 0.28725
+  type: 'test'
+  ...
+# Subtest: eight simulated actors commit serially; same pending/reconnected ID cannot double-spend
+ok 3 - eight simulated actors commit serially; same pending/reconnected ID cannot double-spend
+  ---
+  duration_ms: 3.224334
+  type: 'test'
+  ...
+# Subtest: host gate refuses stale/ended rounds, missing authority, disconnect and queue-after-close
+ok 4 - host gate refuses stale/ended rounds, missing authority, disconnect and queue-after-close
+  ---
+  duration_ms: 0.356833
+  type: 'test'
+  ...
+# Subtest: bounded action ledger never evicts spent IDs; one actor saturation leaves another available
+ok 5 - bounded action ledger never evicts spent IDs; one actor saturation leaves another available
+  ---
+  duration_ms: 0.31475
+  type: 'test'
+  ...
+# Subtest: host-only event IDs dedupe shared three-life penalties and final loss
+ok 6 - host-only event IDs dedupe shared three-life penalties and final loss
+  ---
+  duration_ms: 0.14875
+  type: 'test'
+  ...
+# Subtest: eight snapshot projections and late/reconnected projection replace complete state once
+ok 7 - eight snapshot projections and late/reconnected projection replace complete state once
+  ---
+  duration_ms: 4.004583
+  type: 'test'
+  ...
+# Subtest: snapshot headers and required domain validators reject ghost money, slots, lives and malformed sections
+ok 8 - snapshot headers and required domain validators reject ghost money, slots, lives and malformed sections
+  ---
+  duration_ms: 1.54225
+  type: 'test'
+  ...
+# Subtest: Net adapter enforces host/guest direction, solo host dispatch and teardown
+ok 9 - Net adapter enforces host/guest direction, solo host dispatch and teardown
+  ---
+  duration_ms: 3.001333
+  type: 'test'
+  ...
+# Subtest: actual local HTTP/WS eight-seat V2 admission preserves map/version/auth/reconnect boundaries
+ok 10 - actual local HTTP/WS eight-seat V2 admission preserves map/version/auth/reconnect boundaries
+  ---
+  duration_ms: 59.554875
+  type: 'test'
+  ...
+# Subtest: optional one-shot cue gate trusts host, dedupes retransmits and throttles without RTC packets
+ok 11 - optional one-shot cue gate trusts host, dedupes retransmits and throttles without RTC packets
+  ---
+  duration_ms: 0.380916
+  type: 'test'
+  ...
+# Subtest: real Net version override stamps host lobby and preserves solo/default compatibility
+ok 12 - real Net version override stamps host lobby and preserves solo/default compatibility
+  ---
+  duration_ms: 65.919375
+  type: 'test'
+  ...
+# Subtest: async host work can observe close/generation before committing an old round
+ok 13 - async host work can observe close/generation before committing an old round
+  ---
+  duration_ms: 0.301583
+  type: 'test'
+  ...
+# Subtest: owner-shape public section validators enforce money/items/cooking/vendor ranges independently
+ok 14 - owner-shape public section validators enforce money/items/cooking/vendor ranges independently
+  ---
+  duration_ms: 3.266833
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 257.697125
