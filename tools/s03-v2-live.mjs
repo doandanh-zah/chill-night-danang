@@ -34,7 +34,7 @@ async function tab(){
 async function open(p,code,media){const member=await p.evaluate(({code,media})=>s03v2.open(code,media),{code,media});leases.push({token:member.token,host:!code});return member.code;}
 async function cleanPhase(){
  await meterBytes().catch(()=>{});report.finishedPhaseCandidateBytes=report.sampledCandidateBytes||0;
- for(const p of active){try{report.cleanup.push(await p.evaluate(()=>s03v2.close()));}catch{report.cleanup.push({browserAlreadyClosed:true});}}
+ for(const p of active){try{report.cleanup.push(await p.evaluate(()=>s03v2.close()));}catch{report.cleanup.push({fixtureUnavailable:true});}}
  const own=leases.splice(0);for(const lease of own.filter(x=>x.host)){
   let status=null,revoked=false;
   try{const r=await fetch(target+'/api/session',{method:'DELETE',headers:{Origin:origin,Authorization:'Bearer '+lease.token},signal:AbortSignal.timeout(5000)});status=r.status;
@@ -47,12 +47,13 @@ async function transport(p){return p.evaluate(async()=>{const n=await s03v2.net.
  traces:n.transportTrace||[],lastFailure:n.lastTransportFailure||null,links:n.links.map(({localType,remoteType,relayProtocol,state,ice,bytesSent,bytesReceived})=>({localType,remoteType,relayProtocol,state,ice,bytesSent,bytesReceived}))};});}
 try{
  const tree=await freezeSource(plan,local,await realpath('node_modules'));report.frozenSourceTree=true;
- const html=await readFile(new URL('./s03-v2-network.html',import.meta.url),'utf8');
+ const html=await readFile(new URL('./s03-v2-network.html',import.meta.url),'utf8');await mkdir(join(tree,'tools'),{recursive:true});await writeFile(join(tree,'tools/s03-v2-network.html'),html);
  vite=await createVite({configFile:false,root:tree,cacheDir:join(local,'vite-cache'),server:{host:'127.0.0.1',port:5193,strictPort:true,hmr:false},optimizeDeps:{include:['peerjs']},logLevel:'silent'});
- vite.middlewares.use('/tools/s03-v2-network.html',async(req,res,next)=>{try{res.setHeader('Content-Type','text/html');res.end(await vite.transformIndexHtml('/tools/s03-v2-network.html',html));}catch(e){next(e);}});await vite.listen();
+ await vite.listen();
  browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-webgl','--disable-software-rasterizer','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling']});
  hard=setTimeout(()=>{report.timeLimitReached=true;stopped=true;browser.close();},report.limits.seconds*1000);
  meter=setInterval(async()=>{if(reading||stopped)return;reading=true;try{await meterBytes();}catch{}finally{reading=false;}},1000);
+ if(process.argv.includes('--bootstrap-only')){stage='fixture-bootstrap';await tab();report.fixtureBootstrapped=true;report.passed=true;}else{
  stage='readiness';const r=await fetch(target+'/readyz',{headers:{Origin:origin},signal:AbortSignal.timeout(10000)});let ready={};try{ready=await r.json();}catch{}
  report.preflight={status:r.status,exactCors:r.headers.get('access-control-allow-origin')===origin,ready:ready.ready===true,relayReady:ready.relayReady===true,mode:ready.mode||null};
  // A cold host may need the actual client's90s idempotent warmup below; fail
@@ -118,7 +119,7 @@ try{
  check(Object.values(await a.evaluate(()=>s03v2.privacyCheck())).every(Boolean),'voice-privacy-failed');check(await b.evaluate(()=>s03v2.deafenCheck()),'deafen-failed');check(await a.evaluate(()=>s03v2.replaceInput()),'input-replace-failed');
  await a.evaluate(()=>s03v2.retryVoice());await Promise.all([a,b].map(p=>wait(p,()=>s03v2.voice.remotes.size===1&&[...s03v2.voice.remotes.values()].every(r=>r.call.peerConnection?.connectionState==='connected'),null,25000)));
  report.checks.twoPeerTurnMicMuteDeafenBackgroundReplaceRetry=true;report.phases.push({phase:'two-peer-fake-microphone',peers:2,voicePairs:1,media,transports:await Promise.all([a,b].map(transport))});
- await meterBytes();check(report.errors.length===0,'browser-errors');report.passed=true;
+ await meterBytes();check(report.errors.length===0,'browser-errors');report.passed=true;}
 }catch(error){report.failure={stage,code:redactError(error)};process.exitCode=1;}
 finally{
  clearTimeout(hard);clearInterval(meter);await cleanPhase().catch(()=>{report.cleanupException=true;});await browser?.close();await vite?.close();
