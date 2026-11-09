@@ -24,6 +24,10 @@ jobs:
       - run: npm ci
       - name: Compile the combined web demo
         run: npm run build
+      - name: Install Chromium for module boot verification
+        run: npx playwright install --with-deps chromium
+      - name: Discover actual Vite providers with WebGL disabled
+        run: node tools/miquang-provider-discovery.mjs
       - name: Validate shared team lives atomic actions and the new city loop
         run: |
           node --test tools/miquang-gameplay.test.mjs
@@ -41,7 +45,7 @@ jobs:
         run: node tools/s04-render/verify.mjs
       - name: Validate Vietnamese street events vendor speed and safe convoy routes
         run: |
-          node --test src/miquang/street/S05-test.mjs src/miquang/street/S05-view-test.mjs src/miquang/street/S05-copy-test.mjs
+          node --test src/miquang/street/S05-test.mjs src/miquang/street/S05-view-test.mjs src/miquang/street/S05-copy-test.mjs src/miquang/street/S05-interpolation-test.mjs
           node src/miquang/street/S05-city-test.mjs "$GITHUB_WORKSPACE"
       - name: Validate Mi Quang atomic economy and parallel kitchen altar
         run: |
@@ -53,6 +57,10 @@ jobs:
           node --test tools/s04-render/miquang-analog.test.mjs tools/s04-render/miquang-render.test.mjs
           node --test tools/s04-render/miquang-warmup.test.mjs
           node --test src/miquang/claude/catalog/catalog.test.mjs
+          node tools/miquang-c1-integration.mjs
+          node --test tools/miquang-catalog-injection.test.mjs
+      - name: Validate finished economy prop placement and shared resource cleanup
+        run: node tools/miquang-economy-view-verify.mjs "$GITHUB_WORKSPACE"
       - name: Validate portable actor geometry skin motion and cleanup
         run: |
           node tools/miquang-actors/verify.mjs
