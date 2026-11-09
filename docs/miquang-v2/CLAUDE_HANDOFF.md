@@ -35,3 +35,5 @@ GIT/PHỐI HỢP:
 - Không đưa ra câu hỏi permission cho các bước reversible đã được yêu cầu. Nếu thiếu asset/SSD hoặc quyền thì tiếp tục phần độc lập, báo thiếu cụ thể; không giả hoàn thành.
 
 Bắt đầu bằng git/status/contracts, chia3session, rồi triển khai. Kết thúc bằng3linkPR +3report + hướng dẫn import ngắn để Codex tiếp nhận, không gọi bản game toàn hệ thống đã hoàn tất chỉ vì Claude module đã chạy.
+
+SOURCE UPDATE: SSD đã nhận. N1/Cô Ba: /Volumes/Extreme SSD/ChillNightDanang-realism/glb new/co-ba-n1; Blender: /Volumes/Extreme SSD/ChillNightDanang-realism/tools/Blender.app/Contents/MacOS/Blender. S06 Codex owns model này; các clothing-study là static, không phải animated final. Claude không sửa model/rig này.
