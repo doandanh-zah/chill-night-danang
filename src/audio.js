@@ -372,6 +372,47 @@ export class AudioEngine {
     if (this.riverGain) this.riverGain.gain.setTargetAtTime(0.015 + v * 0.06, this.ctx.currentTime, 0.3);
   }
 
+  // S05 procedural placeholders: a cadenced vendor vowel call and small foley.
+  // No speech synthesis service, recordings, autoplay or extra ambience loop.
+  // Returned handles follow a moving cart and are stopped by street-life dispose.
+  streetCue(kind, { pos = [0, 1.3, 0] } = {}) {
+    if (!['bao', 'cart', 'bonk', 'stool', 'scooter'].includes(kind)) return null;
+    const c = this.ctx, t = c.currentTime, call = kind === 'bao';
+    const duration = call ? 2.8 : kind === 'scooter' ? 1.8 : .42;
+    const src = c.createOscillator(), filter = c.createBiquadFilter(), gain = c.createGain();
+    const p = this.panner(...pos, 3, 22);
+    src.type = call ? 'sawtooth' : kind === 'scooter' ? 'triangle' : 'sine';
+    filter.type = call ? 'bandpass' : 'lowpass'; filter.frequency.value = call ? 780 : 650; filter.Q.value = call ? 2.3 : .7;
+    gain.gain.setValueAtTime(0, t);
+    if (call) {
+      [142, 166, 158, 134, 148].forEach((hz, i) => {
+        const at = t + i * .52;
+        src.frequency.setValueAtTime(hz, at); src.frequency.linearRampToValueAtTime(hz * .87, at + .4);
+        gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(.13, at + .06); gain.gain.linearRampToValueAtTime(0, at + .43);
+        filter.frequency.setValueAtTime(i % 2 ? 1050 : 680, at);
+      });
+    } else {
+      src.frequency.setValueAtTime(kind === 'bonk' ? 170 : kind === 'scooter' ? 75 : 320, t);
+      src.frequency.exponentialRampToValueAtTime(kind === 'scooter' ? 48 : 85, t + duration);
+      gain.gain.linearRampToValueAtTime(kind === 'scooter' ? .055 : .09, t + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + duration);
+    }
+    src.connect(filter); filter.connect(gain); gain.connect(p); p.connect(this.ambLevel);
+    let ended = false;
+    const nodes = [src, filter, gain, p]; this.oneShots.add(src);
+    src.onended = () => { ended = true; this.oneShots.delete(src); nodes.forEach(n => n.disconnect()); };
+    src.start(t); src.stop(t + duration + .02);
+    return {
+      get ended() { return ended; },
+      setPosition(x, y, z) {
+        if (ended) return;
+        if (p.positionX) { p.positionX.setTargetAtTime(x, c.currentTime, .05); p.positionY.setTargetAtTime(y, c.currentTime, .05); p.positionZ.setTargetAtTime(z, c.currentTime, .05); }
+        else p.setPosition(x, y, z);
+      },
+      stop() { if (!ended) { try { src.stop(); } catch {} } },
+    };
+  }
+
   // A motorbike passing somewhere far off: a buzzing two-stroke whine with a Doppler sweep.
   motorbike(x, z, dx, dz) {
     const c = this.ctx;
