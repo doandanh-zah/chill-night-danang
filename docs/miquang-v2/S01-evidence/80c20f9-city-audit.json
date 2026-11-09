@@ -1,0 +1,578 @@
+{
+  "freeze": "80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6",
+  "checks": {
+    "src/city.js": {
+      "matches": true,
+      "sha256": "4b9f6f94ff7d7a82ed7e534fb772ca615d331b34d5c57185a881c50c40e1a850"
+    },
+    "src/building-massing.js": {
+      "matches": true,
+      "sha256": "46d4e1450b6b36c63a3d9cb9d861399c0be0a0bb67a1032c1ef8c4c46ce16a1d"
+    },
+    "src/miquang/city/rings.js": {
+      "matches": true,
+      "sha256": "176caf7405e3e700ea65ec96ef67f556c6e65d3b84850f9ba2d2289e4b89d012"
+    },
+    "src/map-data.js": {
+      "matches": true,
+      "sha256": "94bb58735595af4a954e427e80463b7ca49269ca7a5011030a235964784a45de"
+    },
+    "src/geography.js": {
+      "matches": true,
+      "sha256": "a6c3f7ddb1a12f2b55e8ef14b32aa61d36988842fa4a833c015006946afb047d"
+    },
+    "src/world.js": {
+      "matches": true,
+      "sha256": "3f4d5779729c22476e87289f558b1e5cb36b0586e8682a0eb375e24bfdc33fcc"
+    },
+    "src/level.js": {
+      "matches": true,
+      "sha256": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f"
+    },
+    "src/player.js": {
+      "matches": true,
+      "sha256": "ce12fb80c3564c3f2f20948408516ee507f55a49e7e0ce4945b988c7fafef0e6"
+    },
+    "src/main.js": {
+      "matches": true,
+      "sha256": "18e4659f663012b29e344e16e24431d10003b87ca73245feb55230d69106e725"
+    },
+    "public/assets/data/danang-streets.json": {
+      "matches": true,
+      "sha256": "250129a4ff15da434021d433e3fbc5e93f68dbf386aefdc66d8454543b8975b3"
+    }
+  },
+  "cases": [
+    {
+      "id": "low-1-off",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-light",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-1-retro",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-off",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-1-light",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-retro",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-8-retro",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-1-light",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-8-off",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-1-retro",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-8-light",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-1-off",
+      "lastPose": [
+        445.9259,
+        475.0498,
+        3.16671
+      ],
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    }
+  ],
+  "awning": {
+    "id": "infill/216/3309",
+    "frontage": {
+      "edge": 0,
+      "road": "Đường Bạch Đằng",
+      "kind": "residential",
+      "name": null
+    },
+    "frontageLength": 6.964064617735823,
+    "rng": 0.24982706713490188,
+    "worldCorners": [
+      [
+        445.31992304273274,
+        3.2,
+        475.20499768031533
+      ],
+      [
+        445.2920769572673,
+        3.2,
+        481.66900231968464
+      ],
+      [
+        446.1420690703394,
+        2.8,
+        481.67266397439346
+      ],
+      [
+        446.16991515580486,
+        2.8,
+        475.20865933502415
+      ]
+    ],
+    "projectedCorners": [
+      [
+        2598.9461336226195,
+        -5089.436290790873
+      ],
+      [
+        558.3713402772587,
+        234.69677606629295
+      ],
+      [
+        496.38168463957714,
+        264.21246096930486
+      ],
+      [
+        -200.81816649972438,
+        -3096.4291209827675
+      ]
+    ],
+    "outerEdgeAtTop": 441.5680771884821,
+    "cameraEyeAssumed": 1.62,
+    "cameraPoseUncertainty": "Path has x,z,yaw only. Walking eye bob is +/-0.04m, roll <=0.006rad; no measured camera matrices retained.",
+    "observedApproxPixels": {
+      "outerEdgeAtTop": [
+        436,
+        0
+      ],
+      "outerFarTip": [
+        497,
+        263
+      ]
+    },
+    "footprintDistanceToFront": 0.6053027694867111
+  },
+  "facade": {
+    "id": "infill/231/3594",
+    "points": [
+      [
+        463.589,
+        528.438
+      ],
+      [
+        467.75,
+        528.456
+      ],
+      [
+        467.711,
+        535.065
+      ],
+      [
+        463.559,
+        535.209
+      ],
+      [
+        463.849,
+        468.302
+      ],
+      [
+        463.791,
+        462.788
+      ],
+      [
+        463.874,
+        462.787
+      ],
+      [
+        463.589,
+        528.438
+      ]
+    ],
+    "edgeIndex": 3,
+    "edge": [
+      [
+        463.559,
+        535.209
+      ],
+      [
+        463.849,
+        468.302
+      ]
+    ],
+    "edgeLength": 66.90762848136221,
+    "normalFromSource": [
+      0.9999906067308534,
+      0.004334333865692849
+    ],
+    "mid": [
+      463.704,
+      501.7555
+    ],
+    "probes": [
+      {
+        "offset": 0.00001,
+        "plusInside": true,
+        "minusInside": false
+      },
+      {
+        "offset": 0.0001,
+        "plusInside": true,
+        "minusInside": false
+      },
+      {
+        "offset": 0.001,
+        "plusInside": false,
+        "minusInside": false
+      },
+      {
+        "offset": 0.004,
+        "plusInside": false,
+        "minusInside": false
+      },
+      {
+        "offset": 0.1,
+        "plusInside": false,
+        "minusInside": false
+      }
+    ],
+    "wrongNormalCameraSide": -17.89368442543881,
+    "frontSideResult": "backface culled",
+    "ownExposedEdges": [
+      {
+        "a": [
+          463.589,
+          528.438
+        ],
+        "b": [
+          467.75,
+          528.456
+        ],
+        "index": 0,
+        "base": 14
+      },
+      {
+        "a": [
+          467.75,
+          528.456
+        ],
+        "b": [
+          467.711,
+          535.065
+        ],
+        "index": 1,
+        "base": 0
+      },
+      {
+        "a": [
+          467.711,
+          535.065
+        ],
+        "b": [
+          463.559,
+          535.209
+        ],
+        "index": 2,
+        "base": 0
+      },
+      {
+        "a": [
+          463.559,
+          535.209
+        ],
+        "b": [
+          463.849,
+          468.302
+        ],
+        "index": 3,
+        "base": 0
+      },
+      {
+        "a": [
+          463.849,
+          468.302
+        ],
+        "b": [
+          463.791,
+          462.788
+        ],
+        "index": 4,
+        "base": 0
+      },
+      {
+        "a": [
+          463.791,
+          462.788
+        ],
+        "b": [
+          463.874,
+          462.787
+        ],
+        "index": 5,
+        "base": 14
+      },
+      {
+        "a": [
+          463.874,
+          462.787
+        ],
+        "b": [
+          463.85355757429676,
+          467.4960024205065
+        ],
+        "index": 6,
+        "base": 14
+      },
+      {
+        "a": [
+          463.85355757429676,
+          467.4960024205065
+        ],
+        "b": [
+          463.8241637604091,
+          474.2669963697692
+        ],
+        "index": 6,
+        "base": 14
+      },
+      {
+        "a": [
+          463.76537173504295,
+          487.8099972726156
+        ],
+        "b": [
+          463.73597788346507,
+          494.5809999039891
+        ],
+        "index": 6,
+        "base": 10.700000000000001
+      },
+      {
+        "a": [
+          463.73597788346507,
+          494.5809999039891
+        ],
+        "b": [
+          463.70658405073226,
+          501.3519981943071
+        ],
+        "index": 6,
+        "base": 14
+      },
+      {
+        "a": [
+          463.67718585809894,
+          508.1240008068355
+        ],
+        "b": [
+          463.64779202536613,
+          514.8949990971536
+        ],
+        "index": 6,
+        "base": 10.700000000000001
+      },
+      {
+        "a": [
+          463.64779202536613,
+          514.8949990971536
+        ],
+        "b": [
+          463.6183981737882,
+          521.6660017285271
+        ],
+        "index": 6,
+        "base": 14
+      },
+      {
+        "a": [
+          463.6183981737882,
+          521.6660017285271
+        ],
+        "b": [
+          463.589,
+          528.438
+        ],
+        "index": 6,
+        "base": 14
+      }
+    ],
+    "neighborFronts": [
+      {
+        "id": "infill/231/3595",
+        "front": [
+          [
+            463.589,
+            528.438
+          ],
+          [
+            463.618,
+            521.666
+          ]
+        ],
+        "emitted": []
+      },
+      {
+        "id": "infill/231/3596",
+        "front": [
+          [
+            463.618,
+            521.666
+          ],
+          [
+            463.648,
+            514.895
+          ]
+        ],
+        "emitted": [
+          {
+            "a": [
+              463.618,
+              521.666
+            ],
+            "b": [
+              463.648,
+              514.895
+            ],
+            "index": 2,
+            "base": 0
+          }
+        ]
+      },
+      {
+        "id": "infill/231/3597",
+        "front": [
+          [
+            463.648,
+            514.895
+          ],
+          [
+            463.677,
+            508.124
+          ]
+        ],
+        "emitted": []
+      },
+      {
+        "id": "infill/231/3598",
+        "front": [
+          [
+            463.677,
+            508.124
+          ],
+          [
+            463.707,
+            501.352
+          ]
+        ],
+        "emitted": []
+      },
+      {
+        "id": "infill/231/3599",
+        "front": [
+          [
+            463.707,
+            501.352
+          ],
+          [
+            463.736,
+            494.581
+          ]
+        ],
+        "emitted": []
+      },
+      {
+        "id": "infill/231/3600",
+        "front": [
+          [
+            463.736,
+            494.581
+          ],
+          [
+            463.766,
+            487.81
+          ]
+        ],
+        "emitted": []
+      },
+      {
+        "id": "infill/231/3601",
+        "front": [
+          [
+            463.766,
+            487.81
+          ],
+          [
+            463.795,
+            481.038
+          ]
+        ],
+        "emitted": []
+      }
+    ]
+  },
+  "limits": "Read existing twelve PNGs, frame metadata and frozen source; local footprint math only. No generateLevel/World/renderer/browser/GPU. Projection uses nominal eye height/zero roll, not an exact screenshot or a turning-camera reproduction. No source fix."
+}
