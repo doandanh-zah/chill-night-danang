@@ -1,3 +1,4 @@
+import { getLang as nightLang } from './i18n.js';
 import { CELL } from './config.js';
 import { CITY, roadDistance, DRAGON_AXIS } from './geography.js';
 import { t, getLang } from './i18n.js';
@@ -92,7 +93,7 @@ export class NavigationHud {
     if (this.signature !== signature || !this.field) {
       this.signature = signature;
       this.field = targets.length ? objectiveField(this.L, targets) : null;
-      this.labels = new Map(targets.map((p) => [p, t(`nav_${p.key.split(':')[0]}`)]));
+      this.labels = new Map(targets.map((p) => [p, ({vi:{view:'Chỗ ngắm cầu',stall:'Quán cô Ba',clue:'Cô hồn',river:'Mép sông',item:'Hoa đăng'},en:{view:'Bridge viewpoint',stall:'Cô Ba’s stall',clue:'Wandering soul',river:'River edge',item:'Lantern'}}[nightLang()]||{} )[p.key.split(':')[0]]||t(`nav_${p.key.split(':')[0]}`)]));
       this.streets = new Map(targets.map((p) => [p, nearbyStreet(p.x, p.z)]));
     }
     const cell = this.L.openCellAt(g.me.x, g.me.z),

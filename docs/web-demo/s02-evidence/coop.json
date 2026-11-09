@@ -1,0 +1,349 @@
+{
+  "kind": "2-context-local-PeerJS-controller-full-game",
+  "snapshotClock": "wall-clock throttle at 15Hz while host simulation is accelerated",
+  "relay": false,
+  "media": false,
+  "ai": "active",
+  "clock": "host scripted dt .05, client renders real time",
+  "runs": [
+    {
+      "mode": "casual",
+      "initial": {
+        "mode": "casual",
+        "soul": "sunja",
+        "clues": [
+          {
+            "x": 410,
+            "z": 380,
+            "kind": 1
+          },
+          {
+            "x": 452,
+            "z": 472,
+            "kind": 0
+          },
+          {
+            "x": 420,
+            "z": 444,
+            "kind": 2
+          }
+        ],
+        "patrols": [
+          {
+            "ax": 452,
+            "az": 512,
+            "bx": 452,
+            "bz": 404,
+            "offset": 48.94608213566244,
+            "speed": 0.8204046101658605,
+            "pause": 3.5
+          },
+          {
+            "ax": 398,
+            "az": 372,
+            "bx": 424,
+            "bz": 452,
+            "offset": 8.712727376259863,
+            "speed": 0.7764173350064084,
+            "pause": 3.5
+          },
+          {
+            "ax": 452,
+            "az": 420,
+            "bx": 452,
+            "bz": 312,
+            "offset": 47.192862974479795,
+            "speed": 0.7556313153239899,
+            "pause": 3.5
+          }
+        ],
+        "river": {
+          "id": 1,
+          "x": 474.9,
+          "z": 366,
+          "nx": -1,
+          "nz": 0,
+          "cell": 36518
+        }
+      },
+      "result": {
+        "mode": "casual",
+        "stage": "dawn",
+        "finished": true,
+        "elapsed": 415.3322000000613,
+        "metrics": {
+          "walked": 1366.8773662900217,
+          "ridden": 0,
+          "rideSeconds": 0,
+          "crashes": 0,
+          "bumps": 0,
+          "steps": 8310,
+          "teleports": []
+        },
+        "log": [
+          {
+            "label": "view",
+            "t": 19.6,
+            "metres": 80,
+            "at": 19.632200000001262
+          },
+          {
+            "label": "coba",
+            "t": 70.2,
+            "metres": 194,
+            "at": 70.18219999999927
+          },
+          {
+            "label": "clue 0",
+            "t": 134.3,
+            "metres": 425,
+            "at": 134.2821999999974
+          },
+          {
+            "label": "clue 1",
+            "t": 220.8,
+            "metres": 737,
+            "at": 220.78220000001707
+          },
+          {
+            "label": "clue 2",
+            "t": 292.3,
+            "metres": 992,
+            "at": 292.3322000000333
+          },
+          {
+            "label": "lantern",
+            "t": 343.6,
+            "metres": 1169,
+            "at": 343.58220000004496
+          },
+          {
+            "label": "river",
+            "t": 400,
+            "metres": 1367,
+            "at": 400.0322000000578
+          }
+        ],
+        "aiMeters": 334.07157153616066,
+        "aiStates": [
+          "dormant",
+          "watch",
+          "wander",
+          "chase"
+        ],
+        "wakes": 1
+      },
+      "final": [
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 10,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 10,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        }
+      ],
+      "coOpReplayLobby": true
+    },
+    {
+      "mode": "horror",
+      "initial": {
+        "mode": "horror",
+        "soul": "sunja",
+        "clues": [
+          {
+            "x": 410,
+            "z": 380,
+            "kind": 1
+          },
+          {
+            "x": 452,
+            "z": 472,
+            "kind": 0
+          },
+          {
+            "x": 420,
+            "z": 444,
+            "kind": 2
+          }
+        ],
+        "patrols": [
+          {
+            "ax": 452,
+            "az": 512,
+            "bx": 452,
+            "bz": 404,
+            "offset": 48.94608213566244,
+            "speed": 0.8204046101658605,
+            "pause": 3.5
+          },
+          {
+            "ax": 398,
+            "az": 372,
+            "bx": 424,
+            "bz": 452,
+            "offset": 8.712727376259863,
+            "speed": 0.7764173350064084,
+            "pause": 3.5
+          },
+          {
+            "ax": 452,
+            "az": 420,
+            "bx": 452,
+            "bz": 312,
+            "offset": 47.192862974479795,
+            "speed": 0.7556313153239899,
+            "pause": 3.5
+          }
+        ],
+        "river": {
+          "id": 1,
+          "x": 474.9,
+          "z": 366,
+          "nx": -1,
+          "nz": 0,
+          "cell": 36518
+        }
+      },
+      "result": {
+        "mode": "horror",
+        "stage": "dawn",
+        "finished": true,
+        "elapsed": 415.2243000000609,
+        "metrics": {
+          "walked": 1366.8773662900217,
+          "ridden": 0,
+          "rideSeconds": 0,
+          "crashes": 0,
+          "bumps": 0,
+          "steps": 8310,
+          "teleports": []
+        },
+        "log": [
+          {
+            "label": "view",
+            "t": 19.5,
+            "metres": 80,
+            "at": 19.52430000000089
+          },
+          {
+            "label": "coba",
+            "t": 70.1,
+            "metres": 194,
+            "at": 70.0742999999989
+          },
+          {
+            "label": "clue 0",
+            "t": 134.2,
+            "metres": 425,
+            "at": 134.174299999997
+          },
+          {
+            "label": "clue 1",
+            "t": 220.7,
+            "metres": 737,
+            "at": 220.67430000001667
+          },
+          {
+            "label": "clue 2",
+            "t": 292.2,
+            "metres": 992,
+            "at": 292.22430000003294
+          },
+          {
+            "label": "lantern",
+            "t": 343.5,
+            "metres": 1169,
+            "at": 343.4743000000446
+          },
+          {
+            "label": "river",
+            "t": 399.9,
+            "metres": 1367,
+            "at": 399.9243000000574
+          }
+        ],
+        "aiMeters": 333.66823186725105,
+        "aiStates": [
+          "dormant",
+          "watch",
+          "wander",
+          "chase"
+        ],
+        "wakes": 1
+      },
+      "final": [
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 12,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 12,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        }
+      ],
+      "coOpReplayLobby": true
+    }
+  ],
+  "errors": []
+}

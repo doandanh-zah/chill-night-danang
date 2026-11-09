@@ -1,0 +1,8 @@
+{
+  "cutsceneResize": true,
+  "endcardRedrawOnce": true,
+  "qualityScopeFeedback": true,
+  "staleHostJoinAndStatus": true,
+  "cancelAndHostlost": true,
+  "mainDelegatesDisposal": true
+}

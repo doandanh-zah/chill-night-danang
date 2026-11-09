@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GRACE_SECONDS, NET_HZ, NOISE, PLAYER, PLAYER_COLORS, partySpawnOffset } from './config.js';
+import { NET_HZ, NOISE, PLAYER, PLAYER_COLORS, partySpawnOffset } from './config.js';
 import { generateLevel } from './level.js';
 import { World } from './world.js';
 import { MonsterAI } from './monsterAI.js';
@@ -13,6 +13,13 @@ import { MAP_REVEAL_SECONDS } from './drops.js';
 import { QuestState, HOLD, PRICE, RANGE } from './quest.js';
 import { QuestProps } from './quest-props.js';
 import { BIKE, stepBike, dismountSpot, parkedColliders, wrapAngle } from './bike.js';
+import { createVietnamStreetLife } from './web-demo/vietnam/index.js';
+import { getLang } from './i18n.js';
+import { validPose, validNoise, validRequest } from './web-demo/gameplay/packets.js';
+import { NightView } from './web-demo/gameplay/night-view.js';
+import { SOULS, objective, clue, journal, nt } from './web-demo/gameplay/text.js';
+import { NIGHT1_STALLS, night1Mode, night1TimedOut, advanceNight1Stare, lookingAtNight1Ghost, night1FaintOutcome } from './night1-rules.js';
+import { SPAWN, VIEW, CLUE_KINDS } from './quest.js';
 import { PoseTrack } from './interp.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,14 +29,14 @@ const F_FLASH = 2;
 const F_SPRINT = 16;
 const F_BIKE = 32;
 // Requests the quest layer validates; everything else is survival/hiding.
-const QUEST_REQUESTS = new Set(['bag', 'home', 'machine', 'rent', 'mount', 'park', 'dock', 'search', 'take', 'place', 'call', 'release']);
+const QUEST_REQUESTS = new Set(['machine','rent','mount','park','dock','take','clue','lantern','light','name','stare']);
 // Interaction kinds that need the button held, with their quest hold duration.
-const HOLD_KINDS = { bag: HOLD.bag, home: HOLD.home, search: HOLD.search, call: HOLD.call, release: HOLD.release };
+const HOLD_KINDS = { clue: HOLD.clue, light: HOLD.light };
 // Prompts that only explain why something is not possible yet.
 const INFO_KINDS = new Set(['stationPoor', 'stationEmpty', 'machinePoor', 'machineEmpty', 'shrineNeed', 'callNeed', 'releaseNeed']);
 
-// One round of "Chuyến đò cuối". The host runs the authoritative simulation
-// (ghost, quest, wallet, items, bike ownership, deaths); everyone renders and
+// One Night 1 round. The host owns quest, fear, recovery and bike ownership;
+// everyone renders and
 // controls their own survivor, including the pose of the bike they ride.
 export class Game {
   constructor(opts) {
@@ -37,8 +44,10 @@ export class Game {
     this.isHost = this.net.isHost;
     this.level = generateLevel(this.seed);
     this.world = new World(this.scene, this.level, this.tex, this.quality);
-    this.quest = new QuestState(this.level, this.roster.length);
+    this.quest = new QuestState(this.level, this.roster.length, this.mode || 'casual', this.seed);
     this.props = new QuestProps(this.world, this.quest);
+    this.nightView = new NightView(this.world, this.quest);
+    this.stares = []; this.wakeSeen = {}; this.captionUntil = 0; this.eventSerial = 0;
     this.rng = mulberry32(this.seed ^ 0x9e3779b9);
     this.elapsed = 0;
     this.started = false;
@@ -98,9 +107,10 @@ export class Game {
     this.me = new LocalPlayer(this.level, this.camera, this.audio, {
       noise: (x, z, r, spot) => this.noise(x, z, r, spot),
     });
+    this.me.x=SPAWN.x; this.me.z=SPAWN.z;
     this.me.spawnOffset(meIdx);
     for (const p of this.players.values()) {
-      const [sx, sz] = this.level.center(this.level.spawnCell);
+      const [sx, sz] = [SPAWN.x, SPAWN.z];
       const offset = partySpawnOffset(p.index);
       p.x = p.tx = sx + offset.x;
       p.z = p.tz = sz + offset.z;
@@ -142,46 +152,41 @@ export class Game {
 
     this.buildHud();
     this.navigation = new NavigationHud(this.level);
+    this.street = createVietnamStreetLife({scene:this.scene,seed:this.seed,isHost:this.isHost,anchors:{bao:[[451,560],[451,584],[451,608]],rowdy:[450,550],rest:[450,550]},heightAt:(x,z)=>this.level.visualHeightAt(x,z),audio:this.audio,quality:this.quality,language:getLang,reducedMotion:matchMedia('(prefers-reduced-motion:reduce)').matches,onEvent:event=>this.net.broadcast({t:'ev',k:'street',round:this.seed,event}),onCaption:c=>{$('night-street-caption').textContent=c?.text||'';}});
+    this.street.spawn({now:0,stage:this.quest.stage});
   }
 
-  bestSpawnYaw() {
-    let best = 0;
-    let bestD = -1;
-    for (let i = 0; i < 8; i++) {
-      const yaw = (i / 8) * Math.PI * 2;
-      let d = 0;
-      while (d < 30 && this.level.los(this.me.x, this.me.z, this.me.x - Math.sin(yaw) * (d + 0.5), this.me.z - Math.cos(yaw) * (d + 0.5))) d += 0.5;
-      // The wet bag should be the first thing in view when there is a choice.
-      const b = this.quest.sites.bag;
-      const toBag = Math.atan2(-(b.x - this.me.x), -(b.z - this.me.z));
-      const facing = Math.cos(toBag - yaw);
-      const score = d + facing * 12;
-      if (score > bestD) {
-        bestD = score;
-        best = yaw;
-      }
-    }
-    return best;
-  }
+  bestSpawnYaw() { return Math.atan2(-(VIEW.x-this.me.x),-(VIEW.z-this.me.z)); }
 
   // ---------------- lifecycle ----------------
 
   begin() {
+    this.camera.fov=innerWidth/innerHeight<1?85:72;this.camera.updateProjectionMatrix();
+    this.me.camOverride=false;this.me.applyCamera(this.time);
     this.started = true;
     for (const p of this.players.values()) p.heard = performance.now() / 1000;
     this.audio.startAmbience();
-    this.showFeed(t('introFeed'));
+    this.caption(nt('introFeed'));
     document.body.classList.add('ingame');
     $('hud').classList.remove('hidden');
     if (isTouch) $('touch').classList.remove('hidden');
   }
 
   destroy() {
+    if(this.destroyed)return;
+    this.destroyed=true;
+    this.hideNaming(false);
+    this.street?.dispose();$('night-street-caption').textContent='';
+    $('night-skip').onclick=null;
     this.world.dispose();
     this.level.dynamic = [];
-    for (const p of this.players.values()) if (p.view) this.scene.remove(p.view.root);
+    for (const p of this.players.values()) if (p.view) {
+      this.scene.remove(p.view.root);
+      p.view.dispose();
+    }
     for (const l of this.remoteLights) this.scene.remove(l, l.target);
     this.scene.remove(this.mview.root);
+    this.mview.dispose();
     this.camera.remove(this.flashlight, this.flashlight.target);
     this.mbreath?.stop();
     this.audio.stopAmbience();
@@ -193,10 +198,9 @@ export class Game {
     $('journal').classList.add('hidden');
     $('btn-journal').onclick = null;
     $('fade').style.opacity = 0;
+    $('night-rim').style.opacity=0;
     document.body.classList.remove('ingame', 'riding');
-    this.scene.traverse((o) => {
-      if (o.isMesh && o.parent === null) o.geometry?.dispose();
-    });
+
   }
 
   get local() {
@@ -206,12 +210,14 @@ export class Game {
   // ---------------- networking ----------------
 
   onMessage(msg, from) {
+    if(!msg || typeof msg !== 'object' || Array.isArray(msg) || (msg.round !== undefined && msg.round !== this.seed))return;
     if (this.isHost) {
       const sender = this.players.get(from);
-      if (sender) sender.heard = performance.now() / 1000;
       if (msg.t === 'st') {
         const p = this.players.get(from);
-        if (!p || !p.alive || p.escaped) return;
+        if (!p || !p.alive || p.escaped || (this.quest.wakes[from]?.until??0)>this.elapsed) return;
+        if(!validPose(msg,this.level,this.quest.bikeOf(from)))return;
+        p.heard=performance.now()/1000;
         p.tx = msg.x;
         p.tz = msg.z;
         p.tyaw = msg.yaw;
@@ -229,7 +235,10 @@ export class Game {
           b.yaw = msg.by;
         }
       } else if (msg.t === 'noise') {
-        if (this.ai) this.ai.hear(msg.x, msg.z, msg.r, this.aiCtx(), msg.spot);
+        if (!sender?.alive || sender.escaped || !validNoise(msg,this.level))return;
+        const pos=this.hostPos(sender);
+        if(Math.hypot(msg.x-pos.x,msg.z-pos.z)>8)return;
+        this.ai?.hear(msg.x, msg.z, msg.r, this.aiCtx(), msg.spot??null);
       } else if (msg.t === 'req') this.handleRequest(from, msg);
       return;
     }
@@ -247,33 +256,31 @@ export class Game {
 
   send(msg) {
     if (this.isHost) return;
-    this.net.send(msg);
+    this.net.send({...msg,round:this.seed});
   }
 
   hostEvent(ev) {
     ev.t = 'ev';
+    ev.round=this.seed;
+    if(ev.k==='q') ev.eid = `${this.seed}:${++this.eventSerial}`;
     this.net.broadcast(ev);
     this.handleEvent(ev);
   }
 
   request(req) {
     req.t = 'req';
+    req.round=this.seed;
     if (this.isHost) this.handleRequest(this.myId, req);
     else this.net.send(req);
   }
 
   noise(x, z, r, spot) {
     if (this.isHost) this.ai?.hear(x, z, r, this.aiCtx(), spot);
-    else this.net.send({ t: 'noise', x: +x.toFixed(2), z: +z.toFixed(2), r, spot });
+    else this.net.send({ t: 'noise', round:this.seed, x: +x.toFixed(2), z: +z.toFixed(2), r, spot:spot??null });
   }
 
   aiCtx() {
-    let n = 0;
-    for (const p of this.players.values()) if (p.alive && !p.escaped) n++;
-    const hunting = this.quest.hunting;
-    // Calling her name wakes her even if the group raced through the quiet start.
-    const dreamElapsed = this.quest.dreamAt === null ? 0 : Math.max(0, this.elapsed - this.quest.dreamAt);
-    return { fuses: this.quest.threat, power: hunting, playerCount: n, elapsed: hunting ? Math.max(dreamElapsed, GRACE_SECONDS) : dreamElapsed };
+    return { stage:this.quest.stage, mode:this.quest.mode, elapsed:this.elapsed, dreamAt:this.quest.dreamAt };
   }
 
   // Where the host believes a player is: its own simulation, or the latest report.
@@ -289,11 +296,12 @@ export class Game {
   // Host validates client actions.
   handleRequest(from, req) {
     const p = this.players.get(from);
-    if (!p || !p.alive || p.escaped || this.over) return;
+    if (!p || !p.alive || p.escaped || this.over || (this.quest.wakes[from]?.until??0)>this.elapsed) return;
+    if(!validRequest(req,this.level,this.quest))return;
     if (QUEST_REQUESTS.has(req.k)) {
-      const ev = this.quest.validate(req, this.actor(p));
-      if (ev?.a === 'bag') ev.at = this.elapsed;
-      if (ev) this.hostEvent({ k: 'q', ...ev });
+      const ev = this.quest.validate(req, this.actor(p), this.elapsed);
+
+      if (ev) { this.hostEvent({ k: 'q', ...ev }); if(this.quest.breaths(from)===0) this.hostFaint(p,false); }
       return;
     }
     if (req.k === 'drop') {
@@ -336,6 +344,7 @@ export class Game {
   handleEvent(ev) {
     const p = this.players.get(ev.id);
     switch (ev.k) {
+      case 'street': this.street?.applyEvent(ev.event); break;
       case 'q': {
         if (this.quest.apply(ev)) this.onQuestEvent(ev);
         break;
@@ -403,23 +412,7 @@ export class Game {
         if (s) this.audio.play('metalhit', { pos: [s.x, this.level.heightAt(s.x, s.z) + 1, s.z], vol: 1, reverb: 0.6, rate: 0.8 });
         break;
       }
-      case 'kill': {
-        if (!p || !p.alive) return;
-        if (this.isHost) this.hostDropFor(p);
-        p.alive = false;
-        if (p.hidden !== null) this.occupied.delete(p.hidden);
-        if (ev.id === this.myId) {
-          this.endRidingLocal();
-          this.cancelHold();
-          this.startJumpscare();
-        } else {
-          this.audio.play('fscream2', { pos: [p.x, this.level.heightAt(p.x, p.z) + 1.5, p.z], vol: 1.2, rate: 0.9, reverb: 0.8, ref: 5 });
-          this.showFeed(t('caught', { n: p.name }), true);
-          if (p.view) p.view.root.visible = false;
-        }
-        p.hidden = null;
-        break;
-      }
+      case 'kill': { if(this.isHost&&p) this.hostFaint(p,true); break; }
       case 'escape': {
         if (!p || p.escaped) return;
         p.escaped = true;
@@ -464,124 +457,122 @@ export class Game {
 
   // Feedback for a quest event that changed state (runs once per peer).
   onQuestEvent(ev) {
-    const q = this.quest,
-      L = this.level,
-      s = q.sites;
-    const who = this.players.get(ev.by)?.name || '?';
-    const mine = ev.by === this.myId;
-    const at = (p, y = 1) => [p.x, L.heightAt(p.x, p.z) + y, p.z];
-    // Hook for A's ritual/organic sound set: audio.questCue(action, info) returning
-    // true replaces these placeholder one-shots from the existing sample bank.
-    const custom = !!this.audio.questCue?.(ev.a, { ev, mine, stage: q.stage, sites: s });
-    const play = (name, opts) => custom || this.audio.play(name, opts);
-    switch (ev.a) {
-      case 'bag':
-        L.enterDream();
-        play('creak2', { vol: 0.5, rate: 1.4, pos: at(s.bag, 0.3) });
-        this.showFeed(t('gotBag', { n: who }));
+    const q=this.quest, mine=ev.by===this.myId;
+    switch(ev.a){
+      case 'show': this.caption(nt('show_feed'));break;
+      case 'dark': this.blackout();this.caption(nt('saja_1'));break;
+      case 'stall': this.caption(nt('coba_2'));break;
+      case 'clue': this.caption(clue(q,ev.id));break;
+      case 'lantern': this.caption(nt('lantern_got',{n:this.players.get(ev.by)?.name||''}));break;
+      case 'light': this.caption(nt('light_feed',{n:this.players.get(ev.by)?.name||''}));break;
+      case 'name':
+        this.hideNaming();
+        if(ev.ok) {this.caption(nt('face_'+q.vongId));this.saveName();}
+        else {if(mine&&q.breaths(this.myId)>0)this.namingRetryAt=this.elapsed+1.05;this.caption(nt('named_wrong',{n:this.players.get(ev.by)?.name||'',v:SOULS[['hanh','loc','sunja','donghyun'][q.options[ev.pick]]].name}));if(this.isHost)this.ai.hear(this.quest.river.x,this.quest.river.z,120,this.aiCtx());}
         break;
-      case 'home':
-        play('latch', { vol: 0.4, pos: at(s.home) });
-        play('creak1', { vol: 0.2, rate: 0.7, pos: at(s.home) });
-        this.showFeed(t('gotHome'));
-        break;
-      case 'machine':
-        { const machine = s.machines[ev.id ?? 0];
-        play('metallight', { vol: 0.35, rate: 1.5, pos: at(machine, 0.2) });
-        if (this.isHost) this.ai?.hear(machine.x, machine.z, 3, this.aiCtx(), null); }
-        if (mine) {
-          this.me.stamina = 1;
-          this.me.exhausted = false;
-        }
-        this.showFeed(t('gotMachine', { n: who, v: money(PRICE.machine), w: money(q.wallet) }));
-        break;
-      case 'rent':
-        play('latch', { vol: 0.7, pos: at(q.bikes[ev.bike]) });
-        this.showFeed(t('rented', { n: who, w: money(q.wallet) }));
-        if (mine) this.startRidingLocal(ev.bike);
-        break;
-      case 'mount':
-        play('metallight', { vol: 0.4, rate: 1.2, pos: at(q.bikes[ev.bike], 0.6) });
-        if (mine) this.startRidingLocal(ev.bike);
-        break;
-      case 'park':
-        if (mine) this.finishDismount(q.bikes[ev.bike]);
-        break;
-      case 'dock':
-        play('latch', { vol: 0.7, pos: at(s.station) });
-        this.showFeed(t('docked', { n: who, v: money(PRICE.deposit), w: money(q.wallet) }));
-        if (mine) this.finishDismount(q.bikes[ev.bike], true);
-        break;
-      case 'ferry':
-        play('weird3', { vol: 0.5, rate: 0.6, reverb: 1, muffled: true, pos: at(s.ferry, 1.5) });
-        this.showFeed(t('ferryFound'), true);
-        break;
-      case 'search': {
-        const c = s.ferry.containers[ev.id];
-        play(c.shape === 'cabinet' ? 'creak1' : c.shape === 'boat' ? 'metallight' : 'creak2', { vol: 0.8, pos: at(c, 0.5), reverb: 0.3 });
-        if (this.isHost) this.ai?.hear(c.x, c.z, 9, this.aiCtx(), null);
-        this.showFeed(t(`found_${ev.holds}`, { n: who, w: money(q.wallet) }));
-        break;
-      }
-      case 'take':
-        if (mine) play('pickup', { vol: 0.45 });
-        this.showFeed(t('took', { n: who, i: t(`item_${ev.item}`) }));
-        break;
-      case 'drop':
-        this.showFeed(t('itemDropped', { n: who, i: t(`item_${ev.item}`) }), true);
-        break;
-      case 'place':
-        play('bell', { vol: 0.22, rate: 0.85, pos: at(s.shrine, 1.1), reverb: 0.4 });
-        this.showFeed(t('placed', { n: who }));
-        break;
-      case 'call':
-        this.world.collectFuse(0);
-        this.incenseShown = true;
-        this.world.disturb = 1;
-        L.drainLights(5);
-        L.drainLights(6);
-        play('click', { vol: 0.7, rate: 0.8, pos: at(s.shrine, 1.1) });
-        play('moan4', { vol: 1, rate: 0.75, reverb: 1 });
-        play('squeal', { vol: 0.7, rate: 0.7, reverb: 1 });
-        if (this.isHost) this.ai?.hear(s.shrine.x, s.shrine.z, 80, this.aiCtx(), null);
-        this.showFeed(t('called', { n: who }), true);
-        setTimeout(() => this.showFeed(t('hunt')), 2500);
-        break;
-      case 'release':
-        this.power = true;
-        this.world.setPower(true);
-        this.world.disturb = 1;
-        play('bell', { vol: 0.4, rate: 0.7, reverb: 0.6 });
-        play('moan1', { vol: 0.5, rate: 1.1, reverb: 1, muffled: true });
-        this.showFeed(t('released', { n: who }));
-        if (this.isHost)
-          for (const pl of this.players.values()) if (pl.alive && !pl.escaped) this.hostEvent({ k: 'escape', id: pl.id });
-        break;
+      case 'stare': if(mine){this.hit=.35;this.caption(nt('stare_mine',{b:q.breaths(this.myId)}));}break;
+      case 'faint': this.applyWake(ev.by,q.wakes[ev.by]);break;
+      case 'rent': case 'mount': if(mine)this.startRidingLocal(ev.bike);break;
+      case 'park': if(mine)this.finishDismount(q.bikes[ev.bike]);break;
+      case 'dock': if(mine)this.finishDismount(q.bikes[ev.bike],true);break;
+      case 'machine': if(mine){this.me.stamina=1;this.me.exhausted=false;}break;
+      case 'drop': this.showFeed('Hoa đăng được đặt lại bên đường.');break;
+      case 'take': this.showFeed('Đã nhận lại hoa đăng.');break;
     }
-    if (q.stage !== this.lastStage) {
-      this.lastStage = q.stage;
-      L.drainLights(q.threat);
-      if (q.stage !== 'dawn') setTimeout(() => this.showFeed(`→ ${this.objectiveText()}`), 900);
-    }
-    if (q.journal.length > this.journalSeen) this.journalPing();
+    this.lastStage=q.stage;
+    if(q.journal.length>this.journalSeen)this.journalPing();
   }
 
-  checkOver() {
-    if (this.over || !this.isHost) return;
-    let active = 0;
-    let escaped = 0;
-    for (const p of this.players.values()) {
-      if (p.escaped) escaped++;
-      else if (p.alive) active++;
+  // No elimination in Night 1. Timeout and the completed dawn are the only endings.
+  checkOver() {}
+
+  hostFaint(p,caught) {
+    if(!this.isHost||(this.quest.wakes[p.id]?.until??0)>this.elapsed)return;
+    const result=night1FaintOutcome({actor:this.actor(p),caught,breaths:this.quest.breaths(p.id),jumpscaresLeft:this.quest.jumpBudget[p.id]??night1Mode(this.quest.mode).jumpscares,mode:this.quest.mode,pursuer:{active:this.ai.active,x:this.ai.x,z:this.ai.z}});
+    if(!result)return;
+    const b=this.quest.bikeOf(p.id);
+    if(b)this.hostEvent({k:'q',a:'park',bike:b.id,x:b.x,z:b.z,yaw:b.yaw,by:p.id});
+    this.level.collide(result,PLAYER.radius);
+    this.hostEvent({k:'q',a:'faint',by:p.id,at:this.elapsed,...result});
+    if(caught)this.ai.retreat();
+  }
+  applyWake(id,wake) {
+    if(!wake||this.wakeSeen[id]===wake.serial)return;
+    this.wakeSeen[id]=wake.serial;
+    const p=this.players.get(id); if(!p)return;
+    if(p.hidden!==null)this.occupied.delete(p.hidden);p.hidden=null;
+    Object.assign(p,{x:wake.x,z:wake.z,tx:wake.x,tz:wake.z});p.track.reset();
+    if(id===this.myId){
+      this.endRidingLocal(true);this.cancelHold();this.hideNaming(false);this.me.hidden=null;
+      Object.assign(this.me,{vx:0,vz:0,stamina:1,exhausted:false});
+      this.faintState=wake;
+      if(wake.lunge)this.audio.play('squeal',{vol:.7,rate:.8});
+      this.faintUntil=wake.until;this.input.resetTouchState();this.input.keys.clear();this.input.edges.clear();
+      $('hide-overlay').className='hidden';this.caption(nt('woke'));
     }
-    if (active > 0) return;
-    this.over = true;
-    const names = [...this.players.values()].filter((p) => p.escaped).map((p) => p.name);
-    const ev = { t: 'ev', k: 'over', win: escaped > 0, time: Math.round(this.elapsed), escaped: names, total: this.players.size };
-    setTimeout(() => {
-      this.net.broadcast(ev);
-      this.finish(ev);
-    }, 2500);
+  }
+  saveName(){
+    if(this.savedName)return;this.savedName=true;
+    try{const parsed=JSON.parse(localStorage.getItem('cnd.namebook')||'[]');const ids=new Set((Array.isArray(parsed)?parsed:[]).filter(id=>Object.hasOwn(SOULS,id)));ids.add(this.quest.vongId);localStorage.setItem('cnd.namebook',JSON.stringify([...ids]));this.nameCount=ids.size;}catch{this.nameCount=0;this.storageUnavailable=true;}
+  }
+  blackout(){if(this.blackedOut)return;this.blackedOut=true;if(this.world.setBlackout)this.world.setBlackout(true);else{this.level.enterDream();this.world.setPower(false);if(this.scene.fog)this.scene.fog.density*=2.4;}}
+  caption(text){this.captionUntil=this.elapsed+20;this.captionFull=text;const words=text.split(/\s+/);this.captionPages=[];let page='';for(const w of words){if(page.length+w.length>112&&page){this.captionPages.push(page);page='';}page+=(page?' ':'')+w;}if(page)this.captionPages.push(page);this.captionAt=this.elapsed;$('night-caption').textContent=this.captionPages[0]||'';}
+  hideNaming(restorePointer=true){const was=this.naming;this.naming=false;$('night-naming').classList.add('hidden');if(was&&restorePointer&&!isTouch&&this.input.enabled)this.input.requestLock();}
+  openNaming(){
+    if(this.naming||this.quest.stage!=='call'||this.quest.holderOf('lantern')!==this.myId)return;
+    this.naming=true;this.input.resetTouchState();this.input.keys.clear();this.input.edges.clear();this.input.releaseLock();const box=$('night-naming');box.querySelector('h2').textContent=nt('name_title');box.querySelector('p').textContent=nt('name_hint');box.classList.remove('hidden');
+    box.querySelector('div').replaceChildren(...this.quest.options.map((v,pick)=>{
+      const b=document.createElement('button');b.className='btn';b.textContent=`${pick+1}. ${SOULS[['hanh','loc','sunja','donghyun'][v]].name}`;
+      b.onclick=()=>{this.hideNaming();this.request({k:'name',pick});};return b;
+    }));
+    box.querySelector('button').focus({preventScroll:true});
+  }
+  updateNight(dt){
+    const q=this.quest,show=q.stage==='prologue'&&q.showAt>=0,t=show?this.elapsed-q.showAt:-1;
+    const cut=show&&t>=2.5&&t<15;
+    this.world.setNight1State?.({stage:q.stage,showTime:t,dawn:q.stage==='dawn'?Math.min(1,Math.max(0,(this.elapsed-q.dawnAt)/7)):0});
+    const dawn=q.stage==='dawn';
+    this.me.camOverride=cut||dawn;
+    if(cut){
+      if(t<8.5){const k=(t-2.5)/6,head=new THREE.Vector3(1054.4,23.5,585.8);this.camera.position.copy(head).add(new THREE.Vector3(-.45,-.04,.89).normalize().multiplyScalar(58-13*k));this.camera.lookAt(head.clone().add(new THREE.Vector3(9,0,0)));this.camera.fov=30;}
+      else{this.camera.position.set(452,34-(t-8.5)*.6,700);this.camera.lookAt(790,10,594.354);this.camera.fov=45;}
+      this.camera.updateProjectionMatrix();
+    }else if(this.wasCut){this.camera.fov=innerWidth/innerHeight<1?85:72;this.camera.updateProjectionMatrix();this.me.applyCamera(this.time);}
+    if(dawn){const k=Math.min(1,Math.max(0,(this.elapsed-q.dawnAt)/7)),head=new THREE.Vector3(1054.4,23.5,585.8);this.camera.position.copy(head).add(new THREE.Vector3(-.5,.1,.86).normalize().multiplyScalar(80-10*k));this.camera.lookAt(head.clone().add(new THREE.Vector3(9,0,0)));this.camera.fov=28;this.camera.updateProjectionMatrix();}
+    this.wasCut=cut;
+    $('night-skip').classList.toggle('hidden',!show||!this.net.solo);
+    if(show){const beat=t<4?0:t<8.5?1:t<14?2:3;if(this.showBeat!==beat){this.showBeat=beat;this.caption(nt('show_'+(beat+1)));}if(t>=14)this.blackout();}
+    if(this.elapsed>this.captionUntil)$('night-caption').textContent='';else if(this.captionPages?.length)$('night-caption').textContent=this.captionPages[Math.max(0,Math.min(this.captionPages.length-1,Math.floor((this.elapsed-this.captionAt)/(20/this.captionPages.length))))];
+    if(q.dark&&!this.blackedOut)this.blackout();
+    if(q.stage==='dawn'&&!this.world.night1){
+      this.saveName();const k=Math.pow(Math.min(1,Math.max(0,(this.elapsed-q.dawnAt)/7)),1.8);
+      this.scene.background?.setRGB(.03+.32*k,.04+.4*k,.07+.48*k);if(this.scene.fog){this.scene.fog.color.setRGB(.06+.4*k,.08+.43*k,.12+.45*k);this.scene.fog.density=.00054*2.4*(1-.55*k);}
+    }
+    for(const [id,w] of Object.entries(q.wakes))this.applyWake(id,w);
+    const faint=Math.max(0,(this.faintUntil??0)-this.elapsed);$('fade').style.opacity=faint?Math.min(.9,faint):0;
+    this.nightView.update(this.elapsed,this.mon,this.camera,this.me.flash,[...this.players.values()].map(p=>p.id===this.myId?{...p,x:this.me.x,z:this.me.z}:p),dt);
+    const forward=new THREE.Vector3();this.camera.getWorldDirection(forward);let rim=0;
+    q.patrols.forEach((_,id)=>{
+      const pos=this.nightView.eggs[id].position.clone();pos.y+=1.62;
+      if(q.dark&&!faint&&!cut&&!this.journalOpen&&Math.hypot(pos.x-this.me.x,pos.z-this.me.z)<14&&this.elapsed>=(this.crackAt??0)){
+        this.crackAt=this.elapsed+7;const rel=angleDiff(Math.atan2(-(pos.x-this.me.x),-(pos.z-this.me.z)),this.me.yaw);
+        const side=Math.abs(rel)<.6?'ahead':Math.abs(rel)>2.4?'behind':rel>0?'left':'right';
+        this.audio.play('creak1',{pos:[pos.x,pos.y,pos.z],vol:.5,rate:1.6,ref:8});this.showFeed(nt('sub_crack',{d:nt('dir_'+side)}));
+      }
+      this.stares[id]=advanceNight1Stare(this.stares[id],dt,{looking:lookingAtNight1Ghost({player:this.me,camera:this.camera.position,forward,ghost:pos,los:this.level.los.bind(this.level),mode:q.mode}),dark:q.dark,controlled:this.input.enabled&&!faint&&!cut&&!dawn&&!this.naming&&!this.journalOpen,mode:q.mode});
+      rim=Math.max(rim,this.stares[id].progress);if(this.stares[id].trigger)this.request({k:'stare',id});
+    });
+    $('night-rim').style.opacity=rim*.8;
+    this.street?.update({now:this.elapsed,stage:q.stage,players:[...this.players.values()].filter(p=>p.alive).map(p=>({...this.actor(p),fainted:(q.wakes[p.id]?.until??0)>this.elapsed})),listener:{x:this.camera.position.x,z:this.camera.position.z},showActive:show,chaseActive:this.mon.s==='chase',captionsBusy:this.elapsed<this.captionUntil});
+    if(this.faintState){const w=this.faintState;if(this.elapsed<w.until){if(w.lunge&&this.elapsed-w.at<.7){const dir=new THREE.Vector3();this.camera.getWorldDirection(dir);this.nightView.keeper.position.copy(this.camera.position).addScaledVector(dir,Math.max(.5,1.5-(this.elapsed-w.at)*1.4));this.nightView.keeper.position.y-=1.6;this.nightView.keeper.visible=true;}}else{Object.assign(this.me,{x:w.x,z:w.z,vx:0,vz:0});this.me.groundY=this.me.camY=this.level.heightAt(w.x,w.z);this.me.applyCamera(this.time);this.faintState=null;}}
+    if(this.namingRetryAt&&this.elapsed>=this.namingRetryAt){this.namingRetryAt=0;if(!faint&&q.holderOf('lantern')===this.myId&&Math.hypot(this.me.x-q.riverFront().x,this.me.z-q.riverFront().z)<=RANGE.river+2)this.openNaming();}
+    if(this.naming&&(q.stage!=='call'||q.holderOf('lantern')!==this.myId||faint))this.hideNaming();
+    if(!this.isHost||this.over)return;
+    const actors=[...this.players.values()].map(p=>this.actor(p));
+    const event=q.showDue(actors,this.elapsed)||q.darkDue(this.elapsed)||q.stallReached(actors);
+    if(event)this.hostEvent({k:'q',...event});
+    if(night1TimedOut(this.aiCtx()))this.hostEvent({k:'over',win:false,time:Math.round(this.elapsed),escaped:[],total:this.players.size});
+    if(q.stage==='dawn'&&this.elapsed-q.dawnAt>=8.6)this.hostEvent({k:'over',win:true,time:Math.round(this.elapsed),escaped:[...this.players.values()].filter(p=>p.alive).map(p=>p.name),total:this.players.size,vong:q.vongId});
   }
 
   finish(ev) {
@@ -593,7 +584,7 @@ export class Game {
 
   // Host -> clients state, ~15 Hz. The quest snapshot is resent whenever it
   // changed and once a second, so a dropped/reordered event self-repairs.
-  makeSnap() {
+  makeSnap(full = false) {
     const ps = [],
       ts = Math.round(performance.now());
     for (const p of this.players.values()) {
@@ -603,10 +594,11 @@ export class Game {
       const by = local ? this.riding?.pose.yaw : p.rawBy;
       ps.push([p.id, +(local ? p.x : p.tx).toFixed(2), +(local ? p.z : p.tz).toFixed(2), +(local ? p.yaw : p.tyaw).toFixed(2), +p.pitch.toFixed(2), p.flags, p.hidden ?? -1, p.alive ? 1 : 0, p.escaped ? 1 : 0, p.talk ? 1 : 0, local ? ts : (p.ts ?? 0), by === undefined ? null : +by.toFixed(3)]);
     }
-    const snap = { t: 'snap', ts, e: +this.elapsed.toFixed(2), m: this.ai.active ? this.ai.snapshot() : null, p: ps, drops: [...this.collectedDrops], mapUntil: this.mapUntil };
+    const snap = { t: 'snap', round:this.seed, ts, e: +this.elapsed.toFixed(2), m: this.ai.active ? this.ai.snapshot() : null, p: ps, drops: [...this.collectedDrops], mapUntil: this.mapUntil };
     snap.bk = this.quest.bikes.filter((b) => b.rider !== null).map((b) => [b.id, +b.x.toFixed(2), +b.z.toFixed(2), +b.yaw.toFixed(3), b.rider]);
-    if (this.quest.seq !== this.sentQSeq || this.snapN++ % NET_HZ === 0) {
+    if (full || this.quest.seq !== this.sentQSeq || this.snapN++ % NET_HZ === 0) {
       snap.q = this.quest.snapshot();
+      snap.street=this.street?.snapshot();
       this.sentQSeq = this.quest.seq;
     }
     return snap;
@@ -621,9 +613,11 @@ export class Game {
         if (mesh) mesh.visible = false;
       }
     this.mapUntil = Math.max(this.mapUntil, s.mapUntil || 0);
+    if(s.street)this.street?.restore(s.street);
     if (s.q && s.q.seq > this.quest.seq) {
       this.quest.restore(s.q);
-      if (this.quest.stage !== 'arrive') this.level.enterDream();
+      if (this.quest.dark) this.blackout();
+      if(this.quest.stage==='dawn')this.saveName();
       this.reconcileRiding();
       this.lastStage = this.quest.stage;
     }
@@ -796,14 +790,15 @@ export class Game {
     else if (!this.isHost) this.elapsed += dt;
     const me = this.local;
     const alive = me.alive && !me.escaped;
+    if(actions.next&&this.net.solo&&this.input.enabled&&this.quest.stage==='prologue'&&this.quest.showAt>=0)this.hostEvent({k:'q',a:'dark',at:this.elapsed,by:this.myId});
     if (actions.map) this.navigation.open = !this.navigation.open;
-    if (actions.journal) this.toggleJournal();
+    if (actions.journal || (actions.menu&&this.journalOpen)) this.toggleJournal();
     // Parked bikes are solid for people and other bikes; the ridden one is not.
     this.level.dynamic = parkedColliders(this.quest.bikes);
 
     // Local input
     const [lx, ly] = this.input.takeLook();
-    if (alive && !this.jumpscare) {
+    if (alive && this.input.enabled && !this.jumpscare && !this.me.camOverride && !this.naming && !this.journalOpen && !(this.faintUntil>this.elapsed)) {
       this.me.look(lx, ly);
       if (this.riding) {
         if (actions.interact) this.interact();
@@ -856,15 +851,8 @@ export class Game {
     }
     if (this.isHost) {
       if (!this.over) {
-        // A peer whose tab died may never fire PeerJS 'close'; silence means gone,
-        // so its bike and quest items are released instead of stuck forever.
-        // Wall clock, not game time: dt is clamped when the host's frame rate drops.
-        const now = performance.now() / 1000;
-        for (const p of this.players.values())
-          if (p.id !== this.myId && p.alive && !p.escaped && now - (p.heard ?? now) > SILENT_SECONDS) {
-            this.hostEvent({ k: 'left', id: p.id });
-            this.net.kick?.(p.id);
-          }
+        // Net owns the bounded reconnect/leave window. A second game-level
+        // silence kick would eject a peer before S03 can repair its data link.
         const list = [...this.players.values()].map((p) => ({
           id: p.id,
           x: p.id === this.myId ? p.x : p.tx,
@@ -876,10 +864,10 @@ export class Game {
           // A bike lamp is always on; riders are easier to spot.
           flash: !!(p.flags & F_FLASH) || !!(p.flags & F_BIKE),
           riding: !!this.quest.bikeOf(p.id),
+          faintUntil:this.quest.wakes[p.id]?.until??0,
         }));
         this.ai.update(dt, list, this.aiCtx());
-        const reached = this.quest.ferryReached(list);
-        if (reached) this.hostEvent({ k: 'q', ...reached });
+
         if (this.ai.active && this.ai.state === 'wander') {
           this.growlT -= dt;
           if (this.growlT <= 0) {
@@ -888,7 +876,7 @@ export class Game {
           }
         }
         for (const e of this.ai.takeEvents()) {
-          if (e.type === 'kill') this.hostEvent({ k: 'kill', id: e.id, spot: e.spot });
+          if (e.type === 'faint') this.hostFaint(this.players.get(e.id),true);
           else if (e.type === 'wake') this.hostEvent({ k: 'wake' });
           else if (e.type === 'open') this.hostEvent({ k: 'open', spot: e.spot });
           else if (e.type === 'sfx') {
@@ -914,7 +902,7 @@ export class Game {
       this.netT = 1 / NET_HZ;
       if (this.isHost) this.net.broadcast(this.makeSnap());
       else if (alive) {
-        const st = { t: 'st', ts: Math.round(performance.now()), x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
+        const st = { t: 'st', round:this.seed, ts: Math.round(performance.now()), x: +me.x.toFixed(2), z: +me.z.toFixed(2), yaw: +me.yaw.toFixed(2), pitch: +me.pitch.toFixed(2), f: me.flags, v: me.talk ? 1 : 0 };
         if (this.riding) {
           st.b = this.riding.id;
           st.by = +this.riding.pose.yaw.toFixed(3);
@@ -923,6 +911,7 @@ export class Game {
       }
     }
 
+    this.updateNight(dt);
     this.updateMonsterView(dt);
     if (!alive && !this.jumpscare) this.updateSpectator(dt);
     this.updateJumpscare(dt);
@@ -934,7 +923,7 @@ export class Game {
     }
     if (this.quest.stage === 'dawn' && !this.power) {
       this.power = true;
-      this.world.setPower(true);
+      // Dawn lighting is applied by the Night 1 world hook; no repeating fire show.
     }
     // The peripheral white figure (A's local apparition) gets a sting the moment
     // it appears, positioned where it stands; fear jumps so the heartbeat answers.
@@ -985,8 +974,8 @@ export class Game {
         return this.request({ k: 'mount', bike: target.id });
       case 'take':
         return this.request({ k: 'take', item: target.id });
-      case 'place':
-        return this.request({ k: 'place' });
+      case 'lantern': return this.request({k:'lantern'});
+      case 'name': return this.openNaming();
       case 'dock':
         return this.request({ k: 'dock' });
       case 'dismount':
@@ -1018,11 +1007,7 @@ export class Game {
     bar.firstElementChild.style.width = `${Math.min(100, (h.t / h.need) * 100)}%`;
     if (h.t >= h.need) {
       this.cancelHold();
-      if (h.kind === 'bag') this.request({ k: 'bag' });
-      else if (h.kind === 'home') this.request({ k: 'home' });
-      else if (h.kind === 'search') this.request({ k: 'search', id: h.id });
-      else if (h.kind === 'call') this.request({ k: 'call' });
-      else if (h.kind === 'release') this.request({ k: 'release', spot: h.id });
+      this.request({k:h.kind,id:h.id});
     }
   }
 
@@ -1056,8 +1041,6 @@ export class Game {
     const R = PLAYER.interactRange;
     for (const d of this.level.drops) if (!this.collectedDrops.has(d.id)) consider('drop', d.id, d.x, d.z, R + 0.3);
     for (const h of this.level.hides) if (!this.occupied.has(h.id)) consider('hide', h.id, h.x, h.z, R + 0.4);
-    if (q.stage === 'arrive') consider('bag', 0, s.bag.x, s.bag.z, RANGE.bag - 0.2);
-    if (q.stage === 'home') { const h = q.homeFront(); consider('home', 0, h.x, h.z, RANGE.home - 0.2); }
     s.machines.forEach((m, i) => {
       const kind = q.shakenMachines.includes(i) ? 'machineEmpty' : q.wallet >= PRICE.machine ? 'machine' : 'machinePoor';
       consider(kind, i, m.x, m.z, RANGE.machine + 0.3);
@@ -1067,12 +1050,13 @@ export class Game {
       consider(kind, i, station.x, station.z, RANGE.station);
     } });
     for (const b of q.bikes) if (!b.locked && b.rider === null) consider('mount', b.id, b.x, b.z, RANGE.mount - 0.2);
-    if (!['arrive', 'home', 'bike'].includes(q.stage)) for (const c of s.ferry.containers) if (!q.searched.includes(c.id)) consider('search', c.id, c.x, c.z, RANGE.search);
-    for (const [name, it] of Object.entries(q.items)) if (it.ground) consider('take', name, it.x, it.z, RANGE.item - 0.2);
-    if (q.stage === 'shrine') consider(q.holderOf('hairpin') === this.myId ? 'place' : 'shrineNeed', 0, s.shrine.x, s.shrine.z, RANGE.shrine - 0.2);
-    if (q.stage === 'call') consider(q.holderOf('lantern') === this.myId ? 'call' : 'callNeed', 0, s.shrine.x, s.shrine.z, RANGE.shrine - 0.2);
-    if (q.stage === 'release')
-      for (const r of s.release) consider(q.holderOf('lantern') === this.myId ? 'release' : 'releaseNeed', r.id, r.x, r.z, RANGE.release - 0.2);
+    for(const [name,it] of Object.entries(q.items))if(it.ground)consider('take',name,it.x,it.z,RANGE.item);
+    if(q.stage==='seek')q.clues.forEach((p,id)=>{if(!q.found.includes(id))consider('clue',id,p.x,p.z,RANGE.clue);});
+    if(q.stage==='lantern'){
+      if(q.holderOf('lantern')===null&&!q.items.lantern.ground)consider('lantern',0,NIGHT1_STALLS[0].x,NIGHT1_STALLS[0].z,RANGE.stall);
+      else if(q.holderOf('lantern')===this.myId){const p=q.riverFront();consider('light',0,p.x,p.z,RANGE.river);}
+    }
+    if(q.stage==='call'&&q.holderOf('lantern')===this.myId){const p=q.riverFront();consider('name',0,p.x,p.z,RANGE.river+2);}
     return best;
   }
 
@@ -1100,6 +1084,10 @@ export class Game {
         return t('promptDismount');
       case 'take':
         return t('promptTake', { i: t(`item_${it.id}`) });
+      case 'clue': return nt('prompt_clue');
+      case 'light': return nt('prompt_light');
+      case 'lantern': return nt('prompt_lantern');
+      case 'name': return nt('prompt_name');
       case 'shrineNeed':
         return t('promptShrineNeed', { n: holder('hairpin') });
       case 'callNeed':
@@ -1143,24 +1131,7 @@ export class Game {
     for (; li < this.remoteLights.length; li++) this.remoteLights[li].intensity = 0;
   }
 
-  updateMonsterView(dt) {
-    const mv = this.mview;
-    const m = this.mon;
-    if (m.s === 'dormant') {
-      mv.root.visible = false;
-      return;
-    }
-    if (this.jumpscare) return;
-    mv.root.visible = true;
-    m.gy = this.level.surfaceAt(m.x, m.z, m.gy);
-    mv.root.position.set(m.x, m.gy, m.z);
-    mv.root.rotation.y = m.yaw;
-    // She glides: one hanging idle pose, leaning further into faster movement.
-    const target = m.a === 'run' ? 1 : m.a === 'walk' ? 0.3 : 0;
-    mv.speedFactor += (target - mv.speedFactor) * Math.min(1, dt * 3);
-    mv.play('idle', 0.4, 0.5);
-    mv.update(dt);
-  }
+  updateMonsterView() { this.mview.root.visible=false; }
 
   spectateTarget() {
     const list = [...this.players.values()].filter((p) => p.alive && !p.escaped && p.id !== this.myId);
@@ -1311,7 +1282,7 @@ export class Game {
       this.audio.play(name, { pos: [this.camera.position.x + Math.cos(a) * r, 2, this.camera.position.z + Math.sin(a) * r], vol: 0.6, rate: 0.45 + Math.random() * 0.3, reverb: 1, muffled: true, ref: 8 });
     }
     this.bikeT -= dt;
-    if (this.bikeT <= 0 && this.quest.stage === 'arrive') {
+    if (this.bikeT <= 0 && this.quest.stage === 'prologue') {
       this.bikeT = 15 + Math.random() * 25;
       const a = Math.random() * Math.PI * 2;
       const r = 60 + Math.random() * 40;
@@ -1337,6 +1308,7 @@ export class Game {
     };
     this.updateInventory();
     this.updateObjective();
+    $('night-skip').onclick=()=>{if(this.net.solo&&this.quest.stage==='prologue'&&this.quest.showAt>=0)this.hostEvent({k:'q',a:'dark',at:this.elapsed,by:this.myId});};
   }
 
   toggleJournal() {
@@ -1344,6 +1316,9 @@ export class Game {
     this.journalSeen = this.quest.journal.length;
     $('btn-journal').classList.remove('new');
     this.renderJournal();
+    this.input.resetTouchState();this.input.keys.clear();this.input.edges.clear();
+    if(this.journalOpen){this.input.releaseLock();$('journal').focus({preventScroll:true});}
+    else if(!isTouch&&this.input.enabled)this.input.requestLock();
   }
 
   journalPing() {
@@ -1355,44 +1330,25 @@ export class Game {
     const el = $('journal');
     el.classList.toggle('hidden', !this.journalOpen);
     if (!this.journalOpen) return;
-    const entries = [...this.quest.journal]
-      .reverse()
-      .map((id) => `<article><h3>${escapeHtml(t(`jt_${id}`))}</h3><p>${escapeHtml(t(`j_${id}`))}</p></article>`)
-      .join('');
-    el.innerHTML = `<header><strong>${escapeHtml(t('journal'))}</strong><small>${escapeHtml(t('journalHint'))}</small></header><div class="now">${escapeHtml(this.objectiveText())}</div>${entries}`;
+    const q=this.quest;
+    let saved=[];try{const parsed=JSON.parse(localStorage.getItem('cnd.namebook')||'[]');saved=Array.isArray(parsed)?parsed:[];}catch{}
+    const book=Object.entries(SOULS).map(([id,v])=>`<p>${saved.includes(id)?escapeHtml(v.name):escapeHtml(nt('soTen_blank'))}</p>`).join('');
+    const entries=[...q.journal].reverse().map(id=>{
+      const kind=CLUE_KINDS.indexOf(id.replace('clue_','')),c=q.clues.findIndex(c=>c.kind===kind);
+      return `<article><p>${escapeHtml(c>=0&&id.startsWith('clue_')?clue(q,c):id==='face'?nt('face_'+q.vongId):journal(id))}</p></article>`;
+    }).join('');
+    el.innerHTML=`<header><strong>Sổ tay đêm</strong><small>J · đóng / mở</small></header><div class="now">${escapeHtml(this.objectiveText())}</div>${entries}<article><h3>${escapeHtml(nt('jt_soTen'))}</h3>${book}</article>`;
   }
-
-  objectiveText() {
-    const q = this.quest;
-    const holder = (item) => this.players.get(q.holderOf(item))?.name;
-    switch (q.stage) {
-      case 'bike':
-        return t('obj_bike', { w: money(q.wallet) });
-      case 'search':
-        return t('obj_search', { c: q.searched.length });
-      case 'shrine':
-        return holder('hairpin') ? t('obj_shrine', { n: holder('hairpin') }) : t('obj_shrineLost');
-      case 'call':
-        return holder('lantern') ? t('obj_call', { n: holder('lantern') }) : t('obj_lanternLost');
-      case 'release':
-        return holder('lantern') ? t('obj_release', { n: holder('lantern') }) : t('obj_lanternLost');
-      default:
-        return t(`obj_${q.stage}`);
-    }
-  }
-
+  objectiveText() { return objective(this.quest,this.players.get(this.quest.holderOf('lantern'))?.name||''); }
   updateObjective() {
-    const o = $('objective');
-    let text = this.objectiveText();
-    const grace = this.aiCtx().elapsed;
-    if (this.quest.stage !== 'arrive' && grace < GRACE_SECONDS && this.quest.stage !== 'dawn') text += ` · ${t('graceLeft', { s: Math.ceil(GRACE_SECONDS - grace) })}`;
-    if (o.textContent !== text) o.textContent = text;
+    const q=this.quest;$('objective').textContent=this.objectiveText();
+    $('night-hint').textContent=['dark','seek'].includes(q.stage)?nt('hint_egg'):'';
   }
 
   updateInventory() {
     const q = this.quest;
     const mine = q.carried(this.myId).map((k) => (k === 'lantern' && q.items.lantern.lit ? t('item_lanternLit') : t(`item_${k}`)));
-    const html = `<span class="cash">${money(q.wallet)}</span>${mine.map((m) => `<span>${escapeHtml(m)}</span>`).join('')}`;
+    const html = `<span aria-label="Hơi thở ${q.breaths(this.myId)}/3">${'●'.repeat(q.breaths(this.myId))}${'○'.repeat(3-q.breaths(this.myId))}</span><span class="cash">${money(q.wallet)}</span>${mine.map((m) => `<span>${escapeHtml(m)}</span>`).join('')}`;
     const el = $('inv');
     if (el.innerHTML !== html) el.innerHTML = html;
   }
@@ -1415,7 +1371,8 @@ export class Game {
     this.hudNext = this.time + 0.05;
     this.navigation.update(this);
     const sec = Math.floor(this.elapsed);
-    $('clock').textContent = `${String((sec / 60) | 0).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    const q=this.quest,grace=q.dark?Math.max(0,night1Mode(q.mode).graceSeconds-(this.elapsed-q.dreamAt)):0;
+    $('clock').textContent=(q.stage==='prologue'&&q.showAt<0?'20:55':'21:00')+(grace>0?` · ân hạn ${Math.ceil(grace)}s`:'')+(q.dark?` · còn ${Math.max(0,Math.ceil((night1Mode(q.mode).nightSeconds-this.elapsed+q.dreamAt)/60))} phút`:'');
     this.updateObjective();
     this.updateInventory();
     if (this.journalOpen && this.time - (this.journalT || 0) > 0.5) {
@@ -1457,9 +1414,6 @@ export class Game {
     if (interactBtn) interactBtn.style.opacity = alive && this.interactTarget ? 1 : 0.35;
   }
 }
-
-// Host drops a client that has sent nothing (state is sent at NET_HZ) for this long.
-const SILENT_SECONDS = 10;
 
 // Height of the entity's face above its feet, for the jumpscare framing.
 const MONSTER_FACE_Y = 1.72;

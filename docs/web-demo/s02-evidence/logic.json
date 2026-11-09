@@ -1,0 +1,91 @@
+{
+  "seeds": [
+    {
+      "mode": "casual",
+      "seed": 1,
+      "soul": "hanh",
+      "kinds": [
+        "name",
+        "food",
+        "memory"
+      ]
+    },
+    {
+      "mode": "casual",
+      "seed": 42,
+      "soul": "hanh",
+      "kinds": [
+        "memory",
+        "name",
+        "food"
+      ]
+    },
+    {
+      "mode": "casual",
+      "seed": 48271,
+      "soul": "sunja",
+      "kinds": [
+        "memory",
+        "name",
+        "food"
+      ]
+    },
+    {
+      "mode": "casual",
+      "seed": 987654,
+      "soul": "sunja",
+      "kinds": [
+        "food",
+        "name",
+        "memory"
+      ]
+    },
+    {
+      "mode": "horror",
+      "seed": 1,
+      "soul": "hanh",
+      "kinds": [
+        "name",
+        "food",
+        "memory"
+      ]
+    },
+    {
+      "mode": "horror",
+      "seed": 42,
+      "soul": "hanh",
+      "kinds": [
+        "memory",
+        "name",
+        "food"
+      ]
+    },
+    {
+      "mode": "horror",
+      "seed": 48271,
+      "soul": "sunja",
+      "kinds": [
+        "memory",
+        "name",
+        "food"
+      ]
+    },
+    {
+      "mode": "horror",
+      "seed": 987654,
+      "soul": "sunja",
+      "kinds": [
+        "food",
+        "name",
+        "memory"
+      ]
+    }
+  ],
+  "modes": [],
+  "activeAI": {
+    "moved": 9.00000000000091,
+    "caught": true
+  },
+  "longNightSnapshotBytes": 6558,
+  "eggDisplay": true
+}

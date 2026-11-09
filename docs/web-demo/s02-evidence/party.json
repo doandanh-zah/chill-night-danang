@@ -1,0 +1,481 @@
+{
+  "kind": "8-context-local-PeerJS-authority-position-fixture",
+  "snapshotClock": "wall-clock throttle at 15Hz while host simulation is accelerated",
+  "relay": false,
+  "media": false,
+  "ai": "active",
+  "clock": "host scripted dt .05, client renders real time",
+  "runs": [
+    {
+      "mode": "casual",
+      "initial": {
+        "mode": "casual",
+        "soul": "sunja",
+        "clues": [
+          {
+            "x": 410,
+            "z": 380,
+            "kind": 1
+          },
+          {
+            "x": 452,
+            "z": 472,
+            "kind": 0
+          },
+          {
+            "x": 420,
+            "z": 444,
+            "kind": 2
+          }
+        ],
+        "patrols": [
+          {
+            "ax": 452,
+            "az": 512,
+            "bx": 452,
+            "bz": 404,
+            "offset": 48.94608213566244,
+            "speed": 0.8204046101658605,
+            "pause": 3.5
+          },
+          {
+            "ax": 398,
+            "az": 372,
+            "bx": 424,
+            "bz": 452,
+            "offset": 8.712727376259863,
+            "speed": 0.7764173350064084,
+            "pause": 3.5
+          },
+          {
+            "ax": 452,
+            "az": 420,
+            "bx": 452,
+            "bz": 312,
+            "offset": 47.192862974479795,
+            "speed": 0.7556313153239899,
+            "pause": 3.5
+          }
+        ],
+        "river": {
+          "id": 1,
+          "x": 474.9,
+          "z": 366,
+          "nx": -1,
+          "nz": 0,
+          "cell": 36518
+        }
+      },
+      "result": {
+        "mode": "casual",
+        "stage": "dawn",
+        "finished": true,
+        "metrics": {
+          "walked": 0,
+          "ridden": 0,
+          "rideSeconds": 0,
+          "crashes": 0,
+          "bumps": 0,
+          "steps": 1983,
+          "teleports": [
+            {
+              "x": 482,
+              "z": 640,
+              "stage": "prologue"
+            },
+            {
+              "x": 451.5,
+              "z": 548,
+              "stage": "dark"
+            },
+            {
+              "x": 411,
+              "z": 380,
+              "stage": "seek"
+            },
+            {
+              "x": 453,
+              "z": 472,
+              "stage": "seek"
+            },
+            {
+              "x": 421,
+              "z": 444,
+              "stage": "seek"
+            },
+            {
+              "x": 451.5,
+              "z": 548,
+              "stage": "lantern"
+            },
+            {
+              "x": 472.7,
+              "z": 366,
+              "stage": "lantern"
+            }
+          ]
+        },
+        "aiMeters": 51.81600000000222,
+        "aiStates": [
+          "dormant",
+          "watch",
+          "wander",
+          "chase"
+        ],
+        "fixture": true,
+        "wrongNameOneBreath": true,
+        "unauthorizedRejected": true,
+        "snapshotRepair": true,
+        "guestRendering": "TEST ONLY: renderer.render/compile bypassed on all eight contexts; full Game/World/physics/AI/network/DOM still constructed and updated"
+      },
+      "final": [
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        },
+        {
+          "stage": "dawn",
+          "finished": true,
+          "seq": 11,
+          "players": [
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            },
+            {
+              "alive": true,
+              "escaped": false
+            }
+          ],
+          "book": [
+            "sunja"
+          ],
+          "errors": "Một cái tên đã về"
+        }
+      ],
+      "coOpReplayLobby": true
+    }
+  ],
+  "errors": []
+}

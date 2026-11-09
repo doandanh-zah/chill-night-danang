@@ -1,0 +1,153 @@
+{
+  "kind": "local-browser-controller-route",
+  "ai": "active, not frozen",
+  "clock": "scripted dt=.05; rendering wall clock independent",
+  "teleports": [],
+  "runs": [
+    {
+      "mode": "casual",
+      "stage": "dawn",
+      "finished": true,
+      "elapsed": 415.25000000006014,
+      "metrics": {
+        "walked": 1366.8773662900217,
+        "ridden": 0,
+        "rideSeconds": 0,
+        "crashes": 0,
+        "bumps": 0,
+        "steps": 8310,
+        "teleports": []
+      },
+      "log": [
+        {
+          "label": "view",
+          "t": 19.6,
+          "metres": 80,
+          "at": 19.550000000000143
+        },
+        {
+          "label": "coba",
+          "t": 70.1,
+          "metres": 194,
+          "at": 70.09999999999816
+        },
+        {
+          "label": "clue 0",
+          "t": 134.2,
+          "metres": 425,
+          "at": 134.19999999999627
+        },
+        {
+          "label": "clue 1",
+          "t": 220.7,
+          "metres": 737,
+          "at": 220.70000000001593
+        },
+        {
+          "label": "clue 2",
+          "t": 292.3,
+          "metres": 992,
+          "at": 292.2500000000322
+        },
+        {
+          "label": "lantern",
+          "t": 343.5,
+          "metres": 1169,
+          "at": 343.5000000000438
+        },
+        {
+          "label": "river",
+          "t": 400,
+          "metres": 1367,
+          "at": 399.95000000005666
+        }
+      ],
+      "aiMeters": 327.5124819846131,
+      "aiStates": [
+        "dormant",
+        "watch",
+        "wander",
+        "chase"
+      ],
+      "wakes": 0,
+      "replay": {
+        "fov": 72,
+        "breaths": 3,
+        "override": false
+      }
+    },
+    {
+      "mode": "horror",
+      "stage": "dawn",
+      "finished": true,
+      "elapsed": 415.2580000000602,
+      "metrics": {
+        "walked": 1366.8773662900217,
+        "ridden": 0,
+        "rideSeconds": 0,
+        "crashes": 0,
+        "bumps": 0,
+        "steps": 8310,
+        "teleports": []
+      },
+      "log": [
+        {
+          "label": "view",
+          "t": 19.6,
+          "metres": 80,
+          "at": 19.558000000000145
+        },
+        {
+          "label": "coba",
+          "t": 70.1,
+          "metres": 194,
+          "at": 70.10799999999816
+        },
+        {
+          "label": "clue 0",
+          "t": 134.2,
+          "metres": 425,
+          "at": 134.20799999999628
+        },
+        {
+          "label": "clue 1",
+          "t": 220.7,
+          "metres": 737,
+          "at": 220.70800000001594
+        },
+        {
+          "label": "clue 2",
+          "t": 292.3,
+          "metres": 992,
+          "at": 292.2580000000322
+        },
+        {
+          "label": "lantern",
+          "t": 343.5,
+          "metres": 1169,
+          "at": 343.50800000004386
+        },
+        {
+          "label": "river",
+          "t": 400,
+          "metres": 1367,
+          "at": 399.9580000000567
+        }
+      ],
+      "aiMeters": 327.48275748481404,
+      "aiStates": [
+        "dormant",
+        "watch",
+        "wander",
+        "chase"
+      ],
+      "wakes": 0,
+      "replay": {
+        "fov": 72,
+        "breaths": 3,
+        "override": false
+      }
+    }
+  ],
+  "errors": []
+}
