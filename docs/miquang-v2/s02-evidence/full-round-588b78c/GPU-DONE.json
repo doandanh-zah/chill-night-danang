@@ -1,0 +1,19 @@
+{
+  "released": true,
+  "source": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
+  "harness": "84218b419143215ed1dab965137016a9682885e1",
+  "browserClosed": true,
+  "viteClosed": true,
+  "roomLeaseReleaseConfirmed": [
+    true,
+    true
+  ],
+  "externalS03ServiceStopped": false,
+  "exitCode": 1,
+  "outcome": "partial; root requested shopping-policy review; runner ended by existing180s guard",
+  "rawStopReason": [
+    "no-canonical-progress-180s",
+    "no-canonical-progress-180s"
+  ],
+  "retry": false
+}
