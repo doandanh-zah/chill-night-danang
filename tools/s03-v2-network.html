@@ -8,7 +8,7 @@ import {createSectionValidators} from '/src/miquang/gameplay/validation.js';impo
 import * as economy from '/src/miquang/economy/index.js';import * as ritual from '/src/miquang/ritual/index.js';import * as street from '/src/miquang/street/index.js';
 import {generateMiquangLevel} from '/src/level.js';import {buildMiquangAnchors} from '/src/miquang/city/anchors.js';import {createMiquangWorldQueries} from '/src/miquang/city/queries.js';
 const cfg=window.__s03Config;if(GAMEPLAY_VERSION!==MIQUANG_VERSION||GAMEPLAY_VERSION!==cfg.gameplayVersion||MAP_VERSION!==cfg.mapVersion)throw Error('fixture-version-mismatch');
-let net,voice,audio,roster=[],bridge,authority,receiver,anchors,roundId,lastEnvelope,projection,soakTimer,soakSent=0;
+let net,voice,audio,roster=[],bridge,authority,receiver,anchors,roundId,lastEnvelope,projection,soakTimer,soakSent=0,heldIncoming=null;
 const statuses=[],results=[],rejections=[];const closed=[];
 function bindHost(){
  const payloadValidators=protocol.createPayloadValidators(),sections=createSectionValidators({anchors,playerIds:roster.map(r=>r.id),streetVersion:street.STREET_VERSION});
@@ -32,6 +32,7 @@ window.s03v2={statuses,results,rejections,closed,get roster(){return roster},get
   if(media){audio={ctx:new AudioContext()};voice=new Voice(audio,net.peer,net.id);voice.connectAll(roster.map(r=>r.id));}
   return {code:net.code,token:net.session.member.token}; // runner memory only, never serialized/logged
  },
+ holdIncoming(){const original=net.incoming;heldIncoming={original,queue:[]};net.incoming=(link,msg)=>{if(heldIncoming.queue.length<512)heldIncoming.queue.push({link,msg});return false;};},releaseIncoming(){const hold=heldIncoming;net.incoming=hold.original;heldIncoming=null;let replayed=0;for(const {link,msg}of hold.queue){if(!link.conn.open)break;link.conn.emit('data',msg);replayed++;}return{queued:hold.queue.length,replayed};},
  startSoak(){soakSent=0;soakTimer=setInterval(()=>{publish();net.broadcast({t:'mq_motion',version:MIQUANG_VERSION,roundId,seq:authority.run.revision,at:authority.now,mon:{x:0,z:0,yaw:0,s:'idle',a:'idle',v:0,t:null,w:0}});soakSent+=2;},1000/15);},stopSoak(){clearInterval(soakTimer);return soakSent;},
  setupRound(){
   const level=generateMiquangLevel(48271);anchors=economyAnchors(buildMiquangAnchors(level),street);roundId=crypto.randomUUID();
