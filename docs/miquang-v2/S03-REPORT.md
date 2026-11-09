@@ -1,6 +1,6 @@
 # S03 Mi Quang V2 online checkpoint
 
-**09 Nov 2026 — implemented, tested, awaiting root integration.** Source **`76e9aae48562eb53eadbefc94c2ca6f030cbf262`** on `codex/miquang-v2-s03`, based on shared coordination **e153ad058f0a7024e8dfb075e19fff33a0e41e71**. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s03`. PR targets main; its final exact head/link are added in the publication follow-up. Original checkout and old worktrees are preserved.
+**09 Nov 2026 — implemented, tested, awaiting root integration.** Source **`76e9aae48562eb53eadbefc94c2ca6f030cbf262`** on `codex/miquang-v2-s03`, based on shared coordination **e153ad058f0a7024e8dfb075e19fff33a0e41e71**. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s03`. Draft PR [#38](https://github.com/doandanh-zah/chill-night-danang/pull/38), base main. The reviewed evidence/docs checkpoint is `a41bda7409b926dc6d4569daaee8c7421870ca8c`; this publication footer changes documentation only. The final PR head is reported in the handoff and readable with gh pr view38. Original checkout and old worktrees are preserved.
 
 ## Delivered
 
