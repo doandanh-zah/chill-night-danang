@@ -433,7 +433,19 @@ function renderNetworkStatus(session,state){
 }
 function wireNetworkStatus(){
   const session=net;
-  net.on('status',state=>{if(net!==session)return;if(!session.isHost&&(state.phase==='reconnecting-data'||state.phase==='joined'&&state.resumed===true))game?.resetLifePresentationBaseline?.();lastNetworkStatus={session,state};renderNetworkStatus(session,state);});
+  let guestDataGap=false;
+  const markDataGap=()=>{if(!guestDataGap)game?.resetLifePresentationBaseline?.();guestDataGap=true;};
+  // A make-before-break rotation still delivers authenticated live snapshots.
+  // Prime only after a real gap; keep an on-screen capture during healthy swaps.
+  net.on('transport',event=>{if(net===session&&!session.isHost&&event.reason==='data-channel-closed'&&session.hostConn?.open===false)markDataGap();});
+  net.on('status',state=>{
+    if(net!==session)return;
+    if(!session.isHost){
+      if(state.phase==='reconnecting-data'&&session.hostConn?.open===false)markDataGap();
+      if(state.phase==='joined'&&state.resumed===true){if(guestDataGap)game?.resetLifePresentationBaseline?.();guestDataGap=false;}
+    }
+    lastNetworkStatus={session,state};renderNetworkStatus(session,state);
+  });
 }
 function updateMicButton() {
   const b=$('btn-mic');b.textContent=!voice?.stream?t('micAsk'):voice.muted?t('micOff'):t('micOn');
