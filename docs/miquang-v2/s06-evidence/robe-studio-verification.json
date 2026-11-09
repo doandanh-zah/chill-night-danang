@@ -1,0 +1,176 @@
+{
+  "profile": "robe",
+  "scope": "Isolated local Chromium WebGL art review only; no gameplay, FPS benchmark or physical device verification",
+  "errors": [],
+  "assetHashes": {
+    "/assets/miquang/actors/pursuer-low.glb": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984",
+    "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+    "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+  },
+  "manifestHashesMatched": true,
+  "shots": [
+    {
+      "name": "robe-walk-high",
+      "kind": "pursuer",
+      "state": "walk",
+      "time": 0.25,
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 99556,
+      "calls": 9,
+      "screenshotPath": "robe-walk-high.png"
+    },
+    {
+      "name": "robe-walk-low",
+      "kind": "pursuer",
+      "state": "walk",
+      "time": 0.25,
+      "quality": "low",
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 24880,
+      "calls": 9,
+      "screenshotPath": "robe-walk-low.png"
+    },
+    {
+      "name": "robe-chase-high",
+      "kind": "pursuer",
+      "state": "chase",
+      "time": 0.2,
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 99556,
+      "calls": 9,
+      "screenshotPath": "robe-chase-high.png"
+    },
+    {
+      "name": "robe-chase-low",
+      "kind": "pursuer",
+      "state": "chase",
+      "time": 0.2,
+      "quality": "low",
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 24880,
+      "calls": 9,
+      "screenshotPath": "robe-chase-low.png"
+    },
+    {
+      "name": "robe-cuff-capture-late-high",
+      "kind": "pursuer",
+      "state": "capture",
+      "time": 0.99,
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 99556,
+      "calls": 9,
+      "screenshotPath": "robe-cuff-capture-late-high.png"
+    },
+    {
+      "name": "robe-cuff-capture-late-low",
+      "kind": "pursuer",
+      "state": "capture",
+      "time": 0.99,
+      "quality": "low",
+      "resetPose": true,
+      "cameraStandOff": null,
+      "cameraMinimumSurfaceDistance": null,
+      "cameraNearClipPlane": 0.1,
+      "assetStatus": {
+        "pursuer": "selected-ghost-rigged-derivative",
+        "player": "development-fallback-selected-player-missing",
+        "tourist": "development-fallback-mpfb",
+        "rider": "original-authored-stylized"
+      },
+      "actors": [
+        {
+          "kind": "pursuer",
+          "visible": true,
+          "status": "selected-ghost-rigged-derivative"
+        }
+      ],
+      "triangles": 24880,
+      "calls": 9,
+      "screenshotPath": "before-residual-low-island.png"
+    }
+  ],
+  "firstPersonSelfHidden": null,
+  "recordedBeforeResidualFix": true,
+  "actorAssetSourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "cuffLowRegressionPassed": false
+}

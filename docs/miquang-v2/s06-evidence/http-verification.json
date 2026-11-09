@@ -1,0 +1,43 @@
+{
+  "scope": "HTTP asset delivery and Vite module transformation only; no browser/GPU render",
+  "checks": [
+    {
+      "path": "/tools/miquang-actors/studio.html",
+      "status": 200,
+      "bytes": 593
+    },
+    {
+      "path": "/tools/miquang-actors/studio.js",
+      "status": 200,
+      "bytes": 18069
+    },
+    {
+      "path": "/src/miquang/actors/index.js",
+      "status": 200,
+      "bytes": 43166
+    },
+    {
+      "path": "/assets/miquang/actors/pursuer-high.glb",
+      "status": 200,
+      "bytes": 4462444,
+      "sha256": "31113795e94a088086bb5ab71e935150e3dc8110f76cea0403c0e7de54916b87"
+    },
+    {
+      "path": "/assets/miquang/actors/pursuer-low.glb",
+      "status": 200,
+      "bytes": 1467112,
+      "sha256": "1589d1f50f7cc671e1c12f4bccdd31fe11c4503eac03cb091183ba3943c07f0f"
+    },
+    {
+      "path": "/assets/models/realism/player.glb",
+      "status": 200,
+      "bytes": 8625104,
+      "sha256": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+    },
+    {
+      "path": "/assets/miquang/actors/LICENCE.md",
+      "status": 200,
+      "bytes": 2454
+    }
+  ]
+}

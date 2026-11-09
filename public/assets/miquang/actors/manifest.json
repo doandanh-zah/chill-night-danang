@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "selectedGhost": {
+    "title": "Ghost (3d-inktober2019)",
+    "author": "rocco_caprio",
+    "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
+    "licence": "CC BY 4.0",
+    "originalBytes": 56081920,
+    "originalSha256": "23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed",
+    "sourceRig": false,
+    "sourceAnimationCount": 0,
+    "locomotion": "restrained robed-ghost glide; host pursuit/root unchanged",
+    "islandCorrection": "bounded cloth-only cuff/waist islands retargeted from skirt to forearm; no geometry deleted"
+  },
+  "assets": [
+    {
+      "id": "pursuer-high",
+      "url": "assets/miquang/actors/pursuer-high.glb",
+      "bytes": 4462552,
+      "sha256": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+      "triangles": 49777,
+      "skinJoints": 21,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "turn",
+        "chase",
+        "capture",
+        "death"
+      ],
+      "embeddedImages": [
+        {
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 587487
+        },
+        {
+          "mimeType": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 149861
+        },
+        {
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 201906
+        },
+        {
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 739534
+        },
+        {
+          "mimeType": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 130585
+        },
+        {
+          "mimeType": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 306716
+        }
+      ],
+      "decodedTextureBytesEstimateWithMips": 33554432
+    },
+    {
+      "id": "pursuer-low",
+      "url": "assets/miquang/actors/pursuer-low.glb",
+      "bytes": 1486808,
+      "sha256": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+      "triangles": 12439,
+      "skinJoints": 21,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "turn",
+        "chase",
+        "capture",
+        "death"
+      ],
+      "embeddedImages": [
+        {
+          "mimeType": "image/png",
+          "width": 512,
+          "height": 512,
+          "bytes": 196503
+        },
+        {
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 48576
+        },
+        {
+          "mimeType": "image/png",
+          "width": 512,
+          "height": 512,
+          "bytes": 72121
+        },
+        {
+          "mimeType": "image/png",
+          "width": 512,
+          "height": 512,
+          "bytes": 209603
+        },
+        {
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 39861
+        },
+        {
+          "mimeType": "image/png",
+          "width": 512,
+          "height": 512,
+          "bytes": 95575
+        }
+      ],
+      "decodedTextureBytesEstimateWithMips": 8388608
+    }
+  ],
+  "player": {
+    "status": "development fallback; newly selected player missing",
+    "url": "assets/models/realism/player.glb",
+    "licenceFile": "assets/models/realism/player.licence.json"
+  },
+  "vehicle": {
+    "implementation": "src/miquang/actors/vehicle.js",
+    "licence": "CC0-1.0 for authored additions",
+    "style": "original authored stylized, art review required",
+    "highTriangles": 16744,
+    "lowTriangles": 6496,
+    "drawCalls": 22,
+    "signTexture": "512x160 RGBA canvas",
+    "convoyHighTriangles": 10556,
+    "convoyLowTriangles": 5360,
+    "includes": [
+      "underbone frame",
+      "spoked wheels",
+      "front fork and rear shocks",
+      "seat",
+      "leg shield",
+      "engine",
+      "exhaust",
+      "mirrors",
+      "headlight and taillight",
+      "rider and helmet",
+      "rear rack",
+      "two stainless steamer tiers and lid",
+      "side handles and fasteners",
+      "cargo box",
+      "horn speaker",
+      "rear Vietnamese sign",
+      "convoy carriage prop"
+    ]
+  },
+  "integration": {
+    "selectedPlayerMissing": true,
+    "requiresOnscreenGhostAttribution": true,
+    "gameplayAndS05WiringOwnedElsewhere": true,
+    "physicalDeviceTested": false,
+    "firstPersonSelfModelHidden": true,
+    "appearanceAcceptancePassed": false,
+    "currentAssetVisualCaptured": true,
+    "visualReview": "isolated targeted robe/cuff regression passed; overall release acceptance separate",
+    "visualEvidence": "docs/miquang-v2/s06-evidence/robe-low-verification.json",
+    "selectedGhostTargetedAppearancePassed": true,
+    "targetedRobeCuffRegressionPassed": true,
+    "appearanceAcceptanceScope": "Overall S06 art is still gated by missing newly selected player and combined-game acceptance; selected-ghost robe/cuff targeted regression passed.",
+    "remainingLimits": [
+      "Low face/shoulder faceting remains a documented LOD quality limit, not identical close-up fidelity.",
+      "Newly selected player still missing; no finished human replacement or full-game/phone validation claim."
+    ]
+  }
+}
