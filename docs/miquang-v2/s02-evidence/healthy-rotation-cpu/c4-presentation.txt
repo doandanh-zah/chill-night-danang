@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: [CPU module] ghost capture of a guest: only that guest gets face and capture cue; teammates get caption and generic cue
+ok 1 - [CPU module] ghost capture of a guest: only that guest gets face and capture cue; teammates get caption and generic cue
+  ---
+  duration_ms: 2851.595334
+  type: 'test'
+  ...
+# Subtest: [CPU module] ghost capture of the host: host gets the face; a guest teammate does not
+ok 2 - [CPU module] ghost capture of the host: host gets the face; a guest teammate does not
+  ---
+  duration_ms: 2396.137375
+  type: 'test'
+  ...
+# Subtest: [CPU module] non-ghost penalties never fabricate a face or capture cue, including for the victim
+ok 3 - [CPU module] non-ghost penalties never fabricate a face or capture cue, including for the victim
+  ---
+  duration_ms: 2737.339209
+  type: 'test'
+  ...
+# Subtest: [CPU module] final life on a guest: face first, end panel deferred only for the victim, terminal state once and immediate
+ok 4 - [CPU module] final life on a guest: face first, end panel deferred only for the victim, terminal state once and immediate
+  ---
+  duration_ms: 3685.636
+  type: 'test'
+  ...
+# Subtest: [CPU module] final-life reveal with no rendered frames still ends through the bounded watchdog
+ok 5 - [CPU module] final-life reveal with no rendered frames still ends through the bounded watchdog
+  ---
+  duration_ms: 3766.812375
+  type: 'test'
+  ...
+# Subtest: [CPU module] leaving during the final reveal clears the pending end panel
+ok 6 - [CPU module] leaving during the final reveal clears the pending end panel
+  ---
+  duration_ms: 3926.018166
+  type: 'test'
+  ...
+# Subtest: [CPU module] retransmitted and later-revision snapshots do not replay the face, the cue or spend a life
+ok 7 - [CPU module] retransmitted and later-revision snapshots do not replay the face, the cue or spend a life
+  ---
+  duration_ms: 2583.250833
+  type: 'test'
+  ...
+# Subtest: [CPU module] backgrounded client stays silent and is not retro-scared on foreground; next capture plays once
+ok 8 - [CPU module] backgrounded client stays silent and is not retro-scared on foreground; next capture plays once
+  ---
+  duration_ms: 2741.592458
+  type: 'test'
+  ...
+# Subtest: [CPU module] reduced motion from the Main media query reaches the capture clock: no kick, tear or flash on a real capture
+ok 9 - [CPU module] reduced motion from the Main media query reaches the capture clock: no kick, tear or flash on a real capture
+  ---
+  duration_ms: 2532.341958
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27324.359917

@@ -1,0 +1,38 @@
+{
+  "base": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "qaHead": "ef350a1010e211636ff890afcfaefe8ee2be08db",
+  "runtimeEdited": [
+    "src/main.js:wireNetworkStatus"
+  ],
+  "files": {
+    "src/main.js": "6833bf3913f26d27838f67bfbf4b919ff827134da345ddebf9b02c429d620541",
+    "src/game.js": "671a05e4507fa5efd6cf878fbd96f79d2da84976198ef8661153b7d635e12303",
+    "src/net.js": "8baaa2f15785bfaf8ade3fa29a47b283b570e1e0346e5eb8639ce5826fa1a879",
+    "src/miquang/network/life-events.js": "214fcc9479b04fb2ac24cbc33e29514b391982f2080879802782fe39a5c514cd",
+    "tools/s02-capture-main.test.mjs": "4bf197bf04aebae712f67745a749562a8186a3333ab74ab7e949c4703d2dc1b7",
+    "tools/s02-rotation-c4.test.mjs": "46de97d9dda103839d98f1dde154665c9241a66049fac3162f5efe209b7711c8"
+  },
+  "checks": {
+    "beforeCorrectness": {
+      "passed": 0,
+      "failed": 2,
+      "expected": "Reproduces F3 on unmodified972"
+    },
+    "afterCorrectness": {
+      "passed": 4,
+      "failed": 0
+    },
+    "s02Regression": {
+      "passed": 44,
+      "failed": 0
+    },
+    "c4Presentation": {
+      "passed": 9,
+      "failed": 0
+    },
+    "viteBuild": {
+      "exitCode": 0
+    }
+  },
+  "boundary": "CPU module/fixture evidence only; no actual WebRTC/browser/GPU/audio/microphone or deployment; frozen972 run2 unchanged."
+}

@@ -45,10 +45,12 @@ test('capture preparation gates readiness and obsolete loading cannot compile a 
  assert.equal(run('window.compiles'),0);assert.equal(run('game'),null);assert.equal(run('current'),'title');
 });
 
-test('current guest data rotation marks silent baseline; stale session and signaling statuses do not',()=>{
- run(`disposeRound();current='title';game={resets:0,foreground:null,resetLifePresentationBaseline(){this.resets++;},setPresentationForeground(active){this.foreground=active;},destroy(){}};net=new Net();net.isHost=false;wireNetworkStatus();`);
+test('healthy guest rotation preserves presentation; only closed-link gaps prime, stale sessions do not',()=>{
+ run(`disposeRound();current='title';game={resets:0,foreground:null,resetLifePresentationBaseline(){this.resets++;},setPresentationForeground(active){this.foreground=active;},destroy(){}};net=new Net();net.isHost=false;net.hostConn={open:true};wireNetworkStatus();`);
  const session=run('net');session.fire('status',{phase:'reconnecting-signaling'});assert.equal(run('game.resets'),0);
- session.fire('status',{phase:'reconnecting-data'});session.fire('status',{phase:'joined',resumed:true});assert.equal(run('game.resets'),2);
+ session.fire('status',{phase:'reconnecting-data'});session.fire('status',{phase:'joined',resumed:true});assert.equal(run('game.resets'),0);
+ run('net.hostConn.open=false;');session.fire('transport',{reason:'data-channel-closed'});session.fire('status',{phase:'reconnecting-data'});assert.equal(run('game.resets'),1);
+ run('net.hostConn={open:true};');session.fire('status',{phase:'joined',resumed:true});assert.equal(run('game.resets'),2);
  run('net=new Net();net.isHost=false;wireNetworkStatus();');session.fire('status',{phase:'joined',resumed:true});assert.equal(run('game.resets'),2);
  run('appForeground(false);');assert.equal(run('game.foreground'),false);run('appForeground(true);');assert.equal(run('game.foreground'),true);
  run('disposeRound();');

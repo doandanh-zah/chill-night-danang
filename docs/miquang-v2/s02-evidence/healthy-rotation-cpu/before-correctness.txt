@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: healthy pending rotation keeps a newly accepted live capture visible and audible once
+not ok 1 - healthy pending rotation keeps a newly accepted live capture visible and audible once
+  ---
+  duration_ms: 2851.851666
+  type: 'test'
+  location: '/Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261110/s02-capture-rotation/tools/s02-rotation-c4.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'ghost:03928148-ef67-4048-a6a2-88f00277af67:1'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ghost:03928148-ef67-4048-a6a2-88f00277af67:1'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261110/s02-capture-rotation/tools/s02-rotation-c4.test.mjs:12:69)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: healthy admitted rotation preserves the active face and ledger across actual Main/Net/Game handlers
+not ok 2 - healthy admitted rotation preserves the active face and ledger across actual Main/Net/Game handlers
+  ---
+  duration_ms: 2559.3955
+  type: 'test'
+  location: '/Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261110/s02-capture-rotation/tools/s02-rotation-c4.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261110/s02-capture-rotation/tools/s02-rotation-c4.test.mjs:18:43)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5500.838709
