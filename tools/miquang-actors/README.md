@@ -75,7 +75,7 @@ The cuff audit now extends to0.90m after CPU projection identified the missed Lo
 The final one-shot result for current17f Low is recorded in robe-low-verification.json and robe-cuff-capture-late-low.png; its actual response hashes match the manifest. The manifest generator selects the newest matching scoped report (single Low, six-pose robe, then historical full gallery) and requires matching GPU-marker hashes; it does not infer overall art acceptance from automated capture success. Browser/Vite were closed and GPU released to S04 after the target. Further browser work still requires a fresh coordinator grant.
 
 
-## Matched synthetic travel review (prepared; root GPU grant required)
+## Matched synthetic travel review (root GPU grant required)
 
 `studio.render()` adds only `cameraMetres:6|3` and `travelFrame:{x,y,z,yaw,speed,state,dt}`. The actor root actually translates; one update consumes the supplied frame dt, bypassing cumulative static-pose stepping. Chase state uses positive speed4.5 and the Game-equivalent run animation. Reset creates the real Low actor and passes the true camera distance. Tool camera follows at6m/3m, FOV72; both sources use the same existing neutral studio lighting. No runtime/skin change is made by this tool patch.
 
@@ -97,3 +97,5 @@ After root grants a native slot, reuse the existing Vite studio server, set `S06
 The motion profile renders only Low at6m and3m, capped120s per source, and saves94 explicit PNG frames per distance (`motion-6m-000.png` etc). Its fixed24fps playback dt is synthetic time, not wall-clock FPS. Awaited screenshots avoid relying on screencast timing to retain the poses. The native report records every root/camera/LOD/frame, runtime/tool/pose/GLB hashes and Metal string; it rechecks runtime/tool bytes after closing and writes GPU-DONE. Partial frames survive failure; exclusive ATTEMPT-STARTED prevents silent output reuse. `visualAccepted:false` always needs human cadence/clipping review.
 
 Optional CPU assembly after capture: `ffmpeg -framerate 24 -i motion-6m-%03d.png -c:v libx264 -pix_fmt yuv420p motion-6m.mp4` (likewise3m). Label every sequence SYNTHETIC ASSET VISUAL, never Game/AI/lives/round acceptance. No High/multi-quality benchmark is added. CPU syntax, a renderer-spy VM and --prepare were checked; no native appearance is established by preparation.
+
+One granted pair completed:188 native PNG frames per source, no errors, source hashes matched and browser/Vite cleanup confirmed. The matched3m sheet shows small upper-body changes; leg cadence is still unconvincing, so natural gait/skin acceptance remains open. See [S04 synthetic comparison results](../../docs/miquang-v2/S04-SYNTHETIC-588-VS90-RESULTS.md). Further native work needs a new root grant.
