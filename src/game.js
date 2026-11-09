@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {NET_HZ,PLAYER,partySpawnOffset} from './config.js';
 import {MIQUANG_VERSION} from './miquang/contract.js';
 import {GameAuthority} from './miquang/gameplay/authority.js';
-import {economyAnchors} from './miquang/gameplay/adapters.js';
+import {economyAnchors,selectCatalogTrial} from './miquang/gameplay/adapters.js';
 import {createSectionValidators} from './miquang/gameplay/validation.js';
 import {GameplayUI,escapeHtml} from './miquang/gameplay/ui.js';
 import {errorText} from './miquang/gameplay/text.js';
@@ -24,8 +24,9 @@ export class Game extends GameAuthority{
  constructor(opts){
   const {modules,level,roster,roundId,net}=opts,rawAnchors=modules.city.buildMiquangAnchors(level),anchors=economyAnchors(rawAnchors,modules.street),world=modules.cityQueries.createMiquangWorldQueries(level);
   const fuelSites=modules.cityFuel&&modules.worldFuel?modules.cityFuel.buildMiquangFuelAnchors(level,rawAnchors):[];
-  super({seed:opts.seed,roundId,playerIds:roster.map(p=>p.id),anchors,modules:net.isHost?modules:{},world});
-  Object.assign(this,opts);this.modules=modules;this.anchors=anchors;this.worldAuthority=world;this.isHost=net.isHost;this.fuelSites=fuelSites;
+  const trial=selectCatalogTrial(modules.catalog);
+  super({catalog:trial.catalog,recipe:trial.recipe,seed:opts.seed,roundId,playerIds:roster.map(p=>p.id),anchors,modules:net.isHost?modules:{},world});
+  Object.assign(this,opts);this.modules=modules;this.anchors=anchors;this.worldAuthority=world;this.isHost=net.isHost;this.fuelSites=fuelSites;this.balanceProfile=modules.catalog?'c1-candidate':'default';this.balanceSummary=trial.summary??null;
   if(this.isHost&&fuelSites.length){const seeded=modules.worldFuel.seedWorldFuelOnce(this.run.economy,{sites:fuelSites,context:{roundId,now:this.now,approvedFuelSiteIds:fuelSites.map(s=>s.id)},seedWorldFuelDrops:modules.economy.seedWorldFuelDrops});if(!seeded.accepted)throw Error('World fuel setup refused: '+seeded.reason);this.run.economy=seeded.state;if(seeded.seeded)this.run.revision++;}
   this.started=false;this.finished=false;this.destroyed=false;this.time=0;this.fear=0;this.hit=0;this.deadFx=0;this.netT=0;this.snapshotT=0;this.actionSerial=0;this.poseSerial=0;this.motionSeq=-1;this.motionSerial=0;this.renderProjection=null;this.preparedProps=new WeakSet();this.displayLives=3;this.lastThreat=false;this.lastRecovery=0;
   this.players=new Map();this.world=new World(this.scene,level,this.tex,this.quality);
@@ -49,7 +50,7 @@ export class Game extends GameAuthority{
   this.shopColliders=this.economyView&&Number.isFinite(shopRadius)?rawAnchors.shops.map(s=>({x:s.x,z:s.z,r:shopRadius})):[];
   level.dynamic.push(...this.shopColliders);
   this.props=new QuestProps({scene:this.scene,modules,heightAt:(x,z)=>level.visualHeightAt(x,z),assets:this.propAssets||{},quality:this.quality,onAssetGap:gap=>console.info('[miquang] prop gap',gap)});
-  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.visualHeightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
+  this.streetView=modules.street.createStreetView({scene:this.scene,assets:{...this.actorAssets,heightAt:(x,z)=>level.visualHeightAt(x,z),createActor:options=>{const actor=modules.actors.createMiquangActor({...options,assets:this.actorAssets,quality:this.quality});this.flashPool.prepare?.(actor.root);return actor;}},audio:this.audio.atmosphere??this.audio,quality:this.quality,interpolationSeconds:this.isHost?0:.1,canInterpolate:(a,b,o)=>world.canMove(a,b,o),localActorId:()=>this.myId,language:getLang,onCaption:c=>{$('mq-street-caption').textContent=c?.text||'';},isSuppressed:()=>document.hidden||this.finished});
   this.ui=new GameplayUI(this);this.navigation=new NavigationHud(level,anchors);
   const n=modules.network,sectionValidators=createSectionValidators({anchors,playerIds:roster.map(p=>p.id),streetVersion:modules.street.STREET_VERSION,fuelSites,networkValidators:modules.network});this.sectionValidators=sectionValidators;
   const payloadValidators=n.createPayloadValidators();
