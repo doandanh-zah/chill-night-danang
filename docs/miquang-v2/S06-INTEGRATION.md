@@ -1,6 +1,6 @@
 # S06 actors — integration contract
 
-Corrected code/assets SHA `e425da30b348f55f18a0491a8b3ab0fa314d6097`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+Current CPU robe/island code/assets SHA `dea3c5335170b6eac930444f31a099f775849ddc`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
 
 ## Frozen entry points
 
@@ -81,6 +81,8 @@ Browser and owned dev server closed; GPU released in S06-GPU-DONE for root/S03 r
 
 
 ## Latest CPU-only robed-ghost glide and cuff correction — fresh capture required
+
+Current correction checkpoint `dea3c5335170b6eac930444f31a099f775849ddc`; earlier c7 capture remains recorded-before evidence.
 
 Per root's next-art-correction request, walk/run/chase now glide with restrained under-robe stride; no changes to root pose, authoritative pursuit, Game or AI. Maximum foot motion relative to hips1.95/2.74cm, with nonzero body bob. Capture's63 track/time/value bytes hash is unchanged, and the max4x/p992x full-edge capture gate remains unchanged. Head/hand triangle/UV signatures match before on both LODs. No source geometry was removed or model hidden to pass.
 

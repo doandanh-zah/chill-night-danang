@@ -1,6 +1,6 @@
 # S06 actors report — CPU robe/island correction, fresh visual retest pending
 
-2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current corrected code/assets review SHA: `e425da30b348f55f18a0491a8b3ab0fa314d6097`. Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
+2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current CPU robe/island code/assets SHA: `dea3c5335170b6eac930444f31a099f775849ddc` (prior sleeve correction: `e425da30b348f55f18a0491a8b3ab0fa314d6097`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
 ## Completed
 
@@ -68,6 +68,8 @@ The owned browser and port5266 dev server are closed. `S06-GPU-DONE.json` releas
 
 
 ## Latest CPU-only robe/island correction — root-authorized restrained glide
+
+Code/assets/evidence checkpoint `dea3c5335170b6eac930444f31a099f775849ddc`.
 
 Root requested a bounded correction while S03 owns relay: author locomotion for the robe, keep host pursuit unchanged, preserve capture reach/full-edge gates and important source face/hands, retarget only the unintended small waist island, no GPU until fresh grant. No browser/dev server was opened for this work.
 

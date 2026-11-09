@@ -1,6 +1,6 @@
 {
   "status": "released-to-coordinator-robe-island-CPU-correction-awaits-regrant",
-  "sourceHead": "c7c9bb073aec46427497146a2dca7773f681f0ae",
+  "sourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
   "historicalCaptureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
   "browserFixturesClosed": true,
   "devServerClosed": true,
@@ -21,5 +21,7 @@
     "assets/miquang/actors/pursuer-low.glb": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984"
   },
   "evidence": "docs/miquang-v2/s06-evidence/cpu-verification.json, before-robe-correction.json, robe-correction.json and before-robe-* / before-island-* PNGs",
-  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06"
+  "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
+  "actorAssetSourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "cpuCorrectionEvidenceHead": "dea3c5335170b6eac930444f31a099f775849ddc"
 }
