@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS} from '../../src/miquang/actors/index.js';
+import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
+import {inspect} from './inspect.mjs';
+// CPU-only parser: keep exact runtime geometry/skin/motion, strip image references.
+// Embedded image integrity/dimensions are checked independently by sharp/inspect.
+export async function cpuGLTF(path){
+ const b=await fs.readFile(path),len=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+len));
+ const binary=b.subarray(28+len);j.materials=j.materials?.map(m=>({name:m.name,doubleSided:m.doubleSided,pbrMetallicRoughness:{baseColorFactor:m.pbrMetallicRoughness?.baseColorFactor,roughnessFactor:1,metallicFactor:0}}));delete j.textures;delete j.images;
+ const jb=Buffer.from(JSON.stringify(j)),jp=Buffer.alloc((4-jb.length%4)%4,32),json=Buffer.concat([jb,jp]),h=Buffer.alloc(20),bh=Buffer.alloc(8);h.writeUInt32LE(0x46546c67,0);h.writeUInt32LE(2,4);h.writeUInt32LE(28+json.length+binary.length,8);h.writeUInt32LE(json.length,12);h.writeUInt32LE(0x4e4f534a,16);bh.writeUInt32LE(binary.length,0);bh.writeUInt32LE(0x004e4942,4);
+ const out=Buffer.concat([h,json,bh,binary]);return new GLTFLoader().parseAsync(out.buffer.slice(out.byteOffset,out.byteOffset+out.length),'');
+}
+const triangles=root=>{let n=0,draws=0;root.traverse(o=>{if(o.isMesh){n+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;draws+=Array.isArray(o.material)?o.material.length:1;assert.ok([...o.geometry.attributes.position.array].every(Number.isFinite));}});return {triangles:n,draws};};
+export async function verify(){
+ const report={scope:'CPU import/geometry/skin/motion/lifecycle. No GPU/FPS or gameplay validation.',vehicles:[],motions:[],lifecycle:{}};
+ for(const quality of ['high','low'])for(const cargo of [true,false]){
+  const v=createVendorVehicle({quality,cargo}),stats=triangles(v.root);report.vehicles.push({quality,cargo,...stats});assert.ok(stats.triangles<ACTOR_BUDGETS[quality==='high'?'vehicleHighTriangles':'vehicleLowTriangles']);
+  const b=new T.Box3().setFromObject(v.root),d=b.getSize(new T.Vector3());assert.ok(d.y>1.4&&d.y<1.8);assert.ok(d.z>1.6&&d.z<2.2);assert.ok(d.x<1.1);
+  let disposed=0;const seen=new Set();v.root.traverse(o=>{if(o.isMesh&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.addEventListener('dispose',()=>disposed++);}});
+  v.update({speed:12,steer:.2},.016);assert.notEqual(v.wheels[0].rotation.x,0);v.dispose();v.dispose();assert.equal(disposed,seen.size);
+ }
+ const cache={};const loader={async loadAsync(url){let path='public/'+url;return cache[path] ||= await cpuGLTF(path);}};
+ const assets=await loadMiquangCharacterAssets({loader});assert.match(assets.status.player,/missing/);
+ for(const key of ['high','low']){
+  const t=assets.templates[key];assert.deepEqual(Object.keys(t.clips).sort(),['capture','chase','death','idle','run','turn','walk']);
+  assert.ok(t.height>1.8&&t.height<2.0);
+  const skinMeshes=[];t.root.traverse(o=>{if(o.isSkinnedMesh)skinMeshes.push(o);});assert.equal(skinMeshes.length,4);
+  for(const m of skinMeshes){const w=m.geometry.attributes.skinWeight;for(let i=0;i<w.count;i++){const sum=w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i);assert.ok(Math.abs(sum-1)<.002);}}
+  const actor=createMiquangActor({kind:'pursuer',id:key,assets,quality:key==='low'?'low':'high'});
+  for(const state of Object.keys(t.clips)){
+   let maxSpan=0;
+   for(let i=0;i<24;i++){
+    actor.update({x:2,y:0,z:3,yaw:.3,state,cameraDistance:key==='low'?60:2},1/24);actor.root.updateMatrixWorld(true);
+    actor.root.traverse(o=>{if(!o.isSkinnedMesh||!o.parent.visible)return;o.skeleton.update();const p=new T.Vector3();for(let n=0;n<o.geometry.attributes.position.count;n+=257){o.getVertexPosition(n,p);assert.ok(p.toArray().every(Number.isFinite));maxSpan=Math.max(maxSpan,p.length());}});
+   }
+   report.motions.push({lod:key,state,maxVertexLocalRadius:maxSpan});assert.ok(maxSpan<4,'Exploding skin '+state);
+  }
+  actor.update({x:10,y:2,z:-4,yaw:Math.PI/2,pitch:.1,on:true,firstPerson:true},.016);assert.equal(actor.root.visible,false);assert.equal(actor.on,true);assert.ok(actor.lightOrigin.x>10);assert.ok(actor.lightDir.x>.9);assert.ok(Math.abs(actor.lightDir.length()-1)<1e-6);
+  actor.dispose();
+ }
+ let sharedDisposals=0;const shared=new Set();for(const t of Object.values(assets.templates))t.root.traverse(o=>{if(o.isMesh&&!shared.has(o.geometry)){shared.add(o.geometry);o.geometry.addEventListener('dispose',()=>sharedDisposals++);}});
+ const actors=ACTOR_KINDS.map((kind,i)=>createMiquangActor({kind,id:i,assets}));const survivor=actors[1];actors[0].dispose();assert.equal(sharedDisposals,0);survivor.update({speed:5,state:'chasing'},.1);assets.dispose();assert.equal(assets.disposed,false);assert.throws(()=>createMiquangActor({kind:'player',assets}),/disposed/);
+ for(const a of actors){a.dispose();a.dispose();}assert.equal(assets.activeActors,0);assert.equal(assets.disposed,true);assert.equal(sharedDisposals,shared.size);report.lifecycle={actors:ACTOR_KINDS.length+2,sharedGeometries:shared.size,disposedExactlyOnce:true,deferredBundleDestruction:true};
+ const src=await inspect('raw/miquang-actors/originals/ghost_3d-inktober2019.glb');assert.equal(src.sha256,'23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed');
+ for(const [lod,budget] of [['high',52000],['low',14000]]){const p=await inspect(`public/assets/miquang/actors/pursuer-${lod}.glb`);assert.ok(p.triangles<budget);assert.ok(p.bytes<5e6);assert.ok(p.images.every(i=>i.width<=(lod==='high'?1024:512)));assert.ok(p.materials.every(m=>!m.alphaMode||m.alphaMode==='OPAQUE'));}
+ await fs.writeFile('docs/miquang-v2/s06-evidence/cpu-verification.json',JSON.stringify(report,null,2)+'\n');return report;
+}
+if(process.argv[1]?.endsWith('verify.mjs'))console.log(JSON.stringify(await verify(),null,2));
