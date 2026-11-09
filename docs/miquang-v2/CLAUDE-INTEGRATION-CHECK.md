@@ -1,0 +1,32 @@
+# Claude handoff integration — 10 November 2026
+
+The user supplied the C1/C2/C3 completion handoff. Their module-level results are not a completed-game claim. This assembly is on `codex/miquang-v2-integration`, draft PR33; none of these operations merge GitHub PRs into main. The original checkout remains `codex/party-scaling` at `3aa8be7` and was not used for edits.
+
+## Imported checkpoints
+
+- C1 PR36: `408fee2b80c890c8ba040a689676fca5aaad9461`.
+- C2 PR42: `610f3c6a5e5945b089e7c5479d8cb673f75d82c6`, including the L1–L3 bottle-label, stove and noodle Low corrections.
+- C3 PR39: `94ca2b35b12114ef08cdf648564e04ba95239a06`. Integration conflicts retain the explicit production `createMiquangWorldQueries` API and current CPU-runner limitations, rather than an arbitrary export fallback or outdated claims that Game is absent.
+
+Game binding `0f95e88` validates C1's complete producer bundle, then passes its catalog and recipe to the existing S07/S08 engines. The profile is an experimental balance candidate: 115,000 game units when purchasing the full wood bundle, 116,000 with charcoal. Actual free world fuel can reduce cash spent. These are not real-market quotations or a played-round timing guarantee. Invalid bundles fail before reducers are constructed.
+
+Boot loads the C2 library once; round views own and dispose their instances. The boot owner retains the shared library for replay and disposes it on application teardown. Do not dispose shared C2 materials/textures from an individual item or counter view. `cash_drop` remains a visual key only; the 21-item contract is unchanged. Missing GLB `COLOR_0` is a known shading limitation, not an active material feature or a contract change.
+
+## Coordinator verification
+
+- C1 own tests: 62/62; independent C3 C1-through-S07/S08 behaviour cases: 12/12. The portable wrapper is `tools/miquang-c1-integration.mjs`.
+- Central C1 injection checks pass: a 5,000 cash pickup followed by 4,000 water leaves 1,000; the exact C1 recipe reaches S08; malformed candidate data is rejected.
+- Actual Vite module discovery passes with WebGL disabled, including catalog, props, world fuel and economy-view providers. This prevents a successful build from hiding a broken runtime macro guard.
+- C2 real-adapter Chromium verifier on the new assets reports `VERIFY OK`; coordinator inspected the updated Low closeup sheet. This is mesh/material/resource validation outside Game, not a final lighting or device-performance result.
+- C3 CPU rerun at combined source `0d6ead76e757e22d8db69902d103e65222e01e8b`: 76 PASS, 0 FAIL, 5 NOTE, 11 BLOCKED. That exact count belongs to that source checkpoint. The runner does not execute its listed browser/device cases.
+- Anchored shop/pickup view passes CPU checks using the new C2 bytes, including a counter radius below the approved0.65m footprint and shared-library-safe cleanup. Street interpolation checks pass separately. These do not prove their final Game appearance.
+
+## What changed since the supplied handoff
+
+Finite gathering is now connected in Game (`f777ff4`): host-approved S01 sites, S07 one-time seeding, S03 snapshot validation, host-observed proximity and existing `take_item`, plus the finished C2 fuel view. S01's anchored economy view (`ee213cd`) is also bound by S02, so shops, available cash and recovered item drops have visible world art. The full walked pickup still belongs in the next frozen browser run.
+
+S03's transport follow-up `1a984be` separates admitted host state bursts from control/final-frame budgets instead of closing a healthy channel. Coordinator CPU network checks:47/47. Owner live evidence reports eight admitted peers and two synthetic microphones over forced TURN, including continued RTP after mic retry and final-state delivery after a deliberate backlog. This is not eight human microphones or eight physical networks; the earlier post-purchase disconnect needs confirmation in the next actual Game run.
+
+Still open: a successful whole browser round with active chase, final two-context gameplay and bandwidth/readability checks, final actor Low appearance, physical-device evidence and human listening/vendor-call intelligibility. The voice audition candidate remains disabled by default. C1 pricing and Vietnamese dialogue remain trial content pending play/voice review. Visit Quang Nam's403 page is not treated as a verified source.
+
+Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade or new hosting resource was created. Any alternative hosting still needs its included usage/billing verified.
