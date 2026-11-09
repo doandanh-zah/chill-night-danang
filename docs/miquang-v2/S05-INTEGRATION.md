@@ -116,3 +116,7 @@ V2 now retains neutral networking/lobby/settings/mic labels including hostLost, 
 ### 5Hz render smoothing follow-up
 
 createStreetView now accepts `canInterpolate:(a,b,o)=>world.canMove(a,b,o)` and `interpolationSeconds:isHost?0:.1`; supply both in S02's constructor using its existing world query. Missing query keeps direct poses. New `.reset()` clears presentation for explicit resync and next-snapshot silent baseline; `.diagnostics().smoothing` reports actual enablement/tracks/reset reasons. Default100ms exponential time constant is bounded80–120ms with0 off; latest-target only, no extrapolation, capped catch-up and collision-checked steps. Immediate stopped state and lights/audio/heightAt alignment are retained. Full bounds/reset/lag/acceptance details: S05-INTERPOLATION-HANDOFF.md. No Game/main or authority changes by S05.
+
+### Vendor voice review artifact —10 November
+
+For user audition, open `src/miquang/audio/audition/review.html` or `vendor-source-context-12s.mp3` alongside the unchanged7.2s vendor-candidate.mp3. Title/author/creator phrase and saved CC0 proof are now explicit in SOURCE.json; current live fetch was403. One independent Vosk CPU attempt failed to confirm the words. Do not automatically enable this candidate: default vendorSpeechReady remains false until human approval. See S05-VENDOR-VOICE-REVIEW.md for exact source/decode evidence and limitations. No runtime/mic/RTC hook was changed.

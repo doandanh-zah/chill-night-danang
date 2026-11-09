@@ -16,7 +16,23 @@
     "channels": 1,
     "sampleRate": 22050,
     "bitrate": "48k",
-    "filter": "highpass=f=120,lowpass=f=4500,loudnorm=I=-22:TP=-6:LRA=7,afade=t=in:st=0:d=.02,afade=t=out:st=7.10:d=.10"
+    "filter": "highpass=f=120,lowpass=f=4500,loudnorm=I=-22:TP=-6:LRA=7,afade=t=in:st=0:d=0.02,afade=t=out:st=7.10:d=0.10"
   },
-  "status": "Audition candidate only. Author describes a Vietnamese bun-seller call. No human intelligibility approval; CPU ASR was unreliable. Runtime vendorSpeechReady is false by default."
+  "status": "Audition candidate only. Author describes a Vietnamese bun-seller call. No human intelligibility approval; CPU ASR was unreliable. Runtime vendorSpeechReady is false by default.",
+  "title": "Bánh Bao Đây",
+  "authorDescribedPhrase": "bánh bao đây cô bác ơi. Bánh bao đặc biệt thơm ngon cô bác ơi",
+  "phraseEvidence": "Creator description in the preserved primary Freesound page; not a human-verified transcript of this edited clip.",
+  "recordingMetadata": {
+    "device": "iPhone 5s",
+    "authorReportedLocalDateTime": "2022-07-18 17:22"
+  },
+  "verification": {
+    "reviewDate": "2026-11-10",
+    "preservedPrimaryPage": "Captured 2026-11-09; SHA256 verified again during this review",
+    "livePageAttempt": "HTTP 403 on 2026-11-10; no claim of current live revalidation",
+    "humanListening": "not performed",
+    "runtimeSpeechEnabled": false,
+    "independentASR": "One unbiased offline Vosk attempt did not confirm banh bao in either input; no automatic approval.",
+    "candidateReproducedByteIdentical": true
+  }
 }
