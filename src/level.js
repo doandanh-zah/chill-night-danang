@@ -25,9 +25,16 @@ export const PROPS = { LOCKER, DESK };
 const OPEN_KINDS = new Set([STREET, ALLEY, PROMENADE, BRIDGE, PIER]);
 export const bridgeFrame = dragonFrame;
 
+// V2 uses the whole shared district, no Night1 spawn/clues/safe-cart overlay.
+// Keep generateLevel's historical default for archived verification only.
+export function generateMiquangLevel(seed) {
+  return generateLevel(seed, {night1:false,miquang:true});
+}
+
 // Real geography is static. Seed only controls objectives, hiding and blackout.
-export function generateLevel(seed, { night1 = true } = {}) {
-  const rng = mulberry32(night1 ? UNITY_CITY_SEED : seed),
+export function generateLevel(seed, { night1 = true, miquang = false } = {}) {
+  if (miquang) night1 = false;
+  const rng = mulberry32(night1 || miquang ? UNITY_CITY_SEED : seed),
     L = new Level(MAP.W, MAP.H, seed),
     K = L.kind;
   L.geography = CITY;
@@ -307,6 +314,11 @@ export function generateLevel(seed, { night1 = true } = {}) {
   // A normal night first. Opening the bag, not loading the map, starts the blackout.
   for (const c of L.lampCells) L.light[c] = LIGHT_ON;
   if (night1) prepareNight1Map(L);
+  if (miquang) {
+    L.miquang = true;
+    L.fuses.length = 0;
+    L.props = L.props.filter(p=>p.type!=='quest-container');
+  }
   L.buildColliders();
   // Keep pickups off the lantern release points: their prompt would win there.
   for (const r of L.quest.release)
@@ -342,6 +354,7 @@ export function generateLevel(seed, { night1 = true } = {}) {
     }
   }
   if (night1) finishNight1Map(L);
+  if (miquang) {L.drops.length=0;L.spawn={x:470.9,z:562};L.spawnCell=L.cellAt(L.spawn.x,L.spawn.z);}
   return L;
 }
 
