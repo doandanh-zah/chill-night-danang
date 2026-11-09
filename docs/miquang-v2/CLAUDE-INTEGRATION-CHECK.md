@@ -29,4 +29,14 @@ S03's transport follow-up `1a984be` separates admitted host state bursts from co
 
 Still open: a successful whole browser round with active chase, final two-context gameplay and bandwidth/readability checks, final actor Low appearance, physical-device evidence and human listening/vendor-call intelligibility. The voice audition candidate remains disabled by default. C1 pricing and Vietnamese dialogue remain trial content pending play/voice review. Visit Quang Nam's403 page is not treated as a verified source.
 
+### Subsequent source-pinned Game evidence
+
+S02's report `7e3878b` records actual Game source `1eac2a54b7f339324b310fe5d0ca3c086399888b` (root `f471cd2` plus recovery-target fix `02effbb`). Coordinator inspected the controller, summary and actual Metal screenshots. The controller uses normal movement/interact input and visible dialog buttons, without granting money, ingredients, positions, lives or a win. This is scripted control, not a human UX playtest.
+
+The two local contexts remain in the same round through approximately252 simulated seconds, with matching kitchen state and one remaining shared life. The host bought/placed the stove; the other player picked up world firewood and fueled it at approximately190 seconds. Typed20,000 water offers and counteroffer acceptance also passed. Reported browser errors, disconnects, rejected packets and backpressure are zero in that run. These local contexts do not establish WAN/microphone performance. Solo lost all three lives at approximately118 seconds; neither run completed cooking, bun interception or the final offering, so balance and complete-round acceptance remain open.
+
+Actual screenshot review exposed capture-feed text overlapping the patrol hint; S02 has the concrete screenshot and a follow-up UI task. The final street screenshot shows closed facades under current lighting, but is not a broad visual-quality or performance pass. The subsequent Low four-vertex cuff asset differs from the tested Game's Low bytes and still requires its own final image. Coordinator CPU verifies unchanged non-skin buffers/all clips and rejection of the real before-fix Low fixture.
+
+CI passed at combined `97d80b7`; subsequent harness/source/report assembly must pass its own CI. The prepared actual-Game render matrix has four passing CPU plan checks and has not yet produced new Game performance numbers.
+
 Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade or new hosting resource was created. Any alternative hosting still needs its included usage/billing verified.
