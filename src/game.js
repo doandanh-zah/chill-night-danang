@@ -65,7 +65,7 @@ export class Game extends GameAuthority{
  initializeLifePresentation(){
   this.lifeHostPeerId=this.isHost?this.net.id:this.net.hostConn?.peer||this.net.session?.member.hostId;
   this.lifeEventReader=this.modules.network.createLifeEventReader({hostPeerId:this.lifeHostPeerId,roundId:this.run.roundId,localActorId:this.myId,playerIds:this.roster.map(p=>p.id)});
-  this.lifePresentationNeedsPrime=!this.isHost;this.finalCapturePresented=false;
+  this.lifePresentationNeedsPrime=!this.isHost;this.finalCapturePresented=false;this.worldCaptureUntil=0;
   this.presentationInForeground??=!document.hidden;
   if(this.isHost)this.lifeEventReader.prime(this.lifeHostPeerId,this.snapshot());
  }
@@ -111,7 +111,7 @@ export class Game extends GameAuthority{
  }
  cancelHold(){const p=this.run.players[this.myId];if(p)p.holding=false;}
  resetLifePresentationBaseline(){
-  this.capture?.cancel();this.lifePresentationNeedsPrime=true;
+  this.capture?.cancel();this.worldCaptureUntil=0;this.lifePresentationNeedsPrime=true;
   if(this.isHost){const result=this.lifeEventReader.prime(this.lifeHostPeerId,this.snapshot());if(result.accepted||result.reason==='snapshot-replayed')this.lifePresentationNeedsPrime=false;}
  }
  setPresentationForeground(active){this.presentationInForeground=active===true;this.resetLifePresentationBaseline();}
@@ -126,6 +126,7 @@ export class Game extends GameAuthority{
  onLifePresentation(event){
   const localVictim=event.actorId===this.myId,localCapture=localVictim&&event.reason==='ghost_capture';
   if(!document.hidden&&this.presentationInForeground!==false){
+   if(event.reason==='ghost_capture')this.worldCaptureUntil=this.time+1;
    if(localVictim)this.hit=1;
    if(localCapture){this.post?.triggerAnalog?.('capture');const shown=this.capture.trigger({...event,accepted:true,roundId:this.run.roundId});if(event.remaining===0&&shown)this.finalCapturePresented=true;}
    this.audio.event?.(localCapture?'capture':'failure',{id:`${this.run.roundId}:life:${event.remaining}`});
@@ -133,6 +134,10 @@ export class Game extends GameAuthority{
   this.caption(getLang()==='vi'?`Cả đội mất một mạng. Còn ${event.remaining} mạng chung.`:`One shared life lost. ${event.remaining} shared lives remain.`);
  }
  caption(text){$('feed').textContent=text;this.captionUntil=this.time+6;}
+ updateWorldGhostView(ghost,elapsed,dt){
+  const animation=!document.hidden&&this.presentationInForeground!==false&&this.time<this.worldCaptureUntil?'capture':ghost.a;
+  this.mview.update({x:ghost.x,y:this.level.visualHeightAt(ghost.x,ghost.z),z:ghost.z,yaw:ghost.yaw+Math.PI,speed:ghost.v,animation,state:ghost.s,visible:elapsed>=30,cameraDistance:Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z)},dt);
+ }
  checkEnd(){if(this.finished||!this.terminal)return;if(this.isHost&&!this.finalSnapshotPublished){const sent=this.publish();if(!sent?.accepted)return;}if(this.isHost)this.consumeLifePresentation(this.snapshot());this.finished=true;this.ui.close(false);this.onEnd?.({win:this.run.phase==='won',time:Math.floor(this.elapsed),teamLives:this.run.teamLives,localFinalCapture:this.finalCapturePresented===true});}
  update(dt,actions={}){
   if(!this.started||this.destroyed||this.finished)return;this.time+=dt;const voiceLevel=this.voice?.sample?.()??0;if(this.presentationInForeground!==false&&!document.hidden&&this.audio.atmosphere&&this.audio.ctx.state==='running'&&!this.audio.atmosphere.diagnostics().running)this.audio.atmosphere.start({roundId:this.run.roundId});if(!this.isHost)this.now+=dt*1000;
@@ -165,7 +170,7 @@ export class Game extends GameAuthority{
    p.view?.update({x:shown.x,y:this.level.visualHeightAt(shown.x,shown.z),z:shown.z,yaw:shown.yaw+Math.PI,pitch:actual.pitch,speed:actual.speed,torchOn:actual.flash,visible:actual.connected,cameraDistance:Math.hypot(this.me.x-shown.x,this.me.z-shown.z)},dt);
   }
   const ghost={...this.mon};if(!this.isHost)this.monTrack.sample(ghost,performance.now(),dt);
-  this.mview.update({x:ghost.x,y:this.level.visualHeightAt(ghost.x,ghost.z),z:ghost.z,yaw:ghost.yaw+Math.PI,speed:ghost.v,animation:ghost.a,state:ghost.s,visible:state.elapsed>=30,cameraDistance:Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z)},dt);
+  this.updateWorldGhostView(ghost,state.elapsed,dt);
   this.economyView?.update(state.economy,dt,this.camera);this.fuelView?.update(state.economy);this.props.update(state,dt);for(const root of this.props.view?.root.children||[])if(!this.preparedProps.has(root)){this.flashPool.prepare?.(root);this.preparedProps.add(root);}this.streetView.update(state.street,dt,this.camera);
   const playerBeams=[...this.players.values()].filter(p=>p.id!==this.myId&&p.connected).map(p=>({id:p.id,on:p.flash===true,origin:p.view.lightOrigin,direction:p.view.lightDir}));
   const streetBeams=(this.streetView.lightSources?.()||[]).sort((a,b)=>Math.hypot(a.lightOrigin.x-this.me.x,a.lightOrigin.z-this.me.z)-Math.hypot(b.lightOrigin.x-this.me.x,b.lightOrigin.z-this.me.z)).map(a=>({id:a.id,on:a.on===true,origin:a.lightOrigin,direction:a.lightDir}));

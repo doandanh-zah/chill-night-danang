@@ -89,3 +89,18 @@ test('native background without document.hidden cannot start capture and foregro
  assert.deepEqual(audio(guest.calls),[]);assert.equal(guest.g.capture.active,false);
  guest.g.setPresentationForeground(true);host.g.publish();guest.deliver(host.publications.at(-1));assert.deepEqual(audio(guest.calls),[]);
 });
+
+test('accepted reader ghost loss animates the world actor for one second without moving its root or changing motion wire',()=>{
+ const host=fixture(),guest=fixture({isHost:false,roundId:host.g.run.roundId}),poses=[];
+ const motion={x:37,z:42,yaw:.75,v:1.2,s:'wander',a:'walk',t:null},unchanged=structuredClone(motion);
+ guest.g.mon=motion;guest.g.level={visualHeightAt:()=>.14};guest.g.mview={update:pose=>poses.push(pose)};
+ const draw=time=>{guest.g.time=time;guest.g.updateWorldGhostView({...guest.g.mon},40,.1);return poses.at(-1);};
+ host.g.publish();guest.deliver(host.publications.at(-1));assert.equal(draw(0).animation,'walk');
+ hit(host.g,'world-guest-capture','guest');host.g.publish();const captureSnapshot=host.publications.at(-1);assert.equal(guest.deliver(captureSnapshot).accepted,true);
+ const shown=draw(.1);assert.equal(shown.animation,'capture');assert.equal(shown.x,motion.x);assert.equal(shown.z,motion.z);assert.equal(shown.yaw,motion.yaw+Math.PI);assert.equal(shown.speed,motion.v);assert.equal(shown.state,motion.s);assert.deepEqual(guest.g.mon,unchanged);
+ assert.equal(guest.deliver(captureSnapshot).reason,'snapshot-replayed');host.g.publish();guest.deliver(host.publications.at(-1));assert.equal(guest.g.worldCaptureUntil,1);
+ assert.equal(draw(.999).animation,'capture');assert.equal(draw(1).animation,'walk');
+ hit(host.g,'world-price','host','tourist_overprice');host.g.publish();guest.deliver(host.publications.at(-1));assert.equal(draw(1.1).animation,'walk');
+ const fresh=fixture({isHost:false,roundId:host.g.run.roundId});fresh.deliver(host.publications.at(-1));assert.equal(fresh.g.worldCaptureUntil,0,'First authenticated history is primed without world animation');
+ guest.g.resetLifePresentationBaseline();assert.equal(guest.g.worldCaptureUntil,0);
+});
