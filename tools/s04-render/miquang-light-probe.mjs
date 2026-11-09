@@ -60,7 +60,7 @@ try {
     const before=[];
     for(const distance of [1,3,8,12,20,30]){wall.position.z=-distance;draw();before.push({distance,...sample()});}
     old.removeFromParent();old.target.removeFromParent();old.dispose();
-    const pool=createFlashlightPool({scene,camera,quality});pool.update({local:{on:true}});
+    let pool=createFlashlightPool({scene,camera,quality});pool.update({local:{on:true}});
     const after=[];
     for(const distance of [1,3,8,12,20,30]){wall.position.z=-distance;draw();after.push({distance,...sample()});}
     const programCount=renderer.info.programs.length;
@@ -72,8 +72,32 @@ try {
     function percentile(values,p){return values.toSorted((a,b)=>a-b)[Math.floor((values.length-1)*p)];}
     const costs=[];for(let i=0;i<90;i++){const start=performance.now();draw();if(i>=15)costs.push(performance.now()-start);}
     const timing={p50:percentile(costs,.5),p95:percentile(costs,.95),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
+    // Moving peers across the old hard boundary must not pump the receiver.
+    wall.position.z=-12;
+    const spatial=[];
+    for(let i=0;i<=48;i++){
+      const x=1.8+i*.05;
+      pool.update({local:{on:false},remotes:[{id:'left',on:true,origin:[0,1.6,0],direction:[0,0,-1]},{id:'right',on:true,origin:[x,1.6,0],direction:[0,0,-1]}]});
+      draw();spatial.push({x,luma:sample().centerLuma});
+    }
+    const maxSpatialStep=Math.max(...spatial.slice(1).map((v,i)=>Math.abs(v.luma-spatial[i].luma)));
+    const coLocated=[{id:'a',on:true,origin:[0,1.6,0],direction:[0,0,-1]},{id:'b',on:true,origin:[0,1.6,0],direction:[0,0,-1]}];
+    pool.update({local:{on:false},remotes:coLocated});draw();const beforeDisconnect=sample().centerLuma;
+    pool.update({local:{on:false},remotes:coLocated.slice(0,1)});draw();const afterDisconnect=sample().centerLuma;
+    const movement={spatial,maxSpatialStep,beforeDisconnect,afterDisconnect};
+    // End image is one useful local torch, not a white overlap stress frame.
+    pool.update({local:{on:true}});draw();
+    const equivalence=[];
+    for(const active of [1,8]){
+      const remotes=Array.from({length:7},(_,i)=>({id:`peer${i}`,on:active===8,origin:[(i-3)*.3,1.6,0],direction:[0,0,-1]}));
+      pool.update({local:{on:true},remotes});draw();const reference=pixels.slice();pool.dispose();
+      pool=createFlashlightPool({scene,camera,quality,optimizeMaterials:false});pool.update({local:{on:true},remotes});draw();
+      let maxDelta=0,changed=0;for(let i=0;i<pixels.length;i+=4){let delta=0;for(let c=0;c<3;c++)delta=Math.max(delta,Math.abs(pixels[i+c]-reference[i+c]));maxDelta=Math.max(maxDelta,delta);if(delta>1)changed++;}
+      equivalence.push({active,maxDelta,changedFraction:changed/(width*height)});pool.dispose();pool=createFlashlightPool({scene,camera,quality});
+    }
+    pool.update({local:{on:true}});draw();
     window.__lightProbe={renderer,scene,camera,pool,post,wall,draw};
-    return {quality,canvas:[width,height],before,after,eight,timing,glError:gl.getError(),renderer:gl.getParameter(gl.RENDERER),label:'Synthetic fixed PBR+existing patchLightmap+current PostFX receiver fixture. No Game, AI or physical phone performance claim.'};
+    return {quality,canvas:[width,height],before,after,eight,movement,equivalence,timing,glError:gl.getError(),renderer:gl.getParameter(gl.RENDERER),label:'Synthetic fixed PBR+existing patchLightmap+current PostFX receiver fixture. No Game, AI or physical phone performance claim.'};
   }, quality);
   await page.screenshot({path:resolve(out,'eight-torches.png')});
   await writeFile(resolve(out,'results.json'),JSON.stringify({...results,errors},null,2));
@@ -83,5 +107,8 @@ try {
   for(const distance of [8,12,20,30])assert(results.after.find(v=>v.distance===distance).centerLuma>results.before.find(v=>v.distance===distance).centerLuma,'mid/far receiver brighter');
   assert(results.after.every(v=>v.whiteFraction<.01),'single torch avoids broad white clipping');
   assert(results.eight.distances.every(v=>v.whiteFraction<.01),'overlapping eight torches avoid broad white clipping');
+  assert(results.movement.maxSpatialStep<.01,'no abrupt receiver brightness step across moving peer cluster boundary');
+  assert(Math.abs(results.movement.beforeDisconnect-results.movement.afterDisconnect)<.002,'co-located disconnect preserves remote brightness budget');
+  assert(results.equivalence.every(v=>v.maxDelta<=1&&v.changedFraction===0),'native and optimized spotlight pixels match within one byte');
   console.log(JSON.stringify(results,null,2));
 } finally {await runtime.close();}

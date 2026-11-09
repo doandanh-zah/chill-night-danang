@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { prepareTorchMaterials } from './torch-materials.js';
 
 // Artistic night-navigation profile, not a physical torch photometry claim.
 // Lower decay improves the useful middle/far field without multiplying the
@@ -20,11 +21,12 @@ function smoothWeight(low, high, value) {
   return t * t * (3 - 2 * t);
 }
 
-export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 'high' }) {
+export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 'high', optimizeMaterials = true }) {
   if (!scene?.isScene || !camera?.isCamera) throw new TypeError('A Three scene and camera are required');
   if (!Number.isInteger(maxPlayers) || maxPlayers < 1 || maxPlayers > 8) throw new RangeError('maxPlayers must be 1..8');
   if (!['high', 'medium', 'low'].includes(quality)) throw new RangeError('Unknown render quality');
   const profile = FLASHLIGHT_PROFILE;
+  const materialLeases = optimizeMaterials ? [prepareTorchMaterials(scene)] : [];
   const lights = Array.from({ length: maxPlayers }, (_, i) => {
     const light = new THREE.SpotLight(profile.color, 0, profile.distance, profile.angle, profile.penumbra, profile.decay);
     light.name = `miquang-torch-${i}`;
@@ -61,6 +63,9 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
   return {
     // Read-only array ownership. Consumers must not add/remove/hide pool lights.
     lights: Object.freeze(lights),
+    // Call once for newly added actor/LOD roots, never per frame. Opt-out gives
+    // the unmodified native shader path for device-specific diagnosis.
+    prepare(root) { if (!disposed && optimizeMaterials) materialLeases.push(prepareTorchMaterials(root)); },
     update({ local, remotes = [] } = {}) {
       if (disposed) return;
       pose(lights[0], local, true, 0);
@@ -115,6 +120,7 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
         light.dispose();
       }
       slots.clear();
+      for (const lease of materialLeases) lease.restore();
     },
   };
 }
