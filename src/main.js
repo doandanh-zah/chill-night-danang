@@ -119,6 +119,10 @@ let activeRoundSeed = null;
 let endingFrozen = false;
 let endingNeedsRender=false;
 let connectionAttempt=0;
+let pendingConnection=null;
+let lastNetworkStatus=null;
+let connectionStatusRevealed=false;
+let appInForeground=!document.hidden;
 
 // ---------- screens ----------
 const SCREENS = ['boot', 'title', 'howto', 'settings', 'lobby', 'loading', 'pause', 'end'];
@@ -234,13 +238,18 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('button')) uiClick();
 });
 
-$('btn-lang').onclick = () => setLang(getLang() === 'vi' ? 'en' : 'vi');
+$('btn-lang').onclick = () => {
+  setLang(getLang() === 'vi' ? 'en' : 'vi');
+  updateConnectionCancel();
+  if(lastNetworkStatus)renderNetworkStatus(lastNetworkStatus.session,lastNetworkStatus.state);
+};
 $('btn-map').onclick = (e) => {
   e.stopPropagation();
   if(game?.started)game.navigation.open=!game.navigation.open;
 };
-$('btn-howto').onclick = () => show('howto');
+$('btn-howto').onclick = () => {cancelPendingConnection();show('howto');};
 $('btn-settings').onclick = () => {
+  cancelPendingConnection();
   returnTo = 'title';
   openSettings();
 };
@@ -291,8 +300,28 @@ $('set-fps').onchange = (e) => {
   resize();
 };
 
+function updateConnectionCancel(){
+  $('btn-network-cancel').classList.toggle('hidden',!pendingConnection);
+  $('btn-network-cancel').textContent=getLang()==='vi'?'Hủy kết nối':'Cancel connection';
+}
+function finishConnectionAttempt(candidate){
+  if(pendingConnection===candidate){pendingConnection=null;updateConnectionCancel();}
+  $('title-msg').classList.remove('pending');
+}
+function cancelPendingConnection(){
+  if(!pendingConnection)return;
+  const candidate=pendingConnection;
+  connectionAttempt++;pendingConnection=null;lastNetworkStatus=null;
+  if(net===candidate)net=null;
+  updateConnectionCancel();candidate.close();
+  $('title-msg').textContent='';$('title-msg').classList.remove('pending');
+}
+$('btn-network-cancel').onclick=cancelPendingConnection;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&current==='title'&&pendingConnection){e.preventDefault();cancelPendingConnection();}});
+
 $('btn-solo').onclick = () => {
   if(current!=='title')return;
+  cancelPendingConnection();
   connectionAttempt++;
   voice?.close();net?.close();
   const name = playerName();
@@ -306,6 +335,7 @@ $('btn-host').onclick = async () => {
   if(current!=='title')return;
   const attempt=++connectionAttempt;
   net?.close();const candidate=new Net();net=candidate;
+  pendingConnection=candidate;lastNetworkStatus=null;connectionStatusRevealed=false;updateConnectionCancel();
   const name = playerName();
   $('title-msg').textContent = t('creating');
   try {
@@ -315,12 +345,14 @@ $('btn-host').onclick = async () => {
   } catch (e) {
     candidate.close();
     if(attempt!==connectionAttempt||net!==candidate)return;
+    finishConnectionAttempt(candidate);
     console.warn(e);
     $('title-msg').textContent = networkError(e);
     net?.close();
     net = null;
     return;
   }
+  finishConnectionAttempt(candidate);
   $('title-msg').textContent = '';
   roster = [{ id: net.id, name, index: 0, host: true }];
   wireNet();
@@ -338,6 +370,7 @@ $('btn-join').onclick = async () => {
   $('title-msg').textContent = t('connecting');
   const attempt=++connectionAttempt;
   net?.close();const candidate=new Net();net=candidate;
+  pendingConnection=candidate;lastNetworkStatus=null;connectionStatusRevealed=false;updateConnectionCancel();
   wireNetworkStatus();
   wireNet();
   try {
@@ -346,12 +379,14 @@ $('btn-join').onclick = async () => {
   } catch (e) {
     candidate.close();
     if(attempt!==connectionAttempt||net!==candidate)return;
+    finishConnectionAttempt(candidate);
     console.warn(e);
     $('title-msg').textContent = networkError(e);
     net?.close();
     net = null;
     return;
   }
+  finishConnectionAttempt(candidate);
   $('title-msg').textContent = '';
   roster = [];
   enterLobby();
@@ -368,6 +403,7 @@ function enterLobby() {
   $('lobby-msg').textContent = '';
   if (!voice) {
     voice = new Voice(audio, net.peer, net.id);
+    voice.setForeground?.(appInForeground&&!document.hidden);
     voice.setVolume(settings.vol);
     voice.onStatus=renderVoiceStatus;
   }
@@ -398,6 +434,9 @@ function renderLobby() {
 function networkError(e){
   const vi=getLang()==='vi';const code=e?.message||e?.code||String(e);
   const msgs={
+    'network-service-startup-timeout':vi?'Máy chủ chưa khởi động kịp. Hãy thử lại hoặc chơi một mình.':'The server did not start in time. Retry or play solo.',
+    'relay-provider-unavailable':vi?'Máy chủ chuyển tiếp đang gián đoạn. Hãy thử lại hoặc chơi một mình.':'Relay service unavailable. Retry or play solo.',
+    closed:vi?'Đã hủy kết nối.':'Connection cancelled.',
     'network-service-unavailable':vi?'Chưa kết nối được máy chủ phòng. Thử lại hoặc chơi một mình.':'Room service unavailable. Retry or play solo.',
     'relay-not-configured':vi?'Máy chủ chưa sẵn sàng chuyển tiếp kết nối internet. Chơi một mình vẫn hoạt động.':'Internet relay is not configured. Solo remains available.',
     'relay-unavailable':vi?'Máy chủ chưa có relay internet.':'Internet relay is unavailable.',
@@ -405,7 +444,36 @@ function networkError(e){
     'room-full':t('errFull'),'room-started':t('errStarted'),'room-not-found':t('errJoin'),
   };return msgs[code]||(vi?'Kết nối phòng chưa thành công':'Room connection failed')+' · '+code;
 }
-function wireNetworkStatus(){const session=net;net.on('status',state=>{if(net!==session)return;const vi=getLang()==='vi';const labels={'connecting-service':vi?'Đang kết nối máy chủ phòng…':'Connecting to room service…',hosting:vi?'Phòng đã sẵn sàng.':'Room ready.',joined:vi?'Đã vào phòng.':'Joined room.','reconnecting-signaling':vi?'Đang nối lại phòng…':'Reconnecting to the room…','service-interrupted':vi?'Kết nối máy chủ đang gián đoạn.':'Room service interrupted.','development-direct':vi?'Kết nối thử nghiệm local.':'Local development connection.',expired:vi?'Phiên phòng đã hết hạn.':'Room session expired.'};const text=labels[state.phase]||(vi?'Đang cập nhật kết nối phòng…':'Updating room connection…');const el=current==='lobby'?$('lobby-msg'):current==='loading'?$('load-status'):$('title-msg');el.textContent=text;});}
+function renderNetworkStatus(session,state){
+  if(net!==session)return;
+  const vi=getLang()==='vi';
+  const labels={
+    'connecting-service':vi?'Đang kết nối máy chủ phòng…':'Connecting to room service…',
+    'service-ready':vi?'Máy chủ đã sẵn sàng. Đang nối phòng…':'Server ready. Connecting to the room…',
+    'connecting-signaling':vi?'Đang nối phòng…':'Connecting to the room…',
+    hosting:vi?'Phòng đã sẵn sàng.':'Room ready.',joined:vi?'Đã vào phòng.':'Joined room.',
+    'reconnecting-signaling':vi?'Đang nối lại phòng…':'Reconnecting to the room…',
+    'service-interrupted':vi?'Kết nối máy chủ đang gián đoạn.':'Room service interrupted.',
+    'development-direct':vi?'Kết nối thử nghiệm local.':'Local development connection.',
+    expired:vi?'Phiên phòng đã hết hạn.':'Room session expired.',
+  };
+  let text=labels[state.phase]||(vi?'Đang cập nhật kết nối phòng…':'Updating room connection…');
+  if(state.phase==='warming-service'){
+    const limit=Number.isFinite(state.timeoutMs)&&state.timeoutMs>0?Math.ceil(state.timeoutMs/1000):90;
+    const elapsed=Number.isFinite(state.elapsedMs)?Math.min(limit,Math.max(0,Math.floor(state.elapsedMs/1000))):0;
+    text=(vi?'Đang kết nối máy chủ miễn phí… Lần đầu có thể mất khoảng một phút.':'Connecting to the free server… The first connection may take about a minute.')+` (${elapsed}/${limit} s)`;
+  }
+  const el=current==='lobby'?$('lobby-msg'):current==='loading'?$('load-status'):$('title-msg');
+  el.textContent=text;
+  if(state.phase==='warming-service'&&current==='title'&&pendingConnection&&!connectionStatusRevealed){
+    connectionStatusRevealed=true;el.scrollIntoView?.({block:'nearest'});
+  }
+  el.classList.toggle('pending',['connecting-service','warming-service','service-ready','connecting-signaling'].includes(state.phase));
+}
+function wireNetworkStatus(){
+  const session=net;
+  net.on('status',state=>{if(net!==session)return;lastNetworkStatus={session,state};renderNetworkStatus(session,state);});
+}
 function updateMicButton() {
   const b=$('btn-mic');b.textContent=!voice?.stream?t('micAsk'):voice.muted?t('micOff'):t('micOn');
 }
@@ -636,6 +704,18 @@ function openPause() {
   show('pause');
 }
 $('btn-resume').onclick = () => enterPlay();
+// Silence a background tab/webview while preserving mute choice and the room.
+function appForeground(active){
+  appInForeground=!!active&&!document.hidden;
+  input.resetTouchState();input.keys.clear();
+  voice?.setForeground?.(appInForeground);
+  if(audio.setForeground)audio.setForeground(appInForeground);
+  else if(!appInForeground)audio.ctx?.suspend().catch(()=>{});
+  else audio.resume();
+}
+document.addEventListener('visibilitychange',()=>appForeground(!document.hidden));
+addEventListener('chillnight:background',()=>appForeground(false));
+addEventListener('chillnight:foreground',()=>appForeground(!document.hidden));
 $('btn-pause-settings').onclick = () => {
   returnTo = 'pause';
   openSettings();
@@ -697,7 +777,8 @@ function backToLobby() {
 }
 
 function leaveAll(msg) {
-  connectionAttempt++;
+  connectionAttempt++;pendingConnection=null;lastNetworkStatus=null;updateConnectionCancel();
+  $('title-msg').classList.remove('pending');
   disposeRound();
   voice?.close();
   voice = null;

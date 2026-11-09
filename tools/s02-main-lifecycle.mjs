@@ -6,8 +6,11 @@ import {readFile} from 'node:fs/promises';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
 const elements=new Map();
-const element=id=>{assert(ids.has(id)||id.endsWith(':child'),'Unknown runtime DOM id: '+id);if(!elements.has(id))elements.set(id,{value:'',textContent:'',style:{},classList:{toggle(){},add(){},remove(){}},addEventListener(){},querySelector(){return element(id+':child');},querySelectorAll(){return[];},focus(){},append(){},replaceChildren(){}});return elements.get(id);};
+const classes=()=>{const set=new Set();return{contains:n=>set.has(n),toggle(n,on){if(on??!set.has(n))set.add(n);else set.delete(n);},add(...names){names.forEach(n=>set.add(n));},remove(...names){names.forEach(n=>set.delete(n));}};};
+const element=id=>{assert(ids.has(id)||id.endsWith(':child'),'Unknown runtime DOM id: '+id);if(!elements.has(id))elements.set(id,{value:'',textContent:'',previousElementSibling:{textContent:''},style:{},classList:classes(),addEventListener(){},querySelector(){return element(id+':child');},querySelectorAll(){return[];},focus(){},append(){},replaceChildren(){}});return elements.get(id);};
 const sessions=[];
+const documentEvents=new Map(),windowEvents=new Map();
+const listen=(map,type,fn)=>{if(!map.has(type))map.set(type,[]);map.get(type).push(fn);};
 class Net {
  constructor(){this.handlers={};this.id='test';this.closed=false;sessions.push(this);}
  on(k,fn){(this.handlers[k]||=[]).push(fn);}
@@ -22,7 +25,7 @@ class Scene{add(){}}
 class PostFX{constructor(){this.renders=0;}setSize(){}dispose(){this.disposed=true;}render(){this.renders++;}}
 class Input{constructor(){this.keys=new Set();this.edges=new Set();}resetTouchState(){}releaseLock(){}requestLock(){}takeActions(){return{};}}
 class Audio{setVolume(){}setAmbientVolume(){}resume(){}stopAmbience(){}setTension(){}event(){}}
-const ctx=vm.createContext({console,THREE:{WebGLRenderer:Renderer,Scene,Color:class{},FogExp2:class{},AmbientLight:class{},PerspectiveCamera:Camera},PostFX,Input,AudioEngine:Audio,Net,isTouch:false,window:{devicePixelRatio:1},document:{getElementById:element,querySelectorAll(){return[];},addEventListener(){}},localStorage:{getItem(){return null;},setItem(){}},innerWidth:1000,innerHeight:700,addEventListener(){},Worker:class{},URL:{createObjectURL(){return'fixture';}},Blob:class{},setTimeout,clearTimeout,performance,requestAnimationFrame(){},boundedPixelRatio:(w,h,p)=>p,getLang:()=> 'vi',t:x=>x,nt:x=>x,escapeHtml:x=>x,MAP_VERSION:"fixture-map",MAX_PLAYERS:8});
+const ctx=vm.createContext({console,THREE:{WebGLRenderer:Renderer,Scene,Color:class{},FogExp2:class{},AmbientLight:class{},PerspectiveCamera:Camera},PostFX,Input,AudioEngine:Audio,Net,isTouch:false,window:{devicePixelRatio:1},document:{getElementById:element,querySelectorAll(){return[];},addEventListener:(type,fn)=>listen(documentEvents,type,fn)},localStorage:{getItem(){return null;},setItem(){}},innerWidth:1000,innerHeight:700,addEventListener:(type,fn)=>listen(windowEvents,type,fn),Worker:class{},URL:{createObjectURL(){return'fixture';}},Blob:class{},setTimeout,clearTimeout,performance,requestAnimationFrame(){},boundedPixelRatio:(w,h,p)=>p,getLang:()=> 'vi',t:x=>x,nt:x=>x,escapeHtml:x=>x,MAP_VERSION:"fixture-map",MAX_PLAYERS:8});
 let source=await readFile(new URL('../src/main.js',import.meta.url),'utf8');
 source=source.replace(/^import .*;\n/gm,'').replaceAll('import.meta.env.DEV','false');source=source.slice(0,source.lastIndexOf('\nboot()'));
 vm.runInContext(source,ctx);
@@ -43,3 +46,5 @@ run("leaveAll('cancelled');");assert(join.closed);join.fire('hostlost');assert.e
 join.resolve();await joinAttempt;assert.equal(run('net'),null,'Late join cannot revive closed lobby');assert.equal(element('title-msg').textContent,'cancelled');
 let destroyed=0;ctx.roundGame={destroy(){destroyed++;},mview:{dispose(){throw Error('Main duplicated Game disposal');}},players:new Map()};run('game=roundGame;disposeRound();disposeRound();');assert.equal(destroyed,1);
 console.log(JSON.stringify({cutsceneResize:true,endcardRedrawOnce:true,qualityScopeFeedback:true,staleHostJoinAndStatus:true,cancelAndHostlost:true,mainDelegatesDisposal:true},null,2));
+
+export {ctx,run,element,documentEvents,windowEvents};

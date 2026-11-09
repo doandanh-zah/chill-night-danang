@@ -1,0 +1,8 @@
+{
+  "resetRounds": 3,
+  "noStaleLook": true,
+  "noStaleActions": true,
+  "noHeldMovement": true,
+  "buttonVisualsCleared": true,
+  "freshInputWorks": true
+}
