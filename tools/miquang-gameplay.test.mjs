@@ -9,8 +9,8 @@ import {MIQUANG_VERSION} from '../src/miquang/contract.js';
 import {MonsterAI} from '../src/monsterAI.js';
 import {parsePrice} from '../src/miquang/gameplay/ui.js';
 // Read-only owner imports; this test never copies or edits their implementation.
-const root=process.env.MIQUANG_OWNER_ROOT||resolve(process.cwd(),'..');
-const moduleAt=(owner,path)=>import(pathToFileURL(resolve(root,owner,'src/miquang',path)).href);
+const ownerRoot=process.env.MIQUANG_OWNER_ROOT;
+const moduleAt=(owner,path)=>import(pathToFileURL(ownerRoot?resolve(ownerRoot,owner,'src/miquang',path):resolve(process.cwd(),'src/miquang',path)).href);
 const [economy,ritual,street,network]=await Promise.all([moduleAt('s07','economy/index.js'),moduleAt('s08','ritual/state.js'),moduleAt('s05','street/index.js'),moduleAt('s03','network/index.js')]);
 const rawAnchors={shops:['water','ingredients','cookware','fuel','altar'].map((kind,i)=>({id:'s'+i,kind,x:0,z:0,approach:{x:0,z:0}})),cashSites:[{id:'cash0',x:0,z:0}],tourists:[{id:'tourist0',x:0,z:0}],kitchenSites:[{id:'kitchen0',x:0,z:0}],altar:{x:0,z:0,approach:{x:0,z:0}},safeRespawns:[{id:'safe0',x:0,z:0}],vendorRoute:[{x:20,z:0},{x:40,z:0}],convoyRoutes:[[{x:0,z:15},{x:20,z:15}]]};
 const anchors=economyAnchors(rawAnchors,street),world={canMove:()=>true,lineOfSight:()=>true,escapeFor:()=>null};
