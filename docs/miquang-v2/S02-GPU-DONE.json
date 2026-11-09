@@ -1,12 +1,13 @@
 {
   "released": true,
-  "at": "2026-11-09T17:25:19.484979+00:00",
-  "source": "1eac2a54b7f339324b310fe5d0ca3c086399888b",
+  "at": "2026-11-09T18:17:16.220847+00:00",
+  "source": "a3242aa2dd017ae9deaf615af1cfaacc4a91247b",
+  "status": "stopped",
   "browserClosed": true,
   "localServersClosed": true,
-  "renderer": "Apple M2 Metal; earlier SwiftShader attempt kept separately",
   "fullPlaythrough": false,
-  "result": "Solo typed counteroffer sale then three-capture defeat at117.58s. Co-op252s: typed counteroffer sale, finite fuel collection, stove purchase/place and remote add_fuel; same round/lives/kitchen, no JS errors or disconnect/rejections/backpressure. Pot/cooking/altar/vendor/final hold not completed.",
-  "evidence": "s02-evidence/browser/metal-game-attempt.json",
-  "next": "Root owns S06 single Low frame then S04 benchmark; no further S02 GPU work planned"
+  "result": "Controller-limited failure: extra alternative-fuel target after wood pickup, plus repeated zero-point routes. Shared3lives retained; cash5000/transfer1000/wood confirmed; no water purchase/trade/cooking/altar/vendor/win. No rerun.",
+  "evidence": "s02-evidence/full-round-a3242aa/summary.json",
+  "next": "GPU released to root; S02 only evidence diagnosis/docs",
+  "runnerProcessStopped": true
 }
