@@ -24,7 +24,7 @@ import { cullTiny } from './culling.js';
 const $ = (id) => document.getElementById(id);
 
 // ---------- settings ----------
-const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: isTouch ? 'low' : 'high', fps: isTouch ? 30 : 60, name: '', analog:'light' };
+const settings = { sens: 1, vol: 0.8, ambVol: 0.6, quality: 'low', fps: isTouch ? 30 : 60, name: '', analog:'light' };
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem('cnd.settings') || '{}'));
 } catch {}

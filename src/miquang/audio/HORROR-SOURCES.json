@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-10",
+  "base": "2fb660908656b07246a8d1008ce54080c6fa91ce",
+  "externalRuntimeRequests": false,
+  "newMediaDownloaded": false,
+  "assets": [
+    {
+      "id": "fscream2",
+      "path": "public/assets/sfx/fscream2.mp3",
+      "title": "Female high-pitched scream SFX",
+      "author": "WuxiaScrub",
+      "sourceURL": "https://opengameart.org/content/female-high-pitched-scream-sfx",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 14151,
+      "shippedSHA256": "85a7eaa45d022a976cce9ecde78a51a83061ebd823080e39f6e82a387ac9efdd",
+      "sourceMapping": "Existing repository CREDITS.md; reused shipped file, no new source download",
+      "permissionEvidence": "Primary author/publisher page exposes CC0, checked via web results2026-11-10",
+      "runtimeEdit": "capture voice, normalized in memory, rate0.92, short fades"
+    },
+    {
+      "id": "moan1",
+      "path": "public/assets/sfx/moan1.mp3",
+      "title": "Ghost Monster Voice Moaning & Growling",
+      "author": "qubodup",
+      "sourceURL": "https://opengameart.org/content/ghost-monster-voice-moaning-growling",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 37347,
+      "shippedSHA256": "7aa9c17e23049bc0d4f212c9cb2f4624dae8befbd343d0750ea0720f46c1d724",
+      "sourceMapping": "Existing repository CREDITS.md; reused shipped file, no new source download",
+      "permissionEvidence": "Primary author/publisher page exposes CC0, checked via web results2026-11-10",
+      "runtimeEdit": "breath onset and sparse chase foley"
+    },
+    {
+      "id": "metalhit",
+      "path": "public/assets/sfx/metalhit.mp3",
+      "title": "Impact Sounds",
+      "author": "Kenney",
+      "sourceURL": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 2866,
+      "shippedSHA256": "e8b49d137ddb3786ac4b49e185a25f6b1997be6fdfc22a5064eb3040bea59f6d",
+      "sourceMapping": "Existing repository CREDITS.md; reused shipped file, no new source download",
+      "permissionEvidence": "Primary author/publisher page exposes CC0, checked via web results2026-11-10",
+      "runtimeEdit": "low contact transient and sparse metallic foley"
+    },
+    {
+      "id": "creak1",
+      "path": "public/assets/sfx/creak1.mp3",
+      "title": "RPG Audio",
+      "author": "Kenney",
+      "sourceURL": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bytes": 8685,
+      "shippedSHA256": "eec0947521e9dd2204096c421fb67d814b96435f0a5a2847a920b04514aec1b6",
+      "sourceMapping": "Existing repository CREDITS.md; reused shipped file, no new source download",
+      "permissionEvidence": "Primary author/publisher page exposes CC0, checked via web results2026-11-10",
+      "runtimeEdit": "unequally spaced slowed wood creaks"
+    }
+  ],
+  "composition": {
+    "file": "horror-score.js",
+    "author": "Original composition and DSP authored for this project",
+    "license": "CC0-1.0",
+    "description": "Sparse generated low bowed harmonics roughened by field wind; original minor-second clusters, no quoted melody, no orchestral recording claim; background48s/chase16s, source-level finite peak limits"
+  },
+  "vendor": "Approved A exact bytes and custom publisher permission unchanged"
+}

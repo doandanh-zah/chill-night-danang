@@ -1,0 +1,11 @@
+{
+  "sourceManifest": "MAENAVARRO-SOURCE.json",
+  "status": "approved-runtime-default",
+  "backupManifest": "MINHTRUONG-SOURCE.json",
+  "backupStatus": "backup-not-rejected",
+  "runtimeSpeechEnabled": true,
+  "rejectedSources": [
+    "Freesound642289",
+    "TiếngĐộng co-bac-oi94s"
+  ]
+}

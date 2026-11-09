@@ -1,0 +1,620 @@
+{
+  "mode": "eight-data-plus-two-media",
+  "invokesGameClass": false,
+  "at": "2026-11-09T16:45:50.013Z",
+  "source": {
+    "sourceRoot": "/private/tmp/chillnight-miquang-v2-20261109/integration",
+    "sourceSha": "9bae3d8f677c769cbb21c8ee8a30b77d79883510",
+    "netOverlay": {
+      "commit": "1a984be530be99ee9c6304c079a36246205668fb",
+      "sha256": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6"
+    },
+    "gameplayVersion": "cnd-mi-quang-1",
+    "mapVersion": "danang-6-miquang-city-3362b5ec7800-f6ad839a3605",
+    "files": {
+      "src/net.js": "feea05c42ffacbcfa9d71a028e8345531d79de5e68129f3c078451771a7b3096",
+      "src/voice.js": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+      "src/config.js": "e5a1d21e8cd140079e421071806889d05522bca5fa1794091f1f2863c3fcb8ce",
+      "src/geography.js": "a6c3f7ddb1a12f2b55e8ef14b32aa61d36988842fa4a833c015006946afb047d",
+      "src/miquang/contract.js": "4731fe65ddd3e160ddec59ce2741a07e758da45c5b3b1c275ba5a74f74d7f156",
+      "src/miquang/gameplay/authority.js": "33982a030c5ecb2da726c3d45aac7bddb5bdffc5081ec863ae1dd2d982dae059",
+      "src/miquang/gameplay/validation.js": "ffe03849989ff647f576704b667c1ca4ebe565cbcbbdddfba49bc58773ce0822",
+      "src/miquang/network/index.js": "566be6eb5bcbafd994a1188955e0852e4e89e4423e11cc958ab28b45b05c9198",
+      "src/miquang/network/validation.js": "74c6129593cf08509823dce264ec84facfb448db03bee2df4337e48109fa2f20",
+      "src/miquang/network/sections.js": "3c0320195389b38dcaf89fce45f16d05496f4c7bb09c65c4082e0bd7e3752c7e",
+      "src/miquang/economy/index.js": "42b6a8c64c4e72af8aa634236db5cc383d4fe876858ba0c5628153f443393b42",
+      "src/miquang/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac",
+      "src/miquang/street/simulation.js": "2e8444104c6133ec9b90a96236eb5eacf858a42994c363cc4f7f881810d2d373",
+      "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374"
+    },
+    "dependencyLockSha256": "9632d6f8307cff39c4bf2538333bb8c822bb679d004316758a965f02d4a0bd38"
+  },
+  "target": "https://chillnight-network-test-20261109.onrender.com",
+  "scope": "Eight admitted peers / real domain projection and synthetic host poses-clock, then two forced-TURN fake mics; no Game rendering, physical devices, listening or complete cooking-loop claim",
+  "limits": {
+    "seconds": 210,
+    "sampledCandidateBytes": 25165824
+  },
+  "checks": {
+    "oldGameplayAndMapRefused": true,
+    "eightPeersAndNinthRefused": true,
+    "newActionsSingleSpendInventoryAndBadPackets": true,
+    "completeResumeAndStaleSnapshotRefusal": true,
+    "queuedStateThrottleAndFinalSnapshot": true,
+    "twoPeerTurnMicMuteDeafenBackgroundReplaceRetry": true
+  },
+  "phases": [
+    {
+      "phase": "eight-peer-data",
+      "peers": 8,
+      "mediaPairs": 0,
+      "purchaseItem": "bottled_water",
+      "authority": {
+        "revision": 6,
+        "walletTotal": 0,
+        "itemTotal": 1,
+        "teamLives": 3,
+        "players": 8,
+        "kitchen": "setup",
+        "altarItems": 0,
+        "vendor": "driving"
+      },
+      "hostTransport": {
+        "phase": "hosting",
+        "relayReady": true,
+        "relayOnly": true,
+        "counters": {
+          "received": 34,
+          "sent": 84,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "traces": [
+          {
+            "at": 1794242754790,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242756297,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 2,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242757839,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 3,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242759357,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 4,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242760966,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 5,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242762513,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 6,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242764077,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 7,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242765723,
+            "reason": "data-channel-closed",
+            "role": "host",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "unknown",
+            "ice": "unknown",
+            "remoteBye": false,
+            "kicked": false
+          },
+          {
+            "at": 1794242766453,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 8,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": true
+          }
+        ],
+        "lastFailure": null,
+        "links": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 34016,
+            "bytesReceived": 1638
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 33580,
+            "bytesReceived": 3821
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 33128,
+            "bytesReceived": 1554
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 32562,
+            "bytesReceived": 1256
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 32046,
+            "bytesReceived": 3473
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 33644,
+            "bytesReceived": 3342
+          },
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 43724,
+            "bytesReceived": 3330
+          }
+        ]
+      },
+      "guestTransport": {
+        "phase": "joined",
+        "relayReady": true,
+        "relayOnly": true,
+        "counters": {
+          "received": 21,
+          "sent": 10,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "traces": [
+          {
+            "at": 1794242754817,
+            "reason": "data-admitted",
+            "role": "guest",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242765699,
+            "reason": "data-channel-closed",
+            "role": "guest",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "unknown",
+            "ice": "unknown",
+            "remoteBye": false,
+            "kicked": false
+          },
+          {
+            "at": 1794242765699,
+            "reason": "data-recovery-started",
+            "role": "guest",
+            "link": null,
+            "admitted": false,
+            "failure": false,
+            "connection": "unknown",
+            "ice": "unknown"
+          },
+          {
+            "at": 1794242766479,
+            "reason": "data-admitted",
+            "role": "guest",
+            "link": 2,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": true
+          }
+        ],
+        "lastFailure": null,
+        "links": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 3330,
+            "bytesReceived": 43724
+          }
+        ]
+      }
+    },
+    {
+      "phase": "controlled-reliable-backlog",
+      "peers": 2,
+      "microphones": 0,
+      "injectedIncomingDeliveryHoldSeconds": 9,
+      "deliveryHold": {
+        "queued": 274,
+        "replayed": 274
+      },
+      "soakMessages": 380,
+      "observedGuestRateRejection": false,
+      "guestTransport": {
+        "phase": "joined",
+        "relayReady": true,
+        "relayOnly": true,
+        "counters": {
+          "received": 364,
+          "sent": 10,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 28
+        },
+        "traces": [
+          {
+            "at": 1794242769453,
+            "reason": "data-admitted",
+            "role": "guest",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          },
+          {
+            "at": 1794242779486,
+            "reason": "host-state-burst-throttled",
+            "role": "guest",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "messageType": "mq_snapshot"
+          }
+        ],
+        "lastFailure": null,
+        "links": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 36806,
+            "bytesReceived": 1567424
+          }
+        ]
+      },
+      "hostTransport": {
+        "phase": "hosting",
+        "relayReady": true,
+        "relayOnly": true,
+        "counters": {
+          "received": 10,
+          "sent": 393,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "traces": [
+          {
+            "at": 1794242769413,
+            "reason": "data-admitted",
+            "role": "host",
+            "link": 1,
+            "admitted": true,
+            "failure": false,
+            "connection": "connected",
+            "ice": "connected",
+            "resumed": false
+          }
+        ],
+        "lastFailure": null,
+        "links": [
+          {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp",
+            "state": "connected",
+            "ice": "connected",
+            "bytesSent": 1575442,
+            "bytesReceived": 36956
+          }
+        ]
+      },
+      "boundary": "Deliberate owned-fixture application delivery hold under15Hz full snapshots +15Hz motion. A reproduced mechanism is not proof of the earlier S02 incident, whose guest trace was absent."
+    },
+    {
+      "phase": "two-peer-fake-microphone",
+      "peers": 2,
+      "voicePairs": 1,
+      "media": [
+        {
+          "pairs": 1,
+          "sentDelta": 13641,
+          "receivedDelta": 13491,
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        },
+        {
+          "pairs": 1,
+          "sentDelta": 13494,
+          "receivedDelta": 13638,
+          "localType": "relay",
+          "remoteType": "relay",
+          "relayProtocol": "udp"
+        }
+      ],
+      "transports": [
+        {
+          "phase": "hosting",
+          "relayReady": true,
+          "relayOnly": true,
+          "counters": {
+            "received": 4,
+            "sent": 5,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          },
+          "traces": [
+            {
+              "at": 1794242796163,
+              "reason": "data-admitted",
+              "role": "host",
+              "link": 1,
+              "admitted": true,
+              "failure": false,
+              "connection": "connected",
+              "ice": "connected",
+              "resumed": false
+            }
+          ],
+          "lastFailure": null,
+          "links": [
+            {
+              "localType": "relay",
+              "remoteType": "relay",
+              "relayProtocol": "udp",
+              "state": "connected",
+              "ice": "connected",
+              "bytesSent": 3098,
+              "bytesReceived": 2714
+            }
+          ]
+        },
+        {
+          "phase": "joined",
+          "relayReady": true,
+          "relayOnly": true,
+          "counters": {
+            "received": 5,
+            "sent": 4,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          },
+          "traces": [
+            {
+              "at": 1794242796190,
+              "reason": "data-admitted",
+              "role": "guest",
+              "link": 1,
+              "admitted": true,
+              "failure": false,
+              "connection": "connected",
+              "ice": "connected",
+              "resumed": false
+            }
+          ],
+          "lastFailure": null,
+          "links": [
+            {
+              "localType": "relay",
+              "remoteType": "relay",
+              "relayProtocol": "udp",
+              "state": "connected",
+              "ice": "connected",
+              "bytesSent": 2714,
+              "bytesReceived": 3098
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "cleanup": [
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "ownHostLeaseDeleteStatus": 204,
+      "oldLeaseRevoked": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "ownHostLeaseDeleteStatus": 204,
+      "oldLeaseRevoked": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "netClosed": true,
+      "peerDestroyed": true,
+      "micTracksEnded": true,
+      "audioClosed": true
+    },
+    {
+      "ownHostLeaseDeleteStatus": 204,
+      "oldLeaseRevoked": true
+    }
+  ],
+  "providerEnvironmentRead": false,
+  "environmentBoundary": "Connector has no env-read capability. Verify effective readiness/CORS/auth/ICE; no secret retrieval or mutation.",
+  "frozenSourceTree": true,
+  "preflight": {
+    "status": 200,
+    "exactCors": true,
+    "ready": true,
+    "relayReady": true,
+    "mode": "internet"
+  },
+  "sampledCandidateBytes": 3999548,
+  "ice": {
+    "relayReady": true,
+    "expiresInSeconds": 7199,
+    "cloudflareUrls": true,
+    "relayPolicy": "relay"
+  },
+  "finishedPhaseCandidateBytes": 3999548,
+  "passed": true,
+  "rtcByteBoundary": "Sampled aggregate RTCPeerConnection candidate-pair sent+received counters, both endpoints and retained closed pairs. Excludes HTTPS, may double count paths; not TURN invoice bytes or JSON serialization estimates.",
+  "completedAt": "2026-11-09T16:46:44.999Z",
+  "harnessCommit": "1a984be530be99ee9c6304c079a36246205668fb"
+}

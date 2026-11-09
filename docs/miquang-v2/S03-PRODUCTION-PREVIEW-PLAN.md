@@ -1,0 +1,15 @@
+# S03 production preview: one bounded UI attempt
+
+Root granted the GPU slot after S02 released browser/Vite/owned room. Run exactly once against the existing public static preview; no reload, scenario retry, provider write/restart, source patch or scope expansion.
+
+- Frontend: https://chillnight-miquang-preview-20261110.onrender.com ; source `8dfeb0476515f70495fa73d6bd892683ee763293`; service `srv-dbp1b97f3r2c73ctrbd0`, deploy `dep-dbp1b9ff3r2c73ctrc30` (root reports live).
+- Backend: existing Free `srv-dbopuu1srm7s73cogkn0`; root reports origin append and `dep-dbp1bkutlv9c73f67vm0` live at `f85110d`, backend runtime/package identical to old03e3340. No further configuration/deploy operation belongs to this test.
+- Two isolated production browser contexts with low graphics /30fps /light analog. Generated Chromium fake microphone streams; both use the actual production mic UI. RTCPeerConnection configuration alone is forced to relay in the browser observer. Production bundles, packets, AI, clock, scene and controller remain unmodified.
+- Actual UI: boot → host/create → copy room code in memory → guest join → two-player roster → enable both microphones → host Start → both visible live HUDs → observe clocks, frame callbacks, relay data and bidirectional RTP advancing. No private development Game handle exists or is used. No gameplay completion claim.
+- Wall cap120s; scenario abort103s reserves cleanup time. Separate budgets: aggregate sampled RTC candidate sent+received <=24MiB (early stop22MiB), HTTP encoded bytes across both contexts <=64MiB (early stop60MiB). HTTP includes normal Game requests only; no whole-dist download, reload or resource interception. Record HTTP cache flags separately. Counters are observations, not invoices or unique provider egress; in-flight transfers can cross sampling thresholds and must be reported as failure if beyond the cap.
+- Diagnostics: bounded console/page-error category + hash, sanitized UI state/clock/lives, native selected candidate types/RTP/counters. No tokens, room or peer IDs, candidate IPs, SDP, raw logs or full signaling URLs persist. Host bearer is captured from its own actual create response in memory only for fallback cleanup.
+- Cleanup: user leave/quit handlers, own host lease DELETE followed by unauthenticated-after-revocation check, tracks/PC states, both contexts/browser close. Capture pass/fail and exact source/harness identity; release GPU on either outcome.
+
+Preparation: `node --check tools/s03-production-preview.mjs`; `node tools/s03-production-preview.mjs --prepare` (no browser/import/network); absent `S03_GPU_RELEASED=yes` refuses execution before Playwright import. After root's explicit slot grant: `S03_GPU_RELEASED=yes node tools/s03-production-preview.mjs` exactly once. Artifact location is printed before launch under `raw/verification/s03-production-preview-<timestamp>/result.json`.
+
+This document is requested scope/preparation, not evidence of a completed run. Results belong in a separate report after the attempt.

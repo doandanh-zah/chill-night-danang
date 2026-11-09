@@ -1,0 +1,22 @@
+{
+  "captureExecutionHead": "2a0e355eaec146842073a6b9dec238a1d6313df5",
+  "actorAssetSourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
+  "captureCommand": "S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs",
+  "observedCaptureExitCode": 0,
+  "completionLog": "S06 cuff-low capture completed: 1 screenshots; robe-low-verification.json",
+  "completionLogEmittedAfterAwaitedBrowserClose": true,
+  "observedOwnedViteStopExitCode": 130,
+  "portQuery": "lsof -nP -iTCP:5266 -sTCP:LISTEN",
+  "portQueryExitCode": 1,
+  "portQueryStdout": "",
+  "ownedPort5266Listening": false,
+  "browserFixturesClosed": true,
+  "devServerClosed": true,
+  "releasedTo": "S04",
+  "furtherGpuWorkPlanned": false,
+  "image": "docs/miquang-v2/s06-evidence/robe-cuff-capture-late-low.png",
+  "imageSha256": "d582fe076b32589142a2dda183aa7abeb8b11f07e6206c8b80d9fef61302fe3a",
+  "report": "docs/miquang-v2/s06-evidence/robe-low-verification.json",
+  "reportSha256": "2e4a786cd26fb89ab09b40765e2895a657a6b27c2ed19ed411501a536b6b219a",
+  "scope": "Observed tool exit results plus post-close log and port query; no additional browser or GPU work."
+}

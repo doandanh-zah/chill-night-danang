@@ -4,6 +4,8 @@
 
 ## Confirmed by user
 
+**Latest explicit correction:** the user does NOT request Cô Ba/N1. Do not carry that earlier character selection, ageing/clothing work or named character storyline into this redesign. Use a generic pursuer role with the new ghost asset required by the current brief; inspect the actual ghost GLB in glb new. The coordinator's earlier N1/Cô Ba assignment was an error and is withdrawn.
+
 - Fix half-built/missing city walls; the city must read as Đà Nẵng, with continuous streets/buildings, river and recognizable Cầu Rồng/landmarks. Unity geography is a starting point, not permission to preserve broken walls or old restricted play area.
 - Remove old eggs/naming/soul stories, ritual clues and old victory flow entirely from ACTIVE gameplay. Build conventional ghost pursuit throughout the new loop. No story-selection overload.
 - Use the user's new ghost and player models, with proper animation/rig/materials; source described as Chill Night/glb new on SSD. At kickoff /Volumes listed only Macintosh HD. User has reconnected SSD and says to wait for mounting; discover read-only and preserve originals. Do not substitute an unapproved generic download and claim it is the selected model.
@@ -13,6 +15,7 @@
 - Fast motorbike bánh-bao seller with recognizable steamer/cargo/loudspeaker/rider and intelligible familiar Vietnamese call. Players must intercept the route to stop him and buy; do not use an offscreen menu summon or an impossible faster-than-player chase with no crossing window. Bánh bao is a required offering; the cooking itself remains mì Quảng.
 - Occasional fictional rowdy-boy convoy with phóng-lợn props drives on roads; telegraph approach with audio/headlights and enough time/sidewalk room to move aside. This is an avoidance hazard, not player combat.
 - Brighter useful flashlight, realistic/finished readable item art, no cube placeholders counted as finished assets. Optimize all scene/art budgets for browser performance.
+- Add restrained worn VHS/analog glitch atmosphere and a more organic, aged Vietnamese street soundscape; the current audio feels too modern to the user. See ATMOSPHERE.md for ownership, direction, readability/mic constraints and acceptance.
 - Keep up to eight network players and mic across networks; same run must work solo. Existing public demo stays live until a reviewed replacement passes combined checks.
 
 ## Round decisions for implementation (tunable, not facts about real ritual)

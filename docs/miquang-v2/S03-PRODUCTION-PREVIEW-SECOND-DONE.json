@@ -1,0 +1,20 @@
+{
+  "completedAt": "2026-11-09T19:19:23.645Z",
+  "gpuReleased": true,
+  "attemptNumber": 2,
+  "newAttemptsAuthorizedThisTurn": 1,
+  "browserClosed": true,
+  "contextsClosed": 2,
+  "allCapturedTracksEnded": true,
+  "allPcsClosed": true,
+  "ownHostLeaseRevoked": true,
+  "noLocalServerStarted": true,
+  "passed": true,
+  "acceptance": "Two public production Game HUDs/clocks/data and two synthetic mic RTP directions over forced TURN; not complete gameplay or physical devices",
+  "source": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "harness": "c3df45451b8076c7dc0f61ac0bf37dbfb4c7e0d0",
+  "resultSha256": "bbe3bbc78e79b387d323560764e8e08bd1a2748738286dd8fe90550def33646c",
+  "httpEncodedBytes": 52926901,
+  "sampledCandidateBytes": 726396,
+  "elapsedMs": 21172
+}

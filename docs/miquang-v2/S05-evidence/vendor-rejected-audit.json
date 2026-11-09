@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "sourceVerified": false,
+  "decodeRequested": false,
+  "decoded": [],
+  "agentListening": "not performed",
+  "userDecision": "rejected",
+  "intelligibilityApproved": false,
+  "runtimeSpeechEnabled": false,
+  "scope": "File/provenance/decoder evidence, not confirmation of spoken words"
+}

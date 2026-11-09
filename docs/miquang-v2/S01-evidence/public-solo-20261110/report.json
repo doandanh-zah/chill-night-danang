@@ -1,0 +1,109 @@
+{
+  "plan": {
+    "site": "https://chillnight-miquang-preview-20261110.onrender.com",
+    "source": "8dfeb0476515f70495fa73d6bd892683ee763293",
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "attempts": 1,
+    "contexts": 1,
+    "videoMs": 20000,
+    "inputTickMs": 40,
+    "wallMs": 90000,
+    "scenarioMs": 72000,
+    "httpBytes": 33554432,
+    "stopHttpBytes": 29360128,
+    "mic": false,
+    "uiOnly": true,
+    "localServer": false
+  },
+  "declaredDeployedSource": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "harnessCommit": "457bd7eb554c5cdd4d2d8d913323c5ac2ba0045b",
+  "harnessHashes": {
+    "miquang-public-camera.mjs": "3329475d66062748d2db9bab14d671d0cdc9b568e2c6a86950fb72ab83bdf882",
+    "miquang-public-camera-policy.mjs": "48998a68b9a6e0a4921398a7c744bddcc9e901886021ded7a5ac8be85a360aa2"
+  },
+  "startedAt": "2026-11-09T19:17:00.842Z",
+  "passed": false,
+  "stage": "solo-ui",
+  "inputs": [],
+  "screenshots": [
+    {
+      "name": "01-title.png",
+      "atMs": 14068
+    },
+    {
+      "name": "02-ingame.png",
+      "atMs": 16904
+    }
+  ],
+  "errors": [],
+  "http": {
+    "cdpEncodedBytes": 26469709,
+    "sdkTransferBytes": 26513974,
+    "statuses": {
+      "200": 102
+    },
+    "cacheEvents": 0,
+    "blockedWrites": [],
+    "observedBytes": 26513974,
+    "boundary": "Max of streamed/final per-request CDP encoded receive totals and completed Playwright transfer sizes (request+response). Conservative early stop28MiB, cap32MiB; in-flight overflow is failure, not hidden. Normal browser UI resources only; no full-dist download/reload/retry. Routing passes read requests unchanged and blocks mutating HTTP methods; no response-body rewrite."
+  },
+  "cleanup": {
+    "uiReturnedToTitle": false,
+    "contextClosed": true,
+    "browserExited": true
+  },
+  "observedEntry": [
+    {
+      "url": "https://chillnight-miquang-preview-20261110.onrender.com/",
+      "status": 200,
+      "sha256": "33cbec8d291b0bc43bb1485b5fc9b4fa142563fbe6b00c1e312acc70f4415c6b",
+      "decodedBytes": 13450
+    },
+    {
+      "url": "https://chillnight-miquang-preview-20261110.onrender.com/assets/index-DyTnO2Ko.js",
+      "status": 200,
+      "sha256": "2b1605924bb2073ac04080215d12fde3c3b883d352e7c48d48c5787919e8f103",
+      "decodedBytes": 461573
+    }
+  ],
+  "title": {
+    "title": "Chill Night Danang",
+    "url": "https://chillnight-miquang-preview-20261110.onrender.com/",
+    "ingame": false,
+    "screen": "title",
+    "clock": "00:00",
+    "lives": "♥♥♥ · Mạng chung",
+    "pointerLocked": false,
+    "viewport": [
+      1000,
+      700
+    ],
+    "canvas": [
+      1000,
+      700
+    ],
+    "qualityControlValue": "low",
+    "analogControlValue": "off",
+    "devicePixelRatio": 1
+  },
+  "gpu": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "contextLost": false
+  },
+  "failure": {
+    "stage": "solo-ui",
+    "message": "page.waitForFunction: Timeout 2500ms exceeded."
+  },
+  "video": {
+    "finalizationUnconfirmed": true
+  },
+  "wallMs": 21056,
+  "finishedAt": "2026-11-09T19:17:21.864Z",
+  "scope": "One production UI Solo, no private app handles, seed/pose/time/AI edits, microphone permission/action, local server or provider writes. Source8df is root-declared deployment provenance; observed normal entry URL/hash is recorded, no independent bundle-to-commit attestation.",
+  "budgetOrCleanupFailure": true
+}

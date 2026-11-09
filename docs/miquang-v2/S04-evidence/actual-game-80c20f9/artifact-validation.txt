@@ -1,0 +1,1 @@
+Offline copied-artifact validation: 12/12 full frame files passed finite metrics, canonical street source, exact interval/path shape, active AI/street and complete native GPU samples. No browser or GPU launched.

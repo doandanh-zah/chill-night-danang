@@ -1,0 +1,1468 @@
+{
+ "generatedAt": "2026-11-09T15:16:24.420Z",
+ "node": "v22.23.2",
+ "qaRoot": null,
+ "counts": {
+  "PASS": 72,
+  "FAIL": 4,
+  "NOTE": 4,
+  "BLOCKED": 11
+ },
+ "provenance": {
+  "city": {
+   "stream": "s01",
+   "root": "/private/tmp/chillnight-miquang-v2-20261109/s01",
+   "head": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+   "wipFiles": 2,
+   "files": {
+    "src/miquang/city/anchors.js": "527aba9308058221b4ffefa01dfe6b34ec457177e0d9f6fe9fa2a474da191d97",
+    "src/level.js": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f",
+    "src/street-space.js": "89b8c15c43baeb539d218e87764a4f44cfbc02c940004d7409a43cc5cc3b1ac0"
+   },
+   "mode": "moving-WIP-worktree"
+  },
+  "game": {
+   "stream": "s02",
+   "root": "/private/tmp/chillnight-miquang-v2-20261109/s02",
+   "head": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+   "wipFiles": 4,
+   "files": {
+    "src/miquang/gameplay/authority.js": "a1c5af0ecfc9a5d2366f37fc88b6663c3a2cdbaa3de282f083903128814fee90",
+    "src/miquang/gameplay/adapters.js": "b17acd83dd4278c68f7744a4109f49e9038036b8bb7be4b352681494b31999b0",
+    "src/miquang/gameplay/validation.js": "5278b7876289644af8a98573f06adc23f4fc2ab62975f02be3a52600eb0bd167",
+    "src/config.js": "e5a1d21e8cd140079e421071806889d05522bca5fa1794091f1f2863c3fcb8ce"
+   },
+   "mode": "moving-WIP-worktree"
+  },
+  "network": {
+   "stream": "s03",
+   "root": "/private/tmp/chillnight-miquang-v2-20261109/s03",
+   "head": "a41bda7409b926dc6d4569daaee8c7421870ca8c",
+   "wipFiles": 0,
+   "files": {
+    "src/miquang/network/index.js": "b97a62d21792e90b8edee93336e1abdb19f7ec010019b48fafc69994a3e34106",
+    "src/miquang/network/authority.js": "78c2f65cde8fca8dfcf9b73483b7863cb5e9fbc8b5763988fd5b703dfec58513",
+    "src/miquang/network/validation.js": "b38fe5cc5f5272e1a3e83df110268bcf06c754ccf83cee68a0a145aebb2f838e",
+    "src/miquang/network/snapshots.js": "3e05fe6551fd727c8cd591ffa52db4884d09c5a156038c76e922a4e9ef62c700",
+    "src/miquang/network/payloads.js": "fc8cb7b6e062a4db4cf1e9a9091f1c9b0a7f0b30d50fc6bca3a3ac9ae126e42d"
+   },
+   "mode": "moving-WIP-worktree"
+  },
+  "street": {
+   "stream": "s05",
+   "root": "/private/tmp/chillnight-miquang-v2-20261109/s05",
+   "head": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+   "wipFiles": 4,
+   "files": {
+    "src/miquang/street/index.js": "50411417aa4d00a70bcac4e70626e14f7433a3a358e7d183145711f0c9051249",
+    "src/miquang/street/simulation.js": "8381eb89569f292e345b271bb5addbc94a6b3e7f1911f3e8789a48589eb1da93",
+    "src/miquang/street/routes.js": "0610d2c57f46c0532ccb712a1a381cee9f352aa52a5df0d194c3005b3426a5f5",
+    "src/miquang/street/copy.js": "c31e9f9f5e1aadcffe43a64ed9ef4f3b08091f8307dcc9995d7f16fcbc29a623"
+   },
+   "mode": "moving-WIP-worktree"
+  },
+  "economy": {
+   "stream": "s07",
+   "root": "/private/tmp/chillnight-miquang-v2-20261109/s07",
+   "head": "16f689541db1fbbd339e204e329f7c641b656159",
+   "wipFiles": 0,
+   "files": {
+    "src/miquang/economy/index.js": "e4024db3699e1a9a7d0413faf9c97aab17d6c2bd9a0d69cb0d0d5eacc9ac5b75",
+    "src/miquang/economy/catalog.js": "69ffdc4539ecb21a473871b265542a4d990c17a16fe84625c5c20714a9a52cd6",
+    "src/miquang/economy/inventory.js": "9f1db3cc8eaf761af63fe40c6f29f4d546fc7b7b0186fcd1caff635ebd0b01ce",
+    "src/miquang/economy/ui.js": "377adafd3f8ff11537aeec93e2138afa34521da6508334d24ba815002ce25363"
+   },
+   "mode": "moving-WIP-worktree"
+  },
+  "ritual": {
+   "stream": "s08",
+   "root": "/private/tmp/chillnight-miquang-v2-20261109/s08",
+   "head": "65eb43bfe583de30ba4ef6d50acb1dd7df9a11b7",
+   "wipFiles": 0,
+   "files": {
+    "src/miquang/ritual/index.js": "3d5945ff9c7f547a147fb26eb4e693974ada0b8109bff5aca9811bd0c527bc3c",
+    "src/miquang/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac"
+   },
+   "mode": "moving-WIP-worktree"
+  }
+ },
+ "results": [
+  {
+   "suite": "economy",
+   "id": "E01",
+   "title": "Same actionId cannot be spent twice",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 117
+  },
+  {
+   "suite": "economy",
+   "id": "E02",
+   "title": "Replay stays refused after bounded receipt cache evicts the id",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "detail": "cache=256, refused with stale_revision",
+   "ms": 68
+  },
+  {
+   "suite": "economy",
+   "id": "E03",
+   "title": "Malformed offers/prices are refused without side effects",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 2
+  },
+  {
+   "suite": "economy",
+   "id": "E04",
+   "title": "Reducers do not mutate input (deep-frozen state, all action kinds)",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "economy",
+   "id": "E05",
+   "title": "Failed buy changes nothing: no cash, no stock, no full inventory, wrong shop",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "economy",
+   "id": "E06",
+   "title": "Two buyers race the last unit: one sale, loser unchanged",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E07",
+   "title": "Fuzz: cash and held goods conserved over random multi-player play",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "detail": "accepted=4120 refused=5734",
+   "metrics": {
+    "accepted": 4120,
+    "refused": 5734
+   },
+   "ms": 4414
+  },
+  {
+   "suite": "economy",
+   "id": "E08",
+   "title": "Every player dies/disconnects with goods: all cash and items recoverable",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "economy",
+   "id": "E09",
+   "title": "Carried cooked meal survives carrier loss",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E10",
+   "title": "Long run stays bounded: restock, receipts, replay cache, drops, snapshot",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "detail": "maxDrops=2, maxSnapshotBytes=3840",
+   "metrics": {
+    "maxDrops": 2,
+    "maxBytes": 3840
+   },
+   "ms": 200
+  },
+  {
+   "suite": "economy",
+   "id": "E11",
+   "title": "Tourist valuation: stable inside a window, reproducible, hidden from snapshot",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "economy",
+   "id": "E12",
+   "title": "Gross overprice: explicit confirm, one life request, no money or water change",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E13",
+   "title": "No money from nothing: trade lifecycle cannot be double-collected",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E14",
+   "title": "Absent host authority context fails closed",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E15",
+   "title": "8-player bound enforced at creation and join",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "medium",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E16",
+   "title": "Solo from zero cash can always fund the whole recipe, even after repeated losses",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); 20 s synthetic travel between actions; no ghost",
+   "severity": "critical",
+   "requires": [
+    "economy"
+   ],
+   "status": "PASS",
+   "detail": "recipe cost 199000; 19 buys in 22.7 game-min (lower bound, 2 losses)",
+   "metrics": {
+    "cost": 199000,
+    "minutes": 22.668333333333333
+   },
+   "ms": 11
+  },
+  {
+   "suite": "economy",
+   "id": "E17",
+   "title": "Fuel is firewood OR charcoal in public required-purchase data",
+   "evidence": "cpu-fixture",
+   "fixture": null,
+   "severity": "low",
+   "requires": [
+    "economy"
+   ],
+   "status": "NOTE",
+   "detail": "REQUIRED_PURCHASES names only firewood; charcoal route is proven functional by R02. Only S07 balance tooling reads it today; a progress UI built on it would mislabel a charcoal run.",
+   "ms": 0
+  },
+  {
+   "suite": "economy",
+   "id": "E18",
+   "title": "Fuel can be gathered in the world, not only bought (BRIEF: gather firewood/charcoal)",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "medium",
+   "requires": [
+    "economy"
+   ],
+   "status": "FAIL",
+   "detail": "no world fuel pickup exists; firewood/charcoal only appear in a kitchen shop | actual: {\"drops\":{},\"firewoodShopKind\":\"kitchen\"}",
+   "ms": 2
+  },
+  {
+   "suite": "economy",
+   "id": "E19",
+   "title": "Pricing has real negotiation risk (asking high is not a free oracle)",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "low",
+   "requires": [
+    "economy"
+   ],
+   "status": "NOTE",
+   "detail": "Offering exactly riskyAbove (60000) is safe and returns the hidden maximum (11000) as the counter. Dominant strategy: always ask 60000, then accept. Design call for S07/owner.",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R01",
+   "title": "Full solo path with firewood reaches one win request",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 91
+  },
+  {
+   "suite": "ritual",
+   "id": "R02",
+   "title": "Charcoal substitutes firewood end to end",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "ritual",
+   "id": "R03",
+   "title": "Each placement happens once; repeated placements cost nothing",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R04",
+   "title": "Replayed actionId cannot double-consume",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R05",
+   "title": "Failed inventory transaction leaves ritual untouched and is retryable",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "ritual",
+   "id": "R06",
+   "title": "Kitchen and altar progress independently and timers run unattended",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R07",
+   "title": "Interleaved two-player placements stay consistent",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R08",
+   "title": "Only one fuel is needed or accepted",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R09",
+   "title": "Carrier leaves mid final hold: cancels, nobody wins, teammates can redo",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 2
+  },
+  {
+   "suite": "ritual",
+   "id": "R10",
+   "title": "Giant elapsed jump finishes cooking but cannot complete final hold",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "ritual",
+   "id": "R11",
+   "title": "Hold needs host-observed input and presence; clients cannot run host ticks",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "ritual",
+   "id": "R12",
+   "title": "Win latches: no second request and no further actions",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "ritual",
+   "id": "R13",
+   "title": "Snapshot is JSON-safe data without host secrets",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "medium",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R14",
+   "title": "Bad setup fails closed: no guessed anchors, no recipe-swapped IDs",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R15",
+   "title": "Cooked meal survives carrier loss and reaches the altar",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "critical",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "ritual",
+   "id": "R16",
+   "title": "Reducer does not mutate frozen input",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R17",
+   "title": "Offering guards: plate first; meal must be cooked by this kitchen",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "ritual",
+   "id": "R18",
+   "title": "Non-monotonic host time and foreign rounds refused",
+   "evidence": "cpu-fixture",
+   "fixture": "QA host-commit fixture applying CONTRACT §S08 ordering with real S07 inventory; not S02 code",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "street",
+   "id": "S01",
+   "title": "Deterministic: same seed and inputs give the same street trace",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "high",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1443
+  },
+  {
+   "suite": "street",
+   "id": "S02",
+   "title": "Bánh bao rider is fast between crossings on the real route, and slows for crossings",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "high",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "FAIL",
+   "detail": "rider never exceeds sprint on the generated route: every 4 m nav vertex counts as a \"crossing\", so cruise never engages | actual: {\"maxSpeed\":3.2,\"avgSpeed\":3.18,\"playerSprint\":5.8,\"crossingFraction\":1,\"routePoints\":89}",
+   "metrics": {
+    "maxSpeed": 3.2,
+    "avgSpeed": 3.18,
+    "playerSprint": 5.8,
+    "crossingFraction": 1,
+    "routePoints": 89
+   },
+   "ms": 1540
+  },
+  {
+   "suite": "street",
+   "id": "S03",
+   "title": "Standing in the lane stops the rider; the sale window is usable",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "critical",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "stopped at t=54.9s for player at route midpoint",
+   "metrics": {
+    "arrival": 54.9
+   },
+   "ms": 1343
+  },
+  {
+   "suite": "street",
+   "id": "S04",
+   "title": "Interception reachable from each shop on foot before the rider is gone",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "high",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "NOTE",
+   "detail": "Straight-line distance shop→nearest vendor-route vertex. Route is one open road path of 89 vertices, 352 m, on the west bank. Shops within 150 m: 2/10; worst fuel-east 1034 m (178s sprint, no stamina). East-bank teams must cross the river to meet the rider. Straight-line lower bound; needs a walked route for real timing.",
+   "metrics": {
+    "rows": [
+     {
+      "id": "water-bach-dang",
+      "m": 3,
+      "walkS": 1,
+      "sprintS": 1
+     },
+     {
+      "id": "ingredients-tran-phu",
+      "m": 74,
+      "walkS": 25,
+      "sprintS": 13
+     },
+     {
+      "id": "cookware-west",
+      "m": 240,
+      "walkS": 80,
+      "sprintS": 41
+     },
+     {
+      "id": "fuel-west",
+      "m": 288,
+      "walkS": 96,
+      "sprintS": 50
+     },
+     {
+      "id": "altar-supplies-west",
+      "m": 296,
+      "walkS": 99,
+      "sprintS": 51
+     },
+     {
+      "id": "water-east",
+      "m": 671,
+      "walkS": 224,
+      "sprintS": 116
+     },
+     {
+      "id": "ingredients-east",
+      "m": 836,
+      "walkS": 279,
+      "sprintS": 144
+     },
+     {
+      "id": "cookware-east",
+      "m": 917,
+      "walkS": 306,
+      "sprintS": 158
+     },
+     {
+      "id": "fuel-east",
+      "m": 1034,
+      "walkS": 345,
+      "sprintS": 178
+     },
+     {
+      "id": "altar-supplies-east",
+      "m": 883,
+      "walkS": 294,
+      "sprintS": 152
+     }
+    ]
+   },
+   "ms": 1118
+  },
+  {
+   "suite": "street",
+   "id": "S05",
+   "title": "vendor_stop action demands a real in-front intercept",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "high",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1126
+  },
+  {
+   "suite": "street",
+   "id": "S06",
+   "title": "Convoy telegraphs before arrival and a player sprinting aside is not hit",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "critical",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "lead=6s, sprint-to-escape=0.60s over 3.5 m",
+   "metrics": {
+    "lead": 6,
+    "need": 0.6034482758620661
+   },
+   "ms": 1093
+  },
+  {
+   "suite": "street",
+   "id": "S07",
+   "title": "Staying in the road: one stable hit per wave and no chain damage",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "critical",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1102
+  },
+  {
+   "suite": "street",
+   "id": "S08",
+   "title": "Convoy route sidewalk clearance on real map",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "high",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "[{\"route\":0,\"samples\":40,\"clear\":40,\"fraction\":1},{\"route\":1,\"samples\":124,\"clear\":124,\"fraction\":1}]",
+   "metrics": {
+    "rows": [
+     {
+      "route": 0,
+      "samples": 40,
+      "clear": 40,
+      "fraction": 1
+     },
+     {
+      "route": 1,
+      "samples": 124,
+      "clear": 124,
+      "fraction": 1
+     }
+    ]
+   },
+   "ms": 1197
+  },
+  {
+   "suite": "street",
+   "id": "S09",
+   "title": "Convoy recurs \"occasionally\" (not once, not constantly) with a party on foot",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "medium",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "waves at 103, 311.2, 564, 768.8 s",
+   "metrics": {
+    "cues": [
+     103,
+     311.2,
+     564,
+     768.8
+    ]
+   },
+   "ms": 1227
+  },
+  {
+   "suite": "street",
+   "id": "S10",
+   "title": "Snapshot stays within advertised bound with full party",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "medium",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "max 2813 of 12000",
+   "metrics": {
+    "maxBytes": 2813,
+    "limit": 12000
+   },
+   "ms": 1187
+  },
+  {
+   "suite": "street",
+   "id": "S11",
+   "title": "Street reducers do not mutate frozen input",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors/collision (moving WIP); LOS callback uses S01 level.los; escapeFor is a QA nearest-clear search",
+   "severity": "medium",
+   "requires": [
+    "street",
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1062
+  },
+  {
+   "suite": "authority",
+   "id": "A01",
+   "title": "Exactly one shared pool of three lives; no per-player or tourist pool",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 3
+  },
+  {
+   "suite": "authority",
+   "id": "A02",
+   "title": "All penalty reasons draw down the same pool; loss ends once",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "authority",
+   "id": "A03",
+   "title": "Retransmitted penalty costs one life",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "authority",
+   "id": "A04",
+   "title": "Anti-chain grace: second contact during grace is free, later contact counts",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 7
+  },
+  {
+   "suite": "authority",
+   "id": "A05",
+   "title": "Overprice action end to end: one life and no double on retransmit",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 2
+  },
+  {
+   "suite": "authority",
+   "id": "A06",
+   "title": "Forged client authority fields refused",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "authority",
+   "id": "A07",
+   "title": "Win and final damage in the same tick resolve once, in event order",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 25
+  },
+  {
+   "suite": "authority",
+   "id": "A08",
+   "title": "Completing the ritual through GameAuthority wins the round",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); banh_bao injected because A11 blocks buying it",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 39
+  },
+  {
+   "suite": "authority",
+   "id": "A09",
+   "title": "S01 real anchors construct a working economy",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors, unmodified",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1043
+  },
+  {
+   "suite": "authority",
+   "id": "A10",
+   "title": "Street simulation advances under GameAuthority.tick",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); permissive QA world callbacks (no collision, LOS always true)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "street"
+   ],
+   "status": "PASS",
+   "detail": "vendor driving at 12.0 m/s after 10 s",
+   "ms": 5
+  },
+  {
+   "suite": "authority",
+   "id": "A11",
+   "title": "Intercept the rider and buy bánh bao through GameAuthority",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); permissive QA world callbacks (no collision, LOS always true)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "street"
+   ],
+   "status": "PASS",
+   "detail": "stopped after 17.8 s; vendor stock now 3",
+   "ms": 15
+  },
+  {
+   "suite": "authority",
+   "id": "A12",
+   "title": "Players at different shops in the same network tick do not refuse each other",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "high",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "FAIL",
+   "detail": "unrelated purchases from one projected economy revision should all commit | actual: {\"accepted\":1,\"refused\":[\"stale_revision\",\"stale_revision\",\"stale_revision\"]}",
+   "ms": 1
+  },
+  {
+   "suite": "authority",
+   "id": "A13",
+   "title": "Life loss returns the victim's goods and cash to a reachable drop",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 2
+  },
+  {
+   "suite": "authority",
+   "id": "A14",
+   "title": "Disconnect mid-carry: goods recover; nobody else is penalised",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "authority",
+   "id": "A15",
+   "title": "Party bound 1..8 enforced",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "medium",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "authority",
+   "id": "A16",
+   "title": "Guest snapshot restore refuses stale or impossible state",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data)",
+   "severity": "medium",
+   "requires": [
+    "game",
+    "economy",
+    "ritual"
+   ],
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "suite": "authority",
+   "id": "A17",
+   "title": "Whole solo round on GameAuthority: from zero cash to a won round",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); permissive QA world callbacks (no collision, LOS always true); teleporting bot, no ghost AI; logic reachability only, not balance",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "street"
+   ],
+   "status": "PASS",
+   "detail": "won at 7.8 game-min (teleport lower bound, no ghost)",
+   "metrics": {
+    "minutes": 7.829166666666667
+   },
+   "ms": 438
+  },
+  {
+   "suite": "authority",
+   "id": "A18",
+   "title": "Real map under S02 collision adapter: rider drives and convoy can fire",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors + S02 collisionAuthority(level); single idle player on the convoy route",
+   "severity": "critical",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "street",
+    "city"
+   ],
+   "status": "FAIL",
+   "detail": "no convoy wave in 5 min with a player on the route: S02 escapeFor only offers safeRespawns within 8 m, so S05 escapeAvailable is almost always false | actual: {\"vendorDistanceM\":954,\"maxSpeed\":3.2,\"convoyWavesIn300s\":0,\"escapeForHitsOf24RoutePoints\":0,\"rejected\":0}",
+   "metrics": {
+    "vendorDistanceM": 954,
+    "maxSpeed": 3.2,
+    "convoyWavesIn300s": 0,
+    "escapeForHitsOf24RoutePoints": 0,
+    "rejected": 0
+   },
+   "ms": 1992
+  },
+  {
+   "suite": "authority",
+   "id": "A19",
+   "title": "Real owner snapshots satisfy S02 section validators",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); permissive QA world callbacks (no collision, LOS always true)",
+   "severity": "high",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "street"
+   ],
+   "status": "PASS",
+   "ms": 3
+  },
+  {
+   "suite": "authority",
+   "id": "A20",
+   "title": "Measured refusal rate: eight players acting with 150 ms-old economy revisions",
+   "evidence": "cpu-fixture",
+   "fixture": "QA fixture anchors (invented coordinates, not S01 data); permissive QA world callbacks (no collision, LOS always true); scripted clients, simulated latency, not a network test",
+   "severity": "high",
+   "requires": [
+    "game",
+    "economy",
+    "ritual",
+    "street"
+   ],
+   "status": "NOTE",
+   "detail": "9% of intents refused as stale_revision (20/223); other refusals {\"stale_revision\":20,\"cooldown\":2,\"out_of_stock\":155}. Each refusal needs a new actionId and retry, so it is latency-felt rather than lost money.",
+   "metrics": {
+    "sent": 223,
+    "stale": 20,
+    "other": 157,
+    "reasons": {
+     "stale_revision": 20,
+     "cooldown": 2,
+     "out_of_stock": 155
+    },
+    "stalePct": 9,
+    "ratePerPlayerPerSec": 0.5,
+    "projectionAgeMs": 150
+   },
+   "ms": 219
+  },
+  {
+   "suite": "authority",
+   "id": "L01",
+   "title": "No legacy egg/naming/soul/Cô Ba content in player-facing data",
+   "evidence": "cpu-fixture",
+   "fixture": "Reads exported player-facing strings and live objective output, not source text",
+   "severity": "high",
+   "requires": [
+    "ritual",
+    "economy",
+    "street"
+   ],
+   "status": "PASS",
+   "ms": 2
+  },
+  {
+   "suite": "network",
+   "id": "N01",
+   "title": "Replayed packet is applied once per actor",
+   "evidence": "cpu-fixture",
+   "fixture": "Scripted in-process peers; no network, not physical-device evidence",
+   "severity": "critical",
+   "requires": [
+    "network"
+   ],
+   "status": "PASS",
+   "ms": 160
+  },
+  {
+   "suite": "network",
+   "id": "N02",
+   "title": "Client cannot author identity, position, time, money or lives",
+   "evidence": "cpu-fixture",
+   "fixture": "Scripted in-process peers; no network, not physical-device evidence",
+   "severity": "critical",
+   "requires": [
+    "network"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "network",
+   "id": "N03",
+   "title": "Unknown peer and over-limit ledgers fail closed",
+   "evidence": "cpu-fixture",
+   "fixture": "Scripted in-process peers; no network, not physical-device evidence",
+   "severity": "high",
+   "requires": [
+    "network"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "network",
+   "id": "N04",
+   "title": "Snapshot schema: one life integer 0..3, no per-player lives, ≤8 players",
+   "evidence": "cpu-fixture",
+   "fixture": "Scripted in-process peers; no network, not physical-device evidence",
+   "severity": "critical",
+   "requires": [
+    "network"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "network",
+   "id": "N05",
+   "title": "Snapshot receiver trusts only the host and only rising revisions",
+   "evidence": "cpu-fixture",
+   "fixture": "Scripted in-process peers; no network, not physical-device evidence",
+   "severity": "high",
+   "requires": [
+    "network"
+   ],
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "suite": "world",
+   "id": "W01",
+   "title": "Every anchor is finite, unique, clear of solids and on walkable ground",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real generated level and anchors (moving WIP)",
+   "severity": "critical",
+   "requires": [
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "41 anchors",
+   "ms": 1006
+  },
+  {
+   "suite": "world",
+   "id": "W02",
+   "title": "All gameplay anchors are reachable on foot from spawn on the same walk graph",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real generated level and anchors (moving WIP)",
+   "severity": "critical",
+   "requires": [
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "reachable cells 48981",
+   "ms": 1068
+  },
+  {
+   "suite": "world",
+   "id": "W03",
+   "title": "S01 shops become a complete S07 economy through the integration adapter",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real anchors through S02 economyAnchors adapter",
+   "severity": "critical",
+   "requires": [
+    "city",
+    "economy",
+    "game",
+    "street"
+   ],
+   "status": "PASS",
+   "ms": 1044
+  },
+  {
+   "suite": "world",
+   "id": "W04",
+   "title": "Altar is on public ground, not traffic, faces and sits by Cầu Rồng",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real generated level and anchors (moving WIP)",
+   "severity": "high",
+   "requires": [
+    "city"
+   ],
+   "status": "PASS",
+   "detail": "altar 28.2 m from nearest bridge end",
+   "metrics": {
+    "dist": 28.234730386529364
+   },
+   "ms": 1009
+  },
+  {
+   "suite": "world",
+   "id": "W05",
+   "title": "Interaction anchors are within S02 interaction radius of a standing point",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real generated level and anchors (moving WIP)",
+   "severity": "high",
+   "requires": [
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1042
+  },
+  {
+   "suite": "world",
+   "id": "W06",
+   "title": "Both banks served: water and ingredients on each side of the river",
+   "evidence": "cpu-real-map-data",
+   "fixture": "S01 real generated level and anchors (moving WIP)",
+   "severity": "medium",
+   "requires": [
+    "city"
+   ],
+   "status": "PASS",
+   "ms": 1032
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "V01",
+   "title": "Closed building walls in every camera heading",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "Needs S01 scene render; GPU queue owned by S01/S04 and C3 was told not to benchmark alongside them."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "V02",
+   "title": "Flashlight readability at distance, on items and faces",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "Needs integrated render plus S04 torch; S04 reports light probe pending visual measurement."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "V03",
+   "title": "Item visuals (C2 adapter) under street light and torch",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "Phase 2, after C2 is pushed."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "V04",
+   "title": "Whole solo round played end to end in the browser, ghost live",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "No integrated Game (S02 Game/main wiring not yet delivered)."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "V05",
+   "title": "Two-context co-op in one browser with real Net",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "No integrated build."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "V06",
+   "title": "Eight contexts, one machine: packet and economy regression",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "No integrated build; one-machine contexts are not eight devices."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "M01",
+   "title": "Voice across peers using scripted fake microphones",
+   "evidence": "scripted-fake-microphones",
+   "status": "BLOCKED",
+   "detail": "No integrated build; fake microphones prove signalling only."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "P01",
+   "title": "Physical phones: FPS, heat, touch",
+   "evidence": "physical-device",
+   "status": "BLOCKED",
+   "detail": "Requires owner hardware."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "P02",
+   "title": "Eight devices on different networks with relay and mic",
+   "evidence": "physical-device",
+   "status": "BLOCKED",
+   "detail": "Requires owner hardware and networks."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "P03",
+   "title": "Bánh bao call intelligibility by ear; ghost/convoy audio",
+   "evidence": "physical-device",
+   "status": "BLOCKED",
+   "detail": "Requires listening on real speakers; S05 reports no approved voice asset."
+  },
+  {
+   "suite": "not-runnable-yet",
+   "id": "G01",
+   "title": "Ghost pursuit progresses while culled; capture reaches loseTeamLife once",
+   "evidence": "scripted-browser",
+   "status": "BLOCKED",
+   "detail": "No V2 AI integration delivered yet."
+  }
+ ]
+}

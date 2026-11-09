@@ -1,0 +1,31 @@
+{
+  "revision": "2fb660908656b07246a8d1008ce54080c6fa91ce",
+  "scope": "actual V2 AudioEngine+adapter OfflineAudioContext, no game/browser WebGL/human hearing",
+  "settings": {
+    "master": 0.8,
+    "ambient": 0.6,
+    "sfx": 0.65
+  },
+  "events": [
+    {
+      "at": 4,
+      "kind": "failure",
+      "accepted": true
+    },
+    {
+      "at": 4.3,
+      "kind": "jumpscare",
+      "accepted": false
+    },
+    {
+      "at": 12.2,
+      "kind": "failure-after-stop",
+      "accepted": false
+    }
+  ],
+  "calmRMS": 0.006442414355486994,
+  "chaseRMS": 0.004035997416441998,
+  "captureWindowRMS": 0.019011390154827744,
+  "peak": 0.0897669866681099,
+  "tailRMS": 0
+}

@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><base href="/"><title>S04 — Màu băng cũ (fixture)</title>
+<style>body{margin:0;background:#070a12;color:#fff;font:14px system-ui}canvas{display:block}aside{position:fixed;z-index:2;left:16px;top:16px;padding:16px;background:#171b20;border:1px solid #92979e;max-width:320px}label{display:block;margin:10px 0}button,select{padding:6px;margin:3px;color:#fff;background:#303942;border:1px solid #92979e}small{display:block;color:#cbd0d5;line-height:1.5}</style>
+<aside><strong>Băng cũ — xem thử render</strong><small>Fixture bản đồ, không có gameplay/AI. Bảng này ở ngoài canvas.</small>
+<label>Mức hiệu ứng <select id="mode"><option value="0">Tắt</option><option value="0.35" selected>Nhẹ</option><option value="0.7">Băng cũ</option></select></label>
+<label><input type="checkbox" id="reduced"> Giảm chuyển động</label>
+<button data-event="threat">Nguy hiểm</button><button data-event="capture">Bị bắt</button><button id="view">Góc phố kế tiếp</button><small id="status">Đang tải…</small></aside>
+<script type="module">
+import '/tools/s04-render/scene.js';
+const s=window.s04;let i=0,start=performance.now();s.place(s.route()[i]);
+function settings(){s.post.setAnalog({intensity:Number(document.querySelector('#mode').value),reducedMotion:document.querySelector('#reduced').checked});}
+document.querySelector('#mode').onchange=settings;document.querySelector('#reduced').onchange=settings;
+document.querySelectorAll('[data-event]').forEach(button=>button.onclick=()=>{document.querySelector('#status').textContent=s.post.triggerAnalog(button.dataset.event)?'Tracking ngắn; đang nghỉ 6 giây.':'Đang nghỉ giữa hai lần nhiễu.';});
+document.querySelector('#view').onclick=()=>{i=(i+1)%s.route().length;s.place(s.route()[i]);};
+document.querySelector('#status').textContent='Sẵn sàng — chuyển Tắt/Nhẹ/Băng cũ để so sánh.';
+function frame(){s.post.render((performance.now()-start)/1000,0,0,0);requestAnimationFrame(frame);}requestAnimationFrame(frame);
+</script></html>
