@@ -18,10 +18,10 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
     scene.add(a.root);actors.set(id,a);return a;
   }
   function valid(s) {
-    if(!s||s.version!==STREET_VERSION||typeof s.roundId!=='string'||!Number.isSafeInteger(s.revision)||!finite(s.now)||typeof s.active!=='boolean'||!Array.isArray(s.tourists)||s.tourists.length>12||!Array.isArray(s.convoy?.riders)||s.convoy.riders.length>5||!Array.isArray(s.cues)||s.cues.length>12)return false;
+    if(!s||s.version!==STREET_VERSION||typeof s.roundId!=='string'||!s.roundId.length||s.roundId.length>96||!Number.isSafeInteger(s.revision)||s.revision<0||!finite(s.now)||s.now<0||typeof s.active!=='boolean'||!Array.isArray(s.tourists)||s.tourists.length>12||!Array.isArray(s.convoy?.riders)||s.convoy.riders.length>5||!Array.isArray(s.cues)||s.cues.length>12)return false;
     try{if(new TextEncoder().encode(JSON.stringify(s)).length>STREET_LIMITS.maxSnapshotBytes)return false;}catch{return false;}
     const list=[s.vendor,...s.tourists,...s.convoy.riders.filter(r=>r.active)];
-    return list.every(p=>p&&typeof p.id==='string'&&p.id.length<=128&&finite(p.x)&&finite(p.z)&&finite(p.yaw))&&s.cues.every(e=>typeof e.eventId==='string'&&e.eventId.length<=160&&finite(e.at)&&finite(e.expiresAt)&&(!e.position||(finite(e.position.x)&&finite(e.position.z)))&&(!e.actorIds||(Array.isArray(e.actorIds)&&e.actorIds.length<=8&&e.actorIds.every(id=>typeof id==='string'&&id.length<=96)))&&e.at<=s.now&&e.expiresAt>=e.at);
+    return list.every(p=>p&&typeof p.id==='string'&&p.id.length<=128&&finite(p.x)&&finite(p.z)&&finite(p.yaw))&&s.cues.every(e=>typeof e?.kind==='string'&&e.kind.length<=48&&typeof e.eventId==='string'&&e.eventId.length<=160&&finite(e.at)&&finite(e.expiresAt)&&(!e.position||(finite(e.position.x)&&finite(e.position.z)&&(e.position.y===undefined||finite(e.position.y))))&&(!e.actorIds||(Array.isArray(e.actorIds)&&e.actorIds.length<=8&&e.actorIds.every(id=>typeof id==='string'&&id.length<=96)))&&e.at<=s.now&&e.expiresAt>=e.at);
   }
   return {
     update(snapshot,dt,camera) {
