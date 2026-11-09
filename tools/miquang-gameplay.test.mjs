@@ -46,3 +46,23 @@ test('mobile-vendor sale validates both modules and commits no street state when
  assert.equal(action(g,'vendor_buy',{shopId:street.VENDOR_ID,itemId:'banh_bao',qty:1}).reason,'insufficient_cash');assert.equal(g.run.street.revision,before);g.run.economy.wallets.p0=10000;assert.equal(action(g,'vendor_buy',{shopId:street.VENDOR_ID,itemId:'banh_bao',qty:1}).accepted,true);assert.equal(g.run.economy.inventories.p0.banh_bao,1);assert.equal(g.run.street.revision,before+1);
 });
 test('shop respite expires and cannot be extended by camping or rapid re-entry',()=>{const g=create();const p=g.run.players.p0;assert.equal(p.interactionSafeUntil,4000);advance(g,5000);assert.equal(p.interactionSafeUntil,4000);g.setPose('p0',{x:10,z:0});g.tick(.05);g.setPose('p0',{x:0,z:0});g.tick(.05);assert.equal(p.interactionSafeUntil,4000);});
+// Import the actual Game class without constructing a renderer or city scene.
+// Only Input's module-level coarse-pointer probe needs these browser globals.
+globalThis.matchMedia=()=>({matches:false});globalThis.window={};
+const {Game}=await import('../src/game.js');
+test('actual Game terminal path publishes once before ending and real S03 receiver ends guest',()=>{
+ for(const phase of ['won','lost']){
+  const host=create(3);Object.setPrototypeOf(host,Game.prototype);host.myId='p0';host.finished=false;host.destroyed=false;
+  const guest=Object.create(Game.prototype);Object.assign(guest,{isHost:false,destroyed:false,finished:false,myId:'p0',run:structuredClone(host.snapshot()),modules:host.modules,players:new Map(Object.values(host.run.players).map(p=>[p.id,{...p,track:{push(){}}}])),lastRecovery:0,displayLives:3,me:{x:0,z:0,settle(){},applyCamera(){}},renderProjection:null});
+  const order=[];host.ui={close(){order.push('host-close');}};guest.ui={close(){order.push('guest-close');}};host.onEnd=()=>order.push('host-end');guest.onEnd=()=>order.push('guest-end');
+  const validators=createSectionValidators({anchors,playerIds:Object.keys(host.run.players),streetVersion:street.STREET_VERSION}),receiver=network.createSnapshotReceiver({hostPeerId:'host',roundId:host.run.roundId,sectionValidators:validators});
+  let broadcasts=0;host.network={publishSnapshot(s){broadcasts++;order.push('publish');const received=receiver.receive('host',network.makeSnapshotEnvelope(s));assert.equal(received.accepted,true,received.reason);guest.receiveSnapshot(received.snapshot);return{accepted:true};}};
+  host.netT=0; // Ending occurs before the next normal 15Hz publication.
+  if(phase==='won')host.finish('won');else{hit(host,'end0','ghost_capture','p0');hit(host,'end1','convoy_hit','p1');hit(host,'end2','tourist_overprice','p2');}
+  host.checkEnd();host.checkEnd();assert.equal(broadcasts,1);assert.equal(guest.run.phase,phase);assert.equal(guest.finished,true);assert.equal(host.finished,true);assert.ok(order.indexOf('publish')<order.indexOf('host-end'));assert.equal(order.filter(x=>x==='guest-end').length,1);
+ }
+});
+test('actual Game update samples readonly voice once per active frame and stops when finished',()=>{
+ let sampled=0;const g=Object.create(Game.prototype);Object.assign(g,{started:true,destroyed:false,finished:false,time:0,isHost:true,myId:'p0',audio:{},voice:{sample(){sampled++;return .4;},enableMic(){throw Error('Unexpected mic permission request');}},projection:()=>({players:{}})});
+ g.update(.016);g.update(.016);assert.equal(sampled,2);g.finished=true;g.update(.016);assert.equal(sampled,2);
+});
