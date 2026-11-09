@@ -1,0 +1,64 @@
+✔ [CPU module] audio routing: a stable life ID plays the capture sting once, alias included; foreign round refused
+✔ [CPU module] audio routing: capture is independent of the ordinary failure and breath cooldown, generic failure never creates capture
+✔ [CPU module] audio routing: terminal stop leaves the capture source running and an ordinary stop ends it
+✔ [CPU module] FINDING F4: audio dedupe does not survive a stop and same-round restart
+✔ [CPU module] capture clock: wrong victim, reason, round, unaccepted and duplicate receipts are refused
+✔ [CPU module] capture clock: effect ends by the contract duration at any frame rate and consumes overlapping receipts
+✔ [CPU module] browser runner defaults to a no-launch plan and refuses --run without a grant
+✔ [CPU module] grant must match the exact source SHA and fixture must declare the short real TURN lease
+✔ [CPU module] browser assessment accepts a coherent trace and fails closed on each defect it exists to catch
+✔ [CPU module] control main@2fb6609 + net@2fb6609, guest-initiated rotation: reproduces the recorded exit
+✔ [CPU module] control main@2fb6609 + net@2fb6609, host-initiated rotation: reproduces the same exit
+✔ [CPU module] control main@2fb6609 + net@3aacaee: the sender fix alone closes the path
+✔ [CPU module] control main@checkpoint + net@2fb6609: main sending the header alone also closes the path
+✔ [CPU module] control main@checkpoint + net@checkpoint, guest-initiated rotation: closed
+✔ [CPU module] exit A: dead link plus three dropped resume attempts leaves through hostlost to the title screen
+✔ [CPU module] exit B: a 401 heartbeat after the member is removed leaves through session-expired
+✔ [CPU module] exit C: restarting the network service ends the round for every client despite healthy data links
+✔ [CPU module] exit D: a host-side close the guest cannot see expires the guest after the 12 s grace
+✔ [CPU module] exit E: a member-check service outage during a real link loss is reported to the guest as unauthorized and ends the round
+✔ [CPU module] no exit: the same service outage during a healthy make-before-break rotation keeps the guest playing
+✔ [CPU module] exit F: a mismatched stamped header still leaves, with the version message rather than the started one
+✔ [CPU module] only the host Again button returns a guest to the actual lobby
+✔ [CPU module] a guest that missed the final snapshot converges to the end panel on resume, silently
+✔ [CPU module] FINDING F2: a guest resuming after the host pressed Again receives nothing and is left in a dead round
+✔ [CPU module] FINDING F3: a live capture on the first snapshot after a healthy rotation starts is silently primed
+✔ [CPU module] FINDING F3b: a rotation cancels a jumpscare already on screen
+✔ [CPU module] directed starts stay canonical for every resumed round message
+✔ [CPU module] accepted losses append exactly-keyed events in remaining order, final event retained at terminal
+✔ [CPU module] replayed penalty ID spends no life and appends nothing, even after the grace window
+✔ [CPU module] grace-protected, wrong-time, unknown-reason, unknown-actor and post-terminal penalties do not append
+✔ [CPU module] a guest action cannot carry or request a life event through the real host gate
+✔ [CPU module] the wire validator rejects every malformed ledger shape
+✔ [CPU module] reader: first receive primes silently, later entries once in ledger order, captureEvents local ghost only
+✔ [CPU module] reader refuses replayed revision, regressing clock, rewritten history, wrong host, wrong round and roster drift
+✔ [CPU module] explicit prime requires a fresh projection; beginRound is the only round reset and close is final
+✔ [CPU module] full snapshot receiver: invalid high revision does not advance, wrong host and rewritten history are refused
+✔ [CPU module] ghost capture of a guest: only that guest gets face and capture cue; teammates get caption and generic cue
+✔ [CPU module] ghost capture of the host: host gets the face; a guest teammate does not
+✔ [CPU module] non-ghost penalties never fabricate a face or capture cue, including for the victim
+✔ [CPU module] final life on a guest: face first, end panel deferred only for the victim, terminal state once and immediate
+✔ [CPU module] final-life reveal with no rendered frames still ends through the bounded watchdog
+✔ [CPU module] leaving during the final reveal clears the pending end panel
+✔ [CPU module] retransmitted and later-revision snapshots do not replay the face, the cue or spend a life
+✔ [CPU module] backgrounded client stays silent and is not retro-scared on foreground; next capture plays once
+✔ [CPU module] reduced motion from the Main media query reaches the capture clock: no kick, tear or flash on a real capture
+✔ [CPU module] guest heartbeat ICE rotation resumes through the same Game with a canonical directed start
+✔ [CPU module] host heartbeat ICE rotation reaches the guest through _ice and resumes the same round
+✔ [CPU module] guest and host rotating in the same heartbeat cycle both resume without leaving
+✔ [CPU module] repeated rotations keep the round, revision monotonic, no resend-driven exits
+✔ [CPU module] a real link loss inside the 12 s grace resumes the same round
+✔ [CPU module] a capture before rotation is not replayed by the directed start, snapshot or ready round-trip
+✔ [CPU module] a capture missed during a link gap is primed silently; the next capture plays exactly once
+(node:21467) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ [CPU module] action retransmit across a resume cannot spend again
+✔ [CPU module] NetworkSession with the shipped 600 s TTL and 90 s lease first refreshes ICE at the 540 s heartbeat
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83560.06975
