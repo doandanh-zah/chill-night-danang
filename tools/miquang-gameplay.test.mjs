@@ -66,3 +66,13 @@ test('actual Game update samples readonly voice once per active frame and stops 
  let sampled=0;const g=Object.create(Game.prototype);Object.assign(g,{started:true,destroyed:false,finished:false,time:0,isHost:true,myId:'p0',audio:{},voice:{sample(){sampled++;return .4;},enableMic(){throw Error('Unexpected mic permission request');}},projection:()=>({players:{}})});
  g.update(.016);g.update(.016);assert.equal(sampled,2);g.finished=true;g.update(.016);assert.equal(sampled,2);
 });
+
+test('actual recovery projection accepts cash above item cap and pooled team cash through S02 validator',()=>{
+ const g=create(8),validators=createSectionValidators({anchors,playerIds:Object.keys(g.run.players),streetVersion:street.STREET_VERSION});
+ g.run.economy.wallets.p0=105000;hit(g,'rich-capture');let snapshot=g.snapshot();assert.ok(Object.values(snapshot.economy.drops).some(d=>d.itemId===null&&d.qty===105000));
+ assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,true);
+ // Recovery merges cash at one site; the maximum is team totalCash, not one wallet.
+ g.run.economy.drops={};for(const id of Object.keys(g.run.players)){g.run.economy.wallets[id]=10000000;g.playerUnavailable(id);}
+ snapshot=g.snapshot();const cash=Object.values(snapshot.economy.drops).find(d=>d.itemId===null);assert.equal(cash.qty,80000000);assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,true);
+ cash.qty=80000001;assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,false);
+});
