@@ -1,4 +1,4 @@
-# S06 actors report — implementation ready, visual verification queued
+# S06 actors report — CPU skin correction passed, visual recapture pending
 
 2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Reviewed implementation SHA: `832c1dfcbef1489f4d01455b44bd419d069862f7` (includes initial `fe43fd5af5b5d93a1e28e760c1adc379eab2c203`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
@@ -8,7 +8,7 @@
 - Copied source originals to local ignored staging, inspected GLB structure/metadata/textures, and compared selected ghost SHA256 with the untouched SSD file: `23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed`.
 - Correct ghost: Ghost (3d-inktober2019), rocco_caprio, embedded CC BY 4.0 author/source/licence. Source is a **static** 56,081,920-byte sculpture, 355,584 triangles, four primitives, six 4096px images, **no supplied rig/skin/animations**.
 - Added a new 21-joint skin and seven authored in-place motions (idle/walk/run/turn/chase/capture/death) to the selected mesh. Source look/texture retained; opaque material repair removes global transparent sorting, no white emissive overlay. These are original authored motions, not supplied/mocap clips.
-- High: 4,462,444 bytes / 49,777 triangles / six 1024 textures. Low: 1,467,112 bytes / 12,442 triangles / six 512 textures. Estimated decoded RGBA textures with mips: 32 MiB High + 8 MiB Low; player fallback adds its existing texture budget. Both loaded for the switchable ghost LOD; this is not peak measured browser memory.
+- High: 4,462,444 bytes / 49,777 triangles / six 1024 textures. Low: 1,486,700 bytes / 12,439 triangles / six 512 textures. Estimated decoded RGBA textures with mips: 32 MiB High + 8 MiB Low; player fallback adds its existing texture budget. Both loaded for the switchable ghost LOD; this is not peak measured browser memory.
 - Added frozen actor adapters; shared-resource/deferred-disposal lifetime; LOD/shadow/cull thresholds; world light vectors and on for S04; first-person self-hide and reveal/camera-clearance metadata for S02.
 - Original unbranded underbone/rider assembly: spoked wheels, fork/shocks, step-through shield, saddle, engine/exhaust, mirrors/lights, helmeted clothed rider, rear rack, two-tier stainless steamer with seams/handles/lid/fasteners, cargo box, horn, Vietnamese rear sign. Convoy variant carries a fictional noninteractive prop. Original authored geometry/motion additions CC0, source ghost remains CC BY.
 - Vendor geometry: High 16,744 triangles; Low 6,496; 21 CPU mesh draws / 22 with browser sign. Convoy: 10,556 / 5,360 triangles. No paid assets/software and no model downloads.
@@ -35,3 +35,16 @@ Evidence: `s06-evidence/http-verification.json`, `street-cpu-integration.json`, 
 - New geometric skin/motion requires visual/art/gait review. Rider is original **stylized** authored art; not photorealism or a scanned person/vehicle. No finished-art acceptance claim before review.
 - S01 has released; S04 currently holds GPU priority. No GPU preview/full-game benchmark was run concurrently. Capture script now enforces S04-GPU-DONE.json or an explicit root grant before launching WebGL. Studio capture is ready and queued; no screenshot invented. No phone/FPS/thermal, combined chase/capture, S05 street audio/interception or co-op acceptance proof yet.
 - S02 integrates adapters, actual camera clearance/collision and player-accessible CC BY credit; S05 owns audio/simulation; S04 owns actual pooled illumination. Root assembles/reviews release. No merge/deploy production.
+
+
+## Targeted capture found a real skin defect — correction follow-up
+
+The first permitted isolated WebGL capture found sleeve fans: a hard arm/body partition gave neighbouring cloth vertices unrelated bones. `before-capture-skin-defect.png` preserves the actual defect. The old finite/radius checks did not establish deformation quality. The old committed High asset at `f7fd145` reaches **554.03x max / 43.13x p99** edge stretch near the end of capture; the new gate rejects this actual-before metric fixture.
+
+The CPU correction separates sleeve/body regions along source mesh surfaces before choosing their bone chains. It relaxes complete weight vectors over the mesh with inverse-edge-length-squared springs (240 passes), retains four influences and treats small disconnected islands rigidly. Short scan edges receive stronger continuity constraints; no animation angle, capture reach, finite radius limit or source appearance was reduced to hide the fault. Low is solved again on its own final decimated topology instead of inheriting distorted collapsed weights. Implementation helper: `tools/miquang-actors/skin_geodesic.py`.
+
+`stretch.mjs` checks all triangle edges with rest length at least 2mm at capture times .25/.5/.65/.85/.99s. Explicit fixed limits: max≤4x and p99≤2x. Sub-2mm omissions are recorded (2,975 High / 126 Low), alongside checked edge counts. Corrected results: **High max3.8577x / p991.3137x; Low max2.0748x / p991.2741x**. High has six edges above3x at the final sample; Low has none. These are skin continuity metrics, not cloth physics or final art approval.
+
+Portable default and fresh-no-staging CPU runs now include this gate and rejection of the actual-before fixture; both PASS. New assets/manifest hashes are recorded by the package/manifest tooling. Source original remains unchanged and its prior strict SHA audit remains historical evidence.
+
+GPU was released to root/S02 while CPU authoring continued. `S06-GPU-DONE.json` explicitly says browser fixtures closed, actor appearance acceptance false, CPU capture gate passed and targeted recapture awaits a **fresh root grant**. No continuous browser/FPS loop was used during Blender/CPU iterations. Current intermediate ghost captures must not be presented as final acceptance. Vehicle/fallback art is unchanged; no new selected player has appeared.

@@ -15,7 +15,7 @@
       "id": "pursuer-high",
       "url": "assets/miquang/actors/pursuer-high.glb",
       "bytes": 4462444,
-      "sha256": "31113795e94a088086bb5ab71e935150e3dc8110f76cea0403c0e7de54916b87",
+      "sha256": "22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f",
       "triangles": 49777,
       "skinJoints": 21,
       "clips": [
@@ -70,9 +70,9 @@
     {
       "id": "pursuer-low",
       "url": "assets/miquang/actors/pursuer-low.glb",
-      "bytes": 1467112,
-      "sha256": "1589d1f50f7cc671e1c12f4bccdd31fe11c4503eac03cb091183ba3943c07f0f",
-      "triangles": 12442,
+      "bytes": 1486700,
+      "sha256": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa",
+      "triangles": 12439,
       "skinJoints": 21,
       "clips": [
         "idle",
