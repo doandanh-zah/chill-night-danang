@@ -10,7 +10,11 @@
       "90k typed offer",
       "Escape returns controls",
       "inventory",
-      "dialog bounds"
+      "dialog bounds",
+      "HUD panel separation with six items",
+      "live cooking/stock/counter updates",
+      "focused draft preserved",
+      "no 15Hz form rebuild"
     ],
     "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
   },
@@ -25,7 +29,11 @@
       "90k typed offer",
       "Escape returns controls",
       "inventory",
-      "dialog bounds"
+      "dialog bounds",
+      "HUD panel separation with six items",
+      "live cooking/stock/counter updates",
+      "focused draft preserved",
+      "no 15Hz form rebuild"
     ],
     "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
   },
@@ -40,7 +48,11 @@
       "90k typed offer",
       "Escape returns controls",
       "inventory",
-      "dialog bounds"
+      "dialog bounds",
+      "HUD panel separation with six items",
+      "live cooking/stock/counter updates",
+      "focused draft preserved",
+      "no 15Hz form rebuild"
     ],
     "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
   }

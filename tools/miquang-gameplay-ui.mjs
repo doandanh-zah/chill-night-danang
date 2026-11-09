@@ -25,7 +25,29 @@ try{for(const [width,height] of [[1280,800],[390,844],[844,390]]){
  const focused=await page.locator('input[name=risk]').boundingBox();assert.ok(focused.x>=0&&focused.x+focused.width<=width);
  await page.getByRole('button',{name:'Chào giá',exact:true}).click();assert.equal(await page.evaluate(()=>window.sent[0]?.confirmRisk),true);assert.equal(await page.evaluate(()=>window.sent[0]?.price),90000);
  await page.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);assert.equal(await page.evaluate(()=>window.game.input.enabled),true);
+ await page.evaluate(()=>{
+  const snap=window.game.projection();Object.assign(snap.economy.inventories.p0,{rice_noodles:1,pork:1,shrimp:1,seasoning:1,herbs:1});
+  window.ui.update(snap,{kitchen:{complete:false,stage:'setup',steps:[{label:'Thêm nước, tôm thịt và nêm nước dùng'}]},altar:{complete:false},final:{ready:false}});
+  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('nav-target').textContent='Quầy nước Bạch Đằng';document.getElementById('nav-detail').textContent='95 m';document.getElementById('nav-status').textContent='M · Bản đồ / chọn điểm';
+ });
+ const hud=await page.evaluate(()=>{const ids=['mq-team','mq-progress','inv','objective','night-hint','nav-guide'];return Object.fromEntries(ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[id,{x:r.x,y:r.y,right:r.right,bottom:r.bottom}];}));});
+ for(const [a,b] of [['mq-team','inv'],['mq-team','mq-progress'],['mq-progress','objective'],['objective','night-hint'],['objective','nav-guide'],['night-hint','nav-guide']]){const x=hud[a],y=hud[b];assert.ok(Math.min(x.right,y.right)-Math.max(x.x,y.x)<=1||Math.min(x.bottom,y.bottom)-Math.max(x.y,y.y)<=1,`${width}x${height}: ${a} overlaps ${b}`);}
+ await page.screenshot({path:`docs/miquang-v2/s02-evidence/dom-hud-${width}x${height}.png`});
  await page.evaluate(()=>window.ui.open({type:'inventory',title:'Túi đồ & đồng đội'}));assert.ok(await page.getByText('Đặt xuống Nước đóng chai (1)',{exact:true}).isVisible());
  await mkdir('docs/miquang-v2/s02-evidence',{recursive:true});await page.screenshot({path:`docs/miquang-v2/s02-evidence/dom-${width}x${height}.png`});
- results.push({width,height,pass:true,checks:['modal focus','invalid negative price','risk requires confirmation','90k typed offer','Escape returns controls','inventory','dialog bounds'],boundary:'DOM only; GPU/WebGL disabled; fixture game object'});await page.close();
+ const live=await page.evaluate(()=>{
+  const s=game.projection(),base={kitchen:{complete:false,stage:'setup',steps:[]},altar:{complete:false},final:{ready:false}};
+  ui.open({type:'tourist',id:'t0',title:'Chào bán nước'});const price=document.querySelector('input[name=price]');price.value='19000';price.focus();s.economy.wallets.p1=5000;ui.update(s,base);
+  const unrelatedKeptNode=document.querySelector('input[name=price]')===price;s.economy.inventories.p0.bottled_water=2;ui.update(s,base);const next=document.querySelector('input[name=price]');const focusedDraftSurvives=next.value==='19000'&&document.activeElement===next;
+  ui.open({type:'shop',id:'s0',title:'Quầy nước'});s.economy.shops.s0.stock.bottled_water=0;ui.update(s,base);const emptyDisabled=document.querySelector('#mq-form button').disabled;s.economy.shops.s0.stock.bottled_water=2;ui.update(s,base);const restockEnabled=!document.querySelector('#mq-form button').disabled;
+  game.now=0;game.modules={ritual:{getObjectives:r=>r.objectives}};s.ritual.kitchen={stage:'cooking',readyAt:1000};s.ritual.objectives={...base,kitchen:{stage:'cooking',steps:[{kind:'wait',readyAt:1000,label:'Đang nấu'}]}};
+  ui.open({type:'kitchen',id:'k0',title:'Bếp'});const wait=document.querySelector('[data-wait-until]'),before=wait.textContent;game.now=1000;ui.update(s,s.ritual.objectives);const countdownChanged=wait.textContent!==before&&wait.textContent.includes('0s');
+  s.ritual.kitchen.stage='ready';s.ritual.kitchen.readyAt=null;delete s.economy.inventories.p0.herbs;s.economy.inventories.p0.bowl_set=1;s.ritual.objectives.kitchen={stage:'ready',steps:[{kind:'serve',itemId:'bowl_set',label:'Múc mì vào tô'}]};ui.update(s,s.ritual.objectives);const readyActionVisible=document.querySelector('#mq-form button').textContent.includes('Múc mì')&&!document.querySelector('#mq-form button').disabled;
+  s.economy.tourists.t0.offer={id:'offer0',actorId:'p0',counterPrice:12000,expiresAt:1500};ui.open({type:'tourist',id:'t0',title:'Khách'});const hadCounter=document.querySelector('#mq-form button').textContent==='Đồng ý';s.economy.tourists.t0.offer=null;ui.update(s,base);const expiredCounterRemoved=!!document.querySelector('input[name=price]');
+  const first=document.querySelector('#mq-form').firstChild;for(let i=0;i<15;i++)ui.update(s,base);const noRepeatedFormRebuild=document.querySelector('#mq-form').firstChild===first;ui.close();
+  return{unrelatedKeptNode,focusedDraftSurvives,emptyDisabled,restockEnabled,countdownChanged,readyActionVisible,hadCounter,expiredCounterRemoved,noRepeatedFormRebuild};
+ });
+ for(const [check,pass] of Object.entries(live))assert.equal(pass,true,`${width}x${height}: ${check}`);
+ results.push({width,height,pass:true,checks:['modal focus','invalid negative price','risk requires confirmation','90k typed offer','Escape returns controls','inventory','dialog bounds','HUD panel separation with six items','live cooking/stock/counter updates','focused draft preserved','no 15Hz form rebuild'],boundary:'DOM only; GPU/WebGL disabled; fixture game object'});await page.close();
 }await writeFile('docs/miquang-v2/s02-evidence/dom-results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));}finally{await browser.close();}
