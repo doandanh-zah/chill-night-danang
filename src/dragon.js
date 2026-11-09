@@ -5,20 +5,22 @@ import { BRIDGE_MODEL } from './config.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { DRAGON_SHOW, dragonShowAt } from './dragon-show.js';
 import { DragonWater } from './dragon-water.js';
-import { DragonJet, flamePlumeTexture } from './dragon-jet.js';
 import { DRAGON_AXIS } from './geography.js';
 import { buildDragonHead, DRAGON_HEAD_START, maskDragonEmissionAboveDeck } from './dragon-head.js';
+import { DragonNightEffects } from './web-demo/map/dragon-night.js';
 
 // The Dragon Bridge (Cầu Rồng) from the "SMS CAU RONG" model by lenhnvl (CC BY 4.0),
 // Yellow paint stays fixed; subtle LEDs above the roadway cycle independently
 // of the fire show at the head (east end).
 export const LED_PALETTE = [
-  [1.0, 0.68, 0.15],
+  [1.0, 0.84, 0.38],
   [0.12, 1.0, 0.25],
+  [0.08, 0.8, 1.0],
   [0.12, 0.38, 1.0],
+  [0.55, 0.18, 1.0], [1.0, 0.22, 0.62], [0.9, 0.93, 1.0],
 ];
-export const LED_HOLD_SECONDS = 12;
-export const LED_FADE_SECONDS = 3;
+export const LED_HOLD_SECONDS = 7;
+export const LED_FADE_SECONDS = 2.5;
 
 export async function loadBridgeModel(onProgress) {
   const loader = new GLTFLoader();
@@ -198,7 +200,6 @@ export class DragonBridge {
     neckGeometry.setAttribute('dragonDeckClearance',new THREE.BufferAttribute(neckClearance,1));
     const neck=new THREE.Mesh(neckGeometry,this.mat);neck.name='Cổ rồng nâng — nối bệ cũ';this.group.add(neck);
     this.water=new DragonWater(this.group,world.quality);
-    this.fireJet=new DragonJet(this.group);
 
     // Fire: pooled additive sprites + a light that only burns when lit.
     this.fireLight = new THREE.PointLight(0xff7a20, 0, 30, 1.4);
@@ -206,15 +207,16 @@ export class DragonBridge {
     this.group.add(this.fireLight);
     this.particles = [];
     this.fireBudget=0;
-    this.fireRate=world.quality==='low'?70:105;
-    const fireMat = new THREE.SpriteMaterial({ map: flamePlumeTexture(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
-    for (let i = 0; i < (world.quality==='low'?128:180); i++) {
+    this.fireRate=world.quality==='low'?50:80;
+    const fireMat = new THREE.SpriteMaterial({ map: t.glowWarm, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
+    for (let i = 0; i < 120; i++) {
       const s = new THREE.Sprite(fireMat.clone());
       s.visible = false;
       this.group.add(s);
-      this.particles.push({ s, life: 0, total: 1, v: new THREE.Vector3() });
+      this.particles.push({ s, life: 0, v: new THREE.Vector3() });
     }
     this.lastT = 0;
+    if (level.night1) this.nightEffects = new DragonNightEffects(this);
   }
 
   // Compatibility with World.setPower: request one show, never continuous fire.
@@ -225,7 +227,7 @@ export class DragonBridge {
   }
   startShow(t=this.lastT) { this.showStartTime=t;this.pendingShow=false; }
 
-  update(t) {
+  update(t, camPos) {
     const dt = Math.max(0,Math.min(0.05, t - this.lastT));
     this.lastT = t;
     const duration = LED_HOLD_SECONDS + LED_FADE_SECONDS;
@@ -237,26 +239,37 @@ export class DragonBridge {
     this.ledColor.setRGB(...a.map((c, channel) => c + (b[channel] - c) * blend));
     this.mat.emissive.copy(this.ledColor);
     for(const m of this.head.ledMaterials)m.emissive.copy(this.ledColor);
+    // Per-fragment sweep follows the actual east-west span. Keep the original
+    // deck-clearance mask, including triangles crossing the roadway.
+    const state = this.night1State;
+    for (const mat of [this.mat, ...this.head.ledMaterials]) {
+      const led = mat.userData.dragonLED;
+      if (!led) continue;
+      led.uDragonLedA.value.setRGB(...a); led.uDragonLedB.value.setRGB(...b);
+      led.uDragonLedSweep.value = blend;
+      led.uDragonLedCut.value = state?.ledCut ?? 1e6;
+      mat.emissive.setRGB(...a);
+    }
 
     if(this.showStartTime==null)this.showStartTime=t+DRAGON_SHOW.firstDelay;
     if(this.pendingShow)this.startShow(t);
     this.show=dragonShowAt(t-this.showStartTime);
-    const burst=this.show.mode==='fire',water=this.show.mode==='water';
+    if (state) this.show = { mode: state.fire > 0 ? 'fire' : 'idle', pulse: state.fire, cycle: 0, key: 'night1' };
+    const burst=this.show.mode==='fire',water=!state && this.show.mode==='water';
     this.waterLevel+=((water?1:0)-this.waterLevel)*Math.min(1,dt*6);
     this.water.update(dt,water,this.mouth);
-    this.fireLevel += ((burst ? 1 : 0) - this.fireLevel) * Math.min(1, dt * 6);
-    this.fireLight.intensity = this.fireLevel * (140 + Math.random() * 45);
-    this.fireJet.update(t,this.fireLevel,this.mouth);
+    this.fireLevel += ((state ? state.fire : burst ? 1 : 0) - this.fireLevel) * Math.min(1, dt * 6);
+    this.fireLight.intensity = this.fireLevel * (90 + Math.random() * 40) + (state?.ember ? 30 : 0);
+    this.nightEffects?.update(t, dt, state || { smoke: false, ember: false }, camPos);
     this.fireBudget=burst?Math.min(4,this.fireBudget+dt*this.fireRate):0;
     for (const p of this.particles) {
       if (p.life <= 0) {
         if (this.fireBudget>=1) {
           this.fireBudget--;
-          p.life = p.total = 1.15 + Math.random() * 0.4;
+          p.life = 0.9 + Math.random() * 0.4;
           p.s.position.copy(this.mouth);
-          const speed = 24 + Math.random() * 8, spread = (Math.random() - 0.5) * 4.8;
-          p.v.set(DRAGON_AXIS.ux * speed - DRAGON_AXIS.uz * spread, 1.2 + Math.random() * 2.2, DRAGON_AXIS.uz * speed + DRAGON_AXIS.ux * spread);
-          p.s.material.rotation=Math.random()*Math.PI*2;
+          const speed = 13 + Math.random() * 7, spread = (Math.random() - 0.5) * 2.2;
+          p.v.set(DRAGON_AXIS.ux * speed - DRAGON_AXIS.uz * spread, 0.5 + Math.random() * 1.5, DRAGON_AXIS.uz * speed + DRAGON_AXIS.ux * spread);
           p.s.visible = true;
         } else {
           p.s.visible = false;
@@ -266,10 +279,10 @@ export class DragonBridge {
       p.life -= dt;
       p.s.position.addScaledVector(p.v, dt);
       p.v.y += dt * 2.5;
-      const k = THREE.MathUtils.clamp(1 - p.life / p.total,0,1);
-      p.s.scale.setScalar(0.8 + k * 7.2);
-      p.s.material.opacity = Math.max(0, 1 - k) * 0.32;
-      p.s.material.color.setRGB(1, 0.65 - k * 0.48, 0.15 - k * 0.15);
+      const k = 1 - p.life / 1.3;
+      p.s.scale.setScalar(0.35 + k * 2.6);
+      p.s.material.opacity = Math.max(0, 1 - k) * 0.9;
+      p.s.material.color.setRGB(1, 0.85 - k * 0.6, 0.4 - k * 0.4);
     }
   }
 }

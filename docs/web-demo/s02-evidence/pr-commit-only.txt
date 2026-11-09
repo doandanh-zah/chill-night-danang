@@ -1,0 +1,18 @@
+Commit-only verification: 9af05e6e054f5c28094e60d3aa04bc6911498c65
+Source: git archive HEAD; no node_modules and no dependency-stream WIP.
+$ node tools/verify-night1-rules.mjs
+Night 1 rules passed: modes, grace, deadline, 3D gaze/LOS, cooldown, host range checks, 3 breaths, safe stalls, faint recovery and jumpscare budget. Pure rules only; runtime evidence is recorded separately.
+exit=0
+$ node tools/s02-packets.mjs
+S02 packet schemas passed: complete legacy/genuine poses, assigned bikes, bounded noise and typed quest indices.
+exit=0
+$ node tools/s02-main-lifecycle.mjs
+{
+  "cutsceneResize": true,
+  "endcardRedrawOnce": true,
+  "qualityScopeFeedback": true,
+  "staleHostJoinAndStatus": true,
+  "cancelAndHostlost": true,
+  "mainDelegatesDisposal": true
+}
+exit=0

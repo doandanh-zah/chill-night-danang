@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>S04 output regression</title></head><body><script type="module">
+import * as THREE from 'three';
+import { PostFX } from '/src/postfx.js';
+const renderer=new THREE.WebGLRenderer({antialias:false});document.body.append(renderer.domElement);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(.2,.35,.55);
+const camera=new THREE.PerspectiveCamera(72,1,.1,100);
+window.s04Post={renderer,scene,camera,PostFX};
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "MPFB player",
+  "licence": "CC0 1.0 (human and system assets); existing Quaternius CC0 motion source",
+  "sources": [
+    "https://github.com/makehumancommunity/mpfb2",
+    "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+    "https://opengameart.org/content/animated-human-low-poly"
+  ],
+  "changes": "Adult Asian male phenotype, clothed with system assets; existing game motions retargeted, morphs baked, alpha modes repaired for WebGL. Opaque colour textures JPEG quality 92; normal maps and hair alpha retained losslessly.",
+  "sha256": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+}

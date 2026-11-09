@@ -1,7 +1,7 @@
 # Chill Night Danang
 
 Co-op ghost horror for the browser around the Dragon Bridge in Da Nang (1–8 players, PC and phone, Vietnamese/English).
-Friends staying in riverside house 17 hear a voice at 02:17. Start directly outside the house, investigate the wet bag, then return to a locked door with your own voices behind it. Opening the bag starts the blackout and shared dream. Bring cash, rent a bicycle, cross the Dragon Bridge, investigate the houses, reconstruct Thu's last crossing and float her lantern home. Opening and ending cinematics are temporarily disabled; the two waking outcomes remain in the result text. See [DESIGN.md](DESIGN.md), [story and sources](docs/STORY_BIBLE.md), and [gameplay integration evidence](docs/DREAM_GAMEPLAY_DIRECT.md). Next steps for contributors: [HANDOFF.md](HANDOFF.md).
+Current web demo: **Đêm Rồng tắt lửa / Night 1**, with the Unity map, casual/horror modes, the Dragon Bridge show, lost eggs, lantern clues and a naming finale. Vietnam-first street events and dialogue replace the earlier wet-bag story. [Release and verification](docs/web-demo/PRODUCTION-RELEASE.md).
 Current 1:1 OSM map and verification limits: [docs/DANANG_MAP.md](docs/DANANG_MAP.md).
 
 ## Run
@@ -19,7 +19,7 @@ Open the printed URL. To test multiplayer on one machine, open a second browser 
 npm run build
 ```
 
-`dist/` is a static site (relative paths), deployable to any static host. Multiplayer uses public PeerJS signalling and STUN, plus `/api/ice` on Vercel for short-lived TURN credentials. Cross-network connections require server-side `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` (Cloudflare Realtime); static-only hosting needs an equivalent endpoint. Direct/LAN connections remain available when TURN is unconfigured. Setup and verification: [docs/ROOM_JOIN_FIX.md](docs/ROOM_JOIN_FIX.md).
+`dist/` is the Vite frontend. Set `VITE_NETWORK_URL` at build time to the HTTPS Node admission/PeerServer service; rooms have at most eight players. The frontend uses that service for `/readyz`, room admission and WSS; `/api/ice` on Vercel remains the existing Cloudflare TURN issuer used by the server. Solo works independently. See [network setup](docs/web-demo/S03-HOSTING.md).
 
 ## Code map
 

@@ -18,8 +18,6 @@ import clip, {
   roadBuffers,
   distance,
   totalArea,
-  identifyComponents,
-  cleanRing,
 } from './street-geometry.mjs';
 const data = JSON.parse(await readFile(new URL('../public/assets/data/danang-map.json', import.meta.url), 'utf8'));
 const start = performance.now();
@@ -58,7 +56,7 @@ const envelope = cars
   .map((p) => ({ p, b: box(p[0]) }));
 const buildings = [];
 for (const b of data.buildings) {
-  if (['way/1247733893', 'way/295178275', 'way/295178280', 'way/754677605'].includes(b.id)) {
+  if (['way/1247733893', 'way/295178275', 'way/295178280'].includes(b.id)) {
     buildings.push(b);
     continue;
   }
@@ -195,11 +193,11 @@ for (let bi = 0; bi < available.length; bi++) {
             slivers++;
             continue;
           }
-          const id = `perimeter/${bi}/${infill.length}`;
+          const id = `infill/${bi}/${infill.length}`;
           const house = {
             id,
             name: '',
-            kind: 'infill',
+            kind: 'terrace',
             points: p[0],
             height: 9.9 + (hash(id) % 3) * 3.3,
             heightSource: 'procedural',
@@ -274,8 +272,6 @@ for (let bi = 0; bi < available.length; bi++) {
     }
   }
   for (const { house, source: s } of finalized) {
-    house.points = cleanRing(house.points);
-    if (house.points.length < 4) { discarded.add(house); continue; }
     const edges = house.points.slice(1).map((q, i) => ({
       i,
       len: Math.hypot(q[0] - house.points[i][0], q[1] - house.points[i][1]),
@@ -290,11 +286,11 @@ const streets = {
   sourceSha256: data.sourceSha256,
   sidewalkWidth: SIDEWALK,
   setback: SETBACK,
-  asphalt: landSurface(clip.difference(asphalt, approach)),
-  walking: landSurface(clip.difference(walking, approach)),
+  asphalt: landSurface(asphalt),
+  walking: landSurface(walking),
   sidewalk,
   carriage: landSurface(carriage),
-  buildings: identifyComponents(buildings),
+  buildings,
   infill,
   fit,
   stats: {
@@ -305,7 +301,6 @@ const streets = {
     infillArea: infill.reduce((s, b) => s + area(b.points), 0),
     slivers,
     parcelRepairs,
-    approachCutArea: totalArea(asphalt) + totalArea(walking) - totalArea(clip.difference(asphalt, approach)) - totalArea(clip.difference(walking, approach)),
   },
 };
 streets.layoutSha256 = createHash('sha256').update(JSON.stringify(streets)).digest('hex');

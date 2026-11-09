@@ -71,13 +71,6 @@ export const area = (p) =>
   ) / 2;
 export const polyArea = (p) => area(p[0]) - p.slice(1).reduce((s, h) => s + area(h), 0);
 export const totalArea = (m) => m.reduce((s, p) => s + polyArea(p), 0);
-// Rounded boolean cuts can leave an almost zero-width out-and-back spike.
-// Its area is negligible, but a circle collider still treats it as a wall.
-export function cleanRing(points) {
-  const path = points.slice(0, -1).map(([x, z]) => ({ X: Math.round(x * SCALE), Y: Math.round(z * SCALE) }));
-  const ring = ClipperLib.Clipper.CleanPolygon(path, 2).map(({ X, Y }) => [X / SCALE, Y / SCALE]);
-  return ring.length >= 3 ? [...ring, ring[0]] : [];
-}
 export function box(p) {
   return p.reduce(
     (b, [x, z]) => ({
@@ -142,17 +135,5 @@ export function roadBuffers(roads, extra = 0, filter = () => true) {
       .map((r) => bufferLine(r.points, r.width / 2 + extra))
       .filter((p) => p.length),
   );
-}
-// OSM multipolygons may contain several outer rings with the same source ID.
-// Keep every component while giving render/collision indexes distinct keys.
-export function identifyComponents(buildings) {
-  const used = new Set();
-  return buildings.map((building) => {
-    const sourceId = building.id;
-    let id = sourceId, component = 0;
-    while (used.has(id)) id = `${sourceId}/component-${++component}`;
-    used.add(id);
-    return component ? { ...building, id, sourceId } : building;
-  });
 }
 export default clip;

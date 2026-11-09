@@ -118,7 +118,7 @@ export class Input {
           this.lookTouch.y = t.clientY;
         }
       }
-      if (this.enabled) e.preventDefault();
+      if (this.enabled && e.cancelable) e.preventDefault();
     };
     const onEnd = (e) => {
       for (const t of e.changedTouches) {
@@ -140,7 +140,7 @@ export class Input {
     for (const btn of document.querySelectorAll('[data-act]')) {
       const act = btn.dataset.act;
       btn.addEventListener('touchstart', (e) => {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         e.stopPropagation();
         this.touchHeld.add(act);
         this.edges.add(`T:${act}`);
@@ -151,7 +151,7 @@ export class Input {
         }
       });
       const up = (e) => {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         this.touchHeld.delete(act);
         btn.classList.remove('down');
       };
@@ -183,7 +183,7 @@ export class Input {
     return Math.hypot(this.joy.x, this.joy.y) > 0.97 && this.joy.y < -0.5;
   }
 
-  // Hold actions (open the bag, search, the ritual, releasing the lantern).
+  // Night 1 clue/light holds; amenities use the same interaction button.
   get interactHeld() {
     return this.keys.has('KeyE') || this.touchHeld.has('interact');
   }
@@ -216,15 +216,13 @@ export class Input {
   }
 
   resetTouchState() {
-    this.touchSprint = false;
     this.touchHeld.clear();
-    this.joy.id = null;
-    this.joy.x = this.joy.y = 0;
-    this.lookTouch = null;
     this.lookDX = this.lookDY = 0;
     this.edges.clear();
-    document.querySelector('#joy')?.style.setProperty('display', 'none');
-    document.querySelector('#joy-knob')?.style.removeProperty('transform');
+    this.joy.x=this.joy.y=0;this.joy.id=null;this.lookTouch=null;
+    const joy=document.getElementById('joy'),knob=document.getElementById('joy-knob');
+    if(joy)joy.style.display='none';if(knob)knob.style.transform='translate(0px,0px)';
+    this.touchSprint = false;
     for (const button of document.querySelectorAll('[data-act].down')) button.classList.remove('down');
     document.querySelector('[data-act="sprint"]')?.classList.remove('on');
   }

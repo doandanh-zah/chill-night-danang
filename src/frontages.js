@@ -1,9 +1,7 @@
 import { CITY, bounds, inside, closestSegment, roadDistance } from './geography.js';
-// Infill lots already know their street edge (edge 0, f0→f1); keep the
-// nearest-road search to the 4k OSM outlines.
-const buildings = CITY.buildings.filter((b) => !b.infill && !b.procedural).map((b) => ({ ...b, box: bounds(b.points) }));
+import { fictionalSign } from './web-demo/vietnam/signage.js';
+const buildings = CITY.buildings.map((b) => ({ ...b, box: bounds(b.points) }));
 const assigned = new Map();
-const homeless = [];
 for (const place of CITY.places || []) {
   const [x, z] = place.point;
   let best;
@@ -17,33 +15,16 @@ for (const place of CITY.places || []) {
     }
   }
   if (best && !assigned.has(best.id)) assigned.set(best.id, best);
-  else homeless.push(place);
-}
-// OSM shop points with no free mapped footprint go on the closest invented lot
-// front within 12 m. The lot is still invented; only the name comes from OSM.
-const lotCells = new Map();
-for (const lot of CITY.infillLots || []) {
-  const edge = lot.frontage?.edge ?? 0, a = lot.points[edge], b = lot.points[edge + 1],
-    key = `${Math.floor((a[0] + b[0]) / 64)},${Math.floor((a[1] + b[1]) / 64)}`;
-  if (!lotCells.has(key)) lotCells.set(key, []);
-  lotCells.get(key).push(lot);
-}
-for (const place of homeless) {
-  const [x, z] = place.point;
-  let best = null;
-  for (let dx = -1; dx <= 1; dx++)
-    for (let dz = -1; dz <= 1; dz++)
-      for (const lot of lotCells.get(`${Math.floor(x / 32) + dx},${Math.floor(z / 32) + dz}`) || []) {
-        if (assigned.has(lot.id)) continue;
-        const edge = lot.frontage?.edge ?? 0;
-        const d = closestSegment(x, z, lot.points[edge], lot.points[edge + 1]).d;
-        if (d < 12 && (!best || d < best.d)) best = { lot, d };
-      }
-  if (best) assigned.set(best.lot.id, { id: best.lot.id, edge: best.lot.frontage?.edge ?? 0, place });
 }
 export const FRONTAGES = new Map();
 for (const b of buildings) {
   const named = assigned.get(b.id);
+  if (b.frontage) {
+    const original = named?.place.name || b.frontage.name;
+    const kind = named?.place.kind || b.frontage.kind;
+    FRONTAGES.set(b.id, { ...b.frontage, name: original ? fictionalSign(b.id, kind, original) : null, kind });
+    continue;
+  }
   let edge = named?.edge,
     road;
   if (edge === undefined) {
@@ -66,11 +47,8 @@ for (const b of buildings) {
     }
   }
   const name = named?.place.name || (b.name && /hotel|khách sạn|bank|ngân hàng|cafe|cà phê/i.test(b.name) ? b.name : null);
-  FRONTAGES.set(b.id, { edge: edge ?? 0, name, kind: named?.place.kind || 'residential', road: road?.name || '' });
-}
-for (const lot of CITY.infillLots || []) {
-  const named = assigned.get(lot.id);
-  if (lot.frontage || named) FRONTAGES.set(lot.id, { ...lot.frontage, edge: lot.frontage?.edge ?? 0, name: named?.place.name || lot.frontage?.name, kind: named?.place.kind || lot.frontage?.kind || 'residential', road: lot.frontage?.road || '' });
+  const kind = named?.place.kind || 'residential';
+  FRONTAGES.set(b.id, { edge: edge ?? 0, name: name ? fictionalSign(b.id, kind, name) : null, kind, road: road?.name || '' });
 }
 export const SIGN_NAMES = [...new Set([...FRONTAGES.values()].map((f) => f.name).filter(Boolean))];
 export const SIGN_COLUMNS = 8;

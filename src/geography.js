@@ -1,10 +1,10 @@
 import data from './map-data.js';
 import { BRIDGE_MODEL } from './config.js';
 
-// Baked footprints reserve the same 3 m sidewalks in rendering and collision.
+// Offline fit reserves full sidewalks; APEC and the curated museum are kept.
 export const BUILDING_FIT = data.streets.fit;
 export const CITY = data;
-export const MAP_VERSION = `danang-4-${data.sourceSha256.slice(0, 12)}-${data.streets.layoutSha256.slice(0, 12)}`;
+export const MAP_VERSION = `danang-5-night1-ce0e0b3-${data.sourceSha256.slice(0, 12)}-${data.streets.layoutSha256.slice(0, 12)}`;
 export const project = (lat, lon) => {
   const r = (6378137 * Math.PI) / 180,
     o = data.origin;

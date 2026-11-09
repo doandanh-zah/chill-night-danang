@@ -1,13 +1,10 @@
 // Web Audio engine: positional one-shots, synthesized night ambience (river,
-// wind, distant motorbikes, drone, heartbeat, recorded female ghost voices),
+// wind, distant motorbikes, drone, heartbeat, recorded chase/breath),
 // and a shared reverb send for the echo between the buildings.
-
-import { AmbientMusic } from './ambient-music.js';
 
 const SFX = [
   'step0', 'step1', 'step2', 'step3', 'step4',
   'moan1', 'moan2', 'moan3', 'moan4', 'moan5', 'squeal', 'fscream1', 'fscream2', 'fscream3',
-  'femalecry', 'femalelaugh',
   'howl', 'weird1', 'weird2', 'weird3', 'weird4', 'weird5', 'bark1', 'bark2',
   'latch', 'click', 'creak1', 'creak2', 'dooropen', 'doorclose',
   'metalhit', 'metallight', 'bell', 'glitch1', 'glitch2', 'glitch3', 'glitch4',
@@ -39,7 +36,6 @@ export class AudioEngine {
     this.ambLevel.gain.value = 0.6;
     this.amb.connect(this.ambLevel);
     this.ambLevel.connect(this.master);
-    this.music = new AmbientMusic(this.ctx, this.amb);
     this.voice = this.ctx.createGain();
     this.voice.connect(this.master);
     this.reverb = this.ctx.createConvolver();
@@ -238,51 +234,32 @@ export class AudioEngine {
     this.play('fscream3', { ...opts, vol: 0.22, rate: 0.64, delay: 0.34, duration: 1.3, attack: 0.15, reverb: 0.3, lowpass: 3200 });
   }
 
-  // Play the prepared female performance, then leave silence between phrases.
-  // No lowered monster moans, animal howls or synthetic replacement voice.
-  vocalPhrase(name, seconds, at = 0.15) {
-    const source = this.buffers[name];
-    if (!source) return null;
+  // Bake a sparse non-musical breath montage from shipped vocal/wood recordings.
+  // Gaps and unequal attacks avoid a metronomic loop; grain edges fade to zero.
+  organicBuffer(seconds, chase = false) {
     const rate = this.ctx.sampleRate;
     const buf = this.ctx.createBuffer(1, Math.floor(seconds * rate), rate);
     const out = buf.getChannelData(0);
-    const data = source.getChannelData(0), length = Math.min(source.duration, seconds - at) * rate;
-    for (let i = 0; i < length; i++) {
-      const read = i * source.sampleRate / rate, k = Math.floor(read);
-      if (k + 1 >= data.length) break;
-      const fade = Math.min(1, i / (rate * 0.08), (length - i) / (rate * 0.15));
-      out[Math.floor(at * rate) + i] = (data[k] + (data[k + 1] - data[k]) * (read - k)) * fade;
+    const grains = chase
+      ? [['moan1', 0.2, 1.4, 0.83, 0.42], ['creak1', 1.8, 0.8, 0.73, 0.18], ['moan3', 3.1, 2.1, 0.74, 0.52], ['howl', 6.2, 1.7, 0.64, 0.23], ['moan2', 9.1, 2.2, 0.89, 0.47]]
+      : [['moan3', 0.8, 2.8, 0.65, 0.4], ['moan1', 5.9, 2.4, 0.75, 0.32], ['moan4', 11, 3, 0.68, 0.3]];
+    for (const [name, at, dur, pitch, gain] of grains) {
+      const source = this.buffers[name];
+      if (!source) continue;
+      const data = source.getChannelData(0);
+      for (let i = 0; i < dur * rate; i++) {
+        const dst = Math.floor(at * rate) + i;
+        const read = i * pitch * source.sampleRate / rate;
+        const k = Math.floor(read);
+        if (dst >= out.length || k + 1 >= data.length) break;
+        const phase = i / (dur * rate);
+        const fade = Math.min(1, phase * 8, (1 - phase) * 5);
+        out[dst] += (data[k] + (data[k + 1] - data[k]) * (read - k)) * fade * gain;
+      }
     }
+    // The fallback preserves an audible warning if an asset failed to decode.
+    if (!grains.some(([name]) => this.buffers[name])) return this.noiseBuffer(seconds, true);
     return buf;
-  }
-
-  startChaseLaugh() {
-    this.stopChaseLaugh();
-    const buffer = this.buffers._chaseLaugh ||= this.vocalPhrase('femalelaugh', 13);
-    if (!buffer) return;
-    const c = this.ctx, src = c.createBufferSource(), gain = c.createGain();
-    src.buffer = buffer;
-    src.loop = true;
-    gain.gain.setValueAtTime(0, c.currentTime);
-    gain.gain.linearRampToValueAtTime(0.55, c.currentTime + 0.1);
-    src.connect(gain);
-    gain.connect(this.chase);
-    const voice = this.chaseLaugh = { src, gain };
-    src.onended = () => {
-      src.disconnect(); gain.disconnect();
-      if (this.chaseLaugh === voice) this.chaseLaugh = null;
-    };
-    src.start();
-  }
-
-  stopChaseLaugh() {
-    const voice = this.chaseLaugh;
-    if (!voice) return;
-    this.chaseLaugh = null;
-    const t = this.ctx.currentTime;
-    voice.gain.gain.cancelScheduledValues(t);
-    voice.gain.gain.setTargetAtTime(0, t, 0.035);
-    voice.src.stop(t + 0.25);
   }
 
   noiseBuffer(seconds, brown = false) {
@@ -301,26 +278,7 @@ export class AudioEngine {
   }
 
   // Continuous synthesized ambience, started once per round.
-  chaseScoreBuffer() {
-    const rate = this.ctx.sampleRate, seconds = 10;
-    const buffer = this.ctx.createBuffer(1, seconds * rate, rate);
-    const samples = buffer.getChannelData(0);
-    // Bowed low strings a semitone apart, with an uneven low pulse. This is
-    // an original score; it needs no downloaded recording or timer scheduler.
-    for (let i = 0; i < samples.length; i++) {
-      const t = i / rate;
-      const bow = 0.68 + 0.22 * Math.sin(t * 2 * Math.PI * 6.4);
-      const pulse = Math.exp(-((t % 0.625) / 0.10));
-      const swell = 0.65 + 0.25 * Math.sin(t * Math.PI * 0.4);
-      const strings = Math.sin(2 * Math.PI * 110 * t + 0.025 * Math.sin(t * 29)) + 0.65 * Math.sin(2 * Math.PI * 116.54 * t) + 0.25 * Math.sin(2 * Math.PI * 220 * t);
-      const seam = Math.min(1, t / 0.02, (seconds - t) / 0.02);
-      samples[i] = seam * (strings * bow * swell * 0.13 + Math.sin(2 * Math.PI * 55 * t) * pulse * 0.24);
-    }
-    return buffer;
-  }
-
   startAmbience() {
-    this.music.start();
     this.eventIds.clear();
     this.eventTimes.clear();
     this.heartTimer = 0;
@@ -382,23 +340,25 @@ export class AudioEngine {
     this.droneGain.connect(this.amb);
     drone.start();
 
-    // Score and recorded female laughter share the targeted chase gate.
+    // Recorded breath/throat/wood with uneven phrasing replaces the detuned
+    // sawtooth pulse and narrow electronic screech. Quiet when not pursuing.
     this.chase = c.createGain();
     this.chase.gain.value = 0;
     this.chase.connect(this.sfx);
-    const score = c.createBufferSource();
-    score.buffer = this.chaseScoreBuffer();
-    score.loop = true;
-    score.connect(this.chase);
-    score.start();
+    const breath = c.createBufferSource();
+    breath.buffer = this.organicBuffer(13, true);
+    breath.loop = true;
+    const throat = c.createBiquadFilter();
+    throat.type = 'lowpass';
+    throat.frequency.value = 2300;
+    breath.connect(throat);
+    throat.connect(this.chase);
+    breath.start();
 
     this.amb.gain.setTargetAtTime(1, c.currentTime, 1.5);
   }
 
   stopAmbience() {
-    this.music.stop();
-    this.chaseActive = false;
-    this.stopChaseLaugh();
     for (const src of this.oneShots) {
       try { src.stop(); } catch {}
     }
@@ -412,8 +372,45 @@ export class AudioEngine {
     if (this.riverGain) this.riverGain.gain.setTargetAtTime(0.015 + v * 0.06, this.ctx.currentTime, 0.3);
   }
 
-  updateMusic(blocked) {
-    this.music.update(blocked || this.chaseActive);
+  // S05 procedural placeholders: a cadenced vendor vowel call and small foley.
+  // No speech synthesis service, recordings, autoplay or extra ambience loop.
+  // Returned handles follow a moving cart and are stopped by street-life dispose.
+  streetCue(kind, { pos = [0, 1.3, 0] } = {}) {
+    if (!['bao', 'cart', 'bonk', 'stool', 'scooter'].includes(kind)) return null;
+    const c = this.ctx, t = c.currentTime, call = kind === 'bao';
+    const duration = call ? 2.8 : kind === 'scooter' ? 1.8 : .42;
+    const src = c.createOscillator(), filter = c.createBiquadFilter(), gain = c.createGain();
+    const p = this.panner(...pos, 3, 22);
+    src.type = call ? 'sawtooth' : kind === 'scooter' ? 'triangle' : 'sine';
+    filter.type = call ? 'bandpass' : 'lowpass'; filter.frequency.value = call ? 780 : 650; filter.Q.value = call ? 2.3 : .7;
+    gain.gain.setValueAtTime(0, t);
+    if (call) {
+      [142, 166, 158, 134, 148].forEach((hz, i) => {
+        const at = t + i * .52;
+        src.frequency.setValueAtTime(hz, at); src.frequency.linearRampToValueAtTime(hz * .87, at + .4);
+        gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(.13, at + .06); gain.gain.linearRampToValueAtTime(0, at + .43);
+        filter.frequency.setValueAtTime(i % 2 ? 1050 : 680, at);
+      });
+    } else {
+      src.frequency.setValueAtTime(kind === 'bonk' ? 170 : kind === 'scooter' ? 75 : 320, t);
+      src.frequency.exponentialRampToValueAtTime(kind === 'scooter' ? 48 : 85, t + duration);
+      gain.gain.linearRampToValueAtTime(kind === 'scooter' ? .055 : .09, t + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + duration);
+    }
+    src.connect(filter); filter.connect(gain); gain.connect(p); p.connect(this.ambLevel);
+    let ended = false;
+    const nodes = [src, filter, gain, p]; this.oneShots.add(src);
+    src.onended = () => { ended = true; this.oneShots.delete(src); nodes.forEach(n => n.disconnect()); };
+    src.start(t); src.stop(t + duration + .02);
+    return {
+      get ended() { return ended; },
+      setPosition(x, y, z) {
+        if (ended) return;
+        if (p.positionX) { p.positionX.setTargetAtTime(x, c.currentTime, .05); p.positionY.setTargetAtTime(y, c.currentTime, .05); p.positionZ.setTargetAtTime(z, c.currentTime, .05); }
+        else p.setPosition(x, y, z);
+      },
+      stop() { if (!ended) { try { src.stop(); } catch {} } },
+    };
   }
 
   // A motorbike passing somewhere far off: a buzzing two-stroke whine with a Doppler sweep.
@@ -447,14 +444,14 @@ export class AudioEngine {
     o.stop(t + dur + 0.1);
   }
 
-  // Compatibility name for Game's positional ghost voice hook. The recording
-  // is a woman sobbing; the 35 s phrase leaves breathing room before repeat.
+  // Compatibility name for the old Game hook. A sparse recorded exhalation
+  // replaces the synthetic pentatonic vowel; it is not a documented folk chant.
   lullaby() {
-    this.buffers._ghostCry ||= this.vocalPhrase('femalecry', 35);
-    const handle = this.loop('_ghostCry', 3);
+    this.buffers._ghostBreath = this.organicBuffer(17);
+    const handle = this.loop('_ghostBreath', 1.5);
     if (!handle) return null;
     const setVol = handle.setVol;
-    handle.setVol = (v) => setVol(Math.max(0, Math.min(1, v)) * 0.42);
+    handle.setVol = (v) => setVol(Math.max(0, Math.min(1, v)) * 0.23);
     return handle;
   }
 
@@ -495,16 +492,9 @@ export class AudioEngine {
   }
 
   setTension(fear, chasing) {
-    if (chasing) this.music.update(true);
     if (!this.chase) return;
     const t = this.ctx.currentTime;
-    if (!!chasing !== !!this.chaseActive) {
-      this.chaseActive = !!chasing;
-      this.chase.gain.cancelScheduledValues(t);
-      this.chase.gain.setTargetAtTime(chasing ? 0.65 : 0, t, chasing ? 0.08 : 0.2);
-      if (chasing) this.startChaseLaugh();
-      else this.stopChaseLaugh();
-    }
+    this.chase.gain.setTargetAtTime(chasing ? 0.48 : 0, t, chasing ? 0.18 : 0.7);
     this.droneGain.gain.setTargetAtTime(0.22 + fear * 0.32, t, 0.8);
   }
 
@@ -513,13 +503,13 @@ export class AudioEngine {
     if (fear < 0.15) return;
     this.heartTimer -= dt;
     if (this.heartTimer > 0) return;
-    const bpm = 90 + fear * 110;
+    const bpm = 70 + fear * 90;
     this.heartTimer = 60 / bpm;
     const c = this.ctx;
-    const vol = 0.25 + fear * 0.75;
+    const vol = 0.15 + fear * 0.55;
     for (const [delay, f] of [
       [0, 58],
-      [0.12, 48],
+      [0.17, 48],
     ]) {
       const o = c.createOscillator();
       o.type = 'sine';

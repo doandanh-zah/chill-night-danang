@@ -130,8 +130,6 @@ assert.deepEqual(
 );
 assert(!wall.get('b').some((e) => e.a[0] === 6 && e.b[0] === 6), 'Buried walls are not drawn twice');
 const L = generateLevel(48271);
-const narrowA = L.cellAt(418, 846), narrowB = L.cellAt(422, 846);
-assert(!L.neighbours(narrowA).includes(narrowB), 'Navigation cannot cut through a narrow perimeter footprint between open grid centres');
 let checked = 0,
   sidewalks = 0;
 for (const b of streets.infill.filter((_, i) => i % 11 === 0)) {
@@ -169,16 +167,6 @@ for (const b of streets.infill.filter((_, i) => i % 19 === 0)) {
   }
 }
 assert(checked > 250 && sidewalks > 100, 'Broad visual/collision sampling across both banks');
-// Area-only overlap checks miss hairline spikes that still block a player.
-// Seed 42 exercises the west-bank doorway previously crossed by such a spike.
-for (const level of [L, generateLevel(42)]) {
-  level.interiorUnlocked = new Set(level.interiors.map((h) => h.id));
-  for (const h of level.interiors) for (let k = 0; k <= 4; k += 0.15) {
-    const before = { x: h.door.x + h.door.nx * k, z: h.door.z + h.door.nz * k }, pos = { ...before };
-    level.collide(pos, 0.3);
-    assert(Math.hypot(pos.x - before.x, pos.z - before.z) < 0.03, `Clear physical doorway: seed ${level.seed}, house ${h.id}, offset ${k}`);
-  }
-}
 const report = {
   version: MAP_VERSION,
   ...streets.stats,

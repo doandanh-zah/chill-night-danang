@@ -1,0 +1,21 @@
+{
+  "S03ReadinessCommit": "e3ad6000e8e84deb0f4a2b0c9cefa7efb711fcd2",
+  "preview": "/private/tmp/chillnight-pr-20261109-162955/s02-hud-qa",
+  "base": "e6a6de2da2e3330bbcf92cd9a69346f36d7b30b4",
+  "previewDeltas": [
+    "index.html",
+    "src/input.js",
+    "src/main.js",
+    "src/style.css",
+    "src/web-demo/network/session.js"
+  ],
+  "originalQASourceUnchanged": true,
+  "foreignWipUnchanged": 17,
+  "S02RuntimeHashes": {
+    "index.html": "8a8b4f532dcd25f8308f8637dc215f5d0f589cbe8ad4231e017f5f480fc5eaa0",
+    "src/main.js": "d3860c1884a73ea9acaec9587f2145c522e487e8ca0d5257315b6b15e384b3b0",
+    "src/style.css": "77a095dfc8065820a5cdca8bcba121ac4756c685480d46fedebd8563be0900eb",
+    "src/input.js": "36dc1465675503c5a68d1910dde885248a4ffd7992bc3622588f7487ce383d55"
+  },
+  "foregroundBoundary": "Actual main dispatch/creation tested with Voice spy. Actual media enforcement requires S03 setForeground API."
+}

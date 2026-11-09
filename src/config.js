@@ -9,7 +9,7 @@ export const MAP = {
 export const MAX_PLAYERS = 8;
 // Party capacity and story/quest/inventory/vehicle protocol. Peers match exactly, in
 // addition to MAP_VERSION (net.js gates hello/lobby/start on it).
-export const GAMEPLAY_VERSION = 'gameplay-8-dream-round-lifecycle';
+export const GAMEPLAY_VERSION = 'gameplay-6-night1';
 export const GRACE_SECONDS = 30;
 export const NET_HZ = 15;
 
@@ -62,9 +62,6 @@ export const MONSTER = {
   vision: 18,
   visionFlashBonus: 10,
   trackSeconds: 2.6,
-  alertSeconds: 1.6,
-  chaseSeconds: 22,
-  huntChaseSeconds: 18,
   searchSeconds: 12,
   killRange: 1.15,
   hearingPerFuse: 0.12,
@@ -79,10 +76,6 @@ export const DIRECTOR = {
   huntGap: 12,
   near: 28,
   far: 50,
-  recoverySeconds: 50,
-  minRecoverySeconds: 32,
-  huntRecoverySeconds: 24,
-  huntMinRecoverySeconds: 18,
 };
 
 export const NOISE = {

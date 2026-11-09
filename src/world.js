@@ -1,3 +1,4 @@
+import { realismTextures } from './realism-assets.js';
 import * as THREE from 'three';
 import { CELL, MAP } from './config.js';
 import { BUILDING, STREET, ALLEY, PROMENADE, WATER, BRIDGE, PIER, LIGHT_OFF, LIGHT_FLICKER, PROPS } from './level.js';
@@ -10,10 +11,14 @@ import { buildCityGround, buildCityBuildings, buildCityBanks, polygonGeometry } 
 import { buildLandmarks, buildCarp } from './landmarks.js';
 import { SIGN_NAMES, SIGN_COLUMNS } from './frontages.js';
 import { buildDrops } from './drops.js';
+import { splitTiles } from './culling.js';
 import { scooterGeometry } from './scooter.js';
 import { buildParkProps } from './park-props.js';
 import { Apparitions } from './apparitions.js';
 import { buildShrine, updateShrine } from './shrines.js';
+import { Night1Environment } from './web-demo/map/night-look.js';
+import { splitStaticInstances } from './web-demo/render/static-instances.js';
+import { foliageMaterial } from './web-demo/map/foliage.js';
 
 export { glowTexture };
 
@@ -41,7 +46,7 @@ export function createLightmapUniforms(level) {
       uLightMap: { value: tex },
       uLMWorld: { value: new THREE.Vector2(level.size.x, level.size.z) },
       uLMSize: { value: new THREE.Vector2(level.W, level.H) },
-      uLMStrength: { value: 0.95 },
+      uLMStrength: { value: 1.2 },
       // 1: B-spline filtered (4 taps) so 4 m light cells read as soft pools
       // instead of diamond-shaped bilinear blocks; 0 on low quality.
       uLMSmooth: { value: 1 },
@@ -344,6 +349,19 @@ export class World {
       }
     this.lightTargets = [...targets];
     this.nextLightUpdate = -1;
+    if (level.night1) {
+      this.night1 = new Night1Environment(this);
+      // Include stall pixels in the reset/spread set so repaint never accumulates.
+      const cells = new Set(this.lightTargets);
+      for (const s of level.night1.stalls) {
+        const cx = Math.floor(s.x / CELL), cz = Math.floor(s.z / CELL);
+        for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
+          const x = cx + dx, z = cz + dz;
+          if (x >= 0 && z >= 0 && x < level.W && z < level.H) cells.add(z * level.W + x);
+        }
+      }
+      this.lightTargets = [...cells];
+    }
   }
 
   mat(params) {
@@ -359,6 +377,31 @@ export class World {
   add(obj) {
     this.group.add(obj);
     return obj;
+  }
+
+  // District-wide ground layers are split into tiles after the build (their
+  // y offsets are set after add), so tiles off screen are frustum-culled.
+  // A finite `far` hides fine detail (kerbs, markings) beyond that distance;
+  // layers drawn to the horizon get larger tiles to keep draw calls down.
+  addTiled(mesh, far = Infinity) {
+    (this.tileQueue ||= []).push({ mesh, far });
+    return this.add(mesh);
+  }
+
+  splitQueuedTiles() {
+    for (const { mesh, far } of this.tileQueue || []) {
+      const parts = splitTiles(mesh.geometry, far < Infinity ? 250 : 700);
+      if (parts.length < 2) continue;
+      for (const geo of parts) {
+        const tile = new THREE.Mesh(geo, mesh.material);
+        tile.position.copy(mesh.position);
+        tile.name = mesh.name;
+        this.add(tile);
+        if (far < Infinity) (this.propTiles ||= []).push({ mesh: tile, far: this.quality === 'low' ? far * 0.6 : far });
+      }
+      this.group.remove(mesh);
+    }
+    this.tileQueue = null;
   }
 
   // Street furniture instanced per 160 m tile instead of one mesh for the whole
@@ -396,6 +439,7 @@ export class World {
     buildDrops(this);
     this.dragon = new DragonBridge(this);
     this.sky = buildSky(this.group, this.level, this.tex);
+    this.splitQueuedTiles();
     // Real point lights near the camera add falloff and specular on top of the lightmap.
     this.pool = [];
     const count = this.quality === 'low' ? 0 : this.quality === 'medium' ? 3 : 7;
@@ -421,6 +465,7 @@ export class World {
       uLed: { value: new THREE.Color(1, 0.7, 0.2) },
       uBridgeZ: { value: L.frame.zc },
       uFire: { value: 0 },
+      uDawn: { value: 0 },
     };
     const mat = new THREE.ShaderMaterial({
       uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...this.waterU },
@@ -436,7 +481,7 @@ export class World {
           #include <fog_vertex>
         }`,
       fragmentShader: `
-        uniform float time; uniform vec3 uLed; uniform float uBridgeZ; uniform float uFire;
+        uniform float time; uniform vec3 uLed; uniform float uBridgeZ; uniform float uFire; uniform float uDawn;
         varying vec3 vW;
         #include <fog_pars_fragment>
         float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
@@ -445,14 +490,15 @@ export class World {
         void main(){
           vec2 p = vW.xz;
           float r = n(p*0.35 + vec2(time*0.15, time*0.05)) * 0.6 + n(p*1.3 - vec2(0.0, time*0.4)) * 0.4;
-          vec3 col = vec3(0.009, 0.015, 0.027) + vec3(0.015, 0.023, 0.04) * r;
+          vec3 col = vec3(0.012, 0.02, 0.035) + vec3(0.02, 0.03, 0.05) * r;
           // Broken, wavering reflection of the bridge LEDs and the dragon's fire.
           float dz = abs(vW.z - uBridgeZ);
           float streak = exp(-dz * 0.06) * smoothstep(0.55, 0.95, n(vec2(p.x * 0.25, p.y * 2.2 + time * 1.5)));
           col += uLed * streak * 0.55;
           col += vec3(1.0, 0.45, 0.1) * uFire * exp(-dz * 0.04) * smoothstep(0.5, 0.9, n(vec2(p.x*0.3, p.y*1.8 - time)));
           // Sparkles from the far city.
-          col += vec3(0.9, 0.75, 0.5) * pow(n(p * 3.0 + time * 0.8), 18.0) * 0.45;
+          col += vec3(0.9, 0.75, 0.5) * pow(n(p * 3.0 + time * 0.8), 18.0) * 0.6;
+          col = mix(col, vec3(0.16,0.25,0.31) + vec3(0.04,0.05,0.05)*r, uDawn * 0.85);
           gl_FragColor = vec4(col, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -568,7 +614,7 @@ export class World {
     if (trees.length) {
       this.instTiles(new THREE.CylinderGeometry(0.12, 0.2, 3.2, 7).translate(0, 1.6, 0), trees, this.mat({ color: 0x3b2f24, roughness: 1 }), (p) => M(p.x, L.heightAt(p.x, p.z), p.z), 600);
       const clumps = trees.flatMap((p, i) => [0, 1, 2].map((k) => ({ x: p.x, z: p.z, i, k })));
-      this.instTiles(new THREE.IcosahedronGeometry(1, 1), clumps, this.mat({ color: 0x1f3a1c, roughness: 1, flatShading: true }), ({ x, z, i, k }) => {
+      this.instTiles(new THREE.IcosahedronGeometry(1, 1), clumps, foliageMaterial(this), ({ x, z, i, k }) => {
         const a = (k / 3) * Math.PI * 2 + i;
         return M(x + Math.cos(a) * 0.6, L.heightAt(x, z) + 3.4 + k * 0.5, z + Math.sin(a) * 0.6, a, 0, 0, 1.1 + ((i * 7 + k) % 5) * 0.12);
       }, 600);
@@ -590,6 +636,13 @@ export class World {
 
   // ---------------- hiding spots ----------------
   buildHides() {
+    // S04: only these immutable furniture buffers. Lamp head/color buffers
+    // retain their indexed references; dynamic actors are never split here.
+    const addStatic = mesh => {
+      const chunks = splitStaticInstances(mesh, 320);
+      for (const chunk of chunks) this.add(chunk);
+      if (!chunks.includes(mesh)) mesh.dispose();
+    };
     const L = this.level;
     const { LOCKER, DESK } = PROPS;
     const lockers = L.hides.filter((s) => s.type === 'locker');
@@ -618,8 +671,8 @@ export class World {
         bm.setMatrixAt(i, place(s));
         fm.setMatrixAt(i, place(s));
       });
-      this.add(bm);
-      this.add(fm);
+      addStatic(bm);
+      addStatic(fm);
     }
     if (desks.length) {
       const top = [{ geo: new THREE.BoxGeometry(DESK.w, 0.03, DESK.d), matrix: M(0, DESK.h, 0) }];
@@ -648,8 +701,8 @@ export class World {
         ];
         spots.forEach(([ox, oz], k) => sm.setMatrixAt(i * 3 + k, M(s.x + ox, 0, s.z + oz, k)));
       });
-      this.add(tm);
-      this.add(sm);
+      addStatic(tm);
+      addStatic(sm);
     }
   }
 
@@ -670,6 +723,17 @@ export class World {
     this.dragon.setFire(on);
   }
 
+  // Visual-only state: callers supply authoritative show age and dawn progress.
+  // Reapplying a snapshot is safe; this never changes quest stage or timers.
+  setNight1State(state) { this.night1?.set(state); }
+  setBlackout(on) {
+    if (!this.night1) return;
+    this.night1.applyBlackout(!!on);
+    this.night1.applyDawn(this.night1.visual?.dawn || 0);
+    this.dragon.night1State = { ...this.dragon.night1State, blackout: !!on, ledCut: on ? -1e6 : 1e6, fire: 0, smoke: false };
+  }
+  setDawn(progress) { this.night1?.set({ stage: 'dawn', dawn: progress }); }
+
   // B supplies authoritative state; these effects never write it back.
   updateHorror(dt, camera, state) {
     if (!this.apparitions) this.apparitions = new Apparitions(this.group, this.level, state.viewerId);
@@ -679,6 +743,7 @@ export class World {
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
+    this.night1?.dispose();
     this.apparitions?.dispose();
     this.scene.remove(this.group);
     for (const light of this.pool) this.scene.remove(light);
@@ -686,7 +751,7 @@ export class World {
     this.tex.bridgeModel.traverse((o) => {
       if (o.geometry) sharedGeometry.add(o.geometry);
     });
-    const sharedTextures = new Set(Object.values(this.tex).filter((t) => t?.isTexture));
+    const sharedTextures = new Set([...Object.values(this.tex).filter((t) => t?.isTexture), ...realismTextures]);
     const geometries = new Set(),
       materials = new Set(),
       textures = new Set();
@@ -706,23 +771,24 @@ export class World {
 
   // ---------------- per-frame ----------------
   update(t, camPos) {
-    for(const p of this.dropHints)p.hint.visible=Math.hypot(camPos.x-p.x,camPos.z-p.z)<18;
+    for(const p of this.dropHints || [])p.hint.visible=!!camPos && Math.hypot(camPos.x-p.x,camPos.z-p.z)<18;
     const L = this.level;
     const N = L.W * L.H;
     const lv = this.lightValue;
     const em = this.emit;
     const mp = this.monsterPos;
     this.disturb = Math.max(0, this.disturb - 0.016);
-    this.dragon.update(t);
+    this.dragon.update(t, camPos);
     const led = this.dragon.ledColor;
     this.waterU.time.value = t;
     this.waterU.uLed.value.copy(led);
+    if (this.night1?.blackout) this.waterU.uLed.value.setRGB(0, 0, 0);
     this.waterU.uFire.value = this.dragon.fireLevel;
 
     if (camPos)
       for (const t of this.propTiles || []) {
-        const c = t.mesh.boundingSphere.center;
-        t.mesh.visible = Math.hypot(c.x - camPos.x, c.z - camPos.z) < t.far + t.mesh.boundingSphere.radius;
+        const b = t.mesh.boundingSphere || t.mesh.geometry.boundingSphere;
+        t.mesh.visible = Math.hypot(b.center.x - camPos.x, b.center.z - camPos.z) < t.far + b.radius;
       }
     for (const chunk of this.cityChunks || []) {
       const distance = camPos ? Math.hypot(chunk.cx - camPos.x, chunk.cz - camPos.z) : 0;
@@ -732,6 +798,12 @@ export class World {
     }
     if (t >= this.nextLightUpdate) {
       this.nextLightUpdate = t + (this.quality === 'low' ? 1 / 10 : 1 / 15);
+      // Stall emit colours are written for the point pool after the grid pass.
+      // Clear them before the next pass to avoid a second/additive warm source.
+      for (const s of this.level.night1?.stalls || []) {
+        const c = L.cellAt(s.x, s.z); lv[c] = 0;
+        em.fill(0, c * 3, c * 3 + 3);
+      }
       // 1. Emitters per cell.
       for (const c of this.lightSources) {
         const k = L.kind[c];
@@ -753,9 +825,9 @@ export class World {
             b = 0.5;
             v = 0.75;
           } else {
-            r = 1;
-            g = 0.55;
-            b = 0.2;
+            r = this.night1 ? 0.64 : 1;
+            g = this.night1 ? 0.70 : 0.55;
+            b = this.night1 ? 0.75 : 0.2;
           }
           const seed = this.flickerSeed[c];
           if (s === LIGHT_FLICKER) {
@@ -774,6 +846,9 @@ export class World {
           }
           if (this.disturb > 0 && Math.sin(t * 60 + seed * 100) > 1 - this.disturb * 2) v *= 0.05;
         }
+        // Orange is reserved for actual safe stalls, lanterns and dragon fire.
+        if (this.night1 && k === ALLEY) { r = 0.82; g = 0.80; b = 0.74; }
+        if (this.night1?.blackout) v = 0;
         lv[c] = v;
         em[c * 3] = r * v;
         em[c * 3 + 1] = g * v;
@@ -800,6 +875,7 @@ export class World {
         data[c * 4 + 1] = Math.min(255, g * 200);
         data[c * 4 + 2] = Math.min(255, b * 200);
       }
+      this.night1?.paintStalls();
       this.lm.tex.needsUpdate = true;
 
       // 3. Lamp heads follow their cell.
@@ -807,13 +883,14 @@ export class World {
       for (const h of this.lampHeads) {
         h.cells.forEach((c, i) => {
           const v = lv[c];
-          col.setRGB(0.08 + v * 2.2, 0.07 + v * 1.25, 0.05 + v * 0.45);
+          if (this.night1) col.setRGB(0.04 + v * 1.8, 0.05 + v * 1.9, 0.06 + v * 2.1);
+          else col.setRGB(0.08 + v * 2.2, 0.07 + v * 1.25, 0.05 + v * 0.45);
           h.mesh.setColorAt(i, col);
         });
         h.mesh.instanceColor.needsUpdate = true;
       }
       if (this.neonMat) {
-        const on = Math.sin(t * 9) + Math.sin(t * 23) > -0.6;
+        const on = !this.night1?.blackout && Math.sin(t * 9) + Math.sin(t * 23) > -0.6;
         this.neonMat.color.setRGB(on ? 2.2 : 0.25, on ? 0.6 : 0.1, on ? 1.6 : 0.2);
       }
 

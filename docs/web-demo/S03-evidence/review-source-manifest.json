@@ -1,0 +1,33 @@
+{
+  "base": "3aa8be7274339bcdc73161251b81d9a9ed1dc9d7",
+  "branch": "codex/web-demo-s03-review",
+  "scope": "Foreground privacy restored, 22 local tests; 10-room free service plus exact release-preview origin",
+  "files": {
+    "infra/network/Caddyfile": "1fc9a31ee37a963490a98e850afaf07a13c7d6c1f8e4a62c25f9ee020eb42e6c",
+    "infra/network/Dockerfile": "0dafd68408da0211a7e5e6b023f8b93cb06ffa35ef211d4a82138df477199bbd",
+    "infra/network/README.md": "cdfcd90383c6b6b9f259127e56ffcfd644e54363387f03ce53f563bd7611c418",
+    "infra/network/compose.cloudflare.yaml": "f09dffdf483d91a153c16b1e31d7b3049f89030e60b6018c319a9b6ec5ec0f10",
+    "infra/network/compose.yaml": "5fc52fff27504a3ce68e3d3d081d58c4cf9bfeb1749a27ae737324da949ef506",
+    "infra/network/network.env.example": "769532241da7fe454b6ec7087e54f35fabeeb3ce8db68264318c6736a47e4426",
+    "infra/network/turn-entrypoint.sh": "f28723a56f1e5a226ba680c3116644b80f97268807b9f95e59e28a1030b316ca",
+    "package-lock.json": "220f530de453bd42b55a9dc0b04cbedd19176b28e95e55c4a8306ecfeb116f18",
+    "package.json": "992e79e1df37c758ebc98bbab4c47cd09657637774686c25fdd6d4953d0c30ff",
+    "server/network-config.mjs": "e446d2a9072528437598c6685ceafbd887e26dd51bb24e6607c5eefbba6d95f3",
+    "server/network.mjs": "b06823e4807e31a7d61f830ea756ad6b8c62aa52fae9b946b652d43c22c1d65f",
+    "server/s03-network.test.mjs": "135a920f0677e92ee2d54096f04e8f1cb0fd5505834b934c59bbcca8b626e6c7",
+    "server/s03-voice.test.mjs": "ecc0340154b5f8bd868a295df53cb362fd12f6760c46a45100482938a4a777dd",
+    "server/turn-provider.mjs": "3555873bf42ec9dec5bf6b12d14dcfbbb1f7584184f2ff17c37e5c4870d31bce",
+    "src/interp.js": "b0a32dfeaa18fdc2f12193971e725ca92bfd5de3845d50e2642d08334d5bc2c9",
+    "src/net.js": "43273f3e86a06fe65e831c1f8777a58d85312df769d490ab9e3d8eceb74e1016",
+    "src/voice.js": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+    "src/web-demo/network/controls.js": "eb7dfbb23c0b0e7eabecff02002b9b2f2c0ddebcf6637ebe97e9ae65bcabf489",
+    "src/web-demo/network/protocol.js": "18ba00c41281defada71c2c40c39211202e1c4bbbdf705965f2a8c2659568ac4",
+    "src/web-demo/network/session.js": "ed007f5e5803c8e51ad20e07376d43a27a627b85bb10fe2e6f224a9781dc90d1",
+    "tools/s03-network.html": "c12d8d0cfccd5718d932a3ace851a095b7a85524a561cc22e71610bf3e015f9f",
+    "tools/s03-verify-browser.mjs": "04798a93301eb3f69b4dfa6bf9b22089bffd05052c279f22e78e152fa4947301",
+    "infra/network/render-free-service.json": "4c6a20be5bf9549eab87798dc4448f3c36250800887e6c38080a093a410ce813",
+    "server/s03-session.test.mjs": "83a4cccba9abbc46a25a7d050e02cf62e3f914f45e71273283848b8112ed6477",
+    "tools/s03-public-smoke.mjs": "1677d7e28a16a2f6295ae51b9564b2d671f7d21ca41276d90a3bc7e8166db195"
+  },
+  "previousReviewHead": "684e55140377bea5ba587a66c96d186fd6948967"
+}

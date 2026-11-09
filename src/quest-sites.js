@@ -74,8 +74,8 @@ export function placeQuestSites(L, rng, used, spawnRoutes) {
   };
   const sites = {};
 
-  // The group starts outside the rented house after hearing the river call.
-  // Anchor the house to a reachable building frontage.
+  // The opening has already brought the group out of a rented house. Anchor
+  // that house to a reachable building frontage, rather than an empty park.
   let home = null;
   for (const c of [...west].sort((a, b) => metres(a) - metres(b))) {
     if (metres(c) > 300) break;
@@ -179,7 +179,7 @@ export function placeQuestSites(L, rng, used, spawnRoutes) {
       // Somewhere to stand beside each container while searching.
       if (!slots.every((p) => navigationClear(L, p.x + nx * 1.1, p.z + nz * 1.1, 0.6, 0.6) || navigationClear(L, p.x - ax * 1.2, p.z - az * 1.2, 0.6, 0.6)))
         continue;
-      const kinds = rng.shuffle(['ledger', 'key', 'cash']);
+      const kinds = rng.shuffle(['ledger', 'lantern', 'cash']);
       const shapes = ['crate', 'boat', 'cabinet'];
       ferry = {
         cell: c,

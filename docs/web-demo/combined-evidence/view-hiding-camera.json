@@ -1,0 +1,745 @@
+{
+  "kind": "actual-Game-camera-yaw-visual-QA",
+  "url": "http://127.0.0.1:5203",
+  "fixturePositions": true,
+  "performanceMeasurement": false,
+  "runs": [
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 0,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 45,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 90,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 135,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 180,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 225,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 270,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "low",
+      "yaw": 315,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 0,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 45,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 90,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 135,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 180,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 225,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 270,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "low",
+      "yaw": 315,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 0,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 45,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 90,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 135,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 180,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 225,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 270,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "view",
+      "pos": {
+        "x": 482,
+        "z": 640
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": false,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": true
+      },
+      "quality": "high",
+      "yaw": 315,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 0,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 45,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 90,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 135,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 180,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 225,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 270,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    },
+    {
+      "scene": "hiding",
+      "pos": {
+        "x": 1097.725,
+        "z": 1042
+      },
+      "flash": false,
+      "riding": false,
+      "hidden": true,
+      "continuous": {
+        "frames": 240,
+        "clockwiseDegrees": 360,
+        "counterclockwiseDegrees": 360,
+        "fadeOpacity": 0,
+        "hideOverlayHidden": false
+      },
+      "quality": "high",
+      "yaw": 315,
+      "cameraAttachedRenderable": [],
+      "localView": false,
+      "localBikeGlow": false,
+      "near": 0.12
+    }
+  ],
+  "errors": []
+}

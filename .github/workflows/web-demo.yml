@@ -1,0 +1,47 @@
+name: Web demo integration
+
+on:
+  pull_request:
+    branches: [main, codex/unity-port]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  committed-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Compile the combined web demo
+        run: npm run build
+      - name: Validate Night 1 gameplay and malformed packets
+        run: |
+          node tools/verify-night1-rules.mjs
+          node tools/s02-quest-logic.mjs
+          node tools/s02-packets.mjs
+          node tools/s02-game-regressions.mjs
+          node tools/s02-main-lifecycle.mjs
+          node tools/s02-input-reset.mjs
+          node tools/s02-warmup.mjs
+      - name: Validate map using recorded Unity hashes when the source volume is absent
+        run: node tools/verify-s01-map.mjs
+      - name: Validate room admission, ICE and voice lifecycle without external services
+        run: npm run verify:s03
+      - name: Validate render bounds and budgets without a GPU
+        run: node tools/s04-render/verify.mjs
+      - name: Validate Vietnamese content, runtime events and walking corridor
+        run: |
+          node src/web-demo/vietnam/S05-verify.mjs
+          node src/web-demo/vietnam/S05-i18n.mjs
+          node src/web-demo/vietnam/S05-runtime.mjs
+          node src/web-demo/vietnam/S05-verify-map.mjs
