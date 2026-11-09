@@ -616,9 +616,13 @@ async function startRound(seed,roundId=newRoundId()) {
     onEnd: (ev) => { if (generation === roundGeneration) onRoundEnd(ev); },
   });
   // Compile shaders up front so the first frames don't hitch.
-  let ready=true;
-  if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
-  else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+  let ready=true;const loadingAt=performance.now();
+  const loadingText=()=>{if(generation===roundGeneration&&game&&net)$('load-status').textContent=(getLang()==='vi'?'Đang chuẩn bị cảnh và ánh đèn… ':'Preparing the scene and lighting… ')+Math.floor((performance.now()-loadingAt)/1000)+' s';};
+  loadingText();const loadingTimer=setInterval(loadingText,500);
+  try{
+   if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
+   else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+  }finally{clearInterval(loadingTimer);}
   if(!ready||generation!==roundGeneration||!game||!net)return;
   setBar('load-bar', 1);
   if (voice && !net.solo) voice.connectAll(roster.map((r) => r.id));

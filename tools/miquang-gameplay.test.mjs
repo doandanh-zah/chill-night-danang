@@ -7,6 +7,7 @@ import {economyAnchors} from '../src/miquang/gameplay/adapters.js';
 import {createSectionValidators} from '../src/miquang/gameplay/validation.js';
 import {MIQUANG_VERSION} from '../src/miquang/contract.js';
 import {MonsterAI} from '../src/monsterAI.js';
+import {nearbyTargets,chooseNavigationTarget} from '../src/quest.js';
 import {parsePrice} from '../src/miquang/gameplay/ui.js';
 // Read-only owner imports; this test never copies or edits their implementation.
 const ownerRoot=process.env.MIQUANG_OWNER_ROOT;
@@ -101,4 +102,12 @@ test('derived penalty IDs fit a valid 96-character round without widening action
  const roundId='r'+'a'.repeat(95),g=new GameAuthority({seed:3,roundId,playerIds:['p0'],anchors,world,modules:{economy,ritual,street}}),eventId='economy:'+roundId+':1234567890';
  assert.ok(eventId.length>96&&eventId.length<=128);assert.equal(g.loseTeamLife({eventId,actorId:'p0',reason:'tourist_overprice',at:0}).accepted,true);assert.equal(g.loseTeamLife({eventId,actorId:'p0',reason:'tourist_overprice',at:0}).reason,'event_replayed');assert.equal(g.loseTeamLife({eventId:'e'.repeat(129),actorId:'p0',reason:'ghost_capture',at:0}).reason,'invalid_penalty');
  assert.equal(g.action('p0',{version:MIQUANG_VERSION,roundId,actionId:'a'.repeat(97),kind:'cash_pickup',cashSiteId:'cash0',expectedRevision:0}).reason,'invalid_action');
+});
+
+test('default navigation starts at cash, then water and live tourists, and uses carried supplies first',()=>{
+ const g=create(),s=g.snapshot(),targets=()=>nearbyTargets(s,anchors,{x:0,z:0},g.modules);
+ assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).action.kind,'cash_pickup');
+ s.economy.wallets.p0=5000;assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).id,'s0');
+ s.economy.wallets.p0=0;s.economy.inventories.p0={bottled_water:1};s.street.tourists[0].state='wandering';assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).type,'tourist');
+ s.economy.inventories.p0.stove_frame=1;assert.equal(chooseNavigationTarget(targets(),s,'p0',g.modules).type,'kitchen');
 });

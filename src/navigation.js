@@ -1,9 +1,9 @@
-import {nearbyTargets} from './quest.js';
+import {nearbyTargets,chooseNavigationTarget} from './quest.js';
 export class NavigationHud{
  constructor(level,anchors){this.level=level;this.anchors=anchors;this.open=false;this.selected=null;this.lastDraw=-1;}
  update(game,snapshot,lang){
   const targets=nearbyTargets(snapshot,this.anchors,game.me,game.modules,lang);this.targets=targets;
-  const target=targets.find(t=>t.id===this.selected)||targets[0];
+  const target=targets.find(t=>t.id===this.selected)||chooseNavigationTarget(targets,snapshot,game.myId,game.modules)||targets[0];
   const $=id=>document.getElementById(id),panel=$('route-panel');panel.classList.toggle('hidden',!this.open);$('btn-map').setAttribute('aria-expanded',String(this.open));
   if(target){$('nav-target').textContent=target.title;$('nav-detail').textContent=`${Math.round(target.distance)} m`;
    const a=Math.atan2(-(target.x-game.me.x),-(target.z-game.me.z))-game.me.yaw;$('nav-arrow').style.transform=`rotate(${a}rad)`;}
