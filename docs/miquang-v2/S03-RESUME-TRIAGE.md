@@ -66,3 +66,26 @@ stub ICE retrieval; the independent full-Main suite uses real NetworkSession and
 the real loopback service. PeerJS links and view/audio output remain substitutes.
 There is no new browser/WebRTC, audible sound, public smoke or GPU acceptance.
 No capture/presentation logic (F3), provider, fixture service or deployment changed.
+
+### Real-server fixture process lifetime
+
+Run the standalone restart regression with
+`node --test --test-force-exit server/s03-session-restart.test.mjs`, matching
+`verify:s03`. Installed `peer@1.0.2` leaves two private recursive timeouts alive
+after HTTP-server close: broken-connection checks every300ms and queued-message
+expiry every1000ms (`peer/dist/module.mjs:113,178`). Its initialization starts both
+loops without exposing their owners or attaching an HTTP-close stop hook. Two
+server instances in the restart test therefore retain four dependency timers.
+
+A read-only async-hooks audit reproduces two timers with just one server's
+create/listen/close, with no Net/session/test. Importing Net alone exits normally.
+At six seconds after the restart subtest passed, only the four PeerServer timers
+remain; no heartbeat15000ms, sweep5000ms or TCP/server handle remains. This is an
+existing dependency teardown limitation, not a new F2/F5 application timer.
+Forced test-process exit is not proof of complete PeerServer timer disposal.
+
+Audit script/logs: `/Volumes/ChillNightDev/artifacts/s03-test-handle-audit-32eb4b0/`.
+Only owned diagnostic children were stopped. No runtime/dependency/global-timer
+patch was made. The separately owned broker fixture exited via SIGTERM after
+zero-room/zero-member verification; its `CLOSED.json`, configuration and logs are
+preserved under `/Volumes/ChillNightDev/tmp/s03-capture-baseline/`.
