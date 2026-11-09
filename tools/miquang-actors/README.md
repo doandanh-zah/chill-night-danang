@@ -17,9 +17,9 @@ S05_DIRECTORY=/path/to/s05 node tools/miquang-actors/verify-street.mjs
 
 `inspect.mjs` uses sharp to decode every embedded image; outputs structural inventory, not rendered appearance. `ghost-probe.py` and `geometry-map.py` are optional CPU diagnostics. `build-ghost.py` uses Blender 4.5.7 CPU geometry operations (21-joint geometric skin, authored motion, collapse decimation) and exports uncompressed GLB. `package.mjs` preserves all animation/skin/geometry buffer views while repacking only images, then restores attribution metadata. `manifest.mjs` writes actual final hashes and dimensions. Estimated texture bytes are RGBA8+mips, not measured peak VRAM.
 
-`verify.mjs` parses exact geometry/skin/motion buffers with GLTFLoader on CPU, excluding only image references (decoded separately with sharp). It checks budgets, finite weighted deformations, real hand/foot motion, light vectors, first-person visibility and idempotent/deferred lifetime. No WebGL render, FPS, audio, real-map or network acceptance is implied. `verify-street.mjs` never edits S05 sources; records hashes of the files it actually imported and explicitly labels its synthetic road/collision fixture.
+`verify.mjs` parses exact geometry/skin/motion buffers with GLTFLoader on CPU, excluding only image references (decoded separately with sharp). It checks budgets, finite weighted deformations, real hand/foot motion, light vectors, first-person visibility and idempotent/deferred lifetime. Original staging hash is checked when present; a fresh integration checkout records it as unavailable and still validates the committed runtime assets. No WebGL render, FPS, audio, real-map or network acceptance is implied. `verify-street.mjs` never edits S05 sources; records hashes of the files it actually imported and explicitly labels its synthetic road/collision fixture.
 
-After the coordinator releases the GPU slot, run the **isolated art gallery**, not a simultaneous game benchmark:
+After S04 writes `docs/miquang-v2/S04-GPU-DONE.json` (absolute S04 worktree path checked by capture.mjs), or the root explicitly grants an earlier slot with `S06_GPU_GRANTED=1`, run the **isolated art gallery**, not a simultaneous game benchmark:
 
 ```sh
 npm run dev -- --port 5266 --strictPort

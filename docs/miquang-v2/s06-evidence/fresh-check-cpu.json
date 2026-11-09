@@ -1,0 +1,110 @@
+{
+  "scope": "CPU import/geometry/skin/motion/lifecycle. No GPU/FPS or gameplay validation.",
+  "vehicles": [
+    {
+      "quality": "high",
+      "cargo": true,
+      "triangles": 16744,
+      "draws": 21
+    },
+    {
+      "quality": "high",
+      "cargo": false,
+      "triangles": 10556,
+      "draws": 21
+    },
+    {
+      "quality": "low",
+      "cargo": true,
+      "triangles": 6496,
+      "draws": 21
+    },
+    {
+      "quality": "low",
+      "cargo": false,
+      "triangles": 5360,
+      "draws": 21
+    }
+  ],
+  "motions": [
+    {
+      "lod": "high",
+      "state": "idle",
+      "maxVertexLocalRadius": 1.8239539889270613
+    },
+    {
+      "lod": "high",
+      "state": "walk",
+      "maxVertexLocalRadius": 1.834778364941554
+    },
+    {
+      "lod": "high",
+      "state": "run",
+      "maxVertexLocalRadius": 1.8436634216941878
+    },
+    {
+      "lod": "high",
+      "state": "turn",
+      "maxVertexLocalRadius": 1.8361275978773903
+    },
+    {
+      "lod": "high",
+      "state": "chase",
+      "maxVertexLocalRadius": 1.8436634216941878
+    },
+    {
+      "lod": "high",
+      "state": "capture",
+      "maxVertexLocalRadius": 1.836127593429625
+    },
+    {
+      "lod": "high",
+      "state": "death",
+      "maxVertexLocalRadius": 1.8191947071616554
+    },
+    {
+      "lod": "low",
+      "state": "idle",
+      "maxVertexLocalRadius": 1.8239539889270613
+    },
+    {
+      "lod": "low",
+      "state": "walk",
+      "maxVertexLocalRadius": 1.834778364941554
+    },
+    {
+      "lod": "low",
+      "state": "run",
+      "maxVertexLocalRadius": 1.8436634216941878
+    },
+    {
+      "lod": "low",
+      "state": "turn",
+      "maxVertexLocalRadius": 1.8361275978773903
+    },
+    {
+      "lod": "low",
+      "state": "chase",
+      "maxVertexLocalRadius": 1.8436634216941878
+    },
+    {
+      "lod": "low",
+      "state": "capture",
+      "maxVertexLocalRadius": 1.836127593429625
+    },
+    {
+      "lod": "low",
+      "state": "death",
+      "maxVertexLocalRadius": 1.8191947071616554
+    }
+  ],
+  "lifecycle": {
+    "actors": 7,
+    "sharedGeometries": 14,
+    "disposedExactlyOnce": true,
+    "deferredBundleDestruction": true,
+    "failedSelectedLoadRejectsWithoutFallback": true,
+    "partialLoadCleaned": true
+  },
+  "originalSourceHash": "not-rechecked-source-staging-unavailable"
+}

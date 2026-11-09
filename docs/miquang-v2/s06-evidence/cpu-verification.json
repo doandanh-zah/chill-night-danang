@@ -105,5 +105,6 @@
     "deferredBundleDestruction": true,
     "failedSelectedLoadRejectsWithoutFallback": true,
     "partialLoadCleaned": true
-  }
+  },
+  "originalSourceHash": "verified-local-staging"
 }
