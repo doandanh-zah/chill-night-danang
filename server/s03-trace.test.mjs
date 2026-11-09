@@ -23,10 +23,27 @@ test('failed resume exposes sanitized hostlost summary before Net closes',async(
  let detail;n.on('hostlost',d=>detail=d);await n.recoverHost();
  assert(n.closed);assert.equal(detail.reason,'host-recovery-exhausted');assert(detail.trace.some(e=>e.reason==='resume-attempt-failed'&&e.code==='admission-timeout'));assert(!JSON.stringify(detail).includes('token'));
 });
-test('reliable host backlog over the burst allowance has an observable rate-limit cause (candidate only)',()=>{
+test('unadmitted traffic over the burst allowance retains the strict rate-limit policy',()=>{
  // Models delivery of queued valid packets at one clock instant. It is not
  // proof of the cause of the S02 browser incident, whose guest trace is absent.
  const n=new Net(),c=connection(),link=n.link(c,false);link.budget=messageBudget(()=>0);
  let accepted=0;for(let i=0;i<241;i++)if(n.incoming(link,{t:'mq_motion',seq:i}))accepted++;
  assert.equal(accepted,240);assert.equal(n.lastTransportFailure.reason,'packet-rate-limit');n.close();
+});
+
+test('admitted host state backlog is bounded without disconnecting; ACK and terminal snapshots remain deliverable',()=>{
+ const n=new Net(),c=connection(),link=n.link(c,false);link.admitted=true;let time=0;
+ link.stateBudget=messageBudget(()=>time);link.budget=messageBudget(()=>time);
+ let accepted=0;for(let i=0;i<274;i++)if(n.incoming(link,{t:'mq_snapshot',phase:'explore',revision:i}))accepted++;
+ assert.equal(accepted,240);assert.equal(n.counters.stateThrottled,34);assert.equal(n.counters.rejected,0);assert(c.open);
+ assert(n.incoming(link,{t:'mq_result',accepted:true}));
+ assert(n.incoming(link,{t:'mq_snapshot',phase:'lost',teamLives:0}));assert(c.open);
+ time=1000;assert(n.incoming(link,{t:'mq_snapshot',phase:'explore',revision:300}));
+ assert(n.transportTrace.some(e=>e.reason==='host-state-burst-throttled'));n.close();
+});
+test('state-type spoofing from guests and malformed admitted-host snapshots still close the channel',()=>{
+ const host=new Net();host.isHost=true;const c=connection(),link=host.link(c,true);link.admitted=true;link.budget=()=>false;
+ assert.equal(host.incoming(link,{t:'mq_snapshot',phase:'explore'}),false);assert(!c.open);assert.equal(host.counters.rejected,1);host.close();
+ const guest=new Net(),bad=connection(),admitted=guest.link(bad,false);admitted.admitted=true;
+ assert.equal(guest.incoming(admitted,{t:'mq_snapshot',phase:'won',bad:NaN}),false);assert(!bad.open);guest.close();
 });

@@ -37,7 +37,7 @@ export class Net {
     this.handlers = {}; this.id = null; this.code = null; this.solo = false; this.closed = false;
     this.transportTrace = []; this.traceAt = new Map(); this.linkSerial = 0; this.lastTransportFailure = null;
     this._locked = false; this.phase = 'idle'; this.abort = new AbortController();
-    this.links = new Map(); this.admissions = new Map(); this.timers = new Set(); this.counters = { received: 0, sent: 0, rejected: 0, backpressure: 0 };
+    this.links = new Map(); this.admissions = new Map(); this.timers = new Set(); this.counters = { received: 0, sent: 0, rejected: 0, backpressure: 0, stateThrottled: 0 };
   }
   // Local, bounded, sanitized diagnostics only. Never send trace packets or
   // retain SDP, candidates, credentials, room codes, peer IDs or raw errors.
@@ -221,7 +221,7 @@ export class Net {
     if (!this.isHost && this.hostConn?.open) this.recoverHost();
   }
   link(conn, hostSide) {
-    const link = { conn, serial: ++this.linkSerial, admitted: false, seen: Date.now(), budget: messageBudget() };
+    const link = { conn, serial: ++this.linkSerial, admitted: false, seen: Date.now(), budget: messageBudget(), stateBudget: messageBudget() };
     this.links.set(conn, link);
     conn.on('close', () => {
       if (!this.closed) this.traceTransport('data-channel-closed', link, { remoteBye: link.left === true, kicked: link.kicked === true });
@@ -246,7 +246,16 @@ export class Net {
   incoming(link, msg) {
     if (this.closed) return false;
     if (!validMessage(msg)) { this.traceTransport('structural-packet-rejected', link, { messageType: TRACE_TYPES.has(msg?.t) ? msg.t : 'invalid' }, true); this.counters.rejected++; link.conn.close(); return false; }
-    if (!link.budget()) { this.traceTransport('packet-rate-limit', link, {}, true); this.counters.rejected++; link.conn.close(); return false; }
+    // Reliable host state can arrive in a burst after a renderer stall. Keep
+    // control/ACK/final-state capacity separate, and skip excess replaceable
+    // state instead of tearing down an otherwise healthy admitted connection.
+    // Guest ingress and all malformed packets retain the strict close policy.
+    const hostState = !this.isHost && link.admitted &&
+      (msg.t === 'mq_motion' || (msg.t === 'mq_snapshot' && !['won','lost'].includes(msg.phase)));
+    if (hostState ? !link.stateBudget() : !link.budget()) {
+      if (hostState) { this.counters.stateThrottled++; this.traceTransport('host-state-burst-throttled', link, { messageType: msg.t }); return false; }
+      this.traceTransport('packet-rate-limit', link, {}, true); this.counters.rejected++; link.conn.close(); return false;
+    }
     link.seen = Date.now(); this.counters.received++;
     return true;
   }

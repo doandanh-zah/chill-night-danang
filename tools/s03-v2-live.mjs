@@ -105,6 +105,7 @@ try{
  let deliveryHold=null;await faultHost.evaluate(()=>s03v2.startSoak());await faultGuest.evaluate(()=>s03v2.holdIncoming());await sleep(9000);deliveryHold=await faultGuest.evaluate(()=>s03v2.releaseIncoming());
  await sleep(3500);const soakMessages=await faultHost.evaluate(()=>s03v2.stopSoak());await sleep(10000);
  const faultTrace=await transport(faultGuest).catch(()=>null);
+ if(!faultOnly){check(faultTrace?.phase==='joined'&&faultTrace.counters.stateThrottled>0&&!faultTrace.traces.some(e=>e.reason==='packet-rate-limit'),'queued-state-disconnected');await faultHost.evaluate(()=>s03v2.terminalFixture());await wait(faultGuest,()=>s03v2.projection.phase==='lost'&&s03v2.projection.teamLives===0);report.checks.queuedStateThrottleAndFinalSnapshot=true;}
  report.phases.push({phase:'controlled-reliable-backlog',peers:2,microphones:0,injectedIncomingDeliveryHoldSeconds:9,deliveryHold,soakMessages,
   observedGuestRateRejection:!!faultTrace?.traces.some(e=>e.reason==='packet-rate-limit'),guestTransport:faultTrace,hostTransport:await transport(faultHost),
   boundary:'Deliberate owned-fixture application delivery hold under15Hz full snapshots +15Hz motion. A reproduced mechanism is not proof of the earlier S02 incident, whose guest trace was absent.'});
