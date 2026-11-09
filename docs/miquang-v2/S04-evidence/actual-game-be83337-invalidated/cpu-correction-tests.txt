@@ -1,0 +1,71 @@
+TAP version 13
+# {"proof":"CPU actual S05 reducer; fixture straight roads/authority callbacks, no GPU/Game win","distance":246.6358333333284,"samples":2340,"actorIds":["tourist:visitor","vendor:street:banh-bao"],"coordinateSource":"modules.street.streetSnapshot(run.street)","oldRawDistanceWasNaN":true,"oldGuardFailedOpen":true}
+# Subtest: raw progress/missing or unidentified coordinates fail before poisoning motion
+ok 1 - raw progress/missing or unidentified coordinates fail before poisoning motion
+  ---
+  duration_ms: 0.675959
+  type: 'test'
+  ...
+# Subtest: typed stable keys ignore ordering, reject duplicates and avoid counting inactive gaps
+ok 2 - typed stable keys ignore ordering, reject duplicates and avoid counting inactive gaps
+  ---
+  duration_ms: 1.743
+  type: 'test'
+  ...
+# Subtest: old NaN/null street guard cannot accept a measured run
+ok 3 - old NaN/null street guard cannot accept a measured run
+  ---
+  duration_ms: 0.477959
+  type: 'test'
+  ...
+# Subtest: all CPU/time/frame/native-GPU metrics require finite values and complete actual intervals
+ok 4 - all CPU/time/frame/native-GPU metrics require finite values and complete actual intervals
+  ---
+  duration_ms: 0.972834
+  type: 'test'
+  ...
+# Subtest: boot/resource timing rejects nonfinite values
+ok 5 - boot/resource timing rejects nonfinite values
+  ---
+  duration_ms: 0.177125
+  type: 'test'
+  ...
+# Subtest: actual S05 reducer sequence projects finite vendor coordinates and reproduces old raw-state NaN
+ok 6 - actual S05 reducer sequence projects finite vendor coordinates and reproduces old raw-state NaN
+  ---
+  duration_ms: 45.780667
+  type: 'test'
+  ...
+# Subtest: bounded plan covers exactly Low/High x1/8 torches xOff/Light/Retro
+ok 7 - bounded plan covers exactly Low/High x1/8 torches xOff/Light/Retro
+  ---
+  duration_ms: 0.578792
+  type: 'test'
+  ...
+# Subtest: fresh exact GPU grant required; old DONE or absent/short SHA cannot launch
+ok 8 - fresh exact GPU grant required; old DONE or absent/short SHA cannot launch
+  ---
+  duration_ms: 0.276083
+  type: 'test'
+  ...
+# Subtest: CPU/barrier and optional native GPU timings remain separate and invalid samples fail closed
+ok 9 - CPU/barrier and optional native GPU timings remain separate and invalid samples fail closed
+  ---
+  duration_ms: 0.329875
+  type: 'test'
+  ...
+# Subtest: wall-time gate rejects a stalled case without invoking later work
+ok 10 - wall-time gate rejects a stalled case without invoking later work
+  ---
+  duration_ms: 3.507334
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.842375

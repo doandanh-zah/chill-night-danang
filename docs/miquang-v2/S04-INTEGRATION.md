@@ -104,3 +104,5 @@ Use `const ready = await post.compileSceneAsync(scene,camera)` after final initi
 ## Pending actual V2 Game benchmark
 
 S04-ACTUAL-GAME-BENCHMARK.md defines the next12case CPU-prepared harness and precise missing S02 DEV-only benchmarkV1 startSolo/setManualFrames hooks. No GPU launch until a fresh root grant after full-round freeze; old static city results are not actual V2 Game performance. No production source/API changes were made for this preparation.
+
+Actual-Game attempt be83337/a52d146 was stopped and invalidated for raw street vendor coordinate sampling (NaN serialized as null, old guard failed open). S04-ACTUAL-GAME-ATTEMPT.md records partial data and CPU-only canonical streetSnapshot/finite-metrics fix;10/10 CPU checks including frozen S05 reducer sequence passed. No gameplay/source-owner patch or GPU retry. S04-ACTUAL-GAME-GPU-DONE.json releases the slot. Root must review/freeze/grant the corrected matrix separately.

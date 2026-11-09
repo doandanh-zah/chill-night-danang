@@ -1,0 +1,14 @@
+{
+  "status": "released-after-invalid-instrumentation",
+  "sourceRef": "be83337d0a3d8da9e08fdce17238095a1c5fda4e",
+  "harnessRef": "a52d146961e337ae11ddaf4accda5bd298d93175",
+  "ownedBenchmarkPid": 84365,
+  "processExited": true,
+  "browserFixturesClosed": true,
+  "vitePort": 59563,
+  "furtherGpuWorkPlanned": false,
+  "completedPartialCases": 6,
+  "acceptedMatrix": false,
+  "failure": "Harness sampled raw run.street.vendor, which stores route progress without x/z, rather than canonical streetSnapshot. NaN street distance serialized as null and the <=0 guard failed open. All partial cases invalidated for matrix acceptance.",
+  "nextStep": "CPU-only owned harness fix and finite reducer-sequence proof; no rerun without a new root GPU grant and reviewed freeze."
+}

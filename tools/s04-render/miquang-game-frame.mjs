@@ -1,6 +1,8 @@
 // Serialized by Playwright into the actual frozen DEV Game. No imports/patches
 // of Game/main/world source. Main owner supplies the two bounded DEV hooks.
 export async function runActualGameCase(config) {
+  window.__s04BenchPartial={id:config.id,stage:'starting-solo'};
+  const {createStreetMotionTracker}=await import(config.metricsModuleUrl);
   const api=window.__cnd,bench=api?.benchmarkV1;
   if(bench?.version!==1||typeof bench.setManualFrames!=='function'||typeof bench.startSolo!=='function')throw Error('Missing S02 benchmarkV1 DEV hooks');
   await bench.setManualFrames(true);
@@ -41,12 +43,10 @@ export async function runActualGameCase(config) {
     originalAI=g.ai.update;
     g.ai.update=function(...args){const x=this.x,z=this.z;const result=originalAI.apply(this,args);const d=Math.hypot(this.x-x,this.z-z);ai.updates++;ai.distance+=d;if(this.active)ai.activeDistance+=d;ai.states[this.state]=(ai.states[this.state]||0)+1;return result;};
     const pixels=new Uint8Array(4),rows=[],path=[],queryQueue=[],queryExt=gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    window.__s04BenchPartial={id:config.id,stage:'natural-prelude',rows,path,ai};
     let disjointSamples=0,distance=0,last=[g.me.x,g.me.z],streetDistance=0;
-    const streetPositions=new Map();
-    const sampleStreet=()=>{const s=g.run.street;if(s?.active!==true)throw Error('Street simulation is not active');
-      for(const actor of [s.vendor,...s.tourists,...s.convoy.riders.filter(r=>r.active)]){
-        const previous=streetPositions.get(actor.id);if(previous)streetDistance+=Math.hypot(actor.x-previous[0],actor.z-previous[1]);streetPositions.set(actor.id,[actor.x,actor.z]);
-      }};
+    const streetMotion=createStreetMotionTracker();
+    const sampleStreet=()=>{streetDistance=streetMotion.sample(g.modules.street.streetSnapshot(g.run.street));};
     function control(){
       const goal=route[waypoint];if(Math.hypot(goal.x-g.me.x,goal.z-g.me.z)<1.2)waypoint=(waypoint+1)%route.length;
       const next=route[waypoint],desired=Math.atan2(-(next.x-g.me.x),-(next.z-g.me.z));
@@ -83,6 +83,7 @@ export async function runActualGameCase(config) {
     const aiAtMeasure={...ai,states:{...ai.states}},streetAtMeasure=streetDistance;
     last=[g.me.x,g.me.z];distance=0;
     post.resetAnalog();
+    window.__s04BenchPartial.stage='measuring';
     let lastRaf;
     for(let i=0;i<config.measuredTicks;i++){
       const raf=await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -105,11 +106,12 @@ export async function runActualGameCase(config) {
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
     const result={id:config.id,rows,path,route:waypoints,roundLoadMs,fixtureCompileMs,compile,measuredStart,end:{elapsed:g.elapsed,phase:g.run.phase,lives:g.run.teamLives},distance,
       ai:{...ai,measuredUpdates:ai.updates-aiAtMeasure.updates,measuredDistance:ai.distance-aiAtMeasure.distance,measuredActiveDistance:ai.activeDistance-aiAtMeasure.activeDistance},
-      street:{distance:streetDistance-streetAtMeasure,revision:g.run.street?.revision,diagnostics:g.streetView.diagnostics?.()},
+      street:{...streetMotion.snapshot(),distance:streetDistance-streetAtMeasure,revision:g.run.street?.revision,diagnostics:g.streetView.diagnostics?.()},
       environment:{renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),vendor:debug?gl.getParameter(debug.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR),webgl:gl.getParameter(gl.VERSION),glsl:gl.getParameter(gl.SHADING_LANGUAGE_VERSION),canvas:[R.domElement.width,R.domElement.height],dpr:R.getPixelRatio(),quality:g.quality,programs:R.info.programs.length,memory:{...R.info.memory},passes:post.composer.passes.length,gpuTimerAvailable:!!queryExt,disjointSamples,heapBytes:performance.memory?.usedJSHeapSize??null,playerAssetStatus:g.actorAssets.status.player},glError:gl.getError()};
     if(result.ai.measuredUpdates<config.measuredTicks||result.ai.measuredActiveDistance<=0)throw Error('AI did not actually update/move after natural grace');
-    if(result.street.distance<=0)throw Error('Street simulation did not actually move');
+    if(!Number.isFinite(result.street.distance)||result.street.distance<=0)throw Error('Street simulation did not actually move with finite coordinates');
     if(distance<1)throw Error('Controller path blocked; do not claim walking performance');
+    window.__s04BenchPartial.stage='returned-for-validation';
     return result;
   }finally{
     if(g){g.input.keys.clear();g.renderer.info.autoReset=true;if(originalAI)g.ai.update=originalAI;}
