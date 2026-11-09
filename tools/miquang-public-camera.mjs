@@ -1,10 +1,10 @@
 // One real deployed Solo UI attempt. --prepare sends no HTTP and opens no browser.
-import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {PUBLIC_CAMERA_PLAN as plan,requirePublicCameraGrant,cameraMouseX,PublicHttpLedger} from './miquang-public-camera-policy.mjs';
+import {PUBLIC_CAMERA_PLAN as plan,requirePublicCameraGrant,cameraMouseX,PublicHttpLedger,persistPublicCameraVideo} from './miquang-public-camera-policy.mjs';
 if(process.argv.includes('--prepare')||!process.argv.includes('--run')){console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,plan},null,2));process.exit(0);}
 requirePublicCameraGrant(process.env);
 const out=resolve(process.env.S01_PUBLIC_OUT??'raw/verification/s01-public-camera-20261110');await mkdir(out,{recursive:true});
@@ -63,8 +63,8 @@ finally{
  }
  await bound(Promise.allSettled([...pending]),500,'pending-metrics-timeout').catch(()=>{});
  if(context)report.cleanup.contextClosed=await bound(context.close(),6500,'context-video-close-timeout').then(()=>true).catch(()=>false);
+ if(video){try{report.video=await persistPublicCameraVideo(video,resolve(out,'public-solo-continuous.webm'),bound);}catch(error){report.video={finalizationUnconfirmed:true,message:String(error.message).slice(0,1500)};}}
  if(server){await bound(server.close(),2000,'browser-close-timeout').catch(()=>bound(server.kill(),1000,'browser-kill-timeout').catch(()=>server.process()?.kill('SIGKILL')));const proc=server.process();report.cleanup.browserExited=!!proc&&(proc.exitCode!==null||proc.signalCode!==null);}
- if(video){try{const path=await bound(video.path(),500,'video-path-timeout');await rename(path,resolve(out,'public-solo-continuous.webm'));report.video={path:'public-solo-continuous.webm',includes:'continuous boot/UI/20s input/cleanup; segment boundaries in report',audioRecorded:false};}catch{report.video={finalizationUnconfirmed:true};}}
  report.http.cdpEncodedBytes=ledger.bytes;report.http.observedBytes=Math.max(ledger.bytes,report.http.sdkTransferBytes);report.wallMs=Date.now()-started;report.finishedAt=new Date().toISOString();
  report.http.boundary='Max of streamed/final per-request CDP encoded receive totals and completed Playwright transfer sizes (request+response). Conservative early stop28MiB, cap32MiB; in-flight overflow is failure, not hidden. Normal browser UI resources only; no full-dist download/reload/retry. Routing passes read requests unchanged and blocks mutating HTTP methods; no response-body rewrite.';
  report.scope='One production UI Solo, no private app handles, seed/pose/time/AI edits, microphone permission/action, local server or provider writes. Source8df is root-declared deployment provenance; observed normal entry URL/hash is recorded, no independent bundle-to-commit attestation.';

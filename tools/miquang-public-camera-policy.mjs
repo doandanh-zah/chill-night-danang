@@ -20,3 +20,11 @@ export class PublicHttpLedger{
   const next=r.base+Math.max(r.total,r.headers+r.chunks);this.bytes+=next-r.accounted;r.accounted=next;return this.bytes;
  }
 }
+
+// For connected BrowserServer clients, path() is unavailable. Copy while the
+// owning server is still alive, after the recording context has finalized.
+export async function persistPublicCameraVideo(video,destination,bound){
+ if(!video)throw Error('video-object-unavailable');
+ await bound(video.saveAs(destination),2000,'video-save-timeout');
+ return {path:'public-solo-continuous.webm',audioRecorded:false};
+}
