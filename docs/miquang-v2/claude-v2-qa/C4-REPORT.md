@@ -1,6 +1,6 @@
 # C4: capture presentation and reconnect QA
 
-Tested checkpoint: `d554c53d7d8067fc8e85d1569ea400967f9f1a10`, branch `codex/miquang-v2-claude-c4`. Pull request: C4_PR_URL.
+Tested checkpoint: `d554c53d7d8067fc8e85d1569ea400967f9f1a10`, branch `codex/miquang-v2-claude-c4`. Pull request: https://github.com/doandanh-zah/chill-night-danang/pull/69.
 
 The integration branch has moved on (`848efef` at time of writing, with the checkpoint as its ancestor). `git diff d554c53 848efef` is empty for `src/net.js`, `src/main.js`, `src/game.js`, `src/web-demo/network/**`, `src/miquang/network/**`, `src/miquang/gameplay/authority.js`, `src/miquang/render/capture-signal.js`, `src/miquang/audio/index.js` and `server/network.mjs`. All results below are for the pinned commit.
 
