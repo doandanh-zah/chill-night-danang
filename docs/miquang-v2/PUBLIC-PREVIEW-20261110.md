@@ -1,0 +1,35 @@
+# Public preview — 10 November 2026
+
+Preview: https://chillnight-miquang-preview-20261110.onrender.com
+
+This is an isolated playtest deployment. The canonical production URL and GitHub main have not been promoted.
+
+## Frozen source and hosting
+
+- Source: `8dfeb0476515f70495fa73d6bd892683ee763293`; remote branch `codex/miquang-preview-20261110`.
+- Render static site `srv-dbp1b97f3r2c73ctrbd0`; live deploy `dep-dbp1b9ff3r2c73ctrc30`. Auto deploy disabled. Build refuses a different `RENDER_GIT_COMMIT`; output `dist`.
+- Public build variables: Node22.23.4, managed network mode, network URL `https://chillnight-network-test-20261109.onrender.com`. No credentials embedded by this deployment change.
+- Existing free backend `srv-dbopuu1srm7s73cogkn0`; adding this exact preview origin triggered live deploy `dep-dbp1bkutlv9c73f67vm0` at `f85110d5a264b733cfaf096968d58c1fb995c7a5`. This is a documentation-only child of the previous deployed source; `server`, `package.json` and `package-lock.json` have no diff.
+- Only `NETWORK_ORIGINS` was updated, preserving the existing four origins. No wildcard, credentials, ICE broker, paid plan, spending limit or domain changes.
+
+## Verified by coordinator
+
+- CI at the frozen source passed: https://github.com/doandanh-zah/chill-night-danang/actions/runs/42676789245 . The previous zero-job failure annotation reported a GitHub internal server error; see `CI-STARTUP-20261110.md`.
+- Public HTML and entry JavaScript return successfully. Entry `index-DyTnO2Ko.js` contains the intended managed backend URL.
+- Published approved vendor audio `vendor-maenavarro-new-10s-xueyeQ9T.mp3` is80,950bytes, SHA256 `dd911fd3131451cd732f272de9529322a131d13850898e12b60ad657ed36ac5c`, matching the tested selected source.
+- All five allowed origins returned OPTIONS204 and their exact `Access-Control-Allow-Origin`. Backend `/healthz` reported `relayReady:true`.
+- Coordinator inspected actual Game before/after images at original heading, +45, +90 and180degrees from S01 source-pinned capture. The see-through ground facade is closed. The identified overhead canopy remains. This does not certify every intermediate rotation frame or device; see `S01-FACADE-ACTUAL-CAPTURE.md`.
+
+## Pending acceptance
+
+HTTP delivery, health and CORS checks do not prove a public Game boot, room join or voice flow. Those browser checks are pending. Full cooking/bun/altar co-op completion remains unverified. S02 has one bounded normal-clock attempt on this source; S03 is preparing a separate bounded two-Game synthetic-microphone public test and must wait for the GPU slot.
+
+S04's12 actual Game render cases at `80c20f9` passed instrumentation/error guards on AppleM2/Metal. High quality with eight torch/actor fixtures has p95 frame time17.8–18.6ms; this is not a60fps or eight-network-player guarantee. The later facade correction preserves geometry counts but has not received a repeated performance matrix.
+
+Human review of the complete game mix, real cross-WiFi devices, human microphones and representative phones remain open. The replacement human model is still unselected. No full-game completion or production-readiness claim is made.
+
+## Free-tier boundary
+
+Render static-site compute is free. Current public Hobby pricing states5GB/month outbound bandwidth and500standard build minutes/month, with potential overage charges after those limits. Remaining workspace usage and payment-method state were not inspected. Existing free backend can sleep after inactivity and cold-start. No paid resource was selected; this is not a claim of unlimited free usage.
+
+Sources: https://render.com/pricing and https://render.com/docs/free .
