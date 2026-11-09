@@ -4,6 +4,7 @@ import {MIQUANG_VERSION} from './miquang/contract.js';
 import {GameAuthority} from './miquang/gameplay/authority.js';
 import {economyAnchors,selectCatalogTrial} from './miquang/gameplay/adapters.js';
 import {createSectionValidators} from './miquang/gameplay/validation.js';
+import {localGhostThreat} from './miquang/gameplay/presentation.js';
 import {GameplayUI,escapeHtml} from './miquang/gameplay/ui.js';
 import {errorText} from './miquang/gameplay/text.js';
 import {World} from './world.js';
@@ -141,10 +142,10 @@ export class Game extends GameAuthority{
   const streetBeams=(this.streetView.lightSources?.()||[]).sort((a,b)=>Math.hypot(a.lightOrigin.x-this.me.x,a.lightOrigin.z-this.me.z)-Math.hypot(b.lightOrigin.x-this.me.x,b.lightOrigin.z-this.me.z)).map(a=>({id:a.id,on:a.on===true,origin:a.lightOrigin,direction:a.lightDir}));
   this.flashPool.update({local:{on:this.me.flash},remotes:[...playerBeams,...streetBeams].slice(0,7)});this.navigation.update(this,state,getLang());this.ui.update(state,objectives);
   this.world.monsterPos=state.elapsed>=30?ghost:null;this.world.update(this.time,this.camera.position);
-  const threat=ghost.s==='chase',distance=Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z);this.fear+=(Math.max(threat?.65:0,state.elapsed>=30?Math.max(0,1-distance/20)*.6:0)-this.fear)*Math.min(1,dt*3);this.hit=Math.max(0,this.hit-dt*2);this.deadFx=recovering?.35:0;
+  const localThreat=localGhostThreat({ghost,player:{...state.players[this.myId],x:this.me.x,z:this.me.z},actorId:this.myId,elapsed:state.elapsed,now:this.now,hidden:document.hidden}),threat=localThreat==='chase',distance=Math.hypot(this.me.x-ghost.x,this.me.z-ghost.z);this.fear+=((localThreat==='calm'?0:Math.max(threat?.65:0,Math.max(0,1-distance/20)*.6))-this.fear)*Math.min(1,dt*3);this.hit=Math.max(0,this.hit-dt*2);this.deadFx=recovering?.35:0;
   if(threat&&!this.lastThreat)this.post?.triggerAnalog?.('threat');this.lastThreat=threat;this.audio.updateListener(this.camera);this.audio.setTension(this.fear,threat);this.audio.heartbeat?.(dt,this.fear);
   const k=state.ritual.kitchen,site=this.anchors.kitchenSites.find(s=>s.id===k.siteId);
-  this.audio.atmosphere?.update({speaking:voiceLevel>.1,interaction:this.dialogOpen,ghostPosition:state.elapsed>=30?ghost:null,pursuit:threat,kitchen:{position:site,burning:k.lit&&!k.served,simmering:['cooking','finishing'].includes(k.stage)}});
+  this.audio.atmosphere?.update({speaking:voiceLevel>.1,interaction:this.dialogOpen,ghostPosition:state.elapsed>=30?ghost:null,pursuit:threat,threat:localThreat,kitchen:{position:site,burning:k.lit&&!k.served,simmering:['cooking','finishing'].includes(k.stage)}});
   $('stamina').firstElementChild.style.width=`${this.me.stamina*100}%`;$('mic-ind').classList.toggle('hidden',!this.voice?.stream);$('mic-ind').classList.toggle('muted',!!this.voice?.muted);if(this.time>this.captionUntil)$('feed').textContent='';this.checkEnd();
  }
  destroy(){if(this.destroyed)return;this.destroyed=true;this.capture?.dispose();this.network?.close();this.ui?.dispose();this.flashPool?.dispose();this.streetView?.dispose();this.fuelView?.dispose();this.economyView?.dispose();this.props?.dispose();if(this.shopColliders?.length)this.level.dynamic=this.level.dynamic.filter(o=>!this.shopColliders.includes(o));$('mq-street-caption').textContent='';this.navigation?.dispose();for(const p of this.players.values())p.view?.dispose();this.mview?.dispose();this.world?.dispose();this.audio.stopAmbience();this.audio.setTension(0,false);$('hud').classList.add('hidden');$('touch').classList.add('hidden');document.body.classList.remove('ingame');}

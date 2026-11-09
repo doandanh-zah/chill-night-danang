@@ -709,7 +709,7 @@ $('btn-resume').onclick = () => enterPlay();
 // Silence a background tab/webview while preserving mute choice and the room.
 function appForeground(active){
   appInForeground=!!active&&!document.hidden;
-  if(!appInForeground){game?.capture?.cancel();finishEndPresentation();}
+  if(!appInForeground){game?.capture?.cancel();audio.atmosphere?.stop();finishEndPresentation();}
   input.resetTouchState();input.keys.clear();
   voice?.setForeground?.(appInForeground);
   if(audio.setForeground)audio.setForeground(appInForeground);
