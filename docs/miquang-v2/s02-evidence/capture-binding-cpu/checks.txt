@@ -1,0 +1,83 @@
+✔ optional world fuel public schema is bounded, finite, canonical and separate from cash IDs (0.907584ms)
+✔ world fuel pools match item/site and at most20; recovery pools preserve prior bounds (0.304916ms)
+✔ complete snapshot accepts finite fuel and removed disconnected slots; active/ghost/mismatched slots reject (4.993833ms)
+✔ derived host event IDs fit legal96-character round IDs without widening client action IDs (0.84225ms)
+✔ public street projection accepts the committed tourist response states (0.57025ms)
+✔ revision2 ledger validates exact fields, member identities, ordered losses/times and final zero life (2.834459ms)
+✔ malformed ledger cannot hide behind newer revision or permissive domain callbacks (1.338916ms)
+✔ actual authority capture clock after30s survives millisecond/second roundoff but not genuine future events (3.709625ms)
+✔ life event wire rejects descriptors/prototypes/cycles/secrets without running getters (0.290875ms)
+✔ only bound host snapshots prime history, then fresh losses emit once in order with exact local capture routing (0.7585ms)
+✔ late first projection and explicit reconnect/background prime consume histories silently (0.475625ms)
+✔ higher revisions cannot erase/rewrite history, regress time or change the bound round/roster (1.317167ms)
+✔ snapshot receiver rejects host/round/replay/history regressions without poisoning the next valid revision (0.780958ms)
+✔ eight authenticated receivers preserve a coalesced final loss; local victim identity alone selects the face cue (4.186583ms)
+✔ guest cannot submit capture/life events; host adapter validates ledger before publishing (4.066417ms)
+✔ V2 action schemas cover all frozen kinds and reject malformed/priced/forged payloads (2.090375ms)
+✔ V2 wire clone rejects accessors, prototypes, cycles, secrets and oversized data (0.286416ms)
+✔ eight simulated actors commit serially; same pending/reconnected ID cannot double-spend (4.076125ms)
+✔ host gate refuses stale/ended rounds, missing authority, disconnect and queue-after-close (0.375292ms)
+✔ bounded action ledger never evicts spent IDs; one actor saturation leaves another available (0.339833ms)
+✔ host-only event IDs dedupe shared three-life penalties and final loss (0.212625ms)
+✔ eight snapshot projections and late/reconnected projection replace complete state once (4.723334ms)
+✔ snapshot headers and required domain validators reject ghost money, slots, lives and malformed sections (1.718542ms)
+✔ Net adapter enforces host/guest direction, solo host dispatch and teardown (3.285666ms)
+✔ actual local HTTP/WS eight-seat V2 admission preserves map/version/auth/reconnect boundaries (80.504875ms)
+✔ optional one-shot cue gate trusts host, dedupes retransmits and throttles without RTC packets (0.388334ms)
+✔ real Net version override stamps host lobby and preserves solo/default compatibility (130.4265ms)
+✔ async host work can observe close/generation before committing an old round (0.278834ms)
+✔ owner-shape public section validators enforce money/items/cooking/vendor ranges independently (3.478833ms)
+✔ exactly three shared lives for eight players; all reasons use one writer and terminal ordering (20.768125ms)
+✔ blocked contact IDs stay spent after recovery, anti-chain and new contacts recover (23.646958ms)
+✔ capture/disconnect preserve wallet and items at a reachable known recovery site (2.489875ms)
+✔ actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects (9.129584ms)
+✔ typed prices reject NaN, scientific notation, negative, decimal, bound overflow (0.188875ms)
+✔ warning is required before outrageous price; duplicate overprice costs only one life (2.421459ms)
+✔ ritual commit is atomic when inventory transaction fails; no emitted win/consumption (0.792041ms)
+✔ full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives (2.84775ms)
+✔ offscreen patrol activates exactly after 30 seconds with no task progress (0.532334ms)
+✔ stale/wrong-version/forged authority fields cannot spend stock or lives (1.70275ms)
+✔ bounded full-round ledgers refuse saturation without evicting old decisions (3.36325ms)
+✔ real parallel kitchen and altar progression, sustained hold, interrupted input and one win (134.088417ms)
+✔ mobile-vendor sale validates both modules and commits no street state when cash rejected (1.433291ms)
+✔ shop respite expires and cannot be extended by camping or rapid re-entry (9.072625ms)
+✔ host primes empty ledger; guest first authenticated historical snapshot is silent (14.223375ms)
+✔ authenticated active guest capture is local-only, once; repeated/newer same ledger and forged history are silent (7.788166ms)
+✔ terminal local capture publishes final zero once before end and latches only local final reveal (4.397583ms)
+✔ a preceding local face cannot delay teammate final loss; tourist and convoy never fabricate a face (10.086625ms)
+✔ same Game reconnect primes missed authenticated ledger silently, then accepts the next active capture (9.538417ms)
+✔ background/foreground baselines and first terminal snapshot stay silent; teardown closes reader/view (4.942416ms)
+✔ native background without document.hidden cannot start capture and foreground primes history (4.000875ms)
+{
+  "kind": "V2 main lifecycle VM, no GPU/mic",
+  "endcardRedrawOnce": true,
+  "qualityScopeFeedback": true,
+  "staleHostJoinAndStatus": true,
+  "cancelAndHostlost": true,
+  "mainDelegatesDisposal": true,
+  "reconnectStartGoSnapshot": true,
+  "earlyGoRetained": true,
+  "duplicateStartKeepsGame": true,
+  "staleCompileCannotReviveOrOverwrite": true
+}
+{"kind":"host loss local diagnostic retention","retainedBeforeClose":true,"bounded16Events":true,"noRawIdentityOrCredentialFields":true,"staleSessionIgnored":true}
+{"kind":"reconnect direct-start stamp and application reject retention","transportStamp":true,"rejectRetainedBeforeDispose":true,"versionMismatchHasAccurateCopy":true}
+✔ final local face runs after frozen post without simulation; tail preserved and result deferred (0.58525ms)
+✔ remote loss and win show immediately, with no synthetic post-stop failure (0.12875ms)
+✔ background cancels final presentation; replay generation cancels pending callback (1153.040541ms)
+✔ watchdog reveals result within bounded wall time without rendered frames (1152.959333ms)
+✔ capture preparation gates readiness and obsolete loading cannot compile a replacement round (52.66025ms)
+✔ current guest data rotation marks silent baseline; stale session and signaling statuses do not (0.832292ms)
+✔ accepted ledger precedes recovery and final finish, retains exact causes and terminal zero (1.542625ms)
+✔ replays, grace, malformed and unrostered penalties add no event (2.410167ms)
+✔ guest restore retains historical ledger without mutating host or generating penalties (0.226916ms)
+✔ horror threat follows local target/proximity rather than distant teammate chase (0.50175ms)
+✔ grace, recovery, protection, hiding and background suppress local chase presentation (0.156833ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 61
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2545.686708

@@ -1,0 +1,33 @@
+{
+  "source": "d6fc256237f783e6eaf5708cabd7b2ac34ce162e",
+  "bindingCommit": "411cd7c",
+  "schemaCore": "2514dfdeab9200f82d24372dfa4888bb9b4d18e9",
+  "schemaBoundaryFix": "5fd0437ad77861356c86d21cee2841f4825df11a",
+  "files": {
+    "src/game.js": "72c601fb724a072fdf98b76c55442dbec0646252ba576a4baee62f2d1ad588c6",
+    "src/main.js": "a4b4c85df9558844e6bf848be935d67a175ee49c0ef7d312ac64b2ac6c2c46f8",
+    "src/miquang/gameplay/authority.js": "3c9d3677095b0962dbf4077c718259ce72fae2818172e172e4fceaedbde73eb7",
+    "src/miquang/gameplay/providers.js": "3e1c06eee9885b388d095872eac80184ef5ff8894d0bfe26206b6bf8bbd4ec10",
+    "src/miquang/gameplay/presentation.js": "b411817a01e857d8ea6b7ac5af08c1c9934208ad26098aa63ae5ec075b6e3de9",
+    "src/miquang/network/life-events.js": "214fcc9479b04fb2ac24cbc33e29514b391982f2080879802782fe39a5c514cd",
+    "src/miquang/network/validation.js": "802e6fc578bfca02c29454e6b4cdc41ac5b5aa6c66b003f58c33df6d57aada09",
+    "src/miquang/render/capture-signal.js": "35cc15fdbbe681d8457894feffc329e94c9df0297ea03ec7445d7b4aec99f4a9"
+  },
+  "checks": {
+    "combinedCpu": {
+      "passed": 61,
+      "failed": 0,
+      "log": "checks.txt",
+      "nodeTestForceExit": true
+    },
+    "composedBuild": {
+      "exitCode": 0,
+      "modules": 165,
+      "output": "/private/tmp/chillnight-miquang-v2-20261109/s02-evidence/capture-binding-final-build"
+    },
+    "mainDevLifecycle": "passed",
+    "readinessHttp": "passed",
+    "actualNetReconnectEnvelope": "2 passed"
+  },
+  "boundary": "CPU Game handlers/authority, full S03 snapshot receiver/reader, S04 capture signal; DOM/renderer/audio spies and synthetic accepted penalties. No new browser/GPU/room/AI capture or audible/visible gameplay acceptance."
+}
