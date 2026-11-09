@@ -30,12 +30,13 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
     return light;
   });
   const slots = new Map(), seen = new Set();
+  const aims = lights.map(() => new THREE.Vector3());
   const origin = new THREE.Vector3(), direction = new THREE.Vector3();
   const offset = new THREE.Vector3(0.22, -0.16, -0.08);
   const localTarget = new THREE.Vector3(0.08, -0.10, -5);
   let disposed = false;
 
-  function pose(light, data, local) {
+  function pose(light, data, local, index) {
     light.intensity = 0;
     if (data?.on !== true) return;
     if (local && data.origin == null && data.direction == null) {
@@ -46,6 +47,7 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
     const lengthSq = direction.lengthSq();
     if (!Number.isFinite(lengthSq) || lengthSq < 1e-12) return;
     direction.normalize();
+    aims[index].copy(direction);
     light.position.copy(origin);
     light.target.position.copy(origin).addScaledVector(direction, 5);
     light.intensity = profile.intensity * (local ? 1 : profile.remoteGain);
@@ -56,7 +58,7 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
     lights: Object.freeze(lights),
     update({ local, remotes = [] } = {}) {
       if (disposed) return;
-      pose(lights[0], local, true);
+      pose(lights[0], local, true, 0);
       seen.clear();
       // Retain assignments across ordering changes. Membership, not on/off,
       // controls slot release, so toggling a torch never moves another beam.
@@ -80,7 +82,18 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
           if (slot == null) continue;
           slots.set(remote.id, slot);
         }
-        pose(lights[slot], remote, false);
+        pose(lights[slot], remote, false, slot);
+      }
+      // Co-located parallel teammate torches must not wash a nearby wall white.
+      // Share one remote energy budget only inside a 3m/20deg cluster. Local
+      // navigation stays unchanged; separated/divergent beams retain full gain.
+      for (let i = 1; i < lights.length; i++) {
+        if (!lights[i].intensity) continue;
+        let overlap = 0;
+        for (let j = 1; j < lights.length; j++) {
+          if (lights[j].intensity && lights[i].position.distanceToSquared(lights[j].position) <= 9 && aims[i].dot(aims[j]) > 0.94) overlap++;
+        }
+        lights[i].intensity = profile.intensity * profile.remoteGain / Math.max(1, overlap);
       }
     },
     dispose() {
