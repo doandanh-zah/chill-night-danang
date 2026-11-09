@@ -76,7 +76,17 @@ test('actual recovery projection accepts cash above item cap and pooled team cas
  snapshot=g.snapshot();const cash=Object.values(snapshot.economy.drops).find(d=>d.itemId===null);assert.equal(cash.qty,80000000);assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,true);
  cash.qty=80000001;assert.equal(network.validateSnapshotEnvelope(network.makeSnapshotEnvelope(snapshot),{sectionValidators:validators}).accepted,false);
 });
-
+test('actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage',()=>{
+ const priorDocument=globalThis.document,nodes=new Map();globalThis.document={visibilityState:'visible',getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',style:{},firstElementChild:{style:{}},classList:{toggle(){}}});return nodes.get(id);}};
+ try{
+  const g=create(2);Object.setPrototypeOf(g,Game.prototype);const snapshots=[],motions=[];
+  Object.assign(g,{started:true,destroyed:false,finished:false,time:0,netT:0,snapshotT:0,motionSerial:0,myId:'p0',poseSerial:0,displayLives:3,lastRecovery:0,fear:0,hit:0,lastThreat:false,preparedProps:new WeakSet(),input:{enabled:false,takeLook:()=>[0,0]},me:{x:0,z:0,yaw:0,pitch:0,speed:0,flash:true,stamina:1,applyCamera(){},settle(){}},camera:{},level:{heightAt:()=>0},audio:{updateListener(){},setTension(){},heartbeat(){}},ui:{openNow:false,update(){}},navigation:{update(){}},props:{update(){},view:{root:{children:[]}}},streetView:{update(){}},flashPool:{update(){}},world:{update(){}},mview:{update(){}},ai:{update(){},takeEvents:()=>[],snapshot:()=>({x:100,z:100,yaw:0,s:'wander',a:'walk',v:1})},net:{broadcast:m=>motions.push(m)},network:{publishSnapshot:s=>{snapshots.push({at:g.now,state:s});return{accepted:true};}}});
+  g.players=new Map(Object.values(g.run.players).map(p=>[p.id,{...p,view:{update(){},lightOrigin:[0,1,0],lightDir:[0,0,1]}}]));
+  for(let i=0;i<120;i++)g.update(1/60);
+  assert.ok(snapshots.length>=8&&snapshots.length<=10);assert.ok(motions.length>=25);assert.ok(motions.every((m,i)=>Number.isSafeInteger(m.seq)&&(i===0||m.seq>motions[i-1].seq)));for(let i=1;i<snapshots.length;i++)assert.ok(snapshots[i].at-snapshots[i-1].at>=199.999);
+  g.publish();const before=snapshots.length;hit(g,'cadence-damage');g.update(1/60);assert.equal(snapshots.length,before+1);assert.equal(snapshots.at(-1).state.teamLives,2);
+ }finally{globalThis.document=priorDocument;}
+});
 test('approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron',()=>{
  const g=create(),fuelSites=[{id:'fuel:wood:west',itemId:'firewood',qty:2,x:1,z:0,approach:{x:0,z:0}}];
  const seeded=economy.seedWorldFuelDrops(g.run.economy,fuelSites,{roundId:g.run.roundId,now:g.now,approvedFuelSiteIds:fuelSites.map(s=>s.id)});assert.equal(seeded.accepted,true,seeded.reason);g.run.economy=seeded.state;
@@ -85,4 +95,10 @@ test('approved finite fuel snapshot passes S02/S03 validation and recovered fuel
  const taken=economy.reduceEconomy(g.run.economy,'p0',{kind:'take_item',roundId:g.run.roundId,actionId:'fuel-take',expectedRevision:g.run.economy.revision,dropId:drop.id,qty:1},{roundId:g.run.roundId,now:300,playerPos:{x:1,z:0},alivePlayers:['p0'],nearDropIds:[drop.id]});assert.equal(taken.accepted,true,taken.reason);g.run.economy=taken.state;g.now=300;g.recoverPlayer('p0','incapacitated');snapshot=g.snapshot();assert.equal(check(snapshot).accepted,true);assert.ok(Object.values(snapshot.economy.drops).some(d=>d.itemId==='firewood'&&d.siteId==='cash0'));
  snapshot.economy.fuelSites[fuelSites[0].id].x=100;assert.equal(check(snapshot).accepted,false,'Wire-valid coordinates still must match S01 approved sites');
  snapshot=g.snapshot();Object.values(snapshot.economy.drops)[0].siteId='unapproved-fuel';assert.equal(check(snapshot).accepted,false);
+});
+
+test('derived penalty IDs fit a valid 96-character round without widening action IDs',()=>{
+ const roundId='r'+'a'.repeat(95),g=new GameAuthority({seed:3,roundId,playerIds:['p0'],anchors,world,modules:{economy,ritual,street}}),eventId='economy:'+roundId+':1234567890';
+ assert.ok(eventId.length>96&&eventId.length<=128);assert.equal(g.loseTeamLife({eventId,actorId:'p0',reason:'tourist_overprice',at:0}).accepted,true);assert.equal(g.loseTeamLife({eventId,actorId:'p0',reason:'tourist_overprice',at:0}).reason,'event_replayed');assert.equal(g.loseTeamLife({eventId:'e'.repeat(129),actorId:'p0',reason:'ghost_capture',at:0}).reason,'invalid_penalty');
+ assert.equal(g.action('p0',{version:MIQUANG_VERSION,roundId,actionId:'a'.repeat(97),kind:'cash_pickup',cashSiteId:'cash0',expectedRevision:0}).reason,'invalid_action');
 });
