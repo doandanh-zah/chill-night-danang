@@ -6,5 +6,24 @@
     "message": "Failed to load resource: the server responded with a status of 401 ()"
   },
   "recordedPageErrors": 0,
-  "limitation": "Stage remained start-two-games during cleanup. The two console errors match standard HTTP401 resource errors, consistent with own lease revocation; their exact timing was not captured. Do not infer a startup Game exception. Metrics timeout is a harness abort, not proof of game failure."
+  "limitation": "Stage remained start-two-games during cleanup. The two console errors match standard HTTP401 resource errors, consistent with own lease revocation; their exact timing was not captured. Do not infer a startup Game exception. Metrics timeout is a harness abort, not proof of game failure.",
+  "normalizedConsoleMessages": [
+    {
+      "kind": "console-error",
+      "category": "http-resource-401",
+      "message": "Failed to load resource: the server responded with a status of 401 ()",
+      "fingerprint": "d3896fd78f62c1f3",
+      "atMs": null,
+      "timingBoundary": "Original hash-only recorder retained the scenario label during cleanup; exact event time unavailable."
+    },
+    {
+      "kind": "console-error",
+      "category": "http-resource-401",
+      "message": "Failed to load resource: the server responded with a status of 401 ()",
+      "fingerprint": "d3896fd78f62c1f3",
+      "atMs": null,
+      "timingBoundary": "Original hash-only recorder retained the scenario label during cleanup; exact event time unavailable."
+    }
+  ],
+  "recorderAbortProvenance": "Harness a934bca sample() wraps each browser evaluate/getStats in bound(...,1800,metrics-timeout). The observed failure is this observation deadline; pending evaluation cause and eventual Game outcome are unknown."
 }
