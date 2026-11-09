@@ -560,7 +560,7 @@ function wireNet() {
     game?.reconnect(id);
     if(game?.started)net.sendTo(id,{t:'go',seed:activeRoundSeed,roundId:activeRoundId});
   });
-  net.on('hostlost', () => {if(net===session)leaveAll(t('hostLost'));});
+  net.on('hostlost', () => {if(net===session)leaveAll(t('hostLost')||(getLang()==='vi'?'Mất kết nối với chủ phòng.':'Lost connection to the host.'));});
 }
 
 // ---------- round ----------
@@ -616,8 +616,10 @@ async function startRound(seed,roundId=newRoundId()) {
     onEnd: (ev) => { if (generation === roundGeneration) onRoundEnd(ev); },
   });
   // Compile shaders up front so the first frames don't hitch.
-  if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
-  if(generation!==roundGeneration||!game||!net)return;
+  let ready=true;
+  if(post.compileSceneAsync)ready=await post.compileSceneAsync(scene,camera);
+  else if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
+  if(!ready||generation!==roundGeneration||!game||!net)return;
   setBar('load-bar', 1);
   if (voice && !net.solo) voice.connectAll(roster.map((r) => r.id));
   if (isTouch) {
@@ -785,6 +787,9 @@ function step(render) {
     if(render&&endingNeedsRender){post?.render(elapsed,game?.fear??0,0,0);endingNeedsRender=false;}
     return;
   }
+  // Loading UI remains responsive while shader variants compile. Avoid a
+  // concurrent HDR render of the same unfinished scene during compileAsync.
+  if(current==='loading'&&game&&!game.started){input.takeActions();return;}
   if (game && game.started) {
     const actions = input.takeActions();
     if (actions.menu && isTouch) openPause();

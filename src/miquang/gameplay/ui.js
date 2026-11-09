@@ -3,7 +3,7 @@ import {label,money,errorText} from './text.js';
 export const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function parsePrice(value,max){if(typeof value!=='string'||!/^\d{1,7}$/.test(value.trim()))return null;const n=Number(value);return Number.isSafeInteger(n)&&n>0&&n<=max?n:null;}
 export class GameplayUI{
- constructor(game){this.game=game;this.dialog=document.getElementById('mq-dialog');this.form=document.getElementById('mq-form');this.target=null;this.pending=false;
+ constructor(game){this.game=game;this.dialog=document.getElementById('mq-dialog');this.form=document.getElementById('mq-form');this.target=null;this.pending=false;this.lastError='';
   this.closeHandler=()=>this.close();document.getElementById('mq-close').onclick=this.closeHandler;
   this.cancelHandler=e=>{e.preventDefault();this.close();};this.dialog.addEventListener('cancel',this.cancelHandler);
   document.getElementById('btn-inventory').onclick=()=>this.open({type:'inventory',title:this.vi?'Túi đồ & đồng đội':'Inventory & team'});
@@ -16,20 +16,40 @@ export class GameplayUI{
   $('mq-wallet').textContent=money(snapshot.economy?.wallets?.[id]);$('inv').textContent=`${Object.keys(inv).length}/6 · ${Object.entries(inv).map(([item,n])=>`${label(item,getLang())} ×${n}`).join(' · ')}`;
   $('mq-kitchen').textContent=objectives?.kitchen.complete?(this.vi?'Bếp · Đã phục vụ':'Kitchen · Served'):this.vi?'Bếp · '+(objectives?.kitchen.steps[0]?.label||'Chuẩn bị'):'Kitchen · '+(objectives?.kitchen.stage||'setup');
   $('mq-altar').textContent=this.vi?'Bàn thờ · '+(objectives?.altar.complete?'Đã dựng':`${snapshot.ritual?.altar.items.length||0}/5`):`Altar · ${snapshot.ritual?.altar.items.length||0}/5`;
-  $('objective').textContent=objectives?.final.ready?(this.vi?'Dâng đủ lễ. Giữ E tại bàn thờ trong 6 giây.':'Offerings ready. Hold E at the altar for 6 seconds.'):(this.vi?'Kiếm tiền, mua đồ, nấu mì và dựng bàn thờ cùng lúc.':'Earn cash, buy supplies, cook and build the altar in parallel.');
+  $('objective').textContent=objectives?.final.ready?(this.vi?'Dâng đủ lễ. Giữ E tại bàn thờ trong 6 giây.':'Offerings ready. Hold E at the altar for 6 seconds.'):(this.vi?'Kiếm tiền và chia nhau chuẩn bị lễ.':'Earn cash and prepare the offering together.');
   $('night-hint').textContent=snapshot.elapsed<30?(this.vi?`Ma bắt đầu đi săn sau ${Math.ceil(30-snapshot.elapsed)} giây.`:`Pursuit starts in ${Math.ceil(30-snapshot.elapsed)} seconds.`):(this.vi?'Ma đang tuần tra. Chạy và lắng nghe đường phố.':'The pursuer is active. Keep moving and listen.');
   const t=snapshot.elapsed||0;$('clock').textContent=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
   const hold=$('hold'),progress=objectives?.final.progress||0;hold.classList.toggle('hidden',!objectives?.final.holdingActorId);hold.firstElementChild.style.width=`${progress*100}%`;
+  this.syncDialog(snapshot);
  }
- open(target){this.target=target;this.game.cancelHold();this.game.input.enabled=false;this.game.input.keys.clear();this.game.input.resetTouchState();this.render();if(!this.dialog.open)this.dialog.showModal();this.game.input.releaseLock();this.form.querySelector('input,button,select')?.focus();}
- close(resume=true){this.dialog.close();this.target=null;this.game.cancelHold();this.game.input.keys.clear();this.game.input.resetTouchState();if(resume&&!this.game.finished){this.game.input.enabled=true;this.game.input.requestLock();}}
- feedback(result){this.pending=false;const el=document.getElementById('mq-error');if(!result.accepted){if(el)el.textContent=errorText(result.reason,getLang());this.form.querySelectorAll('button').forEach(b=>b.disabled=false);}else if(this.target){this.needsRefresh=true;this.render();}}
- async send(action){if(this.pending)return;this.pending=true;this.form.querySelectorAll('button').forEach(b=>b.disabled=true);const result=await this.game.request(action);if(!result.accepted||this.game.isHost)this.feedback(result);}
+ dialogSignature(s){
+  if(!this.target||!s.economy)return null;const t=this.target,e=s.economy,id=this.game.myId,inv=e.inventories[id]||{};
+  let value;
+  if(t.type==='shop'||t.type==='vendor')value=[e.wallets[id],inv,e.shops[t.id]?.stock,t.type==='vendor'?[s.street?.vendor.state,s.street?.vendor.stoppedUntil]:null];
+  else if(t.type==='tourist'){const tourist=e.tourists[t.id];value=[inv.bottled_water,tourist?.offer,tourist?.window,(tourist?.availableAt??0)<=(this.game.now??0),s.street?.tourists?.find(x=>x.id===t.id)?.state];}
+  else if(t.type==='kitchen')value=[s.ritual.kitchen,inv];
+  else if(t.type==='altar')value=[s.ritual.altar,s.ritual.kitchen?.served,inv];
+  else if(t.type==='inventory')value=[e.wallets,inv,Object.values(s.players).map(p=>[p.id,p.connected])];
+  else value=t.type;
+  return JSON.stringify(value);
+ }
+ syncDialog(snapshot){
+  if(!this.openNow||!this.target||this.pending)return;
+  if(this.dialogSignature(snapshot)!==this.renderSignature)this.render();
+  for(const el of this.form.querySelectorAll('[data-wait-until]')){const seconds=Math.max(0,Math.ceil((Number(el.dataset.waitUntil)-(this.game.now??0))/1000)),text=(this.vi?'Đang nấu · ':'Cooking · ')+seconds+'s';if(el.textContent!==text)el.textContent=text;}
+ }
+ open(target){this.lastRenderedKey=null;this.lastError='';this.target=target;this.game.cancelHold();this.game.input.enabled=false;this.game.input.keys.clear();this.game.input.resetTouchState();this.render();if(!this.dialog.open)this.dialog.showModal();this.game.input.releaseLock();this.form.querySelector('input,button,select')?.focus();}
+ close(resume=true){this.dialog.close();this.target=null;this.lastRenderedKey=null;this.lastError='';this.game.cancelHold();this.game.input.keys.clear();this.game.input.resetTouchState();if(resume&&!this.game.finished){this.game.input.enabled=true;this.game.input.requestLock();}}
+ feedback(result){this.pending=false;const el=document.getElementById('mq-error');if(!result.accepted){this.lastError=errorText(result.reason,getLang());if(el)el.textContent=this.lastError;this.form.querySelectorAll('button').forEach(b=>b.disabled=false);}else if(this.target){this.lastError='';this.needsRefresh=true;this.render();}}
+ async send(action){if(this.pending)return;this.pending=true;this.lastError='';this.form.querySelectorAll('button').forEach(b=>b.disabled=true);const result=await this.game.request(action);if(!result.accepted||this.game.isHost)this.feedback(result);}
  render(){
   const snapshot=this.game.projection(),target=this.target;if(!target)return;const e=snapshot.economy,id=this.game.myId,inv=e.inventories[id]||{},L=s=>escapeHtml(s),lang=getLang();
+  const key=target.type+':'+(target.id??''),draft=this.lastRenderedKey===key?[...this.form.querySelectorAll('input[name],select[name]')].map(el=>({name:el.name,value:el.value,checked:el.checked,active:el===document.activeElement,start:el.selectionStart,end:el.selectionEnd})):[];
+  const activeButton=document.activeElement?.dataset?.actionKey;
+  this.lastRenderedKey=key;this.renderSignature=this.dialogSignature(snapshot);
   document.getElementById('mq-heading').textContent=target.title;this.form.replaceChildren();
   const p=document.createElement('p');p.textContent=money(e.wallets[id])+' · '+Object.keys(inv).length+'/6';this.form.append(p);
-  const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.onclick=()=>this.send(action);this.form.append(b);return b;};
+  const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.dataset.actionKey=JSON.stringify(action);b.onclick=()=>this.send(action);this.form.append(b);return b;};
   if(target.type==='shop'||target.type==='vendor'){
    const shop=e.shops[target.id];if(shop)for(const [item,n] of Object.entries(shop.stock)){const cost=e.items[item]?.price;const b=button(`${label(item,lang)} · ${money(cost)} · ${this.vi?'Còn':'Stock'} ${n}`,{kind:target.type==='vendor'?'vendor_buy':'shop_buy',shopId:target.id,itemId:item,qty:1});b.disabled=n<1||e.wallets[id]<cost;}
    if(target.type==='vendor'&&snapshot.street.vendor.state!=='stopped'){this.form.replaceChildren(p);button(this.vi?'Ra hiệu dừng ở chỗ giao đường':'Signal at crossing',{kind:'vendor_stop'});}
@@ -47,7 +67,7 @@ export class GameplayUI{
    }
   }else if(['kitchen','altar'].includes(target.type)){
    const objectives=this.game.modules.ritual.getObjectives(snapshot.ritual,e),steps=target.type==='kitchen'?objectives.kitchen.steps:objectives.altar.steps;
-   for(const s of steps){if(s.kind==='wait'){const info=document.createElement('p');info.textContent=(this.vi?'Đang nấu · ':'Cooking · ')+Math.max(0,Math.ceil((s.readyAt-this.game.now)/1000))+'s';this.form.append(info);continue;}
+   for(const s of steps){if(s.kind==='wait'){const info=document.createElement('p');info.dataset.waitUntil=String(s.readyAt);info.textContent=(this.vi?'Đang nấu · ':'Cooking · ')+Math.max(0,Math.ceil((s.readyAt-this.game.now)/1000))+'s';this.form.append(info);continue;}
     const item=s.itemId??s.alternatives?.find(i=>inv[i]>0),action={kind:s.kind};if(item&&s.kind!=='place_stove'&&s.kind!=='place_pot'&&s.kind!=='light_stove'&&s.kind!=='serve')action.itemId=item;if(s.kind==='place_stove')action.siteId=target.id;
     const b=button(this.vi?s.label:(s.kind.replaceAll('_',' ')+(item?' · '+label(item,lang):'')),action);b.disabled=!!s.itemId&&!inv[s.itemId]||!!s.alternatives&&!item;
    }
@@ -58,7 +78,11 @@ export class GameplayUI{
    const field=document.createElement('label');field.innerHTML=`${this.vi?'Chuyển tiền':'Transfer cash'}<input name="amount" inputmode="numeric" value="5000" aria-describedby="mq-error"><select name="recipient">${Object.values(snapshot.players).filter(p=>p.id!==id&&p.connected).map(p=>`<option value="${L(p.id)}">${L(this.game.players.get(p.id)?.name||p.id)}</option>`).join('')}</select>`;this.form.append(field);
    const send=button(this.vi?'Chuyển':'Transfer',{});send.onclick=()=>{const amount=parsePrice(field.querySelector('input').value,10000000),recipientId=field.querySelector('select').value;if(!amount||!recipientId)return;this.send({kind:'transfer_cash',recipientId,amount});};
   }else if(target.type==='map')for(const t of this.game.navigation.targets||[]){const b=button(`${t.title} · ${Math.round(t.distance)}m`,{});b.onclick=()=>{this.game.navigation.selected=t.id;this.close();};}
-  const status=document.createElement('p');status.id='mq-error';status.setAttribute('role','status');status.setAttribute('aria-live','polite');this.form.append(status);
+  const status=document.createElement('p');status.id='mq-error';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.textContent=this.lastError;this.form.append(status);
+  for(const saved of draft){const el=[...this.form.querySelectorAll('input[name],select[name]')].find(x=>x.name===saved.name);if(!el)continue;if(el.type==='checkbox')el.checked=saved.checked;else el.value=saved.value;
+   if(saved.active&&this.dialog.open){el.focus();if(typeof saved.start==='number'&&typeof el.setSelectionRange==='function')el.setSelectionRange(saved.start,saved.end);}}
+  const priceInput=this.form.querySelector('input[name=price]'),risk=this.form.querySelector('.mq-risk');if(priceInput&&risk)risk.classList.toggle('hidden',(parsePrice(priceInput.value,e.limits.price)||0)<=e.limits.riskyAbove);
+  if(activeButton&&this.dialog.open)[...this.form.querySelectorAll('button')].find(b=>b.dataset.actionKey===activeButton)?.focus();
  }
  dispose(){this.close(false);this.dialog.removeEventListener('cancel',this.cancelHandler);document.getElementById('mq-close').onclick=null;document.getElementById('btn-inventory').onclick=null;}
 }
