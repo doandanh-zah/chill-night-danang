@@ -1,0 +1,59 @@
+{
+  "boundary": "Read-only CPU tests of owner working sources; no copying, no WebGL",
+  "owners": {
+    "s01": {
+      "head": "51d086facabd2e9cfc88f45843c1b687320ed31d",
+      "files": {
+        "src/level.js": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f",
+        "src/miquang/city/anchors.js": "527aba9308058221b4ffefa01dfe6b34ec457177e0d9f6fe9fa2a474da191d97"
+      },
+      "working_changes": [
+        "?? docs/miquang-v2/S01-evidence/before-bridge-apec.jpg",
+        "?? docs/miquang-v2/S01-evidence/before-skyline.jpg"
+      ]
+    },
+    "s03": {
+      "head": "a998a6844a4988be1339e98cd4629725530b35e1",
+      "files": {
+        "src/miquang/network/index.js": "b97a62d21792e90b8edee93336e1abdb19f7ec010019b48fafc69994a3e34106",
+        "src/miquang/network/validation.js": "b38fe5cc5f5272e1a3e83df110268bcf06c754ccf83cee68a0a145aebb2f838e",
+        "src/miquang/network/payloads.js": "fc8cb7b6e062a4db4cf1e9a9091f1c9b0a7f0b30d50fc6bca3a3ac9ae126e42d",
+        "src/miquang/network/authority.js": "78c2f65cde8fca8dfcf9b73483b7863cb5e9fbc8b5763988fd5b703dfec58513"
+      },
+      "working_changes": []
+    },
+    "s05": {
+      "head": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+      "files": {
+        "src/miquang/street/index.js": "50411417aa4d00a70bcac4e70626e14f7433a3a358e7d183145711f0c9051249",
+        "src/miquang/street/simulation.js": "f8aa8df49405e802016bf0ad9124d5c743b20c1c126ec7c160ee634169ef4161",
+        "src/miquang/street/view.js": "71dd2ab23b772348bf08175d4337c82c4fe9c05159020d71558840f2e2cb6edf",
+        "src/miquang/audio/index.js": "9f7fcd2f81d2bd2f15ad5fbb93014504302942d59ec88714e6d25bb931353080"
+      },
+      "working_changes": [
+        "M src/audio.js",
+        " M src/i18n.js",
+        "?? docs/miquang-v2/S05-INTEGRATION.md",
+        "?? src/miquang/audio/",
+        "?? src/miquang/street/"
+      ]
+    },
+    "s07": {
+      "head": "1cca9782fb92c31aab0497471e86bc2a1fcbd3ff",
+      "files": {
+        "src/miquang/economy/index.js": "e4024db3699e1a9a7d0413faf9c97aab17d6c2bd9a0d69cb0d0d5eacc9ac5b75",
+        "src/miquang/economy/catalog.js": "69ffdc4539ecb21a473871b265542a4d990c17a16fe84625c5c20714a9a52cd6",
+        "src/miquang/economy/inventory.js": "9f1db3cc8eaf761af63fe40c6f29f4d546fc7b7b0186fcd1caff635ebd0b01ce"
+      },
+      "working_changes": []
+    },
+    "s08": {
+      "head": "65eb43bfe583de30ba4ef6d50acb1dd7df9a11b7",
+      "files": {
+        "src/miquang/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac",
+        "src/miquang/ritual/view.js": "660aa22542bbb7291349b59e77a56b2350ac732ae1ebae376aeca3509591ee76"
+      },
+      "working_changes": []
+    }
+  }
+}

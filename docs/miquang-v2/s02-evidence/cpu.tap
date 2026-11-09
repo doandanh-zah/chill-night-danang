@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: exactly three shared lives for eight players; all reasons use one writer and terminal ordering
+ok 1 - exactly three shared lives for eight players; all reasons use one writer and terminal ordering
+  ---
+  duration_ms: 11.101209
+  type: 'test'
+  ...
+# Subtest: blocked contact IDs stay spent after recovery, anti-chain and new contacts recover
+ok 2 - blocked contact IDs stay spent after recovery, anti-chain and new contacts recover
+  ---
+  duration_ms: 18.347667
+  type: 'test'
+  ...
+# Subtest: capture/disconnect preserve wallet and items at a reachable known recovery site
+ok 3 - capture/disconnect preserve wallet and items at a reachable known recovery site
+  ---
+  duration_ms: 2.087584
+  type: 'test'
+  ...
+# Subtest: actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects
+ok 4 - actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects
+  ---
+  duration_ms: 3.2135
+  type: 'test'
+  ...
+# Subtest: typed prices reject NaN, scientific notation, negative, decimal, bound overflow
+ok 5 - typed prices reject NaN, scientific notation, negative, decimal, bound overflow
+  ---
+  duration_ms: 0.11675
+  type: 'test'
+  ...
+# Subtest: warning is required before outrageous price; duplicate overprice costs only one life
+ok 6 - warning is required before outrageous price; duplicate overprice costs only one life
+  ---
+  duration_ms: 1.745542
+  type: 'test'
+  ...
+# Subtest: ritual commit is atomic when inventory transaction fails; no emitted win/consumption
+ok 7 - ritual commit is atomic when inventory transaction fails; no emitted win/consumption
+  ---
+  duration_ms: 0.682042
+  type: 'test'
+  ...
+# Subtest: full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives
+ok 8 - full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives
+  ---
+  duration_ms: 3.011917
+  type: 'test'
+  ...
+# Subtest: offscreen patrol activates exactly after 30 seconds with no task progress
+ok 9 - offscreen patrol activates exactly after 30 seconds with no task progress
+  ---
+  duration_ms: 0.59075
+  type: 'test'
+  ...
+# Subtest: stale/wrong-version/forged authority fields cannot spend stock or lives
+ok 10 - stale/wrong-version/forged authority fields cannot spend stock or lives
+  ---
+  duration_ms: 1.560834
+  type: 'test'
+  ...
+# Subtest: bounded full-round ledgers refuse saturation without evicting old decisions
+ok 11 - bounded full-round ledgers refuse saturation without evicting old decisions
+  ---
+  duration_ms: 4.133958
+  type: 'test'
+  ...
+# Subtest: real parallel kitchen and altar progression, sustained hold, interrupted input and one win
+ok 12 - real parallel kitchen and altar progression, sustained hold, interrupted input and one win
+  ---
+  duration_ms: 97.837875
+  type: 'test'
+  ...
+# Subtest: mobile-vendor sale validates both modules and commits no street state when cash rejected
+ok 13 - mobile-vendor sale validates both modules and commits no street state when cash rejected
+  ---
+  duration_ms: 1.056167
+  type: 'test'
+  ...
+# Subtest: shop respite expires and cannot be extended by camping or rapid re-entry
+ok 14 - shop respite expires and cannot be extended by camping or rapid re-entry
+  ---
+  duration_ms: 8.303959
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 214.031916
