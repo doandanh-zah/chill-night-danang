@@ -108,6 +108,8 @@ Next root grant should use `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node 
 
 ## Final current Low target — PASS and release
 
+Proof/evidence checkpoint `94b5b53d7c81673f8d6117611232eca4ab7c353d`; root independently viewed the image and confirmed the scoped cuff result. The observed post-close log, exit codes, image/report hashes and empty port5266 query are preserved in one-low-release-proof.json.
+
 The explicit root grant was used on frozen2a0e355/28e6772 for `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`: exactly one Low late-capture shot. `robe-low-verification.json` confirms current17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817 response hash matched manifest/disk; zero page/console/request errors. The PNG was inspected and the residual waist triangle is absent. Before evidence is preserved.
 
 Scope is targeted robe/cuff regression: unchanged High and previous six-pose robe evidence, plus the final Low-only late capture and strict four-owner delta. Six fresh images, near-camera/first-person, vehicle and whole-game tests were not rerun. Current Low geometry/binds/all seven clips match the previous six-pose asset; only four cuff joint owners changed.

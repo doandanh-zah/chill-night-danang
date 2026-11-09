@@ -108,6 +108,8 @@ A fresh grant can run **one** screenshot: `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE
 
 ## Final one-shot Low cuff recapture — scoped PASS, GPU released to S04
 
+Proof/evidence checkpoint `94b5b53d7c81673f8d6117611232eca4ab7c353d`. Root independently opened the same PNG and agreed the limited cuff regression passes; this is not overall Game/new-player acceptance.
+
 Root granted GPU solely for this target after S02 explicitly closed its browser/Vite/local-room fixtures. Frozen source was2a0e355eaec146842073a6b9dec238a1d6313df5; runtime asset correction28e6772085c7ed9444009e0cbcfeaeda519e7a5b. Command: `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`. It produced **exactly one** Low late-capture image at0.99s with a fresh actor and no unrelated vehicle/gallery/FPS/whole-game rerun.
 
 The actual response body Low SHA256 was **17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817**, matching both current manifest and disk. Loaded High252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a and the existing player template also matched disk; only the pursuer was rendered. Page/console/request errors:0. The image was opened and inspected: the remaining waist triangle visible in `before-residual-low-island.png` is no longer visible in `robe-cuff-capture-late-low.png`; the cuff follows the raised arm, with no sleeve fan.
@@ -118,4 +120,4 @@ Browser closed in the harness finally block; owned Vite was stopped (port5266 no
 
 **Separate limits remain:** overall appearanceAcceptancePassed staysfalse for the missing newly selected player and combined-game/release acceptance. Player/tourist remain labelled MPFB development fallback; no finished new human claim. Low face/shoulder faceting remains the documented LOD tradeoff. Physical phone/FPS, integrated torch/night-camera collision and multiplayer acceptance are not supplied by this isolated target. No merge or production deploy.
 
-Evidence: `robe-low-verification.json`, current `robe-cuff-capture-late-low.png`, before-residual image/report, current manifest and GPU marker. Asset files themselves were not changed by this capture; this handoff adds proof/status only.
+Evidence: `robe-low-verification.json`, current `robe-cuff-capture-late-low.png`, `one-low-release-proof.json`, before-residual image/report, current manifest and GPU marker. Asset files themselves were not changed by this capture; this handoff adds proof/status only.
