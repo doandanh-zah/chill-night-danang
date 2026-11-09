@@ -73,3 +73,27 @@ The cuff audit now extends to0.90m after CPU projection identified the missed Lo
 
 
 The final one-shot result for current17f Low is recorded in robe-low-verification.json and robe-cuff-capture-late-low.png; its actual response hashes match the manifest. The manifest generator selects the newest matching scoped report (single Low, six-pose robe, then historical full gallery) and requires matching GPU-marker hashes; it does not infer overall art acceptance from automated capture success. Browser/Vite were closed and GPU released to S04 after the target. Further browser work still requires a fresh coordinator grant.
+
+
+## Matched synthetic travel review (prepared; root GPU grant required)
+
+`studio.render()` adds only `cameraMetres:6|3` and `travelFrame:{x,y,z,yaw,speed,state,dt}`. The actor root actually translates; one update consumes the supplied frame dt, bypassing cumulative static-pose stepping. Chase state uses positive speed4.5 and the Game-equivalent run animation. Reset creates the real Low actor and passes the true camera distance. Tool camera follows at6m/3m, FOV72; both sources use the same existing neutral studio lighting. No runtime/skin change is made by this tool patch.
+
+Paired tool-worktrees: `/Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261109/s04-asset-visual-old588` (runtime588b78cc08a78957963b4d8145e6898cd7dbc1b1) and `s04-asset-visual-new90` (runtime90d0e250ea66acb9aa785bdd64e9c2437e2c2c20). The tool overlay/data are identical; each source's212 runtime/asset/lock files are checked against its own Git object. Only actor index/pursuer-motion runtime files differ between baselines; selected GLB/skin bytes are identical and separately hashed from browser responses during native execution.
+
+Shared fixture: `tools/miquang-actors/fixtures/matched-travel-90d0e25.json`, SHA2560772673687662654ff8651b5a46b0b81b82d95e63832efe11085b4547df3239a. It interpolates the recorded guest ghost XZ path, recentres the first root at origin and uses a flat studio floor (not observed terrain).94 frames at24fps span3.875s and translate16.6016m. Yaw follows the path tangent; speed/animation use the observed chase state and source MONSTER/Game mapping. This is a matched synthetic asset input, not a reconstructed Game or normal-rAF proof.
+
+CPU preparation opens no server/browser/GPU:
+
+```sh
+S06_CAPTURE_PROFILE=motion \
+S06_MOTION_SOURCE_REF=<that worktree's full runtime SHA> \
+S06_MOTION_POSE_FILE=tools/miquang-actors/fixtures/matched-travel-90d0e25.json \
+node tools/miquang-actors/capture.mjs --prepare
+```
+
+After root grants a native slot, reuse the existing Vite studio server, set `S06_URL` to that worktree's studio URL, set the existing `S06_GPU_GRANTED=1` **and** new `S06_MOTION_GPU_GRANT` equal to the runtime SHA, and supply a unique `S06_CAPTURE_OUT`. Run the same command without --prepare. The legacy GPU gate remains; no old release marker substitutes for the new matching motion grant. The tool worktree must be committed/clean; runtime bytes are never overlaid or relaxed. No new server/browser is started during preparation.
+
+The motion profile renders only Low at6m and3m, capped120s per source, and saves94 explicit PNG frames per distance (`motion-6m-000.png` etc). Its fixed24fps playback dt is synthetic time, not wall-clock FPS. Awaited screenshots avoid relying on screencast timing to retain the poses. The native report records every root/camera/LOD/frame, runtime/tool/pose/GLB hashes and Metal string; it rechecks runtime/tool bytes after closing and writes GPU-DONE. Partial frames survive failure; exclusive ATTEMPT-STARTED prevents silent output reuse. `visualAccepted:false` always needs human cadence/clipping review.
+
+Optional CPU assembly after capture: `ffmpeg -framerate 24 -i motion-6m-%03d.png -c:v libx264 -pix_fmt yuv420p motion-6m.mp4` (likewise3m). Label every sequence SYNTHETIC ASSET VISUAL, never Game/AI/lives/round acceptance. No High/multi-quality benchmark is added. CPU syntax, a renderer-spy VM and --prepare were checked; no native appearance is established by preparation.
