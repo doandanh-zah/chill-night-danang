@@ -39,3 +39,5 @@ GIT/PHỐI HỢP:
 Bắt đầu bằng git/status/contracts, chia3session, rồi triển khai. Kết thúc bằng3linkPR +3report + hướng dẫn import ngắn để Codex tiếp nhận, không gọi bản game toàn hệ thống đã hoàn tất chỉ vì Claude module đã chạy.
 
 SOURCE UPDATE: SSD đã nhận. Model ma cần kiểm: /Volumes/Extreme SSD/ChillNightDanang-realism/glb new/ghost_3d-inktober2019.glb. Blender: /Volumes/Extreme SSD/ChillNightDanang-realism/tools/Blender.app/Contents/MacOS/Blender. S06 Codex owns actor/model pipeline; Claude không sửa model/rig. Không làm Cô Ba/N1.
+
+BỔ SUNG ÂM/HÌNH: đọc docs/miquang-v2/ATMOSPHERE.md. User muốn VHS/analog glitch cũ nhẹ, rợn hơn và âm thanh mộc cũ thay cảm giác quá hiện đại. Codex S04 owns postfx, S05 owns AudioEngine/ambience/SFX, S02 integrates. Claude C2 giữ item rõ dưới ánh đèn/retro grade; C3 kiểm glitch giới hạn, không viền đen, HUD rõ, mic đồng đội sạch và âm báo xe/tiếng rao nghe được. Không sửa engine hình/âm của Codex.
