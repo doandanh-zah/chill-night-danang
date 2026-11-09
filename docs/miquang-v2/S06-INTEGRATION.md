@@ -52,7 +52,7 @@ S02 must expose **Ghost (3d-inktober2019), rocco_caprio, CC BY 4.0**, source and
 
 No newly selected player file was found in the supplied SSD folder. `docs/CHARACTER_MODELS.md` contains old proposals awaiting approval, not a user selection. The current source contains this ghost and an unrelated withdrawn N1 folder. This blocks claiming full selected-player acceptance; it does not block integration of the ghost/vehicle pipeline.
 
-CPU verification, build, HTTP-delivered GLB hashes and actual S05-view/snapshot CPU-boundary fixture passed. S05 test source file hashes are recorded in `s06-evidence/street-cpu-integration.json`; roads/collision were synthetic. GPU preview slot requested via status; isolated studio capture harness is prepared but must run only after S04 releases its slot (S01 has released; S04 now owns GPU). Combined game integration, first-person capture collision in actual gameplay, network/phone/frame-time validation and final art/gait approval remain coordinator-owned acceptance gates. No merge or production deployment.
+CPU verification, build, HTTP-delivered GLB hashes and actual S05-view/snapshot CPU-boundary fixture passed. S05 test source file hashes are recorded in `s06-evidence/street-cpu-integration.json`; roads/collision were synthetic. The bounded isolated recapture has now completed under explicit root regrant; browser/server are closed and GPU released. See final result below. Combined game integration, first-person capture collision in actual gameplay, network/phone/frame-time validation and final art/gait approval remain coordinator-owned acceptance gates. No merge or production deployment.
 
 
 ## Portable CI follow-up
@@ -66,6 +66,15 @@ Optional strict audit: `node tools/miquang-actors/verify.mjs --source '/path/to/
 
 Initial permitted studio capture found sleeve/body fans in the first asset revision. Keep `before-capture-skin-defect.png` as before evidence; do not ship the old `f7fd145` GLBs as accepted animation. The derivative was reweighted with surface-separated sleeve/body regions, bone-chain constraints and inverse-short-edge harmonic smoothing separately for High and Low. `verify.mjs` now measures every triangle edge≥2mm at five capture times and requires max≤4x/p99≤2x. Corrected High is3.8577/1.3137; Low2.0748/1.2741; actual-before fixture554.03/43.13 is rejected. Budget changed only Low:1,486,700bytes/12,439triangles. No source model change and no capture-angle/reach reduction.
 
-Visual recapture is still required; S06 released GPU to root/S02 during CPU authoring. Capture script checks the S06 release marker and requires **new explicit root grant** via `S06_GPU_GRANTED=1` before reopening a browser. S06-GPU-DONE records `appearanceAcceptancePassed:false` until that review. Do not infer final art acceptance from the CPU fix.
+S06 released GPU to root/S02 during CPU authoring, then performed the final recapture under a fresh explicit grant. Capture script continues to require **new explicit root grant** via `S06_GPU_GRANTED=1` for any future browser run. S06-GPU-DONE still records `appearanceAcceptancePassed:false` because the final review found the garment/island issues below. Do not infer final art acceptance from the CPU fix.
 
 S04 final hook received at436efd0: after final actor/LOD/material attachment call `torchPool.prepare(actor.root)` once. Standard material cloning does not retain shader callbacks; prepare final clones, and let S04 restore leases when its pool is disposed. This actor adapter does not install a second shader patch. Optional player tint materials are already attached before the factory returns.
+
+
+## Final isolated capture result and GPU release
+
+Capture/evidence checkpoint `c7e3857ae8630fb07674eef1f36c19eb7d001edc`. Root regrant after S02 marker46bbb00 was used for exactly13 studio screenshots on corrected e425 assets. Low means the Low actor LOD in the same fixed studio renderer, not full game-quality performance. Actual browser response hashes match manifest; no page/console/request errors. Sleeve fans are gone in late capture High/Low, and camera fixture passes0.55m stand-off /0.283029m minimum surface gap /0.1m near plane. The self player model is hidden in first person. All13 images were inspected, including vehicle front/rear and ordinary/torch material response.
+
+**Do not mark global appearance accepted**: walking/chasing thigh/front-skirt overlap and small floating waist fragments remain visible. Low is visibly more faceted close up. `appearanceAcceptancePassed:false`; `isolatedSleeveFanRegressionPassed:true`. New player still missing. See PNGs and studio-verification.json; no physical-phone, full-game camera/collision or co-op art acceptance is implied.
+
+Browser and owned dev server closed; GPU released in S06-GPU-DONE for root/S03 relay. No further GPU work is planned in this capture grant. Additional correction/retest needs a fresh coordinator grant. S06 owns the remaining garment/island correction; do not conceal it as a fixed final model in release notes.

@@ -165,6 +165,13 @@
     "gameplayAndS05WiringOwnedElsewhere": true,
     "physicalDeviceTested": false,
     "firstPersonSelfModelHidden": true,
-    "visualReview": "pending coordinator GPU slot"
+    "visualReview": "isolated studio captured and reviewed; open visual findings",
+    "appearanceAcceptancePassed": false,
+    "isolatedSleeveFanRegressionPassed": true,
+    "openVisualFindings": [
+      "Walking thigh/front-skirt overlap/penetration requires garment motion correction or art approval; see selected-ghost-walk.png.",
+      "Small detached source/rigged fragments remain around waist; see selected-ghost-capture-late-high.png and late-low.png.",
+      "Low LOD has visibly faceted shoulder/face surfaces; do not claim identical close quality."
+    ]
   }
 }
