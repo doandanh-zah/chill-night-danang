@@ -1,0 +1,45 @@
+{
+  "id": "vendor-maenavarro-replacement",
+  "file": "vendor-maenavarro-new-10s.mp3",
+  "title": "Tiếng rao Bánh Bao",
+  "publisher": "TiếngĐộng.com",
+  "creditedCreator": "maenavarro0929.Tt (as credited on the publisher page; original speaker/date not independently established)",
+  "sourceURL": "https://tiengdong.com/tieng-rao-banh-bao",
+  "downloadURL": "https://tiengdong.com/wp-content/uploads/tieng-rao-banh-bao-www_tiengdong_com.mp3",
+  "sourceBytes": 597729,
+  "sourceDuration": 42.515351,
+  "sourceSHA256": "8194c7a06ebc5bb589ba19f5cbe4d754242282e16cbd6e8227ec4bb89ab3954e",
+  "sourcePageSHA256": "e67dff23820d5ff6cd4f8685211e0f553fe1601d45fcd3ce6e969348d4280bea",
+  "permission": {
+    "type": "publisher-free-project-use-statement",
+    "url": "https://tiengdong.com/copyright",
+    "pageSHA256": "f95a448b7f7bd438eac6dd3f38d3b571896d0d2510a179ed93b9e98314ff38bc",
+    "grantRecord": "PUBLISHER-PERMISSION.json",
+    "attribution": "maenavarro0929.Tt via TiếngĐộng.com — sourceURL above",
+    "creditRequested": true,
+    "ccLicenseClaimed": false,
+    "thirdPartyOwnershipGuaranteed": false
+  },
+  "edit": {
+    "sourceStart": 0,
+    "sourceEnd": 10,
+    "duration": 10,
+    "channels": 1,
+    "sampleRate": 24000,
+    "bitrate": "64k",
+    "filter": "loudnorm=I=-20:TP=-6:LRA=7,afade=t=in:st=0:d=0.015,afade=t=out:st=9.92:d=0.08"
+  },
+  "derivedSHA256": "dd911fd3131451cd732f272de9529322a131d13850898e12b60ad657ed36ac5c",
+  "bytes": 80950,
+  "reviewDate": "2026-11-10",
+  "userApproval": "approved",
+  "agentListening": "not performed",
+  "runtimeSpeechEnabled": true,
+  "claimBoundary": "User approved standalone A. The exact audition bytes are the default runtime source after prepare/start; original recording has a quiet ending. Agent/hardware/game-mix listening was not performed; no independently established performer/date or third-party ownership guarantee.",
+  "userDecision": {
+    "date": "2026-11-10",
+    "status": "approved",
+    "reviewer": "user",
+    "reason": "A ok đấy"
+  }
+}

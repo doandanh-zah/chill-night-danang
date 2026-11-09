@@ -52,6 +52,16 @@ export class AudioEngine {
     this.eventTimes = new Map();
   }
 
+  // Install before the first legacy ambience start. S02 owns round lifecycle.
+  installAtmosphere(adapter) {
+    if (adapter && this.atmosphere === adapter) return adapter;
+    if (this.started) throw new Error('Install V2 atmosphere before legacy ambience starts');
+    if (!adapter || typeof adapter.start !== 'function' || typeof adapter.playLegacy !== 'function') throw new TypeError('atmosphere-adapter');
+    this.atmosphere?.dispose();
+    this.atmosphere = adapter;
+    return adapter;
+  }
+
   setVolume(v) {
     this.master.gain.value = Math.max(0, Math.min(1, Number(v) || 0));
   }
@@ -140,6 +150,7 @@ export class AudioEngine {
   // Existing API preserved. New optional delay/duration/attack/release provide
   // performance timing without wall-clock timers surviving round teardown.
   play(name, opts = {}) {
+    if (this.atmosphere) return this.atmosphere.playLegacy(name, opts);
     const buf = this.buffers[name];
     if (!buf) return null;
     const c = this.ctx, src = c.createBufferSource(), nodes = [src];
@@ -190,6 +201,7 @@ export class AudioEngine {
   // No quest state here. B emits these only after its authoritative event.
   // Stable event ids deduplicate snapshot/event re-delivery within one round.
   event(kind, opts = {}) {
+    if (this.atmosphere) return this.atmosphere.event(kind, opts);
     const cooldown = { ritual: 6, apparition: 18, clue: 2, jumpscare: 4, escape: 4, failure: 4 }[kind];
     if (cooldown === undefined) return false;
     const t = this.ctx.currentTime;
@@ -207,6 +219,7 @@ export class AudioEngine {
   }
 
   ritual(opts = {}) {
+    if (this.atmosphere) return this.atmosphere.event('ritual', opts);
     // Ceramic/wood contact then a distant exhalation. No completion bell or
     // synth tone; the silence between layers is part of the event.
     this.play('click', { ...opts, vol: 0.17, rate: 0.7, lowpass: 2200, duration: 0.6 });
@@ -218,6 +231,7 @@ export class AudioEngine {
   // a slowed wail and a scraping screech from where she stands, under a low
   // body thump. Existing recordings only; quieter than the jumpscare.
   apparition(opts = {}) {
+    if (this.atmosphere) return this.atmosphere.event('apparition', opts);
     const at = { pos: opts.pos, ref: opts.ref ?? 10, maxDistance: opts.maxDistance ?? 90 };
     this.play('moan1', { vol: 0.42, rate: 1.55, lowpass: 3200, duration: 0.42, attack: 0.03, release: 0.2 });
     this.play('metalhit', { vol: 0.5, rate: 0.38, lowpass: 320, delay: 0.04, duration: 1.1, release: 0.6 });
@@ -227,6 +241,7 @@ export class AudioEngine {
   }
 
   jumpscare(opts = {}) {
+    if (this.atmosphere) return this.atmosphere.event('jumpscare', opts);
     // Breath intake, throat onset, then a lower strained tail aligned to reveal.
     // Existing recordings only; no glitch layer and no louder master setting.
     this.play('moan1', { ...opts, vol: 0.28, rate: 1.14, lowpass: 1900, duration: 0.28 });
@@ -279,6 +294,7 @@ export class AudioEngine {
 
   // Continuous synthesized ambience, started once per round.
   startAmbience() {
+    if (this.atmosphere) return this.atmosphere.start();
     this.eventIds.clear();
     this.eventTimes.clear();
     this.heartTimer = 0;
@@ -359,6 +375,7 @@ export class AudioEngine {
   }
 
   stopAmbience() {
+    if (this.atmosphere) return this.atmosphere.stop();
     for (const src of this.oneShots) {
       try { src.stop(); } catch {}
     }
@@ -369,13 +386,15 @@ export class AudioEngine {
 
   // Louder river near the water.
   setRiver(v) {
+    if (this.atmosphere) return this.atmosphere.update({riverProximity:v});
     if (this.riverGain) this.riverGain.gain.setTargetAtTime(0.015 + v * 0.06, this.ctx.currentTime, 0.3);
   }
 
   // S05 procedural placeholders: a cadenced vendor vowel call and small foley.
   // No speech synthesis service, recordings, autoplay or extra ambience loop.
   // Returned handles follow a moving cart and are stopped by street-life dispose.
-  streetCue(kind, { pos = [0, 1.3, 0] } = {}) {
+  streetCue(kind, { pos = [0, 1.3, 0], id } = {}) {
+    if (this.atmosphere) return this.atmosphere.playStreetCue(kind === 'scooter' ? 'motorbike' : kind === 'cart' ? 'pot' : kind, {eventId:id,position:{x:pos[0],y:pos[1],z:pos[2]}});
     if (!['bao', 'cart', 'bonk', 'stool', 'scooter'].includes(kind)) return null;
     const c = this.ctx, t = c.currentTime, call = kind === 'bao';
     const duration = call ? 2.8 : kind === 'scooter' ? 1.8 : .42;
@@ -415,6 +434,7 @@ export class AudioEngine {
 
   // A motorbike passing somewhere far off: a buzzing two-stroke whine with a Doppler sweep.
   motorbike(x, z, dx, dz) {
+    if (this.atmosphere) return null; // V2 uses authoritative street events with stable IDs.
     const c = this.ctx;
     const t = c.currentTime;
     const dur = 5 + Math.random() * 3;
@@ -447,6 +467,7 @@ export class AudioEngine {
   // Compatibility name for the old Game hook. A sparse recorded exhalation
   // replaces the synthetic pentatonic vowel; it is not a documented folk chant.
   lullaby() {
+    if (this.atmosphere) return null;
     this.buffers._ghostBreath = this.organicBuffer(17);
     const handle = this.loop('_ghostBreath', 1.5);
     if (!handle) return null;
@@ -457,6 +478,7 @@ export class AudioEngine {
 
   // Pressurised spray: softer and higher than the fire roar, spatial at nozzle.
   waterWhoosh(x,y,z) {
+    if (this.atmosphere) return null;
     const c=this.ctx,t=c.currentTime,src=c.createBufferSource();
     src.buffer=this.noiseBuffer(5.4,true);
     const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;
@@ -469,6 +491,7 @@ export class AudioEngine {
 
   // Short roaring whoosh for the dragon's fire bursts.
   fireWhoosh(x, y, z) {
+    if (this.atmosphere) return null;
     const c = this.ctx;
     const t = c.currentTime;
     const src = c.createBufferSource();
@@ -492,6 +515,7 @@ export class AudioEngine {
   }
 
   setTension(fear, chasing) {
+    if (this.atmosphere) return this.atmosphere.update({pursuit:chasing});
     if (!this.chase) return;
     const t = this.ctx.currentTime;
     this.chase.gain.setTargetAtTime(chasing ? 0.48 : 0, t, chasing ? 0.18 : 0.7);
@@ -500,6 +524,7 @@ export class AudioEngine {
 
   // Synthesized heartbeat; rate rises with fear. Call every frame.
   heartbeat(dt, fear) {
+    if (this.atmosphere) return;
     if (fear < 0.15) return;
     this.heartTimer -= dt;
     if (this.heartTimer > 0) return;
@@ -529,6 +554,7 @@ export class AudioEngine {
 
   // A soft electric buzz loop at a position (used by uncollected fuses).
   buzzer(x, y, z) {
+    if (this.atmosphere) return {set(){},stop(){}};
     const c = this.ctx;
     const o = c.createOscillator();
     o.type = 'square';
@@ -565,6 +591,7 @@ export class AudioEngine {
 
   // Looping positional source whose position/volume is driven per frame (monster breath).
   loop(name, refDistance = 2) {
+    if (this.atmosphere) return null;
     const buf = this.buffers[name];
     if (!buf) return null;
     const src = this.ctx.createBufferSource();

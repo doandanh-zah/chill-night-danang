@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "checks": 899,
+  "fixture": "5Hz synthetic snapshots,60Hz CPU fake actor/view,read-only collision fixture; no combined browser/GPU/art smoothness proof",
+  "windowSeconds": 0.1,
+  "maxFrameStep": 0.3000000000000007,
+  "movingFrames": 98,
+  "maxTracks": 18,
+  "scope": "render-only; simulation/proximity/collision authority unchanged; collision callback required"
+}
