@@ -6,19 +6,173 @@
     "method": "surface-separated sleeve/body regions, bone-chain seeds, 240 inverse-edge-length-squared harmonic smoothing passes per final LOD, 4 influences; rigid small islands",
     "graphVertices": 32413,
     "components": 292,
-    "smallRigidIslandVertices": 1186
+    "smallRigidIslandVertices": 1186,
+    "retargetedCuffIslands": [
+      {
+        "vertices": 12,
+        "fromBone": "LeftSkirt",
+        "toBone": "LeftForeArm",
+        "min": [
+          0.2152663767337799,
+          0.023179279640316963,
+          0.7739580869674683
+        ],
+        "max": [
+          0.2265377789735794,
+          0.05374139919877052,
+          0.8346074223518372
+        ]
+      }
+    ]
   },
+  "locomotionStyle": "robed ghost glide: restrained under-robe steps; no host pursuit/root motion changes",
   "animationProvenance": "Seven original authored in-place motions. Source was static, no supplied rig or animations. Geometric skin weights; human art review still required.",
   "lods": [
     {
       "level": "high",
       "triangles": 49777,
-      "bytes": 5827432
+      "bytes": 5827444,
+      "skinWeights": {
+        "method": "surface-separated sleeve/body regions, bone-chain seeds, 240 inverse-edge-length-squared harmonic smoothing passes per final LOD, 4 influences; rigid small islands",
+        "graphVertices": 32413,
+        "components": 292,
+        "smallRigidIslandVertices": 1186,
+        "retargetedCuffIslands": [
+          {
+            "vertices": 12,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.2152663767337799,
+              0.023179279640316963,
+              0.7739580869674683
+            ],
+            "max": [
+              0.2265377789735794,
+              0.05374139919877052,
+              0.8346074223518372
+            ]
+          }
+        ]
+      }
     },
     {
       "level": "low",
       "triangles": 12439,
-      "bytes": 4305560
+      "bytes": 4305572,
+      "skinWeights": {
+        "method": "surface-separated sleeve/body regions, bone-chain seeds, 240 inverse-edge-length-squared harmonic smoothing passes per final LOD, 4 influences; rigid small islands",
+        "graphVertices": 12685,
+        "components": 2031,
+        "smallRigidIslandVertices": 4305,
+        "retargetedCuffIslands": [
+          {
+            "vertices": 5,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.21523000299930573,
+              0.02251644991338253,
+              0.7730414271354675
+            ],
+            "max": [
+              0.2254711240530014,
+              0.055104903876781464,
+              0.835020899772644
+            ]
+          },
+          {
+            "vertices": 3,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.2124958634376526,
+              -0.010262197814881802,
+              0.7601358294487
+            ],
+            "max": [
+              0.21546469628810883,
+              0.0003055895504076034,
+              0.7687101364135742
+            ]
+          },
+          {
+            "vertices": 1,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.21175651252269745,
+              -0.01076439581811428,
+              0.7712047100067139
+            ],
+            "max": [
+              0.21175651252269745,
+              -0.01076439581811428,
+              0.7712047100067139
+            ]
+          },
+          {
+            "vertices": 1,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.21202683448791504,
+              -0.014419728890061378,
+              0.7657796144485474
+            ],
+            "max": [
+              0.21202683448791504,
+              -0.014419728890061378,
+              0.7657796144485474
+            ]
+          },
+          {
+            "vertices": 1,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.2154085487127304,
+              0.010736532509326935,
+              0.7766466736793518
+            ],
+            "max": [
+              0.2154085487127304,
+              0.010736532509326935,
+              0.7766466736793518
+            ]
+          },
+          {
+            "vertices": 1,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.21751193702220917,
+              0.01440485566854477,
+              0.7715509533882141
+            ],
+            "max": [
+              0.21751193702220917,
+              0.01440485566854477,
+              0.7715509533882141
+            ]
+          },
+          {
+            "vertices": 1,
+            "fromBone": "LeftSkirt",
+            "toBone": "LeftForeArm",
+            "min": [
+              0.2198268324136734,
+              0.015559103339910507,
+              0.7630687355995178
+            ],
+            "max": [
+              0.2198268324136734,
+              0.015559103339910507,
+              0.7630687355995178
+            ]
+          }
+        ]
+      }
     }
   ],
   "deformationSamples": [
@@ -75,7 +229,7 @@
       "max": [
         0.3343585133552551,
         0.18685154616832733,
-        1.8497356176376343
+        1.8502262830734253
       ]
     },
     {
@@ -83,13 +237,13 @@
       "frame": 13,
       "min": [
         -0.3340861201286316,
-        -0.18681608140468597,
-        -0.000458451802842319
+        -0.1866936832666397,
+        0.00046042719623073936
       ],
       "max": [
-        0.3343585431575775,
-        0.18652798235416412,
-        1.8512396812438965
+        0.3343585133552551,
+        0.18682636320590973,
+        1.8509782552719116
       ]
     },
     {
@@ -103,7 +257,7 @@
       "max": [
         0.3343585133552551,
         0.18685154616832733,
-        1.8497356176376343
+        1.8502262830734253
       ]
     },
     {
@@ -117,7 +271,7 @@
       "max": [
         0.3343585133552551,
         0.18685154616832733,
-        1.8466805219650269
+        1.8501508235931396
       ]
     },
     {
@@ -125,13 +279,13 @@
       "frame": 9,
       "min": [
         -0.3340861201286316,
-        -0.2562374770641327,
-        0.0017525333678349853
+        -0.1867067813873291,
+        0.001396829728037119
       ],
       "max": [
         0.3343585133552551,
-        0.1864313781261444,
-        1.851090431213379
+        0.18679597973823547,
+        1.8519883155822754
       ]
     },
     {
@@ -145,7 +299,7 @@
       "max": [
         0.3343585133552551,
         0.18685154616832733,
-        1.8466805219650269
+        1.8501508235931396
       ]
     },
     {
@@ -201,7 +355,7 @@
       "max": [
         0.3343585133552551,
         0.18685154616832733,
-        1.8466805219650269
+        1.8501508235931396
       ]
     },
     {
@@ -209,13 +363,13 @@
       "frame": 9,
       "min": [
         -0.3340861201286316,
-        -0.2562374770641327,
-        0.0017525333678349853
+        -0.1867067813873291,
+        0.001396829728037119
       ],
       "max": [
         0.3343585133552551,
-        0.1864313781261444,
-        1.851090431213379
+        0.18679597973823547,
+        1.8519883155822754
       ]
     },
     {
@@ -229,7 +383,7 @@
       "max": [
         0.3343585133552551,
         0.18685154616832733,
-        1.8466805219650269
+        1.8501508235931396
       ]
     },
     {

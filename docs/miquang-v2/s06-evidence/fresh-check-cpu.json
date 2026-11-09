@@ -39,27 +39,27 @@
     {
       "lod": "high",
       "state": "walk",
-      "maxVertexLocalRadius": 1.8347783946816436
+      "maxVertexLocalRadius": 1.8297463550167388
     },
     {
       "lod": "high",
       "state": "run",
-      "maxVertexLocalRadius": 1.8436634526720646
+      "maxVertexLocalRadius": 1.8333863934738537
     },
     {
       "lod": "high",
       "state": "turn",
-      "maxVertexLocalRadius": 1.836127628237866
+      "maxVertexLocalRadius": 1.8297526533081594
     },
     {
       "lod": "high",
       "state": "chase",
-      "maxVertexLocalRadius": 1.8436634526720646
+      "maxVertexLocalRadius": 1.8333863934738537
     },
     {
       "lod": "high",
       "state": "capture",
-      "maxVertexLocalRadius": 1.8361276237901027
+      "maxVertexLocalRadius": 1.8297526508139061
     },
     {
       "lod": "high",
@@ -74,27 +74,27 @@
     {
       "lod": "low",
       "state": "walk",
-      "maxVertexLocalRadius": 1.8347783946816436
+      "maxVertexLocalRadius": 1.8297463550167388
     },
     {
       "lod": "low",
       "state": "run",
-      "maxVertexLocalRadius": 1.8436634526720646
+      "maxVertexLocalRadius": 1.8333863934738537
     },
     {
       "lod": "low",
       "state": "turn",
-      "maxVertexLocalRadius": 1.836127628237866
+      "maxVertexLocalRadius": 1.8297526533081594
     },
     {
       "lod": "low",
       "state": "chase",
-      "maxVertexLocalRadius": 1.8436634526720646
+      "maxVertexLocalRadius": 1.8333863934738537
     },
     {
       "lod": "low",
       "state": "capture",
-      "maxVertexLocalRadius": 1.8361276237901027
+      "maxVertexLocalRadius": 1.8297526508139061
     },
     {
       "lod": "low",
@@ -196,5 +196,840 @@
         "edgesAbove3x": 0
       }
     ]
-  }
+  },
+  "robeCorrection": {
+    "high": {
+      "protectedGeometry": {
+        "headTriangles": 14006,
+        "headSha256": "8e79895ae38f904a41b014cbf62c3918a22355854c29e4cdfa1df54564aad26c",
+        "handTriangles": 7020,
+        "handSha256": "70dfc4a759e3c93fccc859969b5944eff700bd877d11269efa65cd1afcd7194f"
+      },
+      "captureClip": {
+        "duration": 1,
+        "tracks": 63,
+        "sha256": "975b93c8f134529681d58fad9830b5e7e8e1e06020bf5756fc732474f6f67731"
+      },
+      "glide": [
+        {
+          "clip": "walk",
+          "maxFootExcursion": 0.01954499513241441,
+          "maxHipBob": 0.005940944023947847,
+          "maxHeadMotion": 0.005940944023947736
+        },
+        {
+          "clip": "run",
+          "maxFootExcursion": 0.027355111633977736,
+          "maxHipBob": 0.009787827730178833,
+          "maxHeadMotion": 0.009787827730178833
+        },
+        {
+          "clip": "chase",
+          "maxFootExcursion": 0.027355111633977736,
+          "maxHipBob": 0.009787827730178833,
+          "maxHeadMotion": 0.009787827730178833
+        }
+      ],
+      "thighCloth": [
+        {
+          "clip": "walk",
+          "phase": 0,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.125,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.25,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0.000013471724206320923,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.375,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.5,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.625,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.75,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.875,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 1,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.125,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.25,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0.0002667392966966414,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.375,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0.00014093984674094784,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.5,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.625,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.75,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.875,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 1,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.125,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.25,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0.0002667392966966414,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.375,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0.00014093984674094784,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.5,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.625,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.75,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.875,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 1,
+          "sampledThighVertices": 1317,
+          "tested": 1317,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        }
+      ],
+      "cuffIslands": [
+        {
+          "vertices": 3,
+          "min": [
+            0.2975804805755615,
+            0.8408279418945312,
+            -0.04927181825041771
+          ],
+          "max": [
+            0.29983529448509216,
+            0.8486642241477966,
+            -0.043073657900094986
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 12,
+          "min": [
+            0.2152663767337799,
+            0.7739580869674683,
+            -0.05374139919877052
+          ],
+          "max": [
+            0.2265377789735794,
+            0.8346074223518372,
+            -0.023179279640316963
+          ],
+          "bones": {
+            "LeftForeArm": 13
+          }
+        },
+        {
+          "vertices": 4,
+          "min": [
+            0.2963946759700775,
+            0.7627441883087158,
+            0.05045823007822037
+          ],
+          "max": [
+            0.3007374405860901,
+            0.7660750150680542,
+            0.06032653898000717
+          ],
+          "bones": {
+            "LeftForeArm": 4
+          }
+        }
+      ]
+    },
+    "low": {
+      "protectedGeometry": {
+        "headTriangles": 3016,
+        "headSha256": "b83869cef8c7d66c7926f4fcb95b428c9246a83b2ba0820ad0854a40a867094a",
+        "handTriangles": 1564,
+        "handSha256": "df250368c7dd1854c418f43e8f2de2fa10c2006c145da9049aa7fd7362c57d8f"
+      },
+      "captureClip": {
+        "duration": 1,
+        "tracks": 63,
+        "sha256": "975b93c8f134529681d58fad9830b5e7e8e1e06020bf5756fc732474f6f67731"
+      },
+      "glide": [
+        {
+          "clip": "walk",
+          "maxFootExcursion": 0.01954499513241441,
+          "maxHipBob": 0.005940944023947847,
+          "maxHeadMotion": 0.005940944023947736
+        },
+        {
+          "clip": "run",
+          "maxFootExcursion": 0.027355111633977736,
+          "maxHipBob": 0.009787827730178833,
+          "maxHeadMotion": 0.009787827730178833
+        },
+        {
+          "clip": "chase",
+          "maxFootExcursion": 0.027355111633977736,
+          "maxHipBob": 0.009787827730178833,
+          "maxHeadMotion": 0.009787827730178833
+        }
+      ],
+      "thighCloth": [
+        {
+          "clip": "walk",
+          "phase": 0,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.125,
+          "sampledThighVertices": 526,
+          "tested": 525,
+          "missingEnvelope": 1,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.25,
+          "sampledThighVertices": 526,
+          "tested": 523,
+          "missingEnvelope": 3,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.375,
+          "sampledThighVertices": 526,
+          "tested": 523,
+          "missingEnvelope": 3,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.5,
+          "sampledThighVertices": 526,
+          "tested": 525,
+          "missingEnvelope": 1,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.625,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.75,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 0.875,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "walk",
+          "phase": 1,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.125,
+          "sampledThighVertices": 526,
+          "tested": 525,
+          "missingEnvelope": 1,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.25,
+          "sampledThighVertices": 526,
+          "tested": 524,
+          "missingEnvelope": 2,
+          "maxPenetration": 0.00017351313441987815,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.375,
+          "sampledThighVertices": 526,
+          "tested": 524,
+          "missingEnvelope": 2,
+          "maxPenetration": 0.000034672618383760345,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.5,
+          "sampledThighVertices": 526,
+          "tested": 525,
+          "missingEnvelope": 1,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.625,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.75,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 0.875,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "run",
+          "phase": 1,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.125,
+          "sampledThighVertices": 526,
+          "tested": 525,
+          "missingEnvelope": 1,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.25,
+          "sampledThighVertices": 526,
+          "tested": 524,
+          "missingEnvelope": 2,
+          "maxPenetration": 0.00017351313441987815,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.375,
+          "sampledThighVertices": 526,
+          "tested": 524,
+          "missingEnvelope": 2,
+          "maxPenetration": 0.000034672618383760345,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.5,
+          "sampledThighVertices": 526,
+          "tested": 525,
+          "missingEnvelope": 1,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.625,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.75,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 0.875,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        },
+        {
+          "clip": "chase",
+          "phase": 1,
+          "sampledThighVertices": 526,
+          "tested": 526,
+          "missingEnvelope": 0,
+          "maxPenetration": 0,
+          "over5mm": 0
+        }
+      ],
+      "cuffIslands": [
+        {
+          "vertices": 3,
+          "min": [
+            0.2823752164840698,
+            0.7823045253753662,
+            -0.04467269778251648
+          ],
+          "max": [
+            0.2918071746826172,
+            0.7892203330993652,
+            -0.035680919885635376
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.28895074129104614,
+            0.7731932401657104,
+            -0.03808576241135597
+          ],
+          "max": [
+            0.2947067320346832,
+            0.7812919616699219,
+            -0.028682557865977287
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 6,
+          "min": [
+            0.29941326379776,
+            0.818972647190094,
+            -0.004003668669611216
+          ],
+          "max": [
+            0.30770424008369446,
+            0.8477373123168945,
+            0.042501259595155716
+          ],
+          "bones": {
+            "LeftForeArm": 6
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.29761603474617004,
+            0.8088611960411072,
+            0.03228715807199478
+          ],
+          "max": [
+            0.3041280210018158,
+            0.815398633480072,
+            0.047855667769908905
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 6,
+          "min": [
+            0.2120354175567627,
+            0.8226045966148376,
+            0.00638839416205883
+          ],
+          "max": [
+            0.2219756543636322,
+            0.8546372652053833,
+            0.028718790039420128
+          ],
+          "bones": {
+            "LeftForeArm": 6
+          }
+        },
+        {
+          "vertices": 4,
+          "min": [
+            0.2177848368883133,
+            0.8220604658126831,
+            0.019336668774485588
+          ],
+          "max": [
+            0.2273460030555725,
+            0.85333251953125,
+            0.03595355898141861
+          ],
+          "bones": {
+            "LeftForeArm": 4
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.2184285819530487,
+            0.8572239875793457,
+            0.015659412369132042
+          ],
+          "max": [
+            0.22575002908706665,
+            0.8671489953994751,
+            0.028526803478598595
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 5,
+          "min": [
+            0.21523000299930573,
+            0.7730414271354675,
+            -0.055104903876781464
+          ],
+          "max": [
+            0.2254711240530014,
+            0.835020899772644,
+            -0.02251644991338253
+          ],
+          "bones": {
+            "LeftForeArm": 6
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.2124958634376526,
+            0.7601358294487,
+            -0.0003055895504076034
+          ],
+          "max": [
+            0.21546469628810883,
+            0.7687101364135742,
+            0.010262197814881802
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.2721863389015198,
+            0.756584644317627,
+            0.06909780204296112
+          ],
+          "max": [
+            0.2843049466609955,
+            0.7679559588432312,
+            0.07696476578712463
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.23746372759342194,
+            0.7524210214614868,
+            0.07194597274065018
+          ],
+          "max": [
+            0.24121806025505066,
+            0.7614995241165161,
+            0.07422208786010742
+          ],
+          "bones": {
+            "LeftHand": 3
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.2839162051677704,
+            0.7439707517623901,
+            -0.03173501044511795
+          ],
+          "max": [
+            0.28720927238464355,
+            0.7547603249549866,
+            -0.02719808556139469
+          ],
+          "bones": {
+            "LeftHand": 3
+          }
+        },
+        {
+          "vertices": 4,
+          "min": [
+            0.3030704855918884,
+            0.7545430660247803,
+            0.02490314282476902
+          ],
+          "max": [
+            0.3058179020881653,
+            0.7786718606948853,
+            0.041611671447753906
+          ],
+          "bones": {
+            "LeftForeArm": 4
+          }
+        },
+        {
+          "vertices": 3,
+          "min": [
+            0.30096468329429626,
+            0.7714725732803345,
+            0.044008202850818634
+          ],
+          "max": [
+            0.30257004499435425,
+            0.7822979688644409,
+            0.0478171668946743
+          ],
+          "bones": {
+            "LeftForeArm": 3
+          }
+        }
+      ]
+    }
+  },
+  "robeBeforeRejected": true
 }

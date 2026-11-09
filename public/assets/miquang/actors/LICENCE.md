@@ -9,7 +9,7 @@
 - Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
 - Original downloaded/provided by the project owner on the SSD. Embedded GLB metadata identifies author, source and licence. Original: 56,081,920 bytes; SHA256 `23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed`.
 - Derivative files: `pursuer-high.glb`, `pursuer-low.glb`.
-- Changes: scale normalized to 1.85 metres; new 21-joint rig and geometric skin weights; seven newly authored in-place clips (idle, walk, run, turn, chase, capture, death); mesh decimation; textures resized/repacked; skin/clothing changed to opaque PBR to prevent transparent sorting defects. These motions were not supplied by the source creator and are not captured motion.
+- Changes: scale normalized to 1.85 metres; new 21-joint rig and geometric skin weights; seven newly authored in-place clips (idle, walk, run, turn, chase, capture, death); restrained glide locomotion for the robe (walk/run/chase labels are gameplay states, not a human sprint); small unintended cuff/waist cloth islands retargeted to forearm without deleting geometry; mesh decimation; textures resized/repacked; skin/clothing changed to opaque PBR to prevent transparent sorting defects. These motions were not supplied by the source creator and are not captured motion.
 - Attribution must remain accessible in the released game's credits. The embedded derivative metadata and this file are supplementary; S02 must expose the credit to players.
 
 ## Original vehicle/rider geometry and motion code

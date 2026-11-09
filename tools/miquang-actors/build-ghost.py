@@ -45,6 +45,8 @@ segments={n:(a,b) for n,a,b,_ in spec}
 skin_report=assign_surface_weights(ms,segments)
 for o in ms:
  o.parent=arm;mod=o.modifiers.new('Selected ghost deformation','ARMATURE');mod.object=arm
+# Robed ghost locomotion is a restrained glide, not a human sprint inside a tight skirt.
+# Only view motion changes; host pursuit/root pose and capture reach stay unchanged.
 # Authored motions: clear provenance, no invented source animations.
 arm.animation_data_create();samples=[]
 for name,end in [('idle',48),('walk',26),('run',18),('turn',30),('chase',18),('capture',24),('death',32)]:
@@ -54,14 +56,14 @@ for name,end in [('idle',48),('walk',26),('run',18),('turn',30),('chase',18),('c
   for b in arm.pose.bones:
    b.rotation_mode='QUATERNION';b.rotation_quaternion=Quaternion();b.location=(0,0,0);a=0;side=1 if b.name.startswith('Left') else -1
    if name in ['walk','run','chase']:
-    amp=.29 if name=='walk' else .51;v=math.sin(p)*side
+    amp=.018 if name=='walk' else .025;v=math.sin(p)*side
     if 'UpLeg' in b.name:a=amp*v
-    elif b.name.endswith('Leg'):a=-max(0,-v)*(.43 if name=='walk' else .80)
-    elif b.name.endswith('Arm'):a=-amp*v*.5
-    elif b.name.endswith('ForeArm'):a=-.10-max(0,v)*.15
-    elif 'Skirt' in b.name:a=.10*v
-    if b.name=='Hips':b.location=b.bone.matrix_local.to_quaternion().inverted()@Vector((0,0,abs(math.sin(p))*(.012 if name=='walk' else .024)))
-    if b.name=='Chest':a=.07 if name=='walk' else .14
+    elif b.name.endswith('Leg'):a=-max(0,-v)*(.012 if name=='walk' else .018)
+    elif b.name.endswith('Arm'):a=-(.05 if name=='walk' else .08)*v
+    elif b.name.endswith('ForeArm'):a=-.04-max(0,v)*.025
+    elif 'Skirt' in b.name:a=(.008 if name=='walk' else .012)*v
+    if b.name=='Hips':b.location=b.bone.matrix_local.to_quaternion().inverted()@Vector((0,0,abs(math.sin(p))*(.006 if name=='walk' else .010)))
+    if b.name=='Chest':a=.025 if name=='walk' else .045
    elif name=='idle':
     if b.name in ['Spine','Neck']:a=.012*math.sin(p)
     if 'Skirt' in b.name:a=.025*math.sin(p+side)
@@ -83,7 +85,7 @@ for name,end in [('idle',48),('walk',26),('run',18),('turn',30),('chase',18),('c
    if b.name=='Hips':b.keyframe_insert('location',frame=f,group=b.name)
  track=arm.animation_data.nla_tracks.new();track.name=name;track.strips.new(name,1,act)
 arm.animation_data.action=None
-report={'source':pathlib.Path(src).name,'heightMetres':1.85,'skinJoints':len(spec),'skinWeights':skin_report,'animationProvenance':'Seven original authored in-place motions. Source was static, no supplied rig or animations. Geometric skin weights; human art review still required.','lods':[]}
+report={'source':pathlib.Path(src).name,'heightMetres':1.85,'skinJoints':len(spec),'skinWeights':skin_report,'locomotionStyle':'robed ghost glide: restrained under-robe steps; no host pursuit/root motion changes','animationProvenance':'Seven original authored in-place motions. Source was static, no supplied rig or animations. Geometric skin weights; human art review still required.','lods':[]}
 for tr in arm.animation_data.nla_tracks:tr.mute=True
 for tr in arm.animation_data.nla_tracks:
  tr.mute=False
@@ -108,7 +110,7 @@ for label,ratio in [('high',1.0),('low',.25)]:
  for o in copies:o.select_set(True)
  path=out/('pursuer-'+label+'.glb')
  bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_animations=True,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_skins=True,export_image_format='AUTO',export_yup=True)
- report['lods'].append({'level':label,'triangles':sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in copies),'bytes':path.stat().st_size})
+ report['lods'].append({'level':label,'triangles':sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in copies),'bytes':path.stat().st_size,'skinWeights':low_skin_report if label=='low' else skin_report})
  for dup in copies:bpy.data.objects.remove(dup,do_unlink=True)
  for o in ms:o.hide_set(False);o.hide_render=False
 report['deformationSamples']=samples;(out/'build-report.json').write_text(json.dumps(report,indent=2));print('S06_GHOST_BUILD',json.dumps(report['lods']))

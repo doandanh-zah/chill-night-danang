@@ -1,6 +1,6 @@
 # S06 actors — integration contract
 
-Corrected code/assets SHA `e425da30b348f55f18a0491a8b3ab0fa314d6097`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+Current CPU robe/island code/assets SHA `dea3c5335170b6eac930444f31a099f775849ddc`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
 
 ## Frozen entry points
 
@@ -78,3 +78,16 @@ Capture/evidence checkpoint `c7e3857ae8630fb07674eef1f36c19eb7d001edc`. Root reg
 **Do not mark global appearance accepted**: walking/chasing thigh/front-skirt overlap and small floating waist fragments remain visible. Low is visibly more faceted close up. `appearanceAcceptancePassed:false`; `isolatedSleeveFanRegressionPassed:true`. New player still missing. See PNGs and studio-verification.json; no physical-phone, full-game camera/collision or co-op art acceptance is implied.
 
 Browser and owned dev server closed; GPU released in S06-GPU-DONE for root/S03 relay. No further GPU work is planned in this capture grant. Additional correction/retest needs a fresh coordinator grant. S06 owns the remaining garment/island correction; do not conceal it as a fixed final model in release notes.
+
+
+## Latest CPU-only robed-ghost glide and cuff correction — fresh capture required
+
+Current correction checkpoint `dea3c5335170b6eac930444f31a099f775849ddc`; earlier c7 capture remains recorded-before evidence.
+
+Per root's next-art-correction request, walk/run/chase now glide with restrained under-robe stride; no changes to root pose, authoritative pursuit, Game or AI. Maximum foot motion relative to hips1.95/2.74cm, with nonzero body bob. Capture's63 track/time/value bytes hash is unchanged, and the max4x/p992x full-edge capture gate remains unchanged. Head/hand triangle/UV signatures match before on both LODs. No source geometry was removed or model hidden to pass.
+
+Only small cloth-only detached islands in the bounded cuff/waist band are reassigned from skirt to same-side forearm (High one12-vertex island; Low corresponding rendered5/3-vertex pieces). Face and bare hands are excluded, and the source SSD is untouched. CPU robe probe at9 phases per walk/run/chase: High/Low front-depth excess≤0.267/0.174mm, front-envelope coverage100%/≥99.43%. This is a pose-local front-half projection check, not full cloth physics; Low projection misses are reported.
+
+Portable verifier now includes same-source protected geometry/UV and unchanged-capture hashes, bounded real glide motion, front-robe coverage/depth, correct cuff ownership, and an actual-before robe negative control. Default and fresh-no-raw runs pass. No new raw dependency. Existing capture/human development fallback limitations remain.
+
+High hash252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a; Lowc5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984. Current asset hashes have **not** been recaptured; before images/report remain preserved. GPU remains released to root/S03; no browser opened during relay. A fresh explicit root grant is required before any additional capture, and appearanceAcceptancePassed remainsfalse. S06 does not claim a finished new player model.

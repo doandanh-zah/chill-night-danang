@@ -1,8 +1,8 @@
 [
   {
     "file": "pursuer-high.glb",
-    "bytes": 4462444,
-    "sha256": "22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f",
+    "bytes": 4462552,
+    "sha256": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
     "asset": {
       "generator": "Khronos glTF Blender I/O v4.5.51",
       "version": "2.0",
@@ -11,7 +11,7 @@
         "license": "CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
         "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
         "title": "Ghost (3d-inktober2019)",
-        "changes": "S06: metre scale, 21-joint geometric skin, seven authored motions, decimated geometry, opaque materials, reduced embedded textures."
+        "changes": "S06: metre scale, 21-joint geometric skin, seven authored motions with restrained robed-ghost glide locomotion, bounded detached cuff islands retargeted to forearm, decimated geometry, opaque materials, reduced embedded textures."
       }
     },
     "extensionsRequired": [],
@@ -615,8 +615,8 @@
   },
   {
     "file": "pursuer-low.glb",
-    "bytes": 1486700,
-    "sha256": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa",
+    "bytes": 1486808,
+    "sha256": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984",
     "asset": {
       "generator": "Khronos glTF Blender I/O v4.5.51",
       "version": "2.0",
@@ -625,7 +625,7 @@
         "license": "CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
         "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
         "title": "Ghost (3d-inktober2019)",
-        "changes": "S06: metre scale, 21-joint geometric skin, seven authored motions, decimated geometry, opaque materials, reduced embedded textures."
+        "changes": "S06: metre scale, 21-joint geometric skin, seven authored motions with restrained robed-ghost glide locomotion, bounded detached cuff islands retargeted to forearm, decimated geometry, opaque materials, reduced embedded textures."
       }
     },
     "extensionsRequired": [],

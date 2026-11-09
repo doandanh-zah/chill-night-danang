@@ -8,14 +8,16 @@
     "originalBytes": 56081920,
     "originalSha256": "23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed",
     "sourceRig": false,
-    "sourceAnimationCount": 0
+    "sourceAnimationCount": 0,
+    "locomotion": "restrained robed-ghost glide; host pursuit/root unchanged",
+    "islandCorrection": "bounded cloth-only cuff/waist islands retargeted from skirt to forearm; no geometry deleted"
   },
   "assets": [
     {
       "id": "pursuer-high",
       "url": "assets/miquang/actors/pursuer-high.glb",
-      "bytes": 4462444,
-      "sha256": "22e71f65d64bdab24e73d222e19af0d9a70e28e5bf5d2ada2c0c6f57de04607f",
+      "bytes": 4462552,
+      "sha256": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
       "triangles": 49777,
       "skinJoints": 21,
       "clips": [
@@ -70,8 +72,8 @@
     {
       "id": "pursuer-low",
       "url": "assets/miquang/actors/pursuer-low.glb",
-      "bytes": 1486700,
-      "sha256": "449afbcb9c64aecd0204ced90b18030eacdd2e736a05f0966d6dd8410dcae8aa",
+      "bytes": 1486808,
+      "sha256": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984",
       "triangles": 12439,
       "skinJoints": 21,
       "clips": [
@@ -165,13 +167,8 @@
     "gameplayAndS05WiringOwnedElsewhere": true,
     "physicalDeviceTested": false,
     "firstPersonSelfModelHidden": true,
-    "visualReview": "isolated studio captured and reviewed; open visual findings",
     "appearanceAcceptancePassed": false,
-    "isolatedSleeveFanRegressionPassed": true,
-    "openVisualFindings": [
-      "Walking thigh/front-skirt overlap/penetration requires garment motion correction or art approval; see selected-ghost-walk.png.",
-      "Small detached source/rigged fragments remain around waist; see selected-ghost-capture-late-high.png and late-low.png.",
-      "Low LOD has visibly faceted shoulder/face surfaces; do not claim identical close quality."
-    ]
+    "currentAssetVisualCaptured": false,
+    "visualReview": "current asset hashes await a fresh isolated visual capture; CPU correction is not appearance acceptance"
   }
 }
