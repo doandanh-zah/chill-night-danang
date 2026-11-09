@@ -1,0 +1,93 @@
+// Serialized only after source/fixture/grant validation. Observation rAF never
+// steps/renders Game. Controller writes only normal Input keys/look deltas.
+export async function installCaptureGameObserver({ role }) {
+  const g = window.__cnd?.game;
+  if (!g?.started || !g.capture || !Array.isArray(g.run.lifeEvents)) throw Error('Final Game capture/lifeEvents binding missing');
+  if (window.__s04CaptureGame) throw Error('Single installation per fresh round');
+  const { createNavigator, drivePath } = await import('/tools/s02-coop-v2/tactics.mjs');
+  const nav = createNavigator(g.level, g.worldAuthority);
+  const data = { role, id: g.myId, roundId: g.run.roundId, seed: g.seed, events: [], samples: [], latest: null, stopReason: null,
+    endOverlap: false, boundary: 'Debug pose observations drive normal Input; not trusted public pointer-lock acceptance.' };
+  let raf, timer, previousFace = false, previousEnd = false, previousAudio = 0, previousLedger = '', faceEventId = null;
+  let lastSample = -Infinity, previousGhost = null, aiDistance = 0, path = [], pathAt = -Infinity, targetKey = '', routeFailures = 0;
+  const stamp = () => ({ epochMs: Date.now(), perfMs: performance.now(), gameSeconds: g.elapsed, authorityMs: g.now });
+  const event = (kind, fields = {}) => data.events.push({ kind, ...stamp(), ...fields });
+  function stop(reason) { if (data.stopReason) return; data.stopReason = reason; clearInterval(timer); g.input.keys.clear(); g.input.lookDX = 0; }
+  function read() {
+    if (window.__cnd.game !== g || g.destroyed) throw Error('Actual Game instance replaced/destroyed during observation');
+    const run = g.run, audio = g.audio.atmosphere?.diagnostics();
+    if (!audio || typeof audio.captureCount !== 'number') throw Error('Final horror diagnostics unavailable');
+    const ghost = g.mon;
+    if (ghost && Number.isFinite(ghost.x) && Number.isFinite(ghost.z)) {
+      if (previousGhost) aiDistance += Math.hypot(ghost.x - previousGhost.x, ghost.z - previousGhost.z);
+      previousGhost = { x: ghost.x, z: ghost.z };
+    }
+    return { ...stamp(), roundId: run.roundId, phase: run.phase, teamLives: run.teamLives,
+      lifeEvents: run.lifeEvents.map(({ eventId, actorId, reason, remaining, at }) => ({ eventId, actorId, reason, remaining, at })),
+      me: { x: g.me.x, z: g.me.z, recoverUntil: run.players[g.myId]?.recoverUntil ?? 0 },
+      ghost: ghost ? { x: ghost.x, z: ghost.z, state: ghost.s } : null, aiDistance,
+      faceActive: g.capture.active, faceRemaining: g.capture.timeRemaining,
+      captureAssetStatus: g.capture.assetStatus,
+      renderSettings: window.__cnd.renderSettings, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      endVisible: !!document.querySelector('#end.show'), inputEnabled: g.input.enabled,
+      pointerLocked: document.pointerLockElement === g.input.canvas, documentVisible: !document.hidden,
+      audio: { ...audio, ctxState: g.audio.ctx.state, ctxSeconds: g.audio.ctx.currentTime },
+    };
+  }
+  function observe() {
+    try {
+      const s = read(); data.latest = s;
+      const ledger = JSON.stringify(s.lifeEvents);
+      if (ledger !== previousLedger) { event('ledger', { lifeEvents: s.lifeEvents }); previousLedger = ledger; }
+      if (s.faceActive && !previousFace) {
+        faceEventId = [...s.lifeEvents].reverse().find(e => e.actorId === g.myId && e.reason === 'ghost_capture')?.eventId ?? null;
+        event('face-start', { eventId: faceEventId, remaining: s.faceRemaining });
+      }
+      if (!s.faceActive && previousFace) event('face-end', { eventId: faceEventId });
+      if (s.audio.captureCount !== previousAudio) event('capture-audio-count', { count: s.audio.captureCount, eventId: faceEventId, ctxSeconds: s.audio.ctxSeconds });
+      if (s.endVisible && !previousEnd) event('end-panel');
+      if (s.faceActive && s.endVisible) data.endOverlap = true;
+      previousFace = s.faceActive; previousEnd = s.endVisible; previousAudio = s.audio.captureCount;
+      if (s.perfMs - lastSample >= 100) { data.samples.push(s); lastSample = s.perfMs; }
+      if (data.samples.length > 2000 || data.events.length > 256) { stop('observation-budget'); return; }
+      raf = requestAnimationFrame(observe);
+    } catch (error) { event('observer-error', { message: error.message }); stop('observer-error'); }
+  }
+  function control() {
+    try {
+      if (data.stopReason) return;
+      const run = g.run, input = g.input;
+      if (['lost', 'won'].includes(run.phase)) { stop('terminal'); return; }
+      if (document.hidden || !input.enabled || g.dialogOpen) { input.keys.clear(); return; }
+      if (run.players[g.myId]?.recoverUntil > g.now) { input.keys.clear(); return; }
+      const ghost = g.mon;
+      if (!ghost || !Number.isFinite(ghost.x) || !Number.isFinite(ghost.z)) { input.keys.clear(); return; }
+      // Deterministic desired order, achieved by movement only. The authority
+      // can choose otherwise; that is a failed scenario, never repaired by injection.
+      const desired = run.lifeEvents.length === 0 ? 'host' : 'guest';
+      const lure = role === desired;
+      let target;
+      if (lure) target = { x: ghost.x, z: ghost.z };
+      else {
+        const dx = g.me.x - ghost.x, dz = g.me.z - ghost.z, length = Math.hypot(dx, dz) || 1;
+        const far = { x: g.me.x + dx / length * 16, z: g.me.z + dz / length * 16 };
+        const cell = g.level.openCellAt(far.x, far.z), [x, z] = g.level.center(cell); target = { x, z };
+      }
+      const key = `${desired}:${Math.floor(target.x / 3)}:${Math.floor(target.z / 3)}`;
+      if (!path.length || targetKey !== key || performance.now() - pathAt > 1500) {
+        targetKey = key; pathAt = performance.now();
+        path = nav.path(g.me, target, { now: g.elapsed, cap: 6000 })?.points ?? [];
+        if (!path.length) { routeFailures++; if (routeFailures % 10 === 1) event('route-unavailable', { desired, lure, target }); }
+      }
+      if (path.length) drivePath({ me: g.me, path, input, world: g.worldAuthority, sprint: !lure, arrival: .3 });
+      else input.keys.clear();
+    } catch (error) { event('controller-error', { message: error.message }); stop('controller-error'); }
+  }
+  window.__s04CaptureGame = {
+    status: () => ({ id: data.id, role, roundId: data.roundId, latest: data.latest, events: data.events.slice(-16), stopReason: data.stopReason }),
+    export: () => data,
+    stop() { stop('cleanup'); cancelAnimationFrame(raf); },
+  };
+  observe(); timer = setInterval(control, 100);
+  return { id: data.id, role, roundId: data.roundId };
+}
