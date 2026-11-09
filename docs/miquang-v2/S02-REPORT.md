@@ -1,6 +1,6 @@
 # S02 delivery report — Mì Quảng V2
 
-Runtime `02effbb`, branch `codex/miquang-v2-s02`, draft [PR41](https://github.com/doandanh-zah/chill-night-danang/pull/41), base main. Original shared WIP preserved. S02 has not merged main, deployed, changed providers or used paid resources.
+Played S02 runtime `02effbb`, branch `codex/miquang-v2-s02`, draft [PR41](https://github.com/doandanh-zah/chill-night-danang/pull/41), base main. Original shared WIP preserved. S02 has not merged main, deployed, changed providers or used paid resources.
 
 ## Implemented
 
@@ -38,3 +38,13 @@ Current tests use real Game, actual UI, Input/controller collision and unmodifie
 ## Remaining acceptance
 
 A successful entire solo and co-op cooking/vendor/offering loop remains required unless explicitly demonstrated by the final trace. CPU staged-recipe success is not a playthrough. Human audio/vendor-call audition, physical mobile controls, final actor appearance at both qualities, performance benchmarking and eight-seat/voice/relay coverage remain owner/root work. In particular S06's known Low robe island is not accepted by this integration report. Root owns source review, production merge and deployment; this PR remains draft.
+
+## Follow-ups after the frozen browser run
+
+These commits were **not** present in played `1eac2a5`; no additional WebGL run is claimed:
+
+- `2a5802b`: DEV-only `__cnd.benchmarkV1` version1 with uint32 seeded real solo start and guarded manual frames. It reuses ordinary construction/compilation/begin and refuses network rooms. rAF remains alive while automatic update/render/worker/adaptive-resolution work is suppressed; normal scheduling clocks reset on resume. No AI, street, life, inventory or time grants. VM checks cover production absence, invalid seed, real-room refusal, no double stepping, restart and resume; build verifies hook strings are absent in production output. S04 still owns actual GPU execution of its prepared harness.
+- `5fcdafa`: populated recovery feed moved out of the hint column after root found overlap in the actual capture. DOM-only checks and inspected screenshots cover desktop/portrait/landscape with a long multiline notice and six inventory items. The test now checks feed overlap, viewport containment and clipping. This corrects a genuine UI bug; the old actual screenshot is retained as evidence of the original defect.
+- `0be466a`: host-loss handler retains S03's bounded summary before Net teardown, through an explicit enum/counter sanitizer. At most16 trace events survive; arbitrary strings/peer IDs/room codes/SDP/candidates/credentials and unrecognized enum values are discarded. Local DEV inspection: `__cnd.transportFailure`. No persistence, outbound telemetry or player-copy changes. Actual listener VM checks cover retention before close, stale-session isolation, bounded size and identity/credential exclusion; warm-up/lifecycle checks and the isolated build pass. The isolated S02 build still has its expected absent-owner city-export warning; the clean assembled build proof belongs to played `1eac2a5`.
+
+All owned actual-game browsers, room/Vite services and the DOM-only Vite5102 server are closed. No further S02 GPU work is queued. Root may take the separate source commits without relabelling the old playtest as a newer run.
