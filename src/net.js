@@ -308,7 +308,12 @@ export class Net {
     if (!validMessage(msg)) return;
     for (const c of this.conns.values()) if (this.links.get(c)?.admitted) this.rawSend(c, msg);
   }
-  sendTo(id, msg) { if (validMessage(msg)) return this.rawSend(this.conns.get(id), msg); return false; }
+  sendTo(id, msg) {
+    // Reconnect replays start to one admitted peer. Match broadcast's canonical
+    // envelope so the receiver does not turn a valid resume into version-mismatch.
+    if (STAMPED.has(msg?.t)) msg = { ...msg, network: NETWORK_VERSION, gameplay: this.gameplayVersion, mapVersion: this.mapVersion };
+    if (validMessage(msg)) return this.rawSend(this.conns.get(id), msg); return false;
+  }
   kick(id) { const conn = this.conns.get(id); if (conn) { this.links.get(conn).kicked = true; conn.close(); } this.admissions.delete(id); }
   async diagnostics() {
     return { phase: this.phase, host: this.isHost, mode: this.session ? 'managed' : this.solo ? 'solo' : 'development-direct',
