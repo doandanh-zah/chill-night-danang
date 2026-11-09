@@ -29,6 +29,7 @@ export class Net {
   constructor(options = {}) {
     this.options = options;
     this.mapVersion = options.mapVersion || MAP_VERSION;
+    this.gameplayVersion = options.gameplayVersion || GAMEPLAY_VERSION;
     this.peer = null; this.isHost = false; this.conns = new Map(); this.hostConn = null;
     this.handlers = {}; this.id = null; this.code = null; this.solo = false; this.closed = false;
     this._locked = false; this.phase = 'idle'; this.abort = new AbortController();
@@ -38,7 +39,7 @@ export class Net {
   emit(type, ...args) { if (!this.closed) for (const fn of this.handlers[type] || []) fn(...args); }
   status(state) { if (this.closed) return; this.phase = state.phase; this.emit('status', state); }
   later(fn, ms) { const t = setTimeout(() => { this.timers.delete(t); if (!this.closed) fn(); }, ms); this.timers.add(t); return t; }
-  static solo() { const n = new Net(); n.solo = true; n.isHost = true; n.id = 'solo'; return n; }
+  static solo(options = {}) { const n = new Net(options); n.solo = true; n.isHost = true; n.id = 'solo'; return n; }
   get locked() { return this._locked; }
   set locked(value) {
     this._locked = !!value;
@@ -55,7 +56,7 @@ export class Net {
         config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }], iceTransportPolicy: 'all' } } };
     }
     this.session = new NetworkSession({ serviceUrl: this.options.serviceUrl || env.VITE_NETWORK_URL || location.origin,
-      gameplay: GAMEPLAY_VERSION, mapVersion: this.mapVersion, relayOnly: this.options.relayOnly ?? env.VITE_FORCE_RELAY === 'true',
+      gameplay: this.gameplayVersion, mapVersion: this.mapVersion, relayOnly: this.options.relayOnly ?? env.VITE_FORCE_RELAY === 'true',
       requireRelay: this.options.requireRelay !== false, onIce: (config) => this.rotateIce(config), onStatus: (state) => {
         this.status(state);
         if (state.phase === 'expired') { this.emit('hostlost'); this.close(); }
@@ -108,7 +109,7 @@ export class Net {
         if (pending || msg.t !== 'hello') return;
         pending = true;
         if (!resumed && this.locked) return this.reject(conn, 'started');
-        if (msg.network !== NETWORK_VERSION || msg.gameplay !== GAMEPLAY_VERSION || msg.mapVersion !== this.mapVersion) return this.reject(conn, 'map');
+        if (msg.network !== NETWORK_VERSION || msg.gameplay !== this.gameplayVersion || msg.mapVersion !== this.mapVersion) return this.reject(conn, 'version-mismatch');
         try { if (this.session && !(await this.session.checkMember(conn.peer)).allowed) return this.reject(conn, 'unauthorized'); }
         catch { return this.reject(conn, 'unauthorized'); }
         if (this.closed || (!resumed && this.conns.get(conn.peer) !== conn) || !conn.open) return;
@@ -118,7 +119,7 @@ export class Net {
         this.admissions.set(conn.peer, true);
         clearTimeout(helloTimeout); this.timers.delete(helloTimeout);
         link.admitted = true;
-        this.rawSend(conn, { t: '_admit', network: NETWORK_VERSION, gameplay: GAMEPLAY_VERSION, mapVersion: this.mapVersion, resumed });
+        this.rawSend(conn, { t: '_admit', network: NETWORK_VERSION, gameplay: this.gameplayVersion, mapVersion: this.mapVersion, resumed });
         if (resumed) { if (previous !== conn) previous?.close(); this.emit('reconnected', conn.peer); }
         else this.emit('message', msg, conn.peer);
         return;
@@ -155,18 +156,18 @@ export class Net {
       const failed = (error) => { if (error.type !== 'peer-unavailable' || !error.message || error.message.includes(this.session?.member.hostId || PREFIX + this.code)) finish(error); };
       const timeout = this.later(() => finish(new Error('admission-timeout')), timeoutMs);
       this.abort.signal.addEventListener('abort', cancelled, { once: true }); this.peer.on('error', failed);
-      conn.on('open', () => this.rawSend(conn, { ...this.hello, t: 'hello', network: NETWORK_VERSION, gameplay: GAMEPLAY_VERSION, mapVersion: this.mapVersion }));
+      conn.on('open', () => this.rawSend(conn, { ...this.hello, t: 'hello', network: NETWORK_VERSION, gameplay: this.gameplayVersion, mapVersion: this.mapVersion }));
       conn.on('data', (msg) => {
         if (!this.incoming(link, msg)) return;
         if (msg.t === 'reject' && !link.admitted) return finish(Object.assign(new Error(msg.reason), { reason: msg.reason }));
         if (msg.t === '_admit' && !link.admitted) {
-          if (msg.network !== NETWORK_VERSION || msg.gameplay !== GAMEPLAY_VERSION || msg.mapVersion !== this.mapVersion) return finish(new Error('version-mismatch'));
+          if (msg.network !== NETWORK_VERSION || msg.gameplay !== this.gameplayVersion || msg.mapVersion !== this.mapVersion) return finish(new Error('version-mismatch'));
           const previous = this.hostConn; this.hostConn = conn; link.admitted = true;
           if (previous !== conn) previous?.close();
           this.status({ phase: 'joined', code: this.code, resumed: resume }); finish(); return;
         }
         if (!link.admitted || this.control(link, msg)) return;
-        if (STAMPED.has(msg.t) && (msg.gameplay !== GAMEPLAY_VERSION || msg.network !== NETWORK_VERSION || msg.mapVersion !== this.mapVersion)) msg = { t: 'reject', reason: 'map' };
+        if (STAMPED.has(msg.t) && (msg.gameplay !== this.gameplayVersion || msg.network !== NETWORK_VERSION || msg.mapVersion !== this.mapVersion)) msg = { t: 'reject', reason: 'version-mismatch' };
         if (!msg.t.startsWith('_')) { if (delivering) this.emit('message', msg, conn.peer); else queued.push(msg); }
       });
       conn.on('close', () => finish(new Error('host-disconnected'))); conn.on('error', failed);
@@ -269,7 +270,7 @@ export class Net {
   }
   send(msg) { if (validMessage(msg)) return this.rawSend(this.hostConn, msg); return false; }
   broadcast(msg) {
-    if (STAMPED.has(msg.t)) msg = { ...msg, network: NETWORK_VERSION, gameplay: GAMEPLAY_VERSION, mapVersion: this.mapVersion };
+    if (STAMPED.has(msg.t)) msg = { ...msg, network: NETWORK_VERSION, gameplay: this.gameplayVersion, mapVersion: this.mapVersion };
     if (!validMessage(msg)) return;
     for (const c of this.conns.values()) if (this.links.get(c)?.admitted) this.rawSend(c, msg);
   }
