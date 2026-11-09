@@ -45,6 +45,8 @@ jobs:
           node tools/miquang-facade-regression.mjs
       - name: Validate room admission, ICE and voice lifecycle without external services
         run: npm run verify:s03
+      - name: Validate capture authority, local threat and ending lifecycle without a GPU
+        run: node --test tools/s02-life-events.test.mjs tools/s02-local-threat.test.mjs tools/s02-capture-main.test.mjs tools/s02-reconnect-envelope.test.mjs tools/s02-coop-v2/lifecycle.test.mjs
       - name: Validate render bounds and budgets without a GPU
         run: |
           node tools/s04-render/verify.mjs
