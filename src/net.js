@@ -7,6 +7,9 @@ import { NETWORK_VERSION, ROOM_LIMIT, CODE_PATTERN, ALPHABET, validMessage, mess
 const STAMPED = new Set(['lobby', 'start']);
 const PREFIX = 'noclip-lvl0-';
 const env = import.meta.env || {};
+const TRACE_CODES = new Set(['closed','admission-timeout','host-disconnected','version-mismatch','resume-expired','started','full','unauthorized','signaling-timeout','network-service-unavailable','session-expired','relay-not-configured','peer-unavailable','network','socket-error','webrtc','server-error']);
+const TRACE_TYPES = new Set(['hello','lobby','start','ready','go','reject','lobbyback','mq_action','mq_snapshot','mq_result','mq_pose','mq_motion','_ping','_pong','_bye','_ice','st','snap','req','ev','fixture','echo']);
+const traceError = e => TRACE_CODES.has(e?.message) ? e.message : TRACE_CODES.has(e?.type) ? e.type : 'transport-error';
 export function makeCode() {
   return Array.from(crypto.getRandomValues(new Uint8Array(5)), (x) => ALPHABET[x % ALPHABET.length]).join('');
 }
@@ -32,8 +35,25 @@ export class Net {
     this.gameplayVersion = options.gameplayVersion || GAMEPLAY_VERSION;
     this.peer = null; this.isHost = false; this.conns = new Map(); this.hostConn = null;
     this.handlers = {}; this.id = null; this.code = null; this.solo = false; this.closed = false;
+    this.transportTrace = []; this.traceAt = new Map(); this.linkSerial = 0; this.lastTransportFailure = null;
     this._locked = false; this.phase = 'idle'; this.abort = new AbortController();
     this.links = new Map(); this.admissions = new Map(); this.timers = new Set(); this.counters = { received: 0, sent: 0, rejected: 0, backpressure: 0 };
+  }
+  // Local, bounded, sanitized diagnostics only. Never send trace packets or
+  // retain SDP, candidates, credentials, room codes, peer IDs or raw errors.
+  traceTransport(reason, link, extra = {}, failure = false) {
+    const now = Date.now(), key = reason + ':' + (link?.serial || 0);
+    if (now - (this.traceAt.get(key) || 0) < 1000) return;
+    this.traceAt.set(key, now); if (this.traceAt.size > 128) this.traceAt.delete(this.traceAt.keys().next().value);
+    const pc = link?.conn?.peerConnection;
+    const event = Object.freeze({ at: now, reason, role: this.isHost ? 'host' : 'guest', link: link?.serial ?? null,
+      admitted: link?.admitted === true, failure, connection: pc?.connectionState || 'unknown', ice: pc?.iceConnectionState || 'unknown', ...extra });
+    this.transportTrace.push(event); if (this.transportTrace.length > 64) this.transportTrace.shift();
+    if (failure) this.lastTransportFailure = event;
+    this.emit('transport', event);
+  }
+  failureSummary(fallback) {
+    return { reason: this.lastTransportFailure?.reason || fallback, priorFailure: this.transportTrace.slice().reverse().find(e => ['structural-packet-rejected','packet-rate-limit','stale-link-timeout','session-expired','data-channel-error','data-backpressure'].includes(e.reason))?.reason || null, counters: { ...this.counters }, trace: this.transportTrace.slice(-16) };
   }
   on(type, fn) { (this.handlers[type] ||= []).push(fn); return () => { this.handlers[type] = (this.handlers[type] || []).filter((f) => f !== fn); }; }
   emit(type, ...args) { if (!this.closed) for (const fn of this.handlers[type] || []) fn(...args); }
@@ -59,7 +79,7 @@ export class Net {
       gameplay: this.gameplayVersion, mapVersion: this.mapVersion, relayOnly: this.options.relayOnly ?? env.VITE_FORCE_RELAY === 'true',
       requireRelay: this.options.requireRelay !== false, onIce: (config) => this.rotateIce(config), onStatus: (state) => {
         this.status(state);
-        if (state.phase === 'expired') { this.emit('hostlost'); this.close(); }
+        if (state.phase === 'expired') { this.traceTransport('session-expired', null, {}, true); this.emit('hostlost', this.failureSummary('session-expired')); this.close(); }
       } });
     const member = await this.session.open(code);
     this.code = member.code;
@@ -85,6 +105,7 @@ export class Net {
     return this.code;
   }
   reject(conn, reason) {
+    this.traceTransport('admission-rejected', this.links.get(conn), { code: TRACE_CODES.has(reason) ? reason : 'admission-refused' }, true);
     this.counters.rejected++;
     const send = () => { this.rawSend(conn, { t: 'reject', reason }); this.later(() => conn.close(), 200); };
     if (conn.open) send(); else conn.once('open', send);
@@ -119,6 +140,7 @@ export class Net {
         this.admissions.set(conn.peer, true);
         clearTimeout(helloTimeout); this.timers.delete(helloTimeout);
         link.admitted = true;
+        this.traceTransport('data-admitted', link, { resumed });
         this.rawSend(conn, { t: '_admit', network: NETWORK_VERSION, gameplay: this.gameplayVersion, mapVersion: this.mapVersion, resumed });
         if (resumed) { if (previous !== conn) previous?.close(); this.emit('reconnected', conn.peer); }
         else this.emit('message', msg, conn.peer);
@@ -162,7 +184,7 @@ export class Net {
         if (msg.t === 'reject' && !link.admitted) return finish(Object.assign(new Error(msg.reason), { reason: msg.reason }));
         if (msg.t === '_admit' && !link.admitted) {
           if (msg.network !== NETWORK_VERSION || msg.gameplay !== this.gameplayVersion || msg.mapVersion !== this.mapVersion) return finish(new Error('version-mismatch'));
-          const previous = this.hostConn; this.hostConn = conn; link.admitted = true;
+          const previous = this.hostConn; this.hostConn = conn; link.admitted = true; this.traceTransport('data-admitted', link, { resumed: resume });
           if (previous !== conn) previous?.close();
           this.status({ phase: 'joined', code: this.code, resumed: resume }); finish(); return;
         }
@@ -176,6 +198,7 @@ export class Net {
   async recoverHost() {
     if (this.closed || this.recovering || this.isHost) return;
     this.recovering = true; const until = Date.now() + 10000;
+    this.traceTransport('data-recovery-started', this.links.get(this.hostConn));
     this.status({ phase: 'reconnecting-data' });
     try {
       for (let attempt = 0; attempt < 3 && Date.now() < until && !this.closed; attempt++) {
@@ -183,9 +206,9 @@ export class Net {
           await this.refreshIce();
           await this.connectHost(true, Math.min(4000, Math.max(250, until - Date.now())));
           return;
-        } catch { if (!this.closed) await new Promise((r) => setTimeout(r, 300)); }
+        } catch (error) { this.traceTransport('resume-attempt-failed', null, { code: traceError(error), attempt: attempt + 1 }, true); if (!this.closed) await new Promise((r) => setTimeout(r, 300)); }
       }
-      if (!this.closed && !this.hostConn?.open) { this.emit('hostlost'); this.close(); }
+      if (!this.closed && !this.hostConn?.open) { this.traceTransport('host-recovery-exhausted', null, {}, true); this.emit('hostlost', this.failureSummary('host-recovery-exhausted')); this.close(); }
     } finally { this.recovering = false; }
   }
   rotateIce(config) {
@@ -198,9 +221,10 @@ export class Net {
     if (!this.isHost && this.hostConn?.open) this.recoverHost();
   }
   link(conn, hostSide) {
-    const link = { conn, admitted: false, seen: Date.now(), budget: messageBudget() };
+    const link = { conn, serial: ++this.linkSerial, admitted: false, seen: Date.now(), budget: messageBudget() };
     this.links.set(conn, link);
     conn.on('close', () => {
+      if (!this.closed) this.traceTransport('data-channel-closed', link, { remoteBye: link.left === true, kicked: link.kicked === true });
       this.links.delete(conn);
       if (this.closed) return;
       if (hostSide && this.conns.get(conn.peer) === conn) {
@@ -216,18 +240,19 @@ export class Net {
       }
       if (!hostSide && link.admitted && this.hostConn === conn) this.recoverHost();
     });
-    conn.on('error', () => conn.close());
+    conn.on('error', error => { this.traceTransport('data-channel-error', link, { code: traceError(error) }, true); conn.close(); });
     return link;
   }
   incoming(link, msg) {
     if (this.closed) return false;
-    if (!validMessage(msg) || !link.budget()) { this.counters.rejected++; link.conn.close(); return false; }
+    if (!validMessage(msg)) { this.traceTransport('structural-packet-rejected', link, { messageType: TRACE_TYPES.has(msg?.t) ? msg.t : 'invalid' }, true); this.counters.rejected++; link.conn.close(); return false; }
+    if (!link.budget()) { this.traceTransport('packet-rate-limit', link, {}, true); this.counters.rejected++; link.conn.close(); return false; }
     link.seen = Date.now(); this.counters.received++;
     return true;
   }
   control(link, msg) {
     if (msg.t === '_ping') { if (link.admitted) this.rawSend(link.conn, { t: '_pong' }); return true; }
-    if (msg.t === '_bye') { link.left = true; link.conn.close(); return true; }
+    if (msg.t === '_bye') { this.traceTransport('remote-bye', link); link.left = true; link.conn.close(); return true; }
     if (msg.t === '_ice') {
       if (link.admitted && !this.isHost) this.refreshIce(true).then(() => this.recoverHost()).catch(() => this.status({ phase: 'service-interrupted', code: 'ice-refresh-failed' }));
       return true;
@@ -246,13 +271,13 @@ export class Net {
         this.later(reconnect, 5000);
       }, Math.min(8000, 500 * 2 ** (attempts - 1)));
     };
-    this.peer.on('disconnected', reconnect);
+    this.peer.on('disconnected', () => { this.traceTransport('signaling-disconnected'); reconnect(); });
     this.peer.on('open', () => { attempts = 0; this.status({ phase: this.isHost ? 'hosting' : 'joined', code: this.code }); });
-    this.peer.on('error', (error) => { this.status({ phase: 'peer-error', code: error.type || 'peer-error' }); });
+    this.peer.on('error', (error) => { this.traceTransport('peer-error', null, { code: traceError(error) }, true); this.status({ phase: 'peer-error', code: error.type || 'peer-error' }); });
     this.pulse = setInterval(() => {
       for (const link of this.links.values()) {
         if (!link.admitted) continue;
-        if (Date.now() - link.seen > (this.options.staleMs || 90000)) link.conn.close();
+        if (Date.now() - link.seen > (this.options.staleMs || 90000)) { this.traceTransport('stale-link-timeout', link, { unseenMs: Date.now() - link.seen }, true); link.conn.close(); }
         else this.rawSend(link.conn, { t: '_ping' });
       }
     }, 5000);
@@ -265,7 +290,7 @@ export class Net {
   }
   rawSend(conn, msg) {
     if (this.closed || !conn?.open) return false;
-    if ((conn.dataChannel?.bufferedAmount || 0) > 256 * 1024) { this.counters.backpressure++; return false; }
+    if ((conn.dataChannel?.bufferedAmount || 0) > 256 * 1024) { this.counters.backpressure++; this.traceTransport('data-backpressure', this.links.get(conn), { bufferedBytes: conn.dataChannel.bufferedAmount }, true); return false; }
     try { conn.send(msg); this.counters.sent++; return true; } catch { return false; }
   }
   send(msg) { if (validMessage(msg)) return this.rawSend(this.hostConn, msg); return false; }
@@ -279,11 +304,12 @@ export class Net {
   async diagnostics() {
     return { phase: this.phase, host: this.isHost, mode: this.session ? 'managed' : this.solo ? 'solo' : 'development-direct',
       relayReady: !!this.session?.ice?.relayReady, relayOnly: !!this.session?.relayOnly, peers: this.conns.size,
-      counters: { ...this.counters }, links: await Promise.all([...this.links.values()].map(async (l) => ({
+      counters: { ...this.counters }, transportTrace: this.transportTrace.slice(), lastTransportFailure: this.lastTransportFailure, links: await Promise.all([...this.links.values()].map(async (l) => ({
         id: l.conn.peer, admitted: l.admitted, ageMs: Date.now() - l.seen, ...await connectionStats(l.conn.peerConnection) }))) };
   }
   close() {
     if (this.closed) return;
+    this.traceTransport('local-close');
     if (this.hostConn?.open) this.rawSend(this.hostConn, { t: '_bye' });
     this.closed = true; this.abort.abort(); clearInterval(this.pulse);
     for (const t of this.timers) clearTimeout(t); this.timers.clear();
