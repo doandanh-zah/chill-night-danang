@@ -14,7 +14,9 @@
       "HUD panel separation with six items and populated multiline recovery notice",
       "live cooking/stock/counter updates",
       "focused draft preserved",
-      "no 15Hz form rebuild"
+      "no 15Hz form rebuild",
+      "missing-water explanation/disabled sale and counter accept",
+      "recovered water restores typed offer"
     ],
     "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
   },
@@ -33,7 +35,9 @@
       "HUD panel separation with six items and populated multiline recovery notice",
       "live cooking/stock/counter updates",
       "focused draft preserved",
-      "no 15Hz form rebuild"
+      "no 15Hz form rebuild",
+      "missing-water explanation/disabled sale and counter accept",
+      "recovered water restores typed offer"
     ],
     "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
   },
@@ -52,7 +56,9 @@
       "HUD panel separation with six items and populated multiline recovery notice",
       "live cooking/stock/counter updates",
       "focused draft preserved",
-      "no 15Hz form rebuild"
+      "no 15Hz form rebuild",
+      "missing-water explanation/disabled sale and counter accept",
+      "recovered water restores typed offer"
     ],
     "boundary": "DOM only; GPU/WebGL disabled; fixture game object"
   }
