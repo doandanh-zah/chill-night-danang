@@ -21,7 +21,8 @@
 - `npm run build` PASS (117 modules); inherited main-bundle size warning remains. The base game's build does not prove S02 wired these new adapters; gallery imports and CPU imports validate them independently.
 - `git diff --check` PASS; CPU Blender build and 21 deformation-bound samples recorded. Hand reaches >0.4m in capture and walk foot moves >0.1m; failed selected-asset loads reject and clean partial resources even when the progress callback throws. Same source hashes before/after. No original repo reset/stash/clean or SSD mutation.
 
-- Fresh-checkout CPU run PASS without the ignored source staging: source hash status is explicitly unavailable while committed geometry/skin/motion/image/lifecycle checks still run. Source-reimport tooling still requires the original.
+- Portable default CPU run PASS both with staging present and in a fresh fixture without it: no raw/SSD path is probed. Report is explicitly `originalSourceVerified:false`, historical `recordedSourceHash`, `actualSourceHash:null`.
+- Explicit strict source audit PASS with the actual staged original through `--source` and `S06_ACTOR_SOURCE`; SHA/bytes match the original evidence. Runtime+strict-source mode also PASS. Missing-path/hash-mismatch audit tests: 2/2 PASS. Commands/options are documented in S06-INTEGRATION and tools README; no original source was committed.
 - Capture GPU gate tested: expected rejection before browser launch while S04 holds the slot.
 - HTTP fixture: gallery HTML/JS, adapter JS, both ghost GLBs, fallback player and credit sidecar return200; fetched GLB hashes match disk. No browser/GPU interpretation implied.
 - Actual S05 view/simulation snapshot → S06 adapter CPU boundary: 30 ticks PASS, vendor/tourist created with no missing kinds, injected ground height/headlights/cleanup work. Synthetic road/collision callbacks; exact imported S05 source hashes recorded.
