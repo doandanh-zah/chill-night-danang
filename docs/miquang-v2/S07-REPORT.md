@@ -1,6 +1,6 @@
 # S07 delivery report
 
-Date: 2026-11-09 (Asia/Ho_Chi_Minh). Worktree: `/private/tmp/chillnight-miquang-v2-20261109/s07`. Branch: `codex/miquang-v2-s07`, based on `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. **Tested implementation SHA: `bd46055ecf7c92012436a2d3e18cb768c680b9a7`** (delivery docs committed separately). PR metadata follows after publication.
+Date: 2026-11-09 (Asia/Ho_Chi_Minh). Worktree: `/private/tmp/chillnight-miquang-v2-20261109/s07`. Branch: `codex/miquang-v2-s07`, based on `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. **Tested implementation SHA: `bd46055ecf7c92012436a2d3e18cb768c680b9a7`** (delivery docs committed separately). Published draft PR: [#37, base main](https://github.com/doandanh-zah/chill-night-danang/pull/37). Branch pushed; no merge/deployment. GitHub connector returned repository 404; existing authenticated GitHub CLI successfully created the PR.
 
 ## Implemented
 
@@ -25,6 +25,8 @@ Date: 2026-11-09 (Asia/Ho_Chi_Minh). Worktree: `/private/tmp/chillnight-miquang-
 | 8 | 1 / 1 | 29–32 | 369.50–408.75s | 4,415 bytes |
 
 These are economy-only lower bounds with zero path travel, not 20-minute playable-round evidence. Sparse anchors verify even one reachable cash pile and one tourist keep positive progression; budget remains fixed across party sizes. Actual cost/timing must be revisited with S08 recipe quantities, real routes, vendor interception, chase and final injected C1 catalog.
+
+Coordinator separately reported at implementation SHA `bd46055` that its S08 cross-module smoke passed solo, eight players and meal recovery, but simulated roughly **30–31 minutes without travel/AI**. That check was not run by S07; its time result is a concrete integration tuning concern. The shorter wallet-only fixtures above must not be presented as evidence of a 20-minute combined loop.
 
 3. Standalone UI test command:
 
