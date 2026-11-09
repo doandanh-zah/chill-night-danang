@@ -2,7 +2,7 @@
 // Writes only normal Input state and DOM form controls. No Game.update/clock,
 // authority, player position, inventory, wallet, lives, AI or manual-frame writes.
 export async function installController({role,chefId,sourceRef}){
- const plan=await import('/tools/s02-coop-v2/plan.mjs'),tactics=await import('/tools/s02-coop-v2/tactics.mjs');
+ const plan=await import('/tools/s02-coop-v2/plan.mjs'),tactics=await import('/tools/s02-coop-v2/tactics.mjs'),lifecycle=await import('/tools/s02-coop-v2/lifecycle.mjs');
  const{nearbyTargets}=await import('/src/quest.js'),{inCarriageway}=await import('/src/street-space.js');
  const{routeGeometry,routePose}=await import('/src/miquang/street/routes.js');
  const g=window.__cnd?.game;if(!g?.started)throw Error('Actual Game must begin normally before controller installation');
@@ -11,7 +11,8 @@ export async function installController({role,chefId,sourceRef}){
  const trace={sourceRef,role,startedAt:Date.now(),events:[],samples:[],milestones:{},boundary:'normal wall-clock Game; scripted Input and actual DOM UI; camera/LOS-gated ghost observations; no grants/manual stepping'};
  const memory={me:{x:g.me.x,z:g.me.z},tradeCompleted:false},state={intent:null,path:[],pathKey:null,pathAt:0,seen:null,cover:null,coverUntil:0,lastScan:0,scan:0,lastAction:-100,lastSample:-1,lastProgress:Date.now(),progressKey:'',stalls:0,recoveries:0,lastRecovery:0,stopReason:null};
  const event=(kind,data={})=>{if(trace.events.length>=8192){stop('event-budget');return;}trace.events.push({kind,epoch:Date.now(),at:g.elapsed,...data});};
- function stop(reason){if(state.stopReason)return;state.stopReason=reason;clearInterval(timer);input.keys.clear();if(g.dialogOpen)document.getElementById('mq-close').click();event('stopped',{reason});}
+ function stop(reason){if(state.stopReason)return;state.stopReason=reason;clearInterval(timer);input.keys.clear();if(!g.destroyed&&window.__cnd?.game===g&&g.dialogOpen)document.getElementById('mq-close').click();event('stopped',{reason});}
+ function sessionState(){const current=lifecycle.controllerSessionState(g,window.__cnd?.game);if(current.closed)stop(current.reason);return current;}
  const allButtons=()=>[...document.querySelectorAll('#mq-form button')];
  const matches=(b,a)=>{try{const key=JSON.parse(b.dataset.actionKey);return Object.entries(a).every(([k,v])=>key[k]===v);}catch{return false;}};
  const close=()=>document.getElementById('mq-close').click();
@@ -43,7 +44,7 @@ export async function installController({role,chefId,sourceRef}){
   if(Math.floor(g.elapsed)!==state.lastSample){state.lastSample=Math.floor(g.elapsed);if(trace.samples.length>=1502){stop('sample-budget');return;}trace.samples.push({epoch:Date.now(),at:g.elapsed,p:{x:g.me.x,z:g.me.z,yaw:g.me.yaw,stamina:g.me.stamina},seen:state.seen,lives:s.teamLives,wallet,inv:{...inv},intent:state.intent?.kind,target:state.intent?.target?.id,cover:state.cover?.point,counters:{...g.net.counters},navigator:navigator.diagnostics()});}
  }
  function tick(){const tickAt=performance.now();try{
-  if(state.stopReason)return;const s=g.projection();if(g.finished||['lost','won'].includes(s.phase)){sample(s);stop(s.phase);return;}
+  if(state.stopReason||sessionState().closed)return;const s=g.projection();if(g.finished||['lost','won'].includes(s.phase)){sample(s);stop(s.phase);return;}
   if(Date.now()-trace.startedAt>plan.LIMITS.maxWallMs||g.elapsed>plan.LIMITS.maxSimSeconds){stop('round-budget');return;}
   if(Date.now()-state.lastProgress>plan.LIMITS.progressMs){stop('no-canonical-progress-180s');return;}
   sample(s);if(document.querySelector('#pause.show')){document.getElementById('btn-resume').click();event('resume-ui');return;}memory.me={x:g.me.x,z:g.me.z};
@@ -107,7 +108,8 @@ export async function installController({role,chefId,sourceRef}){
   else if(g.elapsed-state.positionMark.at>5){state.stalls++;state.pathKey=null;state.positionMark=null;event('route-stall',{count:state.stalls,target:target.id});if(state.stalls>=plan.LIMITS.maxSegmentStalls)stop('three-controller-stalls');}
  }catch(error){event('controller-error',{message:String(error.message).slice(0,180)});stop('controller-error');}finally{const ms=performance.now()-tickAt;trace.cpu??={maxTickMs:0,over250ms:0};trace.cpu.maxTickMs=Math.max(trace.cpu.maxTickMs,ms);if(ms>250){trace.cpu.over250ms++;event('slow-controller-tick',{ms});if(trace.cpu.over250ms>=3)stop('controller-cpu-budget');}}}
  const timer=setInterval(tick,100);
- window.__s02Coop={stop,trace,status:()=>({role,stopReason:state.stopReason,milestones:trace.milestones,elapsed:g.elapsed,phase:g.projection().phase,roundId:g.run.roundId,lives:g.projection().teamLives,lastProgress:state.lastProgress,seen:state.seen,ready:g.started}),
+ window.__s02Coop={stop,trace,status:()=>{const session=sessionState();return{role,stopReason:state.stopReason,milestones:trace.milestones,elapsed:g.elapsed,phase:g.projection().phase,roundId:g.run.roundId,lives:g.projection().teamLives,lastProgress:state.lastProgress,seen:state.seen,ready:g.started&&!session.closed,lifecycle:session};},
+  async evidence(){return{trace,...await lifecycle.collectGameEvidence(g,window.__cnd?.game)};},
   callout(observed){if(observed?.source==='camera-los'&&Number.isFinite(observed.at)&&g.elapsed-observed.at>=-1&&g.elapsed-observed.at<12&&(!state.seen||observed.at>state.seen.at)){state.seen={x:observed.x,z:observed.z,at:observed.at,speed:observed.speed,source:'teammate-camera-los'};event('teammate-callout',{point:state.seen});}}};
  event('controller-installed',{role});return window.__s02Coop.status();
 }
