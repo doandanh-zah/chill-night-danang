@@ -1,0 +1,64 @@
+{
+  "status": "OPEN: source-counterpart native darkness reproduced, exact owner production panel not confirmed",
+  "sourceCommit": "6bdc78df2ceb2def44f31bbf1cdf24f50355cb74",
+  "camera": [
+    482,
+    1.62,
+    640
+  ],
+  "yawDegrees": 120,
+  "pitch": 0,
+  "rawBlackFraction": 0.4557157863145258,
+  "candidateBlackFraction": 0.4556542617046819,
+  "rays": [
+    {
+      "ndc": [
+        -0.8,
+        0
+      ],
+      "distance": 14.396192084487947,
+      "name": "",
+      "parent": "",
+      "type": "CylinderGeometry",
+      "instanceId": 6,
+      "instanceCount": 36,
+      "instancePosition": [
+        477.0956726074219,
+        0,
+        653.6209106445312
+      ],
+      "materialColor": "3b2f24",
+      "materialType": "MeshStandardMaterial",
+      "point": [
+        477.00639341087225,
+        1.62,
+        653.5023790409873
+      ]
+    },
+    {
+      "ndc": [
+        0.8,
+        0.5
+      ],
+      "distance": 5.336046583684156,
+      "name": "",
+      "parent": "",
+      "type": "IcosahedronGeometry",
+      "instanceId": 19,
+      "instanceCount": 21,
+      "instancePosition": [
+        475.96624755859375,
+        3.9000000953674316,
+        639.184814453125
+      ],
+      "materialColor": "1f3a1c",
+      "materialType": "MeshStandardMaterial",
+      "point": [
+        476.9344239398341,
+        3.056301046331196,
+        639.1337600642838
+      ]
+    }
+  ],
+  "limits": "Archived production source counterpart in previous work, not current live URL; only representative evidence retained. S01 is investigating canopy separately."
+}
