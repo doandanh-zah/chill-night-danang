@@ -218,10 +218,10 @@ suite.case('A17', 'Whole solo round on GameAuthority: from zero cash to a won ro
   eq(a.run.phase, 'won', 'solo reaches won'); eq(a.run.teamLives, 3, 'no life spent'); eq(a.endCount, 1, 'one end');
   return { detail: `won at ${(a.now / 60000).toFixed(1)} game-min (teleport lower bound, no ghost)`, metrics: { minutes: a.now / 60000 } };
 });
-suite.case('A18', 'Real map under S02 collision adapter: rider drives and convoy can fire', { requires: ['game', 'economy', 'ritual', 'street', 'city'], evidence: 'cpu-real-map-data', severity: 'critical', fixture: 'S01 real anchors + S02 collisionAuthority(level); single idle player on the convoy route' }, async () => {
-  const city = await realCity(), { collisionAuthority } = await load('game', 'src/miquang/gameplay/adapters.js');
+suite.case('A18', 'Real map under the production city queries: rider drives and convoy can fire', { requires: ['game', 'economy', 'ritual', 'street', 'city'], evidence: 'cpu-real-map-data', severity: 'critical', fixture: 'S01 real anchors + createMiquangWorldQueries(level), as used by Game; single idle player on the convoy route' }, async () => {
+  const city = await realCity(), { createMiquangWorldQueries } = await load('city', 'src/miquang/city/queries.js');
   const route = city.anchors.convoyRoutes[0], stand = route[Math.floor(route.length * .5)];
-  const h = await auth({ players: ['p1'], anchors: city.anchors, world: collisionAuthority(city.level, city.anchors) });
+  const h = await auth({ players: ['p1'], anchors: city.anchors, world: createMiquangWorldQueries(city.level) });
   const a = h.a; a.run.players.p1.protectedUntil = 1e12; // QA: survive every wave, we only observe scheduling
   let maxSpeed = 0, moved = 0, last = null, waves = 0, escapes = 0;
   const world = a.worldAuthority; for (let i = 0; i < 24; i++) if (world.escapeFor(route[Math.floor(route.length * i / 24)], route)) escapes++;
@@ -230,7 +230,7 @@ suite.case('A18', 'Real map under S02 collision adapter: rider drives and convoy
   const metrics = { vendorDistanceM: Math.round(moved), maxSpeed: +maxSpeed.toFixed(2), convoyWavesIn300s: waves, escapeForHitsOf24RoutePoints: escapes, rejected };
   const fail = (msg) => { const e = new Error(`${msg} | actual: ${JSON.stringify(metrics)}`); e.qaAssert = true; e.metrics = metrics; throw e; };
   if (moved < 50) fail('rider does not drive under real collision');
-  if (waves < 1) fail('no convoy wave in 5 min with a player on the route: S02 escapeFor only offers safeRespawns within 8 m, so S05 escapeAvailable is almost always false');
+  if (waves < 1) fail('no convoy wave in 5 min with a player on the route under the production world queries');
   return { detail: JSON.stringify(metrics), metrics };
 });
 suite.case('A19', 'Real owner snapshots satisfy S02 section validators', { ...opts, requires: [...opts.requires, 'street'], severity: 'high', fixture: `${FIXTURE_LABEL}; ${PERMISSIVE_WORLD}` }, async () => {
