@@ -33,7 +33,7 @@ jobs:
           node tools/s02-main-lifecycle.mjs
           node tools/s02-input-reset.mjs
           node tools/s02-warmup.mjs
-      - name: Validate map using recorded Unity hashes when the source volume is absent
+      - name: Validate coherent city map geometry and reachable gameplay anchors
         run: node tools/verify-s01-map.mjs
       - name: Validate room admission, ICE and voice lifecycle without external services
         run: npm run verify:s03
