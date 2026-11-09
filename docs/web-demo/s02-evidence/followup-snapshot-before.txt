@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Forced snapshot must repair the local authority hiding flag
+
+null !== 0
+
+    at file:///private/tmp/chillnight-pr-20261109-162955/s02-followup/tools/s02-snapshot-recovery.mjs:22:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

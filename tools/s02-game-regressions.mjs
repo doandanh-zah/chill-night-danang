@@ -27,4 +27,6 @@ for(let round=0;round<3;round++){
  document.body={classList:{remove(){}}};game.destroy();game.destroy();report.replayRounds++;
 }
 assert.deepEqual(counts,{world:3,street:3,views:21,monster:3,breath:3});assert.equal(shared.disposed,0,'Shared FBX/textures remain outside Game disposal');
-console.log(JSON.stringify({...report,cleanup:counts},null,2));
+// Keep reconnect snapshot recovery in the existing CPU CI entry point.
+const {snapshotRecoveryReport}=await import('./s02-snapshot-recovery.mjs');
+console.log(JSON.stringify({...report,cleanup:counts,snapshotRecovery:snapshotRecoveryReport.checks},null,2));

@@ -56,7 +56,7 @@ export class Game {
     this.mapUntil = 0;
     this.power = false;
     this.incenseShown = false;
-    this.occupied = new Map(); // spotId -> playerId (host)
+    this.occupied = new Map(); // host authority, mirrored by snapshots for client prompts
     this.netT = 0;
     this.snapN = 0;
     this.sentQSeq = -1;
@@ -605,6 +605,12 @@ export class Game {
   }
 
   applySnap(s) {
+    // A replacement data channel can overtake an old snapshot. Equal stamps
+    // remain valid: two host states may be sent within the same millisecond.
+    if (Number.isFinite(s.ts)) {
+      if (s.ts < (this.lastSnapTs ?? -Infinity)) return;
+      this.lastSnapTs = s.ts;
+    }
     this.elapsed = s.e;
     for (const id of s.drops || [])
       if (!this.collectedDrops.has(id)) {
@@ -648,9 +654,21 @@ export class Game {
       this.mon.v = s.m.v;
       this.mon.t = s.m.t;
     }
+    const occupied = new Map();
     for (const [id, x, z, yaw, pitch, flags, hidden, alive, escaped, talk, ts, by] of s.p) {
       const p = this.players.get(id);
-      if (!p || id === this.myId) continue;
+      if (!p) continue;
+      const nextHidden = Number.isInteger(hidden) && hidden >= 0 && this.level.hides[hidden] ? hidden : null;
+      if (alive && !escaped && nextHidden !== null) occupied.set(nextHidden, id);
+      if (id === this.myId) {
+        // Walking/bike poses stay local, but hiding belongs to the host. Repair
+        // lost hide/unhide events through the same controller/overlay handlers.
+        if (p.hidden !== nextHidden || (this.me.hidden?.id ?? null) !== nextHidden) {
+          this.handleEvent({ k: nextHidden === null ? 'unhide' : 'hide', id,
+            spot: nextHidden ?? p.hidden ?? this.me.hidden?.id });
+        }
+        continue;
+      }
       p.tx = x;
       p.tz = z;
       p.tyaw = yaw;
@@ -661,8 +679,9 @@ export class Game {
       // Authority on life state comes through events; snapshots only repair drift.
       if (!alive && p.alive) p.alive = false;
       if (escaped && !p.escaped) p.escaped = true;
-      p.hidden = hidden >= 0 ? hidden : null;
+      p.hidden = nextHidden;
     }
+    this.occupied = occupied;
   }
 
   // After a wholesale quest restore, make the local bike state agree with the host.

@@ -1,0 +1,21 @@
+{
+  "kind": "CPU actual-Game authoritative snapshot recovery",
+  "browser": false,
+  "gpu": false,
+  "deliberatelyDroppedEvents": [
+    "hide",
+    "unhide"
+  ],
+  "checks": {
+    "missedHideRepairsControllerOverlayAndPrompt": true,
+    "repeatedSnapshotIsIdempotent": true,
+    "missedUnhideReleasesControllerAndSlot": true,
+    "olderSnapshotDoesNotRewindAuthority": true,
+    "sameTimestampAndRemoteOccupiedRepair": true,
+    "remoteUnhideClearsOccupiedSlot": true,
+    "departedCarrierDropsAndSnapshotRepairsOwnership": true,
+    "droppedLanternHasOneNewCarrier": true,
+    "previousRoundCannotRewindState": true,
+    "localWalkingPoseRemainsLocallyControlled": true
+  }
+}

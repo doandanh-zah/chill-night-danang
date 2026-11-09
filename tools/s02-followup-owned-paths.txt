@@ -1,0 +1,9 @@
+docs/web-demo/S02-FOLLOWUP.md
+docs/web-demo/S02-INTEGRATION.md
+docs/web-demo/S02-REPORT.md
+docs/web-demo/s02-evidence/followup-snapshot-before.txt
+docs/web-demo/s02-evidence/followup-snapshot-recovery.json
+src/game.js
+tools/s02-followup-owned-paths.txt
+tools/s02-game-regressions.mjs
+tools/s02-snapshot-recovery.mjs

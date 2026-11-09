@@ -1,3 +1,5 @@
+Follow-up on main3610042 (2026-11-09): production delivery/public smoke is already complete; canonical proof052991f is retained unchanged. Historical pending-release wording below is superseded by that checkpoint. A deterministic CPU audit reproduced missed hide/unhide snapshot recovery drift; the new fix/tests, ownership list and pending targeted browser scenario are in [S02-FOLLOWUP.md](S02-FOLLOWUP.md). This follow-up is not deployed; no browser/GPU run while S04 benchmarks.
+
 # S02 PR delivery — isolated worktree review
 
 2026-11-09. Current worktree: `/private/tmp/chillnight-pr-20261109-162955/s02`; branch `codex/web-demo-s02-review`; base `codex/unity-port` at `3aa8be7274339bcdc73161251b81d9a9ed1dc9d7` (remote readback verified). The owner's newer instruction authorizes commit/push/PR and supersedes the historical no-publish direction below. No merge, production deploy, paid service or source-checkout edit.
