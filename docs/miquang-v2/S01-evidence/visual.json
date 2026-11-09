@@ -1,0 +1,561 @@
+{
+  "base": "e153ad058f0a7024e8dfb075e19fff33a0e41e71",
+  "fixture": "Static V2 World, same neutral dawn .85, existing assets, no actors/AI/post/torch. Before replays base shared-edge and winding code plus DoubleSide shell; diagnostic tags and V2 level identical both controls.",
+  "variants": {
+    "before": {
+      "frames": [
+        {
+          "id": "street",
+          "from": [
+            425,
+            8,
+            448
+          ],
+          "to": [
+            410,
+            7,
+            440
+          ],
+          "path": "docs/miquang-v2/S01-evidence/before-street.jpg"
+        },
+        {
+          "id": "repaired-house",
+          "from": [
+            158,
+            12,
+            817
+          ],
+          "to": [
+            166,
+            6,
+            836
+          ],
+          "path": "docs/miquang-v2/S01-evidence/before-repaired-house.jpg"
+        },
+        {
+          "id": "roofs",
+          "from": [
+            410,
+            85,
+            530
+          ],
+          "to": [
+            380,
+            0,
+            400
+          ],
+          "path": "docs/miquang-v2/S01-evidence/before-roofs.jpg"
+        },
+        {
+          "id": "skyline",
+          "from": [
+            470,
+            10,
+            530
+          ],
+          "to": [
+            900,
+            50,
+            -800
+          ],
+          "path": "docs/miquang-v2/S01-evidence/before-skyline.jpg"
+        },
+        {
+          "id": "bridge-apec",
+          "from": [
+            490,
+            35,
+            800
+          ],
+          "to": [
+            720,
+            7,
+            605
+          ],
+          "path": "docs/miquang-v2/S01-evidence/before-bridge-apec.jpg"
+        }
+      ],
+      "geometry": {
+        "shells": 400,
+        "triangles": 211710,
+        "reversed": 156983,
+        "degenerate": 22,
+        "nonfinite": 0,
+        "bad": [
+          {
+            "name": "city-walls",
+            "a": [
+              1882.5999755859375,
+              0,
+              -108.30000305175781
+            ],
+            "b": [
+              -1.9000244140625,
+              0,
+              6
+            ],
+            "d": [
+              -1.9000244140625,
+              1.399999976158142,
+              6
+            ],
+            "normal": [
+              0.9533421993255615,
+              0,
+              0.3018917143344879
+            ],
+            "dot": -8.811116602976485
+          },
+          {
+            "name": "city-walls",
+            "a": [
+              1882.5999755859375,
+              0,
+              -108.30000305175781
+            ],
+            "b": [
+              -1.9000244140625,
+              1.399999976158142,
+              6
+            ],
+            "d": [
+              0,
+              1.399999976158142,
+              0
+            ],
+            "normal": [
+              0.9533421993255615,
+              0,
+              0.3018917143344879
+            ],
+            "dot": -8.811116602976485
+          },
+          {
+            "name": "city-walls",
+            "a": [
+              1882.5999755859375,
+              1.399999976158142,
+              -108.30000305175781
+            ],
+            "b": [
+              -1.9000244140625,
+              0,
+              6
+            ],
+            "d": [
+              -1.9000244140625,
+              12.600000023841858,
+              6
+            ],
+            "normal": [
+              0.9533421993255615,
+              0,
+              0.3018917143344879
+            ],
+            "dot": -79.30005092731261
+          },
+          {
+            "name": "city-walls",
+            "a": [
+              1882.5999755859375,
+              1.399999976158142,
+              -108.30000305175781
+            ],
+            "b": [
+              -1.9000244140625,
+              12.600000023841858,
+              6
+            ],
+            "d": [
+              0,
+              12.600000023841858,
+              0
+            ],
+            "normal": [
+              0.9533421993255615,
+              0,
+              0.3018917143344879
+            ],
+            "dot": -79.30005092731261
+          },
+          {
+            "name": "city-walls",
+            "a": [
+              1880.699951171875,
+              0,
+              -102.30000305175781
+            ],
+            "b": [
+              24.4000244140625,
+              0,
+              7.8000030517578125
+            ],
+            "d": [
+              24.4000244140625,
+              1.399999976158142,
+              7.8000030517578125
+            ],
+            "normal": [
+              0.30449241399765015,
+              0,
+              -0.9525147676467896
+            ],
+            "dot": -35.862994870514534
+          },
+          {
+            "name": "city-walls",
+            "a": [
+              1880.699951171875,
+              0,
+              -102.30000305175781
+            ],
+            "b": [
+              24.4000244140625,
+              1.399999976158142,
+              7.8000030517578125
+            ],
+            "d": [
+              0,
+              1.399999976158142,
+              0
+            ],
+            "normal": [
+              0.30449241399765015,
+              0,
+              -0.9525147676467896
+            ],
+            "dot": -35.862994870514534
+          }
+        ],
+        "sweep": [
+          {
+            "yaw": 0,
+            "calls": 483,
+            "triangles": 265957
+          },
+          {
+            "yaw": 15,
+            "calls": 443,
+            "triangles": 260303
+          },
+          {
+            "yaw": 30,
+            "calls": 430,
+            "triangles": 279211
+          },
+          {
+            "yaw": 45,
+            "calls": 424,
+            "triangles": 291453
+          },
+          {
+            "yaw": 60,
+            "calls": 393,
+            "triangles": 297083
+          },
+          {
+            "yaw": 75,
+            "calls": 366,
+            "triangles": 291299
+          },
+          {
+            "yaw": 90,
+            "calls": 358,
+            "triangles": 303379
+          },
+          {
+            "yaw": 105,
+            "calls": 377,
+            "triangles": 312397
+          },
+          {
+            "yaw": 120,
+            "calls": 428,
+            "triangles": 356730
+          },
+          {
+            "yaw": 135,
+            "calls": 475,
+            "triangles": 340599
+          },
+          {
+            "yaw": 150,
+            "calls": 565,
+            "triangles": 405166
+          },
+          {
+            "yaw": 165,
+            "calls": 613,
+            "triangles": 492566
+          },
+          {
+            "yaw": 180,
+            "calls": 684,
+            "triangles": 500413
+          },
+          {
+            "yaw": 195,
+            "calls": 715,
+            "triangles": 533907
+          },
+          {
+            "yaw": 210,
+            "calls": 692,
+            "triangles": 549900
+          },
+          {
+            "yaw": 225,
+            "calls": 676,
+            "triangles": 497539
+          },
+          {
+            "yaw": 240,
+            "calls": 726,
+            "triangles": 503903
+          },
+          {
+            "yaw": 255,
+            "calls": 716,
+            "triangles": 483326
+          },
+          {
+            "yaw": 270,
+            "calls": 699,
+            "triangles": 484358
+          },
+          {
+            "yaw": 285,
+            "calls": 631,
+            "triangles": 464332
+          },
+          {
+            "yaw": 300,
+            "calls": 627,
+            "triangles": 447896
+          },
+          {
+            "yaw": 315,
+            "calls": 653,
+            "triangles": 428732
+          },
+          {
+            "yaw": 330,
+            "calls": 595,
+            "triangles": 417363
+          },
+          {
+            "yaw": 345,
+            "calls": 528,
+            "triangles": 343769
+          }
+        ]
+      },
+      "errors": []
+    },
+    "after": {
+      "frames": [
+        {
+          "id": "street",
+          "from": [
+            425,
+            8,
+            448
+          ],
+          "to": [
+            410,
+            7,
+            440
+          ],
+          "path": "docs/miquang-v2/S01-evidence/after-street.jpg"
+        },
+        {
+          "id": "repaired-house",
+          "from": [
+            158,
+            12,
+            817
+          ],
+          "to": [
+            166,
+            6,
+            836
+          ],
+          "path": "docs/miquang-v2/S01-evidence/after-repaired-house.jpg"
+        },
+        {
+          "id": "roofs",
+          "from": [
+            410,
+            85,
+            530
+          ],
+          "to": [
+            380,
+            0,
+            400
+          ],
+          "path": "docs/miquang-v2/S01-evidence/after-roofs.jpg"
+        },
+        {
+          "id": "skyline",
+          "from": [
+            470,
+            10,
+            530
+          ],
+          "to": [
+            900,
+            50,
+            -800
+          ],
+          "path": "docs/miquang-v2/S01-evidence/after-skyline.jpg"
+        },
+        {
+          "id": "bridge-apec",
+          "from": [
+            490,
+            35,
+            800
+          ],
+          "to": [
+            720,
+            7,
+            605
+          ],
+          "path": "docs/miquang-v2/S01-evidence/after-bridge-apec.jpg"
+        }
+      ],
+      "geometry": {
+        "shells": 400,
+        "triangles": 196307,
+        "reversed": 0,
+        "degenerate": 2,
+        "nonfinite": 0,
+        "bad": [],
+        "sweep": [
+          {
+            "yaw": 0,
+            "calls": 490,
+            "triangles": 291034
+          },
+          {
+            "yaw": 15,
+            "calls": 447,
+            "triangles": 282060
+          },
+          {
+            "yaw": 30,
+            "calls": 438,
+            "triangles": 307219
+          },
+          {
+            "yaw": 45,
+            "calls": 434,
+            "triangles": 319785
+          },
+          {
+            "yaw": 60,
+            "calls": 411,
+            "triangles": 333859
+          },
+          {
+            "yaw": 75,
+            "calls": 383,
+            "triangles": 326245
+          },
+          {
+            "yaw": 90,
+            "calls": 371,
+            "triangles": 341890
+          },
+          {
+            "yaw": 105,
+            "calls": 378,
+            "triangles": 338952
+          },
+          {
+            "yaw": 120,
+            "calls": 431,
+            "triangles": 386294
+          },
+          {
+            "yaw": 135,
+            "calls": 474,
+            "triangles": 359727
+          },
+          {
+            "yaw": 150,
+            "calls": 566,
+            "triangles": 428384
+          },
+          {
+            "yaw": 165,
+            "calls": 610,
+            "triangles": 511904
+          },
+          {
+            "yaw": 180,
+            "calls": 680,
+            "triangles": 510887
+          },
+          {
+            "yaw": 195,
+            "calls": 715,
+            "triangles": 545323
+          },
+          {
+            "yaw": 210,
+            "calls": 695,
+            "triangles": 553514
+          },
+          {
+            "yaw": 225,
+            "calls": 677,
+            "triangles": 497259
+          },
+          {
+            "yaw": 240,
+            "calls": 720,
+            "triangles": 500239
+          },
+          {
+            "yaw": 255,
+            "calls": 708,
+            "triangles": 478744
+          },
+          {
+            "yaw": 270,
+            "calls": 691,
+            "triangles": 479776
+          },
+          {
+            "yaw": 285,
+            "calls": 626,
+            "triangles": 463325
+          },
+          {
+            "yaw": 300,
+            "calls": 629,
+            "triangles": 452942
+          },
+          {
+            "yaw": 315,
+            "calls": 645,
+            "triangles": 425713
+          },
+          {
+            "yaw": 330,
+            "calls": 591,
+            "triangles": 418584
+          },
+          {
+            "yaw": 345,
+            "calls": 538,
+            "triangles": 355259
+          }
+        ]
+      },
+      "errors": []
+    }
+  }
+}
