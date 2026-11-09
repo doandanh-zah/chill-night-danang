@@ -80,4 +80,4 @@ jobs:
         run: |
           node tools/miquang-actors/verify.mjs
           node --test tools/miquang-actors/source-audit.test.mjs
-          node --test tools/miquang-actors/pursuer-motion.test.mjs tools/miquang-actors/readable-motion.test.mjs
+          node --test tools/miquang-actors/pursuer-motion.test.mjs tools/miquang-actors/readable-motion.test.mjs tools/miquang-actors/loader.test.mjs
