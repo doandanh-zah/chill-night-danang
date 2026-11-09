@@ -1,0 +1,120 @@
+{
+  "suite": "S04-only PostFX WebGL",
+  "coverageCases": 45,
+  "resizeCases": 90,
+  "syntheticBlackPixels": 0,
+  "passes": [
+    2
+  ],
+  "qualities": {
+    "high": {
+      "coverageCases": 15,
+      "resizeCases": 30,
+      "samples": [
+        2
+      ],
+      "maxDPR": 1.25,
+      "maxPixels": 1296000,
+      "allCanvasAndTargetsWithinBudget": true,
+      "cycles": [
+        {
+          "quality": "high",
+          "cycle": 0,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "quality": "high",
+          "cycle": 1,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "quality": "high",
+          "cycle": 2,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        }
+      ]
+    },
+    "medium": {
+      "coverageCases": 15,
+      "resizeCases": 30,
+      "samples": [
+        0
+      ],
+      "maxDPR": 1,
+      "maxPixels": 921600,
+      "allCanvasAndTargetsWithinBudget": true,
+      "cycles": [
+        {
+          "quality": "medium",
+          "cycle": 0,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "quality": "medium",
+          "cycle": 1,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "quality": "medium",
+          "cycle": 2,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        }
+      ]
+    },
+    "low": {
+      "coverageCases": 15,
+      "resizeCases": 30,
+      "samples": [
+        0
+      ],
+      "maxDPR": 0.75,
+      "maxPixels": 518400,
+      "allCanvasAndTargetsWithinBudget": true,
+      "cycles": [
+        {
+          "quality": "low",
+          "cycle": 0,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "quality": "low",
+          "cycle": 1,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "quality": "low",
+          "cycle": 2,
+          "memory": {
+            "geometries": 1,
+            "textures": 1
+          }
+        }
+      ]
+    }
+  },
+  "errors": []
+}
