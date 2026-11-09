@@ -8,6 +8,14 @@ export const ACTOR_KINDS = Object.freeze(['player','pursuer','tourist','vendor_r
 export const ACTOR_BUDGETS = Object.freeze({pursuerHighTriangles:52000,pursuerLowTriangles:14000,vehicleHighTriangles:18000,vehicleLowTriangles:11000,lodDistance:24,shadowDistance:32,cullDistance:125});
 const finite=(n,f=0)=>Number.isFinite(n)?n:f;
 const paths={high:'assets/miquang/actors/pursuer-high.glb',low:'assets/miquang/actors/pursuer-low.glb',player:'assets/models/realism/player.glb'};
+const loadRetryDelays=[200,600];
+function transientLoadError(error){
+ if(error?.name==='AbortError')return false;
+ // Three FileLoader's private HttpError retains the original Response here.
+ const status=error?.response?.status;
+ if(Number.isInteger(status))return [408,500,502,503,504].includes(status)&&!error.response.headers?.get?.('Retry-After');
+ return error?.name==='NetworkError'||error?.name==='TypeError'&&/^(Failed to fetch|fetch failed|Load failed|NetworkError when attempting to fetch resource\.?|terminated)$/i.test(error.message);
+}
 const clipName=n=>n.toLowerCase().replace(/[^a-z]/g,'');
 function resources(root){const gs=new Set(),ms=new Set(),ts=new Set();root.traverse(o=>{if(!o.isMesh)return;gs.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v);}});return {gs,ms,ts};}
 function template(gltf){
@@ -19,15 +27,42 @@ function template(gltf){
 }
 /** Caller owns one bundle across rounds. dispose() defers shared destruction until the last actor is disposed. */
 export async function loadMiquangCharacterAssets({onProgress,baseUrl='',loader=new GLTFLoader()}={}){
- const loaded={},progress=new Map();let failure;
+ const loaded={},progress=new Map(),failures=new Map(),ownedRoots=new Set();
  const notify=()=>{try{onProgress?.([...progress.values()].reduce((a,b)=>a+b,0)/3);}catch{/* UI callback cannot strand loaded GPU resources. */}};
  for(const k of Object.keys(paths))progress.set(k,0);
  const jobs=Object.entries(paths).map(async([key,path])=>{
-  try{const gltf=await loader.loadAsync(`${baseUrl}${path}`,e=>{if(e.total){progress.set(key,Math.min(1,e.loaded/e.total));notify();}});loaded[key]=template(gltf);progress.set(key,1);notify();}
-  catch(error){failure ||= error;}
+  let attempts=0,stage='load';
+  try{
+   let gltf;
+   for(let retry=0;retry<=loadRetryDelays.length;retry++){
+    attempts++;let receiving=true;
+    try{
+     gltf=await loader.loadAsync(`${baseUrl}${path}`,e=>{
+      if(receiving&&Number.isFinite(e?.total)&&e.total>0&&Number.isFinite(e.loaded)&&e.loaded>=0){
+       progress.set(key,Math.max(progress.get(key),Math.min(.99,e.loaded/e.total)));notify();
+      }
+     });break;
+    }catch(error){if(retry===loadRetryDelays.length||!transientLoadError(error))throw error;}
+    finally{receiving=false;}
+    // Await the rejected request before retrying; no racing timeout/late result.
+    await new Promise(resolve=>setTimeout(resolve,loadRetryDelays[retry]));
+   }
+   // Retain every returned scene before validation, including a rejected model.
+   if(gltf?.scene?.traverse)ownedRoots.add(gltf.scene);
+   if(Array.isArray(gltf?.scenes))for(const root of gltf.scenes)if(root?.traverse)ownedRoots.add(root);
+   stage='validation';loaded[key]=template(gltf);progress.set(key,1);notify();
+  }catch(cause){failures.set(key,{key,path,stage,attempts,cause});}
  });await Promise.all(jobs);
- function destroy(){const gs=new Set(),ms=new Set(),ts=new Set();for(const t of Object.values(loaded)){const r=resources(t.root);r.gs.forEach(x=>gs.add(x));r.ms.forEach(x=>ms.add(x));r.ts.forEach(x=>ts.add(x));}gs.forEach(x=>x.dispose());ms.forEach(x=>x.dispose());ts.forEach(x=>x.dispose());}
- if(failure){destroy();throw new Error('Selected ghost assets could not load; pursuer replacement is required.',{cause:failure});}
+ function destroy(){const gs=new Set(),ms=new Set(),ts=new Set();for(const root of ownedRoots){const r=resources(root);r.gs.forEach(x=>gs.add(x));r.ms.forEach(x=>ms.add(x));r.ts.forEach(x=>ts.add(x));}gs.forEach(x=>x.dispose());ms.forEach(x=>x.dispose());ts.forEach(x=>x.dispose());}
+ if(failures.size){
+  destroy();const details=[...failures.values()];
+  const summary=details.map(f=>{
+   const reason=f.stage==='validation'?'invalid character data':Number.isInteger(f.cause?.response?.status)?`HTTP ${f.cause.response.status}`:transientLoadError(f.cause)?'network request failed':f.cause?.name==='AbortError'?'request aborted':'load or decode failed';
+   return `${f.key==='player'?'player':`pursuer ${f.key}`} (${f.path}): ${reason} after ${f.attempts} attempt${f.attempts===1?'':'s'}`;
+  }).join('; ');
+  const error=new Error(`Character assets could not load: ${summary}.`,{cause:details[0].cause});
+  error.code='CHARACTER_ASSET_LOAD_FAILED';error.failures=details;throw error;
+ }
  let refs=0,closing=false,destroyed=false;
  const maybeDestroy=()=>{if(closing&&refs===0&&!destroyed){destroyed=true;destroy();}};
  return {templates:loaded,status:Object.freeze({pursuer:'selected-ghost-rigged-derivative',player:'development-fallback-selected-player-missing',tourist:'development-fallback-mpfb',rider:'original-authored-stylized'}),
