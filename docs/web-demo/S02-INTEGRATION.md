@@ -1,3 +1,5 @@
+Published review: https://github.com/doandanh-zah/chill-night-danang/pull/26 (draft). Implementation `9af05e6e054f5c28094e60d3aa04bc6911498c65`; exact 48-path allowlist in `tools/s02-owned-paths.txt`. Rules/packet/main-lifecycle tests pass from commit archive; Game/quest/build pass on provided composite WIP. Vercel check failed; log cause not inspected. Assemble S01 #23, S04 #24, S05 #25 and pending S03, then rerun combined E2E. No merge/manual deploy.
+
 # Current S02 PR checkpoint
 
 Only `/private/tmp/chillnight-pr-20261109-162955/s02` is being edited; commit/push/draft PR now authorized. Root assembles dependency commits, not free WIP copies. Base is codex/unity-port/3aa8be7. Current fixes: semantic Game pose/noise/quest packet schemas (P1 host crash), Net attempt/session guards, endcard redraw/cinematic resize, truthful quality scope and idempotent Game-owned character cleanup. Root retracted the claim that normal main replay leaked character views; the cleanup change is ownership hardening. S03 protocol unchanged. Current Node/VM/build evidence and exact path allowlist are in S02-REPORT.md / tools/s02-owned-paths.txt.

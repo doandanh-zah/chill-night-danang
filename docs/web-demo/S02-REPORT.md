@@ -22,9 +22,18 @@
 
 ## Dependencies / review gate
 
-Draft PR required: S02 alone deliberately does not include S01 map/world, S03 network/package/server, S04 render helpers or S05 content/street modules. A build from this isolated S02 commit alone is not expected to pass before dependencies are assembled. S01 dependency: https://github.com/doandanh-zah/chill-night-danang/pull/23 . S04 dependency: https://github.com/doandanh-zah/chill-night-danang/pull/24 . S03/S05 PR URLs will be linked when available; root coordinates integration. Root must inspect each exact PR head and ownership diff before any merge/deploy decision. The owner's deployed large black occluder remains unreproduced; this PR does not close that issue.
+Draft PR required: S02 alone deliberately does not include S01 map/world, S03 network/package/server, S04 render helpers or S05 content/street modules. A build from this isolated S02 commit alone is not expected to pass before dependencies are assembled. S01 dependency: https://github.com/doandanh-zah/chill-night-danang/pull/23 . S04 dependency: https://github.com/doandanh-zah/chill-night-danang/pull/24 . S05 dependency: https://github.com/doandanh-zah/chill-night-danang/pull/25 . S03 PR URL is pending; root coordinates integration. Root must inspect each exact PR head and ownership diff before any merge/deploy decision. The owner's deployed large black occluder remains unreproduced; this PR does not close that issue.
 
 Exact staged/committed S02 allowlist: `tools/s02-owned-paths.txt`. Other streams' copied WIP remains unstaged and unchanged. Selected evidence is three images plus bounded JSON/text; raw captures, duplicate replays and browser/runtime/env state are excluded.
+
+## Published review handoff
+
+- Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/26 ; base `codex/unity-port`, head branch `codex/web-demo-s02-review`.
+- Implementation commit: `9af05e6e054f5c28094e60d3aa04bc6911498c65`. The following documentation-only commit adds this URL, the commit-only transcript and updated allowlist. Read the exact final head from the PR before integration.
+- Exact full PR path list: `tools/s02-owned-paths.txt` (48 files). It includes source/tests/report plus selected evidence; no other-stream files. All 17 foreign tracked WIP files matched their pre-commit SHA-256 fingerprints after push.
+- Rules, packet schemas and actual-main VM lifecycle tests passed from an archive of the implementation commit with no node_modules or dependency WIP: `s02-evidence/pr-commit-only.txt`. Actual Game/quest/build results use the provided composite snapshot, as distinguished above. Historical E2E is not a test of this PR head.
+- GitHub readback on the implementation head: draft=true, intended head/base match. Vercel status is **FAILURE**; the status description only says deployment failed, so no log-derived cause is claimed. Preview Comments succeeds; that is not a successful application build. No manual deploy or merge was performed.
+- Root next: inspect exact ownership/head for S01 #23, S04 #24, S05 #25 and pending S03; assemble committed dependencies; rebuild and run combined solo/two-context both modes, malformed-packet survival, carrier leave/reconnect/host loss, quality/resize/endcard/replay and camera/hide/bike/flashlight acceptance. Retain the open production black-occluder and real-network/device/voice gates. Eight-context fixture evidence is not eight real people or eight rendered clients.
 
 ---
 
