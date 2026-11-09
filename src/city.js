@@ -96,6 +96,7 @@ function spanSurface(builder, rows, spansOf, y, uvScale) {
   }
 }
 export function buildCityGround(w) {
+  const stack = (mat, factor, units) => Object.assign(mat, { polygonOffset: true, polygonOffsetFactor: factor, polygonOffsetUnits: units });
   const t = w.tex,
     L = w.level;
   // Exact river outline cut out of land; river is lower than the quays.
@@ -179,12 +180,14 @@ export function buildCityGround(w) {
       w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xc29a7a, roughness: 0.95 }),
     ),
   ).position.y = 0.14;
-  w.addTiled(new THREE.Mesh(zebra.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })), 350);
+  w.addTiled(new THREE.Mesh(zebra.build(), stack(w.mat({ color: 0xc8c7b4, roughness: 0.9 }), -3, -4)), 350);
   buildRiversidePark(w, parkMat, pavingMat);
   // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
-  w.addTiled(new THREE.Mesh(surfaceGeometry(CITY.streets.asphalt, 5), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 }))).position.y = 0.02;
+  const asphalt = new THREE.Mesh(surfaceGeometry(CITY.streets.asphalt, 5), stack(w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 }), -1, -1));
+  asphalt.name = 'street-asphalt';
+  w.addTiled(asphalt).position.y = 0.02;
   w.addTiled(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9, side: THREE.DoubleSide })), 600);
-  w.addTiled(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })), 450);
+  w.addTiled(new THREE.Mesh(markings.build(), stack(w.mat({ color: 0xd3cfb7, roughness: 0.9 }), -3, -4)), 450);
   // Ramps follow the same profile as collision/players, and meet the street.
   const ramps = new GeoBuilder(),
     edges = new GeoBuilder(),
@@ -213,9 +216,13 @@ export function buildCityGround(w) {
         }
     }
   }
-  w.add(new THREE.Mesh(ramps.build(), w.mat({ map: t.road_color, color: 0x73767c, side: THREE.DoubleSide })));
+  const ramp = new THREE.Mesh(ramps.build(), stack(w.mat({ map: t.road_color, color: 0x73767c, side: THREE.DoubleSide }), -2, -2));
+  ramp.name = 'dragon-approach-surface';
+  w.add(ramp);
   w.add(new THREE.Mesh(edges.build(), w.mat({ color: 0xc1bdac })));
-  w.add(new THREE.Mesh(lines.build(), w.mat({ color: 0xd8d1ba })));
+  const rampLines = new THREE.Mesh(lines.build(), stack(w.mat({ color: 0xd8d1ba }), -3, -4));
+  rampLines.name = 'dragon-approach-markings';
+  w.add(rampLines);
   // Visible perimeter: construction fencing, distinct from real buildings.
   const fence = new GeoBuilder();
   const landAt = (x, z) => !CITY.waters.some((w) => inside(x, z, w.points) && !(w.holes || []).some((h) => inside(x, z, h)));
@@ -856,7 +863,7 @@ function buildStreetDetails(w) {
       ],
     );
   }
-  w.addTiled(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })), 350);
+  w.addTiled(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -4 })), 350);
   w.addTiled(new THREE.Mesh(poles.build(), w.mat({ color: 0x70787a, metalness: 0.55, roughness: 0.5 })), 700);
   w.addTiled(new THREE.Mesh(housings.build(), w.mat({ color: 0x11171b, roughness: 0.85 })), 700);
   w.addTiled(new THREE.Mesh(lenses.build(), new THREE.MeshBasicMaterial({ color: 0x856329, side: THREE.DoubleSide })), 700);
