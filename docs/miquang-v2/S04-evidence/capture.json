@@ -1,0 +1,21 @@
+{
+  "label": "Static legacy World geometry, fixed route camera and one new torch. Manually rendered off/light/held-peak analog modes. Preview DOM controls are outside canvas. No Game/AI/phone acceptance.",
+  "env": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "quality": "high",
+    "seed": 48271,
+    "canvas": [
+      1000,
+      700
+    ],
+    "dpr": 1,
+    "heapMB": 380.8560371398926,
+    "memory": {
+      "geometries": 299,
+      "textures": 30
+    },
+    "programs": 24,
+    "shadowMap": false
+  },
+  "errors": []
+}

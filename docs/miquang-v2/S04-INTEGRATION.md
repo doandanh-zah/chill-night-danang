@@ -1,6 +1,6 @@
 # S04 render integration — V2
 
-Checkpoint e153ad058f0a7024e8dfb075e19fff33a0e41e71; torch implementation 3a2a249b4557daca04b2cb12eb2415ce11f9f0e5; analog/source follow-up e6119d9d17329d58e5393f9989523de717c094ba. No changes to Game, main, world, city or actors. Coordinator integrates the torch adapter; this branch alone does not change the active game's torches. The compatible PostFX update supplies light analog texture by default.
+Checkpoint e153ad058f0a7024e8dfb075e19fff33a0e41e71; current validated runtime source436efd0c7edd3351e4f3598a3a3e356a6132587c. No changes to Game, main, world, city or actors. Coordinator integrates the torch adapter; this branch alone does not change the active game's torches. The compatible PostFX update supplies light analog texture by default. Final GPU measurements supersede initial pending notes below; see S04-REPORT.md and S04-evidence.
 
 ## S02 exact hooks
 
@@ -78,3 +78,21 @@ Triggers are visual-only, no acknowledgement/network/replayed snapshot side effe
 CPU `node --test tools/s04-render/miquang-analog.test.mjs tools/s04-render/miquang-render.test.mjs` passes8 cases including20/30/60/144fps envelope/cooldown, stress gating, bad clocks/parameters and resume/reset. GPU fixture tools/s04-render/miquang-analog-preview.html has Off/Light/Retro, reduced-motion, event and route-camera controls; it is a map fixture without gameplay/AI. GPU regression and Low/High ×1/8 light/off/light/burst benchmark remain gated by S01 marker. Earlier statement 'existing postfx is unchanged' applies only to the initial torch commit and is superseded by this owner-requested addition.
 
 Absurd render times (<0, >1e9 seconds, NaN/Infinity) are ignored without advancing/poisoning the cooldown clock or generating a stress edge. Grain phase wraps every1024s and stays below12288; normal frames recover after invalid clocks. The unused legacy time uniform is bounded too. This hardening is not evidence about the previously reported black panel.
+
+## Measured overlap and material optimization follow-up
+
+Source436efd0c7edd3351e4f3598a3a3e356a6132587c supersedes the initial unoptimized pool. All8 torches stay allocated/illuminating on all qualities; local intensity stays36. Parallel remote beams share energy continuously: full sharing within2m/10degrees, smooth fade to no sharing by4m/30degrees. Distant/divergent torches retain27 each. No dt/time API change. Stable slots/reorder and co-located disconnect retain the same cluster energy. GPU receiver movement at0.05m steps has max normalized luma change0.00654 (no hard boundary step); disconnect luma identical. This is a synthetic receiver observation, not moving-avatar gameplay proof.
+
+Native r186 spotlight BRDF now skips zero contribution only. Pool creation leases compatible Standard/Physical/Lambert/Phong material hooks already in the scene; previous onBeforeCompile runs first, original program key is retained with a version suffix, lightmap/shadows/cookies remain intact. No global ShaderChunk mutation. Unknown revision/layout or already-expanded custom shader stays native. Clones do not inherit the hook; register final late actor/LOD roots once:
+
+```js
+// S02, after attaching a final actor/loaded LOD/material replacement:
+this.torchPool.prepare(actor.root);
+// Optional diagnostic fallback at pool construction:
+createFlashlightPool({scene,camera,quality,maxPlayers:8,optimizeMaterials:false});
+// Advanced S01/S06 standalone use, if not using the central pool lease:
+const lease = prepareTorchMaterials(finalRoot);
+lease.restore(); // on owner teardown, idempotent
+```
+
+Pool.dispose restores its material leases automatically, and refcounts nested leases/shared materials. If a later owner replaced hook/cache callbacks, neither callback is overwritten on restore. Avoid preparing every frame. No direct world/characters edit is needed: the central pool can register roots. TORCH_SHADER_SUPPORT exports Three revision/layout status. CPU tests use actual world.patchLightmap, cache key, shared lease, clone and late-owner teardown. Native-vs-optimized receiver pixels for1/8 active lights at High/Low differ at most1byte/channel, with no pixels differing>1byte. Final geometry costs are still a labelled static basecity fixture until combined S01 source is available; do not claim actual integrated-city/V2 AI movement from these tests.

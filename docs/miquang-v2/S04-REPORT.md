@@ -1,29 +1,46 @@
-# S04 V2 checkpoint
+# S04 V2 render, useful torches and old-tape atmosphere
 
-Base: e153ad058f0a7024e8dfb075e19fff33a0e41e71 (contract revision 1, shared team lives=3). Branch codex/miquang-v2-s04 in /private/tmp/chillnight-miquang-v2-20261109/s04. Initial implementation c979d71b2435c67a1ba13acb2b3879f1fb3a10a5; current source head 3a2a249b4557daca04b2cb12eb2415ce11f9f0e5. Prior Night1 worktrees/WIP preserved; no original checkout changes, no merge or production deployment.
+PR: https://github.com/doandanh-zah/chill-night-danang/pull/32 (base main). Runtime source: **436efd0c7edd3351e4f3598a3a3e356a6132587c**. Coordination base e153ad058f0a7024e8dfb075e19fff33a0e41e71; ATMOSPHERE.md baba01c adopted. Isolated worktree /private/tmp/chillnight-miquang-v2-20261109/s04, branch codex/miquang-v2-s04. Original and prior WIP preserved. No Game/main/world/city/actors/audio edits, production deploy or merge.
 
-Implemented exported native spotlight pool (local+7 remotes, all qualities), stable slots and constant light program count, on/off/disconnect/replay cleanup, camera or actor world-space poses. Profile intensity36/range44/decay0.9 vs released local24/range26/decay1.4; deliberately artistic attenuation, not a physical photometry claim. Uses unchanged native PBR/lightmap path and unchanged no-bloom/no-warp PostFX. No claim of brighter active gameplay until S02 replaces old pool and visual measurements pass.
+## Delivered behavior
 
-Conservative detail culling exempts transparent, alpha-tested, transmissive props and preserves existing per-mesh keepVisible opt-out. New preserveFacadeVisibility annotates all renderable shell/LOD children once. Native frustum and application visibility/layer ownership remain intact. City geometry/collision repair belongs to S01 and is not claimed by this patch.
+- Native pooled local+7 remote torches on every quality, stable peer slots, intensity-zero off state, disconnect/replay teardown. Artistic profile36cd/range44m/decay0.9 vs released24/26/1.4; not a physical photometry claim. Local brightness stays unchanged by teammates. Nearby parallel remote beams share energy smoothly (full within2m/10deg, none beyond4m/30deg), preserving separate/divergent beams. No hard clustering threshold or Low remote-light removal.
+- Composable r186 shader optimization skips only zero-contribution spotlight BRDF. Prior world lightmap and PBR/shadow/cookie paths retained; version/layout guard and native fallback, no global ShaderChunk edits. Shared material leases/cache keys restore on teardown; clones/late roots register through pool.prepare(root). optimizeMaterials:false is an explicit diagnostic fallback.
+- Fine grain/scan/color bleed and brief tracking in the existing two-pass PostFX. Light default, Off/Light/Retro API,0.36s smooth burst/6s cooldown, no repeated high-stress spam. Low/reduced-motion use mild static texture only. Bounds-safe samples, no bloom, opaque mask or barrel warp. HUD/modal/mic DOM unaffected. Pause/resume/replay reset and live reduced-motion hooks documented.
+- Transparent/alpha-tested/transmissive props bypass tiny detail culling. Facade keepVisible opt-out preserves native frustum and application layers/visibility. S01 geometry/collision/winding repairs remain S01 ownership; not claimed here.
 
-Actual checks so far:
+Exact S02/S01/S06 calls and lifecycle: [S04-INTEGRATION.md](S04-INTEGRATION.md).
 
-- Four Node tests passed: 8 stable remote/local slots across reorder/toggle/join/disconnect and three replay teardowns; invalid/duplicate input does not retain stale light; current camera ancestry and PBR callback preservation; 72 headings retain marked facade/transparent props and application-owned layers/visibility.
-- Existing tools/s04-render/verify.mjs passed culling ownership/bounds/instances/chunks/tiling/quality/cadence regressions.
-- node --check tools/s04-render/miquang-light-probe.mjs and git diff --check passed.
-- Vite production build passed (118 modules), with the existing >1200 kB bundle warning. The new adapter is not yet imported by main/Game on this branch, so this only verifies unchanged active application packaging, not integration.
-- GPU not run yet: S01 owns GPU. Probe is prepared and guarded against early launch. No physical-phone test, V2 AI/gameplay path, cross-network co-op or end-to-end acceptance yet.
+## Actual validation
 
-Exact hooks and remaining integrator actions: S04-INTEGRATION.md. PR and subsequent measured results will be added here after review/run. Native unshadowed torches retain the existing no-shadow limitation; no shadow maps or bloom cost was added. More retained transparent props may cost draws; quantify on the combined S01 scene after GPU release.
+10/10 Node tests passed:8-player slots/reorder/on-off/disconnect/3replays; current camera transforms; actual world.patchLightmap composition, cache keys, clones/shared leases/later-owner teardown; smooth spatial/angular boundaries;72 camera headings/layers;20/30/60/144fps burst/cooldown; invalid/absurd clocks and valid-frame recovery; reset/reduced/Low/off behavior. Existing render verification passed. Vite production packaging passed119modules with the existing >1200kB warning. This branch does not wire the torch adapter into active Game; root/S02 owns that integration.
 
-S01's live integration note (read 2026-11-09) tags solid massing `cityShell=true` and `keepVisible=true`, names `city-walls`/`city-roof`, keeps native frustum, fixes winding and same-side shared-boundary trimming. S04 honors the existing keepVisible flag, so no additional S01 code patch is needed to opt those shells out. Geometry repair remains S01's evidence and ownership.
+After S01-GPU-DONE, sequential owned Chromium fixtures on Apple M2/ANGLE Metal:
 
-## Requested analog follow-up
+- High960x640 and Low720x480 PBR+actual lightmap receiver: single-torch normalized display luma at12m **.198 -> .625**,20m **.047 -> .472**,30m **.0015 -> .279** (High values).1 and8 overlapping torches have zero broadly white-clipped pixels at1/3/8/12/20/30m. Near overlap was measured and corrected, not hidden with bloom.
+- Native vs optimized shader with1/8 active lights: max channel difference<=1byte and zero pixels differing>1byte at both qualities. Moving peer0.05m steps across old cluster boundary: max luma step.00654; co-located disconnect luma exactly unchanged. No shader/page/GL errors.
+- **48 max-effect/settings/resize/full-frame GPU cases passed**, including portrait/landscape, High/Low, reduced motion and invalid settings. Zero black/white-clipped pixels on the bounded bright gradient fixture; same2passes and stable program count through settings changes. This is not proof the historical production black panel is fixed.
+- Off/Light/Retro-peak static street captures inspected: texture/geometry/torch details readable and outside-canvas controls intact. These are legacy city render fixtures, no Game/AI. See [Off](S04-evidence/off.png), [Light](S04-evidence/light.png), [Retro peak](S04-evidence/retro-peak.png).
 
-Adopted coordinator ATMOSPHERE.md (baba01c): fine signed grain, light scanline, subtle color bleed and <=1.5pixel smooth tracking burst, existing two-pass PostFX retained. Default light; intensity/trigger/reset API and S02 settings/pause/resume/replay hooks documented. Low/reduced-motion use mild static texture only. No additional world/game/UI/audio edits, bloom, opaque tracking mask or barrel warp. All reads clamp to half-texel edges; GPU camera evidence still required before claiming safe active gameplay.
+## Controlled scene costs (ms, p50/p95)
 
-Additional actual validation:8/8 Node tests (4new analog +4torch/cull) passed; envelope/cooldown independent of20/30/60/144fps; high-stress hold cannot spam, reset/resume does not replay a stale edge, invalid numbers/backward clocks finite, Low/reduced/off behave as specified. Existing render verify still passed. Production build now119modules passes with the prior bundle-size warning. Guard rejected attempted GPU launch before S01 marker without creating a browser; this is expected reservation enforcement, not a visual pass.
+Six fixed legacy World route cameras, same geometry/culler/PostFX dimensions within quality,20 warm samples per case/camera, two reversed case orders interleaved per camera. Four initial draws excluded. Total includes rendering+culling+readPixels GPU barrier, not gameplay FPS. All modes retain identical calls/triangles per camera. Low750x525/DPR.75; High1000x700/DPR1. Native baseline light slots are **Low1/High4**, even in the row with only1 active torch.
 
-Prepared GPU tests: labelled synthetic PBR receiver brightness 1/8torches at Low/High; real World geometry six-camera reversed-order costs comparing released PostFX+light counts vs new pool with Off/Light/Burst;48 maximum-effect full-frame/resize/reduced/settings cases. No new GPU measurements yet. Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/32 (base main). Analog source+tests+hooks commit5b9290259856510ca472f6f4879585e71130b2dd; hardened current source e6119d9d17329d58e5393f9989523de717c094ba.
+| Mode | Low p50/p95 | High p50/p95 |
+|---|---:|---:|
+| Released slots,1 active |3.4 /10.9|6.5 /13.7|
+| Released slots,full old budget active |3.4 /6.6|6.6 /16.9|
+| New8 slots,1 active, Off |3.5 /8.1|6.1 /10.2|
+| New8 slots,8 active, Off |3.6 /5.7|6.5 /16.7|
+| New8 slots,1 active, Light |3.5 /6.0|6.2 /15.4|
+| New8 slots,8 active, Light |3.6 /5.5|6.4 /16.5|
+| New8 slots,1 active, Retro peak |3.4 /6.1|5.9 /8.7|
+| New8 slots,8 active, Retro peak |3.7 /6.3|6.0 /9.1|
 
-Root independently found Number.MAX_VALUE clock overflow. New extreme-finite test initially also caught stress triggering on an invalid clock; corrected in e6119d9. Final run8/8 passes, including invalid clocks followed by normal1s recovery and bounded phase at1e9s. Invalid clocks neither advance time, rearm/trigger stress nor anchor queued events. No claim this causes the old black panel. Do not use the intermediate5b92902 as final validation head.
+These bounded results show a small Low median increase (~0.2ms for8active Light) and comparable High costs within run variance. They do not establish physical-phone performance or universal speedup. Initial unoptimized8-light shader costs were materially higher; the guarded native-equivalent early-out avoids that measured regression in this final fixture. Whole-fixture cache contains74programs after both native/optimized/material variants; receiver torch toggles/joins keep its3programs stable. Two render passes, no shadows/bloom added.
+
+## Evidence and remaining integration
+
+Committed S04-evidence contains raw receiver/movement/equality,48case GPU safety, world costs, captures and exact source hashes. World geometry/native PostFX baseline is committed e153ad0; **no uncommitted S01 city was copied**. GPU released via S04-GPU-DONE.json; all owned browsers closed.
+
+Required root acceptance remains: combined committed S01 city + selected models + S02 V2 runtime, actual walking/current AI and eight moving peers, ingredient/readability/HUD/mic/replay checks, phone/device and cross-network evidence. Native torches remain unshadowed; light-through-wall behavior is not new occlusion proof. Exact historical black panel remains unverified. GPU receiver/camera fixtures do not claim gameplay completion or city repair.

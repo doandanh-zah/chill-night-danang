@@ -1,0 +1,925 @@
+{
+  "rows": [
+    {
+      "quality": "low",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        292,
+        633
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        292,
+        633
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        292,
+        633
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        292,
+        633
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        292,
+        633
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        292,
+        633
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        633,
+        292
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        633,
+        292
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        633,
+        292
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        633,
+        292
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        633,
+        292
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        633,
+        292
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        750,
+        525
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        750,
+        525
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        750,
+        525
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        750,
+        525
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        750,
+        525
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        750,
+        525
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        960,
+        540
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        960,
+        540
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        960,
+        540
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        960,
+        540
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        960,
+        540
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "low",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        960,
+        540
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        487,
+        1055
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        487,
+        1055
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        487,
+        1055
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        487,
+        1055
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        487,
+        1055
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 390,
+      "h": 844,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        487,
+        1055
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        1055,
+        487
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        1055,
+        487
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1055,
+        487
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1055,
+        487
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1055,
+        487
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 844,
+      "h": 390,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1055,
+        487
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        1250,
+        875
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        1250,
+        875
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1250,
+        875
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1250,
+        875
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1250,
+        875
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1000,
+      "h": 700,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1250,
+        875
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "enabled": false
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        1517,
+        853
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": 0.35
+      },
+      "black": 0,
+      "white": 0,
+      "min": 90,
+      "canvas": [
+        1517,
+        853
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": 1
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1517,
+        853
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": 1,
+        "reducedMotion": true
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1517,
+        853
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1517,
+        853
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    },
+    {
+      "quality": "high",
+      "w": 1920,
+      "h": 1080,
+      "options": {
+        "intensity": null
+      },
+      "black": 0,
+      "white": 0,
+      "min": 89,
+      "canvas": [
+        1517,
+        853
+      ],
+      "passes": 2,
+      "programs": 2,
+      "expectedPrograms": 2,
+      "glError": 0
+    }
+  ],
+  "errors": []
+}
