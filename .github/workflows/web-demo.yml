@@ -54,3 +54,7 @@ jobs:
         run: |
           node --test tools/s04-render/miquang-analog.test.mjs tools/s04-render/miquang-render.test.mjs
           node --test src/miquang/claude/catalog/catalog.test.mjs
+      - name: Validate portable actor geometry skin motion and cleanup
+        run: |
+          node tools/miquang-actors/verify.mjs
+          node --test tools/miquang-actors/source-audit.test.mjs
