@@ -1,0 +1,31 @@
+{
+  "pass": true,
+  "mapSeed": 48271,
+  "sweepSamples": 582,
+  "sweepWidth": 1.6,
+  "anchors": {
+    "bao": [
+      [
+        451,
+        560
+      ],
+      [
+        451,
+        584
+      ],
+      [
+        451,
+        608
+      ]
+    ],
+    "rowdy": [
+      450,
+      550
+    ],
+    "rest": [
+      450,
+      550
+    ]
+  },
+  "height": 0
+}

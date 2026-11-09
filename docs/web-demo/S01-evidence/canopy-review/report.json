@@ -1,0 +1,4119 @@
+{
+  "fixture": "Current S01 World/Level with snapshot S04 PostFX. Static VIEW (482,1.62,640), yaw0..345 step15, pitch0; raw and post, prologue/seek, High/Low. No AI/gameplay/phone/live-production acceptance or render benchmark.",
+  "qualities": {
+    "high": {
+      "rows": [
+        {
+          "stage": "prologue",
+          "angle": 0,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.36539315726290517,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.368328331332533,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3624174669867947,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.36524909963985597,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 15,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3696233493397359,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.37229441776710687,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3664720888355342,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.36903961584633854,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 30,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4095063025210084,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.41290066026410566,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.38418667466986794,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3874759903961585,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 45,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5192752100840337,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5214195678271308,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.41593037214885953,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.418031212484994,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 60,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5638160264105643,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5656077430972389,
+              "rayPixel": [
+                19,
+                27,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.42318577430972387,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.42512605042016804,
+              "rayPixel": [
+                19,
+                27,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 75,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5945678271308523,
+              "rayPixel": [
+                10,
+                17,
+                23
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5962259903961584,
+              "rayPixel": [
+                10,
+                17,
+                23
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4398514405762305,
+              "rayPixel": [
+                10,
+                17,
+                23
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44150510204081633,
+              "rayPixel": [
+                10,
+                17,
+                23
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 90,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6043772509003601,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6056857743097239,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.44783013205282113,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4490846338535414,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 105,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6334303721488596,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6354456782713085,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.47236644657863147,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.474359243697479,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 120,
+          "canopyHit": {
+            "distance": 5.336046583684205,
+            "instance": 19,
+            "center": [
+              475.96624755859375,
+              3.9000000953674316,
+              639.184814453125
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6998244297719087,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.7016131452581033,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.48986494597839136,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.49153211284513804,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 135,
+          "canopyHit": {
+            "distance": 5.556613529991756,
+            "instance": 20,
+            "center": [
+              476.3777160644531,
+              4.400000095367432,
+              640.13916015625
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6478001200480192,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6492286914765907,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.49047569027611043,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.49173469387755103,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 150,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6125990396158464,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6139135654261705,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.48771008403361343,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.48888955582232896,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 165,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6302581032412965,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6317046818727491,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.47621098439375753,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4773889555822329,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 180,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6666626650660264,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.66812575030012,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4640126050420168,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4654156662665066,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 195,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6748409363745498,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6759498799519807,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4443472388955582,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44531812725090036,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 210,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6249174669867947,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6256542617046819,
+              "rayPixel": [
+                19,
+                27,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.42941926770708283,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.43002250900360145,
+              "rayPixel": [
+                19,
+                27,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 225,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5860564225690276,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5869717887154862,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.40381902761104443,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4046218487394958,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 240,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6096518607442977,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6110399159663865,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3840561224489796,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3852205882352941,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 255,
+          "canopyHit": {
+            "distance": 4.478750360333465,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5370948379351741,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5386314525810324,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.36929171668667465,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3707743097238896,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 270,
+          "canopyHit": {
+            "distance": 4.740470929111136,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4227400960384154,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4242166866746699,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3393157262905162,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3407157863145258,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 285,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.36199729891956783,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3641596638655462,
+              "rayPixel": [
+                19,
+                26,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3430837334933974,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3451665666266507,
+              "rayPixel": [
+                19,
+                26,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 300,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3519627851140456,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3544192677070828,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3286059423769508,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3309513805522209,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 315,
+          "canopyHit": {
+            "distance": 12.571754417561868,
+            "instance": 14,
+            "center": [
+              494.9293518066406,
+              4.400000095367432,
+              638.93701171875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.37317527010804324,
+              "rayPixel": [
+                0,
+                1,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.37676170468187276,
+              "rayPixel": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.33293217286914767,
+              "rayPixel": [
+                1,
+                8,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.33627250900360145,
+              "rayPixel": [
+                1,
+                8,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 330,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3437575030012005,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.346734693877551,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.33952581032412965,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.34240546218487394,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 345,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.34251350540216086,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.34547569027611047,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3387635054021609,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3415831332533013,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 0,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3976155462184874,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4018832533013205,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3935384153661465,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.39774909963985594,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 15,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.39953031212484996,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4044702881152461,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3953556422569028,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.40021908763505404,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 30,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4357367947178872,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44149909963985595,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.40923019207683076,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4148454381752701,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 45,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5436329531812725,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.549015606242497,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4384288715486194,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4436944777911164,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 60,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5848514405762305,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5883703481392557,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4439600840336134,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4476215486194478,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 75,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.612312424969988,
+              "rayPixel": [
+                5,
+                9,
+                15
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6156287515006003,
+              "rayPixel": [
+                5,
+                9,
+                14
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.45756152460984395,
+              "rayPixel": [
+                5,
+                9,
+                15
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4608838535414166,
+              "rayPixel": [
+                5,
+                9,
+                14
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 90,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6459783913565427,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.648640456182473,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.48941026410564226,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4920033013205282,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 105,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6758103241296518,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6796833733493397,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5147584033613445,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5185714285714286,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 120,
+          "canopyHit": {
+            "distance": 5.336046583684205,
+            "instance": 19,
+            "center": [
+              475.96624755859375,
+              3.9000000953674316,
+              639.184814453125
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.7322058823529412,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.7357142857142858,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5221413565426171,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5255087034813926,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 135,
+          "canopyHit": {
+            "distance": 5.556613529991756,
+            "instance": 20,
+            "center": [
+              476.3777160644531,
+              4.400000095367432,
+              640.13916015625
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6788100240096039,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6818022208883553,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.52140606242497,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.524204681872749,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 150,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6440426170468188,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6464780912364946,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5191266506602641,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5214015606242497,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 165,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6688415366146458,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6715006002400961,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5147704081632654,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5171383553421368,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 180,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.7098574429771909,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.7125105042016807,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5072088835534214,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.509749399759904,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 195,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.691108943577431,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6929921968787515,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4605732292917167,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.46225240096038417,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 210,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6491446578631452,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6504786914765907,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.45365246098439377,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.45486644657863146,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 225,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6105357142857143,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6116731692677071,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4283013205282113,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4293547418967587,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 240,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6363940576230492,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6378796518607442,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4107518007202881,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4120543217286915,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 255,
+          "canopyHit": {
+            "distance": 4.478750360333465,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5776995798319328,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5790996398559424,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.40986194477791116,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.41123499399759905,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 270,
+          "canopyHit": {
+            "distance": 4.740470929111136,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.538343337334934,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5396938775510204,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.45487995198079234,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4561809723889556,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 285,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.45691926770708285,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.45876650660264107,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4379711884753902,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.43975840336134453,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 300,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.433515906362545,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4359018607442977,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4101260504201681,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.41243247298919566,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 315,
+          "canopyHit": {
+            "distance": 12.571754417561868,
+            "instance": 14,
+            "center": [
+              494.9293518066406,
+              4.400000095367432,
+              638.93701171875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.45510504201680674,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4593637454981993,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.41484093637454983,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4188655462184874,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 330,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.44176020408163263,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44706332533013204,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.43584333733493397,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44102791116446577,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 345,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4609903961584634,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4654201680672269,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4557908163265306,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4601230492196879,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        }
+      ],
+      "treeCount": 96,
+      "canopyInstances": 288,
+      "nearCanopyHeadings": [],
+      "materialFill": 0.14,
+      "errors": []
+    },
+    "low": {
+      "rows": [
+        {
+          "stage": "prologue",
+          "angle": 0,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.36398480943984807,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3640797504407975,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3609114336091143,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3610009494100095,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 15,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3694696866946969,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3695754780957548,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.36619829106198293,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.36629865726298655,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 30,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4127899091278991,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4129038383290384,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3881242370812424,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.388224603282246,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 45,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5194574799945748,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5195714091957141,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.41689678556896786,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.41699986436999864,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 60,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5647524752475247,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5648365658483656,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4240146480401465,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.42409602604096025,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 75,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.597157195171572,
+              "rayPixel": [
+                13,
+                20,
+                27
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5972765495727655,
+              "rayPixel": [
+                13,
+                20,
+                27
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4408788824087888,
+              "rayPixel": [
+                13,
+                20,
+                27
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44099823680998235,
+              "rayPixel": [
+                13,
+                20,
+                27
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 90,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.610033907500339,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6101695375016953,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4512654279126543,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4514010579140106,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 105,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6396012477960125,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6397016139970162,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4765468601654686,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4766472263664723,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 120,
+          "canopyHit": {
+            "distance": 5.336046583684205,
+            "instance": 19,
+            "center": [
+              475.96624755859375,
+              3.9000000953674316,
+              639.184814453125
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.703724399837244,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.703851892038519,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.492917401329174,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.49304489353044895,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 135,
+          "canopyHit": {
+            "distance": 5.556613529991756,
+            "instance": 20,
+            "center": [
+              476.3777160644531,
+              4.400000095367432,
+              640.13916015625
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6502780415027805,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6503567069035671,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4923640309236403,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.49243998372439984,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 150,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6154943713549437,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6156327139563271,
+              "rayPixel": [
+                20,
+                28,
+                47
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4894045842940458,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4895429268954293,
+              "rayPixel": [
+                20,
+                28,
+                47
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 165,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6325457751254577,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6326461413264615,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.477846195578462,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4779465617794656,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 180,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6701885257018853,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6702726163027262,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4662715312627153,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.46635290926352907,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 195,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6787874677878747,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6789420859894209,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4452054794520548,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44536009765360096,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 210,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6267679370676794,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6268628780686287,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.42923911569239115,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4293313440933134,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 225,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5869768072697681,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5871070120710701,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.40253085582530856,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4026610606266106,
+              "rayPixel": [
+                20,
+                28,
+                46
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 240,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6088891902888919,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6091468872914688,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.38170351281703513,
+              "rayPixel": [
+                4,
+                6,
+                11
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3819612098196121,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 255,
+          "canopyHit": {
+            "distance": 4.478750360333465,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5300637461006374,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.530267191102672,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.36230299742302996,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3625064424250644,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 270,
+          "canopyHit": {
+            "distance": 4.740470929111136,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.41797097517970977,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4181554319815543,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3351580089515801,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.33534246575342463,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 285,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.35793299877933,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.35825037298250373,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.33850535738505355,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3388227315882273,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 300,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.34920656449206566,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.34951851349518515,
+              "rayPixel": [
+                19,
+                26,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3252407432524074,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3255526922555269,
+              "rayPixel": [
+                19,
+                26,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 315,
+          "canopyHit": {
+            "distance": 12.571754417561868,
+            "instance": 14,
+            "center": [
+              494.9293518066406,
+              4.400000095367432,
+              638.93701171875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3727383697273837,
+              "rayPixel": [
+                0,
+                1,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3730177675301777,
+              "rayPixel": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.33153126271531264,
+              "rayPixel": [
+                1,
+                8,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3318106605181066,
+              "rayPixel": [
+                1,
+                8,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 330,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3407296894072969,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.34078936660789366,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3366282381662824,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.33668791536687914,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "prologue",
+          "angle": 345,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.3421293910212939,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.34224603282246036,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.33830462498304625,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3384131289841313,
+              "rayPixel": [
+                3,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 0,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.38903295809032956,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.390161399701614,
+              "rayPixel": [
+                18,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3847497626474976,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.38587006645870064,
+              "rayPixel": [
+                18,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 15,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.39286857452868573,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.394143496541435,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.3884578868845789,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.38972467109724673,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 30,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.43350332293503324,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.43494642614946427,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4075084768750848,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4089325918893259,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 45,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.54023599620236,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5423653872236539,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4357357927573579,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4378272073782721,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 60,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5828455174284551,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5839576834395769,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4417197884171979,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4428319544283195,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 75,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6131208463312084,
+              "rayPixel": [
+                7,
+                12,
+                17
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6135874135358741,
+              "rayPixel": [
+                6,
+                12,
+                17
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.45684253356842536,
+              "rayPixel": [
+                7,
+                12,
+                17
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.457309100773091,
+              "rayPixel": [
+                6,
+                12,
+                17
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 90,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.647945205479452,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6484199104841991,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.48917672589176725,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4896514308965143,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 105,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6822731588227315,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6828292418282924,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5192187711921877,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5197748541977485,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 120,
+          "canopyHit": {
+            "distance": 5.336046583684205,
+            "instance": 19,
+            "center": [
+              475.96624755859375,
+              3.9000000953674316,
+              639.184814453125
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.737718703377187,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.7384782313847823,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5268737284687373,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5276332564763325,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 135,
+          "canopyHit": {
+            "distance": 5.556613529991756,
+            "instance": 20,
+            "center": [
+              476.3777160644531,
+              4.400000095367432,
+              640.13916015625
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.68322799403228,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6840336362403364,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5252895700528957,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5260870744608708,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 150,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6491116234911163,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6493801708938017,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5230055608300556,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5232659704326597,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 165,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6722039875220399,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6725077987250779,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5174799945748,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.517781093177811,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 180,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.7121117591211176,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.712380306523803,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.5081649260816493,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5084307608843076,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 195,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6931479723314797,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6932591889325919,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4595090193950902,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.45961481079614813,
+              "rayPixel": [
+                19,
+                27,
+                45
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 210,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6496622812966228,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6496975450969754,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.45213617252136173,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4521524481215245,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 225,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6085609656856097,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6085853790858538,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.42411501424115017,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4241394276413943,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 240,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.6304923369049233,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.6306279669062796,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.40330123423301234,
+              "rayPixel": [
+                4,
+                6,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.40343686423436864,
+              "rayPixel": [
+                18,
+                26,
+                44
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 255,
+          "canopyHit": {
+            "distance": 4.478750360333465,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5639820968398209,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5641557032415571,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.39621592296215924,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.3963895293638953,
+              "rayPixel": [
+                0,
+                5,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 270,
+          "canopyHit": {
+            "distance": 4.740470929111136,
+            "instance": 0,
+            "center": [
+              485.6784973144531,
+              3.4000000953674316,
+              644.3260498046875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.5250779872507799,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.5252109046521091,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4422650210226502,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4423979384239794,
+              "rayPixel": [
+                0,
+                5,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 285,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4445408924454089,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44467923504679235,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.425102400651024,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4252407432524074,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 300,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4198480943984809,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4199728739997287,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.39587142275871423,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.395996202359962,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 315,
+          "canopyHit": {
+            "distance": 12.571754417561868,
+            "instance": 14,
+            "center": [
+              494.9293518066406,
+              4.400000095367432,
+              638.93701171875
+            ]
+          },
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.4458456530584565,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.44615217686152175,
+              "rayPixel": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.40462769564627693,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4049342194493422,
+              "rayPixel": [
+                1,
+                6,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 330,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.42918757629187576,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.43121931371219313,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4233826122338261,
+              "rayPixel": [
+                4,
+                5,
+                10
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.42538993625389937,
+              "rayPixel": [
+                17,
+                25,
+                43
+              ]
+            }
+          }
+        },
+        {
+          "stage": "seek",
+          "angle": 345,
+          "canopyHit": null,
+          "before": {
+            "raw": {
+              "nearBlackFraction": 0.45200054252000543,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4533134409331344,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "after": {
+            "raw": {
+              "nearBlackFraction": 0.4465102400651024,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            },
+            "post": {
+              "nearBlackFraction": 0.4478014376780144,
+              "rayPixel": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        }
+      ],
+      "treeCount": 96,
+      "canopyInstances": 288,
+      "nearCanopyHeadings": [],
+      "materialFill": 0.14,
+      "errors": []
+    }
+  }
+}

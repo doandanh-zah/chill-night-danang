@@ -1,5 +1,7 @@
+import { realismModel, fitRealismModel } from './realism-assets.js';
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { MONSTER, PLAYER_OUTFITS } from './config.js';
 import { patchLightmap } from './world.js';
@@ -15,21 +17,6 @@ const CLIP_PATTERNS = {
 // Palette rows of the stock human texture (v measured from the top, 32 rows).
 const PALETTE_ROWS = { skin: [0, 6], brows: [6, 11], hair: [11, 17], shirt: [17, 23], trousers: [23, 29], shoes: [29, 32] };
 const FOOT_BONES = /^(Left|Right)(Foot|ToeBase|Toe_End|Leg)$/;
-
-// Eight survivor looks for an eight-player lobby. Config's PLAYER_OUTFITS come
-// first; these fill the rest with other everyday night clothes. A small spread
-// of height/build keeps a group from reading as one model recoloured.
-export const SURVIVOR_LOOKS = 8;
-const EXTRA_OUTFITS = [
-  { skin: '#c99872', hair: '#1a1411', shirt: '#d9d6cc', trousers: '#1c2433', shoes: '#2a2a2c' }, // white shirt, navy trousers
-  { skin: '#a8774f', hair: '#0f0c0a', shirt: '#6e5236', trousers: '#3a3428', shoes: '#4a3222' }, // brown work shirt
-  { skin: '#e2b996', hair: '#3a2618', shirt: '#2f5a55', trousers: '#2b2b30', shoes: '#151515' }, // teal windbreaker
-  { skin: '#bb8a63', hair: '#14100e', shirt: '#86682c', trousers: '#4b4f55', shoes: '#c9c3b6' }, // mustard tee, grey jeans
-];
-const BUILDS = [
-  [1.75, 1], [1.69, 0.96], [1.72, 1], [1.79, 1.05],
-  [1.64, 0.94], [1.77, 1.03], [1.7, 0.98], [1.74, 1.02],
-]; // [height m, width scale]
 
 function outfitTexture(o) {
   const c = document.createElement('canvas');
@@ -73,14 +60,28 @@ export async function loadHuman(onProgress) {
   const loader = new FBXLoader();
   const fbx = await loader.loadAsync('assets/models/human.fbx', (e) => e.total && onProgress?.(e.loaded / e.total));
   shoeFeet(fbx);
-  const looks = [...PLAYER_OUTFITS, ...EXTRA_OUTFITS].slice(0, Math.max(SURVIVOR_LOOKS, PLAYER_OUTFITS.length));
-  const skins = looks.map(outfitTexture);
+  const skins = PLAYER_OUTFITS.map(outfitTexture);
   const clips = {};
   for (const [k, re] of Object.entries(CLIP_PATTERNS)) clips[k] = fbx.animations.find((a) => re.test(a.name)) || null;
   fbx.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(fbx);
   const height = box.max.y - box.min.y;
-  return { fbx, clips, skins, height, clipNames: fbx.animations.map((a) => a.name) };
+  const legacy = { fbx, clips, skins, height, clipNames: fbx.animations.map((a) => a.name) };
+  const loadRealistic = async role => {
+    const gltf = await new GLTFLoader().loadAsync(`assets/models/realism/${role}.glb`);
+    const clips = {};
+    for (const [key, pattern] of Object.entries(CLIP_PATTERNS)) clips[key] = gltf.animations.find(a => pattern.test(a.name)) || null;
+    const mixer = new THREE.AnimationMixer(gltf.scene);
+    mixer.clipAction(clips.idle).play(); mixer.update(0);
+    gltf.scene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(gltf.scene);
+    mixer.stopAllAction(); mixer.uncacheRoot(gltf.scene);
+    return { fbx: gltf.scene, clips, skins, height: box.max.y-box.min.y,
+      realistic: true, floor: box.min.y, clipNames: gltf.animations.map(a => a.name) };
+  };
+  const [player, ghost] = await Promise.all(['player', 'ghost'].map(loadRealistic));
+  return { ...player, legacy, ghost };
+
 }
 
 class CharacterBase {
@@ -89,6 +90,9 @@ class CharacterBase {
     this.model = SkeletonUtils.clone(human.fbx);
     const s = targetHeight / human.height;
     this.model.scale.set(s * widthScale, s, s * widthScale);
+    this.model.position.y = -(human.floor || 0) * s;
+    this.baseY = this.model.position.y;
+    this.realistic = !!human.realistic;
     this.root.add(this.model);
     this.mixer = new THREE.AnimationMixer(this.model);
     this.actions = {};
@@ -125,8 +129,8 @@ class CharacterBase {
   }
 }
 
-// Ma nữ áo trắng: the stock human, slimmed and floating, in a white áo dài with long
-// black hair hanging over her face. She glides rather than walks.
+// MPFB female apparition with white clothing and animated long robe panels.
+// The robe is an interpretation, not a scanned traditional garment.
 const GHOST_BONES = {
   Head: [0.92, 0.95, 0.92],
   LeftArm: [0.85, 1.12, 0.85],
@@ -207,10 +211,25 @@ export const MONSTER_REVEAL_FRAMING = Object.freeze({
 
 export class MonsterView extends CharacterBase {
   constructor(human) {
-    super(human, MONSTER.height, 0.86);
+    super(human.ghost || human.legacy || human, MONSTER.height, 0.86);
     const skin = new THREE.MeshStandardMaterial({ color: 0xbec6bc, roughness: 0.95, emissive: 0x121a18 });
+    const bodyMaterials = new Set([skin]);
+    const converted = new Map();
     this.model.traverse((o) => {
-      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => skin) : skin;
+      if (!o.isMesh) return;
+      const convert = original => {
+        if (!this.realistic) return skin;
+        if (!converted.has(original)) {
+          const m = original.clone();
+          if (/casualsuit|shoes/i.test(m.name)) {
+            m.map = null; m.color.set(0xb7bab1); m.roughness = .96;
+          } else if (/body|skin|asian/i.test(m.name)) { m.color.set(0x81988a); m.roughness = .92; }
+          else if (/long01/i.test(m.name)) m.color.set(0x171b19);
+          converted.set(original, m); bodyMaterials.add(m);
+        }
+        return converted.get(original);
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
     });
     this.bones = {};
     this.model.traverse((o) => {
@@ -219,7 +238,7 @@ export class MonsterView extends CharacterBase {
     this.headTop = this.bones.HeadTop_End || null;
     this.hips = this.bones.Hips || null;
 
-    const cloth = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.85, emissive: 0x30333a, side: THREE.DoubleSide, transparent: true, opacity: 0.94 });
+    const cloth = new THREE.MeshStandardMaterial({ color: 0xb7bab1, roughness: 0.95, emissive: 0x080a09, side: THREE.DoubleSide });
     // Áo dài: a flared skirt plus the long front and back panels (tà áo).
     this.skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.36, 1, 18, 1, true), cloth);
     this.root.add(this.skirt);
@@ -253,6 +272,7 @@ export class MonsterView extends CharacterBase {
       for (let i = 0; i < 3; i++) strand(sx * 0.15, -0.08 + i * 0.07, 0.8 + Math.random() * 0.1, 0.029, false).rotation.y = (sx * Math.PI) / 2;
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8, 0, Math.PI * 2, 0, Math.PI / 1.7), hairMat);
     cap.position.set(0, 0.075, -0.045);
+    cap.visible = !this.realistic;
     this.hair.add(cap);
     this.face = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), new THREE.MeshStandardMaterial({ map: ghostFaceTexture(), transparent: true, alphaTest: 0.03, roughness: 1, color: 0xaeb8ae, emissive: 0x090c0b, side: THREE.DoubleSide }));
     this.face.position.set(0, MONSTER_REVEAL_FRAMING.faceOffsetY, MONSTER_REVEAL_FRAMING.faceOffsetZ);
@@ -273,10 +293,11 @@ export class MonsterView extends CharacterBase {
     }
     this.jaw.visible = false;
     this.hair.add(this.jaw);
+    this.hair.visible = !this.realistic; // MPFB supplies fitted hair and a dimensional face.
     this.root.add(this.hair);
     this.ownedGeometries = new Set([this.skirt.geometry, ...this.panels.map((p) => p.mesh.geometry)]);
     this.hair.traverse((o) => { if (o.isMesh) this.ownedGeometries.add(o.geometry); });
-    this.ownedMaterials = new Set([skin, cloth, hairMat, this.face.material, jawMat]);
+    this.ownedMaterials = new Set([...bodyMaterials, cloth, hairMat, this.face.material, jawMat]);
     this.revealAge = 0;
     this.revealAmount = 0;
 
@@ -310,7 +331,7 @@ export class MonsterView extends CharacterBase {
     this.jaw.rotation.x = -snap * 0.68;
     this.jaw.scale.y = 1 + snap * 0.18;
     super.update(dt);
-    for (const [name, sc] of Object.entries(GHOST_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
+    if (!this.realistic) for (const [name, sc] of Object.entries(GHOST_BONES)) this.bones[name]?.scale.set(sc[0], sc[1], sc[2]);
     // Head hangs to one side; random snaps on top.
     this.bones.Neck?.quaternion.multiply(this._tilt);
     this.nextTwitch -= dt;
@@ -326,7 +347,7 @@ export class MonsterView extends CharacterBase {
     }
     // Float and lean into the glide.
     const s = this.speedFactor;
-    this.model.position.y = 0.16 + Math.sin(this.time * 1.4) * 0.05;
+    this.model.position.y = this.baseY + 0.16 + Math.sin(this.time * 1.4) * 0.05;
     // Game owns the .75 → .35 m root lunge. A positive full-body lean here
     // previously pushed the head through the camera during the real attack.
     this.model.rotation.x = this.revealed ? -0.08 : s * 0.28;
@@ -472,11 +493,10 @@ function reach(upper, lower, end, target, pole) {
 
 // Soft volumetric flashlight beam: bright near the lens, gone by the tip, and
 // faded at the silhouette so it reads as lit dust rather than a solid cone.
-const BEAM_LEN = 11;
-const BEAM_RADIUS = 1.9; // bright core of the torch, narrower than the SpotLight cone
+const BEAM_LEN = 6;
 function beamMaterial() {
   return new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(0xffe6bd) }, uStrength: { value: 0.22 }, uLen: { value: BEAM_LEN } },
+    uniforms: { uColor: { value: new THREE.Color(0xffe6bd) }, uStrength: { value: 0.16 }, uLen: { value: BEAM_LEN } },
     vertexShader: /* glsl */ `
       uniform float uLen;
       varying float vT; varying vec3 vN; varying vec3 vV; varying float vDist;
@@ -493,9 +513,8 @@ function beamMaterial() {
       varying float vT; varying vec3 vN; varying vec3 vV; varying float vDist;
       void main() {
         float facing = abs(dot(normalize(vN), vV / vDist));
-        float along = smoothstep(0.0, 0.04, vT) * pow(1.0 - vT, 1.8);
-        // Another survivor's torch should read down the street, not only up close.
-        float far = 1.0 - smoothstep(26.0, 70.0, vDist);
+        float along = smoothstep(0.0, 0.05, vT) * pow(1.0 - vT, 2.2);
+        float far = 1.0 - smoothstep(16.0, 36.0, vDist);
         // Close to the camera the cone wall fills the screen; let it thin out.
         float near = smoothstep(0.4, 2.2, vDist);
         gl_FragColor = vec4(uColor * uStrength * pow(facing, 2.5) * along * far * near, 1.0);
@@ -529,20 +548,34 @@ const HEAD_SCALE = 0.87; // the stock human is cartoon-proportioned (≈5.5 head
 
 export class PlayerView extends CharacterBase {
   constructor(human, index, name, color, lmUniforms) {
-    const look = index % human.skins.length;
-    const [height, build] = BUILDS[look % BUILDS.length];
-    super(human, height, build);
-    this.look = look;
-    const skin = human.skins[look];
+    super(human, 1.75, 1);
+    const skin = human.skins[index % human.skins.length];
     const mat = patchLightmap(new THREE.MeshStandardMaterial({ map: skin, roughness: 0.85 }), lmUniforms);
+    this.bodyMaterials = new Set();
+    const converted = new Map();
     this.model.traverse((o) => {
-      if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(() => mat) : mat;
+      if (!o.isMesh) return;
+      const convert = original => {
+        if (!human.realistic) return mat;
+        if (!converted.has(original)) {
+          const m = patchLightmap(original.clone(), lmUniforms);
+          // Preserve the photographed garment texture while distinguishing teammates.
+          if (/casualsuit/.test(m.name)) m.color.multiply(new THREE.Color(PLAYER_OUTFITS[index % PLAYER_OUTFITS.length].shirt)).lerp(new THREE.Color(0xffffff), .32);
+          converted.set(original, m); this.bodyMaterials.add(m);
+        }
+        return converted.get(original);
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
     });
-    this.bodyMaterial = mat;
+    if (human.realistic) mat.dispose(); else this.bodyMaterials.add(mat);
     this.bones = {};
     this.model.traverse((o) => {
       if (o.isBone) this.bones[o.name] = o;
     });
+    this.fingerRest = new Map();
+    if (this.realistic) for (const [name, bone] of Object.entries(this.bones)) {
+      if (/Hand(Index|Middle|Ring|Pinky|Thumb)[123]$/.test(name)) this.fingerRest.set(name, bone.quaternion.clone());
+    }
     this.tag = nameTag(name, color);
     this.tag.position.y = 2.05;
     this.root.add(this.tag);
@@ -559,13 +592,26 @@ export class PlayerView extends CharacterBase {
     const lens = new THREE.Mesh(this.torchGeos[1], this.torchMats[1]);
     lens.position.z = 0.086;
     this.torch.add(lens);
+    const scannedTorch = realismModel('torch', params => patchLightmap(new THREE.MeshStandardMaterial(params), lmUniforms));
+    if (scannedTorch) {
+      const fitted = fitRealismModel(scannedTorch, [.078, .044, .18]);
+      fitted.position.y = -.022;
+      this.torch.clear();
+      this.torch.add(fitted);
+      scannedTorch.traverse(o => {
+        if (o.isMesh) {
+          this.torchGeos.push(o.geometry);
+          this.torchMats.push(...(Array.isArray(o.material) ? o.material : [o.material]));
+        }
+      });
+    }
     this.root.add(this.torch);
     this.glow = new THREE.Sprite(this.torchMats[2]);
     this.root.add(this.glow);
 
     // Visible beam (the real SpotLight is pooled by the game). Apex at the
     // origin, opening along +z.
-    const coneGeo = new THREE.ConeGeometry(BEAM_RADIUS, BEAM_LEN, 28, 1, true);
+    const coneGeo = new THREE.ConeGeometry(0.85, BEAM_LEN, 28, 1, true);
     coneGeo.translate(0, -BEAM_LEN / 2, 0);
     coneGeo.rotateX(-Math.PI / 2);
     this.beam = new THREE.Mesh(coneGeo, beamMaterial());
@@ -609,11 +655,15 @@ export class PlayerView extends CharacterBase {
       this.relaxArms();
       this.lookAround(s.yaw, s.pitch, s.yaw);
     }
-    b.Head?.scale.setScalar(HEAD_SCALE);
+    b.Head?.scale.setScalar(this.realistic ? 1 : HEAD_SCALE);
 
     // The torch comes up when switched on and goes back down to swing.
     this.hold += ((s.flash && !riding ? 1 : 0) - this.hold) * Math.min(1, dt * 6);
     if (!riding && this.hold > 0.01) this.holdTorch(s);
+    if (this.realistic) {
+      this.gripHand('Left', riding ? 1 : .08);
+      this.gripHand('Right', riding ? 1 : this.hold);
+    }
     this.torch.visible = !riding && this.hold > 0.3;
     const lit = riding || (s.flash && this.hold > 0.6);
     this.beam.visible = this.glow.visible = lit;
@@ -633,13 +683,28 @@ export class PlayerView extends CharacterBase {
     const dist = toEye.length();
     const facing = Math.max(0, toEye.dot(this.lightDir) / Math.max(dist, 1e-3));
     this.torchMats[2].opacity = 0.15 + facing * facing * 0.85;
-    this.glow.scale.setScalar((riding ? 0.36 : 0.28) * (0.6 + facing * 0.9));
-    this.beam.material.uniforms.uStrength.value = riding ? 0.17 : 0.22;
+    this.glow.scale.setScalar((riding ? 0.32 : 0.22) * (0.6 + facing * 0.8));
+    this.beam.material.uniforms.uStrength.value = riding ? 0.13 : 0.16;
     return true;
+  }
+
+  // Finger tracks are absent in the stock motions. Always rebuild from the
+  // imported rest pose so a held grip cannot accumulate across frames.
+  gripHand(side, amount) {
+    for (const [name, rest] of this.fingerRest) {
+      if (!name.startsWith(side)) continue;
+      const bone = this.bones[name];
+      const thumb = name.includes('Thumb');
+      const joint = Number(name.at(-1));
+      bone.quaternion.copy(rest);
+      bone.rotateX(amount * (thumb ? .3 : joint === 1 ? .85 : 1.15));
+    }
+    this.bones[side+'Hand']?.updateMatrixWorld(true);
   }
 
   // Idle/walk clips hold the arms out like a wrestler; tuck them in a little.
   relaxArms() {
+    if (this.realistic) return; // MPFB clips already have a relaxed arm posture.
     const b = this.bones;
     const fwd = _v[0].set(0, 0, 1).applyQuaternion(this.root.quaternion);
     for (const [arm, sign] of [
@@ -757,7 +822,7 @@ export class PlayerView extends CharacterBase {
     this.disposed = true;
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this.model);
-    this.bodyMaterial.dispose();
+    for (const mat of this.bodyMaterials) mat.dispose();
     this.tag.material.map?.dispose();
     this.tag.material.dispose();
     // Sprite geometry is shared inside Three.js; the lens glow texture is module-wide.

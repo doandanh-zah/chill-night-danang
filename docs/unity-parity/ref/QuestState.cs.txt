@@ -1,0 +1,502 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+
+// "Đêm Rồng Tắt Lửa", Prologue + Night 1 (Bờ Tây). Host-authoritative: the host
+// turns a player's request into an event (Validate), then every peer applies the
+// same event (Apply). Snapshot/Restore repair a client that missed an event.
+// Player ids are ints (NGO client ids); -1 means nobody.
+//
+// prologue: walk to the riverside spot; the Dragon Bridge show starts and fails.
+// dark:     the city is dark, Saja Số 15 is out; run to Cô Ba's orange-lit stall.
+// seek:     ask three cô hồn for the lost soul's name, a memory and a food.
+// lantern:  take a hoa đăng from Cô Ba, light it at the river edge.
+// call:     the soul rises; choose its right name from three. The hunt is on.
+// dawn:     the face is returned and an ember glows at the dragon's head.
+//
+// Every run picks one vong and shuffles the clue sites and egg-ghost patrols
+// from the round seed, which the host already sends to everyone at "start".
+public class QuestState
+{
+    public static readonly string[] STAGES = { "prologue", "dark", "seek", "lantern", "call", "dawn" };
+    public static readonly Dictionary<string, int> THREAT = new Dictionary<string, int>
+    {
+        { "prologue", 0 }, { "dark", 1 }, { "seek", 2 }, { "lantern", 3 }, { "call", 5 }, { "dawn", 0 },
+    };
+    public static class PRICE { public const int bike = 10000, deposit = 5000, machine = 5000; }
+    public static class HOLD { public const float clue = 2f, light = 2.5f; }
+    public static class RANGE { public const float machine = 2.4f, station = 4.2f, mount = 2.6f, item = 2.4f, view = 9, stall = 4.5f, safe = 6, clue = 2.6f, river = 3.4f, stare = 22, stareCasual = 15; }
+    public static readonly float[] BIKE_SLOTS = { -1.8f, -0.6f, 0.6f, 1.8f };
+    public const int BREATHS = 3;
+    public const float SHOW_TIMEOUT = 75, SHOW_LEN = 21;
+
+    // ------------------------------------------------------------ the place (game x/z, metres)
+    public static readonly P2 SPAWN = new P2(470.9f, 562), VIEW = new P2(482, 640), SAJA_AT = new P2(462, 612);
+    // Safe stalls with orange light along Bạch Đằng; stall 0 is Cô Ba's bánh tráng cart.
+    public static readonly P2[] STALLS = { new P2(450, 548), new P2(452, 436), new P2(452, 324) };
+    // Where the cô hồn may wait: the street, the market block and the riverside walk.
+    static readonly P2[] CLUE_POOL =
+    {
+        new P2(410, 380), new P2(420, 444), new P2(396, 500), new P2(452, 472), new P2(452, 384),
+        new P2(452, 300), new P2(410, 298), new P2(472, 345), new P2(472, 480),
+    };
+    // Egg-ghost beats: they pace a line and stop at the ends to watch.
+    static readonly (P2 a, P2 b)[] PATROL_POOL =
+    {
+        (new P2(452, 512), new P2(452, 404)), (new P2(452, 420), new P2(452, 312)), (new P2(398, 372), new P2(424, 452)),
+        (new P2(472, 300), new P2(472, 420)), (new P2(390, 298), new P2(440, 298)), (new P2(472, 430), new P2(472, 520)),
+    };
+
+    // The vong pool: one per run. Text keys: vong_<id>, vwho_<id>, clue_<id>_<kind>, face_<id>.
+    public static readonly string[] VONG = { "hanh", "loc", "sunja", "donghyun" };
+    public static readonly string[] CLUE_KINDS = { "name", "memory", "food" };
+
+    public class Site { public float x, z, nx, nz, rot; public int cell, id; public string shape, holds; }
+    public class Item { public int holder = -1; public bool ground, lit; public float x, z; }
+    public class Bike { public int id, rider = -1, slot; public float x, z, yaw; public bool locked = true; }
+    public class Slot { public float x, z, yaw; public int station; }
+    public class Clue { public float x, z; public int kind; }
+    public class Patrol { public float ax, az, bx, bz, speed = 0.75f, pause = 3.5f, offset; }
+    // What the host knows about the player making a request.
+    public class Actor { public int id; public float x, z; public bool alive = true; public int hidden = -1, riding = -1; }
+
+    public readonly Level L;
+    // "Chế độ bớt sợ": egg ghosts watch from further, Saja is slower, fewer jump scares.
+    public readonly bool casual;
+    public readonly int seed, vong;
+    public readonly int[] options = new int[3];
+    public readonly List<Clue> clues = new List<Clue>();
+    public readonly List<Patrol> patrols = new List<Patrol>();
+    public readonly Site river;
+
+    public string stage = "prologue";
+    public float showAt = -1, dreamAt = -1;
+    public int seq, wallet, wrongs;
+    public List<string> journal = new List<string> { "intro" };
+    public List<int> shakenMachines = new List<int>(), found = new List<int>();
+    public Dictionary<int, int> breath = new Dictionary<int, int>();
+    public Dictionary<string, Item> items = new Dictionary<string, Item>();
+    public List<Slot> slots = new List<Slot>();
+    public List<Bike> bikes = new List<Bike>();
+
+    // Kept from the city data: editor shots (PreviewShots, GraphicsBench) frame these places.
+    public Site home, bag, shrine, ferry;
+    public List<Site> machines, stations, containers, release;
+
+    static Site S(JToken t) => t.ToObject<Site>();
+
+    public QuestState(Level level, int playerCount = 1, bool casual = false, int seed = 0)
+    {
+        L = level;
+        this.casual = casual;
+        this.seed = seed;
+        var q = level.quest;
+        home = S(q["home"]); bag = S(q["bag"]); shrine = S(q["shrine"]); ferry = S(q["ferry"]);
+        machines = q["machines"].Select(S).ToList();
+        stations = q["stations"].Select(S).ToList();
+        containers = q["ferry"]["containers"].Select(S).ToList();
+        release = q["release"].Select(S).ToList();
+        wallet = PRICE.bike * Mathf.Clamp(playerCount, 1, 8);
+        items["lantern"] = new Item();
+        for (int si = 0; si < stations.Count; si++)
+        {
+            var st = stations[si];
+            float ax = st.nz, az = -st.nx;
+            foreach (float o in BIKE_SLOTS)
+                slots.Add(new Slot { x = st.x + ax * o + st.nx * 0.55f, z = st.z + az * o + st.nz * 0.55f, yaw = Mathf.Atan2(st.nx, st.nz), station = si });
+        }
+        // yaw follows the camera convention: forward = (-sin, -cos). Bikes face away from the rack.
+        for (int i = 0; i < slots.Count; i++)
+            bikes.Add(new Bike { id = i, x = slots[i].x, z = slots[i].z, yaw = slots[i].yaw + Mathf.PI, slot = i });
+
+        // The run: same seed, same night on every peer.
+        var rng = new System.Random(seed);
+        vong = rng.Next(VONG.Length);
+        var others = Enumerable.Range(0, VONG.Length).Where(i => i != vong).OrderBy(_ => rng.Next()).Take(2).ToList();
+        others.Insert(rng.Next(3), vong);
+        for (int i = 0; i < 3; i++) options[i] = others[i];
+        var pool = CLUE_POOL.OrderBy(_ => rng.Next()).ToList();
+        var kinds = new List<int> { 0, 1, 2 }.OrderBy(_ => rng.Next()).ToList();
+        foreach (var p in pool)
+        {
+            if (clues.Count == 3) break;
+            if (clues.Any(c => G.Hypot(c.x - p.x, c.z - p.z) < 30)) continue;
+            float x = p.x, z = p.z;
+            L.Collide(ref x, ref z, 0.5f);
+            clues.Add(new Clue { x = x, z = z, kind = kinds[clues.Count] });
+        }
+        foreach (var (a, b) in PATROL_POOL.OrderBy(_ => rng.Next()).Take(3))
+        {
+            bool flip = rng.Next(2) == 1;
+            var s = flip ? b : a; var e = flip ? a : b;
+            patrols.Add(new Patrol { ax = s.x, az = s.z, bx = e.x, bz = e.z, offset = (float)rng.NextDouble() * 60, speed = 0.65f + (float)rng.NextDouble() * 0.25f });
+        }
+        river = release[rng.Next(release.Count)];
+    }
+
+    public int Threat => THREAT.TryGetValue(stage, out var t) ? t : 0;
+    // Once the lantern is lit at the river, Saja hunts openly.
+    public bool Hunting => stage == "call";
+    public bool Dark => stage != "prologue" && stage != "dawn";
+    public string VongId => VONG[vong];
+    public int HolderOf(string item) => items.TryGetValue(item, out var it) ? it.holder : -1;
+    public IEnumerable<string> Carried(int id) => items.Where(kv => kv.Value.holder == id).Select(kv => kv.Key).ToList();
+    public Bike BikeOf(int id) => bikes.FirstOrDefault(b => b.rider == id);
+    public int Breath(int id) => breath.TryGetValue(id, out var b) ? b : BREATHS;
+    public P2 HomeFront() => new P2(home.x + home.nx, home.z + home.nz);
+    public P2 MachineFront(int id) { var m = machines[id]; return new P2(m.x + m.nx * 0.95f, m.z + m.nz * 0.95f); }
+    public P2 StationFront(int id) { var s = stations[id]; return new P2(s.x + s.nx * 1.4f, s.z + s.nz * 1.4f); }
+    public P2 RiverFront() => new P2(river.x + river.nx * 1.2f, river.z + river.nz * 1.2f);
+    public void AddJournal(string id) { if (!journal.Contains(id)) journal.Add(id); }
+
+    public int NearestStation(float x, float z)
+    {
+        int best = 0; float dist = float.MaxValue;
+        for (int i = 0; i < stations.Count; i++) { var p = StationFront(i); float d = G.Hypot(p.x - x, p.z - z); if (d < dist) { best = i; dist = d; } }
+        return best;
+    }
+    public int FreeSlot(int station)
+    {
+        for (int i = 0; i < slots.Count; i++)
+            if (slots[i].station == station && !bikes.Any(b => b.locked && b.slot == i)) return i;
+        return -1;
+    }
+    public static int NearestStall(float x, float z) => Enumerable.Range(0, STALLS.Length).OrderBy(i => G.Hypot(STALLS[i].x - x, STALLS[i].z - z)).First();
+    public static bool InStall(float x, float z) => STALLS.Any(s => G.Hypot(s.x - x, s.z - z) <= RANGE.safe);
+
+    // Where egg ghost i stands at round time t: it paces its line, stopping to watch at each end.
+    public P2 EggAt(int i, float t, out float yaw)
+    {
+        var p = patrols[i];
+        float len = Mathf.Max(1, G.Hypot(p.bx - p.ax, p.bz - p.az)), walk = len / p.speed, period = 2 * (walk + p.pause);
+        float u = Mathf.Repeat(t + p.offset, period), k;
+        bool back = u >= walk + p.pause;
+        if (back) u -= walk + p.pause;
+        k = u < walk ? u / walk : 1;
+        if (back) k = 1 - k;
+        float dx = p.bx - p.ax, dz = p.bz - p.az;
+        yaw = Mathf.Atan2(-dx, -dz) + (back ? Mathf.PI : 0);
+        // Standing at an end, it turns its blank face slowly back the way it came.
+        if (u >= walk) yaw += Mathf.Sin((u - walk) / p.pause * Mathf.PI) * 2.2f;
+        return new P2(p.ax + dx * k, p.az + dz * k);
+    }
+
+    static bool Near(float ax, float az, float bx, float bz, float r) => G.Hypot(ax - bx, az - bz) <= r;
+    static bool Near(Actor a, float x, float z, float r) => Near(a.x, a.z, x, z, r);
+    static JObject Ev(string a, int by) => new JObject { ["a"] = a, ["by"] = by };
+    static float R(float v, int d) => (float)System.Math.Round(v, d);
+
+    // Host: turn a request into an event, or null. Pure; stale requests return null.
+    // now: the host's round clock (egg ghosts are where the clock says).
+    public JObject Validate(JObject req, Actor a, float now = 0)
+    {
+        if (a == null || !a.alive || a.hidden >= 0 || stage == "dawn") return null;
+        bool onFoot = a.riding < 0;
+        int Int(string k, int def = -1) => req[k] != null && req[k].Type == JTokenType.Integer ? (int)req[k] : def;
+        switch ((string)req["k"])
+        {
+            case "machine":
+            {
+                int id = Int("id", 0);
+                if (id < 0 || id >= machines.Count || shakenMachines.Contains(id) || wallet < PRICE.machine || !onFoot) return null;
+                var f = MachineFront(id);
+                if (!Near(a, f.x, f.z, RANGE.machine)) return null;
+                var e = Ev("machine", a.id); e["id"] = id; return e;
+            }
+            case "rent":
+            {
+                int st = Int("station", NearestStation(a.x, a.z));
+                if (st < 0 || st >= stations.Count || !onFoot || wallet < PRICE.bike) return null;
+                var f = StationFront(st);
+                if (!Near(a, f.x, f.z, RANGE.station)) return null;
+                var b = bikes.Where(o => o.locked && slots[o.slot].station == st).OrderBy(o => G.Hypot(o.x - a.x, o.z - a.z)).FirstOrDefault();
+                if (b == null) return null;
+                var e = Ev("rent", a.id); e["bike"] = b.id; return e;
+            }
+            case "mount":
+            {
+                int id = Int("bike");
+                if (id < 0 || id >= bikes.Count) return null;
+                var b = bikes[id];
+                if (b.locked || b.rider >= 0 || !onFoot || !Near(a, b.x, b.z, RANGE.mount)) return null;
+                var e = Ev("mount", a.id); e["bike"] = b.id; return e;
+            }
+            case "park":
+            {
+                var b = BikeOf(a.id);
+                if (b == null || req["x"] == null || req["z"] == null || req["yaw"] == null) return null;
+                float x = (float)req["x"], z = (float)req["z"], yaw = (float)req["yaw"];
+                // The rider reports its own pose; it must be on an open cell near where we last saw it.
+                if (!L.IsOpen(L.OpenCellAt(x, z)) || G.Hypot(x - a.x, z - a.z) > 4) return null;
+                var e = Ev("park", a.id); e["bike"] = b.id; e["x"] = R(x, 2); e["z"] = R(z, 2); e["yaw"] = R(yaw, 3); return e;
+            }
+            case "dock":
+            {
+                int st = NearestStation(a.x, a.z), slot = FreeSlot(st);
+                var b = BikeOf(a.id);
+                var f = StationFront(st);
+                if (b == null || slot < 0 || !Near(a, f.x, f.z, RANGE.station + 1)) return null;
+                var e = Ev("dock", a.id); e["bike"] = b.id; e["slot"] = slot; return e;
+            }
+            case "take":
+            {
+                var name = (string)req["item"];
+                if (name == null || !items.TryGetValue(name, out var it) || !it.ground || it.holder >= 0 || !onFoot || !Near(a, it.x, it.z, RANGE.item)) return null;
+                var e = Ev("take", a.id); e["item"] = name; return e;
+            }
+            case "clue":
+            {
+                int id = Int("id");
+                if (stage != "seek" || id < 0 || id >= clues.Count || found.Contains(id) || !onFoot || !Near(a, clues[id].x, clues[id].z, RANGE.clue)) return null;
+                var e = Ev("clue", a.id); e["id"] = id; return e;
+            }
+            case "lantern":
+            {
+                var it = items["lantern"];
+                if (stage != "lantern" || it.holder >= 0 || it.ground || !onFoot || !Near(a, STALLS[0].x, STALLS[0].z, RANGE.stall)) return null;
+                return Ev("lantern", a.id);
+            }
+            case "light":
+            {
+                var f = RiverFront();
+                if (stage != "lantern" || HolderOf("lantern") != a.id || !onFoot || !Near(a, f.x, f.z, RANGE.river)) return null;
+                return Ev("light", a.id);
+            }
+            case "name":
+            {
+                int pick = Int("pick");
+                var f = RiverFront();
+                if (stage != "call" || pick < 0 || pick >= options.Length || HolderOf("lantern") != a.id || !Near(a, f.x, f.z, RANGE.river + 2)) return null;
+                var e = Ev("name", a.id); e["pick"] = pick; e["ok"] = options[pick] == vong; return e;
+            }
+            case "stare":
+            {
+                // The client counted 2 s of staring; the host checks the ghost really was there.
+                int id = Int("id");
+                if (!Dark || id < 0 || id >= patrols.Count || Breath(a.id) <= 0) return null;
+                var g = EggAt(id, now, out _);
+                if (!Near(a, g.x, g.z, (casual ? RANGE.stareCasual : RANGE.stare) + 4) || !L.Los(a.x, a.z, g.x, g.z)) return null;
+                var e = Ev("stare", a.id); e["id"] = id; return e;
+            }
+        }
+        return null;
+    }
+
+    // Host: the show starts when someone reaches the riverside spot, or after a while anyway.
+    public JObject ShowDue(IEnumerable<Actor> players, float now)
+    {
+        if (stage != "prologue" || showAt >= 0) return null;
+        var p = players.FirstOrDefault(o => o.alive && Near(o, VIEW.x, VIEW.z, RANGE.view));
+        if (p == null && now < SHOW_TIMEOUT) return null;
+        var e = Ev("show", p?.id ?? -1); e["at"] = R(now, 2); return e;
+    }
+
+    // Host: the show ends in the blackout.
+    public JObject DarkDue(float now)
+    {
+        if (stage != "prologue" || showAt < 0 || now < showAt + SHOW_LEN) return null;
+        var e = Ev("dark", -1); e["at"] = R(now, 2); return e;
+    }
+
+    // Host: anyone reaching Cô Ba's stall in the dark meets her.
+    public JObject StallReached(IEnumerable<Actor> players)
+    {
+        if (stage != "dark") return null;
+        var p = players.FirstOrDefault(o => o.alive && Near(o, STALLS[0].x, STALLS[0].z, RANGE.stall));
+        return p == null ? null : Ev("stall", p.id);
+    }
+
+    // Host: what a leaving player leaves behind; x/z is their last valid position.
+    public List<JObject> DropsFor(int id, float x, float z)
+    {
+        var o = new List<JObject>();
+        var b = BikeOf(id);
+        if (b != null) { var e = Ev("park", id); e["bike"] = b.id; e["x"] = R(b.x, 2); e["z"] = R(b.z, 2); e["yaw"] = R(b.yaw, 3); o.Add(e); }
+        int i = 0;
+        foreach (var item in Carried(id)) { var e = Ev("drop", id); e["item"] = item; e["x"] = R(x + i++ * 0.5f, 2); e["z"] = R(z, 2); o.Add(e); }
+        return o;
+    }
+
+    // Every peer: apply one host event. False when it was already applied.
+    public bool Apply(JObject ev)
+    {
+        bool changed = Reduce(ev);
+        if (changed) seq++;
+        return changed;
+    }
+
+    bool Reduce(JObject ev)
+    {
+        int by = (int)ev["by"];
+        int I(string k) => (int)ev[k];
+        switch ((string)ev["a"])
+        {
+            case "show":
+                if (stage != "prologue" || showAt >= 0) return false;
+                showAt = (float)ev["at"];
+                return true;
+            case "dark":
+                if (stage != "prologue") return false;
+                stage = "dark"; dreamAt = (float)ev["at"];
+                AddJournal("dark"); AddJournal("saja"); AddJournal("egg");
+                return true;
+            case "stall":
+                if (stage != "dark") return false;
+                stage = "seek"; AddJournal("coba");
+                return true;
+            case "clue":
+            {
+                int id = I("id");
+                if (stage != "seek" || found.Contains(id)) return false;
+                found.Add(id);
+                AddJournal("clue_" + CLUE_KINDS[clues[id].kind]);
+                if (found.Count >= clues.Count) { stage = "lantern"; AddJournal("hoadang"); }
+                return true;
+            }
+            case "lantern":
+            {
+                var it = items["lantern"];
+                if (stage != "lantern" || it.holder >= 0 || it.ground) return false;
+                it.holder = by;
+                return true;
+            }
+            case "light":
+                if (stage != "lantern" || items["lantern"].holder != by) return false;
+                items["lantern"].lit = true; stage = "call"; AddJournal("call");
+                return true;
+            case "name":
+            {
+                if (stage != "call" || items["lantern"].holder != by) return false;
+                if ((bool)ev["ok"])
+                {
+                    var l = items["lantern"];
+                    l.holder = -1; l.ground = false;
+                    stage = "dawn"; AddJournal("face");
+                }
+                else { wrongs++; breath[by] = Mathf.Max(0, Breath(by) - 1); }
+                return true;
+            }
+            case "stare":
+                if (!Dark || Breath(by) <= 0) return false;
+                breath[by] = Breath(by) - 1;
+                return true;
+            case "faint":
+                breath[by] = BREATHS;
+                return true;
+            case "money":
+                wallet += I("value");
+                return true;
+            case "machine":
+            {
+                int id = ev["id"] != null ? I("id") : 0;
+                if (id < 0 || id >= machines.Count || shakenMachines.Contains(id) || wallet < PRICE.machine) return false;
+                shakenMachines.Add(id); wallet -= PRICE.machine;
+                return true;
+            }
+            case "rent":
+            {
+                var b = bikes.ElementAtOrDefault(I("bike"));
+                if (b == null || !b.locked || wallet < PRICE.bike) return false;
+                wallet -= PRICE.bike; b.locked = false; b.rider = by; b.slot = -1; AddJournal("bike");
+                return true;
+            }
+            case "mount":
+            {
+                var b = bikes.ElementAtOrDefault(I("bike"));
+                if (b == null || b.locked || b.rider >= 0 || BikeOf(by) != null) return false;
+                b.rider = by;
+                return true;
+            }
+            case "park":
+            {
+                var b = bikes.ElementAtOrDefault(I("bike"));
+                if (b == null || b.rider != by) return false;
+                b.rider = -1; b.x = (float)ev["x"]; b.z = (float)ev["z"]; b.yaw = (float)ev["yaw"];
+                return true;
+            }
+            case "dock":
+            {
+                var b = bikes.ElementAtOrDefault(I("bike"));
+                int slot = I("slot");
+                if (b == null || b.rider != by || slot < 0 || slot >= slots.Count || bikes.Any(o => o.locked && o.slot == slot)) return false;
+                var s = slots[slot];
+                b.rider = -1; b.locked = true; b.slot = slot; b.x = s.x; b.z = s.z; b.yaw = s.yaw + Mathf.PI;
+                wallet += PRICE.deposit;
+                return true;
+            }
+            case "take":
+            {
+                if (!items.TryGetValue((string)ev["item"], out var it) || !it.ground || it.holder >= 0) return false;
+                it.holder = by; it.ground = false;
+                return true;
+            }
+            case "drop":
+            {
+                var name = (string)ev["item"];
+                if (!items.TryGetValue(name, out var it) || it.holder != by) return false;
+                it.holder = -1; it.ground = true;
+                it.x = (float)ev["x"]; it.z = (float)ev["z"];
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public JObject Snapshot()
+    {
+        var it = new JObject();
+        foreach (var kv in items) it[kv.Key] = new JArray(kv.Value.holder, kv.Value.ground ? 1 : 0, kv.Value.lit ? 1 : 0, R(kv.Value.x, 2), R(kv.Value.z, 2));
+        var br = new JObject();
+        foreach (var kv in breath) br[kv.Key.ToString()] = kv.Value;
+        return new JObject
+        {
+            ["seq"] = seq, ["stage"] = stage, ["showAt"] = showAt, ["dreamAt"] = dreamAt, ["wallet"] = wallet, ["wrongs"] = wrongs,
+            ["journal"] = new JArray(journal), ["shakenMachines"] = new JArray(shakenMachines), ["found"] = new JArray(found),
+            ["breath"] = br, ["items"] = it,
+            ["bikes"] = new JArray(bikes.Select(b => new JArray(b.id, R(b.x, 2), R(b.z, 2), R(b.yaw, 3), b.locked ? 1 : 0, b.rider, b.slot))),
+        };
+    }
+
+    // Client repair after a missed/reordered event: host state wins wholesale.
+    public void Restore(JObject s)
+    {
+        seq = (int)s["seq"]; stage = (string)s["stage"]; showAt = (float)s["showAt"]; dreamAt = (float)s["dreamAt"];
+        wallet = (int)s["wallet"]; wrongs = (int)s["wrongs"];
+        journal = s["journal"].Select(t => (string)t).ToList();
+        shakenMachines = s["shakenMachines"].Select(t => (int)t).ToList();
+        found = s["found"].Select(t => (int)t).ToList();
+        breath = ((JObject)s["breath"]).Properties().ToDictionary(p => int.Parse(p.Name), p => (int)p.Value);
+        foreach (var kv in (JObject)s["items"])
+        {
+            var a = (JArray)kv.Value;
+            items[kv.Key] = new Item { holder = (int)a[0], ground = (int)a[1] == 1, lit = (int)a[2] == 1, x = (float)a[3], z = (float)a[4] };
+        }
+        foreach (JArray b in s["bikes"])
+        {
+            var o = bikes[(int)b[0]];
+            o.x = (float)b[1]; o.z = (float)b[2]; o.yaw = (float)b[3]; o.locked = (int)b[4] == 1; o.rider = (int)b[5]; o.slot = (int)b[6];
+        }
+    }
+
+    public struct Target { public string key; public float x, z; }
+    // Navigation only points at what the group already knows.
+    public List<Target> Targets(int playerId)
+    {
+        var o = new List<Target>();
+        void Add(string k, float x, float z) => o.Add(new Target { key = k, x = x, z = z });
+        foreach (var kv in items) if (kv.Value.ground && stage != "dawn") Add("item:" + kv.Key, kv.Value.x, kv.Value.z);
+        switch (stage)
+        {
+            case "prologue": if (showAt < 0) Add("view", VIEW.x, VIEW.z); break;
+            case "dark": Add("stall", STALLS[0].x, STALLS[0].z); break;
+            case "seek": for (int i = 0; i < clues.Count; i++) if (!found.Contains(i)) Add("clue:" + i, clues[i].x, clues[i].z); break;
+            case "lantern":
+                if (HolderOf("lantern") < 0 && !items["lantern"].ground) Add("stall", STALLS[0].x, STALLS[0].z);
+                else if (HolderOf("lantern") >= 0) { var f = RiverFront(); Add("river", f.x, f.z); }
+                break;
+            case "call": { var f = RiverFront(); Add("river", f.x, f.z); break; }
+        }
+        return o;
+    }
+}

@@ -73,8 +73,8 @@ export function stepBike(L, b, ctl, dt) {
   const ox = b.x,
     oz = b.z;
   // Collide each wheel, then rebuild the frame between them.
-  const front = { x: b.x + nx * (BIKE.half + want), z: b.z + nz * (BIKE.half + want), vehicle: true, ignore: b.dyn },
-    rear = { x: b.x - nx * (BIKE.half - want), z: b.z - nz * (BIKE.half - want), vehicle: true, ignore: b.dyn };
+  const front = { x: b.x + nx * (BIKE.half + want), z: b.z + nz * (BIKE.half + want), ignore: b.dyn },
+    rear = { x: b.x - nx * (BIKE.half - want), z: b.z - nz * (BIKE.half - want), ignore: b.dyn };
   L.collide(front, BIKE.radius);
   L.collide(rear, BIKE.radius);
   let cx = (front.x + rear.x) / 2,
@@ -87,7 +87,7 @@ export function stepBike(L, b, ctl, dt) {
     if (Math.abs(d) > 1e-3) b.yaw += Math.max(-0.25, Math.min(0.25, d)) * Math.min(1, dt * 30);
   }
   // Keep the centre itself legal too (narrow gaps between wheel probes).
-  const centre = { x: cx, z: cz, vehicle: true, ignore: b.dyn };
+  const centre = { x: cx, z: cz, ignore: b.dyn };
   L.collide(centre, BIKE.radius);
   cx = centre.x;
   cz = centre.z;

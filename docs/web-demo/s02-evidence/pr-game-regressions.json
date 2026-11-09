@@ -1,0 +1,13 @@
+{
+  "posePackets": 20,
+  "invalidRequests": 12,
+  "frames": 20,
+  "replayRounds": 3,
+  "cleanup": {
+    "world": 3,
+    "street": 3,
+    "views": 21,
+    "monster": 3,
+    "breath": 3
+  }
+}

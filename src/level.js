@@ -1,4 +1,3 @@
-import { placeInteriors, collideInteriors, interiorLOS } from './interiors.js';
 import { CELL, MAP } from './config.js';
 import { mulberry32 } from './rng.js';
 import { CITY, DRAGON_AXIS, dragonFrame, bounds, inside, closestSegment } from './geography.js';
@@ -6,7 +5,9 @@ import { APEC, APEC_SUPPORTS, MUSEUM_FOOTPRINTS, rectangle } from './landmark-da
 import { STREET_DETAILS } from './street-layout.js';
 import { BIKE_SIZE, navigationClear, wallSite } from './object-placement.js';
 import { placeQuestSites, SITE_SIZE } from './quest-sites.js';
+import { pavingHeight } from './ground-surface.js';
 import { inCarriageway, onFootway, isWalkingStreet, riversidePark, inParkLawn, bankDistance, PARK_WALK } from './street-space.js';
+import { UNITY_CITY_SEED, prepareNight1Map, finishNight1Map } from './web-demo/map/layout.js';
 
 export const BUILDING = 0,
   STREET = 1,
@@ -25,14 +26,15 @@ const OPEN_KINDS = new Set([STREET, ALLEY, PROMENADE, BRIDGE, PIER]);
 export const bridgeFrame = dragonFrame;
 
 // Real geography is static. Seed only controls objectives, hiding and blackout.
-export function generateLevel(seed) {
-  const rng = mulberry32(seed),
+export function generateLevel(seed, { night1 = true } = {}) {
+  const rng = mulberry32(night1 ? UNITY_CITY_SEED : seed),
     L = new Level(MAP.W, MAP.H, seed),
     K = L.kind;
   L.geography = CITY;
   L.frame = dragonFrame();
   const f = L.frame;
-  // Unmapped land is ground, never invented rows of tube houses.
+  // Block interiors remain ground; the shared baked geography supplies both
+  // mapped buildings and the explicitly procedural street-front terraces.
   K.fill(ALLEY);
   function polygon(points, kind, solid = false) {
     const b = bounds(points);
@@ -75,12 +77,12 @@ export function generateLevel(seed) {
   // Buildings stay in the 4 m navigation grid for pathing, but collide and block
   // sight with their real outlines (indexSolids), as they are drawn.
   const solids = [];
-  for (const b of CITY.buildings) if (b.id !== APEC.id) solids.push({ points: b.points, id: b.id });
+  for (const b of CITY.buildings) if (b.id !== APEC.id) solids.push(b.points);
   // Open pavilion: only its supports obstruct navigation. Museum rooms use
   // the same curated footprints in rendering and collision before placing props.
   solids.push(...MUSEUM_FOOTPRINTS);
   for (const [x, z] of APEC_SUPPORTS) solids.push(rectangle(x, z, 4, 4));
-  for (const p of solids) polygon(p.points || p, BUILDING, true);
+  for (const p of solids) polygon(p, BUILDING, true);
   // True-scale deck and accessible approaches; the central dragon median is solid.
   const a = f.world(f.start - f.rampWest),
     b = f.world(f.end + f.rampEast);
@@ -193,9 +195,6 @@ export function generateLevel(seed) {
   // One story instead of six identical altars: bag, cash, rental rack, the old
   // ferry landing, the mother's shrine and river release points (quest-sites.js).
   L.quest = placeQuestSites(L, rng, used, spawnRoutes);
-  placeInteriors(L, used);
-  // Enterable houses collide through their own walls and doorway (interiors.js).
-  for (const h of L.interiors) L.disableSolid(h.osmId);
   const sh = L.quest.shrine;
   // World still renders ritual sites from L.fuses; keep that contract for A.
   L.fuses.push({ id: 0, cell: sh.cell, x: sh.x, z: sh.z, nx: sh.nx, nz: sh.nz, rot: sh.rot, style: 'shrine', role: 'mother-shrine' });
@@ -207,7 +206,6 @@ export function generateLevel(seed) {
   for (const c of rng.shuffle([...cand])) {
     if (used.has(c) || L.cellDist(c, L.spawnCell) < 3) continue;
     const sides = L.solidSides(c).filter(([nx, nz]) => L.kindAt((c % L.W) - nx, Math.floor(c / L.W) - nz) === BUILDING);
-    if (!sides.length) continue;
     const [nx, nz] = rng.pick(sides),
       [cx, cz] = L.center(c),
       r = rng();
@@ -290,16 +288,25 @@ export function generateLevel(seed) {
   L.props.push({ type: 'statue', ...L.statue, r: 1.6 });
   for (const c of L.walkable) {
     const k = K[c];
-    L.light[c] = k === BRIDGE || k === PIER ? LIGHT_ON : lampCells.has(c) ? (rng() < 0.4 ? LIGHT_ON : rng() < 0.3 ? LIGHT_FLICKER : LIGHT_OFF) : LIGHT_OFF;
+    L.light[c] =
+      k === BRIDGE || k === PIER
+        ? LIGHT_ON
+        : lampCells.has(c)
+          ? rng() < 0.4
+            ? LIGHT_ON
+            : rng() < 0.3
+              ? LIGHT_FLICKER
+              : LIGHT_OFF
+          : LIGHT_OFF;
     if (L.cellDist(c, L.spawnCell) < 3) L.light[c] = LIGHT_ON;
   }
   // The vending machine panel still glows; the ghostly landing has a weak lamp.
   for (const m of L.quest.machines) L.light[m.cell] = LIGHT_ON;
   L.light[L.quest.ferry.cell] = LIGHT_FLICKER;
-  for (const h of L.interiors) for (const c of h.cells) L.light[c] = LIGHT_OFF;
   L.lampCells = [...lampCells];
   // A normal night first. Opening the bag, not loading the map, starts the blackout.
   for (const c of L.lampCells) L.light[c] = LIGHT_ON;
+  if (night1) prepareNight1Map(L);
   L.buildColliders();
   // Keep pickups off the lantern release points: their prompt would win there.
   for (const r of L.quest.release)
@@ -334,6 +341,7 @@ export function generateLevel(seed) {
       n++;
     }
   }
+  if (night1) finishNight1Map(L);
   return L;
 }
 
@@ -500,11 +508,8 @@ export class Level {
     this.polyCell = new Uint8Array(W * H); // BUILDING cell that comes from an outline
     this.solids = [];
     this.cellSolids = [];
-    this.navigationEdges = new Map();
     // Moving/parkable obstacles (bikes): circles {x, z, r}. Ghosts drift through them.
     this.dynamic = [];
-    this.interiors = [];
-    this.interiorUnlocked = new Set();
     this.size = { x: W * CELL, z: H * CELL };
   }
 
@@ -554,34 +559,25 @@ export class Level {
 
   indexSolids(polys) {
     this.cellSolids = Array.from({ length: this.W * this.H }, () => null);
-    this.navigationEdges.clear();
-    for (const item of polys) this.addSolid(item.points || item, { ...item, navigation: true });
+    for (const item of polys) this.addSolid(item.points || item, item);
   }
 
   // bridge: part of the Dragon Bridge structure; sight: false for low objects
   // that do not block line of sight.
-  addSolid(points, { bridge = false, sight = true, id = null, navigation = false } = {}) {
+  addSolid(points, { bridge = false, sight = true } = {}) {
     const m = 0.8; // largest collision radius used anywhere
     const closed = points.length > 1 && points[0][0] === points.at(-1)[0] && points[0][1] === points.at(-1)[1];
     const pts = closed ? points.slice(0, -1) : points;
     if (pts.length < 3) return;
-    const b = bounds(pts);
-    // Scenery beyond the walkable district never touches a mover.
-    if (b.x1 < -m || b.z1 < -m || b.x0 > this.size.x + m || b.z0 > this.size.z + m) return;
-    const index = this.solids.length;
-    this.solids.push({ pts, bridge, sight, navigation, x0: b.x0, z0: b.z0, x1: b.x1, z1: b.z1 });
-    if (id !== null) (this.solidIds ||= new Map()).set(id, index);
+    const b = bounds(pts),
+      id = this.solids.length;
+    this.solids.push({ pts, bridge, sight, x0: b.x0, z0: b.z0, x1: b.x1, z1: b.z1 });
     const gx0 = Math.max(0, Math.floor((b.x0 - m) / CELL)),
       gx1 = Math.min(this.W - 1, Math.floor((b.x1 + m) / CELL));
     const gz0 = Math.max(0, Math.floor((b.z0 - m) / CELL)),
       gz1 = Math.min(this.H - 1, Math.floor((b.z1 + m) / CELL));
     for (let z = gz0; z <= gz1; z++)
-      for (let x = gx0; x <= gx1; x++) (this.cellSolids[z * this.W + x] ||= []).push(index);
-  }
-
-  disableSolid(id) {
-    const i = this.solidIds?.get(id);
-    if (i !== undefined) this.solids[i].off = true;
+      for (let x = gx0; x <= gx1; x++) (this.cellSolids[z * this.W + x] ||= []).push(id);
   }
 
   // True inside a building outline or another solid cell (median, border).
@@ -589,7 +585,7 @@ export class Level {
     if (this.kind[c] === BUILDING && !this.polyCell[c]) return true;
     for (const id of this.cellSolids[c] || []) {
       const s = this.solids[id];
-      if (!s.sight || s.off) continue;
+      if (!s.sight) continue;
       if (x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1 && inside(x, z, s.pts)) return true;
     }
     return false;
@@ -610,7 +606,7 @@ export class Level {
     let moved = false;
     for (const id of this.cellSolids[this.cellAt(pos.x, pos.z)] || []) {
       const s = this.solids[id];
-      if (s.off || pos.x < s.x0 - r || pos.x > s.x1 + r || pos.z < s.z0 - r || pos.z > s.z1 + r) continue;
+      if (pos.x < s.x0 - r || pos.x > s.x1 + r || pos.z < s.z0 - r || pos.z > s.z1 + r) continue;
       const p = s.pts;
       let bd = Infinity,
         bx = 0,
@@ -651,6 +647,12 @@ export class Level {
   heightAt(x, z) {
     return this.frame ? this.frame.heightAt(x, z) : 0;
   }
+  // Top of the drawn ground (raised sidewalks, kerbs, piers; ground-surface.js)
+  // for setting visible items and props on it. Collision, player height,
+  // navigation and snapshots keep heightAt.
+  visualHeightAt(x, z) {
+    return Math.max(this.heightAt(x, z), pavingHeight(x, z));
+  }
   // Height for a mover that was at height prevY: under the high east deck it is
   // the street unless the mover came along the deck. The deck sides are solid
   // (generateLevel), so this only keeps odd placements (teleports, a dropped
@@ -674,34 +676,7 @@ export class Level {
     if (y < this.H - 1 && this.isOpen(c + W)) out.push(c + W);
     if (x > 0 && this.isOpen(c - 1)) out.push(c - 1);
     if (x < W - 1 && this.isOpen(c + 1)) out.push(c + 1);
-    const [cx, cz] = this.center(c);
-    return out.filter((n) => this.navigationEdge(c, n) && interiorLOS(this, cx, cz, ...this.center(n)));
-  }
-
-  // Two open grid centres can straddle a narrow or angled building. Reject
-  // that connection using the same exact outline as collision and rendering.
-  // Cache geometry blockers; unlocked interiors disable their solid in place.
-  navigationEdge(c, n) {
-    const key = Math.min(c, n) * 2 + (Math.abs(c - n) === this.W ? 1 : 0);
-    let blockers = this.navigationEdges.get(key);
-    if (!blockers) {
-      const [ax, az] = this.center(c), [bx, bz] = this.center(n), dx = bx - ax, dz = bz - az;
-      blockers = [];
-      for (const id of new Set([...(this.cellSolids[c] || []), ...(this.cellSolids[n] || [])])) {
-        const s = this.solids[id];
-        if (!s.navigation) continue;
-        let crosses = inside(ax, az, s.pts) || inside(bx, bz, s.pts);
-        for (let i = 0, j = s.pts.length - 1; !crosses && i < s.pts.length; j = i++) {
-          const [px, pz] = s.pts[j], [qx, qz] = s.pts[i], ex = qx - px, ez = qz - pz, den = dx * ez - dz * ex;
-          if (Math.abs(den) < 1e-9) continue;
-          const t = ((px - ax) * ez - (pz - az) * ex) / den, u = ((px - ax) * dz - (pz - az) * dx) / den;
-          crosses = t >= 0 && t <= 1 && u >= 0 && u <= 1;
-        }
-        if (crosses) blockers.push(id);
-      }
-      this.navigationEdges.set(key, blockers);
-    }
-    return blockers.every((id) => this.solids[id].off);
+    return out;
   }
 
   // Directions (pointing into the cell) of solid neighbours (buildings or water).
@@ -763,7 +738,8 @@ export class Level {
       const hd = s.nx !== 0 ? P.w / 2 : P.d / 2;
       cols.push({ minx: s.x - hw, minz: s.z - hd, maxx: s.x + hw, maxz: s.z + hd, kind: s.type });
     }
-    for (const f of this.fuses) cols.push({ minx: f.x - 0.35, minz: f.z - 0.35, maxx: f.x + 0.35, maxz: f.z + 0.35, kind: 'prop' });
+    for (const f of this.fuses)
+      cols.push({ minx: f.x - 0.35, minz: f.z - 0.35, maxx: f.x + 0.35, maxz: f.z + 0.35, kind: 'prop' });
     for (const p of this.props) {
       // Parked scooters stand at street angles: an oriented box, not the
       // axis-aligned box around it that used to snag riders on diagonal streets.
@@ -838,14 +814,12 @@ export class Level {
         }
       if (!moved) break;
     }
-    collideInteriors(this, pos, r);
     pos.x = Math.max(0.3, Math.min(this.size.x - 0.3, pos.x));
     pos.z = Math.max(0.3, Math.min(this.size.z - 0.3, pos.z));
   }
 
   // Horizontal line of sight. Only buildings and wardrobes block it; you can see across the river.
   los(ax, az, bx, bz) {
-    if (!interiorLOS(this, ax, az, bx, bz)) return false;
     const dx = bx - ax;
     const dz = bz - az;
     const len = Math.hypot(dx, dz);
@@ -918,7 +892,8 @@ export class Level {
     this.dream = true;
     this.light.fill(LIGHT_OFF);
     for (const m of this.quest.machines) this.light[m.cell] = LIGHT_ON;
-    this.light[this.quest.ferry.cell] = LIGHT_FLICKER;
+    if (this.night1) for (const s of this.night1.stalls) this.light[this.cellAt(s.x, s.z)] = LIGHT_ON;
+    else this.light[this.quest.ferry.cell] = LIGHT_FLICKER;
   }
 }
 

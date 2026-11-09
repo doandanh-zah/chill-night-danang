@@ -31,7 +31,6 @@ export function exposedBuildingEdges(buildings) {
         uz: (b[1] - a[1]) / length,
         id: building.id,
         h,
-        top: h + (building.infill ? 0.6 : h <= 45 ? 0.8 : 0),
         index: i - 1,
       };
       edges.push(e);
@@ -56,7 +55,7 @@ export function exposedBuildingEdges(buildings) {
       const along = (p) => (p[0] - e.a[0]) * e.ux + (p[1] - e.a[1]) * e.uz;
       const from = Math.max(0, Math.min(along(q.a), along(q.b))),
         to = Math.min(e.length, Math.max(along(q.a), along(q.b)));
-      if (to - from > 0.01) spans.push({ from, to, h: q.top });
+      if (to - from > 0.01) spans.push({ from, to, h: q.h });
     }
     const cuts = [...new Set([0, e.length, ...spans.flatMap((s) => [s.from, s.to])])].sort((a, b) => a - b);
     const visible = result.get(e.id) || [];
@@ -64,8 +63,8 @@ export function exposedBuildingEdges(buildings) {
       const from = cuts[i - 1],
         to = cuts[i],
         mid = (from + to) / 2;
-      const base = Math.max(0, ...spans.filter((s) => mid > s.from && mid < s.to).map((s) => s.h));
-      if (to - from < 0.01 || base >= e.top) continue;
+      const base = Math.max(0, ...spans.filter((s) => mid > s.from && mid < s.to).map((s) => s.h + (s.h <= 45 ? 0.8 : 0)));
+      if (to - from < 0.01 || base >= e.h + (e.h <= 45 ? 0.8 : 0)) continue;
       visible.push({
         a: [e.a[0] + e.ux * from, e.a[1] + e.uz * from],
         b: [e.a[0] + e.ux * to, e.a[1] + e.uz * to],

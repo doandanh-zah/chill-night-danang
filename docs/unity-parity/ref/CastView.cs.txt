@@ -1,0 +1,44 @@
+using UnityEngine;
+
+// Drives a NightCast body (Saja Số 15, the egg ghosts, Cô Ba, the cô hồn) the way
+// PlayerView and GhostView drive theirs: ghost-type rigs get the ghost's clips
+// (Idle/Drift/Hunt/Crawl/Lunge), people get the party's Move blend, each at the
+// rate their real speed needs.
+public class CastView : MonoBehaviour
+{
+    CharacterRig rig;
+    bool ghostRig;
+    string current;
+
+    public static CastView Wrap(GameObject go)
+    {
+        var v = go.GetComponent<CastView>();
+        if (!v) v = go.AddComponent<CastView>();
+        v.rig = go.GetComponentInChildren<CharacterRig>();
+        v.ghostRig = v.Has("Drift");
+        foreach (var r in go.GetComponentsInChildren<Renderer>())
+        {
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true;
+        }
+        return v;
+    }
+
+    bool Has(string s) => rig && rig.animator && rig.animator.runtimeAnimatorController && rig.animator.HasState(0, Animator.StringToHash(s));
+
+    // a: the AI's anim name ("idle", "walk", "run", "attack"); yaw in the game's convention.
+    public void Pose(Vector3 pos, float yaw, string a, float speed, string aiState = null)
+    {
+        transform.SetPositionAndRotation(pos, Quaternion.Euler(0, 180 - yaw * Mathf.Rad2Deg, 0));
+        if (!rig) return;
+        string s = ghostRig ? GhostView.StateFor(a, aiState) : a == "attack" && Has("Lunge") ? "Lunge" : "Move";
+        if (!Has(s)) s = Has("Move") ? "Move" : "Idle";
+        if (s != current)
+        {
+            if (s == "Lunge") rig.Restart(s); else rig.Play(s, current == null ? 0 : 0.3f);
+            current = s;
+        }
+        float natural = s == "Drift" ? rig.driftSpeed : s == "Hunt" ? rig.huntSpeed : s == "Crawl" ? rig.crawlSpeed : s == "Move" ? (speed > rig.walkSpeed * 1.6f ? rig.runSpeed : rig.walkSpeed) : 0;
+        rig.Drive(speed, natural > 0 && speed > 0.05f ? Mathf.Clamp(speed / natural, 0.6f, 2.4f) : 1);
+    }
+}

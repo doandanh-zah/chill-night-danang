@@ -1,0 +1,332 @@
+{
+  "source": {
+    "verifiedLive": true,
+    "commit": "ce0e0b3c00a4227a82afd5b547e50f9fdb5a4347",
+    "clean": true,
+    "readonly": "diskutil info: Media Read-Only Yes; Volume Read-Only Yes",
+    "levelSha256": "0a8958332f74c527bfb2e61b6241c42f0f7072817e9a3403d76202ae7f569c6d",
+    "grids": {
+      "kind": {
+        "cells": 120000,
+        "differingCells": 0,
+        "sha256": "bbe1ffcc584c871d4432452b7a12200a6d47539f04fada9e13fb5f2b1d6bc85b"
+      },
+      "polyCell": {
+        "cells": 120000,
+        "differingCells": 0,
+        "sha256": "f8933c1cd028ee802275635c6e264c3e060086db6929840701506a6093ec7e8d"
+      },
+      "light": {
+        "cells": 120000,
+        "differingCells": 0,
+        "sha256": "06b9463e09d7ef708d93d256d79e987ef5d4c56bc2ae787ebcd9510f1e2b1b47"
+      }
+    },
+    "solids": 11702,
+    "colliders": 3738,
+    "maxSolidDelta": 0.0004996519451196946,
+    "maxBoxDelta": 2.2737367544323206e-13,
+    "heightSamples": 206185,
+    "maxHeightDelta": 4.7683709780699246e-7,
+    "frame": {
+      "zc": 594.3543439725164,
+      "halfW": 19,
+      "deckX0": 491.84242098889035,
+      "deckX1": 1081.514830032503,
+      "angle": 0.03332537467000705
+    },
+    "files": {
+      "Assets/Scripts/Level.cs": "246af7eadf0304263e6f3caf3e80321319bf3f0632e73be6e710183bc5d6ea62",
+      "Assets/Scripts/QuestState.cs": "85ae653b6ed74ce90d8c90e783c4da8edf4c490de4b4250258ac15eb52a4c42b",
+      "Assets/Scripts/GameManager.Night.cs": "c44b71e1c5028eff613c172f629d8854d45766ad7d6ae2c8acee52946ea43d6c",
+      "Assets/Scripts/WorldFx.cs": "bbf6673329d1395363b3f03538bab86d9e1ffda0f17fc20412916e661e631700",
+      "Assets/Editor/CityImporter.cs": "d77c5396d465afde5314a402460c278abf257ee7c72b29cca3f573b5280b0744",
+      "ProjectSettings/ProjectVersion.txt": "56aead51018c992af406752e47c49e8d9458c70f00b983f4bb603b1b3afc223e"
+    }
+  },
+  "routes": [
+    {
+      "name": "view",
+      "anchor": {
+        "x": 482,
+        "z": 640
+      },
+      "endpoint": [
+        482,
+        640
+      ],
+      "anchorDistance": 0,
+      "metres": 89,
+      "continuousSamples": 445,
+      "routeSha256": "e69e9eb092ccb0dae981e0aa0e978db62bcff3fb3222c1b6a8e1d3272cac81f9"
+    },
+    {
+      "name": "clear-view",
+      "anchor": {
+        "x": 494,
+        "z": 628
+      },
+      "endpoint": [
+        494,
+        628
+      ],
+      "anchorDistance": 0,
+      "metres": 89,
+      "continuousSamples": 445,
+      "routeSha256": "496d532fc10a6abdb6f1a9cfe7a766496c3340a503a75e350ad4c887da0f128b"
+    },
+    {
+      "name": "keeper",
+      "anchor": {
+        "x": 462,
+        "z": 612
+      },
+      "endpoint": [
+        462,
+        612
+      ],
+      "anchorDistance": 0,
+      "metres": 59,
+      "continuousSamples": 295,
+      "routeSha256": "42e5e16f0429d1ff675d6b00231b460fbdcef1b186f36b7b98a4a2201caaf953"
+    },
+    {
+      "name": "stall-0-wake",
+      "anchor": {
+        "x": 451.5,
+        "z": 549.6
+      },
+      "endpoint": [
+        451,
+        550
+      ],
+      "anchorDistance": 0.6403124237432707,
+      "metres": 32,
+      "continuousSamples": 160,
+      "routeSha256": "55c7cc760f2253aaa69015ea0c67e48fd33d78679867dcf4031fb16280175237"
+    },
+    {
+      "name": "stall-1-wake",
+      "anchor": {
+        "x": 453.5,
+        "z": 437.6
+      },
+      "endpoint": [
+        453,
+        438
+      ],
+      "anchorDistance": 0.6403124237432707,
+      "metres": 142,
+      "continuousSamples": 710,
+      "routeSha256": "40faacd6cfa25294d18aba30f15d9ecc00e3fd3edd03d3f09244630a664d4e8a"
+    },
+    {
+      "name": "stall-2-wake",
+      "anchor": {
+        "x": 453.5,
+        "z": 325.6
+      },
+      "endpoint": [
+        453,
+        326
+      ],
+      "anchorDistance": 0.6403124237432707,
+      "metres": 254,
+      "continuousSamples": 1270,
+      "routeSha256": "bc1925a18f0c40f576a8a3bbf188f18eda4e5a55bdec51d1da8da4281f75990d"
+    },
+    {
+      "name": "clue-0",
+      "anchor": {
+        "x": 410,
+        "z": 380
+      },
+      "endpoint": [
+        410,
+        380
+      ],
+      "anchorDistance": 0,
+      "metres": 251,
+      "continuousSamples": 1255,
+      "routeSha256": "022e5b870cce996985a7a1e8fd6496658a80c76d3597db28c5a713fd2f956260"
+    },
+    {
+      "name": "clue-1",
+      "anchor": {
+        "x": 420,
+        "z": 444
+      },
+      "endpoint": [
+        420,
+        444
+      ],
+      "anchorDistance": 0,
+      "metres": 193,
+      "continuousSamples": 965,
+      "routeSha256": "d4d2c75241ae0e2e09b482c29403601768ad0253688cfc363ee0326032d4877c"
+    },
+    {
+      "name": "clue-2",
+      "anchor": {
+        "x": 396,
+        "z": 500
+      },
+      "endpoint": [
+        396,
+        500
+      ],
+      "anchorDistance": 0,
+      "metres": 137,
+      "continuousSamples": 685,
+      "routeSha256": "8168c88f44e45e7f99972118baa9ee86640357faaca517dfb51e6fd7fe0fd0f8"
+    },
+    {
+      "name": "clue-3",
+      "anchor": {
+        "x": 452,
+        "z": 472
+      },
+      "endpoint": [
+        452,
+        472
+      ],
+      "anchorDistance": 0,
+      "metres": 109,
+      "continuousSamples": 545,
+      "routeSha256": "a061aacce39ed781c0162acae6067db1075a0867ec019bf917f51e173c275a84"
+    },
+    {
+      "name": "clue-4",
+      "anchor": {
+        "x": 452,
+        "z": 384
+      },
+      "endpoint": [
+        452,
+        384
+      ],
+      "anchorDistance": 0,
+      "metres": 197,
+      "continuousSamples": 985,
+      "routeSha256": "f9c8bd171a2b5c3ef769a48056d05872d0e658fc7a746013da96d36e361f9f2e"
+    },
+    {
+      "name": "clue-5",
+      "anchor": {
+        "x": 452,
+        "z": 300
+      },
+      "endpoint": [
+        452,
+        300
+      ],
+      "anchorDistance": 0,
+      "metres": 281,
+      "continuousSamples": 1405,
+      "routeSha256": "99e9f7db5cfa4e8e7ea324308a73cb7a51f61167dfcce35b1df79de8e8d6a2fb"
+    },
+    {
+      "name": "clue-6",
+      "anchor": {
+        "x": 410,
+        "z": 298
+      },
+      "endpoint": [
+        410,
+        298
+      ],
+      "anchorDistance": 0,
+      "metres": 325,
+      "continuousSamples": 1625,
+      "routeSha256": "4be5d7c14774791722985a6067cbd91b8f791a8c42637a2d27696d992e3a5922"
+    },
+    {
+      "name": "clue-7",
+      "anchor": {
+        "x": 472,
+        "z": 345.12
+      },
+      "endpoint": [
+        472,
+        345
+      ],
+      "anchorDistance": 0.12000000000000455,
+      "metres": 218,
+      "continuousSamples": 1090,
+      "routeSha256": "978b097d93d5a0f96f2fec6279092562c89a4063e0d2f700398fad2b85c0aa1d"
+    },
+    {
+      "name": "clue-8",
+      "anchor": {
+        "x": 471.33795693928147,
+        "z": 480
+      },
+      "endpoint": [
+        471,
+        480
+      ],
+      "anchorDistance": 0.33795693928146875,
+      "metres": 82,
+      "continuousSamples": 410,
+      "routeSha256": "8761d96a975c7b75b7efecdc7ae59ee10f096a160d5576f3ae6bc78b6d5fe269"
+    },
+    {
+      "name": "river-0",
+      "anchor": {
+        "x": 473.7,
+        "z": 294
+      },
+      "endpoint": [
+        474,
+        294
+      ],
+      "anchorDistance": 0.30000000000001137,
+      "metres": 271,
+      "continuousSamples": 1355,
+      "routeSha256": "19917f99b3a0de87e661b0a23bfafe6abd9f13e51b60817d71e3fd597d580c39"
+    },
+    {
+      "name": "river-1",
+      "anchor": {
+        "x": 473.7,
+        "z": 366
+      },
+      "endpoint": [
+        474,
+        366
+      ],
+      "anchorDistance": 0.30000000000001137,
+      "metres": 199,
+      "continuousSamples": 995,
+      "routeSha256": "ed74faf604c47b68242f2ccf381668e7b2e8ec3ab9c665fa67f50927fa3c998a"
+    },
+    {
+      "name": "river-2",
+      "anchor": {
+        "x": 473.7,
+        "z": 398
+      },
+      "endpoint": [
+        474,
+        398
+      ],
+      "anchorDistance": 0.30000000000001137,
+      "metres": 167,
+      "continuousSamples": 835,
+      "routeSha256": "32a9a886f9be585b52efe33c4268dbe5982cd8d12c9b11b4f1e1c8d03077fd55"
+    }
+  ],
+  "bridge": [
+    {
+      "laneOffset": -10,
+      "samples": 3036,
+      "maxHeightStep": 0.011070643299171401
+    },
+    {
+      "laneOffset": 10,
+      "samples": 3036,
+      "maxHeightStep": 0.011070643299171401
+    }
+  ],
+  "limits": "Collider-driven geometry checks, no moving AI or gameplay/online/device proof."
+}

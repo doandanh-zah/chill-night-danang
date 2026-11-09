@@ -1,0 +1,11 @@
+{
+  "kind": "8-context-local-PeerJS-authority-position-fixture",
+  "snapshotClock": "wall-clock throttle at 15Hz while host simulation is accelerated",
+  "relay": false,
+  "media": false,
+  "ai": "active",
+  "clock": "host scripted dt .05, client renders real time",
+  "runs": [],
+  "errors": [],
+  "failure": "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#btn-start')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"btn-start\" data-i18n=\"start\" class=\"btn primary\">Bắt đầu</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\n    at /Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game/tools/s02-coop.mjs:25:13"
+}

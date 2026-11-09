@@ -1,0 +1,11 @@
+{
+  "name": "MPFB ghost",
+  "licence": "CC0 1.0 (human and system assets); existing Quaternius CC0 motion source",
+  "sources": [
+    "https://github.com/makehumancommunity/mpfb2",
+    "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+    "https://opengameart.org/content/animated-human-low-poly"
+  ],
+  "changes": "Adult Asian female phenotype, clothed with system assets; existing game motions retargeted, morphs baked, alpha modes repaired for WebGL. Opaque colour textures JPEG quality 92; normal maps and hair alpha retained losslessly.",
+  "sha256": "a3f5aeea0fc402a90ea4cf765524cc3eead93564421432d2671ce3298794fd51"
+}

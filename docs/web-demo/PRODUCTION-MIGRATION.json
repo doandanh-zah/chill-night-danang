@@ -1,0 +1,203 @@
+{
+  "base": "6bdc78df2ceb2def44f31bbf1cdf24f50355cb74",
+  "candidate": "f2aa36ff53e8529ebfb26d36f2d639ddf32bc844",
+  "conflicts": [
+    {
+      "path": ".gitignore",
+      "source": "origin/main"
+    },
+    {
+      "path": "CREDITS.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "DESIGN.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "HANDOFF.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "README.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "docs/LANDMARK_LIGHTING_2026-10-10.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "docs/STORY_BIBLE.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "docs/STREETS_BUILDINGS_2026-10-11.md",
+      "source": "origin/main"
+    },
+    {
+      "path": "public/assets/data/danang-streets.json",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/audio.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/building-massing.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/city.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/config.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/dragon-head.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/dragon-water.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/dragon.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/frontages.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/game.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/geography.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/i18n.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/interp.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/landmarks.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/level.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/main.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/map-data.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/monsterAI.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/navigation.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/net.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/postfx.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/quest-props.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/quest-sites.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/quest.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/sky.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/style.css",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/textures.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/voice.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "src/world.js",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "tools/bake-streets.mjs",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "tools/street-geometry.mjs",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "tools/unity-export/page.js",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-built.mjs",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-gameplay-coop.mjs",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-gameplay-driver.js",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-gameplay-solo.mjs",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-party-peerjs.mjs",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-party-scaling.mjs",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-quest-logic.mjs",
+      "source": "origin/main"
+    },
+    {
+      "path": "tools/verify-streets.mjs",
+      "source": "codex/web-demo-integration-review"
+    },
+    {
+      "path": "tools/verify-visual-dragon.mjs",
+      "source": "origin/main"
+    }
+  ],
+  "runtimePolicy": "Unity map and Night 1 runtime use reviewed integration; main-only files are retained. Production metadata, Android, API broker, Vite middleware and all scripts retained."
+}

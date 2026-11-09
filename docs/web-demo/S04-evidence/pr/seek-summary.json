@@ -1,0 +1,200 @@
+{
+  "baselineRef": "3aa8be7274339bcdc73161251b81d9a9ed1dc9d7",
+  "scenario": "seek",
+  "setup": "Labelled initial fixture: quest.stage=seek, dreamAt=0, elapsed/time=60s (casual grace45s exhausted), normal blackout/cast update. No forced AI state/position or further teleport; controller drives all measured movement. Requires S02 Night1 integration.",
+  "seed": 48271,
+  "viewport": [
+    1000,
+    700
+  ],
+  "fixedDt": 0.016666666666666666,
+  "conditions": "Independent fresh solo Game per variant; identical scripted W input + +/-8 degree yaw alternating every 6 ticks. Main automatic frames/hidden ticker paused to avoid duplicate stepping; Game.update, AI, collision, world, HUD, network timers run normally. 480 simulation ticks (8s), first30 excluded from timing summaries. totalMs includes actual update+cull+render+GPU readPixels barrier; rafIntervalMs includes browser scheduling. Neither is labelled FPS. Same current cullTiny in both variants; comparison isolates committed baseline PostFX vs no-bloom/no-warp candidate. No production or phone acceptance.",
+  "qualities": {
+    "high": {
+      "before": {
+        "start": {
+          "x": 471.79999999999995,
+          "z": 562,
+          "time": 60,
+          "elapsed": 60,
+          "stage": "seek"
+        },
+        "end": {
+          "x": 494.84898284871986,
+          "z": 561.9823264829579,
+          "time": 67.99999999999955,
+          "elapsed": 67.99999999999955,
+          "stage": "seek"
+        },
+        "distance": 23.143794985453056,
+        "aiUpdates": 480,
+        "aiDistance": 13.439999999998536,
+        "aiStates": [
+          "wander"
+        ],
+        "aiStart": {
+          "x": 462,
+          "z": 612,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.6800000000000002,
+          "t": null,
+          "w": 0
+        },
+        "aiEnd": {
+          "x": 459.7970379540983,
+          "z": 599.0072047616742,
+          "yaw": 0.32850719580532123,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.6800000000000002,
+          "t": null,
+          "w": 0
+        },
+        "eggDistance": 18.819626083968963,
+        "env": {
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+          "dpr": 1,
+          "canvas": [
+            1000,
+            700
+          ],
+          "samples": 4,
+          "passes": 3,
+          "memory": {
+            "geometries": 654,
+            "textures": 87
+          }
+        },
+        "overlay": {
+          "fade": 0,
+          "hide": true
+        },
+        "pathHash": "7e3be74da143deab6c2e733bff9db54d2050b7df071987d7561bf5fa1deebf96",
+        "summary": {
+          "simulationMs": {
+            "p50": 0.40000000037252903,
+            "p95": 2.099999999627471
+          },
+          "renderMs": {
+            "p50": 15.799999998882413,
+            "p95": 17.100000001490116
+          },
+          "totalMs": {
+            "p50": 16.40000000037253,
+            "p95": 18.200000001117587
+          },
+          "cpuSubmitMs": {
+            "p50": 3.299999998882413,
+            "p95": 3.799999998882413
+          },
+          "rafIntervalMs": {
+            "p50": 16.69999999999891,
+            "p95": 17.299999999999272
+          },
+          "calls": {
+            "p50": 591,
+            "p95": 627
+          },
+          "triangles": {
+            "p50": 467339,
+            "p95": 473908
+          }
+        }
+      },
+      "after": {
+        "start": {
+          "x": 471.79999999999995,
+          "z": 562,
+          "time": 60,
+          "elapsed": 60,
+          "stage": "seek"
+        },
+        "end": {
+          "x": 494.84898284871986,
+          "z": 561.9823264829579,
+          "time": 67.99999999999955,
+          "elapsed": 67.99999999999955,
+          "stage": "seek"
+        },
+        "distance": 23.143794985453056,
+        "aiUpdates": 480,
+        "aiDistance": 13.439999999998536,
+        "aiStates": [
+          "wander"
+        ],
+        "aiStart": {
+          "x": 462,
+          "z": 612,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.6800000000000002,
+          "t": null,
+          "w": 0
+        },
+        "aiEnd": {
+          "x": 459.7970379540983,
+          "z": 599.0072047616742,
+          "yaw": 0.32850719580532123,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.6800000000000002,
+          "t": null,
+          "w": 0
+        },
+        "eggDistance": 18.819626083968963,
+        "env": {
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+          "dpr": 1,
+          "canvas": [
+            1000,
+            700
+          ],
+          "samples": 2,
+          "passes": 2,
+          "memory": {
+            "geometries": 654,
+            "textures": 75
+          }
+        },
+        "overlay": {
+          "fade": 0,
+          "hide": true
+        },
+        "pathHash": "7e3be74da143deab6c2e733bff9db54d2050b7df071987d7561bf5fa1deebf96",
+        "summary": {
+          "simulationMs": {
+            "p50": 0.40000000037252903,
+            "p95": 2.299999998882413
+          },
+          "renderMs": {
+            "p50": 13.200000001117587,
+            "p95": 14.400000000372529
+          },
+          "totalMs": {
+            "p50": 13.799999998882413,
+            "p95": 16.40000000037253
+          },
+          "cpuSubmitMs": {
+            "p50": 3.399999998509884,
+            "p95": 3.900000000372529
+          },
+          "rafIntervalMs": {
+            "p50": 16.69999999999891,
+            "p95": 16.80000000000109
+          },
+          "calls": {
+            "p50": 578,
+            "p95": 614
+          },
+          "triangles": {
+            "p50": 467326,
+            "p95": 473895
+          }
+        }
+      }
+    }
+  }
+}

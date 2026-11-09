@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "checks": 2110,
+  "seeds": 5,
+  "contentKeys": 110,
+  "version": "vietnam-street-v1",
+  "snapshotBytes": 273,
+  "anchors": {
+    "bao": [
+      [
+        451,
+        560
+      ],
+      [
+        451,
+        584
+      ],
+      [
+        451,
+        608
+      ]
+    ],
+    "rowdy": [
+      450,
+      550
+    ],
+    "rest": [
+      450,
+      550
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "suite": "World fixture on copied combined WIP",
+  "limits": "Real WebGL on desktop Chromium; isolated World replay, not the main.js gameplay replay or phone FPS. Synthetic moving NPC marker proves renderer/scheduler re-entry, not AI difficulty.",
+  "qualities": {
+    "high": {
+      "cameraCount": 25,
+      "maxSignificantPixelFraction": 6.510416666666667e-06,
+      "replay": [
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 528,
+          "textures": 60,
+          "calls": 684
+        },
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 528,
+          "textures": 60,
+          "calls": 684
+        },
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 528,
+          "textures": 60,
+          "calls": 684
+        }
+      ],
+      "moving": {
+        "authority": 60,
+        "offscreenTicks": 8,
+        "ticks": 9,
+        "animationSeconds": 1.0166666666666666,
+        "offscreenCalls": 0,
+        "onscreenCalls": 1
+      },
+      "resize": [
+        {
+          "phase": "initial",
+          "geometries": 528,
+          "textures": 60,
+          "calls": 684
+        },
+        {
+          "phase": "resize-390x844",
+          "postRatio": 1.25,
+          "target": [
+            487.5,
+            1055
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 273
+        },
+        {
+          "phase": "resize-844x390",
+          "postRatio": 1.25,
+          "target": [
+            1055,
+            487.5
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 539
+        },
+        {
+          "phase": "resize-3840x2160",
+          "postRatio": 0.39528470752104744,
+          "target": [
+            1517.8932768808222,
+            853.8149682454625
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 586
+        },
+        {
+          "phase": "resize-1280x720",
+          "postRatio": 1,
+          "target": [
+            1280,
+            720
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 509
+        }
+      ],
+      "errors": []
+    },
+    "medium": {
+      "cameraCount": 25,
+      "maxSignificantPixelFraction": 4.340277777777778e-06,
+      "replay": [
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 488,
+          "textures": 41,
+          "calls": 639
+        },
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 488,
+          "textures": 41,
+          "calls": 639
+        },
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 488,
+          "textures": 41,
+          "calls": 639
+        }
+      ],
+      "moving": {
+        "authority": 60,
+        "offscreenTicks": 6,
+        "ticks": 7,
+        "animationSeconds": 1.0166666666666666,
+        "offscreenCalls": 0,
+        "onscreenCalls": 1
+      },
+      "resize": [
+        {
+          "phase": "initial",
+          "geometries": 488,
+          "textures": 41,
+          "calls": 639
+        },
+        {
+          "phase": "resize-390x844",
+          "postRatio": 1,
+          "target": [
+            390,
+            844
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 259
+        },
+        {
+          "phase": "resize-844x390",
+          "postRatio": 1,
+          "target": [
+            844,
+            390
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 531
+        },
+        {
+          "phase": "resize-3840x2160",
+          "postRatio": 0.3333333333333333,
+          "target": [
+            1280,
+            720
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 585
+        },
+        {
+          "phase": "resize-1280x720",
+          "postRatio": 1,
+          "target": [
+            1280,
+            720
+          ],
+          "bloom": null,
+          "geometries": 1602,
+          "textures": 144,
+          "calls": 480
+        }
+      ],
+      "errors": []
+    },
+    "low": {
+      "cameraCount": 25,
+      "maxSignificantPixelFraction": 7.71604938271605e-06,
+      "replay": [
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 365,
+          "textures": 27,
+          "calls": 482
+        },
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 365,
+          "textures": 27,
+          "calls": 482
+        },
+        {
+          "worldDisposed": true,
+          "worldDetached": true,
+          "postDisposed": true,
+          "geometries": 365,
+          "textures": 27,
+          "calls": 482
+        }
+      ],
+      "moving": {
+        "authority": 60,
+        "offscreenTicks": 4,
+        "ticks": 5,
+        "animationSeconds": 1.0166666666666666,
+        "offscreenCalls": 0,
+        "onscreenCalls": 1
+      },
+      "resize": [
+        {
+          "phase": "initial",
+          "geometries": 365,
+          "textures": 24,
+          "calls": 482
+        },
+        {
+          "phase": "resize-390x844",
+          "postRatio": 0.75,
+          "target": [
+            292.5,
+            633
+          ],
+          "bloom": null,
+          "geometries": 1521,
+          "textures": 142,
+          "calls": 215
+        },
+        {
+          "phase": "resize-844x390",
+          "postRatio": 0.75,
+          "target": [
+            633,
+            292.5
+          ],
+          "bloom": null,
+          "geometries": 1521,
+          "textures": 142,
+          "calls": 418
+        },
+        {
+          "phase": "resize-3840x2160",
+          "postRatio": 0.25,
+          "target": [
+            960,
+            540
+          ],
+          "bloom": null,
+          "geometries": 1521,
+          "textures": 142,
+          "calls": 474
+        },
+        {
+          "phase": "resize-1280x720",
+          "postRatio": 0.75,
+          "target": [
+            960,
+            540
+          ],
+          "bloom": null,
+          "geometries": 1521,
+          "textures": 142,
+          "calls": 360
+        }
+      ],
+      "errors": []
+    }
+  }
+}

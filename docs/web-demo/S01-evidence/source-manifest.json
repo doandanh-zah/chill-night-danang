@@ -1,0 +1,45 @@
+{
+  "verifiedLive": true,
+  "commit": "ce0e0b3c00a4227a82afd5b547e50f9fdb5a4347",
+  "clean": true,
+  "readonly": "diskutil info: Media Read-Only Yes; Volume Read-Only Yes",
+  "levelSha256": "0a8958332f74c527bfb2e61b6241c42f0f7072817e9a3403d76202ae7f569c6d",
+  "grids": {
+    "kind": {
+      "cells": 120000,
+      "differingCells": 0,
+      "sha256": "bbe1ffcc584c871d4432452b7a12200a6d47539f04fada9e13fb5f2b1d6bc85b"
+    },
+    "polyCell": {
+      "cells": 120000,
+      "differingCells": 0,
+      "sha256": "f8933c1cd028ee802275635c6e264c3e060086db6929840701506a6093ec7e8d"
+    },
+    "light": {
+      "cells": 120000,
+      "differingCells": 0,
+      "sha256": "06b9463e09d7ef708d93d256d79e987ef5d4c56bc2ae787ebcd9510f1e2b1b47"
+    }
+  },
+  "solids": 11702,
+  "colliders": 3738,
+  "maxSolidDelta": 0.0004996519451196946,
+  "maxBoxDelta": 2.2737367544323206e-13,
+  "heightSamples": 206185,
+  "maxHeightDelta": 4.7683709780699246e-7,
+  "frame": {
+    "zc": 594.3543439725164,
+    "halfW": 19,
+    "deckX0": 491.84242098889035,
+    "deckX1": 1081.514830032503,
+    "angle": 0.03332537467000705
+  },
+  "files": {
+    "Assets/Scripts/Level.cs": "246af7eadf0304263e6f3caf3e80321319bf3f0632e73be6e710183bc5d6ea62",
+    "Assets/Scripts/QuestState.cs": "85ae653b6ed74ce90d8c90e783c4da8edf4c490de4b4250258ac15eb52a4c42b",
+    "Assets/Scripts/GameManager.Night.cs": "c44b71e1c5028eff613c172f629d8854d45766ad7d6ae2c8acee52946ea43d6c",
+    "Assets/Scripts/WorldFx.cs": "bbf6673329d1395363b3f03538bab86d9e1ffda0f17fc20412916e661e631700",
+    "Assets/Editor/CityImporter.cs": "d77c5396d465afde5314a402460c278abf257ee7c72b29cca3f573b5280b0744",
+    "ProjectSettings/ProjectVersion.txt": "56aead51018c992af406752e47c49e8d9458c70f00b983f4bb603b1b3afc223e"
+  }
+}

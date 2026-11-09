@@ -53,7 +53,7 @@ Attribution is not required but given gladly.
 | crying woman.wav | AlucardsBride | https://freesound.org/people/AlucardsBride/sounds/172738/ | CC0: recorded female sobbing, riverside/positional crying; public HQ preview normalized, filtered and converted to mono MP3 |
 | Evil Cackle Laugh 2 | AuraVoice / Nocturnal_Vanguard | https://opengameart.org/content/evil-cackle-laugh-2 | CC0: main female chase cackle, layered with uneven reflections and a quiet double |
 | Ghostly Cackle Laugh 1 | AuraVoice / Nocturnal_Vanguard | https://opengameart.org/content/ghostly-cackle-laugh-1 | CC0: quieter answering female ghost laughter layered behind Evil Cackle Laugh 2 |
-| Animated Human | Quaternius | https://opengameart.org/content/animated-human-low-poly | Survivors and the ghost (white áo dài and hair added in code). Eight survivor looks are palette textures and height/build scales generated in code from this one model |
+| Animated Human | Quaternius | https://opengameart.org/content/animated-human-low-poly | Original CC0 motion source, retargeted to the MPFB player and apparition used by the Night 1 demo |
 
 Libraries: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [Vite](https://vite.dev) (MIT).
 Font: [VT323](https://fonts.google.com/specimen/VT323) (OFL), loaded from Google Fonts.
@@ -78,3 +78,19 @@ Note: Quaternius now publishes its own Quaternius Asset License v1.0 (no
 redistribution of the assets); check the licence inside any new Quaternius
 download before committing it. The Animated Human above was obtained as CC0
 from OpenGameArt.
+
+## Realism props (2026-10-14)
+
+- Small Plastic Torch — Abiyyu Panggalih (Abiyyu_xyz), https://polyhaven.com/a/small_plastic_torch; CC0 1.0. Converted to GLB, resized for gameplay, materials adapted to the game lighting.
+- Wooden Crate 01 — James Ray Cock, https://polyhaven.com/a/wooden_crate_01; CC0 1.0. Converted to GLB, resized for gameplay, materials adapted to the game lighting.
+- Brass Pot 01 — Rico Cilliers, https://polyhaven.com/a/brass_pot_01; CC0 1.0. Converted to GLB, resized for gameplay, materials adapted to the game lighting.
+
+Bottle, folded illustrative map, fictional prop banknotes, canvas bag details, ticket and floral hair clip are authored geometry and canvas graphics. They do not reproduce real banknotes or commercial labels.
+
+## MPFB characters (2026-10-17)
+
+Player and female apparition use MakeHuman/MPFB human mesh and CC0 system assets: Asian skin presets, eyes, eyebrows, short/long hair, casual clothing and shoes. Sources: [MPFB](https://github.com/makehumancommunity/mpfb2), [system assets and CC0 manifest](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html), [eyes](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data/eyes). MPFB is a build tool; its executable/add-on code is not distributed in the game.
+
+Changes: adult phenotypes generated in Blender, morphs baked, five existing Quaternius motions retargeted, WebGL alpha modes corrected, opaque colour maps compressed to JPEG; runtime hand grips and ghost colouring. The ghost's white outfit and animated robe panels are an artistic interpretation, not a scanned áo dài. See per-model licence and SHA256 files in `public/assets/models/realism/`.
+
+The earlier female-voice and ambient-composition credits above describe retained assets/source. Night 1 currently uses its reviewed ambience and nonverbal street-event sound design; the earlier sparse music/chase and recorded female-voice hooks are deferred, rather than silently mixed into the new story.

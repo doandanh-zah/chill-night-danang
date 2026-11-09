@@ -1,0 +1,14 @@
+{
+  "source": "https://polyhaven.com/a/wooden_crate_01",
+  "name": "Wooden Crate 01",
+  "licence": "CC0 1.0",
+  "authors": [
+    "James Ray Cock"
+  ],
+  "polycount": 6576,
+  "resolution": "1k",
+  "downloadedAt": "2026-10-13T19:42:14.312Z",
+  "bytes": 2277087,
+  "runtimeFile": "assets/models/realism/crate.glb",
+  "modifications": "Repacked glTF as GLB; JPEG textures at quality 88."
+}

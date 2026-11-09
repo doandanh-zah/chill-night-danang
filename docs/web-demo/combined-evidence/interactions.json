@@ -1,0 +1,66 @@
+{
+  "kind": "runtime-interaction-fixtures",
+  "fixtures": [
+    "initial dark event",
+    "actor positions",
+    "late night timeout",
+    "call setup"
+  ],
+  "runs": [
+    {
+      "mode": "casual",
+      "touch": false,
+      "checks": {
+        "noEarlyLoss": true,
+        "gazeCostsOne": true,
+        "gazeCooldown": true,
+        "wrongCostsOne": true,
+        "namingReopens": true,
+        "faintRefills": true,
+        "faintNotElimination": true,
+        "safeWake": true,
+        "carrierRetained": true,
+        "jumpBudget": true,
+        "timeout": true,
+        "realNameButtons": true,
+        "numberKeys": true
+      },
+      "replay": {
+        "stage": "prologue",
+        "alive": true,
+        "breaths": 3,
+        "naming": false,
+        "stalls": 3,
+        "hasLegacy": false
+      }
+    },
+    {
+      "mode": "horror",
+      "touch": true,
+      "checks": {
+        "noEarlyLoss": true,
+        "gazeCostsOne": true,
+        "gazeCooldown": true,
+        "wrongCostsOne": true,
+        "namingReopens": true,
+        "faintRefills": true,
+        "faintNotElimination": true,
+        "safeWake": true,
+        "carrierRetained": true,
+        "jumpBudget": true,
+        "timeout": true,
+        "realNameButtons": true,
+        "numberKeys": false
+      },
+      "replay": {
+        "stage": "prologue",
+        "alive": true,
+        "breaths": 3,
+        "naming": false,
+        "stalls": 3,
+        "hasLegacy": false
+      }
+    }
+  ],
+  "errors": []
+}

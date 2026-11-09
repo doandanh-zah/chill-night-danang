@@ -1,12 +1,11 @@
 import * as THREE from 'three';
-import { CITY, DRAGON_AXIS, HAN_AXIS, LY_AXIS, bounds, roadDistance, inside, closestSegment } from './geography.js';
+import { CITY, DRAGON_AXIS, bounds, roadDistance, inside } from './geography.js';
 import { GeoBuilder } from './world.js';
 import { mulberry32 } from './rng.js';
 import { buildingHash, buildingHeight, exposedBuildingEdges } from './building-massing.js';
-import { skylineTexture, tubeHouseTextures, TUBE_VARIANTS, grassTexture } from './textures.js';
-import { FLOOR } from './map-data.js';
+import { skylineTexture, landmarkFlagTexture, grassTexture } from './textures.js';
 import { FRONTAGES, SIGN_NAMES, SIGN_COLUMNS, SIGN_ROWS } from './frontages.js';
-import { APEC, ADMIN_CENTRE, FLAG_TOWER, NOVOTEL } from './landmark-data.js';
+import { APEC } from './landmark-data.js';
 import { STREET_DETAILS } from './street-layout.js';
 import { inCarriageway, onDragonApproach, isWalkingStreet, riversidePark } from './street-space.js';
 
@@ -77,77 +76,6 @@ function clippedStrip(builder, a, b, width, y, keep, uvScale, piece = 1) {
     }
   }
 }
-// OSM bridge ways without their own model: flyovers, footbridges, short spans.
-// Big river bridges (and their sidewalk ways) are modelled elsewhere.
-const MODELLED = [DRAGON_AXIS, HAN_AXIS, LY_AXIS];
-export function minorBridges() {
-  const river = CITY.waters.find((w) => w.id === 'relation/1891359');
-  return CITY.roads.filter((r) => {
-    if (!r.bridge || /Rồng|Sông Hàn|Trần Thị Lý|Nguyễn Văn Trỗi/.test(r.name)) return false;
-    // Unnamed sidewalks running along a modelled bridge.
-    return !MODELLED.some((axis) => r.points.every((p) => roadDistance(p[0], p[1], [axis.a, axis.b]).d < 26));
-  }).map((r) => {
-    const length = r.points.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - r.points[i - 1][0], p[1] - r.points[i - 1][1]) : 0), 0);
-    const mid = r.points[Math.floor(r.points.length / 2)];
-    const water = river && inside(mid[0], mid[1], river.points);
-    // Flyovers reach 6.5 m (estimate); water spans an arched 1.6 m; land
-    // footbridges/culverts stay at kerb height. Heights are not surveyed.
-    const peak = /Cầu vượt/i.test(r.name) ? 6.5 : water ? 1.6 : 0.35;
-    const ramp = Math.min(length / 2, peak > 3 ? 70 : 8);
-    return { road: r, length, peak, ramp };
-  });
-}
-function bridgeHeight(b, s) {
-  const e = Math.min(s, b.length - s);
-  if (e >= b.ramp) return b.peak;
-  const t = Math.max(0, e / b.ramp);
-  return b.peak * t * t * (3 - 2 * t);
-}
-function buildMinorBridges(w) {
-  const deck = new GeoBuilder(),
-    sides = new GeoBuilder(),
-    rails = new GeoBuilder();
-  let count = 0;
-  for (const b of minorBridges()) {
-    count++;
-    const r = b.road,
-      half = r.width / 2 + (foot(r) ? 0.3 : 1.5);
-    let s = 0;
-    for (let i = 1; i < r.points.length; i++) {
-      const a = r.points[i - 1],
-        c = r.points[i],
-        len = Math.hypot(c[0] - a[0], c[1] - a[1]);
-      if (len < 0.05) continue;
-      const nx = -(c[1] - a[1]) / len,
-        nz = (c[0] - a[0]) / len;
-      for (let d = 0; d < len; d += 4) {
-        const e = Math.min(len, d + 4),
-          p = [a[0] + ((c[0] - a[0]) * d) / len, a[1] + ((c[1] - a[1]) * d) / len],
-          q = [a[0] + ((c[0] - a[0]) * e) / len, a[1] + ((c[1] - a[1]) * e) / len];
-        const yp = bridgeHeight(b, s + d) + 0.13,
-          yq = bridgeHeight(b, s + e) + 0.13;
-        strip(deck, p, q, half * 2, yp, yq);
-        for (const side of [-1, 1]) {
-          const P = [p[0] + nx * half * side, p[1] + nz * half * side],
-            Q = [q[0] + nx * half * side, q[1] + nz * half * side];
-          // Fascia from the deck down to ground/water, then a parapet rail.
-          sides.quad([P[0], Math.min(0, yp - 1.2), P[1]], [Q[0], Math.min(0, yq - 1.2), Q[1]], [Q[0], yq, Q[1]], [P[0], yp, P[1]], [nx * side, 0, nz * side], [
-            [0, 0],
-            [1, 0],
-            [1, 1],
-            [0, 1],
-          ]);
-          strip(rails, P, Q, 0.12, yp + 1.05, yq + 1.05);
-        }
-      }
-      s += len;
-    }
-  }
-  w.add(new THREE.Mesh(deck.build(), w.mat({ map: w.tex.road_color, color: 0x6d7076, roughness: 0.9, side: THREE.DoubleSide })));
-  w.add(new THREE.Mesh(sides.build(), w.mat({ map: w.tex.concrete_color, color: 0x8f8b82, roughness: 0.95, side: THREE.DoubleSide })));
-  w.add(new THREE.Mesh(rails.build(), w.mat({ color: 0xb9bdb8, metalness: 0.5, roughness: 0.5, side: THREE.DoubleSide })));
-  w.minorBridgeCount = count;
-}
 // Rows of [x0, x1] spans (one per metre of z) as one smooth surface: matching
 // spans of neighbouring rows are joined by trapezoids instead of 1 m steps.
 function spanSurface(builder, rows, spansOf, y, uvScale) {
@@ -168,6 +96,7 @@ function spanSurface(builder, rows, spansOf, y, uvScale) {
   }
 }
 export function buildCityGround(w) {
+  const stack = (mat, factor, units) => Object.assign(mat, { polygonOffset: true, polygonOffsetFactor: factor, polygonOffsetUnits: units });
   const t = w.tex,
     L = w.level;
   // Exact river outline cut out of land; river is lower than the quays.
@@ -184,7 +113,8 @@ export function buildCityGround(w) {
   const islandMat = w.mat({ map: t.concrete_color, color: 0x535450, roughness: 1 });
   for (const water of CITY.waters)
     for (const island of water.holes || []) w.add(new THREE.Mesh(polygonGeometry(island), islandMat)).position.y = -0.04;
-  const parkMat = w.mat({ map: grassTexture(), color: 0x8a9a84, roughness: 1 });
+  const grass = grassTexture();
+  const parkMat = w.mat({ map: grass, color: 0x8a9a84, roughness: 1 });
   for (const p of CITY.parks) w.add(new THREE.Mesh(polygonGeometry(p.points), parkMat)).position.y = 0.015;
   const markings = new GeoBuilder(),
     kerb = new GeoBuilder(),
@@ -230,7 +160,6 @@ export function buildCityGround(w) {
       }
     }
   }
-  w.roadStats = { joined: true, drawnUnderRamp: 0, approachCutArea: CITY.streets.stats.approachCutArea, carriageBoundaries: CITY.streets.carriage.reduce((n, p) => n + p.length, 0) };
   // Trace the outside of the unified carriageway: junction mouths stay open,
   // and kerbs wrap the block corners instead of crossing the next street.
   for (const polygon of CITY.streets.carriage)
@@ -243,24 +172,24 @@ export function buildCityGround(w) {
             [-(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len], [[0, 0], [len / 5, 0], [len / 5, 0.15], [0, 0.15]]);
       }
   const pavingMat = w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xaaa39a, roughness: 1 });
-  w.add(new THREE.Mesh(surfaceGeometry(CITY.streets.sidewalk, 2.2), pavingMat)).position.y = 0.14;
+  w.addTiled(new THREE.Mesh(surfaceGeometry(CITY.streets.sidewalk, 2.2), pavingMat)).position.y = 0.14;
   // Warm granite setts for the walking street, distinct from grey sidewalks.
-  w.add(
+  w.addTiled(
     new THREE.Mesh(
       surfaceGeometry(CITY.streets.walking, 2.6),
       w.mat({ map: t.paving_color, normalMap: t.paving_normal, roughnessMap: t.paving_rough, color: 0xc29a7a, roughness: 0.95 }),
     ),
   ).position.y = 0.14;
-  w.add(new THREE.Mesh(zebra.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })));
+  w.addTiled(new THREE.Mesh(zebra.build(), stack(w.mat({ color: 0xc8c7b4, roughness: 0.9 }), -3, -4)), 350);
   buildRiversidePark(w, parkMat, pavingMat);
   // Night-damp asphalt: the roughness map lets lamps and torches pick out a sheen.
-  w.add(new THREE.Mesh(surfaceGeometry(CITY.streets.asphalt, 5), w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 }))).position.y = 0.02;
-  w.add(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9, side: THREE.DoubleSide })));
-  w.add(new THREE.Mesh(markings.build(), w.mat({ color: 0xd3cfb7, roughness: 0.9 })));
-  buildMinorBridges(w);
+  const asphalt = new THREE.Mesh(surfaceGeometry(CITY.streets.asphalt, 5), stack(w.mat({ map: t.road_color, normalMap: t.road_normal, roughnessMap: t.road_rough, color: 0x72767c, roughness: 0.82 }), -1, -1));
+  asphalt.name = 'street-asphalt';
+  w.addTiled(asphalt).position.y = 0.02;
+  w.addTiled(new THREE.Mesh(kerb.build(), w.mat({ color: 0xaaa9a0, roughness: 0.9, side: THREE.DoubleSide })), 600);
+  w.addTiled(new THREE.Mesh(markings.build(), stack(w.mat({ color: 0xd3cfb7, roughness: 0.9 }), -3, -4)), 450);
   // Ramps follow the same profile as collision/players, and meet the street.
   const ramps = new GeoBuilder(),
-    walls = new GeoBuilder(),
     edges = new GeoBuilder(),
     lines = new GeoBuilder();
   for (const [start, end] of [
@@ -278,16 +207,6 @@ export function buildCityGround(w) {
         const ap = f.world(s, d),
           bp = f.world(e, d);
         strip(edges, [ap.x, ap.z], [bp.x, bp.z], 0.5, ya + 0.35, yb + 0.35);
-        // Retaining wall closes the gap between ramp edge and street below.
-        const wa = f.world(s, d < 0 ? -19 : 19),
-          wb = f.world(e, d < 0 ? -19 : 19),
-          out = d < 0 ? -1 : 1;
-        walls.quad([wa.x, -0.05, wa.z], [wb.x, -0.05, wb.z], [wb.x, yb + 0.6, wb.z], [wa.x, ya + 0.6, wa.z], [-DRAGON_AXIS.uz * out, 0, DRAGON_AXIS.ux * out], [
-          [s / 4, 0],
-          [e / 4, 0],
-          [e / 4, (yb + 0.65) / 4],
-          [s / 4, (ya + 0.65) / 4],
-        ]);
       }
       for (const d of [-5.2, -10.5, 5.2, 10.5])
         if (Math.floor((s - start) / 4) % 3 !== 2) {
@@ -297,10 +216,13 @@ export function buildCityGround(w) {
         }
     }
   }
-  w.add(new THREE.Mesh(ramps.build(), w.mat({ map: t.road_color, color: 0x73767c, side: THREE.DoubleSide })));
+  const ramp = new THREE.Mesh(ramps.build(), stack(w.mat({ map: t.road_color, color: 0x73767c, side: THREE.DoubleSide }), -2, -2));
+  ramp.name = 'dragon-approach-surface';
+  w.add(ramp);
   w.add(new THREE.Mesh(edges.build(), w.mat({ color: 0xc1bdac })));
-  w.add(new THREE.Mesh(walls.build(), w.mat({ map: t.concrete_color, color: 0x9a968b, roughness: 0.95, side: THREE.DoubleSide })));
-  w.add(new THREE.Mesh(lines.build(), w.mat({ color: 0xd8d1ba })));
+  const rampLines = new THREE.Mesh(lines.build(), stack(w.mat({ color: 0xd8d1ba }), -3, -4));
+  rampLines.name = 'dragon-approach-markings';
+  w.add(rampLines);
   // Visible perimeter: construction fencing, distinct from real buildings.
   const fence = new GeoBuilder();
   const landAt = (x, z) => !CITY.waters.some((w) => inside(x, z, w.points) && !(w.holes || []).some((h) => inside(x, z, h)));
@@ -313,277 +235,32 @@ export function buildCityGround(w) {
     for (let z = 8; z < L.size.z - 8; z += 4) {
       if (landAt(x, z + 2)) fence.box(x, 0, z, x + 1, 1.3, Math.min(z + 4, L.size.z - 8), 'xXY');
     }
-  w.add(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })));
+  // The ground under the raised east end of the Dragon Bridge is fenced off,
+  // matching the solid sides in level.js (no walking under, then up, the deck).
+  for (let s = f.start - f.rampWest; s < f.end + f.rampEast; s += 2)
+    for (const side of [-1, 1]) {
+      const d = side * (f.halfW + 0.3),
+        a = f.world(s, d),
+        b = f.world(s + 2, d);
+      const ha = f.heightAt(f.world(s).x, f.world(s).z),
+        hb = f.heightAt(f.world(s + 2).x, f.world(s + 2).z);
+      if (Math.max(ha, hb) < 0.45 || (!landAt(a.x, a.z) && !landAt(b.x, b.z))) continue;
+      // Low on the ramp it is the embankment's side; higher up a 1.4 m fence.
+      const ya = Math.min(1.4, ha),
+        yb = Math.min(1.4, hb);
+      const n = [-(b.z - a.z) / 2, 0, (b.x - a.x) / 2];
+      const uv = [
+        [0, 0],
+        [0.5, 0],
+        [0.5, yb / 4],
+        [0, ya / 4],
+      ];
+      fence.quad([a.x, 0, a.z], [b.x, 0, b.z], [b.x, yb, b.z], [a.x, ya, a.z], n, uv);
+      fence.quad([b.x, 0, b.z], [a.x, 0, a.z], [a.x, ya, a.z], [b.x, yb, b.z], [-n[0], 0, -n[2]], uv);
+    }
+  w.addTiled(new THREE.Mesh(fence.build(), w.mat({ map: t.steel_color, color: 0x555d5a, roughness: 0.85 })), 700);
   buildStreetNames(w);
   buildStreetDetails(w);
-}
-
-
-// ---------- B's enterable buildings ----------
-// `level.interiors` (owned by B/E) lists enterable footprints. Accepted entries:
-// 'way/123' | { osmId | buildingId | id (string), door?: {x, z, edge?, width?} | [x, z],
-// doorWidth?, edge? } — the shape E's interiors.js emits ({ id: n, osmId, door }).
-// Each listed footprint keeps a real opening in its street wall: no facade,
-// shutter or sign is drawn across it. Interiors themselves are not built here.
-export const DOOR_HEIGHT = 2.6;
-export function interiorDoors(level) {
-  const doors = new Map();
-  for (const entry of level?.interiors || []) {
-    const id = typeof entry === 'string' ? entry : entry?.osmId ?? entry?.buildingId ?? (typeof entry?.id === 'string' ? entry.id : null);
-    if (!id) continue;
-    const d = (typeof entry === 'object' && (entry.door || entry.entrance)) || {};
-    doors.set(id, { x: d.x ?? d[0], z: d.z ?? d[1], width: entry.doorWidth ?? d.width, edge: entry.edge ?? d.edge });
-  }
-  return doors;
-}
-// Opening [u0, u1] along an edge from a to b; centred unless a door point is given.
-export function doorSpan(door, a, b, len) {
-  const width = Math.min(door.width || 1.6, len - 0.6);
-  let c = len / 2;
-  if (Number.isFinite(door.x) && Number.isFinite(door.z))
-    c = ((door.x - a[0]) * (b[0] - a[0]) + (door.z - a[1]) * (b[1] - a[1])) / len;
-  c = Math.max(width / 2 + 0.3, Math.min(len - width / 2 - 0.3, c));
-  return [c - width / 2, c + width / 2];
-}
-function nearestEdge(points, door) {
-  let best = 0,
-    distance = Infinity;
-  for (let i = 0; i < points.length; i++) {
-    const d = closestSegment(door.x, door.z, points[i], points[(i + 1) % points.length]).d;
-    if (d < distance) (distance = d), (best = i);
-  }
-  return best;
-}
-
-// ---------- invented tube houses (tools/infill.mjs) ----------
-const TUBE_PAINT = [0xf1ede0, 0xf0dc9c, 0xcadde6, 0xd5e8d2, 0xf0cdbf, 0xe4e4de, 0xe6cf8f, 0xc6d3e2, 0xf6f1e6, 0xe0c3a0, 0xb9d5c8, 0xe9b9a8];
-const CANOPY = [0x2f4c47, 0x5e4033, 0x34465a, 0x6b6b5e].map((c) => new THREE.Color(c));
-const WHITE = new THREE.Color(0xffffff);
-// Roofs share the wall mesh (vertex colour) to save one draw call per chunk.
-const ROOF = new THREE.Color(0x555852);
-const playable = (x, z, level) => x > 0 && z > 0 && x < level.size.x && z < level.size.z;
-function prism(builder, c, u, radius, length, y) {
-  // Horizontal hexagonal tank (bồn nước inox) lying along u.
-  const [ux, uz] = u,
-    nx = -uz,
-    nz = ux,
-    ring = (s) =>
-      Array.from({ length: 6 }, (_, k) => {
-        const a = (k / 6) * Math.PI * 2;
-        return [c[0] + ux * s + nx * Math.cos(a) * radius, y + radius + Math.sin(a) * radius, c[1] + uz * s + nz * Math.cos(a) * radius];
-      });
-  const r0 = ring(-length / 2),
-    r1 = ring(length / 2);
-  for (let k = 0; k < 6; k++) {
-    const j = (k + 1) % 6,
-      a = (k + 0.5) / 6 * Math.PI * 2;
-    builder.quad(r0[k], r1[k], r1[j], r0[j], [nx * Math.cos(a), Math.sin(a), nz * Math.cos(a)], [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ]);
-  }
-  for (const [r, sign] of [
-    [r0, -1],
-    [r1, 1],
-  ])
-    for (const k of [0, 3])
-      builder.quad(r[k], r[k + 1], r[k + 2], r[(k + 3) % 6], [ux * sign, 0, uz * sign], [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-        [0, 1],
-      ]);
-}
-// Footprints (OSM + infill) hashed by 32 m cell, with their roof heights.
-let footprintCells = null;
-function covered(self, x, z, height) {
-  if (!footprintCells) {
-    footprintCells = new Map();
-    for (const b of CITY.buildings) {
-      const box = bounds(b.points);
-      for (let ix = Math.floor(box.x0 / 32); ix <= Math.floor(box.x1 / 32); ix++)
-        for (let iz = Math.floor(box.z0 / 32); iz <= Math.floor(box.z1 / 32); iz++) {
-          const key = `${ix},${iz}`;
-          if (!footprintCells.has(key)) footprintCells.set(key, []);
-          footprintCells.get(key).push({ b, box });
-        }
-    }
-  }
-  // A lower neighbour still leaves the upper part exposed; count it as open.
-  return (footprintCells.get(`${Math.floor(x / 32)},${Math.floor(z / 32)}`) || []).some(
-    ({ b, box }) => b !== self && x >= box.x0 && x <= box.x1 && z >= box.z0 && z <= box.z1 && (b.height ?? 10) >= height - 0.5 && inside(x, z, b.points),
-  );
-}
-function buildTubeHouse(w, lot, chunkAt, interiors) {
-  const I = lot.infill,
-    [f0, f1, b1, b0] = lot.points,
-    [ux, uz] = I.u,
-    [nx, nz] = I.n,
-    W = I.width;
-  const cx = (f0[0] + b1[0]) / 2,
-    cz = (f0[1] + b1[1]) / 2,
-    chunk = chunkAt(cx, cz),
-    near = playable(cx, cz, w.level);
-  const h = lot.height,
-    top = h + FLOOR.parapet,
-    g = FLOOR.ground;
-  const pick = I.row * 7 + I.lot * 13 + I.style;
-  const paint = new THREE.Color(TUBE_PAINT[pick % TUBE_PAINT.length]);
-  const n = [nx, 0, nz];
-  const at = (u, y, out = 0) => [f0[0] + ux * u + nx * out, y, f0[1] + uz * u + nz * out];
-  const back = (u, y) => [b0[0] + ux * u, y, b0[1] + uz * u];
-  const face = (builder, u0, u1, y0, y1, uv, color, out = 0) =>
-    builder.quad(at(u0, y0, out), at(u1, y0, out), at(u1, y1, out), at(u0, y1, out), n, uv, color);
-  const col = (v, u0 = 0, u1 = 1) => [(v + u0) / TUBE_VARIANTS + 0.002, (v + u1) / TUBE_VARIANTS - 0.002];
-  w.cityStats.infill++;
-  // Ground storey, with a gap when B lists this lot as enterable.
-  const gv = (I.style * 3 + I.lot) % TUBE_VARIANTS,
-    groundPaint = paint.clone().lerp(WHITE, 0.55);
-  const door = interiors.get(lot.id);
-  const span = door ? doorSpan(door, f0, f1, W) : null;
-  const groundPart = (u0, u1, y0, y1) => {
-    const [c0, c1] = col(gv, u0 / W, u1 / W);
-    // Far districts: plain painted base, no extra facade mesh per chunk.
-    if (!near)
-      return face(chunk.walls, u0, u1, y0, y1, [
-        [u0 / 3, y0 / 3],
-        [u1 / 3, y0 / 3],
-        [u1 / 3, y1 / 3],
-        [u0 / 3, y1 / 3],
-      ], groundPaint.clone().multiplyScalar(0.7), 0.01);
-    face(chunk.tubeGround, u0, u1, y0, y1, [
-      [c0, y0 / g],
-      [c1, y0 / g],
-      [c1, y1 / g],
-      [c0, y1 / g],
-    ], groundPaint, 0.01);
-  };
-  if (span) {
-    w.cityStats.interiorDoors++;
-    groundPart(0, span[0], 0, g);
-    groundPart(span[1], W, 0, g);
-    groundPart(span[0], span[1], DOOR_HEIGHT, g);
-  } else groundPart(0, W, 0, g);
-  if (I.floors > 1) {
-    if (near) {
-      const [c0, c1] = col(I.style);
-      face(chunk.tubeUpper, 0, W, g, h, [
-        [c0, 0],
-        [c1, 0],
-        [c1, I.floors - 1],
-        [c0, I.floors - 1],
-      ], paint, 0.01);
-    } else
-      // Districts outside the blackout keep their lights on.
-      face(chunk.lit, 0.3, W - 0.3, g + 0.4, h - 0.3, [
-        [0, 0],
-        [W / 20, 0],
-        [W / 20, (h - g) / 40],
-        [0, (h - g) / 40],
-      ]);
-  }
-  // Low quality, far districts: front + roof only (seen from across the river).
-  const lean = !near && w.quality === 'low';
-  if (!lean)
-  face(chunk.walls, 0, W, h, top, [
-    [0, 0],
-    [W / 3, 0],
-    [W / 3, 0.2],
-    [0, 0.2],
-  ], paint.clone().multiplyScalar(0.9), 0.012);
-  // Side walls only where the neighbour in the row is lower or absent.
-  const row = CITY.infill.rows[I.row].lots;
-  const liveLots = w.__liveLots ||= new Set(CITY.infillLots.map(b => b.id));
-  const neighbourTop = (k) => {
-    const other = row[k],
-      [u0, width] = row[I.lot];
-    if (!other || !liveLots.has(`infill/${I.row}/${k}`)) return 0;
-    const touching = k < I.lot ? Math.abs(other[0] + other[1] - u0) < 0.15 : Math.abs(other[0] - (u0 + width)) < 0.15;
-    return touching ? FLOOR.ground + (other[3] - 1) * FLOOR.upper + FLOOR.parapet : 0;
-  };
-  const sideColor = paint.clone().multiplyScalar(0.74);
-  for (const [k, u] of [
-    [I.lot - 1, 0],
-    [I.lot + 1, W],
-  ]) {
-    const low = lean ? 0 : neighbourTop(k);
-    if (lean || low >= top - 0.01) continue;
-    const p = at(u, 0),
-      q = back(u, 0),
-      s = u === 0 ? -1 : 1;
-    chunk.walls.quad([p[0], low, p[2]], [q[0], low, q[2]], [q[0], top, q[2]], [p[0], top, p[2]], [ux * s, 0, uz * s], [
-      [0, low / 3],
-      [I.depth / 3, low / 3],
-      [I.depth / 3, top / 3],
-      [0, top / 3],
-    ], sideColor);
-  }
-  // Back wall only when nothing stands right behind it (back-to-back lots).
-  if (!lean && !covered(lot, (b0[0] + b1[0]) / 2 - nx * 0.9, (b0[1] + b1[1]) / 2 - nz * 0.9, top))
-  chunk.walls.quad(back(W, 0), back(0, 0), back(0, top), back(W, top), [-nx, 0, -nz], [
-    [0, 0],
-    [W / 3, 0],
-    [W / 3, top / 3],
-    [0, top / 3],
-  ], sideColor);
-  chunk.walls.quad(back(0, h), back(W, h), at(W, h), at(0, h), [0, 1, 0], [
-    [b0[0] / 3, b0[1] / 3],
-    [b1[0] / 3, b1[1] / 3],
-    [f1[0] / 3, f1[1] / 3],
-    [f0[0] / 3, f0[1] / 3],
-  ], ROOF);
-  if (!near) return;
-  // Street-side detail: sheet-metal canopy over shop floors, balconies.
-  if (!span && gv !== 4 && pick % 3) {
-    const tint = CANOPY[pick % CANOPY.length];
-    chunk.awnings.quad(at(0.15, 3.25), at(W - 0.15, 3.25), at(W - 0.15, 2.95, 1.1), at(0.15, 2.95, 1.1), [0, 1, 0], [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ], tint);
-  }
-  if ((I.style === 0 || I.style === 2) && I.floors > 1) {
-    const slab = paint.clone().multiplyScalar(0.95);
-    for (let k = 1; k < I.floors; k++) {
-      const y = g + (k - 1) * FLOOR.upper;
-      chunk.awnings.quad(at(0.2, y, 0), at(W - 0.2, y, 0), at(W - 0.2, y, 0.85), at(0.2, y, 0.85), [0, 1, 0], [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-        [0, 1],
-      ], slab);
-      face(chunk.awnings, 0.2, W - 0.2, y - 0.14, y + 0.95, [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-        [0, 1],
-      ], slab.clone().multiplyScalar(0.85), 0.85);
-    }
-  }
-  // Roof water tanks: the stainless cylinders that crown most Da Nang houses.
-  if (pick % 9 < 5 && I.depth > 6) {
-    const c = [f0[0] + ux * (W / 2) - nx * 2.6, f0[1] + uz * (W / 2) - nz * 2.6];
-    prism(chunk.tanks, c, [ux, uz], 0.42, Math.min(1.5, W - 1), h + 0.35);
-    chunk.fineMetal.box(c[0] - 0.5, h, c[1] - 0.5, c[0] + 0.5, h + 0.36, c[1] + 0.5, 'xXzZY');
-  }
-  const frontage = FRONTAGES.get(lot.id);
-  if (frontage?.name && !span) {
-    const si = SIGN_NAMES.indexOf(frontage.name),
-      u = (si % SIGN_COLUMNS) / SIGN_COLUMNS,
-      v = 1 - (Math.floor(si / SIGN_COLUMNS) + 1) / SIGN_ROWS;
-    const padU = 2 / (SIGN_COLUMNS * 256),
-      padV = 2 / (SIGN_ROWS * 64);
-    face(chunk.signs, 0.2, W - 0.2, 3.3, 3.75, [
-      [u + padU, v + padV],
-      [u + 1 / SIGN_COLUMNS - padU, v + padV],
-      [u + 1 / SIGN_COLUMNS - padU, v + 1 / SIGN_ROWS - padV],
-      [u + padU, v + 1 / SIGN_ROWS - padV],
-    ], undefined, 0.06);
-    w.cityStats.infillSigns++;
-  }
 }
 
 // A footway crossing the Dragon Bridge mouth: zebra bars on the ramp surface.
@@ -628,31 +305,36 @@ export function buildCityBuildings(w) {
     roughness: 0.87,
     side: THREE.DoubleSide,
   });
-  // Windows, shutters, signs and trim sit 1–4 cm off the wall: beyond ~30 m
-  // that is below depth precision and they flickered through the plaster
-  // (z-fighting read as skewed, broken windows). A depth bias keeps every façade
-  // layer in front of its wall at any distance.
+  // Windows, shutters, signs and trim sit 2–4 cm off the wall: far away that is
+  // below depth precision and they flickered through the plaster (z-fighting).
+  // A depth bias keeps every façade layer in front of its wall at any distance.
   const decal = (m, k = 1) => Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1 * k, polygonOffsetUnits: -2 * k });
   const winMat = decal(w.mat({ map: t.window, roughness: 0.28, metalness: 0.25, side: THREE.DoubleSide }));
   const litMat = decal(new THREE.MeshBasicMaterial({ map: skyline, color: 0xa7b5ca, side: THREE.DoubleSide }));
+  // M Landmark / Courtyard at 58 Bạch Đằng, beside the west end of Han Bridge.
+  // Self-lit facade colours keep the flag readable regardless of light direction.
+  const flagRedMat = decal(new THREE.MeshBasicMaterial({ map: landmarkFlagTexture(false), color: 0xd8d8d8, side: THREE.DoubleSide }), 3);
+  const flagFrontMat = decal(new THREE.MeshBasicMaterial({ map: landmarkFlagTexture(), color: 0xd8d8d8, side: THREE.DoubleSide }), 3);
+  const flagCrownMat = new THREE.MeshBasicMaterial({ color: 0xdde8f3, side: THREE.DoubleSide });
+  const flagRoofMat = w.mat({ color: 0x343b43, roughness: 0.8 });
   const shutterMat = decal(w.mat({ map: t.shutter, roughness: 0.65, side: THREE.DoubleSide }));
   const signMat = decal(w.mat({ map: t.sign, roughness: 0.7, side: THREE.DoubleSide }), 2);
+  const roofMat = w.mat({ color: 0x555852, roughness: 1, side: THREE.DoubleSide });
   const metalMat = decal(w.mat({ color: 0x7f8584, metalness: 0.65, roughness: 0.5, side: THREE.DoubleSide }), 2);
   const awningMat = decal(w.mat({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), 2);
-  const tube = tubeHouseTextures();
-  const tubeGroundMat = w.mat({ map: tube.ground, vertexColors: true, roughness: 0.85, side: THREE.DoubleSide });
-  const tubeUpperMat = w.mat({ map: tube.upper, vertexColors: true, roughness: 0.85, side: THREE.DoubleSide });
-  const tankMat = w.mat({ color: 0xc9ced0, metalness: 0.75, roughness: 0.32, side: THREE.DoubleSide });
   const palette = [0xc5bca5, 0xcbd4ce, 0xb7b7ae, 0xa6bac4, 0xc1a69e, 0xcec9b9];
   w.cityChunks = [];
   w.facadeDetailCounts = { decorated: 0, grilles: 0, roofUtilities: 0 };
-  const hash = (s) => {
-    let h = 2166136261;
-    for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    return h >>> 0;
-  };
-  const chunkAt = (cx, cz) => {
-    const key = `${Math.floor(cx / 200)},${Math.floor(cz / 200)}`;
+  const renderBuildings = CITY.buildings.filter(b => ![APEC.id, 'way/295178275', 'way/295178280'].includes(b.id));
+  const exposed = exposedBuildingEdges(renderBuildings);
+  for (const building of CITY.buildings) {
+    if (building.id === APEC.id || building.id === 'way/295178275' || building.id === 'way/295178280') continue;
+    const p = building.points.slice(0, -1);
+    if (p.length < 3) continue;
+    const b = bounds(p),
+      cx = (b.x0 + b.x1) / 2,
+      cz = (b.z0 + b.z1) / 2,
+      key = `${Math.floor(cx / 200)},${Math.floor(cz / 200)}`;
     let chunk = chunks.get(key);
     if (!chunk)
       chunks.set(
@@ -663,41 +345,24 @@ export function buildCityBuildings(w) {
           walls: new GeoBuilder(true),
           windows: new GeoBuilder(),
           lit: new GeoBuilder(),
+          flagRed: new GeoBuilder(),
+          flagFront: new GeoBuilder(),
+          flagCrown: new GeoBuilder(),
+          flagRoof: new GeoBuilder(),
           shutters: new GeoBuilder(),
           signs: new GeoBuilder(),
           metal: new GeoBuilder(),
           awnings: new GeoBuilder(true),
+          roof: new GeoBuilder(),
           fineMetal: new GeoBuilder(),
-          tubeGround: new GeoBuilder(true),
-          tubeUpper: new GeoBuilder(true),
-          tanks: new GeoBuilder(),
         }),
       );
-    return chunk;
-  };
-  const interiors = interiorDoors(w.level);
-  w.cityStats = { osm: 0, infill: 0, interiorDoors: 0, infillSigns: 0 };
-  const exposed = exposedBuildingEdges(CITY.buildings.filter(b => ![APEC.id, ADMIN_CENTRE.podium, FLAG_TOWER.id, NOVOTEL.podium].includes(b.id)));
-  for (const building of CITY.buildings) {
-    if ([APEC.id, ADMIN_CENTRE.podium, FLAG_TOWER.id, NOVOTEL.podium].includes(building.id)) continue;
-    if (building.infill) {
-      buildTubeHouse(w, building, chunkAt, interiors);
-      continue;
-    }
-    if (building.procedural) w.cityStats.infill++; else w.cityStats.osm++;
-    const p = building.points.slice(0, -1);
-    if (p.length < 3) continue;
-    const b = bounds(p),
-      cx = (b.x0 + b.x1) / 2,
-      cz = (b.z0 + b.z1) / 2,
-      chunk = chunkAt(cx, cz);
+    const bLandmarkWidth = b.x1 - b.x0, bLandmarkDepth = b.z1 - b.z0;
+    if (building.id === 'way/754677605') chunk.flagRoof.box(cx - 17, 150, cz - 6, cx + 17, 154, cz + 6);
     const frontage = FRONTAGES.get(building.id);
-    const entry = interiors.get(building.id);
-    if (entry && entry.edge === undefined && Number.isFinite(entry.x)) entry.edge = nearestEdge(p, entry);
     const seed = buildingHash(building.id),
       rng = mulberry32(seed);
-    const hotel = /hotel|khách sạn|Vanda/i.test(building.name),
-      church = /Nhà thờ Chính tòa/.test(building.name);
+    const church = /Nhà thờ Chính tòa/.test(building.name);
     const h = buildingHeight(building),
       floors = Math.max(1, Math.floor(h / 3.3));
     const col = new THREE.Color(church ? 0xd9919b : palette[seed % palette.length]);
@@ -714,72 +379,64 @@ export function buildCityBuildings(w) {
         n[0] *= -1;
         n[2] *= -1;
       }
-      const opening = wallBase === 0 && entry && i === (entry.edge ?? frontage.edge) && len >= 2.4 ? doorSpan(entry, a, b, len) : null;
-      if (opening) {
-        // Leave a real gap for B's enterable interiors: two jambs + lintel.
-        w.cityStats.interiorDoors++;
-        const wallPart = (u0, u1, y0, y1) =>
-          chunk.walls.quad(
-            [a[0] + dx * u0, y0, a[1] + dz * u0],
-            [a[0] + dx * u1, y0, a[1] + dz * u1],
-            [a[0] + dx * u1, y1, a[1] + dz * u1],
-            [a[0] + dx * u0, y1, a[1] + dz * u0],
-            n,
-            [
-              [u0 / 3, y0 / 3],
-              [u1 / 3, y0 / 3],
-              [u1 / 3, y1 / 3],
-              [u0 / 3, y1 / 3],
-            ],
-            col,
-          );
-        if (opening[0] > 0.01) wallPart(0, opening[0], 0, h + (h <= 45 ? 0.8 : 0));
-        if (opening[1] < len - 0.01) wallPart(opening[1], len, 0, h + (h <= 45 ? 0.8 : 0));
-        wallPart(opening[0], opening[1], DOOR_HEIGHT, h + (h <= 45 ? 0.8 : 0));
-      } else {
-        // Street-level grime/contact shadow: the bottom 1.4 m darkens toward
-        // the pavement, which grounds the boxes.
-        const base = Math.min(1.4, h),
-          foot = col.clone().multiplyScalar(0.5);
-        if (wallBase < base) chunk.walls.quad([a[0], wallBase, a[1]], [b[0], wallBase, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
+      // Street-level grime/contact shadow: the bottom 1.4 m darkens toward the
+      // pavement, which grounds the boxes. Nearby low-rises get a roof parapet
+      // and a concrete ledge at each floor line, so façades read with depth.
+      const detailed = near && h <= 45 && (!building.procedural || i === frontage.edge);
+      const top = h <= 45 ? h + 0.8 : h,
+        base = Math.min(1.4, h),
+        foot = col.clone().multiplyScalar(0.5);
+      if (wallBase < base) chunk.walls.quad([a[0], wallBase, a[1]], [b[0], wallBase, b[1]], [b[0], base, b[1]], [a[0], base, a[1]], n, [
+        [0, 0],
+        [len / 3, 0],
+        [len / 3, base / 3],
+        [0, base / 3],
+      ], [foot, foot, col, col]);
+      chunk.walls.quad(
+        [a[0], Math.max(base, wallBase), a[1]],
+        [b[0], Math.max(base, wallBase), b[1]],
+        [b[0], top, b[1]],
+        [a[0], top, a[1]],
+        n,
+        [
+          [0, base / 3],
+          [len / 3, base / 3],
+          [len / 3, top / 3],
+          [0, top / 3],
+        ],
+        col,
+      );
+      if (wallBase > 0) continue;
+      if (detailed) {
+        const inner = col.clone().multiplyScalar(0.72),
+          ix = -n[0] * 0.2,
+          iz = -n[2] * 0.2;
+        chunk.walls.quad([b[0] + ix, h, b[1] + iz], [a[0] + ix, h, a[1] + iz], [a[0] + ix, top, a[1] + iz], [b[0] + ix, top, b[1] + iz], [-n[0], 0, -n[2]], [
           [0, 0],
           [len / 3, 0],
-          [len / 3, base / 3],
-          [0, base / 3],
-        ], [foot, foot, col, col]);
-        chunk.walls.quad([a[0], Math.max(base, wallBase), a[1]], [b[0], Math.max(base, wallBase), b[1]], [b[0], h + (h <= 45 ? 0.8 : 0), b[1]], [a[0], h + (h <= 45 ? 0.8 : 0), a[1]], n, [
-          [0, base / 3],
-          [len / 3, base / 3],
-          [len / 3, h / 3],
-          [0, h / 3],
+          [len / 3, 0.27],
+          [0, 0.27],
+        ], inner);
+        chunk.walls.quad([a[0], top, a[1]], [b[0], top, b[1]], [b[0] + ix, top, b[1] + iz], [a[0] + ix, top, a[1] + iz], [0, 1, 0], [
+          [0, 0],
+          [len / 3, 0],
+          [len / 3, 0.07],
+          [0, 0.07],
         ], col);
-      }
-      if (wallBase > 0 || (building.procedural && i !== frontage.edge)) continue;
-      if (building.procedural && !opening) {
-        const variant = seed % TUBE_VARIANTS, left = variant / TUBE_VARIANTS + 0.002, right = (variant + 1) / TUBE_VARIANTS - 0.002;
-        const face = (builder, y0, y1, repeats) => builder.quad(
-          [a[0] + n[0] * 0.015, y0, a[1] + n[2] * 0.015], [b[0] + n[0] * 0.015, y0, b[1] + n[2] * 0.015],
-          [b[0] + n[0] * 0.015, y1, b[1] + n[2] * 0.015], [a[0] + n[0] * 0.015, y1, a[1] + n[2] * 0.015],
-          n, [[left, 0], [right, 0], [right, repeats], [left, repeats]], col);
-        face(chunk.tubeGround, 0.02, FLOOR.ground, 1);
-        if (h > FLOOR.ground) face(chunk.tubeUpper, FLOOR.ground, h, Math.max(1, Math.round((h - FLOOR.ground) / FLOOR.upper)));
-        continue;
-      }
-      // Nearby low-rises: a concrete ledge at each floor line so façades read
-      // with depth (not across a named shop's sign).
-      if (near && h <= 45) {
         const ledge = col.clone().multiplyScalar(0.86),
           under = col.clone().multiplyScalar(0.55),
-          o = 0.12,
-          at = (u, yy, out) => [a[0] + dx * u + n[0] * out, yy, a[1] + dz * u + n[2] * out];
+          o = 0.12;
         for (let floor = 1; floor < floors; floor++) {
+          // The shop sign hangs across the first floor line of a named frontage.
           if (floor === 1 && i === frontage.edge && frontage.name) continue;
           const y = floor * 3.3;
+          const at = (u, yy, out) => [a[0] + dx * u + n[0] * out, yy, a[1] + dz * u + n[2] * out];
           chunk.awnings.quad(at(0, y - 0.07, o), at(len, y - 0.07, o), at(len, y + 0.09, o), at(0, y + 0.09, o), n, [[0, 0], [1, 0], [1, 1], [0, 1]], ledge);
           chunk.awnings.quad(at(0, y + 0.09, o), at(len, y + 0.09, o), at(len, y + 0.09, 0), at(0, y + 0.09, 0), [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], ledge);
           chunk.awnings.quad(at(0, y - 0.07, 0), at(len, y - 0.07, 0), at(len, y - 0.07, o), at(0, y - 0.07, o), [0, -1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], under);
         }
       }
+      if (building.procedural && i !== frontage.edge) continue;
       const quad = (g, u0, u1, y0, y1, uv, out = 0.025) =>
         g.quad(
           [a[0] + dx * u0 + n[0] * out, y0, a[1] + dz * u0 + n[2] * out],
@@ -789,7 +446,16 @@ export function buildCityBuildings(w) {
           n,
           uv,
         );
-      if (h > 45 || !near) {
+      if (building.id === 'way/754677605') {
+        // The broad south-facing front overlooks Han Bridge. OSM divides it
+        // into two edges: shared UV projection keeps one star across both.
+        const centerAlong = (cx - a[0]) * dx + (cz - a[1]) * dz;
+        const faceWidth = Math.abs(dx) > 0.8 ? bLandmarkWidth : bLandmarkDepth;
+        const uv = (u, y) => [0.5 + (u - centerAlong) / faceWidth, 0.5 + (y - h / 2) / (h - 14)];
+        const field = n[2] > 0.8 && len > 30 ? chunk.flagFront : chunk.flagRed;
+        quad(field, 0, len, 10, h - 4, [uv(0, 10), uv(len, 10), uv(len, h - 4), uv(0, h - 4)], 0.08);
+        quad(chunk.flagCrown, 0, len, h - 4, h - 2.7, [[0, 0], [1, 0], [1, 1], [0, 1]], 0.09);
+      } else if (h > 45 || !near) {
         // One tiled window surface per wall, not thousands of separate windows.
         quad(chunk.lit, 0.6, len - 0.6, 3.4, h - 0.4, [
           [0, 0],
@@ -813,7 +479,7 @@ export function buildCityBuildings(w) {
               [ux, vy + 0.5],
             ]);
           }
-        if (i === frontage.edge && len >= 3 && !opening) {
+        if (i === frontage.edge && len >= 3) {
           // Named businesses have shutters; homes keep a door and ground windows.
           if (frontage.name) {
             quad(chunk.shutters, 0.2, Math.min(len - 0.2, 5.5), 0.13, 2.7, [
@@ -890,8 +556,24 @@ export function buildCityBuildings(w) {
             ],
             awningColor,
           );
+          // Fabric stripes and a hanging hem give the canopy a readable edge.
+          // This is a procedural interpretation of observed shopfront details,
+          // not a claim that this exact address has this canopy.
+          const stripeColor = awningColor.clone().lerp(new THREE.Color(0xd2cbb5), 0.58);
+          for (let u = u0; u < u1; u += 0.38) {
+            const end = Math.min(u + 0.19, u1);
+            chunk.awnings.quad(at(u,3.205,0),at(end,3.205,0),at(end,2.805,0.85),at(u,2.805,0.85),[0,1,0],[[0,0],[1,0],[1,1],[0,1]],stripeColor);
+          }
+          chunk.awnings.quad(at(u0,2.8,0.85),at(u1,2.8,0.85),at(u1,2.65,0.85),at(u0,2.65,0.85),n,[[0,0],[1,0],[1,1],[0,1]],awningColor);
           if (floors >= 3) {
             for (let y = 6.6; y < h - 2; y += 6.6) {
+              // Concrete slab front/returns; railings no longer float on a plane.
+              const slab = col.clone().multiplyScalar(0.73);
+              chunk.awnings.quad(at(u0,y-.14,.65),at(u1,y-.14,.65),at(u1,y,.65),at(u0,y,.65),n,[[0,0],[1,0],[1,1],[0,1]],slab);
+              for (const u of [u0,u1]) {
+                chunk.awnings.quad(at(u,y-.14,0),at(u,y-.14,.65),at(u,y,.65),at(u,y,0),[dx,0,dz],[[0,0],[1,0],[1,1],[0,1]],slab);
+                for (const ry of [y+.1,y+.8]) chunk.metal.quad(at(u,ry,0),at(u,ry,.65),at(u,ry+.055,.65),at(u,ry+.055,0),[dx,0,dz],[[0,0],[1,0],[1,1],[0,1]]);
+              }
               chunk.metal.quad(
                 at(u0, y, 0),
                 at(u1, y, 0),
@@ -937,27 +619,19 @@ export function buildCityBuildings(w) {
                 );
             }
           }
-          // Wall-mounted AC unit, deterministic by building ID.
-          if (len > 6)
-            quad(
-              chunk.metal,
-              len - 1.9,
-              len - 0.7,
-              4.2,
-              4.9,
-              [
-                [0, 0],
-                [1, 0],
-                [1, 1],
-                [0, 1],
-              ],
-              0.25,
-            );
+          // A shallow casing with returns and slats instead of a flat grey decal.
+          if (len > 6) {
+            const u0 = len-1.65, u1 = len-.75, y0=4.2, y1=4.78, out=.34;
+            quad(chunk.metal,u0,u1,y0,y1,[[0,0],[1,0],[1,1],[0,1]],out);
+            for (const y of [y0,y1]) chunk.metal.quad(at(u0,y,.04),at(u1,y,.04),at(u1,y,out),at(u0,y,out),[0,1,0],[[0,0],[1,0],[1,1],[0,1]]);
+            for (const u of [u0,u1]) chunk.metal.quad(at(u,y0,.04),at(u,y0,out),at(u,y1,out),at(u,y1,.04),[dx,0,dz],[[0,0],[1,0],[1,1],[0,1]]);
+            for(let y=y0+.07;y<y1-.04;y+=.07) quad(chunk.fineMetal,u0+.06,u1-.06,y,y+.018,[[0,0],[1,0],[1,1],[0,1]],out+.012);
+          }
         }
       }
     }
     // One named frontage per business, rather than random adverts on every wall.
-    if (near && frontage.name && !(entry && (entry.edge ?? frontage.edge) === frontage.edge)) {
+    if (near && frontage.name) {
       const a = p[frontage.edge],
         b = p[(frontage.edge + 1) % p.length];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]),
@@ -998,15 +672,13 @@ export function buildCityBuildings(w) {
     const contour = p.map(([x, z]) => new THREE.Vector2(x, z));
     const tris = THREE.ShapeUtils.triangulateShape(contour, []);
     for (const tri of tris) {
-      const roof = chunk.walls,
-        idx = roof.pos.length / 3;
+      const idx = chunk.roof.pos.length / 3;
       for (const i of tri) {
-        roof.pos.push(p[i][0], h, p[i][1]);
-        roof.nor.push(0, 1, 0);
-        roof.uv.push(p[i][0] / 3, p[i][1] / 3);
-        roof.col.push(ROOF.r, ROOF.g, ROOF.b);
+        chunk.roof.pos.push(p[i][0], h, p[i][1]);
+        chunk.roof.nor.push(0, 1, 0);
+        chunk.roof.uv.push(p[i][0] / 3, p[i][1] / 3);
       }
-      roof.idx.push(idx, idx + 2, idx + 1);
+      chunk.roof.idx.push(idx, idx + 2, idx + 1);
     }
   }
   for (const c of chunks.values()) {
@@ -1016,19 +688,23 @@ export function buildCityBuildings(w) {
     group.add(detail, fine);
     for (const [key, mat, isDetail] of [
       ['walls', wallMat, false],
+      ['roof', roofMat, false],
       ['lit', litMat, false],
+      ['flagRed', flagRedMat, false],
+      ['flagFront', flagFrontMat, false],
+      ['flagCrown', flagCrownMat, false],
+      ['flagRoof', flagRoofMat, false],
       ['windows', winMat, true],
       ['shutters', shutterMat, true],
       ['signs', signMat, true],
       ['metal', metalMat, true],
       ['awnings', awningMat, true],
       ['fineMetal', metalMat, true],
-      ['tubeGround', tubeGroundMat, false],
-      ['tubeUpper', tubeUpperMat, false],
-      ['tanks', tankMat, true],
     ]) {
       if (c[key].empty) continue;
-      (key === 'fineMetal' || key === 'tanks' ? fine : isDetail ? detail : group).add(new THREE.Mesh(c[key].build(), mat));
+      const mesh = new THREE.Mesh(c[key].build(), mat);
+      if (key.startsWith('flag')) mesh.name = `M Landmark ${key}`;
+      (key === 'fineMetal' ? fine : isDetail ? detail : group).add(mesh);
     }
     w.add(group);
     w.cityChunks.push({ group, detail, fine, cx: c.cx, cz: c.cz });
@@ -1067,7 +743,7 @@ export function buildCityBanks(w) {
     }
   }
   w.add(new THREE.Mesh(emb.build(), w.mat({ map: w.tex.concrete_color, color: 0x9a968b, side: THREE.DoubleSide })));
-  w.add(new THREE.Mesh(rail.build(), w.mat({ color: 0xbfc7cb, metalness: 0.65, roughness: 0.4, side: THREE.DoubleSide })));
+  w.addTiled(new THREE.Mesh(rail.build(), w.mat({ color: 0xbfc7cb, metalness: 0.65, roughness: 0.4, side: THREE.DoubleSide })), 500);
   // OSM maps the pier as part of the bank, rather than a named highway.
   // Light only its existing outline, north of Dragon Bridge, next to the carp.
   const hearts = new THREE.SpriteMaterial({
@@ -1187,9 +863,9 @@ function buildStreetDetails(w) {
       ],
     );
   }
-  w.add(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9 })));
-  w.add(new THREE.Mesh(poles.build(), w.mat({ color: 0x70787a, metalness: 0.55, roughness: 0.5 })));
-  w.add(new THREE.Mesh(housings.build(), w.mat({ color: 0x11171b, roughness: 0.85 })));
-  w.add(new THREE.Mesh(lenses.build(), new THREE.MeshBasicMaterial({ color: 0x856329, side: THREE.DoubleSide })));
+  w.addTiled(new THREE.Mesh(white.build(), w.mat({ color: 0xc8c7b4, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -4 })), 350);
+  w.addTiled(new THREE.Mesh(poles.build(), w.mat({ color: 0x70787a, metalness: 0.55, roughness: 0.5 })), 700);
+  w.addTiled(new THREE.Mesh(housings.build(), w.mat({ color: 0x11171b, roughness: 0.85 })), 700);
+  w.addTiled(new THREE.Mesh(lenses.build(), new THREE.MeshBasicMaterial({ color: 0x856329, side: THREE.DoubleSide })), 700);
   w.streetDetailCounts = { crossings, signals: w.level.props.filter((p) => p.type === 'signal').length };
 }
