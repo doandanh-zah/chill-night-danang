@@ -15,6 +15,11 @@ function readVector(value, out) {
   return true;
 }
 
+function smoothWeight(low, high, value) {
+  const t = Math.max(0, Math.min(1, (value - low) / (high - low)));
+  return t * t * (3 - 2 * t);
+}
+
 export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 'high' }) {
   if (!scene?.isScene || !camera?.isCamera) throw new TypeError('A Three scene and camera are required');
   if (!Number.isInteger(maxPlayers) || maxPlayers < 1 || maxPlayers > 8) throw new RangeError('maxPlayers must be 1..8');
@@ -30,12 +35,13 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
     return light;
   });
   const slots = new Map(), seen = new Set();
+  const aims = lights.map(() => new THREE.Vector3());
   const origin = new THREE.Vector3(), direction = new THREE.Vector3();
   const offset = new THREE.Vector3(0.22, -0.16, -0.08);
   const localTarget = new THREE.Vector3(0.08, -0.10, -5);
   let disposed = false;
 
-  function pose(light, data, local) {
+  function pose(light, data, local, index) {
     light.intensity = 0;
     if (data?.on !== true) return;
     if (local && data.origin == null && data.direction == null) {
@@ -46,6 +52,7 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
     const lengthSq = direction.lengthSq();
     if (!Number.isFinite(lengthSq) || lengthSq < 1e-12) return;
     direction.normalize();
+    aims[index].copy(direction);
     light.position.copy(origin);
     light.target.position.copy(origin).addScaledVector(direction, 5);
     light.intensity = profile.intensity * (local ? 1 : profile.remoteGain);
@@ -56,7 +63,7 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
     lights: Object.freeze(lights),
     update({ local, remotes = [] } = {}) {
       if (disposed) return;
-      pose(lights[0], local, true);
+      pose(lights[0], local, true, 0);
       seen.clear();
       // Retain assignments across ordering changes. Membership, not on/off,
       // controls slot release, so toggling a torch never moves another beam.
@@ -80,7 +87,22 @@ export function createFlashlightPool({ scene, camera, maxPlayers = 8, quality = 
           if (slot == null) continue;
           slots.set(remote.id, slot);
         }
-        pose(lights[slot], remote, false);
+        pose(lights[slot], remote, false, slot);
+      }
+      // Co-located parallel teammate torches must not wash a nearby wall white.
+      // Continuous overlap weights avoid a brightness step as peers cross a
+      // distance/angle boundary. Full sharing below2m/10deg fades to none at
+      // 4m/30deg. Local and separated/divergent beams retain their full gain.
+      for (let i = 1; i < lights.length; i++) {
+        if (!lights[i].intensity) continue;
+        let overlap = 1;
+        for (let j = 1; j < lights.length; j++) {
+          if (j === i || !lights[j].intensity) continue;
+          const distance = 1 - smoothWeight(4, 16, lights[i].position.distanceToSquared(lights[j].position));
+          const angle = smoothWeight(Math.cos(Math.PI / 6), Math.cos(Math.PI / 18), aims[i].dot(aims[j]));
+          overlap += distance * angle;
+        }
+        lights[i].intensity = profile.intensity * profile.remoteGain / Math.max(1, overlap);
       }
     },
     dispose() {

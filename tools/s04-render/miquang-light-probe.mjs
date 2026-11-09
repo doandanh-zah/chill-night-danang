@@ -82,5 +82,6 @@ try {
   assert.equal(results.eight.programs,results.eight.expectedPrograms,'torch toggles/joins must not recompile lighting programs');
   for(const distance of [8,12,20,30])assert(results.after.find(v=>v.distance===distance).centerLuma>results.before.find(v=>v.distance===distance).centerLuma,'mid/far receiver brighter');
   assert(results.after.every(v=>v.whiteFraction<.01),'single torch avoids broad white clipping');
+  assert(results.eight.distances.every(v=>v.whiteFraction<.01),'overlapping eight torches avoid broad white clipping');
   console.log(JSON.stringify(results,null,2));
 } finally {await runtime.close();}
