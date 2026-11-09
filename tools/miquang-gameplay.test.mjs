@@ -52,11 +52,17 @@ test('shop respite expires and cannot be extended by camping or rapid re-entry',
 // Only Input's module-level coarse-pointer probe needs these browser globals.
 globalThis.matchMedia=()=>({matches:false});globalThis.window={};
 const {Game}=await import('../src/game.js');
+globalThis.document={hidden:false,getElementById:()=>({textContent:''})};
+function wirePresentation(g,isHost=true){
+ g.myId??='p0';g.audio??={};g.capture??={trigger:()=>false,cancel(){}};g.isHost=isHost;
+ g.net??={id:'host',hostConn:{peer:'host'}};g.net.id??='host';g.modules={...g.modules,network};g.roster=Object.keys(g.run.players).map(id=>({id}));
+ g.initializeLifePresentation();
+}
 test('actual Game terminal path publishes once before ending and real S03 receiver ends guest',()=>{
  for(const phase of ['won','lost']){
-  const host=create(3);Object.setPrototypeOf(host,Game.prototype);host.myId='p0';host.finished=false;host.destroyed=false;
+  const host=create(3);Object.setPrototypeOf(host,Game.prototype);host.myId='p0';host.finished=false;host.destroyed=false;wirePresentation(host);
   const guest=Object.create(Game.prototype);Object.assign(guest,{isHost:false,destroyed:false,finished:false,myId:'p0',run:structuredClone(host.snapshot()),modules:host.modules,players:new Map(Object.values(host.run.players).map(p=>[p.id,{...p,track:{push(){}}}])),lastRecovery:0,displayLives:3,me:{x:0,z:0,settle(){},applyCamera(){}},renderProjection:null});
-  const order=[];host.ui={close(){order.push('host-close');}};guest.ui={close(){order.push('guest-close');}};host.onEnd=()=>order.push('host-end');guest.onEnd=()=>order.push('guest-end');
+  wirePresentation(guest,false);const order=[];host.ui={close(){order.push('host-close');}};guest.ui={close(){order.push('guest-close');}};host.onEnd=()=>order.push('host-end');guest.onEnd=()=>order.push('guest-end');
   const validators=createSectionValidators({anchors,playerIds:Object.keys(host.run.players),streetVersion:street.STREET_VERSION}),receiver=network.createSnapshotReceiver({hostPeerId:'host',roundId:host.run.roundId,sectionValidators:validators});
   let broadcasts=0;host.network={publishSnapshot(s){broadcasts++;order.push('publish');const received=receiver.receive('host',network.makeSnapshotEnvelope(s));assert.equal(received.accepted,true,received.reason);guest.receiveSnapshot(received.snapshot);return{accepted:true};}};
   host.netT=0; // Ending occurs before the next normal 15Hz publication.
@@ -83,7 +89,7 @@ test('actual Game update bounds full snapshots to 5Hz, keeps motion cadence and 
  try{
   const g=create(2);Object.setPrototypeOf(g,Game.prototype);const snapshots=[],motions=[],beams=[];
   Object.assign(g,{started:true,destroyed:false,finished:false,time:0,netT:0,snapshotT:0,motionSerial:0,myId:'p0',poseSerial:0,displayLives:3,lastRecovery:0,fear:0,hit:0,lastThreat:false,preparedProps:new WeakSet(),input:{enabled:false,takeLook:()=>[0,0]},me:{x:0,z:0,yaw:0,pitch:0,speed:0,flash:true,stamina:1,applyCamera(){},settle(){}},camera:{},level:{heightAt:()=>0,visualHeightAt:()=>.14},audio:{updateListener(){},setTension(){},heartbeat(){}},ui:{openNow:false,update(){}},navigation:{update(){}},props:{update(){},view:{root:{children:[]}}},streetView:{update(){},lightSources:()=>Array.from({length:10},(_,i)=>({id:'vehicle'+i,on:true,lightOrigin:{x:i,y:1,z:0},lightDir:{x:0,y:0,z:1}}))},flashPool:{update:b=>beams.push(b)},world:{update(){}},mview:{update(){}},ai:{update(){},takeEvents:()=>[],snapshot:()=>({x:100,z:100,yaw:0,s:'wander',a:'walk',v:1})},net:{broadcast:m=>motions.push(m)},network:{publishSnapshot:s=>{snapshots.push({at:g.now,state:s});return{accepted:true};}}});
-  g.players=new Map(Object.values(g.run.players).map(p=>[p.id,{...p,view:{update(){},lightOrigin:[0,1,0],lightDir:[0,0,1]}}]));
+  wirePresentation(g);g.players=new Map(Object.values(g.run.players).map(p=>[p.id,{...p,view:{update(){},lightOrigin:[0,1,0],lightDir:[0,0,1]}}]));
   for(let i=0;i<120;i++)g.update(1/60);
   assert.ok(snapshots.length>=8&&snapshots.length<=10);assert.ok(motions.length>=25);assert.equal(beams.at(-1).remotes.length,7);assert.equal(beams.at(-1).remotes[0].id,'p1','Teammate beams take priority over street headlights within the same eight-light pool');assert.ok(motions.every((m,i)=>Number.isSafeInteger(m.seq)&&(i===0||m.seq>motions[i-1].seq)));for(let i=1;i<snapshots.length;i++)assert.ok(snapshots[i].at-snapshots[i-1].at>=199.999);
   g.publish();const before=snapshots.length;hit(g,'cadence-damage');g.update(1/60);assert.equal(snapshots.length,before+1);assert.equal(snapshots.at(-1).state.teamLives,2);

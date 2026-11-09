@@ -15,22 +15,22 @@ const setup=()=>{
  order.length=0;
 };
 test('final local face runs after frozen post without simulation; tail preserved and result deferred',()=>{
- setup();run('onRoundEnd({win:false,time:55});');assert.equal(run('current'),null);assert.equal(run('input.enabled'),false);
+ setup();run('onRoundEnd({win:false,localFinalCapture:true,time:55});');assert.equal(run('current'),null);assert.equal(run('input.enabled'),false);
  assert.equal(order[0],'stop-preserve');run('step(true);step(true);');
  assert.deepEqual(order.slice(1),['post','capture','post','capture']);assert.equal(run('game.updates'),0);
  run('game.capture.active=false;step(true);');assert.equal(run('current'),'end');assert.equal(run('pendingEndPresentation'),null);
  assert.match(element('end-title').textContent,/Hết mạng/);
 });
 test('remote loss and win show immediately, with no synthetic post-stop failure',()=>{
- setup();run('game.capture.active=false;onRoundEnd({win:false,time:1});');assert.equal(run('current'),'end');assert.equal(run('pendingEndPresentation'),null);
+ setup();run('onRoundEnd({win:false,localFinalCapture:false,time:1});');assert.equal(run('current'),'end');assert.equal(run('pendingEndPresentation'),null);
  setup();run('onRoundEnd({win:true,time:1});');assert.equal(run('current'),'end');assert.equal(order[0],'stop');
 });
 test('background cancels final presentation; replay generation cancels pending callback',async()=>{
- setup();run('onRoundEnd({win:false,time:1});appForeground(false);');assert.equal(run('game.capture.active'),false);assert.equal(run('current'),'end');assert.equal(run('pendingEndPresentation'),null);
- setup();run('onRoundEnd({win:false,time:1});disposeRound();current="title";');await pause(1150);assert.equal(run('current'),'title');assert.equal(run('pendingEndPresentation'),null);
+ setup();run('onRoundEnd({win:false,localFinalCapture:true,time:1});appForeground(false);');assert.equal(run('game.capture.active'),false);assert.equal(run('current'),'end');assert.equal(run('pendingEndPresentation'),null);
+ setup();run('onRoundEnd({win:false,localFinalCapture:true,time:1});disposeRound();current="title";');await pause(1150);assert.equal(run('current'),'title');assert.equal(run('pendingEndPresentation'),null);
 });
 test('watchdog reveals result within bounded wall time without rendered frames',async()=>{
- setup();run('onRoundEnd({win:false,time:1});');assert.equal(run('current'),null);await pause(1150);
+ setup();run('onRoundEnd({win:false,localFinalCapture:true,time:1});');assert.equal(run('current'),null);await pause(1150);
  assert.equal(run('current'),'end');assert.equal(run('game.capture.active'),false);assert.equal(run('pendingEndPresentation'),null);
  run('disposeRound();delete audio.atmosphere;');
 });
@@ -43,4 +43,13 @@ test('capture preparation gates readiness and obsolete loading cannot compile a 
  assert.equal(run('localReady'),false);assert.equal(run('window.compiles'),0);
  run("disposeRound();current='title';window.finishCapturePrepare(true);");await loading;
  assert.equal(run('window.compiles'),0);assert.equal(run('game'),null);assert.equal(run('current'),'title');
+});
+
+test('current guest data rotation marks silent baseline; stale session and signaling statuses do not',()=>{
+ run(`disposeRound();current='title';game={resets:0,foreground:null,resetLifePresentationBaseline(){this.resets++;},setPresentationForeground(active){this.foreground=active;},destroy(){}};net=new Net();net.isHost=false;wireNetworkStatus();`);
+ const session=run('net');session.fire('status',{phase:'reconnecting-signaling'});assert.equal(run('game.resets'),0);
+ session.fire('status',{phase:'reconnecting-data'});session.fire('status',{phase:'joined',resumed:true});assert.equal(run('game.resets'),2);
+ run('net=new Net();net.isHost=false;wireNetworkStatus();');session.fire('status',{phase:'joined',resumed:true});assert.equal(run('game.resets'),2);
+ run('appForeground(false);');assert.equal(run('game.foreground'),false);run('appForeground(true);');assert.equal(run('game.foreground'),true);
+ run('disposeRound();');
 });
