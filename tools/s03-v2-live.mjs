@@ -1,4 +1,5 @@
 // Explicitly bounded public V2 protocol/media regression; never a Game renderer.
+import {execFileSync} from 'node:child_process';
 import {createServer as createVite} from 'vite';import {chromium} from 'playwright';
 import {readFile,writeFile,mkdir,realpath} from 'node:fs/promises';import {resolve,join} from 'node:path';
 import {sourcePlan,freezeSource} from './s03-v2-source.mjs';
@@ -6,8 +7,10 @@ const target='https://chillnight-network-test-20261109.onrender.com',origin='htt
 const plan=sourcePlan(process.env.S03_SOURCE_ROOT,process.env.S03_EXPECTED_SOURCE_SHA,process.env.S03_NET_TRACE_SHA);
 if(process.argv.includes('--prepare')){console.log(JSON.stringify({prepared:true,...plan,liveRun:false}));process.exit(0);}
 if(process.env.S03_CPU_RELEASED!=='yes')throw Error('root-cpu-release-required');
+const harnessCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+try{execFileSync('git',['diff','--exit-code','HEAD','--','tools/s03-v2-live.mjs','tools/s03-v2-source.mjs','tools/s03-v2-network.html'],{stdio:'pipe'});}catch{throw Error('harness-source-dirty');}
 const faultOnly=process.argv.includes('--fault-only'),mediaOnly=process.argv.includes('--media-only');
-const report={mode:mediaOnly?'two-media-only':faultOnly?'controlled-delivery-only':'eight-data-plus-two-media',invokesGameClass:false,at:new Date().toISOString(),source:plan,target,scope:'Eight admitted peers / real domain projection and synthetic host poses-clock, then two forced-TURN fake mics; no Game rendering, physical devices, listening or complete cooking-loop claim',
+const report={harnessCommit,mode:mediaOnly?'two-media-only':faultOnly?'controlled-delivery-only':'eight-data-plus-two-media',invokesGameClass:false,at:new Date().toISOString(),source:plan,target,scope:mediaOnly?'Two forced-TURN fake microphones and retry/privacy checks only; no Game scene or physical-device claim':faultOnly?'Two-peer controlled application-delivery backlog only; no Game scene or microphones':'Eight admitted peers / real domain projection and synthetic host poses-clock, then two forced-TURN fake mics; no Game rendering, physical devices, listening or complete cooking-loop claim',
  limits:{seconds:210,sampledCandidateBytes:24*1024*1024},checks:{},phases:[],errors:[],cleanup:[],providerEnvironmentRead:false,environmentBoundary:'Connector has no env-read capability. Verify effective readiness/CORS/auth/ICE; no secret retrieval or mutation.'};
 let browser,vite,hard,meter,reading=false,stage='source-freeze',stopped=false;const allPages=[],active=[],leases=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -55,11 +58,12 @@ try{
  hard=setTimeout(()=>{report.timeLimitReached=true;stopped=true;browser.close();},report.limits.seconds*1000);
  meter=setInterval(async()=>{if(reading||stopped)return;reading=true;try{await meterBytes();}catch{}finally{reading=false;}},1000);
  if(process.argv.includes('--bootstrap-only')){stage='fixture-bootstrap';await tab();report.fixtureBootstrapped=true;report.passed=true;}else{
- stage='readiness';const r=await fetch(target+'/readyz',{headers:{Origin:origin},signal:AbortSignal.timeout(10000)});let ready={};try{ready=await r.json();}catch{}
+ stage='readiness';let preflightStatus=null;try{const r=await fetch(target+'/readyz',{headers:{Origin:origin},signal:AbortSignal.timeout(10000)});preflightStatus=r.status;let ready={};try{ready=await r.json();}catch{}
  report.preflight={status:r.status,exactCors:r.headers.get('access-control-allow-origin')===origin,ready:ready.ready===true,relayReady:ready.relayReady===true,mode:ready.mode||null};
+ }catch{report.preflight={status:'pending-warmup-or-unavailable',clientWarmupWillDecide:true};}
  // A cold host may need the actual client's90s idempotent warmup below; fail
  // immediately only on explicit policy errors, never retry an allocating POST.
- check(![401,403,404,429].includes(r.status),'readiness-policy-failed');
+ check(![401,403,404,429].includes(preflightStatus),'readiness-policy-failed');
  if(!faultOnly&&!mediaOnly){
  stage='eight-admission';const host=await tab(),code=await open(host,null,false);
  report.ice=await host.evaluate(()=>s03v2.iceMetadata());check(report.ice.relayReady&&report.ice.relayPolicy==='relay','relay-not-configured');
