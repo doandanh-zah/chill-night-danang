@@ -1,6 +1,6 @@
 # S06 actors report — CPU robe/island correction, fresh visual retest pending
 
-2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current CPU robe/island code/assets SHA: `dea3c5335170b6eac930444f31a099f775849ddc` (prior sleeve correction: `e425da30b348f55f18a0491a8b3ab0fa314d6097`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
+2026-11-09 Asia/Ho_Chi_Minh. Worktree `/private/tmp/chillnight-miquang-v2-20261109/s06`, branch `codex/miquang-v2-s06`, from `e153ad058f0a7024e8dfb075e19fff33a0e41e71`. Current CPU residual-island code/assets SHA: `28e6772085c7ed9444009e0cbcfeaeda519e7a5b` (prior sleeve correction: `e425da30b348f55f18a0491a8b3ab0fa314d6097`). Draft PR: https://github.com/doandanh-zah/chill-night-danang/pull/35 . Later documentation/verification follow-ups do not change runtime/assets from this implementation SHA. Original shared WIP and SSD originals were preserved.
 
 ## Completed
 
@@ -87,3 +87,18 @@ CPU checks on **both actual runtime GLBs**:
 New file hashes: High `252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a` (4,462,552bytes,49,777triangles); Low `c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984` (1,486,808bytes,12,439triangles). Original source hash/licence and embedded image content remain unchanged. Authored glide/retarget changes are disclosed in licence/GLB metadata/manifest.
 
 Evidence: `before-robe-correction.json`, `robe-correction.json`, updated CPU/build/runtime inventories, `before-robe-{walk,chase}.png`, `before-island-capture-{high,low}.png`, and recorded `before-robe-studio-verification.json`. Existing thirteen studio screenshots are **before references**, not a fresh visual pass for these hashes. Current manifest and GPU marker explicitly keep appearance acceptancefalse/currentAssetVisualCapturedfalse. Low faceting and missing selected player remain unchanged limits. Await fresh root grant after relay for a bounded visual check; no new finished human model or full cloth solver claim.
+
+
+## Six-pose visual retest and the final four-vertex Low correction
+
+Correction/evidence checkpoint `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`; six-pose actor assets were dea3c53.
+
+After the next explicit root grant, `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=robe node tools/miquang-actors/capture.mjs` ran **exactly six changed poses**, walk/chase/late capture at High/Low. The gallery created only the pursuer, reset it for matched High/Low clip times, verified actual GLB response hashes against disk+manifest, and closed browser/server. No vehicle, first-person, FPS or whole-game suite was rerun. All six PNGs were inspected: robe motion and High cuff passed; Low retained one visible detached triangle. This was reported as FAIL/open and GPU immediately released to S02.
+
+CPU screen projection located that exact Low fragment at screenshot centre(714.5,485.6), four unique vertices, source height0.8304–0.8906m, Material_28, owned by LeftSkirt. The original0.88m cuff audit stopped just below its top. The audit and bounded retarget now include0.90m, catching this known source island; **validation coverage expanded**, and physical/stretch gates were not relaxed. It now follows LeftForeArm. Only four Low vertex-owner records changed. High blob remains bit-identical.
+
+`before-residual-low.json` preserves the actual captured c536 asset's metrics and non-skin buffer/all-clip fingerprints. It passes glide/front-depth checks but is rejected **specifically for wrong cuff ownership** by the expanded audit. Current Low has byte-identical positions, normals, UVs, tangents, indices, binds and all seven clip tracks; only those four joint assignments differ. `residual-low-delta.json` records exact vertex positions/before/after bones. Default and fresh-no-raw CPU verification PASS, including this independent negative control; capture max/p99 thresholds and signature remain unchanged.
+
+Current High hash remains252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a. Low is now **17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817**, with unchanged1,486,808bytes/12,439triangles. `robe-studio-verification.json` and `before-residual-six-pose-verification.json` explicitly refer to the recorded-before c536 Low hash; failed Low image is preserved as `before-residual-low-island.png`. No new Low GPU pass is claimed yet.
+
+A fresh grant can run **one** screenshot: `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`. It writes robe-low-verification.json and retests only late capture Low, retaining strict actual-response hashes. No browser is opened until that grant. GPU remains released; source marker records High unchanged/pass, current Low not captured, four-owner CPU correction and appearanceAcceptancePassedfalse. New selected player remains missing.

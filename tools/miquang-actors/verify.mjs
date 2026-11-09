@@ -6,7 +6,7 @@ import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS}
 import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
 import {inspect} from './inspect.mjs';
 import {measureCaptureStretch,assertCaptureStretch} from './stretch.mjs';
-import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection} from './robe-checks.mjs';
+import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection,unchangedBufferSignature} from './robe-checks.mjs';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {RECORDED_SOURCE_HASH,auditOriginalSource} from './source-audit.mjs';
@@ -67,6 +67,10 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
   const result={protectedGeometry:protectedGeometrySignature(g),captureClip:captureClipSignature(g),glide:glideMotionMetrics(g),thighCloth:thighClothMetrics(g),cuffIslands:cuffIslandOwners(g)};
   assertRobeCorrection(result,robeBefore.lods[lod]);assert.throws(()=>assertRobeCorrection(robeBefore.lods[lod],robeBefore.lods[lod]),/Robe glide|Thigh\/front-cloth|island/);report.robeCorrection[lod]=result;
  }
+ const residualBefore=JSON.parse(await fs.readFile('docs/miquang-v2/s06-evidence/before-residual-low.json','utf8'));
+ assert.deepEqual(unchangedBufferSignature(await cpuGLTF('public/assets/miquang/actors/pursuer-low.glb')),residualBefore.unchangedBuffers);
+ assert.throws(()=>assertRobeCorrection(residualBefore.result,robeBefore.lods.low),/cuff island/);
+ report.lowNonSkinBuffersAndAllClipsUnchanged=true;report.residualLowBeforeRejected=true;
  report.robeBeforeRejected=true;
  await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\n');return report;
 }

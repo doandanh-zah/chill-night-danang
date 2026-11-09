@@ -1,6 +1,6 @@
 {
-  "status": "released-to-coordinator-robe-island-CPU-correction-awaits-regrant",
-  "sourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "status": "released-to-coordinator-residual-four-vertex-low-CPU-fix-awaits-regrant",
+  "sourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
   "historicalCaptureEvidenceHead": "c7e3857ae8630fb07674eef1f36c19eb7d001edc",
   "browserFixturesClosed": true,
   "devServerClosed": true,
@@ -15,13 +15,36 @@
   "cpuRobeProbePassed": true,
   "cuffIslandsOwnedByArmChain": true,
   "readyForTargetedRecapture": true,
-  "scope": "CPU-only robe glide and bounded cuff-island retarget. No GPU/browser opened during S03 relay. Existing screenshots are BEFORE references at historical hashes; current asset appearance needs fresh root grant.",
+  "scope": "Six affected poses were captured. High and robe motion passed; remaining Low island was located by CPU screen projection (4 vertices at height0.8304..0.8906). Audit/retarget band now extends through0.90m. Exactly four Low joint owners changed; all geometry/UV/normals/index/bind buffers and seven clips are identical to the captured c536 asset. High hash unchanged. No further browser opened; await fresh root grant for one cuff-low late-capture shot.",
   "currentAssetHashes": {
     "assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
-    "assets/miquang/actors/pursuer-low.glb": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984"
+    "assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817"
   },
-  "evidence": "docs/miquang-v2/s06-evidence/cpu-verification.json, before-robe-correction.json, robe-correction.json and before-robe-* / before-island-* PNGs",
+  "evidence": "docs/miquang-v2/s06-evidence/robe-studio-verification.json and robe-{walk,chase}-{high,low}.png / robe-cuff-capture-late-{high,low}.png",
   "worktree": "/private/tmp/chillnight-miquang-v2-20261109/s06",
-  "actorAssetSourceHead": "dea3c5335170b6eac930444f31a099f775849ddc",
-  "cpuCorrectionEvidenceHead": "dea3c5335170b6eac930444f31a099f775849ddc"
+  "actorAssetSourceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
+  "cpuCorrectionEvidenceHead": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b",
+  "readyForRootS02Gameplay": true,
+  "robeWalkChaseRegressionPassed": true,
+  "cuffHighRegressionPassed": true,
+  "cuffLowRegressionPassed": false,
+  "captureCount": 6,
+  "manifestHashesMatched": true,
+  "remainingVisualFindings": [
+    "Low late capture still shows one detached waist triangle; High late capture is clear.",
+    "Low faceting remains a quality tradeoff; new selected player still missing."
+  ],
+  "historicalSixPoseAssetHashes": {
+    "/assets/miquang/actors/pursuer-low.glb": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984",
+    "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+    "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+  },
+  "currentHighVisualRegressionPassed": true,
+  "currentLowVisualCaptured": false,
+  "lowNonSkinBuffersAndAllSevenClipsUnchanged": true,
+  "lowChangedVertexOwnerCount": 4,
+  "highBlobUnchanged": true,
+  "readyForOneLowLateCapture": true,
+  "sixPoseActorAssetCheckpoint": "dea3c5335170b6eac930444f31a099f775849ddc",
+  "sixPoseEvidenceCheckpoint": "28e6772085c7ed9444009e0cbcfeaeda519e7a5b"
 }

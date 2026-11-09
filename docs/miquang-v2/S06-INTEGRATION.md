@@ -1,6 +1,6 @@
 # S06 actors — integration contract
 
-Current CPU robe/island code/assets SHA `dea3c5335170b6eac930444f31a099f775849ddc`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
+Current CPU residual-island code/assets SHA `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
 
 ## Frozen entry points
 
@@ -91,3 +91,14 @@ Only small cloth-only detached islands in the bounded cuff/waist band are reassi
 Portable verifier now includes same-source protected geometry/UV and unchanged-capture hashes, bounded real glide motion, front-robe coverage/depth, correct cuff ownership, and an actual-before robe negative control. Default and fresh-no-raw runs pass. No new raw dependency. Existing capture/human development fallback limitations remain.
 
 High hash252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a; Lowc5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984. Current asset hashes have **not** been recaptured; before images/report remain preserved. GPU remains released to root/S03; no browser opened during relay. A fresh explicit root grant is required before any additional capture, and appearanceAcceptancePassed remainsfalse. S06 does not claim a finished new player model.
+
+
+## Final Low residual — one-shot retest pending
+
+Correction/evidence checkpoint `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`.
+
+The six-pose robe profile was run and images inspected: High cuff and High/Low glide passed, but Low late capture still had one detached four-vertex triangle. GPU/browser/server were released immediately; no pass was claimed. CPU projection located it at height0.8304–0.8906m. Expanding the **audited** cloth-only cuff band through0.90m catches the missed fragment and retargets LeftSkirt→LeftForeArm. This is four Low joint-owner records only; High unchanged, all Low non-skin buffers/binds and all seven animation clips byte-identical. Physical/deformation gates are unchanged.
+
+The actual failed Low c536 fixture is independently rejected specifically by cuff ownership; portable/default and no-raw fixture pass current Low17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817. Before screenshot and six-pose response-hash report are retained. Current Low is not yet visually captured.
+
+Next root grant should use `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`: one late-capture Low screenshot, strict response hashes, no vehicle/full gallery/benchmark. Report robe-low-verification.json; explicit gate remains. Root/S02 currently owns GPU. High remains252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a and needs no repeated capture for this four-vertex Low-only change. Missing new player/full-game/phone limits remain.

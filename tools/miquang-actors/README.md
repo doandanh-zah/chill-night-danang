@@ -61,3 +61,12 @@ The gallery loads selected ghost High/Low plus the existing MPFB development fal
 The front-robe probe is narrowly scoped: pose-local +Z front half,9 phases of each locomotion clip, upper-thigh skin vertices and barycentric XY cloth depth. A missing front cloth projection is recorded, not substituted with the robe's back surface. Every phase needs≥99% coverage and≤5mm front-depth excess. This is not a full 3D cloth-collision or visual proof. Correct same-side arm ownership is checked on all tiny cloth-only cuff islands in the bounded source region. Recorded-before locomotion is rejected by the same gate. No original/raw file is needed for these portable checks.
 
 Old screenshot references are preserved under before-robe-* / before-island-* names. New runtime hashes require a fresh root GPU grant and actual recapture before claiming appearance acceptance. No GPU is used by these probes.
+
+
+## Narrow visual profiles
+
+Default/profile `robe` captures six affected poses only: walk/chase/late capture at High/Low, with a fresh actor for matched clip time. It creates only the pursuer and writes robe-studio-verification.json; full vehicle/gallery capture requires explicit profile `full` and a corresponding coordinator grant.
+
+After a new root grant, `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs` captures exactly one Low late pose and writes robe-low-verification.json. This checks the four-vertex residual-island correction without rerunning unrelated art. No browser is launched without the gate.
+
+The cuff audit now extends to0.90m after CPU projection identified the missed Low island's actual upper bound0.8906m. The captured-before c536 Low fixture passes glide but must fail specifically on torso-owned cuff; current Low non-skin geometry/UV/normal/index/bind buffers and all seven clips must match its fingerprints exactly. The four owner changes are recorded separately; High blob is unchanged. No physical or capture-stretch threshold was weakened.

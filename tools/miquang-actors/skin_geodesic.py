@@ -42,7 +42,7 @@ def assign_surface_weights(meshes,segments):
    # Selected-source cuff flakes can sit next to the skirt in the bind sculpture.
    # Retarget only small cloth-only islands in this narrow forearm/waist band;
    # bare hands/face and all source vertices/UVs stay untouched.
-   if len(comp)<=20 and all(q in clothing for q in comp) and all(.74<=positions[q].z<=.88 and .20<=abs(positions[q].x)<=.32 for q in comp) and any(k in name for k in ['Skirt','Hips','Spine']):
+   if len(comp)<=20 and all(q in clothing for q in comp) and all(.74<=positions[q].z<=.90 and .20<=abs(positions[q].x)<=.32 for q in comp) and any(k in name for k in ['Skirt','Hips','Spine']):
     previous=name;name=('Left' if center.x>0 else 'Right')+'ForeArm'
     retargeted.append({'vertices':len(comp),'fromBone':previous,'toBone':name,'min':[min(positions[q][k] for q in comp) for k in range(3)],'max':[max(positions[q][k] for q in comp) for k in range(3)]})
    for q in comp:rigid[q]=name

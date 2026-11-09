@@ -10,10 +10,16 @@ export function protectedGeometrySignature(gltf){
  });
  const digest=xs=>createHash('sha256').update(xs.sort().join('\n')).digest('hex');return {headTriangles:head.length,headSha256:digest(head),handTriangles:hands.length,handSha256:digest(hands)};
 }
-export function captureClipSignature(gltf){
- const clip=gltf.animations.find(c=>c.name.toLowerCase()==='capture'),hash=createHash('sha256');
+export function animationSignature(gltf,name){
+ const clip=gltf.animations.find(c=>c.name.toLowerCase()===name),hash=createHash('sha256');
  for(const t of [...clip.tracks].sort((a,b)=>a.name.localeCompare(b.name))){hash.update(t.name);hash.update(Buffer.from(t.times.buffer,t.times.byteOffset,t.times.byteLength));hash.update(Buffer.from(t.values.buffer,t.values.byteOffset,t.values.byteLength));}
  return {duration:clip.duration,tracks:clip.tracks.length,sha256:hash.digest('hex')};
+}
+export function captureClipSignature(gltf){return animationSignature(gltf,'capture');}
+export function unchangedBufferSignature(gltf){
+ const digest=a=>createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex'),meshes=[];
+ gltf.scene.traverse(m=>{if(!m.isSkinnedMesh)return;const attributes={};for(const name of Object.keys(m.geometry.attributes).sort())if(!['skinIndex','skinWeight'].includes(name)){const a=m.geometry.attributes[name];attributes[name]={count:a.count,itemSize:a.itemSize,sha256:digest(a.array)};}meshes.push({name:m.name,material:materials(m),attributes,indicesSha256:digest(m.geometry.index.array),bindMatrixSha256:createHash('sha256').update(JSON.stringify(m.bindMatrix.toArray())).digest('hex'),inverseBindSha256:createHash('sha256').update(JSON.stringify(m.skeleton.bones.map((b,i)=>({name:b.name,matrix:m.skeleton.boneInverses[i].toArray()})))).digest('hex')});});
+ return {meshes:meshes.sort((a,b)=>a.name.localeCompare(b.name)),clips:gltf.animations.map(c=>({name:c.name,...animationSignature(gltf,c.name.toLowerCase())})).sort((a,b)=>a.name.localeCompare(b.name))};
 }
 function setClip(mixer,clip,time){mixer.stopAllAction();const a=mixer.clipAction(clip).reset().play();a.setLoop(T.LoopOnce,1);a.time=time;mixer.update(0);mixer.getRoot().updateMatrixWorld(true);}
 export function glideMotionMetrics(gltf){
@@ -41,7 +47,7 @@ export function thighClothMetrics(gltf){
 export function cuffIslandOwners(gltf){
  const root=gltf.scene,points=[],lookup=new Map(),adj=[],records=[],mats=[];root.updateMatrixWorld(true);
  root.traverse(m=>{if(!m.isSkinnedMesh)return;const pos=m.geometry.attributes.position,local=[];for(let i=0;i<pos.count;i++){const p=new T.Vector3().fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld),key=p.toArray().map(v=>Math.round(v*1e5)).join(',');if(!lookup.has(key)){lookup.set(key,points.length);points.push(p);adj.push(new Set());records.push([]);mats.push(new Set());}const q=lookup.get(key);local.push(q);records[q].push({mesh:m,index:i});mats[q].add(materials(m));}const ix=m.geometry.index;for(let i=0;i<ix.count;i+=3){const t=[0,1,2].map(k=>local[ix.getX(i+k)]);for(let k=0;k<3;k++){adj[t[k]].add(t[(k+1)%3]);adj[t[(k+1)%3]].add(t[k]);}}});
- const seen=new Set(),out=[];for(let i=0;i<points.length;i++){if(seen.has(i))continue;const comp=[],todo=[i];seen.add(i);while(todo.length){const q=todo.pop();comp.push(q);for(const n of adj[q])if(!seen.has(n)){seen.add(n);todo.push(n);}}if(comp.length>20||!comp.every(q=>[...mats[q]].every(n=>n.includes('28'))&&points[q].y>=.74&&points[q].y<=.88&&Math.abs(points[q].x)>=.20&&Math.abs(points[q].x)<=.32))continue;
+ const seen=new Set(),out=[];for(let i=0;i<points.length;i++){if(seen.has(i))continue;const comp=[],todo=[i];seen.add(i);while(todo.length){const q=todo.pop();comp.push(q);for(const n of adj[q])if(!seen.has(n)){seen.add(n);todo.push(n);}}if(comp.length>20||!comp.every(q=>[...mats[q]].every(n=>n.includes('28'))&&points[q].y>=.74&&points[q].y<=.90&&Math.abs(points[q].x)>=.20&&Math.abs(points[q].x)<=.32))continue;
   const bones=new Map();for(const q of comp)for(const {mesh,index}of records[q])for(let j=0;j<4;j++){const w=mesh.geometry.attributes.skinWeight.getComponent(index,j);if(w>.001){const name=mesh.skeleton.bones[mesh.geometry.attributes.skinIndex.getComponent(index,j)].name;bones.set(name,(bones.get(name)||0)+w);}}
   out.push({vertices:comp.length,min:[0,1,2].map(k=>Math.min(...comp.map(q=>points[q].getComponent(k)))),max:[0,1,2].map(k=>Math.max(...comp.map(q=>points[q].getComponent(k)))),bones:Object.fromEntries(bones)});
  }return out;
