@@ -39,7 +39,7 @@ export async function installController({role,chefId,sourceRef}){
   if(memory.tradeBefore&&inv.bottled_water<(memory.tradeBefore.bottles||0)&&wallet>memory.tradeBefore.wallet){memory.tradeCompleted=true;trace.milestones.typedSale??=g.elapsed;event('typed-sale-observed',{wallet});memory.tradeBefore=null;}
   const k=s.ritual.kitchen,a=s.ritual.altar;
   for(const[key,ready]of Object.entries({fuelCollected:!!(inv.firewood||inv.charcoal),stove:k.stove,pot:k.pot,fuel:!!k.fuel,lit:k.lit,stockCooking:k.stage==='cooking',garnishCooking:k.stage==='finishing',served:k.served,altar:a.items.length===5,bun:!!inv.banh_bao||a.offerings.includes('banh_bao'),offerings:a.offerings.length===2,won:s.phase==='won'}))if(ready&&trace.milestones[key]===undefined){trace.milestones[key]=g.elapsed;event('milestone',{key});}
-  const key=JSON.stringify([wallet,inv,k,a,s.teamLives,memory.tradeCompleted]);if(key!==state.progressKey){state.progressKey=key;state.lastProgress=Date.now();event('canonical-progress',{wallet,inv:{...inv},kitchen:k.stage,altar:a.items.length,offerings:a.offerings.length,lives:s.teamLives});}
+  const key=JSON.stringify([s.economy.wallets,s.economy.inventories,k,a,s.teamLives,memory.tradeCompleted]);if(key!==state.progressKey){state.progressKey=key;state.lastProgress=Date.now();event('canonical-progress',{wallet,inv:{...inv},kitchen:k.stage,altar:a.items.length,offerings:a.offerings.length,lives:s.teamLives});}
   if(Math.floor(g.elapsed)!==state.lastSample){state.lastSample=Math.floor(g.elapsed);if(trace.samples.length>=1502){stop('sample-budget');return;}trace.samples.push({epoch:Date.now(),at:g.elapsed,p:{x:g.me.x,z:g.me.z,yaw:g.me.yaw,stamina:g.me.stamina},seen:state.seen,lives:s.teamLives,wallet,inv:{...inv},intent:state.intent?.kind,target:state.intent?.target?.id,cover:state.cover?.point,counters:{...g.net.counters},navigator:navigator.diagnostics()});}
  }
  function tick(){const tickAt=performance.now();try{
@@ -66,10 +66,11 @@ export async function installController({role,chefId,sourceRef}){
    if(g.elapsed-(state.lastBackoffLog??-10)>2){state.lastBackoffLog=g.elapsed;event(p?'local-backoff':'no-observed-exit',{point:p});}return;
   }
   if(g.me.crouch){input.edges.add('KeyC');return;}
+  const holdingFinal=s.ritual.final?.actorId===g.myId;
   // Short 360-degree look scans use normal mouse-look input. Hidden poses never
   // refresh the remembered threat, including while a shared callout is stale.
-  if(!g.dialogOpen&&g.elapsed*1000-state.lastScan>plan.LIMITS.scanEveryMs){state.lastScan=g.elapsed*1000;state.scan=8;}
-  if(state.scan>0&&!g.dialogOpen){input.keys.clear();input.lookDX=Math.PI/4;state.scan--;return;}
+  if(!holdingFinal&&!g.dialogOpen&&g.elapsed*1000-state.lastScan>plan.LIMITS.scanEveryMs){state.lastScan=g.elapsed*1000;state.scan=8;}
+  if(!holdingFinal&&state.scan>0&&!g.dialogOpen){input.keys.clear();input.lookDX=Math.PI/4;state.scan--;return;}
   const warning=(s.street.cues||[]).find(c=>['convoy_approach','convoy_near'].includes(c.kind)&&c.expiresAt>s.elapsed&&(c.actorIds?.includes(g.myId)||c.position&&plan.dist(g.me,c.position)<85));
   if(warning&&!state.convoyEscape&&state.lastConvoy!==s.street.convoy.serial){
    const nearest=g.anchors.convoyRoutes.map(route=>({route,d:Math.min(...route.slice(1).map((p,i)=>{const a=route[i],dx=p.x-a.x,dz=p.z-a.z,t=Math.max(0,Math.min(1,((g.me.x-a.x)*dx+(g.me.z-a.z)*dz)/(dx*dx+dz*dz)));return Math.hypot(g.me.x-a.x-t*dx,g.me.z-a.z-t*dz);}))})).sort((a,b)=>a.d-b.d)[0];
