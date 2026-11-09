@@ -1,0 +1,803 @@
+{
+  "version": "cnd-mi-quang-2",
+  "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+  "revision": 5343,
+  "phase": "won",
+  "teamLives": 2,
+  "lifeEvents": [
+    {
+      "eventId": "ghost:86d70347-2a30-4f0f-aad6-9627ef53de51:1",
+      "actorId": "cnd-712a6a32b2712f3601cf67b0",
+      "reason": "ghost_capture",
+      "remaining": 2,
+      "at": 84412.60000000149
+    }
+  ],
+  "economy": {
+    "version": "cnd-mi-quang-2",
+    "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+    "revision": 131,
+    "wallets": {
+      "noclip-lvl0-WWHWH": 0,
+      "cnd-712a6a32b2712f3601cf67b0": 8000
+    },
+    "inventories": {
+      "noclip-lvl0-WWHWH": {
+        "lighter": 1
+      },
+      "cnd-712a6a32b2712f3601cf67b0": {}
+    },
+    "shops": {
+      "water-bach-dang": {
+        "id": "water-bach-dang",
+        "kind": "drinks",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "bottled_water": 11
+        },
+        "stock": {
+          "bottled_water": 11
+        }
+      },
+      "ingredients-tran-phu": {
+        "id": "ingredients-tran-phu",
+        "kind": "ingredients",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "rice_noodles": 4,
+          "pork": 4,
+          "shrimp": 3,
+          "seasoning": 3,
+          "herbs": 4,
+          "peanuts": 4,
+          "sesame_cracker": 4
+        },
+        "stock": {
+          "rice_noodles": 4,
+          "pork": 4,
+          "shrimp": 3,
+          "seasoning": 3,
+          "herbs": 4,
+          "peanuts": 4,
+          "sesame_cracker": 4
+        }
+      },
+      "cookware-west": {
+        "id": "cookware-west",
+        "kind": "kitchen",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "pot": 2,
+          "bowl_set": 2,
+          "firewood": 4,
+          "charcoal": 4,
+          "stove_frame": 2,
+          "lighter": 2
+        },
+        "stock": {
+          "pot": 2,
+          "bowl_set": 2,
+          "firewood": 4,
+          "charcoal": 4,
+          "stove_frame": 2,
+          "lighter": 2
+        }
+      },
+      "fuel-west": {
+        "id": "fuel-west",
+        "kind": "kitchen",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "pot": 1,
+          "bowl_set": 1,
+          "firewood": 3,
+          "charcoal": 3,
+          "stove_frame": 1,
+          "lighter": 1
+        },
+        "stock": {
+          "pot": 1,
+          "bowl_set": 1,
+          "firewood": 3,
+          "charcoal": 3,
+          "stove_frame": 1,
+          "lighter": 1
+        }
+      },
+      "altar-supplies-west": {
+        "id": "altar-supplies-west",
+        "kind": "altar",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "altar_table": 1,
+          "incense": 3,
+          "candles": 4,
+          "flowers": 4,
+          "offering_plate": 1
+        },
+        "stock": {
+          "altar_table": 1,
+          "incense": 3,
+          "candles": 4,
+          "flowers": 4,
+          "offering_plate": 1
+        }
+      },
+      "water-east": {
+        "id": "water-east",
+        "kind": "drinks",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "bottled_water": 11
+        },
+        "stock": {
+          "bottled_water": 11
+        }
+      },
+      "ingredients-east": {
+        "id": "ingredients-east",
+        "kind": "ingredients",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "rice_noodles": 4,
+          "pork": 4,
+          "shrimp": 3,
+          "seasoning": 3,
+          "herbs": 4,
+          "peanuts": 4,
+          "sesame_cracker": 4
+        },
+        "stock": {
+          "rice_noodles": 4,
+          "pork": 4,
+          "shrimp": 3,
+          "seasoning": 3,
+          "herbs": 4,
+          "peanuts": 4,
+          "sesame_cracker": 4
+        }
+      },
+      "cookware-east": {
+        "id": "cookware-east",
+        "kind": "kitchen",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "pot": 2,
+          "bowl_set": 2,
+          "firewood": 4,
+          "charcoal": 4,
+          "stove_frame": 2,
+          "lighter": 2
+        },
+        "stock": {
+          "pot": 2,
+          "bowl_set": 2,
+          "firewood": 4,
+          "charcoal": 4,
+          "stove_frame": 2,
+          "lighter": 2
+        }
+      },
+      "fuel-east": {
+        "id": "fuel-east",
+        "kind": "kitchen",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "pot": 1,
+          "bowl_set": 1,
+          "firewood": 3,
+          "charcoal": 3,
+          "stove_frame": 1,
+          "lighter": 1
+        },
+        "stock": {
+          "pot": 1,
+          "bowl_set": 1,
+          "firewood": 3,
+          "charcoal": 3,
+          "stove_frame": 1,
+          "lighter": 1
+        }
+      },
+      "altar-supplies-east": {
+        "id": "altar-supplies-east",
+        "kind": "altar",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "altar_table": 1,
+          "incense": 3,
+          "candles": 4,
+          "flowers": 4,
+          "offering_plate": 1
+        },
+        "stock": {
+          "altar_table": 1,
+          "incense": 3,
+          "candles": 4,
+          "flowers": 4,
+          "offering_plate": 1
+        }
+      },
+      "street:banh-bao": {
+        "id": "street:banh-bao",
+        "kind": "vendor",
+        "nextRestockAt": 1260834.1000000015,
+        "capacity": {
+          "banh_bao": 3
+        },
+        "stock": {
+          "banh_bao": 3
+        }
+      }
+    },
+    "cashSites": {
+      "cash-0-0": {
+        "id": "cash-0-0",
+        "available": true,
+        "nextSpawnAt": 797802.6000000015
+      },
+      "cash-0-1": {
+        "id": "cash-0-1",
+        "available": true,
+        "nextSpawnAt": 798702.6000000015
+      },
+      "cash-0-2": {
+        "id": "cash-0-2",
+        "available": true,
+        "nextSpawnAt": 796302.6000000015
+      },
+      "cash-1-0": {
+        "id": "cash-1-0",
+        "available": true,
+        "nextSpawnAt": 0
+      },
+      "cash-1-1": {
+        "id": "cash-1-1",
+        "available": true,
+        "nextSpawnAt": 0
+      },
+      "cash-1-2": {
+        "id": "cash-1-2",
+        "available": true,
+        "nextSpawnAt": 0
+      }
+    },
+    "drops": {
+      "drop_1": {
+        "id": "drop_1",
+        "siteId": "fuel:firewood:west",
+        "itemId": "firewood",
+        "qty": 1
+      },
+      "drop_2": {
+        "id": "drop_2",
+        "siteId": "fuel:charcoal:west",
+        "itemId": "charcoal",
+        "qty": 2
+      },
+      "drop_3": {
+        "id": "drop_3",
+        "siteId": "fuel:firewood:east",
+        "itemId": "firewood",
+        "qty": 2
+      },
+      "drop_4": {
+        "id": "drop_4",
+        "siteId": "fuel:charcoal:east",
+        "itemId": "charcoal",
+        "qty": 2
+      }
+    },
+    "tourists": {
+      "tourist-0": {
+        "id": "tourist-0",
+        "window": 0,
+        "availableAt": 0,
+        "offer": null
+      },
+      "tourist-1": {
+        "id": "tourist-1",
+        "window": 1,
+        "availableAt": 204375,
+        "offer": null
+      },
+      "tourist-2": {
+        "id": "tourist-2",
+        "window": 0,
+        "availableAt": 0,
+        "offer": null
+      },
+      "tourist-3": {
+        "id": "tourist-3",
+        "window": 0,
+        "availableAt": 0,
+        "offer": null
+      },
+      "tourist-4": {
+        "id": "tourist-4",
+        "window": 0,
+        "availableAt": 0,
+        "offer": null
+      },
+      "tourist-5": {
+        "id": "tourist-5",
+        "window": 0,
+        "availableAt": 0,
+        "offer": null
+      }
+    },
+    "receipts": [
+      {
+        "kind": "shop_buy",
+        "shopId": "ingredients-tran-phu",
+        "itemId": "sesame_cracker",
+        "qty": 1,
+        "amount": 3000,
+        "id": "receipt_102",
+        "actorId": "noclip-lvl0-WWHWH",
+        "actionId": "a:21",
+        "at": 884297.299999997
+      },
+      {
+        "kind": "shop_buy",
+        "shopId": "altar-supplies-west",
+        "itemId": "altar_table",
+        "qty": 1,
+        "amount": 15000,
+        "id": "receipt_104",
+        "actorId": "cnd-712a6a32b2712f3601cf67b0",
+        "actionId": "a:38",
+        "at": 910096.299999997
+      },
+      {
+        "kind": "shop_buy",
+        "shopId": "altar-supplies-west",
+        "itemId": "incense",
+        "qty": 1,
+        "amount": 3000,
+        "id": "receipt_105",
+        "actorId": "cnd-712a6a32b2712f3601cf67b0",
+        "actionId": "a:39",
+        "at": 910479.6000000015
+      },
+      {
+        "kind": "shop_buy",
+        "shopId": "altar-supplies-west",
+        "itemId": "candles",
+        "qty": 1,
+        "amount": 3000,
+        "id": "receipt_106",
+        "actorId": "cnd-712a6a32b2712f3601cf67b0",
+        "actionId": "a:40",
+        "at": 910896.299999997
+      },
+      {
+        "kind": "shop_buy",
+        "shopId": "altar-supplies-west",
+        "itemId": "flowers",
+        "qty": 1,
+        "amount": 5000,
+        "id": "receipt_107",
+        "actorId": "cnd-712a6a32b2712f3601cf67b0",
+        "actionId": "a:41",
+        "at": 911279.5
+      },
+      {
+        "kind": "shop_buy",
+        "shopId": "altar-supplies-west",
+        "itemId": "offering_plate",
+        "qty": 1,
+        "amount": 4000,
+        "id": "receipt_108",
+        "actorId": "cnd-712a6a32b2712f3601cf67b0",
+        "actionId": "a:42",
+        "at": 911679.5
+      },
+      {
+        "kind": "shop_buy",
+        "shopId": "fuel-west",
+        "itemId": "bowl_set",
+        "qty": 1,
+        "amount": 6000,
+        "id": "receipt_116",
+        "actorId": "noclip-lvl0-WWHWH",
+        "actionId": "a:22",
+        "at": 1025774.8999999985
+      },
+      {
+        "kind": "vendor_buy",
+        "shopId": "street:banh-bao",
+        "itemId": "banh_bao",
+        "qty": 1,
+        "amount": 6000,
+        "id": "receipt_119",
+        "actorId": "cnd-712a6a32b2712f3601cf67b0",
+        "actionId": "a:49",
+        "at": 1110571.799999997
+      }
+    ],
+    "now": 1225367.1000000015,
+    "fuelSites": {
+      "fuel:firewood:west": {
+        "id": "fuel:firewood:west",
+        "itemId": "firewood",
+        "x": 455,
+        "z": 700,
+        "approach": {
+          "x": 456.6,
+          "z": 700
+        }
+      },
+      "fuel:charcoal:west": {
+        "id": "fuel:charcoal:west",
+        "itemId": "charcoal",
+        "x": 395,
+        "z": 360,
+        "approach": {
+          "x": 396.6,
+          "z": 360
+        }
+      },
+      "fuel:firewood:east": {
+        "id": "fuel:firewood:east",
+        "itemId": "firewood",
+        "x": 1094,
+        "z": 425,
+        "approach": {
+          "x": 1092.4,
+          "z": 425
+        }
+      },
+      "fuel:charcoal:east": {
+        "id": "fuel:charcoal:east",
+        "itemId": "charcoal",
+        "x": 1250,
+        "z": 808,
+        "approach": {
+          "x": 1251.6,
+          "z": 808
+        }
+      }
+    },
+    "fixtureAnchors": false,
+    "items": {
+      "bottled_water": {
+        "label": "N\u01b0\u1edbc \u0111\u00f3ng chai",
+        "shopKind": "drinks",
+        "price": 4000,
+        "stock": 12
+      },
+      "rice_noodles": {
+        "label": "S\u1ee3i m\u00ec Qu\u1ea3ng",
+        "shopKind": "ingredients",
+        "price": 8000,
+        "stock": 4
+      },
+      "pork": {
+        "label": "Th\u1ecbt heo",
+        "shopKind": "ingredients",
+        "price": 12000,
+        "stock": 4
+      },
+      "shrimp": {
+        "label": "T\u00f4m",
+        "shopKind": "ingredients",
+        "price": 12000,
+        "stock": 4
+      },
+      "seasoning": {
+        "label": "G\u00f3i gia v\u1ecb",
+        "shopKind": "ingredients",
+        "price": 3000,
+        "stock": 4
+      },
+      "herbs": {
+        "label": "Rau s\u1ed1ng",
+        "shopKind": "ingredients",
+        "price": 3000,
+        "stock": 4
+      },
+      "peanuts": {
+        "label": "\u0110\u1eadu ph\u1ed9ng rang",
+        "shopKind": "ingredients",
+        "price": 3000,
+        "stock": 4
+      },
+      "sesame_cracker": {
+        "label": "B\u00e1nh tr\u00e1ng m\u00e8",
+        "shopKind": "ingredients",
+        "price": 3000,
+        "stock": 4
+      },
+      "pot": {
+        "label": "N\u1ed3i",
+        "shopKind": "kitchen",
+        "price": 10000,
+        "stock": 2
+      },
+      "bowl_set": {
+        "label": "B\u1ed9 t\u00f4",
+        "shopKind": "kitchen",
+        "price": 6000,
+        "stock": 2
+      },
+      "firewood": {
+        "label": "C\u1ee7i",
+        "shopKind": "kitchen",
+        "price": 3000,
+        "stock": 4
+      },
+      "charcoal": {
+        "label": "Than",
+        "shopKind": "kitchen",
+        "price": 4000,
+        "stock": 4
+      },
+      "stove_frame": {
+        "label": "Ki\u1ec1ng b\u1ebfp",
+        "shopKind": "kitchen",
+        "price": 10000,
+        "stock": 2
+      },
+      "lighter": {
+        "label": "B\u1eadt l\u1eeda",
+        "shopKind": "kitchen",
+        "price": 2000,
+        "stock": 2
+      },
+      "altar_table": {
+        "label": "B\u00e0n th\u1edd nh\u1ecf",
+        "shopKind": "altar",
+        "price": 15000,
+        "stock": 2
+      },
+      "incense": {
+        "label": "Nhang",
+        "shopKind": "altar",
+        "price": 3000,
+        "stock": 4
+      },
+      "candles": {
+        "label": "N\u1ebfn",
+        "shopKind": "altar",
+        "price": 3000,
+        "stock": 4
+      },
+      "flowers": {
+        "label": "Hoa",
+        "shopKind": "altar",
+        "price": 5000,
+        "stock": 4
+      },
+      "offering_plate": {
+        "label": "\u0110\u0129a c\u00fang",
+        "shopKind": "altar",
+        "price": 4000,
+        "stock": 2
+      },
+      "banh_bao": {
+        "label": "B\u00e1nh bao",
+        "shopKind": "vendor",
+        "price": 6000,
+        "stock": 4
+      },
+      "mi_quang": {
+        "label": "M\u00ec Qu\u1ea3ng \u0111\u00e3 n\u1ea5u",
+        "shopKind": null,
+        "price": null,
+        "stock": 0
+      }
+    },
+    "limits": {
+      "stack": 20,
+      "price": 1000000,
+      "riskyAbove": 60000
+    }
+  },
+  "ritual": {
+    "version": "cnd-mi-quang-2",
+    "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+    "revision": 206,
+    "lastNow": 1225367.1000000015,
+    "anchors": {
+      "kitchenSites": [
+        {
+          "id": "kitchen-0",
+          "x": 480,
+          "z": 650
+        },
+        {
+          "id": "kitchen-1",
+          "x": 1126,
+          "z": 413
+        }
+      ],
+      "altar": {
+        "x": 494,
+        "z": 628,
+        "heading": 1.68031064868646,
+        "approach": {
+          "x": 491,
+          "z": 631
+        }
+      }
+    },
+    "recipe": {
+      "stockMs": 45000,
+      "assemblyMs": 8000,
+      "ritualMs": 6000,
+      "stock": [
+        "bottled_water",
+        "pork",
+        "shrimp",
+        "seasoning"
+      ],
+      "garnish": [
+        "rice_noodles",
+        "herbs",
+        "peanuts",
+        "sesame_cracker"
+      ]
+    },
+    "kitchen": {
+      "siteId": "kitchen-0",
+      "stove": true,
+      "pot": true,
+      "fuel": "firewood",
+      "lit": true,
+      "ingredients": [
+        "bottled_water",
+        "pork",
+        "shrimp",
+        "seasoning",
+        "rice_noodles",
+        "herbs",
+        "peanuts",
+        "sesame_cracker"
+      ],
+      "stage": "served",
+      "readyAt": null,
+      "served": true
+    },
+    "altar": {
+      "items": [
+        "altar_table",
+        "incense",
+        "candles",
+        "flowers",
+        "offering_plate"
+      ],
+      "offerings": [
+        "banh_bao",
+        "mi_quang"
+      ]
+    },
+    "final": {
+      "actorId": "noclip-lvl0-WWHWH",
+      "elapsed": 6034.9000000059605,
+      "lastPulse": 1225367.1000000015,
+      "requested": true
+    }
+  },
+  "street": {
+    "version": "cnd-mi-quang-2/street1",
+    "roundId": "86d70347-2a30-4f0f-aad6-9627ef53de51",
+    "revision": 36837,
+    "now": 1225.3671000000409,
+    "active": true,
+    "phase": "offering",
+    "vendor": {
+      "id": "street:banh-bao",
+      "x": 1069.7103186749587,
+      "z": 574,
+      "yaw": -1.5707963267948966,
+      "speed": 12,
+      "state": "driving",
+      "crossing": false,
+      "stoppedUntil": 1123.5384000000643
+    },
+    "tourists": [
+      {
+        "id": "tourist-0",
+        "x": 468.8722497048274,
+        "z": 348.5431159732528,
+        "yaw": -1.986417393233737,
+        "state": "wandering",
+        "window": 0,
+        "until": 0
+      },
+      {
+        "id": "tourist-1",
+        "x": 473.17238090633657,
+        "z": 500.5344387586904,
+        "yaw": 2.480880848751418,
+        "state": "wandering",
+        "window": 1,
+        "until": 209.37509999999824
+      },
+      {
+        "id": "tourist-2",
+        "x": 477.39305587653666,
+        "z": 700.3450107379742,
+        "yaw": 0.18282836211162373,
+        "state": "wandering",
+        "window": 0,
+        "until": 0
+      },
+      {
+        "id": "tourist-3",
+        "x": 1108.4506838787142,
+        "z": 399.21776947983614,
+        "yaw": 0.3488482691570545,
+        "state": "wandering",
+        "window": 0,
+        "until": 0
+      },
+      {
+        "id": "tourist-4",
+        "x": 1144.4042090239045,
+        "z": 741.7720813617062,
+        "yaw": 1.400180429165341,
+        "state": "wandering",
+        "window": 0,
+        "until": 0
+      },
+      {
+        "id": "tourist-5",
+        "x": 1250.9422573441777,
+        "z": 1000.7803574647415,
+        "yaw": 2.586072450181389,
+        "state": "wandering",
+        "window": 0,
+        "until": 0
+      }
+    ],
+    "convoy": {
+      "serial": 3,
+      "state": "cleared",
+      "riders": []
+    },
+    "cues": []
+  },
+  "players": {
+    "noclip-lvl0-WWHWH": {
+      "id": "noclip-lvl0-WWHWH",
+      "connected": true,
+      "x": 489.8370945367491,
+      "z": 632.6944113367498,
+      "recoverUntil": 0,
+      "protectedUntil": 0,
+      "holding": false,
+      "lastObservedAt": 1225331.8999999985,
+      "yaw": -1854.1411500757717,
+      "pitch": 0,
+      "flash": false,
+      "speed": 0,
+      "poseSeq": 36835,
+      "atShop": false,
+      "interactionSafeUntil": 1029141.6000000015,
+      "nextShopGraceAt": 1085141.6000000015
+    },
+    "cnd-712a6a32b2712f3601cf67b0": {
+      "id": "cnd-712a6a32b2712f3601cf67b0",
+      "connected": true,
+      "x": 490.35485593821136,
+      "z": 629.0802588111562,
+      "recoverUntil": 86912.60000000149,
+      "protectedUntil": 94912.60000000149,
+      "holding": false,
+      "lastObservedAt": 1225267.1000000015,
+      "yaw": -1837.5075017543588,
+      "pitch": 0,
+      "flash": false,
+      "speed": 0,
+      "poseSeq": 36878,
+      "atShop": false,
+      "moveBudget": 3,
+      "moveAt": 1225267.1000000015,
+      "interactionSafeUntil": 913546.299999997,
+      "nextShopGraceAt": 969546.299999997
+    }
+  },
+  "elapsed": 1225.3671000000015
+}
