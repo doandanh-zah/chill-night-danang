@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "cityCommit": "51d086facabd2e9cfc88f45843c1b687320ed31d",
+  "cityTrackedChanges": "",
+  "worldAdapterSHA256": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0",
+  "citySourceRoot": "/private/tmp/chillnight-miquang-v2-20261109/s01",
+  "worldSource": "S01 createMiquangWorldQueries",
+  "fixture": "S01 generated city and actual collision/road/escape callbacks; CPU only; no visual/GLB/network/phone proof",
+  "vendorPoints": 89,
+  "vendorRouteMetres": 352,
+  "slowWindows": [
+    0,
+    228,
+    232,
+    352
+  ],
+  "maxSpeed": 12,
+  "travelledMetres": 940.3189466384347,
+  "convoyWarnings": 1,
+  "convoyNearWarnings": 1,
+  "convoyCancelled": 0,
+  "convoyLifeRequests": 1,
+  "escape": {
+    "x": 365.5,
+    "z": 498,
+    "reachable": true
+  }
+}
