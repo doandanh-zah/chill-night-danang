@@ -1,0 +1,201 @@
+{
+  "reviewSourceRef": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
+  "reviewMode": "Read-only VP8 frame review, ffmpeg CPU decode with -hwaccel none -threads 2. No browser/GPU/render/runtime mutation.",
+  "video": {
+    "path": "/Volumes/ChillNightDev/artifacts/s04-capture-588b78c-attempt1/guest-continuous.webm",
+    "sha256": "3586a4e14a3dd2536fd4e2a2ae3736cfceaa4a47287a8d749f732ff0b91b5749",
+    "durationSeconds": 88.08,
+    "size": [
+      1000,
+      700
+    ],
+    "containerFramesPerSecond": 25,
+    "configuredGameFramesPerSecond": 30,
+    "quality": "low",
+    "audioRecorded": false
+  },
+  "reportSha256": "a85d54c1c66e6dfaf8172fc8232b51d343e9391f349c4668e8ff9da88d1e3d0f",
+  "frameArtifactsDirectory": "/Volumes/ChillNightDev/artifacts/s06-motion-review-588b78c",
+  "mappingCaveat": "Report perfMs/1000 and video seconds line up approximately by HUD/face onset, not a calibrated video PTS anchor. Do not treat named frame intervals as exact event times.",
+  "sourceModuleHashes": {
+    "src/game.js": "671a05e4507fa5efd6cf878fbd96f79d2da84976198ef8661153b7d635e12303",
+    "src/miquang/actors/index.js": "9f806d3c6125ef588f29c389c1687bc295a1f77174e58c8e290e3ad0c1b832c9",
+    "src/miquang/actors/pursuer-motion.js": "8476867d2f148184f1e9e9407975fda6b1952506fa9675960cc866baf1668f4d",
+    "public/assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817"
+  },
+  "selectedGuestTraceSamples": [
+    {
+      "perfMs": 74258,
+      "gameSeconds": 66.74129999998956,
+      "teamLives": 2,
+      "ghost": {
+        "x": 477.11323803773956,
+        "z": 540.3468059960054,
+        "state": "chase"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 75343.39999999851,
+      "gameSeconds": 67.84129999998957,
+      "teamLives": 1,
+      "ghost": {
+        "x": 477.03920846275537,
+        "z": 539.7515416475756,
+        "state": "wander"
+      },
+      "faceActive": true
+    },
+    {
+      "perfMs": 79976.69999999553,
+      "gameSeconds": 72.47269999999553,
+      "teamLives": 1,
+      "ghost": {
+        "x": 472.4735639364615,
+        "z": 538.4583283560589,
+        "state": "wander"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 80964.19999999553,
+      "gameSeconds": 73.47459999999404,
+      "teamLives": 1,
+      "ghost": {
+        "x": 470.8207155510087,
+        "z": 538.1616805490133,
+        "state": "wander"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 82031.69999999553,
+      "gameSeconds": 74.54129999999702,
+      "teamLives": 1,
+      "ghost": {
+        "x": 468.8418282086005,
+        "z": 538.0953112333858,
+        "state": "wander"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 82965.19999999553,
+      "gameSeconds": 75.47469999999554,
+      "teamLives": 1,
+      "ghost": {
+        "x": 467.22273856481183,
+        "z": 538.0410090660539,
+        "state": "wander"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 84030.39999999851,
+      "gameSeconds": 76.54129999998958,
+      "teamLives": 1,
+      "ghost": {
+        "x": 465.18279116727433,
+        "z": 538.021115590177,
+        "state": "wander"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 84776.60000000149,
+      "gameSeconds": 77.27429999998957,
+      "teamLives": 1,
+      "ghost": {
+        "x": 463.80348152136565,
+        "z": 538.0119648367406,
+        "state": "wander"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 84996.69999999553,
+      "gameSeconds": 77.50609999998659,
+      "teamLives": 1,
+      "ghost": {
+        "x": 463.2328940781257,
+        "z": 538.0081793886926,
+        "state": "chase"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 85208.10000000149,
+      "gameSeconds": 77.70609999998659,
+      "teamLives": 1,
+      "ghost": {
+        "x": 463.22999292199916,
+        "z": 538.0521693460809,
+        "state": "chase"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 85410,
+      "gameSeconds": 77.90589999999106,
+      "teamLives": 1,
+      "ghost": {
+        "x": 464.2761315224954,
+        "z": 538.14549585295,
+        "state": "chase"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 85610.10000000149,
+      "gameSeconds": 78.10789999998362,
+      "teamLives": 1,
+      "ghost": {
+        "x": 465.3221737225853,
+        "z": 538.2293322143694,
+        "state": "chase"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 85843.39999999851,
+      "gameSeconds": 78.34049999999255,
+      "teamLives": 1,
+      "ghost": {
+        "x": 466.36712557558087,
+        "z": 538.3037624476048,
+        "state": "chase"
+      },
+      "faceActive": false
+    },
+    {
+      "perfMs": 85943.89999999851,
+      "gameSeconds": 78.37459999999405,
+      "teamLives": 0,
+      "ghost": {
+        "x": 466.36712557558087,
+        "z": 538.3037624476048,
+        "state": "chase"
+      },
+      "faceActive": true
+    },
+    {
+      "perfMs": 86176.60000000149,
+      "gameSeconds": 78.37459999999405,
+      "teamLives": 0,
+      "ghost": {
+        "x": 466.36712557558087,
+        "z": 538.3037624476048,
+        "state": "chase"
+      },
+      "faceActive": true
+    }
+  ],
+  "observedScope": {
+    "turnHasIntermediateOrientations": true,
+    "approachStillReadsRigid": true,
+    "worldCaptureArmReachVisibleEnough": false,
+    "matchedBeforeAfterVideo": false,
+    "highReviewed": false,
+    "overallMovementVisualAcceptancePassed": false
+  }
+}
