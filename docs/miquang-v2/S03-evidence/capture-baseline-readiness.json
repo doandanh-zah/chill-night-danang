@@ -1,0 +1,70 @@
+{
+  "pid": 73161,
+  "sourceRoot": "/Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261109/s03-capture-fixture",
+  "sourceHead": "ae71b89bdd69a5594b09dfb3435d247bb3e9ac09",
+  "sourceHashes": {
+    "server/network.mjs": "b06823e4807e31a7d61f830ea756ad6b8c62aa52fae9b946b652d43c22c1d65f",
+    "server/network-config.mjs": "e446d2a9072528437598c6685ceafbd887e26dd51bb24e6607c5eefbba6d95f3",
+    "server/turn-provider.mjs": "3555873bf42ec9dec5bf6b12d14dcfbbb1f7584184f2ff17c37e5c4870d31bce",
+    "src/web-demo/network/protocol.js": "18ba00c41281defada71c2c40c39211202e1c4bbbdf705965f2a8c2659568ac4",
+    "tools/s03-capture-service.mjs": "e60ae038a3d55ad0e04fcc133147837361ac56b8a41f069cde0c2b2268b1bf61",
+    "tools/s03-local-rotation-fixture.mjs": "aeb57b9ad8a9bff64700cfb2014fcef2c230f2b7ff56abc387dbbdd0e7e2cbfd"
+  },
+  "fixturePath": "/Volumes/ChillNightDev/tmp/s03-capture-baseline/fixture.json",
+  "fixtureSha256": "08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555",
+  "fixture": {
+    "owner": "S03",
+    "serviceUrl": "http://127.0.0.1:60441",
+    "frontendOrigin": "http://127.0.0.1:60440",
+    "requireRelayReady": true,
+    "rotationResume": null
+  },
+  "observed": {
+    "health": {
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:60440",
+      "body": {
+        "service": "cnd-network",
+        "network": "cnd-internet-1",
+        "relayReady": true
+      }
+    },
+    "ready": {
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:60440",
+      "body": {
+        "ready": true,
+        "relayReady": true,
+        "mode": "internet"
+      }
+    },
+    "unauthIce": {
+      "status": 401,
+      "allowOrigin": "http://127.0.0.1:60440",
+      "body": {
+        "error": "session-expired"
+      }
+    },
+    "preflight": {
+      "status": 204,
+      "exactOrigin": true
+    },
+    "issued": {
+      "room201": true,
+      "issuedIceValidated": true,
+      "relayReady": true,
+      "expiresAt": 1794265621328,
+      "expiresInMs": 7199902,
+      "credentialValuesPersisted": false,
+      "probeRoomDeleted204": true,
+      "oldLeaseIce401": true
+    },
+    "counts": {
+      "rooms": 0,
+      "members": 0
+    }
+  },
+  "gpuLaunched": false,
+  "publicProviderChanged": false,
+  "boundary": "Actual broker-issued ICE validated, not proof of TURN allocation/selected transport. RotationResume:null; no browser, GPU, microphone or capture acceptance."
+}

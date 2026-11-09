@@ -1,8 +1,50 @@
-# S04 baseline local managed fixture on SSD
+# S04 baseline: local managed service with real broker ICE
 
-Source basecb289439885da847bb4af64aa4d5908362536e0b. The five files in2be7e8a were not integrated in that checkpoint: config adapter, its CPU tests and plan/proof logs only; no Net/Game/provider change. They are cherry-picked on this isolated S03 SSD branch. No source from the old Mac/tmp paths is used.
+Root selected the existing broker path; no DIRECT bypass or frontend/runtime/policy change is needed. The local signaling/room service uses the existing real https://chillnight.thezah.space/api/ice issuer. No master token is read/copied. The approved one-room probe validates issued ICE, then revokes its own room. This is credential readiness, not a selected TURN allocation/browser/Game proof.
 
-## Concrete backend
+## Running instance on SSD
+
+- Listener: **http://127.0.0.1:60441**; allowed frontend origin **http://127.0.0.1:60440** only.
+- PID **73161**, execution session24726, launched from committed **ae71b89bdd69a5594b09dfb3435d247bb3e9ac09** in `/Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261109/s03-capture-fixture`.
+- Fixture: `/Volumes/ChillNightDev/tmp/s03-capture-baseline/fixture.json`.
+- SHA256: **08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555** (exact pretty JSON +newline bytes).
+- Readiness/probe record: `/Volumes/ChillNightDev/tmp/s03-capture-baseline/readiness.json`; log: `/Volumes/ChillNightDev/tmp/s03-capture-baseline.log`.
+
+```json
+{
+  "owner": "S03",
+  "serviceUrl": "http://127.0.0.1:60441",
+  "frontendOrigin": "http://127.0.0.1:60440",
+  "requireRelayReady": true,
+  "rotationResume": null
+}
+```
+
+Actual config is exactly the approved readConfig input:
+
+```js
+readConfig({
+  TURN_PROVIDER: 'broker',
+  TURN_CREDENTIAL_ENDPOINT: 'https://chillnight.thezah.space/api/ice',
+  NETWORK_ORIGINS: 'http://127.0.0.1:60440',
+  NETWORK_MAX_ROOMS: '1',
+});
+```
+
+The real room returned201; validateIssuedIce succeeded with maxTtlMs7205000, actual remaining expiry7199902ms at probe. Issuer TTL7200s is preserved, not rewritten to120/600s. Probe room DELETE204, old lease ICE401, counts0/0 after release. Health/ready200, mode internet/relayReady:true, exact ACAO, OPTIONS204 and unauthenticated ICE401. Credentials, bearer, room and peer IDs were never written to readiness/fixture/log files. No public provider configuration, account, environment or DNS mutation was made; one existing-broker credential request was explicitly authorized.
+
+## S04 use
+
+Current S04 validateFixturePlan accepts these exact bytes. Keep the existing Vite define VITE_NETWORK_URL from the fixture; app default requireRelay stays enabled. No Net prototype/packet/source/clock patch. S04 must still receive root's fresh exact-SHA GPU grant before browser launch.
+
+```text
+S04_CAPTURE_FIXTURE_PLAN=/Volumes/ChillNightDev/tmp/s03-capture-baseline/fixture.json
+S04_CAPTURE_FIXTURE_SHA256=08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555
+```
+
+rotationResume:null means ice.requested:false/not-run. No startCaptureCase adapter or automatic rotation assertion is supplied for this baseline. Capture may proceed independently under its owner gate. Root can stop the fixture after capture with `kill -TERM 73161`; launcher writes CLOSED.json after closing only its local listener/process. Do not start another copy while this instance is running.
+
+For later restart after the old PID is stopped:
 
 ```sh
 cd /Volumes/ChillNightDev/workspaces/chillnight-miquang-v2-20261109/s03-capture-fixture
@@ -10,20 +52,10 @@ S03_FIXTURE_OUT=/Volumes/ChillNightDev/tmp/s03-capture-baseline \
   node tools/s03-capture-service.mjs --run
 ```
 
-Listener127.0.0.1:60441; only frontend Origin `http://127.0.0.1:60440` is allowed. Baseline keeps default ICE TTL600s and member lease90s, so capture does not have an intentionally short rotation inside its180s scenario. Optional `--rotation` uses the already validated120s minimum, but observer acceptance remains separate. `--prepare` starts no HTTP/server/browser.
+Every startup runs one credential-bearing room probe and releases it; no retry/DIRECT fallback. Errors report phase/status/safe code and exit rather than advertise false readiness. Default/--prepare starts no listener/HTTP/browser. --rotation/--direct are refused in this broker baseline launcher.
 
-The launcher writes fixture.json and readiness.json with its PID, Git source/hash manifest, actual health/ready/CORS/auth checks and fixture SHA256. A SIGTERM/SIGINT closes only this local process/server and writes CLOSED.json. No browser/GPU or Render/Cloudflare operation is performed. The user/runtime tokens never enter these plan/readiness files.
+## Difference from2be7e8a and cb28943
 
-## Policy mismatch must be reviewed before S04 launch
+All five files in2be7e8a were absent from cb289439885da847bb4af64aa4d5908362536e0b: local DIRECT120s config helper, its three CPU tests and plan/proof logs. They were cherry-picked as3454c88 onto this isolated branch. They do not alter Net/Game/server runtime and are **not used as the selected capture transport**. Local DIRECT correctly has relayReady:false and cannot satisfy the current relay-ready S04 policy. The earlier DEV bridge proposal is withdrawn; none was implemented.
 
-The backend correctly reports `ready:true, relayReady:false, mode:development-direct`. The fixture JSON says `owner:S03, mode:local-managed-direct, requireRelayReady:false, rotationResume:null`. It cannot honestly satisfy the current S04 validateFixturePlan's requirement requireRelayReady:true. The existing frontend also defaults to requireRelay:true, so merely allowing false in the policy is insufficient.
-
-Root/S04 can keep capture independent of rotation by reviewing a small explicit **DEV + loopback-only client configuration bridge**:
-
-1. S04 policy accepts local-managed-direct/requireRelayReady:false only with both clean HTTP loopback service and frontend origins; retain existing relay-ready path for other fixtures. rotationResume remains null.
-2. Root/S02's Main constructor options consume a named test-only Vite define (for example VITE_NETWORK_TEST_DIRECT=true), gated by import.meta.env.DEV and loopback URLs, to pass the existing Net option `requireRelay:false`. Production defaults remain strict. S04 runner supplies that define only after validated fixture mode. This is a proposal, **not implemented/approved by S03**; it avoids Net prototype/packet rewrites and needs owner review/tests.
-3. Alternative is root explicitly allowing the existing S02 options-only bootstrap adapter in the S04 plan. That would need an honest policy/boundary exception because the present plan forbids prototype wrapping. No such adapter is silently installed here.
-
-Do not set requireRelayReady:true or fabricate TURN URLs/credentials just to pass the policy. Do not use VITE_NETWORK_MODE=direct: that is the legacy PeerJS-cloud bypass, not this managed fixture. The current Net has no VITE_NETWORK_REQUIRE_RELAY flag; defining a nonexistent flag alone does nothing. The optional startCaptureCase hook runs only after both Games start and cannot fix initial admission/readiness.
-
-No S04 policy/runner/Main/Net/Game file is changed in this handoff. The local backend is reviewable/usable once the owner-approved client/policy bridge is in the frozen source. `rotationResume:null` must remain ice.requested:false/not-run. No actual capture or rotation acceptance is claimed.
+Current baseline adds only owned launcher/docs/proof on the cb source. Server/network-config/turn-provider/protocol hashes match cb28943; no Main/Net/Game/validator/S04 policy file changes. Fixture-source/hash is separate from the Game frozen source/grant. All work/start commands use SSD paths; migration compatibility aliases are not used.

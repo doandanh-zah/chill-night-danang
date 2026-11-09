@@ -1,0 +1,7 @@
+{
+  "owner": "S03",
+  "serviceUrl": "http://127.0.0.1:60441",
+  "frontendOrigin": "http://127.0.0.1:60440",
+  "requireRelayReady": true,
+  "rotationResume": null
+}
