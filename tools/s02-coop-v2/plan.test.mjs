@@ -100,8 +100,8 @@ test('partial altar loads buy remaining affordable batch first, but place held t
  assert.equal(selectIntent(f).kind,'buy');f.s.economy.wallets.p=0;assert.equal(selectIntent(f).action.kind,'place_altar');
 });
 test('recorded650s pork purchase keeps shopping shrimp/seasoning with actual15000 remaining instead of a141s kitchen detour',async()=>{
- const raw=JSON.parse(await readFile(new URL('../../docs/miquang-v2/s02-evidence/full-round-588b78c/actor-0.json',import.meta.url),'utf8')),s=structuredClone(raw.final),id=Object.keys(s.economy.wallets)[0];
- s.elapsed=651;Object.assign(s.ritual.kitchen,{ingredients:['bottled_water']});s.economy.inventories[id]={lighter:1,pork:1};s.economy.wallets[id]=15000;
+ const replay=JSON.parse(await readFile(new URL('../../docs/miquang-v2/s02-evidence/full-round-588b78c/pork-batch-replay.json',import.meta.url),'utf8')),s=structuredClone(replay.state),id=replay.actorId;
+ assert.equal(s.economy.wallets[id],15000);assert.deepEqual(s.economy.inventories[id],{lighter:1,pork:1});
  const targets=[{id:'ingredients-tran-phu',type:'shop',distance:0},{id:'kitchen-0',type:'kitchen',distance:300},{id:'altar',type:'altar'}],args={s,id,chefId:id,role:'chef',targets,memory:{}};
  const first=selectIntent(args);assert.equal(first.kind,'buy');assert.equal(first.action.itemId,'shrimp');s.economy.inventories[id].shrimp=1;s.economy.wallets[id]=3000;
  assert.equal(selectIntent(args).action.itemId,'seasoning');s.economy.inventories[id].seasoning=1;s.economy.wallets[id]=0;assert.equal(selectIntent(args).action.kind,'add_ingredient');

@@ -8,5 +8,10 @@
     "final-1.png": "33f64aa985377d82ecce9244204383ca928471290d4bdb41d23aa559cccdd518",
     "GPU-DONE.json": "5740401f94f39150466541c96b7f8080bd824ad9b723d5b8fcef247b661255d1",
     "driver.log": "baac22af47b1c545050075fd66ef5c1a08b8ad51d6e8ad7b3722cd7623cdbcec"
-  }
+  },
+  "retainedExternally": [
+    "actor-0.json",
+    "actor-1.json"
+  ],
+  "note": "The two raw actor JSON files are retained unchanged at original, with hashes above; Git copies removed by a later cleanup commit, without rewriting history."
 }

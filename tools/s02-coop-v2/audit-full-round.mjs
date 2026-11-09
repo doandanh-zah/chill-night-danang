@@ -1,10 +1,12 @@
 // Read-only actual trace + labelled CPU geometry/LocalPlayer follow-up. Never
 // instantiates Game, opens a browser, advances authority or modifies played data.
 import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const evidence=resolve(process.env.S02_AUDIT_EVIDENCE||'docs/miquang-v2/s02-evidence/full-round-588b78c');
-const report=JSON.parse(await readFile(resolve(evidence,'report.json'),'utf8')),actors=await Promise.all([0,1].map(i=>readFile(resolve(evidence,`actor-${i}.json`),'utf8').then(JSON.parse)));
+const report=JSON.parse(await readFile(resolve(evidence,'report.json'),'utf8')),manifest=JSON.parse(await readFile(resolve(evidence,'raw-copy-sha256.json'),'utf8'));
+const rawRoot=resolve(process.env.S02_AUDIT_RAW_ROOT||manifest.original),actors=await Promise.all([0,1].map(async i=>{const name=`actor-${i}.json`,bytes=await readFile(resolve(rawRoot,name));if(createHash('sha256').update(bytes).digest('hex')!==manifest.unchangedCopies[name])throw Error('Raw trace hash mismatch: '+name);return JSON.parse(bytes);}));
 if(!process.env.S02_AUDIT_SOURCE_ROOT||!process.env.S02_AUDIT_OUT)throw Error('Explicit SSD source and output required');
 const root=resolve(process.env.S02_AUDIT_SOURCE_ROOT),source=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();if(source!==report.sourceRef)throw Error('Audit requires exact played source');
 execFileSync('git',['diff','--exit-code','HEAD','--'],{cwd:root});
