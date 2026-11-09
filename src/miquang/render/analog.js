@@ -26,12 +26,13 @@ export function createAnalogSignal({ quality = 'high', enabled = true, intensity
     },
     trigger,
     sample(time, stress = 0) {
-      if (Number.isFinite(time) && time >= 0 && time <= MAX_CLOCK_SECONDS) clock = Math.max(clock ?? 0, time);
+      const validTime = Number.isFinite(time) && time >= 0 && time <= MAX_CLOCK_SECONDS;
+      if (validTime) clock = Math.max(clock ?? 0, time);
       else clock ??= 0;
-      if (burstAt === null) { burstAt = clock; cooldownUntil = clock + 6; }
+      if (burstAt === null && validTime) { burstAt = clock; cooldownUntil = clock + 6; }
       const level = unit(stress);
-      if (level < 0.4) stressArmed = true;
-      if (level >= 0.75 && stressArmed) { trigger('stress'); stressArmed = false; }
+      if (validTime && level < 0.4) stressArmed = true;
+      if (validTime && level >= 0.75 && stressArmed) { trigger('stress'); stressArmed = false; }
       const age = clock - burstAt;
       // One smooth envelope, no strobe or periodic retrigger while threat holds.
       const phase = Math.max(0, Math.min(1, age / 0.36));
