@@ -47,7 +47,7 @@ export function selectIntent({s,id,chefId,role,targets,memory={},vendorPlan}){
  if(inv.mi_quang&&a.items.includes('offering_plate'))return{kind:'ritual',target:point('altar'),action:{kind:'place_offering',itemId:'mi_quang'}};
  if(inv.banh_bao&&a.items.includes('offering_plate'))return{kind:'ritual',target:point('altar'),action:{kind:'place_offering',itemId:'banh_bao'}};
  const desired=role==='chef'?chefDemand(s,id):ALTAR.filter(i=>!a.items.includes(i));
- const recovered=pickup([...desired,...(!k.fuel&&role==='chef'?['firewood','charcoal']:[]),role==='chef'?'mi_quang':'banh_bao']);
+ const recovered=pickup([...desired,...(!k.fuel&&role==='chef'&&!inv.firewood&&!inv.charcoal?['firewood','charcoal']:[]),role==='chef'?'mi_quang':'banh_bao']);
  if(recovered)return{kind:'pickup',target:recovered,action:recovered.action};
  if(role==='chef'){
   // Go south for wood during the opening grace, not north into the first patrol.

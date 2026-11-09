@@ -70,9 +70,12 @@ else{
  finally{
   report.endedEpoch=Date.now();
   for(let i=0;i<pages.length;i++)try{await bounded(pages[i].evaluate(()=>window.__s02Coop?.stop('driver-teardown')),3000,'controller stop');const evidence=await bounded(pages[i].evaluate(async()=>({trace:window.__s02Coop?.trace,final:window.__cnd?.game?.projection(),transportFailure:window.__cnd?.transportFailure,diagnostics:await window.__cnd?.game?.net.diagnostics(),ai:{elapsed:window.__cnd?.game?.elapsed,state:window.__cnd?.game?.mon.s}})),5000,'final evidence');await writeFile(resolve(out,`actor-${i}.json`),JSON.stringify(evidence,null,2));await bounded(pages[i].screenshot({path:resolve(out,`final-${i}.png`)}),5000,'final screenshot');}catch(error){(report.teardownErrors??=[]).push(String(error.message));}
-  for(const [key,cleanup]of [['browserClosed',()=>browser?.close()],['viteClosed',()=>vite?.close()],['localRoomClosed',async()=>{if(network){network.server.closeAllConnections();await new Promise(r=>network.server.close(r));}}]]){try{await bounded(Promise.resolve().then(cleanup),10000,key);report[key]=true;}catch(error){report[key]=false;report.status='failed';(report.teardownErrors??=[]).push(String(error.message));}}
+  for(const [key,cleanup]of [['browserClosed',()=>browser?.close()],['viteClosed',()=>vite?.close()],['localRoomClosed',async()=>{if(network){network.server.closeAllConnections();await network.close();}}]]){try{await bounded(Promise.resolve().then(cleanup),10000,key);report[key]=true;}catch(error){report[key]=false;report.status='failed';(report.teardownErrors??=[]).push(String(error.message));}}
   try{assertFrozen();for(const[p,hash]of Object.entries(hashes))if(createHash('sha256').update(await readFile(resolve(root,p))).digest('hex')!==hash)throw Error('Source bytes changed: '+p);}catch(error){report.status='failed';report.failure=String(error.message);report.fullPlaythrough=false;}
   await save();console.log(JSON.stringify({status:report.status,fullPlaythrough:report.fullPlaythrough,out,browserClosed:report.browserClosed,viteClosed:report.viteClosed,localRoomClosed:report.localRoomClosed}));
  }
  if(!report.fullPlaythrough||report.status!=='won'||report.errors.length)process.exitCode=1;
+ // Standalone owned CLI: all evidence/cleanup above is awaited before leaving
+ // any residual library handles. Do not force-exit after failed GPU cleanup.
+ if(report.browserClosed&&report.viteClosed&&report.localRoomClosed){await new Promise(r=>process.stdout.write('',r));process.exit(process.exitCode||0);}
 }
