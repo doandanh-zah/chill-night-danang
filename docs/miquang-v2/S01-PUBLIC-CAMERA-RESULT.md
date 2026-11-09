@@ -17,7 +17,7 @@ The report records `video.finalizationUnconfirmed=true`; no WebM exists under th
 
 This attempt used launchServer→chromium.connect. Its server dispatcher clears recordVideo.dir for remote clients, writing into server-owned artifacts. The harness incorrectly tried path()/rename after closing that owning server. Thus no partial video was copied before artifact teardown. The title/in-game/failure PNGs survive; a20s continuous video cannot be recovered from those stills, and none is claimed.
 
-The CPU-only follow-up fixes the harness to call **video.saveAs(destination) after context closure and BEFORE server closure**, retains future copy-error text and adds a mock/static order regression. All6CPU guards pass. This fix was NOT run against the preview; the original failed attempt retains its457bd7e source hashes/provenance. No app patch was made.
+The CPU-only follow-up fixes the harness to call **video.saveAs(destination) after context closure and BEFORE server closure**, retains future copy-error text and adds a mock/static order regression. All7CPU guards pass. This fix was NOT run against the preview; the original failed attempt retains its457bd7e source hashes/provenance. No app patch was made.
 
 ## Pointer-lock CPU review: known path versus unknown cause
 
@@ -39,3 +39,9 @@ For a future separately granted attempt: passive DOM/browser diagnostics should 
 - **Tracks/PCs:** not instrumented in this UI-only attempt; zero live/ended tracks or PeerConnections was NOT measured. No microphone permission was granted and no mic UI action was performed, but this alone must not be converted into a track/PC cleanup pass. Browser process exit is recorded separately.
 
 Scope achieved: public boot and rendered Solo scene. Scope not achieved: continuous input camera/video inspection, artifact-between-keyframes acceptance, normal quit confirmation, full round/city/phone/voice/FPS acceptance. Production/provider resources remain unchanged.
+
+## Exact-source pin and future diagnostic preparation
+
+`pointer-source-audit.json` was generated from `git show 8dfeb0476515f70495fa73d6bd892683ee763293:<path>`, with hashes independently matching the detached8df worktree. It records the actual **game.dialogOpen** handler and actions.menu&&isTouch branch. The old S01 checkout's game.naming/journalOpen logic is not used for this diagnosis.
+
+The follow-up harness now has passive native DOM diagnostics after title load: pointerdown/click target and isTrusted, elementFromPoint, active/focused document, userActivation, touch capability/source isTouch expression and pointerlockerror/change. It does not wrap requestPointerLock, synthesize a lock, access Game/dev handles or mutate camera/time/AI. The diagnostic sink is browser-to-Node logging only. This code has a CPU observer regression and was **not executed in the original attempt or rerun**; therefore no retroactive event/activation evidence is implied. Original report JSON remains byte-identical to raw output.

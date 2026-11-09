@@ -13,3 +13,5 @@ Hard budget90s including cleanup; scenario deadline72s reserves18s for quit/cont
 Cleanup uses Escape/pause/quit UI where possible, then closes video context and the owning browser server, with bounded kill fallback. Report UI quit separately from process exit; retain failure video. No external Solo room is provisioned. Final GPU-DONE marker and explicit release are required regardless of result.
 
 Acceptance is deliberately narrow: actual public boot/Solo, clock advancement, trusted left/right camera movement and continuous video review at spawn/short walk. Sent mouse events alone are not proof of camera motion; inspect the saved video. GPU backend and console/page errors are recorded. No full-city/full-round/voice/phone/FPS acceptance, and no claim that all historical black-panel cases are resolved.
+
+Post-attempt CPU-only corrections: remote video uses saveAs before server close; native pointer diagnostics are passive DOM observations with readable event fields, not application handles or API overrides. The original failed attempt used457bd7e and did not collect those added diagnostics. No new run is authorized by the code change.

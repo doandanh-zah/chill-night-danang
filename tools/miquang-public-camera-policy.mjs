@@ -28,3 +28,17 @@ export async function persistPublicCameraVideo(video,destination,bound){
  await bound(video.saveAs(destination),2000,'video-save-timeout');
  return {path:'public-solo-continuous.webm',audioRecorded:false};
 }
+
+// Passive native DOM diagnostics, not an application/private-state hook.
+// Serialized into the existing public document only after title load.
+export function publicPointerDiagnostics(action='snapshot'){
+ const read=()=>{
+  const canvas=document.getElementById('game'),hit=document.elementFromPoint(innerWidth/2,innerHeight/2),element=e=>e?{id:e.id??'',tag:e.tagName??''}:null,coarse=matchMedia('(pointer: coarse)').matches,touchProperty='ontouchstart' in globalThis;
+  return {pointerLocked:document.pointerLockElement===canvas,lockedElement:element(document.pointerLockElement),hitAtCanvasClick:element(hit),activeElement:element(document.activeElement),documentFocused:document.hasFocus(),userActivation:{isActive:navigator.userActivation?.isActive??null,hasBeenActive:navigator.userActivation?.hasBeenActive??null},pointerCoarse:coarse,touchProperty,maxTouchPoints:navigator.maxTouchPoints??null,sourceIsTouchExpression:coarse||touchProperty,requestPointerLockSupported:typeof canvas?.requestPointerLock==='function'};
+ };
+ if(action==='install')for(const type of ['pointerdown','click','pointerlockchange','pointerlockerror'])document.addEventListener(type,e=>{
+  const row={type:e.type,isTrusted:e.isTrusted,target:{id:e.target?.id??'',tag:e.target?.tagName??''},message:typeof e.message==='string'?e.message:null,name:typeof e.name==='string'?e.name:null,...read()};
+  globalThis.__s01NativePointerSink?.(row).catch(()=>{});
+ },{capture:true,passive:true});
+ return read();
+}

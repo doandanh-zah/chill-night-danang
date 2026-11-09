@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {PUBLIC_CAMERA_PLAN as plan,requirePublicCameraGrant,cameraMouseX,PublicHttpLedger,persistPublicCameraVideo} from './miquang-public-camera-policy.mjs';
+import {PUBLIC_CAMERA_PLAN as plan,requirePublicCameraGrant,cameraMouseX,PublicHttpLedger,persistPublicCameraVideo,publicPointerDiagnostics} from './miquang-public-camera-policy.mjs';
 if(process.argv.includes('--prepare')||!process.argv.includes('--run')){console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,plan},null,2));process.exit(0);}
 requirePublicCameraGrant(process.env);
 const out=resolve(process.env.S01_PUBLIC_OUT??'raw/verification/s01-public-camera-20261110');await mkdir(out,{recursive:true});
@@ -28,7 +28,7 @@ try{
   context=await browser.newContext({viewport:plan.viewport,deviceScaleFactor:1,permissions:[],serviceWorkers:'block',recordVideo:{dir:out,size:plan.viewport}});
   // Pass ordinary read requests unchanged; abort unexpected external writes.
   await context.route('**/*',async route=>{const request=route.request();if(!['GET','HEAD','OPTIONS'].includes(request.method())){report.http.blockedWrites.push({method:request.method(),url:safeUrl(request.url())});await route.abort();fatal('unexpected-http-write-blocked');}else await route.continue();});
-  page=await context.newPage();video=page.video();page.setDefaultTimeout(remaining(8000));
+  page=await context.newPage();report.pointerDiagnostics={events:[]};await page.exposeBinding('__s01NativePointerSink',(_source,value)=>{if(report.pointerDiagnostics.events.length<100)report.pointerDiagnostics.events.push({atMs:Date.now()-started,...value});});video=page.video();page.setDefaultTimeout(remaining(8000));
   page.on('pageerror',e=>{note('pageerror',e.message);fatal('page-error');});page.on('console',m=>{if(['error','warning'].includes(m.type()))note('console-'+m.type(),m.text());if(m.type()==='error')fatal('console-error');});page.on('requestfailed',r=>note('requestfailed',safeUrl(r.url())+':'+r.failure()?.errorText));
   context.on('requestfinished',request=>{const task=request.sizes().then(s=>{const n=s.requestHeadersSize+s.requestBodySize+s.responseHeadersSize+s.responseBodySize;if(!Number.isFinite(n)||n<0){fatal('http-transfer-size-unavailable');return;}report.http.sdkTransferBytes+=n;meter();}).catch(()=>{}).finally(()=>pending.delete(task));pending.add(task);});
   page.on('response',response=>{const status=response.status();report.http.statuses[status]=(report.http.statuses[status]??0)+1;const request=response.request();if(request.isNavigationRequest()||request.resourceType()==='script'&&/\/assets\/index-[^/]+\.js$/.test(new URL(response.url()).pathname)){const task=response.body().then(body=>{report.observedEntry??=[];report.observedEntry.push({url:safeUrl(response.url()),status,sha256:hash(body),decodedBytes:body.length});}).catch(()=>{}).finally(()=>pending.delete(task));pending.add(task);}});
@@ -36,11 +36,11 @@ try{
   cdp.on('Network.requestWillBeSent',e=>{if(e.redirectResponse){ledger.event(e.requestId,'redirect',Math.max(0,e.redirectResponse.encodedDataLength??0));meter();}});
   cdp.on('Network.responseReceived',e=>{ledger.event(e.requestId,'headers',Math.max(0,e.response.encodedDataLength??0));if(e.response.fromDiskCache||e.response.fromServiceWorker)report.http.cacheEvents++;meter();});
   cdp.on('Network.dataReceived',e=>{ledger.event(e.requestId,'data',Math.max(0,e.encodedDataLength??0));meter();});cdp.on('Network.loadingFinished',e=>{ledger.event(e.requestId,'finish',Math.max(0,e.encodedDataLength??0));meter();});
-  report.stage='public-boot';await page.goto(plan.site,{waitUntil:'domcontentloaded',timeout:remaining(35000)});await page.locator('#title.show').waitFor({timeout:remaining(35000)});report.title=await dom();await screenshot('01-title.png');
+  report.stage='public-boot';await page.goto(plan.site,{waitUntil:'domcontentloaded',timeout:remaining(35000)});await page.locator('#title.show').waitFor({timeout:remaining(35000)});report.title=await dom();report.pointerDiagnostics.atTitle=await page.evaluate(publicPointerDiagnostics,'install');await screenshot('01-title.png');
   report.gpu=await page.evaluate(()=>{const canvas=document.getElementById('game'),gl=canvas.getContext('webgl2'),ext=gl?.getExtension('WEBGL_debug_renderer_info');return gl?{renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR),version:gl.getParameter(gl.VERSION),contextLost:gl.isContextLost()}:null;});
   if(!report.gpu||report.gpu.contextLost)throw Error('existing-webgl-context-unavailable');
   report.stage='solo-ui';await page.locator('#btn-solo').click();await page.locator('body.ingame').waitFor({timeout:remaining(25000)});await page.locator('#loading.show').waitFor({state:'hidden',timeout:remaining(25000)});await screenshot('02-ingame.png');
-  if(!(await page.evaluate(()=>document.pointerLockElement===document.getElementById('game'))))await page.mouse.click(500,350);await page.waitForFunction(()=>document.pointerLockElement===document.getElementById('game'),null,{timeout:remaining(2500)});report.before=await dom();
+  report.pointerDiagnostics.beforeCanvasClick=await page.evaluate(publicPointerDiagnostics);if(!report.pointerDiagnostics.beforeCanvasClick.pointerLocked)await page.mouse.click(500,350);await page.waitForFunction(()=>document.pointerLockElement===document.getElementById('game'),null,{timeout:remaining(2500)});report.before=await dom();report.pointerDiagnostics.afterLock=await page.evaluate(publicPointerDiagnostics);
   report.stage='normal-input-video';report.inputStartedAtMs=Date.now()-started;const inputStart=performance.now();let walking=true;await page.keyboard.down('KeyW');
   try{for(let tick=0;tick<plan.videoMs/plan.inputTickMs;tick++){
    const elapsed=performance.now()-inputStart;if(elapsed>=plan.videoMs)break;
@@ -54,7 +54,7 @@ try{
   if(report.inputWallMs<19500||report.before.clock===report.after.clock||!report.after.pointerLocked||!report.after.ingame)throw Error('continuous-input-or-game-clock-not-confirmed');
   report.passed=true;report.stage='captured';
  })(),abort]);
-}catch(error){report.passed=false;report.failure={stage:report.stage,message:String(error.message).slice(0,1500)};if(page&&!page.isClosed())await bound(page.screenshot({path:resolve(out,'failure.png'),timeout:800}),1000,'failure-screenshot-timeout').catch(()=>{});}
+}catch(error){report.passed=false;report.failure={stage:report.stage,message:String(error.message).slice(0,1500)};if(page&&!page.isClosed()){report.pointerDiagnostics??={events:[]};report.pointerDiagnostics.atFailure=await bound(page.evaluate(publicPointerDiagnostics),500,'pointer-diagnostics-timeout').catch(()=>({unavailable:true}));}if(page&&!page.isClosed())await bound(page.screenshot({path:resolve(out,'failure.png'),timeout:800}),1000,'failure-screenshot-timeout').catch(()=>{});}
 finally{
  clearTimeout(timer);stopping=true;
  if(page&&!page.isClosed()){
