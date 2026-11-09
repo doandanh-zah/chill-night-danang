@@ -53,4 +53,14 @@ Coordinator reran the real OfflineAudioContext fixture, cadence/view regressions
 
 S04 `7e63f9f` replaces the invalid raw vendor progress metric with canonical `streetSnapshot` coordinates and rejects non-finite metrics. Coordinator passes10/10 CPU plan/metric tests, including the actual S05 reducer sequence. The invalidated first matrix remains labelled as such; the corrected matrix needs a new frozen integrated source including approved audio.
 
+### Later renderer, controller and facade findings
+
+S04 `ae5587b` completes the corrected12-case actual-Game matrix on80c20f9: Apple M2/Metal,2520 retained native GPU samples, matching path hashes and no disjoint samples. Low8 total p95 ranges12.6–14.2ms; High8 ranges17.8–18.6ms, with a38.2ms retained maximum. These are measured frame timings with7 extra kinematic avatars, not physical-phone or8network-client FPS acceptance. S06 `6bacd8b` identifies the42 added texture entries as small independent bone palettes, approximately168KiB each in CPU/GPU payload estimates; this does not establish a leak or a measured benefit from sharing them.
+
+The new co-op attempt at sourcea3242aa stopped after239s without canonical progress, with3lives still remaining. S02 diagnosed two controller defects (redundant fuel choice and a rejected clear shop approach) and fixed only its harness in52e14ad; coordinator passes12/12 CPU controller tests. This attempt is not a failed-game/balance verdict or a completed round.
+
+Actual image review also identified a real street facade normal defect. S01 `d69751c` changes exterior normal selection for thin/clipped polygons. Coordinator reran six actual exterior FrontSide ray cases and the production build: pass; footprint/party-wall spans and mesh/vertex/triangle/geometry-byte totals remain unchanged. This closes the CPU regression; the new source still needs the bounded actual-Game camera capture. The dark canopy in the reference image was separately matched to legitimate geometry and was not removed.
+
+GitHub80c20f9 passed hosted CI. The next head's two startup attempts created zero jobs; the user's run-page annotation reports an internal server error (see CI-STARTUP-20261110.md). Keep the source-specific CI boundary and do not infer an application failure or billing cause.
+
 Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade or new hosting resource was created. Any alternative hosting still needs its included usage/billing verified.
