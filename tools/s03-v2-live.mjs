@@ -71,21 +71,21 @@ try{
  const ninth=await fetch(target+'/api/rooms/'+code+'/join',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({network:'cnd-internet-1',gameplay:plan.gameplayVersion,mapVersion:plan.mapVersion}),signal:AbortSignal.timeout(10000)});
  if(ninth.status===201){const m=await ninth.json();leases.push({token:m.token,host:false});}check(ninth.status===409,'ninth-admitted');report.checks.eightPeersAndNinthRefused=true;
  stage='v2-semantic-projection';const binding=await host.evaluate(()=>s03v2.setupRound());
- await Promise.all(guests.map(p=>p.evaluate(d=>s03v2.bindGuest(d),binding)));await host.evaluate(()=>s03v2.publish());
+ await Promise.all(guests.map(p=>p.evaluate(d=>s03v2.bindGuest(d),binding)));await host.evaluate(()=>s03v2.publish());stage='initial-projection';
  await Promise.all(guests.map(p=>wait(p,()=>s03v2.projection&&Object.keys(s03v2.projection.players).length===8)));
- const actors=[host,...guests],intent={roundId:binding.roundId,actionId:'concurrent-pickup',kind:'cash_pickup',cashSiteId:binding.cashSiteId,expectedRevision:binding.expectedRevision};
+ stage='concurrent-cash-intents';const actors=[host,...guests],intent={roundId:binding.roundId,actionId:'concurrent-pickup',kind:'cash_pickup',cashSiteId:binding.cashSiteId,expectedRevision:binding.expectedRevision};
  await Promise.all(actors.map(p=>p.evaluate(a=>s03v2.sendAction(a),intent)));await Promise.all(actors.map(p=>wait(p,()=>s03v2.results.some(r=>r.actionId==='concurrent-pickup'))));
  const results=await Promise.all(actors.map(p=>p.evaluate(()=>s03v2.results.find(r=>r.actionId==='concurrent-pickup'))));
  const winner=results.findIndex(x=>x.accepted);check(winner>=0&&results.filter(x=>x.accepted).length===1,'cash-double-spend');
  const before=await host.evaluate(()=>s03v2.audit());check(before.walletTotal===5000&&before.teamLives===3,'invalid-authority-totals');
- await actors[winner].evaluate(a=>s03v2.sendAction(a),intent);await wait(actors[winner],()=>s03v2.results.filter(r=>r.actionId==='concurrent-pickup').length===2);
+ stage='duplicate-cash-intent';await actors[winner].evaluate(a=>s03v2.sendAction(a),intent);await wait(actors[winner],()=>s03v2.results.filter(r=>r.actionId==='concurrent-pickup').length===2);
  check((await host.evaluate(()=>s03v2.audit())).walletTotal===5000,'replay-created-cash');
- const purchase=await host.evaluate(i=>s03v2.purchasePlan(i),winner);await actors[winner].evaluate(a=>s03v2.sendAction(a),purchase);
+ stage='purchase-intent';const purchase=await host.evaluate(i=>s03v2.purchasePlan(i),winner);await actors[winner].evaluate(a=>s03v2.sendAction(a),purchase);
  await wait(actors[winner],()=>s03v2.results.some(r=>r.actionId==='one-real-purchase'));
  check(await actors[winner].evaluate(()=>s03v2.results.find(r=>r.actionId==='one-real-purchase').accepted),'real-purchase-refused');
  const bought=await host.evaluate(()=>s03v2.audit());check(bought.itemTotal===1&&bought.walletTotal>=0,'purchase-item-total');
- await Promise.all(guests.map(p=>wait(p,()=>Object.values(s03v2.projection.economy.inventories).flatMap(Object.values).reduce((a,b)=>a+b,0)===1)));
- const rejectsBefore=await host.evaluate(()=>s03v2.rejections.length);
+ stage='purchase-projection';await Promise.all(guests.map(p=>wait(p,()=>Object.values(s03v2.projection.economy.inventories).flatMap(Object.values).reduce((a,b)=>a+b,0)===1)));
+ stage='bad-action-rejections';const rejectsBefore=await host.evaluate(()=>s03v2.rejections.length);
  await guests[0].evaluate(a=>{s03v2.sendRaw({...a,actionId:'forged-actor',actorId:'spoof'});s03v2.sendRaw({...a,actionId:'old-round',roundId:'obsolete-fixture-round'});s03v2.sendRaw({...a,actionId:'bad-price',kind:'offer_water',touristId:'tourist-0',price:1.5});},intent);
  await wait(host,n=>s03v2.rejections.length>=n,rejectsBefore+3);
  check(JSON.stringify(await host.evaluate(()=>s03v2.audit()))===JSON.stringify(bought),'bad-packet-mutated-state');
@@ -120,7 +120,7 @@ try{
  await a.evaluate(()=>s03v2.retryVoice());await Promise.all([a,b].map(p=>wait(p,()=>s03v2.voice.remotes.size===1&&[...s03v2.voice.remotes.values()].every(r=>r.call.peerConnection?.connectionState==='connected'),null,25000)));
  report.checks.twoPeerTurnMicMuteDeafenBackgroundReplaceRetry=true;report.phases.push({phase:'two-peer-fake-microphone',peers:2,voicePairs:1,media,transports:await Promise.all([a,b].map(transport))});
  await meterBytes();check(report.errors.length===0,'browser-errors');report.passed=true;}
-}catch(error){report.failure={stage,code:redactError(error)};process.exitCode=1;}
+}catch(error){report.failure={stage,code:redactError(error)};report.failureDiagnostics=await Promise.all(active.map(p=>Promise.race([p.evaluate(()=>s03v2.summary()).catch(()=>({fixtureUnavailable:true})),sleep(5000).then(()=>({diagnosticTimeout:true}))])));report.failureTransports=await Promise.all(active.map(p=>Promise.race([transport(p).catch(()=>null),sleep(5000).then(()=>null)])));process.exitCode=1;}
 finally{
  clearTimeout(hard);clearInterval(meter);await cleanPhase().catch(()=>{report.cleanupException=true;});await browser?.close();await vite?.close();
  report.rtcByteBoundary='Sampled aggregate RTCPeerConnection candidate-pair sent+received counters, both endpoints and retained closed pairs. Excludes HTTPS, may double count paths; not TURN invoice bytes or JSON serialization estimates.';

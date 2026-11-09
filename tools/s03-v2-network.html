@@ -52,6 +52,7 @@ window.s03v2={statuses,results,rejections,closed,get roster(){return roster},get
   authority.now+=1000;return{roundId,actionId:'one-real-purchase',kind:'shop_buy',expectedRevision:s.revision,shopId:shop.id,itemId,qty:1};
  },
  staleSnapshots(peerIndex){const id=roster[peerIndex].id;net.sendTo(id,lastEnvelope);net.sendTo(id,{...lastEnvelope,roundId:'obsolete-round-fixture'});net.sendTo(id,{...lastEnvelope,version:'gameplay-6-night1'});},
+ summary(){return{hasAuthority:!!authority,bound:!!bridge,projected:!!projection,rosterCount:roster.length,projectionRevision:projection?.revision??null,projectionItemTotal:projection?Object.values(projection.economy.inventories).flatMap(Object.values).reduce((a,b)=>a+b,0):null,results:results.map(({actionId,accepted,reason,revision})=>({actionId,accepted,reason,revision})),rejections:rejections.slice(-20),authority:authority?window.s03v2.audit():null};},
  async mediaDiagnostics(){return voice.diagnostics();},
  privacyCheck(){voice.setMuted(true);voice.setForeground(false);voice.setForeground(true);const keptMute=voice.muted&&voice.stream.getTracks().every(t=>!t.enabled);voice.setMuted(false);voice.setForeground(false);const background=voice.stream.getTracks().every(t=>!t.enabled)&&voice.sample()===0;voice.setForeground(true);return{keptMute,background,resumed:voice.stream.getTracks().every(t=>t.enabled)};},
  deafenCheck(){voice.setDeafened(true);const muted=[...voice.remotes.values()].every(r=>r.el?.muted);voice.setDeafened(false);return muted&&[...voice.remotes.values()].every(r=>!r.el?.muted);},
