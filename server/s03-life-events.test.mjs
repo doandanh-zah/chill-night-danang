@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MIQUANG_VERSION,LIFE_EVENT_LIMIT,LIFE_EVENT_REASONS} from '../src/miquang/contract.js';
+import {GameAuthority} from '../src/miquang/gameplay/authority.js';
 import {createLifeEventReader,validateLifeEventLedger,createSnapshotReceiver,validateSnapshotEnvelope,
  makeSnapshotEnvelope,validateActionEnvelope,createPayloadValidators,attachMiquangNetwork} from '../src/miquang/network/index.js';
 
@@ -47,6 +48,36 @@ test('malformed ledger cannot hide behind newer revision or permissive domain ca
  const backwards=snapshot([event(0,{at:100}),event(1,{at:99})]);assert(!validate(backwards).accepted);
  const four=snapshot(Array.from({length:4},(_,i)=>event(i)));assert(!validate(four).accepted);
  const noClock=snapshot();delete noClock.elapsed;assert.equal(validateLifeEventLedger(noClock).accepted,false);
+});
+
+test('actual authority capture clock after30s survives millisecond/second roundoff but not genuine future events',()=>{
+ const authority=new GameAuthority({seed:1,roundId,playerIds,anchors:{},modules:{}});
+ let found=false;
+ for(let frame=0;frame<10000;frame++){
+  authority.tick(1/60);
+  if(authority.now>30000&&authority.now>authority.snapshot().elapsed*1000){found=true;break;}
+ }
+ assert(found,'clock must reach a real divide/multiply rounding boundary after capture grace');
+ const capture={eventId:'authority-capture-clock',actorId:local,reason:'ghost_capture',at:authority.now};
+ assert(authority.loseTeamLife(capture).accepted);
+ const notice=authority.notifications.find(e=>e.kind==='team_life_lost');
+ // This checkpoint intentionally has no S02 persistence binding yet. Adapt only
+ // its actual accepted notification into the new public field for this clock
+ // regression; the separate owner-suite boundary must still expose missing persistence.
+ const s={...authority.snapshot(),lifeEvents:[{eventId:notice.eventId,actorId:notice.actorId,reason:notice.reason,remaining:notice.remaining,at:capture.at}]};
+ assert(s.lifeEvents[0].at>s.elapsed*1000,'must exercise the formerly rejected real boundary');
+ assert(validateLifeEventLedger(s,{roundId}).accepted);assert(validate(s).accepted);
+ const readerInstance=reader();readerInstance.prime(host,snapshot([],0,{elapsed:s.elapsed}));
+ assert.equal(readerInstance.receive(host,s).captureEvents.length,1);
+ for(const futureMs of [.01,1]){
+  const bad=structuredClone(s);bad.lifeEvents[0].at+=futureMs;
+  assert.equal(validateLifeEventLedger(bad,{roundId}).accepted,false);
+  assert.equal(validate(bad).accepted,false);
+ }
+ for(const elapsed of [0,604800]){
+  const future=snapshot([event(0,{at:elapsed*1000+.01})],1,{elapsed});assert(!validate(future).accepted);
+ }
+ const tinyFuture=snapshot([event(0,{at:1e-7})],1,{elapsed:0});assert(!validate(tinyFuture).accepted);
 });
 
 test('life event wire rejects descriptors/prototypes/cycles/secrets without running getters',()=>{

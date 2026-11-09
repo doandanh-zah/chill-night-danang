@@ -433,7 +433,7 @@ function renderNetworkStatus(session,state){
 }
 function wireNetworkStatus(){
   const session=net;
-  net.on('status',state=>{if(net!==session)return;lastNetworkStatus={session,state};renderNetworkStatus(session,state);});
+  net.on('status',state=>{if(net!==session)return;if(!session.isHost&&(state.phase==='reconnecting-data'||state.phase==='joined'&&state.resumed===true))game?.resetLifePresentationBaseline?.();lastNetworkStatus={session,state};renderNetworkStatus(session,state);});
 }
 function updateMicButton() {
   const b=$('btn-mic');b.textContent=!voice?.stream?t('micAsk'):voice.muted?t('micOff'):t('micOn');
@@ -628,6 +628,7 @@ async function startRound(seed,roundId=newRoundId()) {
     tex: assets.tex,
     quality: settings.quality,
     reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
+    presentationInForeground:appInForeground,
     net,
     voice,
     roster,
@@ -709,6 +710,7 @@ $('btn-resume').onclick = () => enterPlay();
 // Silence a background tab/webview while preserving mute choice and the room.
 function appForeground(active){
   appInForeground=!!active&&!document.hidden;
+  game?.setPresentationForeground?.(appInForeground);
   if(!appInForeground){game?.capture?.cancel();audio.atmosphere?.stop();finishEndPresentation();}
   input.resetTouchState();input.keys.clear();
   voice?.setForeground?.(appInForeground);
@@ -749,7 +751,7 @@ function onRoundEnd(ev) {
   $('fade').style.opacity = 0;
   if(audio.atmosphere)audio.atmosphere.stop({preserveCapture:!ev.win});else audio.stopAmbience();
   audio.setTension(0, false);
-  if(!ev.win&&appInForeground&&game.capture?.active){
+  if(!ev.win&&ev.localFinalCapture&&appInForeground&&game.capture?.active){
     const round=game;
     pendingEndPresentation={generation,round,showResult,timer:setTimeout(finishEndPresentation,1100)};
   }else showResult();

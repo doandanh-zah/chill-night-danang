@@ -113,12 +113,17 @@ function snapshotMembers(run) {
 function lifeLedgerValid(run, members) {
   const events = run.lifeEvents;
   if (!Array.isArray(events) || events.length > LIFE_EVENT_LIMIT || events.length !== TEAM_LIVES - run.teamLives) return false;
+  // Authority stores milliseconds while snapshot elapsed is seconds. The
+  // divide/multiply roundtrip may round a same-tick boundary down by an ULP.
+  // Scale only to the bounded snapshot clock, never attacker-supplied event.at.
+  const elapsedMs = run.elapsed * 1000;
+  const roundoffMs = 2 * Number.EPSILON * Math.max(1, elapsedMs);
   const seen = new Set(); let previousAt = 0;
   for (const [i, event] of events.entries()) {
     if (!isRecord(event) || Object.keys(event).length !== LIFE_EVENT_KEYS.length || LIFE_EVENT_KEYS.some(key => !Object.hasOwn(event, key)) ||
       !validEventId(event.eventId) || seen.has(event.eventId) || !validId(event.actorId) || !members.includes(event.actorId) ||
       !LIFE_EVENT_REASONS.includes(event.reason) || event.remaining !== TEAM_LIVES - i - 1 ||
-      typeof event.at !== 'number' || !Number.isFinite(event.at) || event.at < previousAt || event.at > run.elapsed * 1000) return false;
+      typeof event.at !== 'number' || !Number.isFinite(event.at) || event.at < previousAt || event.at - elapsedMs > roundoffMs) return false;
     seen.add(event.eventId); previousAt = event.at;
   }
   return true;
