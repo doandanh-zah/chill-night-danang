@@ -1,4 +1,4 @@
-import { MIQUANG_VERSION, ACTION_KINDS, ITEM_IDS, RUN_PHASES, TEAM_LIVES } from '../contract.js';
+import { MIQUANG_VERSION, ACTION_KINDS, ITEM_IDS, RUN_PHASES, TEAM_LIVES, LIFE_EVENT_LIMIT, LIFE_EVENT_REASONS } from '../contract.js';
 import { MAX_MESSAGE_BYTES, ROOM_LIMIT } from '../../web-demo/network/protocol.js';
 
 export const ACTION_TYPE = 'mq_action';
@@ -58,7 +58,7 @@ export function validateRunHeader(run, roundId) {
 
 const ACTION_HEADER = ['t', 'version', 'roundId', 'actionId', 'kind'];
 const AUTHORITY_FIELDS = new Set(['actorId', 'playerId', 'ownerId', 'by', 'peerId', 'authenticated', 'context', 'position', 'playerPos',
-  'x', 'y', 'z', 'now', 'time', 'at', 'revision', 'teamLives', 'lives', 'balance', 'wallet', 'stock', 'priceCeiling', 'completed']);
+  'x', 'y', 'z', 'now', 'time', 'at', 'revision', 'teamLives', 'lives', 'lifeEvents', 'balance', 'wallet', 'stock', 'priceCeiling', 'completed']);
 function syncValid(validate, ...args) {
   if (typeof validate !== 'function' || validate.constructor?.name === 'AsyncFunction') return false;
   try {
@@ -99,18 +99,49 @@ export function payloadSchema(required, optional = {}) {
       (Object.hasOwn(required, k) ? required[k](v) === true : Object.hasOwn(optional, k) && optional[k](v) === true));
 }
 
-const SNAPSHOT_KEYS = ['t', 'version', 'roundId', 'revision', 'phase', 'teamLives', 'economy', 'ritual', 'street', 'players'];
-const SNAPSHOT_OPTIONAL = ['elapsed'];
+const SNAPSHOT_KEYS = ['t', 'version', 'roundId', 'revision', 'phase', 'teamLives', 'economy', 'ritual', 'street', 'players', 'elapsed', 'lifeEvents'];
+const LIFE_EVENT_KEYS = ['eventId', 'actorId', 'reason', 'remaining', 'at'];
+const snapshotTime = elapsed => typeof elapsed === 'number' && Number.isFinite(elapsed) && elapsed >= 0 && elapsed <= 604800;
+function snapshotMembers(run) {
+  const players = Array.isArray(run.players) ? run.players : isRecord(run.players) ? Object.values(run.players) : [];
+  if (players.length < 1 || players.length > ROOM_LIMIT ||
+    players.some(p => !isRecord(p) || !validId(p.id) || Object.hasOwn(p, 'lives') || Object.hasOwn(p, 'teamLives')) ||
+    new Set(players.map(p => p.id)).size !== players.length ||
+    (!Array.isArray(run.players) && Object.entries(run.players).some(([id, p]) => id !== p.id))) return null;
+  return players.map(p => p.id);
+}
+function lifeLedgerValid(run, members) {
+  const events = run.lifeEvents;
+  if (!Array.isArray(events) || events.length > LIFE_EVENT_LIMIT || events.length !== TEAM_LIVES - run.teamLives) return false;
+  const seen = new Set(); let previousAt = 0;
+  for (const [i, event] of events.entries()) {
+    if (!isRecord(event) || Object.keys(event).length !== LIFE_EVENT_KEYS.length || LIFE_EVENT_KEYS.some(key => !Object.hasOwn(event, key)) ||
+      !validEventId(event.eventId) || seen.has(event.eventId) || !validId(event.actorId) || !members.includes(event.actorId) ||
+      !LIFE_EVENT_REASONS.includes(event.reason) || event.remaining !== TEAM_LIVES - i - 1 ||
+      typeof event.at !== 'number' || !Number.isFinite(event.at) || event.at < previousAt || event.at > run.elapsed * 1000) return false;
+    seen.add(event.eventId); previousAt = event.at;
+  }
+  return true;
+}
+
+// Standalone reader guard. Call after full snapshot acceptance; domain sections
+// are deliberately not authenticated/validated by this presentation-only helper.
+export function validateLifeEventLedger(input, { roundId } = {}) {
+  let run; try { run = cloneWire(input); } catch { return fail('invalid-life-event-data'); }
+  const header = validateRunHeader(run, roundId); if (!header.accepted) return header;
+  if (!snapshotTime(run.elapsed)) return fail('invalid-snapshot-time');
+  const members = snapshotMembers(run); if (!members) return fail('invalid-snapshot-players');
+  if (!lifeLedgerValid(run, members)) return fail('invalid-snapshot-life-events');
+  return { accepted: true, roundId: run.roundId, revision: run.revision, elapsed: run.elapsed,
+    members: freezeData(members), lifeEvents: freezeData(run.lifeEvents) };
+}
 export function validateSnapshotEnvelope(input, { roundId, sectionValidators = {} } = {}) {
   let msg; try { msg = cloneWire(input); } catch { return fail('invalid-snapshot-data'); }
-  if (!isRecord(msg) || msg.t !== SNAPSHOT_TYPE || Object.keys(msg).some((k) => ![...SNAPSHOT_KEYS, ...SNAPSHOT_OPTIONAL].includes(k)) || SNAPSHOT_KEYS.some((k) => !Object.hasOwn(msg, k))) return fail('invalid-snapshot-envelope');
+  if (!isRecord(msg) || msg.t !== SNAPSHOT_TYPE || Object.keys(msg).some(k => !SNAPSHOT_KEYS.includes(k)) || SNAPSHOT_KEYS.some(k => !Object.hasOwn(msg, k))) return fail('invalid-snapshot-envelope');
   const header = validateRunHeader(msg, roundId); if (!header.accepted) return header;
-  if (Object.hasOwn(msg, 'elapsed') && (!Number.isFinite(msg.elapsed) || msg.elapsed < 0 || msg.elapsed > 604800)) return fail('invalid-snapshot-time');
-  const players = Array.isArray(msg.players) ? msg.players : isRecord(msg.players) ? Object.values(msg.players) : [];
-  if (players.length < 1 || players.length > ROOM_LIMIT ||
-    players.some((p) => !isRecord(p) || !validId(p.id) || Object.hasOwn(p, 'lives') || Object.hasOwn(p, 'teamLives')) ||
-    new Set(players.map((p) => p.id)).size !== players.length ||
-    (!Array.isArray(msg.players) && Object.entries(msg.players).some(([id, p]) => id !== p.id))) return fail('invalid-snapshot-players');
+  if (!snapshotTime(msg.elapsed)) return fail('invalid-snapshot-time');
+  const members = snapshotMembers(msg); if (!members) return fail('invalid-snapshot-players');
+  if (!lifeLedgerValid(msg, members)) return fail('invalid-snapshot-life-events');
   freezeData(msg);
   for (const key of ['players', 'economy', 'ritual', 'street']) {
     if (typeof sectionValidators[key] !== 'function') return fail('snapshot-validator-missing');

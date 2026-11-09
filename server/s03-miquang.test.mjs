@@ -17,7 +17,7 @@ const buy = (id) => action('shop_buy', id, { expectedRevision: 0, shopId: 'drink
 // LABELLED FAKE DOMAIN: tests transport authority without copying S07/S08/S05 rules.
 // These validators/reducers are fixtures, never exported production bindings.
 function fixture() {
-  const run = { version: MIQUANG_VERSION, roundId, revision: 0, phase: 'explore', teamLives: 3,
+  const run = { version: MIQUANG_VERSION, roundId, revision: 0, phase: 'explore', teamLives: 3, elapsed: 0, lifeEvents: [],
     players: Object.fromEntries(ids.map((id, i) => [id, { id, x: i, z: 0, alive: true, connected: true }])),
     economy: { wallets: Object.fromEntries(ids.map((id) => [id, 100])), inventories: Object.fromEntries(ids.map((id) => [id, {}])), drops: [] },
     ritual: { kitchen: 'setup', altar: 'empty', meal: false }, street: { vendor: 'stopped' } };
@@ -126,7 +126,8 @@ test('host-only event IDs dedupe shared three-life penalties and final loss', ()
 
 test('eight snapshot projections and late/reconnected projection replace complete state once', async () => {
   const f=fixture();await Promise.all(ids.map(id=>f.gate.dispatch('peer-'+id,buy('buy-'+id))));
-  f.run.ritual={kitchen:'served',altar:'built',meal:true};f.run.street.vendor='departing';f.run.teamLives=2;f.run.revision++;
+  f.run.ritual={kitchen:'served',altar:'built',meal:true};f.run.street.vendor='departing';f.run.teamLives=2;
+  f.run.lifeEvents=[{eventId:'fixture-loss',actorId:'p0',reason:'convoy_hit',remaining:2,at:0}];f.run.revision++;
   const receivers=ids.map(()=>createSnapshotReceiver({hostPeerId:'peer-p0',roundId,sectionValidators}));
   const msg=makeSnapshotEnvelope(f.run), projections=[];
   for(const r of receivers){const result=r.receive('peer-p0',msg);assert(result.accepted);projections.push(result.snapshot);assert.equal(r.receive('peer-p0',msg).reason,'snapshot-replayed');}
@@ -151,7 +152,9 @@ test('snapshot headers and required domain validators reject ghost money, slots,
     m=>{m.players.p0.lives=3;},m=>{m.players.p1.id='p0';},m=>{m.street.vendor='teleported';},m=>{m.ritual.kitchen='instant-win';},m=>{m.unapprovedSection={};}];
   for(const patch of patches){const m=structuredClone(msg);patch(m);assert.equal(validateSnapshotEnvelope(m,{roundId,sectionValidators}).accepted,false);}
   assert.equal(validateSnapshotEnvelope(msg,{roundId,sectionValidators:{...sectionValidators,economy:async()=>true}}).accepted,false);
-  const lost=structuredClone(msg);lost.teamLives=0;lost.phase='lost';assert(validateSnapshotEnvelope(lost,{roundId,sectionValidators}).accepted);
+  const lost=structuredClone(msg);lost.teamLives=0;lost.phase='lost';
+  lost.lifeEvents=Array.from({length:3},(_,i)=>({eventId:'fixture-loss-'+i,actorId:'p0',reason:'convoy_hit',remaining:2-i,at:0}));
+  assert(validateSnapshotEnvelope(lost,{roundId,sectionValidators}).accepted);
 });
 
 function fakeNet({host=true}={}){
