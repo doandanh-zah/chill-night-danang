@@ -2,6 +2,8 @@
 
 Current CPU residual-island code/assets SHA `28e6772085c7ed9444009e0cbcfeaeda519e7a5b`, draft PR https://github.com/doandanh-zah/chill-night-danang/pull/35 . Coordination base `e153ad058f0a7024e8dfb075e19fff33a0e41e71`; latest user correction read from `a1a45c2`: **N1/Cô Ba is withdrawn from V2.** Its interrupted trial remains only in ignored local staging. No N1 runtime/tool/model is in this delivery. Selected pursuer: `ghost_3d-inktober2019.glb`, rocco_caprio, CC BY 4.0.
 
+**Latest scoped status:** final one-shot17f Low cuff capture passed with actual response hashes and visual inspection. Browser/Vite closed; GPU released to S04. High and robe checks retain their earlier provenance; overall new-player/combined-game acceptance is still separate and false. See final result at the end; earlier pending text is historical.
+
 ## Frozen entry points
 
 `src/miquang/actors/index.js` exports `loadMiquangCharacterAssets({onProgress,baseUrl?})` and `createMiquangActor({kind,id,appearance?,assets,quality?})`. Extra optional exports `ACTOR_KINDS`, `ACTOR_BUDGETS`. No changes to shared contract, Game or old character classes.
@@ -102,3 +104,12 @@ The six-pose robe profile was run and images inspected: High cuff and High/Low g
 The actual failed Low c536 fixture is independently rejected specifically by cuff ownership; portable/default and no-raw fixture pass current Low17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817. Before screenshot and six-pose response-hash report are retained. Current Low is not yet visually captured.
 
 Next root grant should use `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`: one late-capture Low screenshot, strict response hashes, no vehicle/full gallery/benchmark. Report robe-low-verification.json; explicit gate remains. Root/S02 currently owns GPU. High remains252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a and needs no repeated capture for this four-vertex Low-only change. Missing new player/full-game/phone limits remain.
+
+
+## Final current Low target — PASS and release
+
+The explicit root grant was used on frozen2a0e355/28e6772 for `S06_GPU_GRANTED=1 S06_CAPTURE_PROFILE=cuff-low node tools/miquang-actors/capture.mjs`: exactly one Low late-capture shot. `robe-low-verification.json` confirms current17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817 response hash matched manifest/disk; zero page/console/request errors. The PNG was inspected and the residual waist triangle is absent. Before evidence is preserved.
+
+Scope is targeted robe/cuff regression: unchanged High and previous six-pose robe evidence, plus the final Low-only late capture and strict four-owner delta. Six fresh images, near-camera/first-person, vehicle and whole-game tests were not rerun. Current Low geometry/binds/all seven clips match the previous six-pose asset; only four cuff joint owners changed.
+
+Browser and owned Vite5266 are closed. GPU is explicitly released to S04 in S06-GPU-DONE; no more GPU work planned. selectedGhostTargetedAppearancePassed and targetedRobeCuffRegressionPassed aretrue; overall appearanceAcceptancePassed remainsfalse for missing newly selected player and separate combined-game/release acceptance. Keep the development fallback label; no finished human/phone/performance claim. No merge or production deploy.
