@@ -9,15 +9,27 @@ export const DRAGON_HEAD_START = 268.1;
 export const DRAGON_HEAD_SCALE = 0.72;
 
 export function maskDragonEmissionAboveDeck(material) {
+  const led = material.userData.dragonLED = {
+    uDragonLedCut: { value: 1e6 }, uDragonLedSweep: { value: 0 },
+    uDragonLedSpan: { value: new THREE.Vector2(491.842, 1081.515) },
+    uDragonLedA: { value: new THREE.Color(1, 1, 1) }, uDragonLedB: { value: new THREE.Color(1, 1, 1) },
+  };
   material.onBeforeCompile = shader => {
-    shader.vertexShader = 'attribute float dragonDeckClearance; varying float vDragonDeckClearance;\n' + shader.vertexShader.replace(
+    Object.assign(shader.uniforms, led);
+    shader.vertexShader = 'attribute float dragonDeckClearance; varying float vDragonDeckClearance; varying vec3 vDragonLEDWorld;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nvDragonDeckClearance = dragonDeckClearance;',
-    );
-    shader.fragmentShader = 'varying float vDragonDeckClearance;\n' + shader.fragmentShader.replace(
-      '#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= smoothstep(0.25, 0.7, vDragonDeckClearance);',
+    ).replace('#include <project_vertex>', '#include <project_vertex>\nvDragonLEDWorld = (modelMatrix * vec4(transformed,1.0)).xyz;');
+    shader.fragmentShader = `varying float vDragonDeckClearance; varying vec3 vDragonLEDWorld;
+      uniform float uDragonLedCut; uniform float uDragonLedSweep; uniform vec2 uDragonLedSpan;
+      uniform vec3 uDragonLedA; uniform vec3 uDragonLedB;\n` + shader.fragmentShader.replace(
+      '#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      float ledAlong = clamp((vDragonLEDWorld.x-uDragonLedSpan.x)/(uDragonLedSpan.y-uDragonLedSpan.x),0.0,1.0);
+      float ledBlend = smoothstep(ledAlong-0.04,ledAlong+0.04,uDragonLedSweep);
+      totalEmissiveRadiance *= mix(uDragonLedA,uDragonLedB,ledBlend)/max(uDragonLedA,vec3(0.001));
+      totalEmissiveRadiance *= smoothstep(0.25,0.7,vDragonDeckClearance)*(1.0-smoothstep(uDragonLedCut-1.0,uDragonLedCut+1.0,vDragonLEDWorld.x));`,
     );
   };
-  material.customProgramCacheKey = () => 'dragon-upper-led-v1';
+  material.customProgramCacheKey = () => 'dragon-upper-led-night1-v2';
 }
 
 // Side sheets trace the final illustrated reference; the photos from below define the
@@ -28,7 +40,7 @@ export function buildDragonHead(frame, ledColor, originalBounds, liftY = 0, adva
   group.name = 'Cầu Rồng — đầu thép nhiều lớp';
   const gold = new THREE.MeshStandardMaterial({ color: 0xf3bd1b, roughness: 0.58, metalness: 0.3, emissive: ledColor.clone(), emissiveIntensity: 0.14 });
   const shade = new THREE.MeshStandardMaterial({ color: 0xd99a20, roughness: 0.62, metalness: 0.32, emissive: ledColor.clone(), emissiveIntensity: 0.11 });
-  const recess = new THREE.MeshStandardMaterial({ color: 0x301909, roughness: 0.88, emissiveIntensity: 0 });
+  const recess = new THREE.MeshStandardMaterial({ color: 0x301909, roughness: 0.88, emissiveIntensity: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   const eye = new THREE.MeshStandardMaterial({ color: 0xb7c9ca, roughness: 0.35, metalness: 0.48, emissive: 0x819b9e, emissiveIntensity: 0.035 });
   const ledMaterial = new THREE.MeshStandardMaterial({ color: 0xe4b83e, emissive: ledColor.clone(), emissiveIntensity: 0.14, roughness: 0.55 });
   [gold, shade, eye, ledMaterial].forEach(maskDragonEmissionAboveDeck);

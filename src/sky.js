@@ -11,16 +11,27 @@ export function buildSky(parent, level) {
   const cx = level.size.x / 2,
     cz = level.size.z / 2,
     rng = mulberry32(0x5ca1e);
+  const nightLook = { uDawn: { value: 0 }, uBlackout: { value: 0 } };
   const sky = new THREE.Mesh(
     new THREE.SphereGeometry(14000, 32, 16),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       fog: false,
+      uniforms: nightLook,
       vertexShader:
         'varying vec3 vDir; void main(){vDir=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
       fragmentShader:
-        'varying vec3 vDir; void main(){float h=clamp(vDir.y,-0.2,1.0);vec3 c=mix(vec3(0.035,0.045,0.07),vec3(0.004,0.008,0.022),smoothstep(0.0,0.45,h));c+=vec3(0.12,0.07,0.035)*exp(-max(h,0.0)*14.0);gl_FragColor=vec4(c,1.0);}',
+        `uniform float uDawn; uniform float uBlackout; varying vec3 vDir;
+        void main(){
+          float h=clamp(vDir.y,-0.2,1.0);
+          vec3 c=mix(vec3(0.035,0.045,0.07),vec3(0.004,0.008,0.022),smoothstep(0.0,0.45,h));
+          c+=vec3(0.055,0.065,0.085)*exp(-max(h,0.0)*14.0)*(1.0-uBlackout*0.75);
+          vec3 day=mix(vec3(0.48,0.62,0.72),vec3(0.19,0.36,0.55),smoothstep(0.0,0.8,h));
+          float east=pow(max(0.0,vDir.x),4.0)*exp(-abs(h)*9.0);
+          day+=vec3(0.35,0.14,0.035)*east;
+          gl_FragColor=vec4(mix(c,day,uDawn),1.0);
+        }`,
     }),
   );
   sky.position.set(cx, 0, cz);
@@ -35,8 +46,7 @@ export function buildSky(parent, level) {
   }
   const starGeo = new THREE.BufferGeometry();
   starGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  g.add(
-    new THREE.Points(
+  const stars = new THREE.Points(
       starGeo,
       new THREE.PointsMaterial({
         color: 0xcfd8ff,
@@ -46,8 +56,8 @@ export function buildSky(parent, level) {
         transparent: true,
         opacity: 0.6,
       }),
-    ),
-  );
+    );
+  g.add(stars);
   const moon = new THREE.Sprite(
     new THREE.SpriteMaterial({ map: glowTexture('220,230,255'), fog: false, depthWrite: false, transparent: true }),
   );
@@ -56,9 +66,20 @@ export function buildSky(parent, level) {
   g.add(moon);
   const disc = new THREE.Mesh(new THREE.CircleGeometry(120, 32), new THREE.MeshBasicMaterial({ color: 0xdde6f7, fog: false }));
   disc.position.copy(moon.position);
+  disc.userData.celestial = true;
   disc.lookAt(cx, 0, cz);
   g.add(disc);
-  g.add(new THREE.HemisphereLight(0x7586a7, 0x29312d, 1.04));
+  const ambient = new THREE.HemisphereLight(0x7586a7, 0x29312d, 1.04);
+  g.add(ambient);
+  g.userData.setNightLook = (blackout, dawn) => {
+    nightLook.uDawn.value = dawn;
+    nightLook.uBlackout.value = blackout ? 1 : 0;
+    ambient.intensity = THREE.MathUtils.lerp(blackout ? 0.68 : 1.04, 2.4, dawn);
+    ambient.color.set(0x7586a7).lerp(new THREE.Color(0xbbd5e8), dawn);
+    moon.material.opacity = 1 - dawn * 0.85;
+    stars.material.opacity = 0.6 * (1 - dawn);
+    disc.visible = dawn < 0.8;
+  };
   buildBridge(g, HAN_AXIS, 'han');
   buildBridge(g, LY_AXIS, 'ly');
   const old = CITY.roads.find((r) => r.bridge && /Nguyễn Văn Trỗi/.test(r.name));
