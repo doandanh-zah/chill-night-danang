@@ -134,3 +134,26 @@ test('actual C2 kitchen GLB geometry + factory instances survive removal without
   for (const child of view.root.children) { assert(child.name.startsWith('miquang-prop:')); const box = new THREE.Box3().setFromObject(child), size = box.getSize(new THREE.Vector3()); assert(size.x > 0 && size.z > 0 && size.x <= 1 && size.z <= 1, 'must fit S01 approved 1m footprint'); }
   view.dispose(); assert.equal(scene.children.length, 0); assert.equal(freed, 0); assert.equal(library.disposed, false); library.dispose(); assert(freed > 0);
 });
+
+test('invalid factory results free partial resources before reporting the gap', () => {
+  let released = 0;
+  const f = fixtureView({ createItemVisual() { return { root: { isObject3D: false }, dispose() { released++; } }; } });
+  f.view.update(seed().state); assert.equal(released, sites.length); assert.equal(f.view.root.children.length, 0);
+  assert(f.gaps.every(g => g.reason === 'invalid_fuel_instance')); f.view.dispose(); assert.equal(f.library.disposed, false);
+});
+
+test('many valid IDs per site render one pile only, diagnose extras and bound ID replacement', () => {
+  const economy = seed().state, originalDrops = Object.values(economy.drops), warnings = [];
+  for (let i = 0; i < 100; i++) { const source = originalDrops[i % sites.length], id = `duplicate_${i}`; economy.drops[id] = { ...source, id }; assert(validateEconomyDrop(economy.drops[id], economy)); }
+  const before = JSON.stringify(economy), f = fixtureView({ onDiagnostic: d => warnings.push(d) });
+  let maxRoots = 0;
+  f.view.root.addEventListener('childadded', () => { maxRoots = Math.max(maxRoots, f.view.root.children.length); });
+  f.view.update(economy); f.view.update(economy);
+  assert.equal(f.created.length, sites.length); assert.equal(f.view.root.children.length, sites.length); assert.equal(warnings.length, sites.length); assert.equal(f.view.diagnostics.length, sites.length);
+  assert(warnings.every(d => d.reason === 'duplicate_fuel_site_drops'));
+  assert.equal(JSON.stringify(economy), before, 'render dedupe must not mutate quantities or transaction IDs');
+  for (const drop of originalDrops) delete economy.drops[drop.id];
+  f.view.update(economy); assert.equal(f.view.root.children.length, sites.length); assert.equal(f.disposed.length, sites.length); assert(maxRoots <= sites.length); assert(maxRoots <= 16);
+  f.view.dispose(); assert.equal(f.disposed.length, sites.length * 2);
+  assert.throws(() => createWorldFuelView({ scene: new THREE.Scene(), sites: Array.from({ length: 17 }, (_, i) => ({ ...sites[0], id: `overbudget_${i}` })), createItemVisual() {} }));
+});

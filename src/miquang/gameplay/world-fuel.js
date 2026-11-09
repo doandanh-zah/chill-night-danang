@@ -73,17 +73,20 @@ export function getNearbyWorldFuelTargets(economy, playerPos, { radius = 2.5, ca
 }
 
 /** C2 finished instance factory only: no placeholder or procedural fallback.
+ * Visual budget: at most one pile per approved site (at most 16), even when a
+ * snapshot contains multiple valid drop IDs at that site. Gameplay IDs/qty stay
+ * untouched; extras produce an onDiagnostic warning, never another visual.
  * Assets/library are caller-owned. prepareNewRoots(prepare) calls S04 once per
  * new instance; prepare may optionally return a function or {restore()} lease.
  * The callback never disposes library materials/textures. No lights/listeners.
  */
 export function createWorldFuelView({ scene, sites, createItemVisual, assets, quality = 'medium', heightAt = () => 0,
-  prepareRoot, onAssetGap = () => {} } = {}) {
+  prepareRoot, onAssetGap = () => {}, onDiagnostic = () => {} } = {}) {
   const approved = approvedMap(sites);
   const factory = createItemVisual ?? assets?.createItemVisual;
   if (!scene?.add || !approved || typeof factory !== 'function' || typeof heightAt !== 'function') throw Error('Invalid finished world-fuel view setup');
   const root = new Group(); root.name = 'miquang-world-fuel'; scene.add(root);
-  const instances = new Map(), gaps = new Set(); let disposed = false;
+  const instances = new Map(), gaps = new Set(), diagnostics = new Map(); let disposed = false;
   const remove = (id, entry) => {
     entry.root.removeFromParent();
     if (typeof entry.lease === 'function') entry.lease();
@@ -95,10 +98,10 @@ export function createWorldFuelView({ scene, sites, createItemVisual, assets, qu
     for (const entry of instances.values()) if (!entry.prepared) { entry.lease = prepare(entry.root); entry.prepared = true; }
   };
   const gap = (itemId, reason) => { const key = `${itemId}:${reason}`; if (!gaps.has(key)) { gaps.add(key); onAssetGap({ itemId, reason }); } };
-  return { root, prepareNewRoots, get assetGaps() { return [...gaps]; },
+  return { root, prepareNewRoots, get assetGaps() { return [...gaps]; }, get diagnostics() { return [...diagnostics.values()].map(d => ({ ...d })); },
     update(economy) {
       if (disposed) return;
-      const active = new Set();
+      const active = new Set(), claimedSites = new Set();
       if (isRecord(economy?.drops) && validateWorldFuelSites(economy.fuelSites, economy.cashSites)) for (const drop of Object.values(economy.drops)) {
         const approvedSite = approved[drop?.siteId];
         if (!approvedSite || !sameSite(approvedSite, economy.fuelSites?.[drop.siteId])) continue;
@@ -106,14 +109,29 @@ export function createWorldFuelView({ scene, sites, createItemVisual, assets, qu
         if (!position) continue;
         const y = heightAt(position.x, position.z);
         if (!Number.isFinite(y)) { gap(drop.itemId, 'invalid_terrain_height'); continue; }
+        if (claimedSites.has(drop.siteId)) {
+          if (!diagnostics.has(drop.siteId)) {
+            const diagnostic = { reason: 'duplicate_fuel_site_drops', siteId: drop.siteId };
+            diagnostics.set(drop.siteId, diagnostic); onDiagnostic({ ...diagnostic });
+          }
+          continue;
+        }
+        claimedSites.add(drop.siteId);
         active.add(drop.id);
+        // A replacement ID removes its old site instance before creation, so
+        // even transient scene membership stays within the per-site budget.
+        for (const [id, previous] of instances) if (previous.siteId === drop.siteId && id !== drop.id) remove(id, previous);
         let entry = instances.get(drop.id);
         if (entry && (entry.itemId !== drop.itemId || entry.siteId !== drop.siteId)) { remove(drop.id, entry); entry = null; }
         if (!entry) {
           let visual;
           try { visual = factory({ itemId: drop.itemId, assets, quality }); }
           catch { gap(drop.itemId, 'finished_fuel_asset_unavailable'); continue; }
-          if (!visual?.root?.isObject3D || typeof visual.dispose !== 'function') { gap(drop.itemId, 'invalid_fuel_instance'); continue; }
+          if (!visual?.root?.isObject3D || typeof visual.dispose !== 'function') {
+            visual?.root?.removeFromParent?.();
+            if (typeof visual?.dispose === 'function') visual.dispose();
+            gap(drop.itemId, 'invalid_fuel_instance'); continue;
+          }
           entry = { root: visual.root, visual, itemId: drop.itemId, siteId: drop.siteId, prepared: false };
           instances.set(drop.id, entry); root.add(entry.root);
         }
