@@ -1,0 +1,295 @@
+{
+  "source": "1eac2a54b7f339324b310fe5d0ca3c086399888b",
+  "solo": {
+    "elapsed": 117.5805,
+    "phase": "lost",
+    "lives": 0,
+    "actions": [
+      {
+        "at": 21.131300000000746,
+        "kind": "cash_pickup",
+        "result": true
+      },
+      {
+        "at": 22.9985,
+        "kind": "shop_buy",
+        "result": true
+      },
+      {
+        "at": 49.7975,
+        "kind": "offer_water",
+        "result": true
+      },
+      {
+        "at": 50.6975,
+        "kind": "trade_reply",
+        "result": true
+      },
+      {
+        "at": 88.33069999999925,
+        "kind": "cash_pickup",
+        "result": true
+      },
+      {
+        "at": 90.29730000000075,
+        "kind": "shop_buy",
+        "result": false,
+        "reason": "stale_revision"
+      },
+      {
+        "at": 91.09730000000074,
+        "kind": "shop_buy",
+        "result": true
+      }
+    ]
+  },
+  "coop": [
+    {
+      "elapsed": 252.0046000000015,
+      "phase": "explore",
+      "lives": 1,
+      "roundId": "6b9bbeea-dafb-4f00-80e0-731099a5447c",
+      "kitchen": {
+        "siteId": "kitchen-0",
+        "stove": true,
+        "pot": false,
+        "fuel": "firewood",
+        "lit": false,
+        "ingredients": [],
+        "stage": "setup",
+        "readyAt": null,
+        "served": false
+      },
+      "applicationWire": {
+        "_admit": {
+          "count": 1,
+          "bytes": 148
+        },
+        "lobby": {
+          "count": 1,
+          "bytes": 291
+        },
+        "start": {
+          "count": 1,
+          "bytes": 343
+        },
+        "go": {
+          "count": 1,
+          "bytes": 77
+        },
+        "mq_snapshot": {
+          "count": 1043,
+          "bytes": 10151335
+        },
+        "mq_motion": {
+          "count": 3000,
+          "bytes": 728985
+        },
+        "_ping": {
+          "count": 50,
+          "bytes": 650
+        },
+        "_pong": {
+          "count": 50,
+          "bytes": 650
+        },
+        "mq_result": {
+          "count": 5,
+          "bytes": 705
+        }
+      },
+      "networkPhase": "hosting",
+      "counters": {
+        "received": 3092,
+        "sent": 4152,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      },
+      "peers": 1,
+      "wallMs": 254797,
+      "actions": [
+        {
+          "at": 21.0395,
+          "action": {
+            "kind": "cash_pickup",
+            "cashSiteId": "cash-0-2"
+          },
+          "result": true
+        },
+        {
+          "at": 23.00620000000298,
+          "action": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1,
+            "expectedRevision": 2
+          },
+          "result": true
+        },
+        {
+          "at": 55.00610000000149,
+          "action": {
+            "kind": "offer_water",
+            "touristId": "tourist-1",
+            "price": 20000,
+            "confirmRisk": false,
+            "expectedRevision": 5
+          },
+          "result": true
+        },
+        {
+          "at": 55.90610000000149,
+          "action": {
+            "kind": "trade_reply",
+            "touristId": "tourist-1",
+            "offerId": "offer_6",
+            "reply": "accept",
+            "expectedRevision": 6
+          },
+          "result": true
+        },
+        {
+          "at": 137.60590000000224,
+          "action": {
+            "kind": "shop_buy",
+            "shopId": "cookware-west",
+            "itemId": "stove_frame",
+            "qty": 1,
+            "expectedRevision": 12
+          },
+          "result": true
+        },
+        {
+          "at": 190.20560000000148,
+          "action": {
+            "kind": "place_stove",
+            "siteId": "kitchen-0"
+          },
+          "result": true
+        },
+        {
+          "at": 234.33970000000298,
+          "action": {
+            "kind": "cash_pickup",
+            "cashSiteId": "cash-0-0"
+          },
+          "result": true
+        },
+        {
+          "at": 235.80640000000224,
+          "action": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1,
+            "expectedRevision": 21
+          },
+          "result": true
+        }
+      ]
+    },
+    {
+      "elapsed": 251.773,
+      "phase": "explore",
+      "lives": 1,
+      "roundId": "6b9bbeea-dafb-4f00-80e0-731099a5447c",
+      "kitchen": {
+        "siteId": "kitchen-0",
+        "stove": true,
+        "pot": false,
+        "fuel": "firewood",
+        "lit": false,
+        "ingredients": [],
+        "stage": "setup",
+        "readyAt": null,
+        "served": false
+      },
+      "applicationWire": {
+        "hello": {
+          "count": 1,
+          "bytes": 150
+        },
+        "ready": {
+          "count": 1,
+          "bytes": 80
+        },
+        "mq_pose": {
+          "count": 2985,
+          "bytes": 736067
+        },
+        "_pong": {
+          "count": 50,
+          "bytes": 650
+        },
+        "_ping": {
+          "count": 50,
+          "bytes": 650
+        },
+        "mq_action": {
+          "count": 5,
+          "bytes": 888
+        }
+      },
+      "networkPhase": "joined",
+      "counters": {
+        "received": 4152,
+        "sent": 3092,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      },
+      "peers": 0,
+      "wallMs": 254797,
+      "actions": [
+        {
+          "at": 35.10630000000074,
+          "action": {
+            "kind": "take_item",
+            "dropId": "drop_1",
+            "qty": 1
+          },
+          "result": true
+        },
+        {
+          "at": 154.50570000000297,
+          "action": {
+            "kind": "take_item",
+            "dropId": "drop_1",
+            "qty": 1
+          },
+          "result": true
+        },
+        {
+          "at": 190.77230000000074,
+          "action": {
+            "kind": "add_fuel",
+            "itemId": "firewood"
+          },
+          "result": true
+        },
+        {
+          "at": 233.30639999999852,
+          "action": {
+            "kind": "cash_pickup",
+            "cashSiteId": "cash-0-2"
+          },
+          "result": true
+        },
+        {
+          "at": 235.27310000000148,
+          "action": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1,
+            "expectedRevision": 20
+          },
+          "result": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

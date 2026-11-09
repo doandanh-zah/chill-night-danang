@@ -1,11 +1,12 @@
 {
   "released": true,
-  "at": "2026-11-09T16:14:21.538760+00:00",
-  "source": "ac127a0121015343fdd8607c1d44b9cb0f50de44",
+  "at": "2026-11-09T17:25:19.484979+00:00",
+  "source": "1eac2a54b7f339324b310fe5d0ca3c086399888b",
   "browserClosed": true,
   "localServersClosed": true,
+  "renderer": "Apple M2 Metal; earlier SwiftShader attempt kept separately",
   "fullPlaythrough": false,
-  "result": "Solo idle 3-capture defeat; two-context same round, controller travel, 5000 cash and one water each. Unexpected guest disconnect later; typed sale/cooking/offering not completed.",
-  "evidence": "s02-evidence/browser/actual-game-attempt.json",
-  "next": "S06 isolated recapture; S02 CPU HUD/dialog/warmup and next frozen loop after fixes"
+  "result": "Solo typed counteroffer sale then three-capture defeat at117.58s. Co-op252s: typed counteroffer sale, finite fuel collection, stove purchase/place and remote add_fuel; same round/lives/kitchen, no JS errors or disconnect/rejections/backpressure. Pot/cooking/altar/vendor/final hold not completed.",
+  "evidence": "s02-evidence/browser/metal-game-attempt.json",
+  "next": "Root owns S06 single Low frame then S04 benchmark; no further S02 GPU work planned"
 }

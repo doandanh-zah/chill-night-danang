@@ -7,7 +7,7 @@ import {economyAnchors} from '../src/miquang/gameplay/adapters.js';
 import {createSectionValidators} from '../src/miquang/gameplay/validation.js';
 import {MIQUANG_VERSION} from '../src/miquang/contract.js';
 import {MonsterAI} from '../src/monsterAI.js';
-import {nearbyTargets,chooseNavigationTarget} from '../src/quest.js';
+import {nearbyTargets,chooseNavigationTarget,chooseInteractionTarget} from '../src/quest.js';
 import {parsePrice} from '../src/miquang/gameplay/ui.js';
 // Read-only owner imports; this test never copies or edits their implementation.
 const ownerRoot=process.env.MIQUANG_OWNER_ROOT;
@@ -121,4 +121,14 @@ test('vendor signal UI covers the actual safe braking range and dispatches the r
  const g=create();g.run.street.vendor.speed=3.2;g.run.street.vendor.state='driving';g.setPose('p0',{x:24,z:0});const snapshot=g.snapshot(),target=nearbyTargets(snapshot,anchors,{x:24,z:0},g.modules).find(t=>t.type==='vendor');
  assert.equal(target.action.kind,'vendor_stop');assert.equal(target.range,9);assert.ok(target.distance>2.8&&target.distance<=target.range);assert.equal(action(g,target.action.kind).accepted,true);assert.equal(g.run.street.vendor.state,'braking');assert.equal(g.run.teamLives,3);
  g.run.street.vendor.state='stopped';const stopped=nearbyTargets(g.snapshot(),anchors,{x:24,z:0},g.modules).find(t=>t.type==='vendor');assert.equal(stopped.range,2.8);assert.equal(stopped.action,undefined);
+});
+
+test('recovered meal remains reachable behind a full water stack; selected drops retain priority',()=>{
+ const g=create();g.run.economy.inventories.p0={bottled_water:20};
+ const modules={...g.modules,ritual:{getObjectives:()=>({kitchen:{steps:[]},altar:{steps:[{kind:'place_offering',itemId:'mi_quang'}]},final:{ready:false}})}};
+ const targets=[{id:'water',type:'drop',itemId:'bottled_water',distance:0},{id:'meal',type:'drop',itemId:'mi_quang',distance:0},{id:'altar',type:'altar',distance:50}];
+ assert.equal(chooseNavigationTarget(targets,g.run,'p0',modules).id,'meal');
+ assert.equal(chooseInteractionTarget(targets,g.run,'p0',modules).id,'meal');
+ assert.equal(chooseInteractionTarget(targets,g.run,'p0',modules,{selectedId:'water'}).id,'water');
+ assert.equal(chooseInteractionTarget(targets,g.run,'p0',modules,{lineOfSight:t=>t.id!=='meal'}).id,'water');
 });

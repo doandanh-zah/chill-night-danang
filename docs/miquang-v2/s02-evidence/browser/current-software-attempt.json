@@ -1,0 +1,5007 @@
+{
+  "source": "1eac2a54b7f339324b310fe5d0ca3c086399888b",
+  "renderer": "SwiftShader Vulkan CPU",
+  "solo": {
+    "trace": {
+      "events": [
+        {
+          "kind": "begin",
+          "at": 0,
+          "seed": 686245015,
+          "roundId": "033b9c62-8a85-460a-9e8f-f7f06187fda8",
+          "balance": "c1-candidate"
+        },
+        {
+          "kind": "action",
+          "at": 21.27510000000149,
+          "action": {
+            "kind": "cash_pickup",
+            "cashSiteId": "cash-0-2"
+          },
+          "result": true,
+          "wallet": 5000
+        },
+        {
+          "kind": "action",
+          "at": 61.23819999999925,
+          "action": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1,
+            "expectedRevision": 3
+          },
+          "result": true,
+          "wallet": 1000
+        }
+      ],
+      "samples": [
+        {
+          "at": 0.11830000000074506,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 471.79999999999995,
+            "z": 562
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": null,
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 1.918300000000745,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 471.04557487563324,
+            "z": 551.940998341777
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 3.918300000000745,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 470.3025119198048,
+            "z": 542.0334922640643
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 5.91370000000298,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 465.1657169007048,
+            "z": 538.2190973278719
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 7.76820000000298,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 461.8115390860765,
+            "z": 531.9556746191998
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 9.741500000003725,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 458.4561875992873,
+            "z": 524.4154733054895
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 11.822900000002235,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 456.4141538838147,
+            "z": 515.9816418748732
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 13.715400000002235,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 454.5896592720487,
+            "z": 508.4268688770816
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 15.57510000000149,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 452.85243209161797,
+            "z": 501.2334483489478
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 17.599900000002236,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 450.9221158805884,
+            "z": 493.240494741828
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 19.577400000002235,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 449.03451509871945,
+            "z": 485.424414976226
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 21.557300000000744,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.45485614400167,
+            "z": 478.8834448139353
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "cash-0-2",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 23.3595,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 25.191400000002236,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "ui": "shop",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 26.927900000002236,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 28.750699999999256,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 610,
+            "yaw": 0,
+            "s": "grace",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "ui": "shop",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 30.46370000000298,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 609.1495900000015,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 32.057900000002235,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 606.2800300000032,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 33.89970000000298,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 602.9647900000026,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 35.799800000000744,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 599.5446100000071,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "ui": "shop",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 37.584300000000745,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 596.3325100000078,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "ui": "shop",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 39.40619999999925,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 593.0530900000109,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 41.15480000000075,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 589.9056100000083,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "ui": "shop",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 42.83630000000075,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 586.8789100000089,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 44.7195,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 583.4891500000109,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 46.72039999999851,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 579.8875300000146,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 48.630300000000744,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 576.4497100000116,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 50.52689999999851,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 573.0358300000163,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 52.43719999999926,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 569.5972900000155,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "ui": "shop",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 54.43839999999851,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 478,
+            "z": 565.9951300000172,
+            "yaw": 0,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 5000,
+          "inv": {},
+          "target": "water-bach-dang",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 93.2976000000015,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 447.12516215347335,
+            "z": 473.75104683250925
+          },
+          "mon": {
+            "x": 462.00006561132375,
+            "z": 509.7261252143073,
+            "yaw": 0.0000176084591801558,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 1000,
+          "inv": {
+            "bottled_water": 1
+          },
+          "target": null,
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 95.08930000000447,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 450.1432281124441,
+            "z": 483.2981606435955
+          },
+          "mon": {
+            "x": 462.0000182073405,
+            "z": 505.7156352146565,
+            "yaw": 0.00000490019590124644,
+            "s": "chase",
+            "a": "run",
+            "v": 4.5,
+            "t": "solo",
+            "w": 0
+          },
+          "wallet": 1000,
+          "inv": {
+            "bottled_water": 1
+          },
+          "target": "tourist-1",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 97.00350000000373,
+          "lives": 3,
+          "phase": "explore",
+          "p": {
+            "x": 452.97090668868015,
+            "z": 492.52802211359136
+          },
+          "mon": {
+            "x": 459.5378159598473,
+            "z": 498.64693365616347,
+            "yaw": 0.8206983332555088,
+            "s": "chase",
+            "a": "run",
+            "v": 4.5,
+            "t": "solo",
+            "w": 0
+          },
+          "wallet": 1000,
+          "inv": {
+            "bottled_water": 1
+          },
+          "target": "tourist-1",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 98.83119999999926,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 471,
+            "z": 562
+          },
+          "mon": {
+            "x": 455.19239206203594,
+            "z": 496.56621985519206,
+            "yaw": 1.8747144581539639,
+            "s": "investigate",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "tourist-1",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 100.78369999999926,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 471,
+            "z": 562
+          },
+          "mon": {
+            "x": 455.19239206203594,
+            "z": 496.56621985519206,
+            "yaw": 1.8747144581539639,
+            "s": "investigate",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "tourist-1",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 102.38739999999851,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 470.73593144796666,
+            "z": 555.6623547512023
+          },
+          "mon": {
+            "x": 454.08466194446345,
+            "z": 496.1634447565454,
+            "yaw": -3.141592653589793,
+            "s": "investigate",
+            "a": "walk",
+            "v": 3,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 103.92269999999925,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 470.47236723915967,
+            "z": 549.336813739835
+          },
+          "mon": {
+            "x": 454.08466194446345,
+            "z": 496.1634447565454,
+            "yaw": -3.141592653589793,
+            "s": "investigate",
+            "a": "walk",
+            "v": 3,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 105.69880000000074,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 470.1676892860147,
+            "z": 542.0245428643542
+          },
+          "mon": {
+            "x": 454.08466194446345,
+            "z": 496.1634447565454,
+            "yaw": -3.141592653589793,
+            "s": "investigate",
+            "a": "walk",
+            "v": 3,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 107.39280000000075,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 466.9278968315653,
+            "z": 538.1237191513098
+          },
+          "mon": {
+            "x": 454.02806851676957,
+            "z": 493.8607898893454,
+            "yaw": 0.007270020661217471,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 109.01860000000148,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 462.4532538423167,
+            "z": 533.9616966175003
+          },
+          "mon": {
+            "x": 454.00679342491634,
+            "z": 490.9344272248631,
+            "yaw": 0.0072700206612064154,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 110.60879999999702,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 460.17625345257505,
+            "z": 527.7960419874911
+          },
+          "mon": {
+            "x": 454.00285270222884,
+            "z": 488.0720699375458,
+            "yaw": 0.00137673945014038,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 112.31099999999627,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 458.54854040033024,
+            "z": 521.2739931457438
+          },
+          "mon": {
+            "x": 454.0008259441111,
+            "z": 485.00811103184157,
+            "yaw": 0.00027457234177594327,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 114.06449999999627,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 456.7548129820355,
+            "z": 514.0866839809312
+          },
+          "mon": {
+            "x": 452.9826869811124,
+            "z": 482.1253820477479,
+            "yaw": 0.5251463555486958,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 115.75389999999851,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 455.0937705899679,
+            "z": 507.4310321322242
+          },
+          "mon": {
+            "x": 451.45815323006997,
+            "z": 479.494224262978,
+            "yaw": 0.5251463555486575,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 117.46049999999627,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 453.4283655047733,
+            "z": 500.75789935303965
+          },
+          "mon": {
+            "x": 450.1326000462034,
+            "z": 483.3004041032741,
+            "yaw": 3.092513618316057,
+            "s": "chase",
+            "a": "run",
+            "v": 4.5,
+            "t": "solo",
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 119.33149999999627,
+          "lives": 2,
+          "phase": "explore",
+          "p": {
+            "x": 451.6134964640482,
+            "z": 493.485877552905
+          },
+          "mon": {
+            "x": 451.3123917293505,
+            "z": 491.5976059004195,
+            "yaw": -2.983463472863011,
+            "s": "chase",
+            "a": "run",
+            "v": 4.5,
+            "t": "solo",
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 121.32059999999404,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 471,
+            "z": 562
+          },
+          "mon": {
+            "x": 451.3871070743799,
+            "z": 492.16909901617555,
+            "yaw": -3.033253813231862,
+            "s": "investigate",
+            "a": "idle",
+            "v": 0,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 123.18199999999628,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 469.9041100532196,
+            "z": 558.027398942921
+          },
+          "mon": {
+            "x": 451.77681182632807,
+            "z": 494.140267951411,
+            "yaw": -3.141592653589793,
+            "s": "investigate",
+            "a": "walk",
+            "v": 3,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 125.08299999999628,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 467.83409932848883,
+            "z": 550.5236100657717
+          },
+          "mon": {
+            "x": 451.77681182632807,
+            "z": 494.140267951411,
+            "yaw": -3.141592653589793,
+            "s": "investigate",
+            "a": "walk",
+            "v": 3,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 126.88009999999404,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 467.7684573922116,
+            "z": 543.5502108097255
+          },
+          "mon": {
+            "x": 451.77681182632807,
+            "z": 494.140267951411,
+            "yaw": -3.141592653589793,
+            "s": "investigate",
+            "a": "walk",
+            "v": 3,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 128.77939999999478,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 467.022594408912,
+            "z": 536.0680846038407
+          },
+          "mon": {
+            "x": 450.8607974947,
+            "z": 492.0058017552297,
+            "yaw": 0.40538370676903623,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 130.78149999999627,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 464.7997748625762,
+            "z": 535.4661477185933
+          },
+          "mon": {
+            "x": 450.31571045370436,
+            "z": 488.4547857903868,
+            "yaw": 0.12790804417882706,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 132.54859999999405,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 462.90715050818204,
+            "z": 533.8871171893894
+          },
+          "mon": {
+            "x": 450.1079174587243,
+            "z": 485.28454056665856,
+            "yaw": 0.2265242625701394,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 134.33599999999626,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 460.9233002068417,
+            "z": 526.5430970183332
+          },
+          "mon": {
+            "x": 449.3853333036922,
+            "z": 482.1494137556155,
+            "yaw": 0.22652426257014419,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 136.00359999999404,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 459.21424457976264,
+            "z": 520.2162909674973
+          },
+          "mon": {
+            "x": 448.71118015558403,
+            "z": 479.22441796839274,
+            "yaw": 0.22652426257014002,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 137.72459999999404,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 457.38603910576774,
+            "z": 513.4484004016341
+          },
+          "mon": {
+            "x": 448.01543922976515,
+            "z": 476.2057577682147,
+            "yaw": 0.22652426257014668,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        },
+        {
+          "at": 139.63889999999478,
+          "lives": 1,
+          "phase": "explore",
+          "p": {
+            "x": 455.33906421288674,
+            "z": 505.8706405364834
+          },
+          "mon": {
+            "x": 447.03500037702537,
+            "z": 472.90838405176515,
+            "yaw": 0.34189270774332664,
+            "s": "wander",
+            "a": "walk",
+            "v": 1.8,
+            "t": null,
+            "w": 0
+          },
+          "wallet": 0,
+          "inv": {},
+          "target": "drop_5",
+          "counters": {
+            "received": 0,
+            "sent": 0,
+            "rejected": 0,
+            "backpressure": 0,
+            "stateThrottled": 0
+          }
+        }
+      ],
+      "wire": {},
+      "clickAt": 10835,
+      "readyMs": 2146.900000002235
+    },
+    "penalties": [
+      [
+        "ghost:033b9c62-8a85-460a-9e8f-f7f06187fda8:1",
+        {
+          "accepted": true,
+          "teamLives": 2,
+          "reason": "ghost_capture",
+          "actorId": "solo",
+          "revision": 409
+        }
+      ],
+      [
+        "ghost:033b9c62-8a85-460a-9e8f-f7f06187fda8:2",
+        {
+          "accepted": true,
+          "teamLives": 1,
+          "reason": "ghost_capture",
+          "actorId": "solo",
+          "revision": 504
+        }
+      ]
+    ],
+    "final": {
+      "version": "cnd-mi-quang-1",
+      "roundId": "033b9c62-8a85-460a-9e8f-f7f06187fda8",
+      "revision": 589,
+      "phase": "explore",
+      "teamLives": 1,
+      "economy": {
+        "version": "cnd-mi-quang-1",
+        "roundId": "033b9c62-8a85-460a-9e8f-f7f06187fda8",
+        "revision": 9,
+        "wallets": {
+          "solo": 0
+        },
+        "inventories": {
+          "solo": {}
+        },
+        "shops": {
+          "water-bach-dang": {
+            "id": "water-bach-dang",
+            "kind": "drinks",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "bottled_water": 11
+            },
+            "stock": {
+              "bottled_water": 11
+            }
+          },
+          "ingredients-tran-phu": {
+            "id": "ingredients-tran-phu",
+            "kind": "ingredients",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "rice_noodles": 4,
+              "pork": 4,
+              "shrimp": 3,
+              "seasoning": 3,
+              "herbs": 4,
+              "peanuts": 4,
+              "sesame_cracker": 4
+            },
+            "stock": {
+              "rice_noodles": 4,
+              "pork": 4,
+              "shrimp": 3,
+              "seasoning": 3,
+              "herbs": 4,
+              "peanuts": 4,
+              "sesame_cracker": 4
+            }
+          },
+          "cookware-west": {
+            "id": "cookware-west",
+            "kind": "kitchen",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "pot": 2,
+              "bowl_set": 2,
+              "firewood": 4,
+              "charcoal": 4,
+              "stove_frame": 2,
+              "lighter": 2
+            },
+            "stock": {
+              "pot": 2,
+              "bowl_set": 2,
+              "firewood": 4,
+              "charcoal": 4,
+              "stove_frame": 2,
+              "lighter": 2
+            }
+          },
+          "fuel-west": {
+            "id": "fuel-west",
+            "kind": "kitchen",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "pot": 1,
+              "bowl_set": 1,
+              "firewood": 3,
+              "charcoal": 3,
+              "stove_frame": 1,
+              "lighter": 1
+            },
+            "stock": {
+              "pot": 1,
+              "bowl_set": 1,
+              "firewood": 3,
+              "charcoal": 3,
+              "stove_frame": 1,
+              "lighter": 1
+            }
+          },
+          "altar-supplies-west": {
+            "id": "altar-supplies-west",
+            "kind": "altar",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "altar_table": 1,
+              "incense": 3,
+              "candles": 4,
+              "flowers": 4,
+              "offering_plate": 1
+            },
+            "stock": {
+              "altar_table": 1,
+              "incense": 3,
+              "candles": 4,
+              "flowers": 4,
+              "offering_plate": 1
+            }
+          },
+          "water-east": {
+            "id": "water-east",
+            "kind": "drinks",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "bottled_water": 11
+            },
+            "stock": {
+              "bottled_water": 11
+            }
+          },
+          "ingredients-east": {
+            "id": "ingredients-east",
+            "kind": "ingredients",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "rice_noodles": 4,
+              "pork": 4,
+              "shrimp": 3,
+              "seasoning": 3,
+              "herbs": 4,
+              "peanuts": 4,
+              "sesame_cracker": 4
+            },
+            "stock": {
+              "rice_noodles": 4,
+              "pork": 4,
+              "shrimp": 3,
+              "seasoning": 3,
+              "herbs": 4,
+              "peanuts": 4,
+              "sesame_cracker": 4
+            }
+          },
+          "cookware-east": {
+            "id": "cookware-east",
+            "kind": "kitchen",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "pot": 2,
+              "bowl_set": 2,
+              "firewood": 4,
+              "charcoal": 4,
+              "stove_frame": 2,
+              "lighter": 2
+            },
+            "stock": {
+              "pot": 2,
+              "bowl_set": 2,
+              "firewood": 4,
+              "charcoal": 4,
+              "stove_frame": 2,
+              "lighter": 2
+            }
+          },
+          "fuel-east": {
+            "id": "fuel-east",
+            "kind": "kitchen",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "pot": 1,
+              "bowl_set": 1,
+              "firewood": 3,
+              "charcoal": 3,
+              "stove_frame": 1,
+              "lighter": 1
+            },
+            "stock": {
+              "pot": 1,
+              "bowl_set": 1,
+              "firewood": 3,
+              "charcoal": 3,
+              "stove_frame": 1,
+              "lighter": 1
+            }
+          },
+          "altar-supplies-east": {
+            "id": "altar-supplies-east",
+            "kind": "altar",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "altar_table": 1,
+              "incense": 3,
+              "candles": 4,
+              "flowers": 4,
+              "offering_plate": 1
+            },
+            "stock": {
+              "altar_table": 1,
+              "incense": 3,
+              "candles": 4,
+              "flowers": 4,
+              "offering_plate": 1
+            }
+          },
+          "street:banh-bao": {
+            "id": "street:banh-bao",
+            "kind": "vendor",
+            "nextRestockAt": 180019.84999999404,
+            "capacity": {
+              "banh_bao": 3
+            },
+            "stock": {
+              "banh_bao": 3
+            }
+          }
+        },
+        "cashSites": {
+          "cash-0-0": {
+            "id": "cash-0-0",
+            "available": true,
+            "nextSpawnAt": 0
+          },
+          "cash-0-1": {
+            "id": "cash-0-1",
+            "available": true,
+            "nextSpawnAt": 0
+          },
+          "cash-0-2": {
+            "id": "cash-0-2",
+            "available": true,
+            "nextSpawnAt": 66275.10000000149
+          },
+          "cash-1-0": {
+            "id": "cash-1-0",
+            "available": true,
+            "nextSpawnAt": 0
+          },
+          "cash-1-1": {
+            "id": "cash-1-1",
+            "available": true,
+            "nextSpawnAt": 0
+          },
+          "cash-1-2": {
+            "id": "cash-1-2",
+            "available": true,
+            "nextSpawnAt": 0
+          }
+        },
+        "drops": {
+          "drop_1": {
+            "id": "drop_1",
+            "siteId": "fuel:firewood:west",
+            "itemId": "firewood",
+            "qty": 2
+          },
+          "drop_2": {
+            "id": "drop_2",
+            "siteId": "fuel:charcoal:west",
+            "itemId": "charcoal",
+            "qty": 2
+          },
+          "drop_3": {
+            "id": "drop_3",
+            "siteId": "fuel:firewood:east",
+            "itemId": "firewood",
+            "qty": 2
+          },
+          "drop_4": {
+            "id": "drop_4",
+            "siteId": "fuel:charcoal:east",
+            "itemId": "charcoal",
+            "qty": 2
+          },
+          "drop_5": {
+            "id": "drop_5",
+            "siteId": "cash-0-0",
+            "itemId": "bottled_water",
+            "qty": 1
+          },
+          "drop_6": {
+            "id": "drop_6",
+            "siteId": "cash-0-0",
+            "itemId": null,
+            "qty": 1000
+          }
+        },
+        "tourists": {
+          "tourist-0": {
+            "id": "tourist-0",
+            "window": 0,
+            "availableAt": 0,
+            "offer": null
+          },
+          "tourist-1": {
+            "id": "tourist-1",
+            "window": 0,
+            "availableAt": 0,
+            "offer": null
+          },
+          "tourist-2": {
+            "id": "tourist-2",
+            "window": 0,
+            "availableAt": 0,
+            "offer": null
+          },
+          "tourist-3": {
+            "id": "tourist-3",
+            "window": 0,
+            "availableAt": 0,
+            "offer": null
+          },
+          "tourist-4": {
+            "id": "tourist-4",
+            "window": 0,
+            "availableAt": 0,
+            "offer": null
+          },
+          "tourist-5": {
+            "id": "tourist-5",
+            "window": 0,
+            "availableAt": 0,
+            "offer": null
+          }
+        },
+        "receipts": [
+          {
+            "kind": "cash_pickup",
+            "amount": 5000,
+            "id": "receipt_2",
+            "actorId": "solo",
+            "actionId": "a:1",
+            "at": 21275.10000000149
+          },
+          {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1,
+            "amount": 4000,
+            "id": "receipt_4",
+            "actorId": "solo",
+            "actionId": "a:2",
+            "at": 61238.199999999255
+          }
+        ],
+        "now": 139956.69999999553,
+        "fuelSites": {
+          "fuel:firewood:west": {
+            "id": "fuel:firewood:west",
+            "itemId": "firewood",
+            "x": 455,
+            "z": 700,
+            "approach": {
+              "x": 456.6,
+              "z": 700
+            }
+          },
+          "fuel:charcoal:west": {
+            "id": "fuel:charcoal:west",
+            "itemId": "charcoal",
+            "x": 395,
+            "z": 360,
+            "approach": {
+              "x": 396.6,
+              "z": 360
+            }
+          },
+          "fuel:firewood:east": {
+            "id": "fuel:firewood:east",
+            "itemId": "firewood",
+            "x": 1094,
+            "z": 425,
+            "approach": {
+              "x": 1092.4,
+              "z": 425
+            }
+          },
+          "fuel:charcoal:east": {
+            "id": "fuel:charcoal:east",
+            "itemId": "charcoal",
+            "x": 1250,
+            "z": 808,
+            "approach": {
+              "x": 1251.6,
+              "z": 808
+            }
+          }
+        },
+        "fixtureAnchors": false,
+        "items": {
+          "bottled_water": {
+            "label": "Nước đóng chai",
+            "shopKind": "drinks",
+            "price": 4000,
+            "stock": 12
+          },
+          "rice_noodles": {
+            "label": "Sợi mì Quảng",
+            "shopKind": "ingredients",
+            "price": 8000,
+            "stock": 4
+          },
+          "pork": {
+            "label": "Thịt heo",
+            "shopKind": "ingredients",
+            "price": 12000,
+            "stock": 4
+          },
+          "shrimp": {
+            "label": "Tôm",
+            "shopKind": "ingredients",
+            "price": 12000,
+            "stock": 4
+          },
+          "seasoning": {
+            "label": "Gói gia vị",
+            "shopKind": "ingredients",
+            "price": 3000,
+            "stock": 4
+          },
+          "herbs": {
+            "label": "Rau sống",
+            "shopKind": "ingredients",
+            "price": 3000,
+            "stock": 4
+          },
+          "peanuts": {
+            "label": "Đậu phộng rang",
+            "shopKind": "ingredients",
+            "price": 3000,
+            "stock": 4
+          },
+          "sesame_cracker": {
+            "label": "Bánh tráng mè",
+            "shopKind": "ingredients",
+            "price": 3000,
+            "stock": 4
+          },
+          "pot": {
+            "label": "Nồi",
+            "shopKind": "kitchen",
+            "price": 10000,
+            "stock": 2
+          },
+          "bowl_set": {
+            "label": "Bộ tô",
+            "shopKind": "kitchen",
+            "price": 6000,
+            "stock": 2
+          },
+          "firewood": {
+            "label": "Củi",
+            "shopKind": "kitchen",
+            "price": 3000,
+            "stock": 4
+          },
+          "charcoal": {
+            "label": "Than",
+            "shopKind": "kitchen",
+            "price": 4000,
+            "stock": 4
+          },
+          "stove_frame": {
+            "label": "Kiềng bếp",
+            "shopKind": "kitchen",
+            "price": 10000,
+            "stock": 2
+          },
+          "lighter": {
+            "label": "Bật lửa",
+            "shopKind": "kitchen",
+            "price": 2000,
+            "stock": 2
+          },
+          "altar_table": {
+            "label": "Bàn thờ nhỏ",
+            "shopKind": "altar",
+            "price": 15000,
+            "stock": 2
+          },
+          "incense": {
+            "label": "Nhang",
+            "shopKind": "altar",
+            "price": 3000,
+            "stock": 4
+          },
+          "candles": {
+            "label": "Nến",
+            "shopKind": "altar",
+            "price": 3000,
+            "stock": 4
+          },
+          "flowers": {
+            "label": "Hoa",
+            "shopKind": "altar",
+            "price": 5000,
+            "stock": 4
+          },
+          "offering_plate": {
+            "label": "Đĩa cúng",
+            "shopKind": "altar",
+            "price": 4000,
+            "stock": 2
+          },
+          "banh_bao": {
+            "label": "Bánh bao",
+            "shopKind": "vendor",
+            "price": 6000,
+            "stock": 4
+          },
+          "mi_quang": {
+            "label": "Mì Quảng đã nấu",
+            "shopKind": null,
+            "price": null,
+            "stock": 0
+          }
+        },
+        "limits": {
+          "stack": 20,
+          "price": 1000000,
+          "riskyAbove": 60000
+        }
+      },
+      "ritual": {
+        "version": "cnd-mi-quang-1",
+        "roundId": null,
+        "revision": 0,
+        "lastNow": null,
+        "anchors": {
+          "kitchenSites": [
+            {
+              "id": "kitchen-0",
+              "x": 480,
+              "z": 650
+            },
+            {
+              "id": "kitchen-1",
+              "x": 1126,
+              "z": 413
+            }
+          ],
+          "altar": {
+            "x": 494,
+            "z": 628,
+            "heading": 1.68031064868646,
+            "approach": {
+              "x": 491,
+              "z": 631
+            }
+          }
+        },
+        "recipe": {
+          "stockMs": 45000,
+          "assemblyMs": 8000,
+          "ritualMs": 6000,
+          "stock": [
+            "bottled_water",
+            "pork",
+            "shrimp",
+            "seasoning"
+          ],
+          "garnish": [
+            "rice_noodles",
+            "herbs",
+            "peanuts",
+            "sesame_cracker"
+          ]
+        },
+        "kitchen": {
+          "siteId": null,
+          "stove": false,
+          "pot": false,
+          "fuel": null,
+          "lit": false,
+          "ingredients": [],
+          "stage": "setup",
+          "readyAt": null,
+          "served": false
+        },
+        "altar": {
+          "items": [],
+          "offerings": []
+        },
+        "final": {
+          "actorId": null,
+          "elapsed": 0,
+          "lastPulse": null,
+          "requested": false
+        }
+      },
+      "street": {
+        "version": "cnd-mi-quang-1/street1",
+        "roundId": "033b9c62-8a85-460a-9e8f-f7f06187fda8",
+        "revision": 3698,
+        "now": 139.9566999999954,
+        "active": true,
+        "phase": "explore",
+        "vendor": {
+          "id": "street:banh-bao",
+          "x": 566.6811754820684,
+          "z": 586,
+          "yaw": -1.5707963267948966,
+          "speed": 12,
+          "state": "driving",
+          "crossing": false,
+          "stoppedUntil": 0
+        },
+        "tourists": [
+          {
+            "id": "tourist-0",
+            "x": 470.83606302598076,
+            "z": 351.17011026132434,
+            "yaw": 0,
+            "state": "wandering",
+            "window": 0,
+            "until": 0
+          },
+          {
+            "id": "tourist-1",
+            "x": 468.36208209281324,
+            "z": 501.25305797191925,
+            "yaw": -2.357231225958319,
+            "state": "wandering",
+            "window": 0,
+            "until": 0
+          },
+          {
+            "id": "tourist-2",
+            "x": 480.95855356682426,
+            "z": 699.0170672269356,
+            "yaw": 2.712179160251001,
+            "state": "wandering",
+            "window": 0,
+            "until": 0
+          },
+          {
+            "id": "tourist-3",
+            "x": 1104.8949391134383,
+            "z": 397.2723899554036,
+            "yaw": 1.747874897541057,
+            "state": "wandering",
+            "window": 0,
+            "until": 0
+          },
+          {
+            "id": "tourist-4",
+            "x": 1143.626467369693,
+            "z": 739.2525341315499,
+            "yaw": -1.9703192322257157,
+            "state": "wandering",
+            "window": 0,
+            "until": 0
+          },
+          {
+            "id": "tourist-5",
+            "x": 1250.4475162438248,
+            "z": 996.3884687440452,
+            "yaw": 2.876950760426723,
+            "state": "wandering",
+            "window": 0,
+            "until": 0
+          }
+        ],
+        "convoy": {
+          "serial": 0,
+          "state": "idle",
+          "riders": []
+        },
+        "cues": []
+      },
+      "players": {
+        "solo": {
+          "id": "solo",
+          "connected": true,
+          "x": 454.9786214918329,
+          "z": 504.53630644436197,
+          "recoverUntil": 121959.59999999404,
+          "protectedUntil": 129959.59999999404,
+          "holding": false,
+          "lastObservedAt": 139916.4999999944,
+          "yaw": 0.2638323358020953,
+          "pitch": 0,
+          "flash": true,
+          "speed": 3.3532645718448113,
+          "poseSeq": 3697,
+          "atShop": false,
+          "interactionSafeUntil": 26570.450000001118,
+          "nextShopGraceAt": 82570.45000000112
+        }
+      },
+      "elapsed": 139.95669999999552
+    },
+    "limits": "controller debugging idle; not a balance timing run"
+  },
+  "coop": [
+    {
+      "trace": {
+        "events": [
+          {
+            "kind": "begin",
+            "at": 0,
+            "seed": 1805963372,
+            "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+            "balance": "c1-candidate"
+          },
+          {
+            "kind": "action",
+            "at": 21.721699999999256,
+            "action": {
+              "kind": "cash_pickup",
+              "cashSiteId": "cash-0-0"
+            },
+            "result": true,
+            "wallet": 5000
+          },
+          {
+            "kind": "action",
+            "at": 23.221699999999256,
+            "action": {
+              "kind": "shop_buy",
+              "shopId": "water-bach-dang",
+              "itemId": "bottled_water",
+              "qty": 1,
+              "expectedRevision": 4
+            },
+            "result": true,
+            "wallet": 1000
+          }
+        ],
+        "samples": [
+          {
+            "at": 0.12169999999925495,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 471.79999999999995,
+              "z": 562
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": null,
+            "counters": {
+              "received": 9,
+              "sent": 11,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 2.121699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 470.95881853568295,
+              "z": 550.7842471424393
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 33,
+              "sent": 45,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 4.021699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 470.271976169391,
+              "z": 541.6263489252137
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 57,
+              "sent": 77,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 5.821699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 465.4515406300697,
+              "z": 538.2388851620514
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 76,
+              "sent": 106,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 7.721699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 461.5910436260409,
+              "z": 531.8421744220706
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 98,
+              "sent": 137,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 9.621699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 458.938799539508,
+              "z": 524.6557545418985
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 120,
+              "sent": 168,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 11.421699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 457.1579404408064,
+              "z": 517.5471572141173
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 139,
+              "sent": 196,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 13.421699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 455.1558044890861,
+              "z": 509.5552890129298
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 164,
+              "sent": 230,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 15.421699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 453.25184486132645,
+              "z": 501.9553084060363
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 186,
+              "sent": 262,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 17.321699999999254,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 451.2919162891201,
+              "z": 494.1319181815332
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 207,
+              "sent": 293,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 19.321699999999254,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 449.38795666002,
+              "z": 486.5319375692897
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 230,
+              "sent": 325,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 21.221699999999256,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 447.5124883808251,
+              "z": 478.69167651433304
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-0",
+            "counters": {
+              "received": 253,
+              "sent": 356,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 23.021699999999257,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 447.1101007582613,
+              "z": 473.7822553382859
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 5000,
+            "inv": {},
+            "target": "water-bach-dang",
+            "ui": "shop",
+            "counters": {
+              "received": 274,
+              "sent": 387,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 25.021699999999257,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 448.88079309367384,
+              "z": 479.19214923321033
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 1000,
+            "inv": {
+              "bottled_water": 1
+            },
+            "target": "tourist-1",
+            "counters": {
+              "received": 297,
+              "sent": 419,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 27.021699999999257,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 451.2915001441303,
+              "z": 487.05826397291327
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 1000,
+            "inv": {
+              "bottled_water": 1
+            },
+            "target": "tourist-1",
+            "counters": {
+              "received": 319,
+              "sent": 451,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          }
+        ],
+        "wire": {
+          "_admit": {
+            "count": 1,
+            "bytes": 148
+          },
+          "lobby": {
+            "count": 1,
+            "bytes": 291
+          },
+          "_ping": {
+            "count": 20,
+            "bytes": 260
+          },
+          "_pong": {
+            "count": 21,
+            "bytes": 273
+          },
+          "start": {
+            "count": 1,
+            "bytes": 343
+          },
+          "go": {
+            "count": 1,
+            "bytes": 77
+          },
+          "mq_snapshot": {
+            "count": 141,
+            "bytes": 1281682
+          },
+          "mq_motion": {
+            "count": 279,
+            "bytes": 56433
+          },
+          "mq_result": {
+            "count": 2,
+            "bytes": 282
+          }
+        },
+        "clickAt": 2844.2999999970198,
+        "readyMs": 13438.800000000745,
+        "wallSampleStart": {
+          "epoch": 1794244637279,
+          "at": 17.121699999999255,
+          "wire": {
+            "_admit": {
+              "count": 1,
+              "bytes": 148
+            },
+            "lobby": {
+              "count": 1,
+              "bytes": 291
+            },
+            "_ping": {
+              "count": 14,
+              "bytes": 182
+            },
+            "_pong": {
+              "count": 15,
+              "bytes": 195
+            },
+            "start": {
+              "count": 1,
+              "bytes": 343
+            },
+            "go": {
+              "count": 1,
+              "bytes": 77
+            },
+            "mq_snapshot": {
+              "count": 86,
+              "bytes": 766439
+            },
+            "mq_motion": {
+              "count": 171,
+              "bytes": 34509
+            }
+          }
+        }
+      },
+      "final": {
+        "version": "cnd-mi-quang-1",
+        "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+        "revision": 146,
+        "phase": "explore",
+        "teamLives": 3,
+        "economy": {
+          "version": "cnd-mi-quang-1",
+          "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+          "revision": 5,
+          "wallets": {
+            "noclip-lvl0-D7N8W": 1000,
+            "cnd-71550e572086c8820ae7e09e": 1000
+          },
+          "inventories": {
+            "noclip-lvl0-D7N8W": {
+              "bottled_water": 1
+            },
+            "cnd-71550e572086c8820ae7e09e": {
+              "bottled_water": 1
+            }
+          },
+          "shops": {
+            "water-bach-dang": {
+              "id": "water-bach-dang",
+              "kind": "drinks",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "bottled_water": 12
+              },
+              "stock": {
+                "bottled_water": 10
+              }
+            },
+            "ingredients-tran-phu": {
+              "id": "ingredients-tran-phu",
+              "kind": "ingredients",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              },
+              "stock": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              }
+            },
+            "cookware-west": {
+              "id": "cookware-west",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              },
+              "stock": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              }
+            },
+            "fuel-west": {
+              "id": "fuel-west",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              },
+              "stock": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              }
+            },
+            "altar-supplies-west": {
+              "id": "altar-supplies-west",
+              "kind": "altar",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              },
+              "stock": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              }
+            },
+            "water-east": {
+              "id": "water-east",
+              "kind": "drinks",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "bottled_water": 12
+              },
+              "stock": {
+                "bottled_water": 12
+              }
+            },
+            "ingredients-east": {
+              "id": "ingredients-east",
+              "kind": "ingredients",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              },
+              "stock": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              }
+            },
+            "cookware-east": {
+              "id": "cookware-east",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              },
+              "stock": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              }
+            },
+            "fuel-east": {
+              "id": "fuel-east",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              },
+              "stock": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              }
+            },
+            "altar-supplies-east": {
+              "id": "altar-supplies-east",
+              "kind": "altar",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              },
+              "stock": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              }
+            },
+            "street:banh-bao": {
+              "id": "street:banh-bao",
+              "kind": "vendor",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "banh_bao": 4
+              },
+              "stock": {
+                "banh_bao": 4
+              }
+            }
+          },
+          "cashSites": {
+            "cash-0-0": {
+              "id": "cash-0-0",
+              "available": false,
+              "nextSpawnAt": 66721.69999999925
+            },
+            "cash-0-1": {
+              "id": "cash-0-1",
+              "available": true,
+              "nextSpawnAt": 0
+            },
+            "cash-0-2": {
+              "id": "cash-0-2",
+              "available": false,
+              "nextSpawnAt": 65821.69999999925
+            },
+            "cash-1-0": {
+              "id": "cash-1-0",
+              "available": true,
+              "nextSpawnAt": 0
+            },
+            "cash-1-1": {
+              "id": "cash-1-1",
+              "available": true,
+              "nextSpawnAt": 0
+            },
+            "cash-1-2": {
+              "id": "cash-1-2",
+              "available": true,
+              "nextSpawnAt": 0
+            }
+          },
+          "drops": {
+            "drop_1": {
+              "id": "drop_1",
+              "siteId": "fuel:firewood:west",
+              "itemId": "firewood",
+              "qty": 2
+            },
+            "drop_2": {
+              "id": "drop_2",
+              "siteId": "fuel:charcoal:west",
+              "itemId": "charcoal",
+              "qty": 2
+            },
+            "drop_3": {
+              "id": "drop_3",
+              "siteId": "fuel:firewood:east",
+              "itemId": "firewood",
+              "qty": 2
+            },
+            "drop_4": {
+              "id": "drop_4",
+              "siteId": "fuel:charcoal:east",
+              "itemId": "charcoal",
+              "qty": 2
+            }
+          },
+          "tourists": {
+            "tourist-0": {
+              "id": "tourist-0",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-1": {
+              "id": "tourist-1",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-2": {
+              "id": "tourist-2",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-3": {
+              "id": "tourist-3",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-4": {
+              "id": "tourist-4",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-5": {
+              "id": "tourist-5",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            }
+          },
+          "receipts": [
+            {
+              "kind": "cash_pickup",
+              "amount": 5000,
+              "id": "receipt_2",
+              "actorId": "cnd-71550e572086c8820ae7e09e",
+              "actionId": "a:1",
+              "at": 20821.699999999255
+            },
+            {
+              "kind": "cash_pickup",
+              "amount": 5000,
+              "id": "receipt_3",
+              "actorId": "noclip-lvl0-D7N8W",
+              "actionId": "a:1",
+              "at": 21721.699999999255
+            },
+            {
+              "kind": "shop_buy",
+              "shopId": "water-bach-dang",
+              "itemId": "bottled_water",
+              "qty": 1,
+              "amount": 4000,
+              "id": "receipt_4",
+              "actorId": "cnd-71550e572086c8820ae7e09e",
+              "actionId": "a:2",
+              "at": 22921.699999999255
+            },
+            {
+              "kind": "shop_buy",
+              "shopId": "water-bach-dang",
+              "itemId": "bottled_water",
+              "qty": 1,
+              "amount": 4000,
+              "id": "receipt_5",
+              "actorId": "noclip-lvl0-D7N8W",
+              "actionId": "a:2",
+              "at": 23221.699999999255
+            }
+          ],
+          "now": 27921.699999999255,
+          "fuelSites": {
+            "fuel:firewood:west": {
+              "id": "fuel:firewood:west",
+              "itemId": "firewood",
+              "x": 455,
+              "z": 700,
+              "approach": {
+                "x": 456.6,
+                "z": 700
+              }
+            },
+            "fuel:charcoal:west": {
+              "id": "fuel:charcoal:west",
+              "itemId": "charcoal",
+              "x": 395,
+              "z": 360,
+              "approach": {
+                "x": 396.6,
+                "z": 360
+              }
+            },
+            "fuel:firewood:east": {
+              "id": "fuel:firewood:east",
+              "itemId": "firewood",
+              "x": 1094,
+              "z": 425,
+              "approach": {
+                "x": 1092.4,
+                "z": 425
+              }
+            },
+            "fuel:charcoal:east": {
+              "id": "fuel:charcoal:east",
+              "itemId": "charcoal",
+              "x": 1250,
+              "z": 808,
+              "approach": {
+                "x": 1251.6,
+                "z": 808
+              }
+            }
+          },
+          "fixtureAnchors": false,
+          "items": {
+            "bottled_water": {
+              "label": "Nước đóng chai",
+              "shopKind": "drinks",
+              "price": 4000,
+              "stock": 12
+            },
+            "rice_noodles": {
+              "label": "Sợi mì Quảng",
+              "shopKind": "ingredients",
+              "price": 8000,
+              "stock": 4
+            },
+            "pork": {
+              "label": "Thịt heo",
+              "shopKind": "ingredients",
+              "price": 12000,
+              "stock": 4
+            },
+            "shrimp": {
+              "label": "Tôm",
+              "shopKind": "ingredients",
+              "price": 12000,
+              "stock": 4
+            },
+            "seasoning": {
+              "label": "Gói gia vị",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "herbs": {
+              "label": "Rau sống",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "peanuts": {
+              "label": "Đậu phộng rang",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "sesame_cracker": {
+              "label": "Bánh tráng mè",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "pot": {
+              "label": "Nồi",
+              "shopKind": "kitchen",
+              "price": 10000,
+              "stock": 2
+            },
+            "bowl_set": {
+              "label": "Bộ tô",
+              "shopKind": "kitchen",
+              "price": 6000,
+              "stock": 2
+            },
+            "firewood": {
+              "label": "Củi",
+              "shopKind": "kitchen",
+              "price": 3000,
+              "stock": 4
+            },
+            "charcoal": {
+              "label": "Than",
+              "shopKind": "kitchen",
+              "price": 4000,
+              "stock": 4
+            },
+            "stove_frame": {
+              "label": "Kiềng bếp",
+              "shopKind": "kitchen",
+              "price": 10000,
+              "stock": 2
+            },
+            "lighter": {
+              "label": "Bật lửa",
+              "shopKind": "kitchen",
+              "price": 2000,
+              "stock": 2
+            },
+            "altar_table": {
+              "label": "Bàn thờ nhỏ",
+              "shopKind": "altar",
+              "price": 15000,
+              "stock": 2
+            },
+            "incense": {
+              "label": "Nhang",
+              "shopKind": "altar",
+              "price": 3000,
+              "stock": 4
+            },
+            "candles": {
+              "label": "Nến",
+              "shopKind": "altar",
+              "price": 3000,
+              "stock": 4
+            },
+            "flowers": {
+              "label": "Hoa",
+              "shopKind": "altar",
+              "price": 5000,
+              "stock": 4
+            },
+            "offering_plate": {
+              "label": "Đĩa cúng",
+              "shopKind": "altar",
+              "price": 4000,
+              "stock": 2
+            },
+            "banh_bao": {
+              "label": "Bánh bao",
+              "shopKind": "vendor",
+              "price": 6000,
+              "stock": 4
+            },
+            "mi_quang": {
+              "label": "Mì Quảng đã nấu",
+              "shopKind": null,
+              "price": null,
+              "stock": 0
+            }
+          },
+          "limits": {
+            "stack": 20,
+            "price": 1000000,
+            "riskyAbove": 60000
+          }
+        },
+        "ritual": {
+          "version": "cnd-mi-quang-1",
+          "roundId": null,
+          "revision": 0,
+          "lastNow": null,
+          "anchors": {
+            "kitchenSites": [
+              {
+                "id": "kitchen-0",
+                "x": 480,
+                "z": 650
+              },
+              {
+                "id": "kitchen-1",
+                "x": 1126,
+                "z": 413
+              }
+            ],
+            "altar": {
+              "x": 494,
+              "z": 628,
+              "heading": 1.68031064868646,
+              "approach": {
+                "x": 491,
+                "z": 631
+              }
+            }
+          },
+          "recipe": {
+            "stockMs": 45000,
+            "assemblyMs": 8000,
+            "ritualMs": 6000,
+            "stock": [
+              "bottled_water",
+              "pork",
+              "shrimp",
+              "seasoning"
+            ],
+            "garnish": [
+              "rice_noodles",
+              "herbs",
+              "peanuts",
+              "sesame_cracker"
+            ]
+          },
+          "kitchen": {
+            "siteId": null,
+            "stove": false,
+            "pot": false,
+            "fuel": null,
+            "lit": false,
+            "ingredients": [],
+            "stage": "setup",
+            "readyAt": null,
+            "served": false
+          },
+          "altar": {
+            "items": [],
+            "offerings": []
+          },
+          "final": {
+            "actorId": null,
+            "elapsed": 0,
+            "lastPulse": null,
+            "requested": false
+          }
+        },
+        "street": {
+          "version": "cnd-mi-quang-1/street1",
+          "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+          "revision": 560,
+          "now": 27.921699999999518,
+          "active": true,
+          "phase": "explore",
+          "vendor": {
+            "id": "street:banh-bao",
+            "x": 696.0576018847142,
+            "z": 583.2674907377533,
+            "yaw": 1.6614562139956417,
+            "speed": 12,
+            "state": "driving",
+            "crossing": false,
+            "stoppedUntil": 0
+          },
+          "tourists": [
+            {
+              "id": "tourist-0",
+              "x": 469.89959186251593,
+              "z": 352.7660589977114,
+              "yaw": -2.4744617538098206,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-1",
+              "x": 468.9507635903851,
+              "z": 499.2146416670242,
+              "yaw": -1.9134319401127016,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-2",
+              "x": 478.6700404504983,
+              "z": 700.2542838279562,
+              "yaw": -1.843629366932874,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-3",
+              "x": 1105.8231508720796,
+              "z": 400.63636642815715,
+              "yaw": 0,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-4",
+              "x": 1142.1433950799965,
+              "z": 742.9252947620207,
+              "yaw": 2.1519621068088437,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-5",
+              "x": 1249.6577209287134,
+              "z": 999.2654773485184,
+              "yaw": -2.474563125211384,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            }
+          ],
+          "convoy": {
+            "serial": 0,
+            "state": "idle",
+            "riders": []
+          },
+          "cues": []
+        },
+        "players": {
+          "noclip-lvl0-D7N8W": {
+            "id": "noclip-lvl0-D7N8W",
+            "connected": true,
+            "x": 452.4012634033578,
+            "z": 490.679411227748,
+            "recoverUntil": 0,
+            "protectedUntil": 0,
+            "holding": false,
+            "lastObservedAt": 27871.699999999255,
+            "yaw": -2.8442131586974377,
+            "pitch": 0,
+            "flash": true,
+            "speed": 3.767414595531405,
+            "poseSeq": 559,
+            "atShop": false,
+            "interactionSafeUntil": 26671.699999999255,
+            "nextShopGraceAt": 82671.69999999925
+          },
+          "cnd-71550e572086c8820ae7e09e": {
+            "id": "cnd-71550e572086c8820ae7e09e",
+            "connected": true,
+            "x": 452.9062317768685,
+            "z": 492.13405501286826,
+            "recoverUntil": 0,
+            "protectedUntil": 0,
+            "holding": false,
+            "lastObservedAt": 27921.699999999255,
+            "yaw": -2.846025174257536,
+            "pitch": 0,
+            "flash": true,
+            "speed": 4.27492129411966,
+            "poseSeq": 572,
+            "atShop": false,
+            "moveBudget": 2.635197664396962,
+            "moveAt": 27921.699999999255,
+            "interactionSafeUntil": 26271.699999999255,
+            "nextShopGraceAt": 82271.69999999925
+          }
+        },
+        "elapsed": 27.921699999999255
+      },
+      "penalties": []
+    },
+    {
+      "trace": {
+        "events": [
+          {
+            "kind": "begin",
+            "at": 0,
+            "seed": 1805963372,
+            "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+            "balance": "c1-candidate"
+          },
+          {
+            "kind": "action",
+            "at": 20.971699999999256,
+            "action": {
+              "kind": "cash_pickup",
+              "cashSiteId": "cash-0-2"
+            },
+            "result": true,
+            "wallet": 0
+          },
+          {
+            "kind": "action",
+            "at": 22.871699999999255,
+            "action": {
+              "kind": "shop_buy",
+              "shopId": "water-bach-dang",
+              "itemId": "bottled_water",
+              "qty": 1,
+              "expectedRevision": 3
+            },
+            "result": true,
+            "wallet": 5000
+          }
+        ],
+        "samples": [
+          {
+            "at": 0.12009999999776483,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 470.9,
+              "z": 562.9
+            },
+            "mon": {
+              "x": 0,
+              "z": 0,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": null,
+            "counters": {
+              "received": 9,
+              "sent": 7,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 1.871699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 470.5146882505373,
+              "z": 552.2397082648675
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 40,
+              "sent": 31,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 3.871699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 470.155856069401,
+              "z": 542.3120179201002
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 72,
+              "sent": 53,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 5.8716999999992545,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 465.5717952523072,
+              "z": 538.3120266726162
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 105,
+              "sent": 77,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 7.471699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 461.8190945137107,
+              "z": 532.337807028576
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 132,
+              "sent": 96,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 9.471699999999254,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 459.02731210019095,
+              "z": 524.6232329570737
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 164,
+              "sent": 118,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 11.371699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 457.18543653364827,
+              "z": 517.3301613238236
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 195,
+              "sent": 139,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 13.071699999999256,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 455.3832442135971,
+              "z": 510.1942170995275
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 222,
+              "sent": 159,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 14.971699999999254,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 453.47353294325785,
+              "z": 502.6325418232379
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 255,
+              "sent": 182,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 16.871699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 451.6288122023231,
+              "z": 495.3282024526546
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 285,
+              "sent": 203,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 18.671699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 449.68773457027197,
+              "z": 487.64232921746566
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 313,
+              "sent": 224,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 20.671699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 447.6700824763005,
+              "z": 479.6532524433478
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 0,
+            "inv": {},
+            "target": "cash-0-2",
+            "counters": {
+              "received": 344,
+              "sent": 244,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 22.271699999999257,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 447.1749214645931,
+              "z": 474.407567604568
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 5000,
+            "inv": {},
+            "target": "water-bach-dang",
+            "counters": {
+              "received": 372,
+              "sent": 264,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 23.971699999999256,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 448.2493709387976,
+              "z": 476.83989897046524
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 1000,
+            "inv": {
+              "bottled_water": 1
+            },
+            "target": "tourist-1",
+            "counters": {
+              "received": 401,
+              "sent": 285,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 25.871699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 450.443803994742,
+              "z": 484.04689786620787
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 1000,
+            "inv": {
+              "bottled_water": 1
+            },
+            "target": "tourist-1",
+            "counters": {
+              "received": 433,
+              "sent": 308,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          },
+          {
+            "at": 27.871699999999255,
+            "lives": 3,
+            "phase": "explore",
+            "p": {
+              "x": 452.8439712313376,
+              "z": 491.9295776188916
+            },
+            "mon": {
+              "x": 478,
+              "z": 610,
+              "yaw": 0,
+              "s": "grace",
+              "a": "idle",
+              "v": 0,
+              "t": null,
+              "w": 0
+            },
+            "wallet": 1000,
+            "inv": {
+              "bottled_water": 1
+            },
+            "target": "tourist-1",
+            "counters": {
+              "received": 465,
+              "sent": 330,
+              "rejected": 0,
+              "backpressure": 0,
+              "stateThrottled": 0
+            }
+          }
+        ],
+        "wire": {
+          "hello": {
+            "count": 1,
+            "bytes": 150
+          },
+          "_pong": {
+            "count": 20,
+            "bytes": 260
+          },
+          "_ping": {
+            "count": 21,
+            "bytes": 273
+          },
+          "ready": {
+            "count": 1,
+            "bytes": 80
+          },
+          "mq_pose": {
+            "count": 286,
+            "bytes": 71234
+          },
+          "mq_action": {
+            "count": 2,
+            "bytes": 385
+          }
+        },
+        "clickAt": 1625.1000000014901,
+        "readyMs": 13436.199999999255,
+        "wallSampleStart": {
+          "epoch": 1794244637381,
+          "at": 17.171699999999255,
+          "wire": {
+            "hello": {
+              "count": 1,
+              "bytes": 150
+            },
+            "_pong": {
+              "count": 14,
+              "bytes": 182
+            },
+            "_ping": {
+              "count": 15,
+              "bytes": 195
+            },
+            "ready": {
+              "count": 1,
+              "bytes": 80
+            },
+            "mq_pose": {
+              "count": 175,
+              "bytes": 43532
+            }
+          }
+        }
+      },
+      "final": {
+        "version": "cnd-mi-quang-1",
+        "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+        "revision": 146,
+        "phase": "explore",
+        "teamLives": 3,
+        "economy": {
+          "version": "cnd-mi-quang-1",
+          "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+          "revision": 5,
+          "wallets": {
+            "noclip-lvl0-D7N8W": 1000,
+            "cnd-71550e572086c8820ae7e09e": 1000
+          },
+          "inventories": {
+            "noclip-lvl0-D7N8W": {
+              "bottled_water": 1
+            },
+            "cnd-71550e572086c8820ae7e09e": {
+              "bottled_water": 1
+            }
+          },
+          "shops": {
+            "water-bach-dang": {
+              "id": "water-bach-dang",
+              "kind": "drinks",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "bottled_water": 12
+              },
+              "stock": {
+                "bottled_water": 10
+              }
+            },
+            "ingredients-tran-phu": {
+              "id": "ingredients-tran-phu",
+              "kind": "ingredients",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              },
+              "stock": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              }
+            },
+            "cookware-west": {
+              "id": "cookware-west",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              },
+              "stock": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              }
+            },
+            "fuel-west": {
+              "id": "fuel-west",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              },
+              "stock": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              }
+            },
+            "altar-supplies-west": {
+              "id": "altar-supplies-west",
+              "kind": "altar",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              },
+              "stock": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              }
+            },
+            "water-east": {
+              "id": "water-east",
+              "kind": "drinks",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "bottled_water": 12
+              },
+              "stock": {
+                "bottled_water": 12
+              }
+            },
+            "ingredients-east": {
+              "id": "ingredients-east",
+              "kind": "ingredients",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              },
+              "stock": {
+                "rice_noodles": 3,
+                "pork": 3,
+                "shrimp": 4,
+                "seasoning": 4,
+                "herbs": 3,
+                "peanuts": 3,
+                "sesame_cracker": 3
+              }
+            },
+            "cookware-east": {
+              "id": "cookware-east",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              },
+              "stock": {
+                "pot": 1,
+                "bowl_set": 1,
+                "firewood": 3,
+                "charcoal": 3,
+                "stove_frame": 1,
+                "lighter": 1
+              }
+            },
+            "fuel-east": {
+              "id": "fuel-east",
+              "kind": "kitchen",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              },
+              "stock": {
+                "pot": 2,
+                "bowl_set": 2,
+                "firewood": 4,
+                "charcoal": 4,
+                "stove_frame": 2,
+                "lighter": 2
+              }
+            },
+            "altar-supplies-east": {
+              "id": "altar-supplies-east",
+              "kind": "altar",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              },
+              "stock": {
+                "altar_table": 2,
+                "incense": 4,
+                "candles": 3,
+                "flowers": 3,
+                "offering_plate": 2
+              }
+            },
+            "street:banh-bao": {
+              "id": "street:banh-bao",
+              "kind": "vendor",
+              "nextRestockAt": 45000,
+              "capacity": {
+                "banh_bao": 4
+              },
+              "stock": {
+                "banh_bao": 4
+              }
+            }
+          },
+          "cashSites": {
+            "cash-0-0": {
+              "id": "cash-0-0",
+              "available": false,
+              "nextSpawnAt": 66721.69999999925
+            },
+            "cash-0-1": {
+              "id": "cash-0-1",
+              "available": true,
+              "nextSpawnAt": 0
+            },
+            "cash-0-2": {
+              "id": "cash-0-2",
+              "available": false,
+              "nextSpawnAt": 65821.69999999925
+            },
+            "cash-1-0": {
+              "id": "cash-1-0",
+              "available": true,
+              "nextSpawnAt": 0
+            },
+            "cash-1-1": {
+              "id": "cash-1-1",
+              "available": true,
+              "nextSpawnAt": 0
+            },
+            "cash-1-2": {
+              "id": "cash-1-2",
+              "available": true,
+              "nextSpawnAt": 0
+            }
+          },
+          "drops": {
+            "drop_1": {
+              "id": "drop_1",
+              "siteId": "fuel:firewood:west",
+              "itemId": "firewood",
+              "qty": 2
+            },
+            "drop_2": {
+              "id": "drop_2",
+              "siteId": "fuel:charcoal:west",
+              "itemId": "charcoal",
+              "qty": 2
+            },
+            "drop_3": {
+              "id": "drop_3",
+              "siteId": "fuel:firewood:east",
+              "itemId": "firewood",
+              "qty": 2
+            },
+            "drop_4": {
+              "id": "drop_4",
+              "siteId": "fuel:charcoal:east",
+              "itemId": "charcoal",
+              "qty": 2
+            }
+          },
+          "tourists": {
+            "tourist-0": {
+              "id": "tourist-0",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-1": {
+              "id": "tourist-1",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-2": {
+              "id": "tourist-2",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-3": {
+              "id": "tourist-3",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-4": {
+              "id": "tourist-4",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            },
+            "tourist-5": {
+              "id": "tourist-5",
+              "window": 0,
+              "availableAt": 0,
+              "offer": null
+            }
+          },
+          "receipts": [
+            {
+              "kind": "cash_pickup",
+              "amount": 5000,
+              "id": "receipt_2",
+              "actorId": "cnd-71550e572086c8820ae7e09e",
+              "actionId": "a:1",
+              "at": 20821.699999999255
+            },
+            {
+              "kind": "cash_pickup",
+              "amount": 5000,
+              "id": "receipt_3",
+              "actorId": "noclip-lvl0-D7N8W",
+              "actionId": "a:1",
+              "at": 21721.699999999255
+            },
+            {
+              "kind": "shop_buy",
+              "shopId": "water-bach-dang",
+              "itemId": "bottled_water",
+              "qty": 1,
+              "amount": 4000,
+              "id": "receipt_4",
+              "actorId": "cnd-71550e572086c8820ae7e09e",
+              "actionId": "a:2",
+              "at": 22921.699999999255
+            },
+            {
+              "kind": "shop_buy",
+              "shopId": "water-bach-dang",
+              "itemId": "bottled_water",
+              "qty": 1,
+              "amount": 4000,
+              "id": "receipt_5",
+              "actorId": "noclip-lvl0-D7N8W",
+              "actionId": "a:2",
+              "at": 23221.699999999255
+            }
+          ],
+          "now": 27871.699999999255,
+          "fuelSites": {
+            "fuel:firewood:west": {
+              "id": "fuel:firewood:west",
+              "itemId": "firewood",
+              "x": 455,
+              "z": 700,
+              "approach": {
+                "x": 456.6,
+                "z": 700
+              }
+            },
+            "fuel:charcoal:west": {
+              "id": "fuel:charcoal:west",
+              "itemId": "charcoal",
+              "x": 395,
+              "z": 360,
+              "approach": {
+                "x": 396.6,
+                "z": 360
+              }
+            },
+            "fuel:firewood:east": {
+              "id": "fuel:firewood:east",
+              "itemId": "firewood",
+              "x": 1094,
+              "z": 425,
+              "approach": {
+                "x": 1092.4,
+                "z": 425
+              }
+            },
+            "fuel:charcoal:east": {
+              "id": "fuel:charcoal:east",
+              "itemId": "charcoal",
+              "x": 1250,
+              "z": 808,
+              "approach": {
+                "x": 1251.6,
+                "z": 808
+              }
+            }
+          },
+          "fixtureAnchors": false,
+          "items": {
+            "bottled_water": {
+              "label": "Nước đóng chai",
+              "shopKind": "drinks",
+              "price": 4000,
+              "stock": 12
+            },
+            "rice_noodles": {
+              "label": "Sợi mì Quảng",
+              "shopKind": "ingredients",
+              "price": 8000,
+              "stock": 4
+            },
+            "pork": {
+              "label": "Thịt heo",
+              "shopKind": "ingredients",
+              "price": 12000,
+              "stock": 4
+            },
+            "shrimp": {
+              "label": "Tôm",
+              "shopKind": "ingredients",
+              "price": 12000,
+              "stock": 4
+            },
+            "seasoning": {
+              "label": "Gói gia vị",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "herbs": {
+              "label": "Rau sống",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "peanuts": {
+              "label": "Đậu phộng rang",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "sesame_cracker": {
+              "label": "Bánh tráng mè",
+              "shopKind": "ingredients",
+              "price": 3000,
+              "stock": 4
+            },
+            "pot": {
+              "label": "Nồi",
+              "shopKind": "kitchen",
+              "price": 10000,
+              "stock": 2
+            },
+            "bowl_set": {
+              "label": "Bộ tô",
+              "shopKind": "kitchen",
+              "price": 6000,
+              "stock": 2
+            },
+            "firewood": {
+              "label": "Củi",
+              "shopKind": "kitchen",
+              "price": 3000,
+              "stock": 4
+            },
+            "charcoal": {
+              "label": "Than",
+              "shopKind": "kitchen",
+              "price": 4000,
+              "stock": 4
+            },
+            "stove_frame": {
+              "label": "Kiềng bếp",
+              "shopKind": "kitchen",
+              "price": 10000,
+              "stock": 2
+            },
+            "lighter": {
+              "label": "Bật lửa",
+              "shopKind": "kitchen",
+              "price": 2000,
+              "stock": 2
+            },
+            "altar_table": {
+              "label": "Bàn thờ nhỏ",
+              "shopKind": "altar",
+              "price": 15000,
+              "stock": 2
+            },
+            "incense": {
+              "label": "Nhang",
+              "shopKind": "altar",
+              "price": 3000,
+              "stock": 4
+            },
+            "candles": {
+              "label": "Nến",
+              "shopKind": "altar",
+              "price": 3000,
+              "stock": 4
+            },
+            "flowers": {
+              "label": "Hoa",
+              "shopKind": "altar",
+              "price": 5000,
+              "stock": 4
+            },
+            "offering_plate": {
+              "label": "Đĩa cúng",
+              "shopKind": "altar",
+              "price": 4000,
+              "stock": 2
+            },
+            "banh_bao": {
+              "label": "Bánh bao",
+              "shopKind": "vendor",
+              "price": 6000,
+              "stock": 4
+            },
+            "mi_quang": {
+              "label": "Mì Quảng đã nấu",
+              "shopKind": null,
+              "price": null,
+              "stock": 0
+            }
+          },
+          "limits": {
+            "stack": 20,
+            "price": 1000000,
+            "riskyAbove": 60000
+          }
+        },
+        "ritual": {
+          "version": "cnd-mi-quang-1",
+          "roundId": null,
+          "revision": 0,
+          "lastNow": null,
+          "anchors": {
+            "kitchenSites": [
+              {
+                "id": "kitchen-0",
+                "x": 480,
+                "z": 650
+              },
+              {
+                "id": "kitchen-1",
+                "x": 1126,
+                "z": 413
+              }
+            ],
+            "altar": {
+              "x": 494,
+              "z": 628,
+              "heading": 1.68031064868646,
+              "approach": {
+                "x": 491,
+                "z": 631
+              }
+            }
+          },
+          "recipe": {
+            "stockMs": 45000,
+            "assemblyMs": 8000,
+            "ritualMs": 6000,
+            "stock": [
+              "bottled_water",
+              "pork",
+              "shrimp",
+              "seasoning"
+            ],
+            "garnish": [
+              "rice_noodles",
+              "herbs",
+              "peanuts",
+              "sesame_cracker"
+            ]
+          },
+          "kitchen": {
+            "siteId": null,
+            "stove": false,
+            "pot": false,
+            "fuel": null,
+            "lit": false,
+            "ingredients": [],
+            "stage": "setup",
+            "readyAt": null,
+            "served": false
+          },
+          "altar": {
+            "items": [],
+            "offerings": []
+          },
+          "final": {
+            "actorId": null,
+            "elapsed": 0,
+            "lastPulse": null,
+            "requested": false
+          }
+        },
+        "street": {
+          "version": "cnd-mi-quang-1/street1",
+          "roundId": "b9b4f73a-c331-458a-a3c2-fc7291b8a608",
+          "revision": 559,
+          "now": 27.871699999999517,
+          "active": true,
+          "phase": "explore",
+          "vendor": {
+            "id": "street:banh-bao",
+            "x": 695.4600659608336,
+            "z": 583.3218121853788,
+            "yaw": 1.6614562139956417,
+            "speed": 12,
+            "state": "driving",
+            "crossing": false,
+            "stoppedUntil": 0
+          },
+          "tourists": [
+            {
+              "id": "tourist-0",
+              "x": 469.89959186251593,
+              "z": 352.7660589977114,
+              "yaw": -2.4744617538098206,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-1",
+              "x": 468.9860838072271,
+              "z": 499.22724056706494,
+              "yaw": -1.9134319401265727,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-2",
+              "x": 478.6700404504983,
+              "z": 700.2542838279562,
+              "yaw": -1.843629366932874,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-3",
+              "x": 1105.8231508720796,
+              "z": 400.63636642815715,
+              "yaw": 0,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-4",
+              "x": 1142.1120517097597,
+              "z": 742.9458822131063,
+              "yaw": 2.15196210680883,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            },
+            {
+              "id": "tourist-5",
+              "x": 1249.6809204886165,
+              "z": 999.2949397045054,
+              "yaw": -2.474563125211405,
+              "state": "wandering",
+              "window": 0,
+              "until": 0
+            }
+          ],
+          "convoy": {
+            "serial": 0,
+            "state": "idle",
+            "riders": []
+          },
+          "cues": []
+        },
+        "players": {
+          "noclip-lvl0-D7N8W": {
+            "id": "noclip-lvl0-D7N8W",
+            "connected": true,
+            "x": 452.34606781632937,
+            "z": 490.4993085375706,
+            "recoverUntil": 0,
+            "protectedUntil": 0,
+            "holding": false,
+            "lastObservedAt": 27821.699999999255,
+            "yaw": -2.8442131586974377,
+            "pitch": 0,
+            "flash": true,
+            "speed": 4.398320562212536,
+            "poseSeq": 558,
+            "atShop": false,
+            "interactionSafeUntil": 26671.699999999255,
+            "nextShopGraceAt": 82671.69999999925
+          },
+          "cnd-71550e572086c8820ae7e09e": {
+            "id": "cnd-71550e572086c8820ae7e09e",
+            "connected": true,
+            "x": 452.79997114251796,
+            "z": 491.7850716011581,
+            "recoverUntil": 0,
+            "protectedUntil": 0,
+            "holding": false,
+            "lastObservedAt": 27821.699999999255,
+            "yaw": -2.8460251742575347,
+            "pitch": 0,
+            "flash": true,
+            "speed": 3.0384930211949612,
+            "poseSeq": 570,
+            "atShop": false,
+            "moveBudget": 2.6945684060600654,
+            "moveAt": 27821.699999999255,
+            "interactionSafeUntil": 26271.699999999255,
+            "nextShopGraceAt": 82271.69999999925
+          }
+        },
+        "elapsed": 27.871699999999255
+      },
+      "penalties": []
+    }
+  ],
+  "errors": [],
+  "boundary": "local managed PeerJS direct, actual Game, scripted Input and actual UI; full loop not completed; CPU-rendered timing unsuitable for hardware performance"
+}
