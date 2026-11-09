@@ -7,6 +7,7 @@ import {Net} from '../src/net.js';
 import {MIQUANG_VERSION} from '../src/miquang/contract.js';
 import {NETWORK_VERSION} from '../src/web-demo/network/protocol.js';
 import {validRoundId} from '../src/miquang/network/validation.js';
+import {sanitizeFailureSummary} from '../src/miquang/gameplay/transport-diagnostics.js';
 
 export async function reproduceResumeStart({corruptNetwork=false}={}){
  const main=await readFile(new URL('../src/main.js',import.meta.url),'utf8');
@@ -40,14 +41,14 @@ export async function reproduceResumeStart({corruptNetwork=false}={}){
  }});
  const roundId='opaque-recorded-round',seed=42,roster=[{id:host.id},{id:guest.id}];
  const game={roster,started:true,reconnect(){report.reconnectProjectionRequested=true;}};
- Function('net','session','activeRoundId','activeRoundSeed','game','roster','MIQUANG_VERSION','MAP_VERSION',main.slice(from,to))
-  (host,host,roundId,seed,game,roster,MIQUANG_VERSION,'fixture-map');
- const guestHandler=Function('msg','net','leaveAll','t','MAP_VERSION','MIQUANG_VERSION','validRoundId','activeRoundId','activeRoundSeed','localReady','startRound','let roster=[];\n'+main.slice(rejectFrom,rejectTo));
+ Function('net','session','activeRoundId','activeRoundSeed','game','roster','MIQUANG_VERSION','MAP_VERSION','NETWORK_VERSION',main.slice(from,to))
+  (host,host,roundId,seed,game,roster,MIQUANG_VERSION,'fixture-map',NETWORK_VERSION);
+ const guestHandler=Function('msg','net','leaveAll','t','MAP_VERSION','MIQUANG_VERSION','validRoundId','activeRoundId','activeRoundSeed','localReady','startRound','getLang','sanitizeFailureSummary','let roster=[],lastTransportFailure=null;const session=net;\n'+main.slice(rejectFrom,rejectTo));
  let hostlost=0;guest.on('hostlost',()=>hostlost++);
  guest.on('message',msg=>{
   report.guestDelivered.push({type:msg.t,reason:msg.reason||null,networkPresent:Object.hasOwn(msg,'network')});
   guestHandler(msg,guest,message=>{report.leftUi=true;report.uiMessage=message;guest.close();},key=>key==='errStarted'?'Ván đã bắt đầu.':key,
-   'fixture-map',MIQUANG_VERSION,validRoundId,roundId,seed,true,()=>{report.unexpectedNewRound=true;});
+   'fixture-map',MIQUANG_VERSION,validRoundId,roundId,seed,true,()=>{report.unexpectedNewRound=true;},()=> 'vi',sanitizeFailureSummary);
  });
  host.on('message',msg=>report.hostReceived.push(msg.t));
  try{
