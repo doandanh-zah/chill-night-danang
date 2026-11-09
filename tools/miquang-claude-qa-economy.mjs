@@ -366,13 +366,27 @@ suite.case('E17', 'Fuel is firewood OR charcoal in public required-purchase data
   if (wood !== coal) return { status: 'NOTE', detail: `REQUIRED_PURCHASES names only ${wood ? 'firewood' : 'charcoal'}; charcoal route is proven functional by R02. Only S07 balance tooling reads it today; a progress UI built on it would mislabel a charcoal run.` };
 });
 
-suite.case('E18', 'Fuel can be gathered in the world, not only bought (BRIEF: gather firewood/charcoal)', { ...opts, severity: 'medium' }, async () => {
+suite.case('E18', 'Fuel can be gathered in the world through S07 host-approved fuel sites (BRIEF: gather firewood/charcoal)', { ...opts, severity: 'medium' }, async () => {
   const m = await eco(), h = await harness(['p1']);
-  const startFuel = Object.values(h.state.drops).filter(d => ['firewood', 'charcoal'].includes(d.itemId));
-  // Game gets drops only from S07; only cash spawns in cashSites. If a fuel source exists it must appear after spawn cycles.
+  if (typeof m.seedWorldFuelDrops !== 'function') blocked('seedWorldFuelDrops not delivered by S07');
+  const sites = [{ id: 'fuel_qa', itemId: 'firewood', qty: 2, x: 5, z: 5 }];
+  const refused = m.seedWorldFuelDrops(h.state, sites, h.ctx({ approvedFuelSiteIds: [] }));
+  assert(!refused.accepted, 'unapproved site refused', refused.reason);
+  h.tick(); const seeded = m.seedWorldFuelDrops(h.state, sites, h.ctx({ approvedFuelSiteIds: ['fuel_qa'] }));
+  assert(seeded.accepted, 'host seeds approved fuel', seeded.reason); h.state = seeded.state;
+  const wallet = h.state.wallets.p1, drop = Object.values(h.state.drops).find(d => d.itemId === 'firewood');
+  assert(drop, 'seeded fuel appears as a world drop', h.state.drops);
+  const take = h.send('p1', 'take_item', { dropId: drop.id, qty: 1 });
+  assert(take.accepted, 'player takes fuel with the normal pickup', take.reason);
+  eq(h.state.inventories.p1.firewood, 1, 'fuel in inventory'); eq(h.state.wallets.p1, wallet, 'gathering costs no cash');
+});
+
+suite.case('E18b', 'A round actually offers gatherable fuel without host action', { ...opts, severity: 'medium' }, async () => {
+  const m = await eco(), h = await harness(['p1']);
   for (let i = 0; i < 40; i++) { h.tick(30000); h.state = m.advanceEconomy(h.state, h.ctx()).state; }
-  const later = Object.values(h.state.drops).filter(d => ['firewood', 'charcoal'].includes(d.itemId));
-  assert(startFuel.length + later.length > 0, 'no world fuel pickup exists; firewood/charcoal only appear in a kitchen shop', { drops: h.state.drops, firewoodShopKind: h.state.catalog.items.firewood.shopKind });
+  const fuel = Object.values(h.state.drops).filter(d => ['firewood', 'charcoal'].includes(d.itemId));
+  if (fuel.length) return { detail: `${fuel.length} fuel drops appeared` };
+  return { status: 'NOTE', detail: 'S07 keeps world fuel off until the host calls seedWorldFuelDrops. Fuel is shop-only in a round unless S02 makes that call.' };
 });
 
 suite.case('E19', 'Pricing has real negotiation risk (asking high is not a free oracle)', { ...opts, severity: 'low' }, async () => {

@@ -83,7 +83,7 @@ suite.case('S04', 'Interception reachable from each shop on foot before the ride
   }
   const worst = rows.reduce((a, b) => b.m > a.m ? b : a);
   const near = rows.filter(r => r.m < 150).length;
-  return { status: 'NOTE', detail: `Straight-line distance shop→nearest vendor-route vertex. Route is one open road path of ${route.length} vertices, ${Math.round(route.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - route[i].x, p.z - route[i].z), 0))} m, on the west bank. Shops within 150 m: ${near}/${rows.length}; worst ${worst.id} ${worst.m} m (${worst.sprintS}s sprint, no stamina). East-bank teams must cross the river to meet the rider. Straight-line lower bound; needs a walked route for real timing.`, metrics: { rows } };
+  return { status: 'NOTE', detail: `Straight-line distance shop→nearest vendor-route vertex. Route is one open road path of ${route.length} vertices, ${Math.round(route.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - route[i].x, p.z - route[i].z), 0))} m, spanning x ${Math.round(Math.min(...route.map(p => p.x)))} to ${Math.round(Math.max(...route.map(p => p.x)))}. Shops within 150 m: ${near}/${rows.length}; worst ${worst.id} ${worst.m} m (${worst.sprintS}s sprint, no stamina). Straight-line lower bound; needs a walked route for real timing.`, metrics: { rows } };
 });
 
 suite.case('S05', 'vendor_stop action demands a real in-front intercept', { ...opts, severity: 'high' }, async () => {
