@@ -49,6 +49,7 @@ jobs:
         run: |
           node --test src/miquang/street/S05-test.mjs src/miquang/street/S05-view-test.mjs src/miquang/street/S05-copy-test.mjs src/miquang/street/S05-interpolation-test.mjs
           node src/miquang/street/S05-city-test.mjs "$GITHUB_WORKSPACE"
+          node src/miquang/street/S05-vendor-audio-test.mjs
       - name: Validate recorded audio routing and lifecycle with WebGL disabled
         run: node src/miquang/audio/verification/S05-offline-test.mjs raw/verification/ci-audio
       - name: Validate Mi Quang atomic economy and parallel kitchen altar

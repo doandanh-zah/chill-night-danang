@@ -45,4 +45,12 @@ The final Low image in S06 proof `6c7f8bd` matches response hash `17f296b39a021f
 
 The user listened to the642289 vendor candidate and rejected it as unclear/wrong. It remains disabled. S05 is finding a different recording; historical provenance is not a quality approval. The first actual-Game benchmark attempt was stopped because the harness produced a non-finite street-distance metric. Its partial results are not an accepted matrix or evidence that the game is smooth; the owned measurement fix and a new source freeze are required.
 
+### Approved vendor call and measurement correction
+
+The user then rejected the94s TiếngĐộng-derived option, retained MinhTruong.Ty's10s option as a backup, and approved option A (maenavarro0929.Tt): "A ok đấy". S05 `eecbe44` enables that exact10s file by default. Its SHA256 is `dd911fd3131451cd732f272de9529322a131d13850898e12b60ad657ed36ac5c`; backup/rejected clips are not the runtime default. Main's real `createMiquangAudio({engine:audio})` binding uses the approved default. Credits in the title screen cite the creator/publisher and publisher project-use terms without claiming CC0.
+
+Coordinator reran the real OfflineAudioContext fixture, cadence/view regressions and production build on the integrated source: all pass. Checks cover exact HTTP-delivered bytes, natural10s source lifetime, moving panner,18s minimum audio cooldown,40% speech/dialog duck, stopped-vendor fade, mute, stale-round rejection and teardown. The simulation schedules normal calls20s apart. Source A contains its own quiet tail; tests distinguish the10s source lifetime from continuous speech. This is user approval of the standalone clip plus browser audio-graph evidence, not human listening to the complete Game mix or physical microphone validation.
+
+S04 `7e63f9f` replaces the invalid raw vendor progress metric with canonical `streetSnapshot` coordinates and rejects non-finite metrics. Coordinator passes10/10 CPU plan/metric tests, including the actual S05 reducer sequence. The invalidated first matrix remains labelled as such; the corrected matrix needs a new frozen integrated source including approved audio.
+
 Production remains the previous release. Vercel reported `api-deployments-free-per-day` (>100 deployments; retry after24h). Automatic branch policy now permits only main and the integration branch; no paid upgrade or new hosting resource was created. Any alternative hosting still needs its included usage/billing verified.
