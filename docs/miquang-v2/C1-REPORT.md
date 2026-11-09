@@ -43,7 +43,7 @@ const ritual = createRitual({ seed, anchors, recipe: CLAUDE_RECIPE });
 
 ## Tests actually run
 
-`node --test src/miquang/claude/catalog/catalog.test.mjs` on Node 22.23.2: **62 tests, 62 pass, 0 fail**. 52 are mutation cases, each asserting the specific error code for one broken rule.
+`node --test src/miquang/claude/catalog/catalog.test.mjs` on Node 22.23.2: **62 tests, 62 pass, 0 fail**. 53 are mutation cases, each asserting the specific error code for one broken rule.
 
 Ad-hoc compatibility against **uncommitted Codex WIP** at `/private/tmp/chillnight-miquang-v2-20261109/{s07,s08}`, run from a scratchpad script and not committed:
 
