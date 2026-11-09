@@ -1,0 +1,72 @@
+{
+  "boundary": "CPU paired data links, actual Net/recorded Main reconnect and reject/start callbacks; no Game/renderer/provider or real full-round claim",
+  "mainSha256": "e93e9a71c424a5cf60eb1b677708434bb253c6a9db72f36f3fdb7d4e9390f963",
+  "netSha256": "8baaa2f15785bfaf8ade3fa29a47b283b570e1e0346e5eb8639ce5826fa1a879",
+  "corruptNetwork": false,
+  "frames": [
+    {
+      "direction": "guest-to-host",
+      "type": "hello",
+      "networkPresent": true,
+      "networkMatches": true,
+      "gameplayMatches": true,
+      "reason": null
+    },
+    {
+      "direction": "host-to-guest",
+      "type": "_admit",
+      "networkPresent": true,
+      "networkMatches": true,
+      "gameplayMatches": true,
+      "reason": null
+    },
+    {
+      "direction": "host-to-guest",
+      "type": "start",
+      "networkPresent": true,
+      "networkMatches": true,
+      "gameplayMatches": true,
+      "reason": null
+    },
+    {
+      "direction": "host-to-guest",
+      "type": "go",
+      "networkPresent": false,
+      "networkMatches": false,
+      "gameplayMatches": false,
+      "reason": null
+    },
+    {
+      "direction": "guest-to-host",
+      "type": "ready",
+      "networkPresent": false,
+      "networkMatches": false,
+      "gameplayMatches": false,
+      "reason": null
+    }
+  ],
+  "guestDelivered": [
+    {
+      "type": "start",
+      "reason": null,
+      "networkPresent": true
+    },
+    {
+      "type": "go",
+      "reason": null,
+      "networkPresent": false
+    }
+  ],
+  "hostReceived": [
+    "ready"
+  ],
+  "reconnectProjectionRequested": true,
+  "hostResumeAdmitted": true,
+  "hostRemoteBye": false,
+  "hostRejected": 0,
+  "guestRejected": 0,
+  "guestHostlostEvents": 0,
+  "startedDelivered": true,
+  "mainReadyReturned": true,
+  "guestStayedOpen": true
+}
