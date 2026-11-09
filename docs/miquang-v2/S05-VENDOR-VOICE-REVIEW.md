@@ -1,3 +1,5 @@
+> Superseded by actual user rejection on10 November: source642289 was heard and rejected. Findings below are historical; do not offer recuts. Current replacement status: S05-VENDOR-REPLACEMENT.md.
+
 # Vendor voice follow-up —10 November2026
 
 Scope: narrowly review the already shipped candidate, creator provenance and speech evidence; one alternative offline CPU recognizer. No WebGL/GPU, microphone/RTC changes, paid API, runtime voice enablement or new production/provider change.

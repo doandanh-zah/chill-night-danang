@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const base=new URL('../audition/',import.meta.url),args=process.argv.slice(2),probe=args.includes('--probe'),paths=args.filter(a=>a!=='--probe');
+assert(paths.length===0||paths.length===3,'Usage: verify-vendor-replacement.mjs [--probe] [source.mp3 publisher.html permission.html]');
+const json=name=>JSON.parse(readFileSync(new URL(name,base),'utf8')),hash=b=>createHash('sha256').update(b).digest('hex');
+const selected=json('CURRENT-SOURCE.json'),m=json(selected.sourceManifest),backup=json(selected.backupManifest),policy=json('PUBLISHER-PERMISSION.json'),rejected94=json('REPLACEMENT-SOURCE.json'),old=json('SOURCE.json'),rejections=json('REJECTIONS.json');
+assert.equal(old.verification.userDecision.status,'rejected');assert.equal(rejections.userDecision.status,'rejected');assert.equal(json('CONTEXT-SOURCE.json').userDecision.status,'rejected');
+assert.equal(m.publisher,'TiếngĐộng.com');assert.equal(m.permission.type,'publisher-free-project-use-statement');assert.equal(m.permission.ccLicenseClaimed,false);assert.equal(m.permission.thirdPartyOwnershipGuaranteed,false);assert(m.permission.attribution.includes('TiếngĐộng.com'));assert(['pending','approved'].includes(m.userApproval));assert.equal(rejected94.userApproval,'rejected');assert.equal(rejections.additionalRejections[0].userDecision.status,'rejected');assert.notEqual(m.sourceSHA256,rejected94.sourceSHA256);assert.equal(backup.userApproval,'backup');assert.notEqual(m.sourceSHA256,backup.sourceSHA256);assert(!rejections.additionalRejections.some(r=>r.sourceURL===backup.sourceURL));assert.equal(m.runtimeSpeechEnabled,false);assert.notEqual(m.sourceSHA256,old.sourceSHA256);assert.notEqual(m.derivedSHA256,old.derivedSHA256);
+const clip=new URL(m.file,base);assert.equal(hash(readFileSync(clip)),m.derivedSHA256);
+let primaryFilesVerified=false,seconds=null;
+if(paths.length){assert.equal(hash(readFileSync(paths[0])),m.sourceSHA256);assert.equal(hash(readFileSync(paths[1])),m.sourcePageSHA256);assert.equal(hash(readFileSync(paths[2])),m.permission.pageSHA256);assert(readFileSync(paths[2],'utf8').includes(policy.grantExcerpt));primaryFilesVerified=true;}
+if(probe){const file=fileURLToPath(clip),decoded=spawnSync('ffmpeg',['-v','error','-i',file,'-f','null','-'],{encoding:'utf8'});assert.equal(decoded.status,0,decoded.stderr||decoded.error?.message);const p=spawnSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',file],{encoding:'utf8'});assert.equal(p.status,0,p.stderr||p.error?.message);seconds=Number(p.stdout.trim());assert(Math.abs(seconds-m.edit.duration)<.1);}
+console.log(JSON.stringify({pass:true,rejected642289Preserved:true,rejected94sPreserved:true,backup44sPreserved:true,differentDownloadedSource:true,primaryFilesVerified,decodeRequested:probe,seconds,permission:'Publisher free-project-use statement; no CC or third-party ownership guarantee claimed',userApproval:m.userApproval,runtimeSpeechEnabled:false,scope:'File/provenance/decoder check; no human-heard intelligibility claim'},null,2));

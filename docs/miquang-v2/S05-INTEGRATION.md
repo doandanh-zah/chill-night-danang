@@ -120,3 +120,7 @@ createStreetView now accepts `canInterpolate:(a,b,o)=>world.canMove(a,b,o)` and 
 ### Vendor voice review artifact —10 November
 
 For user audition, open `src/miquang/audio/audition/review.html` or `vendor-source-context-12s.mp3` alongside the unchanged7.2s vendor-candidate.mp3. Title/author/creator phrase and saved CC0 proof are now explicit in SOURCE.json; current live fetch was403. One independent Vosk CPU attempt failed to confirm the words. Do not automatically enable this candidate: default vendorSpeechReady remains false until human approval. See S05-VENDOR-VOICE-REVIEW.md for exact source/decode evidence and limitations. No runtime/mic/RTC hook was changed.
+
+### User rejection and current replacement —10 November
+
+Do not use642289 or the94s co-bac-oi recording: the user listened and rejected both. Preserve their historical provenance, not pending-approval status. Current audition pointer is `audio/audition/CURRENT-SOURCE.json` → MAENAVARRO-SOURCE.json; MP3 vendor-maenavarro-new-10s.mp3 is0–10s from the different42.515s page credited maenavarro0929.Tt. User explicitly kept MINHTRUONG-SOURCE.json/vendor-minhtruong-new-10s.mp3 as a backup, not rejected; do not silently enable either. Source/permission/processing/hash evidence and exact user decisions are in S05-VENDOR-REPLACEMENT.md. Custom publisher project-use statement with requested credit is recorded honestly; no CC/underlying ownership guarantee is claimed. User selection is still pending and no runtime voice is enabled automatically. No main/Game/RTC edits.

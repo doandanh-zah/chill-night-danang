@@ -18,7 +18,7 @@
     "bitrate": "48k",
     "filter": "highpass=f=120,lowpass=f=4500,loudnorm=I=-22:TP=-6:LRA=7,afade=t=in:st=0:d=0.02,afade=t=out:st=7.10:d=0.10"
   },
-  "status": "Audition candidate only. Author describes a Vietnamese bun-seller call. No human intelligibility approval; CPU ASR was unreliable. Runtime vendorSpeechReady is false by default.",
+  "status": "Rejected by actual user after listening to12s context. Historical provenance only; default runtime voice remains disabled.",
   "title": "Bánh Bao Đây",
   "authorDescribedPhrase": "bánh bao đây cô bác ơi. Bánh bao đặc biệt thơm ngon cô bác ơi",
   "phraseEvidence": "Creator description in the preserved primary Freesound page; not a human-verified transcript of this edited clip.",
@@ -33,6 +33,14 @@
     "humanListening": "not performed",
     "runtimeSpeechEnabled": false,
     "independentASR": "One unbiased offline Vosk attempt did not confirm banh bao in either input; no automatic approval.",
-    "candidateReproducedByteIdentical": true
+    "candidateReproducedByteIdentical": true,
+    "humanListeningScope": "agent",
+    "userDecision": {
+      "date": "2026-11-10",
+      "status": "rejected",
+      "reviewer": "user",
+      "reason": "Không rõ hoặc không đúng — tìm bản khác",
+      "scope": "Freesound642289 source family, including candidate/context cuts; do not offer recuts as a replacement"
+    }
   }
 }
