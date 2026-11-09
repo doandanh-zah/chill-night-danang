@@ -1,0 +1,23 @@
+{
+  "id": "vendor-source-context",
+  "file": "vendor-source-context-12s.mp3",
+  "author": "SieuAmThanh",
+  "title": "Bánh Bao Đây",
+  "sourceURL": "https://freesound.org/people/SieuAmThanh/sounds/642289/",
+  "downloadURL": "https://cdn.freesound.org/previews/642/642289_7554526-hq.mp3",
+  "license": "CC0-1.0",
+  "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceSHA256": "50732d9fb8482d6208735d6448fd07ff35443f1f4639547101d56744338fc0e6",
+  "licensePageSHA256": "8fc744a17c034f72119643e2835b40df3821a706fa0d69fd855ca9bd7b021c4f",
+  "derivedSHA256": "4890f018ff4b25d60c2b127d2b9980be20c97dcbc18175fa26918a2f68fec162",
+  "bytes": 96621,
+  "edit": {
+    "start": 0,
+    "duration": 12,
+    "channels": 1,
+    "sampleRate": 24000,
+    "bitrate": "64k",
+    "filter": "loudnorm=I=-22:TP=-6:LRA=8,afade=t=in:st=0:d=0.03,afade=t=out:st=11.85:d=0.15"
+  },
+  "status": "Longer onset/context audition only. Not approved for words or production use; not imported by runtime."
+}

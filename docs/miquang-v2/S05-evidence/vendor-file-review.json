@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "sourceVerified": true,
+  "decodeRequested": true,
+  "decoded": [
+    {
+      "file": "vendor-candidate.mp3",
+      "seconds": 7.2
+    },
+    {
+      "file": "vendor-source-context-12s.mp3",
+      "seconds": 12
+    }
+  ],
+  "humanListening": "not performed",
+  "intelligibilityApproved": false,
+  "runtimeSpeechEnabled": false,
+  "scope": "File/provenance/decoder evidence, not confirmation of spoken words"
+}

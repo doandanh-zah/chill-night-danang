@@ -1,0 +1,39 @@
+{
+  "engine": "vosk",
+  "packageVersion": "0.3.44",
+  "model": "vosk-model-small-vn-0.4",
+  "modelSource": "https://alphacephei.com/vosk/models",
+  "modelLicense": "Apache-2.0",
+  "cpuOnly": true,
+  "grammarOrTextPrompt": false,
+  "totalInputSeconds": 79.5055,
+  "elapsedSeconds": 38.85354350000125,
+  "humanListening": "not performed",
+  "intelligibilityApproved": false,
+  "modelArchive": {
+    "url": "https://alphacephei.com/vosk/models/vosk-model-small-vn-0.4.zip",
+    "bytes": 33656337,
+    "sha256": "efe5c8494212110471a79befc48c79da679e5b1fc52a4ffb500222ff86d622e5"
+  },
+  "modelNotShipped": true,
+  "sourceAudioSHA256": "50732d9fb8482d6208735d6448fd07ff35443f1f4639547101d56744338fc0e6",
+  "candidateMP3SHA256": "0ceefd1608fa24add81d00db02e3b2803f0b4e9ef8e959b802205637d8deeb85",
+  "matchesAuthorPhrase": false,
+  "conclusion": "No ASR confirmation of the target words. ASR failure is not proof the words are absent; human intelligibility approval remains pending.",
+  "results": [
+    {
+      "file": "full-source-16k.wav",
+      "sha256": "36a4f6e521512181d40ecc63d9f20bab22c9a51541db269ace8dc467f884be3c",
+      "seconds": 72.3055,
+      "containsBanhBao": false,
+      "text": "[Long unverified machine transcript kept in local evidence; no target-phrase match]"
+    },
+    {
+      "file": "candidate-16k.wav",
+      "sha256": "7c152c027b31336e337164c3c1523715f570640834364cbf57e99973a817c595",
+      "seconds": 7.2,
+      "containsBanhBao": false,
+      "text": "hãy hỏi họ đánh thức it thủ thuật it có áp lực lãnh đạo"
+    }
+  ]
+}
