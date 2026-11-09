@@ -6,75 +6,141 @@ TAP version 13
 # Subtest: atomic eight-seat admission, versions, host locks, release, room cleanup
 ok 1 - atomic eight-seat admission, versions, host locks, release, room cleanup
   ---
-  duration_ms: 68.997
+  duration_ms: 122.880333
   type: 'test'
   ...
 # Subtest: lease expiry reclaims pending joins and removes dead hosts without data mutation
 ok 2 - lease expiry reclaims pending joins and removes dead hosts without data mutation
   ---
-  duration_ms: 8.983542
+  duration_ms: 14.591584
   type: 'test'
   ...
 # Subtest: production readiness fails closed and REST credentials expire with no master secret disclosure
 ok 3 - production readiness fails closed and REST credentials expire with no master secret disclosure
   ---
-  duration_ms: 2.564084
+  duration_ms: 6.136792
   type: 'test'
   ...
 # Subtest: signaling rejects unleased identities, denied origins and large requests
 ok 4 - signaling rejects unleased identities, denied origins and large requests
   ---
-  duration_ms: 6.360708
+  duration_ms: 11.081
   type: 'test'
   ...
 # Subtest: bounded packets and interpolation resist malformed/nonfinite input
 ok 5 - bounded packets and interpolation resist malformed/nonfinite input
   ---
-  duration_ms: 0.458042
+  duration_ms: 0.853291
   type: 'test'
   ...
 # Subtest: invalid numeric limits and non-origin allowlist entries fail startup
 ok 6 - invalid numeric limits and non-origin allowlist entries fail startup
   ---
-  duration_ms: 0.196875
+  duration_ms: 0.641334
   type: 'test'
   ...
 # Subtest: managed credential failure releases reservations and does not disclose upstream errors
 ok 7 - managed credential failure releases reservations and does not disclose upstream errors
   ---
-  duration_ms: 2.202125
+  duration_ms: 4.184666
   type: 'test'
   ...
 # Subtest: one signaling socket per leased ID; cross-room signaling is not forwarded
 ok 8 - one signaling socket per leased ID; cross-room signaling is not forwarded
   ---
-  duration_ms: 69.470375
+  duration_ms: 75.292333
   type: 'test'
   ...
 # Subtest: unauthenticated API requests are also rate limited
 ok 9 - unauthenticated API requests are also rate limited
   ---
-  duration_ms: 91.754
+  duration_ms: 174.432583
+  type: 'test'
+  ...
+# Subtest: existing HTTPS broker reuses issued credentials without a provider master key
+ok 10 - existing HTTPS broker reuses issued credentials without a provider master key
+  ---
+  duration_ms: 1.170167
+  type: 'test'
+  ...
+# Subtest: broker coalesces simultaneous room bursts and refreshes after 30 seconds
+ok 11 - broker coalesces simultaneous room bursts and refreshes after 30 seconds
+  ---
+  duration_ms: 14.246958
+  type: 'test'
+  ...
+# Subtest: cold-start GET retry reaches readiness before exactly one create POST
+ok 12 - cold-start GET retry reaches readiness before exactly one create POST
+  ---
+  duration_ms: 920.742542
+  type: 'test'
+  ...
+# Subtest: cold-start cancellation aborts readiness and never allocates a room
+ok 13 - cold-start cancellation aborts readiness and never allocates a room
+  ---
+  duration_ms: 25.571292
+  type: 'test'
+  ...
+# Subtest: cold-start deadline is bounded and does not retry allocating POST
+ok 14 - cold-start deadline is bounded and does not retry allocating POST
+  ---
+  duration_ms: 19.92425
+  type: 'test'
+  ...
+# Subtest: ready service with missing relay fails immediately before admission
+ok 15 - ready service with missing relay fails immediately before admission
+  ---
+  duration_ms: 8.328375
+  type: 'test'
+  ...
+# Subtest: cancel aborts an in-flight readiness request before any admission POST
+ok 16 - cancel aborts an in-flight readiness request before any admission POST
+  ---
+  duration_ms: 3.983084
+  type: 'test'
+  ...
+# Subtest: failed admission POST is never blindly retried after successful warmup
+ok 17 - failed admission POST is never blindly retried after successful warmup
+  ---
+  duration_ms: 3.442958
   type: 'test'
   ...
 # Subtest: failed Web Audio setup preserves the working input and stops new capture
-ok 10 - failed Web Audio setup preserves the working input and stops new capture
+ok 18 - failed Web Audio setup preserves the working input and stops new capture
   ---
-  duration_ms: 1.22975
+  duration_ms: 89.171084
   type: 'test'
   ...
 # Subtest: close stops pending capture while sender replacement has not settled
-ok 11 - close stops pending capture while sender replacement has not settled
+ok 19 - close stops pending capture while sender replacement has not settled
   ---
-  duration_ms: 1.687833
+  duration_ms: 200.012667
   type: 'test'
   ...
-1..11
-# tests 11
+# Subtest: foreground guard stays silent in background and preserves explicit mute on resume
+ok 20 - foreground guard stays silent in background and preserves explicit mute on resume
+  ---
+  duration_ms: 1.491834
+  type: 'test'
+  ...
+# Subtest: background does not request capture and invalidates a permission result even after resume
+ok 21 - background does not request capture and invalidates a permission result even after resume
+  ---
+  duration_ms: 8.961667
+  type: 'test'
+  ...
+# Subtest: mute and background also silence pending sender replacement captures
+ok 22 - mute and background also silence pending sender replacement captures
+  ---
+  duration_ms: 53.965583
+  type: 'test'
+  ...
+1..22
+# tests 22
 # suites 0
-# pass 11
+# pass 22
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 469.169083
+# duration_ms 2931.047042

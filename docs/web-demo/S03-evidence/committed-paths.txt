@@ -1,3 +1,4 @@
+docs/web-demo/S03-HOSTING.md
 docs/web-demo/S03-INTEGRATION.md
 docs/web-demo/S03-REPORT.md
 docs/web-demo/S03-evidence/build.txt
@@ -7,6 +8,10 @@ docs/web-demo/S03-evidence/committed-paths.txt
 docs/web-demo/S03-evidence/dependency-audit.json
 docs/web-demo/S03-evidence/network-browser.json
 docs/web-demo/S03-evidence/network-controls.png
+docs/web-demo/S03-evidence/public-boundaries.json
+docs/web-demo/S03-evidence/public-host-2.json
+docs/web-demo/S03-evidence/public-host-8.json
+docs/web-demo/S03-evidence/render-test-service.json
 docs/web-demo/S03-evidence/review-source-manifest.json
 docs/web-demo/S03-evidence/s03-browser-relay-tls443.json
 docs/web-demo/S03-evidence/s03-browser-relay.json
@@ -18,12 +23,14 @@ infra/network/README.md
 infra/network/compose.cloudflare.yaml
 infra/network/compose.yaml
 infra/network/network.env.example
+infra/network/render-free-service.json
 infra/network/turn-entrypoint.sh
 package-lock.json
 package.json
 server/network-config.mjs
 server/network.mjs
 server/s03-network.test.mjs
+server/s03-session.test.mjs
 server/s03-voice.test.mjs
 server/turn-provider.mjs
 src/interp.js
@@ -33,4 +40,5 @@ src/web-demo/network/controls.js
 src/web-demo/network/protocol.js
 src/web-demo/network/session.js
 tools/s03-network.html
+tools/s03-public-smoke.mjs
 tools/s03-verify-browser.mjs

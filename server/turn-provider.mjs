@@ -1,10 +1,10 @@
 import { iceConfig } from './network-config.mjs';
 
-export function validateIssuedIce(value, now = Date.now()) {
+export function validateIssuedIce(value, now = Date.now(), { maxTtlMs = 3605000 } = {}) {
   const servers = value?.iceServers;
   const expiresAt = value?.expiresAt;
   if (!Array.isArray(servers) || !servers.length || servers.length > 8 || !Number.isFinite(expiresAt) ||
-      expiresAt < now + 60000 || expiresAt > now + 3605000) throw new Error('invalid-relay-response');
+      expiresAt < now + 60000 || expiresAt > now + maxTtlMs) throw new Error('invalid-relay-response');
   let relay = false;
   for (const entry of servers) {
     const urls = typeof entry.urls === 'string' ? [entry.urls] : entry.urls;
@@ -19,6 +19,25 @@ export function validateIssuedIce(value, now = Date.now()) {
 }
 
 export function makeIceProvider(config, { fetchImpl = fetch, now = Date.now } = {}) {
+  if (config.turnProvider === 'broker') {
+    let cached, cachedUntil = 0, pending;
+    return async () => {
+      if (cached && now() < cachedUntil && cached.expiresAt > now() + 60000) return cached;
+      if (!pending) pending = (async () => {
+        try {
+          const response = await fetchImpl(config.turnCredentialEndpoint, { signal: AbortSignal.timeout(5000), redirect: 'error', cache: 'no-store' });
+          if (!response.ok) throw new Error('upstream-failed');
+          // Broker credentials are deliberately shared briefly in server memory
+          // to respect the existing issuer's burst guard. Session bearer checks
+          // still run on every client request; preserve the real issued expiry.
+          cached = validateIssuedIce(await response.json(), now(), { maxTtlMs: 7205000 });
+          cachedUntil = Math.min(now() + 30000, cached.expiresAt - 60000);
+          return cached;
+        } catch { throw new Error('relay-provider-unavailable'); }
+      })().finally(() => { pending = null; });
+      return pending;
+    };
+  }
   if (config.turnProvider !== 'cloudflare') return async (peerId) => iceConfig(config, peerId, now());
   return async () => {
     const issuedAt = now();

@@ -6,7 +6,7 @@ import { NETWORK_VERSION, ROOM_LIMIT, connectionStats } from './web-demo/network
 export class Voice {
   constructor(audio, peer, myId) {
     this.audio = audio; this.peer = peer; this.myId = myId;
-    this.stream = null; this.muted = false; this.deafened = false; this.volume = 1;
+    this.stream = null; this.muted = false; this.foreground = true; this.deafened = false; this.volume = 1;
     this.remotes = new Map(); this.ids = new Set(); this.closed = false;
     this.level = 0; this.analyser = null; this.buf = null; this.source = null;
     this.silence = null; this.retryTimer = null; this.micPromise = null; this.micGeneration = 0;
@@ -35,10 +35,11 @@ export class Voice {
     this.deviceChange = () => this.changed();
     navigator.mediaDevices?.addEventListener?.('devicechange', this.deviceChange);
     this.monitor = setInterval(() => this.checkCalls(), 2000);
+    this.monitor.unref?.(); // Node validation harnesses must not be kept alive by browser-only monitoring.
   }
   changed() { if (!this.closed) this.onStatus?.(this.status()); }
   status() {
-    return { mic: this.micState, error: this.micError, muted: this.muted, deafened: this.deafened,
+    return { mic: this.micState, error: this.micError, muted: this.muted, foreground: this.foreground, deafened: this.deafened,
       inputDeviceId: this.inputDeviceId, outputDeviceId: this.outputDeviceId,
       outputSelectionSupported: typeof HTMLMediaElement !== 'undefined' && 'setSinkId' in HTMLMediaElement.prototype,
       playbackBlocked: [...this.remotes.values()].some((r) => r.blocked), peers: this.remotes.size,
@@ -60,13 +61,14 @@ export class Voice {
       kind: d.kind, deviceId: d.deviceId, label: d.label || (d.kind === 'audioinput' ? 'Microphone' : 'Speaker') }));
   }
   async enableMic(options = {}) {
-    if (this.closed) return false;
+    if (this.closed || !this.foreground) return false;
     if (this.micPromise) return this.micPromise;
     if (this.stream && !options.force) return true;
     this.micPromise = this.acquireMic(options.deviceId ?? this.inputDeviceId).finally(() => { this.micPromise = null; });
     return this.micPromise;
   }
   async acquireMic(deviceId) {
+    if (this.closed || !this.foreground) return false;
     const generation = ++this.micGeneration;
     if (!globalThis.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
       this.micState = 'unavailable'; this.micError = 'secure-context-required'; this.changed(); return false;
@@ -77,10 +79,14 @@ export class Voice {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true,
         noiseSuppression: true, autoGainControl: true, ...(deviceId && { deviceId: { exact: deviceId } }) } });
       this.pendingStreams.add(stream);
-      if (this.closed || generation !== this.micGeneration) { stream.getTracks().forEach((t) => t.stop()); return false; }
+      if (this.closed || !this.foreground || generation !== this.micGeneration) {
+        stream.getTracks().forEach((t) => t.stop());
+        if (!this.closed) { this.micState = this.stream ? 'enabled' : 'idle'; this.changed(); }
+        return false;
+      }
       const track = stream.getAudioTracks()[0];
       if (!track) throw new Error('no-audio-track');
-      track.enabled = !this.muted;
+      track.enabled = !this.muted && this.foreground;
       // Prepare analysis before replacing a working input. Web Audio setup can
       // fail independently of capture (for example a closed AudioContext).
       source = this.audio.ctx.createMediaStreamSource(stream);
@@ -94,7 +100,12 @@ export class Voice {
           (r.call.peerConnection?.getSenders?.() || []).filter((s) => s.track?.kind === 'audio').map((s) => s.replaceTrack(track)))),
         new Promise((resolve) => { replacementTimer = setTimeout(() => resolve([{ status: 'rejected' }]), 3000); })]);
       } finally { clearTimeout(replacementTimer); }
-      if (this.closed || generation !== this.micGeneration) { stream.getTracks().forEach((t) => t.stop()); return false; }
+      if (this.closed || !this.foreground || generation !== this.micGeneration) {
+        stream.getTracks().forEach((t) => t.stop());
+        if (!this.closed) { this.micState = this.stream ? 'enabled' : 'idle'; this.changed(); this.retry(); }
+        return false;
+      }
+      track.enabled = !this.muted && this.foreground;
       this.stream?.getTracks().forEach((t) => t.stop());
       this.source?.disconnect(); this.analyser?.disconnect();
       this.stream = stream; this.inputDeviceId = deviceId;
@@ -239,11 +250,24 @@ export class Voice {
   }
   setMuted(value) {
     this.muted = !!value;
-    for (const track of this.stream?.getAudioTracks() || []) track.enabled = !this.muted;
+    this.applyCaptureState();
     this.changed();
   }
+  applyCaptureState() {
+    for (const stream of [this.stream, ...(this.pendingStreams || [])]) {
+      for (const track of stream?.getAudioTracks() || []) track.enabled = !this.muted && this.foreground;
+    }
+  }
+  setForeground(active) {
+    if (!active && this.foreground) {
+      ++this.micGeneration; // A pending request must not silently activate after app resume.
+      for (const stream of this.pendingStreams) stream.getTracks().forEach((t) => t.stop());
+    }
+    this.foreground = !!active;
+    this.applyCaptureState(); this.changed();
+  }
   sample() {
-    if (!this.analyser || this.muted || this.micState !== 'enabled') return (this.level = 0);
+    if (!this.analyser || this.muted || !this.foreground || this.micState !== 'enabled') return (this.level = 0);
     this.analyser.getFloatTimeDomainData(this.buf);
     let sum = 0;
     for (const v of this.buf) sum += v * v;
