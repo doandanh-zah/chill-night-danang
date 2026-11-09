@@ -1,5 +1,7 @@
 # S04 V2 render, useful torches and old-tape atmosphere
 
+Latest actual V2 Game measurement: approved frozen80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6 completed12/12cases with valid native Metal timing and matched path. See S04-ACTUAL-GAME-RESULTS.md. Light total p50/p95: Low1 8.9/10.8ms, Low8 11.5/14.2ms, High1 13.9/16.2ms, High8 14.8/17.8ms. High8 needs headroom at60Hz; no phone/8network/full-playthrough acceptance. GPU closed/released, no further run planned. Initial implementation/static-fixture evidence below remains separately scoped.
+
 PR: https://github.com/doandanh-zah/chill-night-danang/pull/32 (base main). Runtime source: **436efd0c7edd3351e4f3598a3a3e356a6132587c**. Coordination base e153ad058f0a7024e8dfb075e19fff33a0e41e71; ATMOSPHERE.md baba01c adopted. Isolated worktree /private/tmp/chillnight-miquang-v2-20261109/s04, branch codex/miquang-v2-s04. Original and prior WIP preserved. No Game/main/world/city/actors/audio edits, production deploy or merge.
 
 ## Delivered behavior

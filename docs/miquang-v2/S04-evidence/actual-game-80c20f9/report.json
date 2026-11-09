@@ -1,0 +1,5913 @@
+{
+  "plan": {
+    "version": "s04-game-render-1",
+    "seed": 48271,
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "dpr": 1,
+    "dt": 0.016666666666666666,
+    "warmupTicks": 2100,
+    "measuredTicks": 240,
+    "excludedTicks": 30,
+    "maxCaseWallMs": 90000,
+    "maxBatchWallMs": 480000,
+    "cases": [
+      {
+        "id": "low-1-off",
+        "quality": "low",
+        "torches": 1,
+        "analog": "off"
+      },
+      {
+        "id": "low-8-light",
+        "quality": "low",
+        "torches": 8,
+        "analog": "light"
+      },
+      {
+        "id": "low-1-retro",
+        "quality": "low",
+        "torches": 1,
+        "analog": "retro"
+      },
+      {
+        "id": "low-8-off",
+        "quality": "low",
+        "torches": 8,
+        "analog": "off"
+      },
+      {
+        "id": "low-1-light",
+        "quality": "low",
+        "torches": 1,
+        "analog": "light"
+      },
+      {
+        "id": "low-8-retro",
+        "quality": "low",
+        "torches": 8,
+        "analog": "retro"
+      },
+      {
+        "id": "high-8-retro",
+        "quality": "high",
+        "torches": 8,
+        "analog": "retro"
+      },
+      {
+        "id": "high-1-light",
+        "quality": "high",
+        "torches": 1,
+        "analog": "light"
+      },
+      {
+        "id": "high-8-off",
+        "quality": "high",
+        "torches": 8,
+        "analog": "off"
+      },
+      {
+        "id": "high-1-retro",
+        "quality": "high",
+        "torches": 1,
+        "analog": "retro"
+      },
+      {
+        "id": "high-8-light",
+        "quality": "high",
+        "torches": 8,
+        "analog": "light"
+      },
+      {
+        "id": "high-1-off",
+        "quality": "high",
+        "torches": 1,
+        "analog": "off"
+      }
+    ],
+    "limits": "One actual solo Game per case, fixed input route and normal AI/street. Seven extra avatars/remote beams in eight-torch cases are kinematic render fixtures outside run.players/network/authority. No win/actions injected. Controlled dev-build frame costs, not 8-network-player, physical-phone or production FPS evidence."
+  },
+  "sourceRef": "80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6",
+  "sourceRoot": "/private/tmp/chillnight-miquang-v2-20261109/s04-actual-game-80c20f9",
+  "sourceHashes": {
+    "index.html": "903a7df8d19d158785fe8498399b565725d5b705806dac238b0c0263163f9425",
+    "package-lock.json": "9632d6f8307cff39c4bf2538333bb8c822bb679d004316758a965f02d4a0bd38",
+    "package.json": "bf9df1d1dadd313002ab646c09bfa5d6cdd45f2caaf5e00a3de5d60fec452acb",
+    "public/assets/data/danang-map.json": "18b66482b257d518675bd4ef42070bd4a82dc63e38e54ee955129e17bdd81838",
+    "public/assets/data/danang-streets.json": "250129a4ff15da434021d433e3fbc5e93f68dbf386aefdc66d8454543b8975b3",
+    "public/assets/miquang/actors/LICENCE.md": "674c2fc0cf86b9082c3b9aadc0c94a00e0af0c70405c730725adaebc877f0199",
+    "public/assets/miquang/actors/manifest.json": "5a92aa6cbd864f0f16313130b365dcd1122fe2517f6719aa52d71ee44306d592",
+    "public/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+    "public/assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+    "public/assets/miquang/claude/altar.glb": "d57b1aa74d984884d4e297f997d9ba13185e0190e7b4909eb85d3eff630a0c4e",
+    "public/assets/miquang/claude/food.glb": "f0d36c756669a887413c006c1b9ff25ec90dcc5be5d419b21873d16237687e21",
+    "public/assets/miquang/claude/kitchen.glb": "8ebf53b49cf2144b4390bbdd6c0e4bca86a8ddd86cb05052764761b0fae295b3",
+    "public/assets/miquang/claude/manifest.json": "022b93f80795d9f8378678ca102287982ce95476702bf60d566309dcfee74455",
+    "public/assets/miquang/claude/street.glb": "47683a5763246724d6cc3a4e3e9000237d32c344135228966ee28cb68f6826d2",
+    "public/assets/models/ClothedDarkSkin.png": "9a8e7595c414a42b3d8a65d71428c6291bd36cb8274919cc79d2a016f8e1287c",
+    "public/assets/models/ClothedDarkSkin1.png": "41b9987bca46de1feb6ac73921d22517f8a86a24d0f122c3884fab5750869810",
+    "public/assets/models/ClothedDarkSkin2.png": "a1729d709ac16eed5433d420e73e138251972e3509aa2dcb4778321b8659fffd",
+    "public/assets/models/ClothedLightSkin.png": "c8a975424739500699e27618f1e57ece309dff5ffeff657f4ae3c3c7a309eb57",
+    "public/assets/models/ClothedLightSkin1.png": "2c9e13a77685aace180edc74586485da4eb46d382034346f8d7918e30b13215d",
+    "public/assets/models/ClothedLightSkin2.png": "be8736c012f6d8ebc9570ddfa5a2405092b738e2f4b10a9978af950cce666c73",
+    "public/assets/models/cau-rong.glb": "cc87af944985426973d02748d92321f9f585154e47bf1688babe5c7d57eab089",
+    "public/assets/models/human.fbx": "edd4fde3a73afe2a22ddb5a10a215373a0880d9a4ee32a0815879a260b8e8445",
+    "public/assets/models/realism/censer.glb": "9d0a76cc023619aede5087ac49700520164fcbe082e1a89744e64d2c30a7988a",
+    "public/assets/models/realism/censer.licence.json": "95277241d7ee018358689a9380b64a2eda39605af6e8fa9fbb9d59d466574943",
+    "public/assets/models/realism/crate.glb": "00243e6b769fe851ad6a936873755b18dfdd043762b315dd0f57ac0c4b55aeb6",
+    "public/assets/models/realism/crate.licence.json": "e62228e047a0868319fd13658d793d29e14fdc6d36678e3533f568b14804e771",
+    "public/assets/models/realism/ghost.glb": "a3f5aeea0fc402a90ea4cf765524cc3eead93564421432d2671ce3298794fd51",
+    "public/assets/models/realism/ghost.licence.json": "f5a07d3f145329c54fd8461074569d4b143c264f65942244cce535558c9e6777",
+    "public/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3",
+    "public/assets/models/realism/player.licence.json": "ddcf90d68114c7ebc851597ff2b37c86874d5bb5f769c46cfcc6604f8813f4d8",
+    "public/assets/models/realism/torch.glb": "8bd0bb9b9c6a011ec0b5b60a243f7f821bddecaa4395cdb7eef5fb19c99273c4",
+    "public/assets/models/realism/torch.licence.json": "f3252df9d997b44fde0743bfd0d806e4470440f6a18229bbb10d7c98f9b96d07",
+    "public/assets/sfx/bark1.mp3": "1bde62def9e9c85eebc2b5bde6f8bdec8eb30aa1781bbcb1bd9be9ce64c311fa",
+    "public/assets/sfx/bark2.mp3": "cf68b634695764f58eae7e56f0c36340ef21a24b1c925a3a89097a5111e69854",
+    "public/assets/sfx/bell.mp3": "4bff58d8596b6b2a6153593e3cd4089db44166c49399479deedbf2299b7e89be",
+    "public/assets/sfx/click.mp3": "b47b3a87cdb67b1a0083967f1070a724318622e3234b622d2511e8939eafc1ac",
+    "public/assets/sfx/creak1.mp3": "eec0947521e9dd2204096c421fb67d814b96435f0a5a2847a920b04514aec1b6",
+    "public/assets/sfx/creak2.mp3": "619375bb30765a9d3eced02aa5761034e2f1e534e960e4e10bd3bd70c4ce4b90",
+    "public/assets/sfx/doorclose.mp3": "bd369ea769c8dbcb59f686a5416333c326b51735a3337f9ac69e233e038cbdb9",
+    "public/assets/sfx/dooropen.mp3": "b2ecdf6e79b70feb0a57082a76338aac0f00088b06b29ff351bcb3139ee7f0e4",
+    "public/assets/sfx/femalecry.mp3": "28789e0cd33b989ee0bd86688948c04f03137c384e70304bbd9e8292c77a8bd4",
+    "public/assets/sfx/femalelaugh.mp3": "9650732ea8a8e9bfdd36ad4b0dd893bc9ab1913b3ce0fe8cc2fad6c87ac6b6e0",
+    "public/assets/sfx/fscream1.mp3": "4000632157f3a87d99bddd2e35e029e06da2264a1ac7a358faf485f4b5ae6e7e",
+    "public/assets/sfx/fscream2.mp3": "85a7eaa45d022a976cce9ecde78a51a83061ebd823080e39f6e82a387ac9efdd",
+    "public/assets/sfx/fscream3.mp3": "32433398ec01217e49cb2a2dc63b2d37f7d2846825594006996ff4b067e3069c",
+    "public/assets/sfx/glitch1.mp3": "ecbd043d3b0c12b683c456f133eed93283a0920d9cd2fdfbf1ade366872f71db",
+    "public/assets/sfx/glitch2.mp3": "6e2a98a78faa768ebb0edc642931f486501b9bcab0f39dc2e50dfc5df067d001",
+    "public/assets/sfx/glitch3.mp3": "7191b30cc17b05627d49eec159d92bb576e62c816376047866efea037c6848f5",
+    "public/assets/sfx/glitch4.mp3": "27e68bd608ad5934ec511812bed45f54a5b71532c2dd410876b1da83ee310762",
+    "public/assets/sfx/howl.mp3": "710d7f91545b4dc0bf9b5f27c39b299a10463d0a211f0dbdc85c3d11c48bdde0",
+    "public/assets/sfx/latch.mp3": "e520cc331077c49a540bfab5aee10f929a78f1dff182e5c077f126ec434afe16",
+    "public/assets/sfx/metalhit.mp3": "e8b49d137ddb3786ac4b49e185a25f6b1997be6fdfc22a5064eb3040bea59f6d",
+    "public/assets/sfx/metallight.mp3": "2ec868aaf508fb35caa6ba40a1fb1b2498d12264f36245060a50ddec46943a24",
+    "public/assets/sfx/moan1.mp3": "7aa9c17e23049bc0d4f212c9cb2f4624dae8befbd343d0750ea0720f46c1d724",
+    "public/assets/sfx/moan2.mp3": "762be588b1a7e615504c256994a7e47c3b8b64ea6f92a74c6c64d758538141cc",
+    "public/assets/sfx/moan3.mp3": "9d510ed44028f7db2db79abed9ff354ce47379bddef85b2cc6480e2a386ad73d",
+    "public/assets/sfx/moan4.mp3": "ca1507a894f0caff3a43416db523d5fe3c899b405bf8fcbe7151ad0c9b88acc9",
+    "public/assets/sfx/moan5.mp3": "b4c009f8fc69d854bd6b9f802a11296994089e5b7d2d1140cda8a1ceb8e4a2d3",
+    "public/assets/sfx/pickup.mp3": "d651c7c7dbc7ae784cf0f9dd4b827e7ae2fdfa4195add87aaa572432f28aba08",
+    "public/assets/sfx/squeal.mp3": "4b6602f6747374454640e9c0c13aa8b4e6d96521d926fe9d00f35b8dfb82b016",
+    "public/assets/sfx/step0.mp3": "6bc7c4d2d81d641af5f1e4789eb50422e31d1700faa17f3e754574addd3022f5",
+    "public/assets/sfx/step1.mp3": "decaf88faf2175340231cde1d236f644203354779f2e95c4e6f069c0d2e0c6b6",
+    "public/assets/sfx/step2.mp3": "decaf88faf2175340231cde1d236f644203354779f2e95c4e6f069c0d2e0c6b6",
+    "public/assets/sfx/step3.mp3": "98f099b72d5cdd7c02e6af6398c2f7746879559c434cb46c868705702de7bab5",
+    "public/assets/sfx/step4.mp3": "98f099b72d5cdd7c02e6af6398c2f7746879559c434cb46c868705702de7bab5",
+    "public/assets/sfx/uiclick.mp3": "bf324389670f00b537b6ddf2308abdb3c99af9e7d64deea7dfad053829ded699",
+    "public/assets/sfx/uierror.mp3": "eef1202534c7972d3b31ec5f44809c2a14d56f427902e745d8dcd08713e227b6",
+    "public/assets/sfx/uiselect.mp3": "e01dfdc259348b36b21481fe1e5246bafbcca13ae6930059ed7516e323fbfd6c",
+    "public/assets/sfx/weird1.mp3": "49357e6dc2d17a7f155a1dbe98959d38ab5991414dde2edcdf664041f198bce9",
+    "public/assets/sfx/weird2.mp3": "879ecbb9213182c71cd692aee75859e08a9b32eedb7fee9c724ec6a8955f321b",
+    "public/assets/sfx/weird3.mp3": "ab4e8ea3abc6de2743ca064c608d4025f5267304a67a939256027fb1247eb902",
+    "public/assets/sfx/weird4.mp3": "730e2b13d7cabd8278ddb5cc86c9542d6641570d8142b39756fd50d87dd6558b",
+    "public/assets/sfx/weird5.mp3": "0d0f75949c23263ef1f79aea0c81201f127c23087c79cf891423d584ed77427c",
+    "public/assets/tex/concrete_color.jpg": "4469c6470909d11be199888a952ae8b8c2642f74bbc72cb4e07073330fcbe490",
+    "public/assets/tex/concrete_normal.jpg": "a26c4b207c1c1fa7ac9d409b83a4d3f1f0d3a7be62a94c0f36536558a0dd4ce7",
+    "public/assets/tex/concrete_rough.jpg": "e6a0f6d75d78488caf9682a2bc523051423aed7a2bdddbaea8d2403cfca924f7",
+    "public/assets/tex/paving_color.jpg": "f7f3802b58315f0509383c1409d806458a7a9adfc4ee03eeb38ef08a0acf9a54",
+    "public/assets/tex/paving_normal.jpg": "af8e05008448e71aaaf59bce760eb5ee496bd9bf9320abba63395720ec86f552",
+    "public/assets/tex/paving_rough.jpg": "17e3c468f0d0e153248864b02a883e5fb1ebaf9d1c0d0f18a1b236321259a766",
+    "public/assets/tex/plaster_color.jpg": "20a1251cd822531f5f43ba5080e298825c6baecf3fbb75e1fa38df9faae95b67",
+    "public/assets/tex/plaster_normal.jpg": "f945c10424907110ad5e43509d90751d17dd5e18f6935952ae80a461317adf55",
+    "public/assets/tex/plaster_rough.jpg": "558629b662546bcf745ac3aa30b4131f409508e021f6c41c639cd137a6082744",
+    "public/assets/tex/road_color.jpg": "dfa3f16c11216d5f90ab47d7d0e7080247d0450f70b51aca6a1ff1a363d373c9",
+    "public/assets/tex/road_normal.jpg": "4076268aa95826aa11a9deb0dbdc09d694d07cc81f81c0157209bce7d31a035d",
+    "public/assets/tex/road_rough.jpg": "83ec50487022ca6569a0ce703d45d906cc0124aa698e0e3164c098345fa9132f",
+    "public/assets/tex/steel_color.jpg": "f5dc8642935d0539e8e7999885ce2a9617542bd2edbd42701675b899e26a755d",
+    "public/assets/tex/steel_normal.jpg": "01b6644ba686e3784326405ce8543606e1013d59a0a92b8a877b1d337d215c0e",
+    "public/assets/tex/steel_rough.jpg": "5c8a8d60fb99fff973f7582c5370e3c87072c474b3c2d17ca439bc3425db16d5",
+    "src/ambient-music.js": "01f2fe6042bbcd235e0a680caaf64bc0dfa1a9aee5620c49cea0a76dbc17b488",
+    "src/apparitions.js": "2d271eb93f94d6c3e895211768910288fd292ab38a2dd1b32e3c401260b102e8",
+    "src/audio.js": "d67357fecca2d949d2823fe1cfc627a1e4c73faf125bef04c24c21998dd5a3ff",
+    "src/bike.js": "168459ccab19db947d96abd77e8aa4519f69982075773de28434ed34b2f26fe2",
+    "src/building-fit.js": "fddba8499995056e0845d652fad80dfbdcc8e4bd4f8da70fe5d6f2dcbe828db7",
+    "src/building-massing.js": "46d4e1450b6b36c63a3d9cb9d861399c0be0a0bb67a1032c1ef8c4c46ce16a1d",
+    "src/characters.js": "0ff24ee9f505659fc582079665935b03957758fcc5e0dd3ae99d422ac88b2bad",
+    "src/city.js": "4b9f6f94ff7d7a82ed7e534fb772ca615d331b34d5c57185a881c50c40e1a850",
+    "src/config.js": "e5a1d21e8cd140079e421071806889d05522bca5fa1794091f1f2863c3fcb8ce",
+    "src/culling.js": "16c8f9f5465aa0caab5c943c4a2802fe82d7abbe8fbbf0e4500f8370f7b40a6f",
+    "src/dragon-head-profiles.js": "d9e2a94bd0a2bf4beea3f8fb6cb8498adc9d2a65082df91468f699cda2976027",
+    "src/dragon-head.js": "e21fb553e9641d8150acc23b4299a84a7823312f9f7726b6ac4a6cde39eee15e",
+    "src/dragon-jet.js": "9459f2442babf6075d659e0147d087d73a41b5cd9a8fff8456355749b83bfc96",
+    "src/dragon-show.js": "3fd861172c34e557a2c34590d7358e0109fb40a9ead2fd4c2c07ca679740d156",
+    "src/dragon-water.js": "d282af9f76aba36b9f8a1821a2096f499e686374aadb1b7467b8671da0acda42",
+    "src/dragon.js": "ad980511198de0d37182ad407514f7fb67cdd3ad22c0ad266fa9e4eb782c2535",
+    "src/drops.js": "c9fc13af8ec4413d4802a77c3cb8a3beca0989af9296cd1aedb07dfea0f4e96f",
+    "src/frontages.js": "d322e567106ea36c548f6f7cac4e22464f7449fc7c124a216d8827020ed7a371",
+    "src/game.js": "4067a50182e718e7d60b7b6cb3a16a9f7a3dc73b706f4cc1b8b197575c79a508",
+    "src/geography.js": "a6c3f7ddb1a12f2b55e8ef14b32aa61d36988842fa4a833c015006946afb047d",
+    "src/ground-surface.js": "bb4d9af192392daa32ea557e27226a42347678163790007a85ccb9dcda8a8e8f",
+    "src/i18n.js": "5c5fdda0002e8dd6d923b888195908e4e759955303f6587575810da2194d1f91",
+    "src/input.js": "0432d3276761488daa35f2df4e4fda95b6d92f7dfb3d5319e50e6dd10549d389",
+    "src/interiors.js": "482c3e14ceacd98f72782c0a93831438b1611ec2ab21a6c3eca8f915e9a3bc17",
+    "src/interp.js": "b0a32dfeaa18fdc2f12193971e725ca92bfd5de3845d50e2642d08334d5bc2c9",
+    "src/item-models.js": "58fd78043d542a0abf54f94a572a54eb2c5ab4bc18cff1dceaab8db3bfb04bfa",
+    "src/landmark-data.js": "ad5c88c23f11333711d5a8012ec24ff38f5283b00530cf0d3ffea805046a38c2",
+    "src/landmarks.js": "0cb5a7db38e68d0406d1c8b3ad1a7e711ae007f2be4195d6587f46aa9d20dbf0",
+    "src/level.js": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f",
+    "src/main.js": "18e4659f663012b29e344e16e24431d10003b87ca73245feb55230d69106e725",
+    "src/map-data.js": "94bb58735595af4a954e427e80463b7ca49269ca7a5011030a235964784a45de",
+    "src/miquang/actors/index.js": "e66f8d360186d734ed851afe462feb9026083f71dbb6e91ba5f3e6b186fbfa0f",
+    "src/miquang/actors/vehicle.js": "77e773ac2a9a11e6dff51b4f9ccac23237682ef387d3bbf65e844df3a412aca1",
+    "src/miquang/audio/CREDITS.md": "eb12ebbaa2820204c08eec7a6eb00d78da616bf4ebeb9220732a8a80972a69c7",
+    "src/miquang/audio/SOURCES.json": "54924abe92eda3148dce8f1683ee386bc935e7dc6bda1945b2422aa46d8a9e8c",
+    "src/miquang/audio/assets/fire.mp3": "8e24400f72ec4bee9559c64f8d6cde69a653e7a22c8150a69e9f6a55f8a21045",
+    "src/miquang/audio/assets/motorbike.mp3": "446c34995b2be0dbd71919c6b034268123070e4cefa2c8142425a242329040f5",
+    "src/miquang/audio/assets/river.mp3": "01d784e7559f21874733b36a41145ac6a872d2fa401e3d84dfd70731c1c00858",
+    "src/miquang/audio/assets/simmer.mp3": "b347dcf709b94d3045cc6f4de8b6b0c8fc1f8cf56fb7fbb90cc2f5f8787b62a7",
+    "src/miquang/audio/assets/wind.mp3": "7b055275cab665f8ba3a4df04176c2e58d812ee58e494affac23feb5d53224df",
+    "src/miquang/audio/audition/CONTEXT-SOURCE.json": "007fab711313f5df7960ec8ce62d1de29382f1ed12d1b37bd9f0403d4d1bb767",
+    "src/miquang/audio/audition/CURRENT-SOURCE.json": "431178eb291e7db358eb2734bb0227056c3dfa8c14f39d56167740c3406fc668",
+    "src/miquang/audio/audition/MAENAVARRO-SOURCE.json": "9bc05721b281dbb4f5e15a383f76fdc2f0010cc3605e7d5a7dac1ba6877bedce",
+    "src/miquang/audio/audition/MINHTRUONG-SOURCE.json": "d00fb69fe6b41851338031088a62d4da618ab9b7a2490e823a1353c183436ba2",
+    "src/miquang/audio/audition/PUBLISHER-PERMISSION.json": "2fdbe9b14c7336c2dac84444486421fb7cb03d68492e9e7ad96f6e5382813792",
+    "src/miquang/audio/audition/REJECTIONS.json": "d2ad722a321f6f215c324d58d47421670499cd9fa1991bb03919066e583f5333",
+    "src/miquang/audio/audition/REPLACEMENT-SOURCE.json": "dee399e6bf93fd4b8f58b3bf34f8f65bff854a921613b94ee61d02cfa580c0b9",
+    "src/miquang/audio/audition/SOURCE.json": "bcad704a50d137fb24765aef470adecbc7eac4ab08187fe67bb0b5a19a0a7582",
+    "src/miquang/audio/audition/after-candidate.mp3": "28e75daf69c62d6da1b5bc1c5b5abf24c0994c590f36f0c53f963270a0ca87de",
+    "src/miquang/audio/audition/before-legacy.mp3": "d1685a6cdded54d2cde38e7a3dfb8c304b8954047bf66f374e06a933c56a2198",
+    "src/miquang/audio/audition/review-maenavarro.html": "26d53c2f6ca83e93f075726abc968cf18b9ed4ff4fff007045db1bcf76e47acf",
+    "src/miquang/audio/audition/review-minhtruong.html": "08e0bdadaa822847c3148d3cd82489ca3b9d562225aea9cad1377a2a29d1c619",
+    "src/miquang/audio/audition/review-replacement.html": "871f283cba299d11812f2d297c498f22d020366fa55aecae8dc38c2842da5b2c",
+    "src/miquang/audio/audition/review.html": "131ae2d259e3043f891e931f9dc3440d11ac157c36decc4647c38b6b3b8c2f0c",
+    "src/miquang/audio/audition/vendor-candidate.mp3": "0ceefd1608fa24add81d00db02e3b2803f0b4e9ef8e959b802205637d8deeb85",
+    "src/miquang/audio/audition/vendor-maenavarro-new-10s.mp3": "dd911fd3131451cd732f272de9529322a131d13850898e12b60ad657ed36ac5c",
+    "src/miquang/audio/audition/vendor-minhtruong-new-10s.mp3": "c40246e8faed72d75325f3c78004528553e849de182c0aca3b2768bc4c018b38",
+    "src/miquang/audio/audition/vendor-source-context-12s.mp3": "4890f018ff4b25d60c2b127d2b9980be20c97dcbc18175fa26918a2f68fec162",
+    "src/miquang/audio/audition/vendor-tiengdong-new-8s.mp3": "d676188b2552ea2656c9e9961b09564d76a98a8109fb7c3fa6ef88cef9c51b1f",
+    "src/miquang/audio/build-assets.py": "cedc88669dca0141f2cc49d77e645473110cc39b22624a1c863068933907ad3c",
+    "src/miquang/audio/index.js": "807e01a4201cc0363f2187c2a161b91cfd428a52fe2074da94cd5dd26812b6e1",
+    "src/miquang/audio/manifest.js": "9ea024bf3499eb30b4e00d1d7bea1cca0710f9ca05b2b4f93a470fcce8ac8655",
+    "src/miquang/audio/verification/S05-offline-test.mjs": "271dd76db281eddb89ae4f5d135fefaf0a319bdd8659e3930bba75dc4f2e5ee5",
+    "src/miquang/audio/verification/build.config.js": "4ed2f376d435096ea2056fa9da4a365d2b9cf00838a1c31e1ed7a942d6fd9c36",
+    "src/miquang/audio/verification/fixture.html": "60513702ec4173a531673f2e3929a8362cc2b378cb317f876209027cac16d034",
+    "src/miquang/audio/verification/fixture.js": "301cecfb7fce64c948b4526316f2fa053e6b909465efb6f48f3d9ed1177b441e",
+    "src/miquang/audio/verification/vendor-asr.py": "15fb1e8123651703a653357d94f791cf0db5e9da8daad3c0cce69c13dfb39440",
+    "src/miquang/audio/verification/vendor-fixture.js": "9174222441e49a7daa65f74cea91c7326316b0c4156ae9365b57fbdf0fd2a890",
+    "src/miquang/audio/verification/verify-vendor-replacement.mjs": "3827df97786bcf3d8994ed261fba4fd7fc4f9236c7e617559adf29238621ba7a",
+    "src/miquang/audio/verification/verify-vendor.mjs": "e3f6ee05d64efdfc73a9471ca63f98c400f2c94a6db5af29669c822bc6898290",
+    "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374",
+    "src/miquang/city/economy-view.js": "bdfeef6886388d9c78ea88483fd6ef36480640ff45560859a9d71682b5c8f4de",
+    "src/miquang/city/fuel.js": "ddb9f5f430c7da1f681527f98468d229900f1078fda64d63f6831f0e0368da96",
+    "src/miquang/city/geometry.js": "3687907039435da2783d6a473df819022269e760677c1db54ddff788cfc3ef59",
+    "src/miquang/city/preview.html": "0b6e61271cebfd55bd81bcce1055f4597bc282a858f6a0500f797d9f9d361075",
+    "src/miquang/city/preview.js": "fda48a8e6aafc796c2b5f800091516cbeb3fa6d5e06758b3a1f002f7b4820112",
+    "src/miquang/city/queries.js": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0",
+    "src/miquang/city/rings.js": "176caf7405e3e700ea65ec96ef67f556c6e65d3b84850f9ba2d2289e4b89d012",
+    "src/miquang/city/routes.js": "4c1cf095761cac8cf3343568316f308f7a95c911132e9470ed07db9f7110aeb5",
+    "src/miquang/claude/catalog/catalog.test.mjs": "160716aeea0ff81f6681d314f90d6d8a79540c0b07d825e83d850ff35753ed62",
+    "src/miquang/claude/catalog/dialogue.js": "901125473031a491a88415f98370df3c696bd3d062ebd6b197c1b443d90d464f",
+    "src/miquang/claude/catalog/index.js": "a3c9f611861c613f3a31e067d9ec278d9d10764336e18e63197d854096b78838",
+    "src/miquang/claude/catalog/items.js": "a21629c1182ccfc7b5013766ebb7b67cb08b0005b22fdd6cce7e3a217f02f0ff",
+    "src/miquang/claude/catalog/recipe.js": "b6f981a67d80843b33db419ad22cd6556ee61abff9dc35dd9e898417aea42c5b",
+    "src/miquang/claude/catalog/sources.js": "bc090d4638703e7fd59afc0f0ea79c0986dc0b7a629aecb3a54a7e0525b3ff0b",
+    "src/miquang/claude/catalog/validate.js": "14e8f04b869e11ffd9f362e7e1aa31f3d8ceb5738c48506f501b64cae809313b",
+    "src/miquang/claude/props/index.js": "9fb69b83fa8e365f28491763d315fb5c9d926dcd1ebdf8bef7885562c9031309",
+    "src/miquang/contract.js": "4731fe65ddd3e160ddec59ce2741a07e758da45c5b3b1c275ba5a74f74d7f156",
+    "src/miquang/economy/catalog.js": "69ffdc4539ecb21a473871b265542a4d990c17a16fe84625c5c20714a9a52cd6",
+    "src/miquang/economy/concurrency.js": "d70bfcbcb71dedfcf6816f6f83aaddf2ae0e6d080abad0b25bf8e59f2705c3d0",
+    "src/miquang/economy/index.js": "42b6a8c64c4e72af8aa634236db5cc383d4fe876858ba0c5628153f443393b42",
+    "src/miquang/economy/inventory.js": "f93d2cd0d9d0f0cc901f7cc906217505ae93a3ca148d348ff39d871a1b715655",
+    "src/miquang/economy/ui.js": "9d31e4042096f3b02c92e6b6d1e72ba65e236a5457b844b4a4269b02aef59503",
+    "src/miquang/gameplay/adapters.js": "9e830eac1106dbf268a19ba6d09304c078d0e0b33654693e697d01de5a6fc7aa",
+    "src/miquang/gameplay/authority.js": "e2da127cd0c634553c4debea142af099cd279ef5e0d7bf63945287b415bc764b",
+    "src/miquang/gameplay/providers.js": "a104df104c783c2e8da9cadd96bf7da3103fd0b980d415094772da1fdbb334c1",
+    "src/miquang/gameplay/text.js": "bcc6cecac6d2d6f49305bd1b8b116c94bdd20228041fecde3947f47c18a328cb",
+    "src/miquang/gameplay/transport-diagnostics.js": "4c74aab7b27c9fba8db5a6bb7f9597064b64d471d6d0cf1e14fff19b5991273d",
+    "src/miquang/gameplay/ui.js": "1f9b9f0cb2c68456f205ee460e8c53a1b5227c1e3f93cbed9b7b111246201264",
+    "src/miquang/gameplay/validation.js": "ffe03849989ff647f576704b667c1ca4ebe565cbcbbdddfba49bc58773ce0822",
+    "src/miquang/gameplay/world-fuel.js": "a23e92d9a03e952fc9cb5d553046c83351cb7e63f633452182f80cf007d547be",
+    "src/miquang/network/authority.js": "a8f28df80bc478dcfbec362b024deae2441e93573caa31c014f16cb96aec4457",
+    "src/miquang/network/cues.js": "5796c33dc3572ff51d18f6ff84b90eba33eefaf91c936ae4f021aaf2d54cd5e6",
+    "src/miquang/network/fuel.js": "fc856424d6a16fa532150154f230767218dec9d3438b164ca81aa1c5089d23d5",
+    "src/miquang/network/index.js": "566be6eb5bcbafd994a1188955e0852e4e89e4423e11cc958ab28b45b05c9198",
+    "src/miquang/network/payloads.js": "fc8cb7b6e062a4db4cf1e9a9091f1c9b0a7f0b30d50fc6bca3a3ac9ae126e42d",
+    "src/miquang/network/sections.js": "3c0320195389b38dcaf89fce45f16d05496f4c7bb09c65c4082e0bd7e3752c7e",
+    "src/miquang/network/snapshots.js": "3e05fe6551fd727c8cd591ffa52db4884d09c5a156038c76e922a4e9ef62c700",
+    "src/miquang/network/validation.js": "74c6129593cf08509823dce264ec84facfb448db03bee2df4337e48109fa2f20",
+    "src/miquang/render/analog.js": "d096ec820b62149836b3495d79a821561782afc29de4f465f1eae4a7c2279f1f",
+    "src/miquang/render/flashlights.js": "d12a99d463951b59073095574462ee5d156e67831868191b3769e32660c95666",
+    "src/miquang/render/index.js": "582fcfc23c01ae41d29c99d46bfe9f046d028bbb17fb5bce4e23628b73246ec1",
+    "src/miquang/render/torch-materials.js": "8c28aa2f465efd8a9f5a3ab3e433140263bb64161d7f9870ea5a7cc7628b9fba",
+    "src/miquang/render/visibility.js": "a6e540af6cbb7d9df806ee55367536543474e5394f1960bddc2f4abf912270cd",
+    "src/miquang/ritual/index.js": "3d5945ff9c7f547a147fb26eb4e693974ada0b8109bff5aca9811bd0c527bc3c",
+    "src/miquang/ritual/props.js": "5af7f1ad9b4075d460bb6049d6225634f388b06af4fa3d118cb4e65c07171b38",
+    "src/miquang/ritual/state.js": "1ae68d1b3bb571e2fbe3f40d6646b58b50924a715acfd7c35b29bcd4906313ac",
+    "src/miquang/ritual/view.js": "660aa22542bbb7291349b59e77a56b2350ac732ae1ebae376aeca3509591ee76",
+    "src/miquang/street/S05-city-test.mjs": "71d4101f7291a9aacd7b83de6509911e73a412b46add0ede077fdd6819cc8043",
+    "src/miquang/street/S05-copy-test.mjs": "12824dcc60da3f1b77ee8f929c55456e72e38d39d46072f0d2dbeb00781a1e59",
+    "src/miquang/street/S05-interpolation-test.mjs": "905243f16a43de9c9d256771efb39e7525533a3abd0b223780fe1005925dd7c3",
+    "src/miquang/street/S05-shell-callsites.json": "e87e82c37c1e600e9a4991c4d742920d9e393728740c3ca38bb28358c6fb757b",
+    "src/miquang/street/S05-test.mjs": "6ce7824a7b660cd93632f56b09a80b0f0a1cc0c46286e22e4538e08cf8adcd79",
+    "src/miquang/street/S05-vendor-audio-test.mjs": "2ebdf7499ef9c307a5eb670555599baa8a2a34afe4adf946969d0cc4e88bd619",
+    "src/miquang/street/S05-view-test.mjs": "4f179191590ee5a07626320f54ea32746eaf8e02f6d2fd787aa8306c0f80c6c0",
+    "src/miquang/street/copy.js": "f160b0dce93ee51e72b7b9d74450bf37467388d8d2cf6e256e03660b8e266f0c",
+    "src/miquang/street/index.js": "8dd338eaa7735ede4d4a93fcbc9fe501527857b60038d6a114846da9f8bbe1a9",
+    "src/miquang/street/interpolation.js": "041733bb0da12b2a60fb995a7aba35cb5caefc0505d071b90e67c3f1121aa314",
+    "src/miquang/street/routes.js": "4ac706b350fa3f2a8ca2590ad9c322cc9a688b2d463c2ecdd5bfbac3ce438bbb",
+    "src/miquang/street/shell-copy.js": "9206dd56ffe4e0955a4bb0f24d677ba1c0eede700c00ac6e05d22b0df5a12d2d",
+    "src/miquang/street/simulation.js": "d2b06c7739cfcc6171ea9b918af2a62bc4442815c412de1db6bc7a430fcda660",
+    "src/miquang/street/view.js": "0f5bb73c3508324cbe0abcce403b256e4a3728c7b8dd5ea6fdabd19196558ef5",
+    "src/monsterAI.js": "555b17a760ecb4b941fd41c8f1ff45e74be195561ccc55c8ff00dbb1a7cc486b",
+    "src/navigation.js": "b70d01f9204f9c08eeb1c8aa93ca58d5db5f0e830d05d1461532262509937d3e",
+    "src/net.js": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6",
+    "src/night1-rules.js": "552ae505bc9bbfecfbd7a78ad86ca68c1a71148b37e89ba5e63593dbc82aa93d",
+    "src/object-placement.js": "a308ad1047b07728f92013309985c302e630c88f40070a0864bb5e58a2d7c26c",
+    "src/opening-scene.js": "95762d0986d3ebfd159b1a328ecc1efe5e799fdf993fedf4ed515d9f77f402de",
+    "src/opening-timeline.js": "026144c1811225f7f46004d068472b22b17ce039064f02149a382960d4e2e72e",
+    "src/opening.css": "d2f770e2b4731da5ab0eafd33a003433be0d0e2fa73f5225069409c766112c62",
+    "src/opening.js": "074645453bfbb6758ee42cfb97595ec734fc6f16988f126958ea221bee14bfe0",
+    "src/park-props.js": "f504bb0377b8b62a4fd8c879fa2058c73a95507a66525c647b690dbc9f5c7147",
+    "src/player.js": "ce12fb80c3564c3f2f20948408516ee507f55a49e7e0ce4945b988c7fafef0e6",
+    "src/postfx.js": "46fea252493da633712283c4d3ace8a237acb42482116771583567157672bbc5",
+    "src/quest-props.js": "f029d8e327d765e55a0001671864ed1be36d11bd06d284e316024e8fefba2c43",
+    "src/quest-sites.js": "57ec22889e38c069aafa7674f9eae49c22ee00cdbca7b4e4377a9abeb2f263b4",
+    "src/quest.js": "2065592de21fb125cab1382ddfa52ddc8ffa35a043277e0fd76216c71449e9ef",
+    "src/realism-assets.js": "dde04544265667eae107d788a99a42a8075443abb61d40c2c39c8efe605ece2d",
+    "src/rng.js": "be6ecc03432acc80d57a83ce03a50ed86f37f5929e5431932d6eccc1692018a5",
+    "src/rtc-config.js": "875202434b103d7e8997dc8dcc83dc419613c45d4841eba1cee251c8c26172ea",
+    "src/scooter.js": "537adc1b5fddbba379a7d02562f70fe7de91f0d995891ced35f710d5ea980a86",
+    "src/shrines.js": "8d543a1e093e5bd089bd52dd9524a21a6aaa5e54f9386ae30dda9ff2ad086ad3",
+    "src/sky.js": "9cf16753cf554a84729b73083e043beb0b5d429934d72235edad3f95bf69180b",
+    "src/skyline-landmarks.js": "f5d74240b38c98a9f6c399e2ea70b1b65ec8d460d8799fea4885995603486592",
+    "src/street-layout.js": "7ea338cf54640910669f163f3ca4aee0c444f3eaed8e8ca937b9524b5abe132a",
+    "src/street-space.js": "89b8c15c43baeb539d218e87764a4f44cfbc02c940004d7409a43cc5cc3b1ac0",
+    "src/style.css": "6b5a223f68b367f97d8b17e2c7a1147109fef4ce7caafba72e497193f690aff2",
+    "src/textures.js": "8a4f9fca219924f4ca5d7df97d4f1021c756bae5780307fb2c8083ab4629d1a3",
+    "src/voice.js": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+    "src/web-demo/gameplay/egg-display.js": "c0147f08bce3918635a460ccfcaf6a592b6ca0f68787c95564af53e97749c167",
+    "src/web-demo/gameplay/night-view.js": "d9001c4528a37800556849fd2ff376b6bff2d59020c68ef4c579d49215b697d3",
+    "src/web-demo/gameplay/packets.js": "e90c79f7d84bd16fa8b46b82437cfed20b7a53ef47a05b13e3d16a46356d2b7e",
+    "src/web-demo/gameplay/text.js": "caf8d8e77e2df2a691db16abecbb696673865e207432ecc6b17b893dcf34fa75",
+    "src/web-demo/map/dragon-night.js": "0b0cdb823756cf1d5e04a53352387ff8fe694ae71ef2ee616222a4beee9dd7ba",
+    "src/web-demo/map/foliage.js": "5460541477443c494541830c78913941cb51ad416d55c2fd8de099f1f3ea612f",
+    "src/web-demo/map/layout.js": "343ef2cd7d25d12b761c1efc996e9aaf58822526116a38a51583911f8aced947",
+    "src/web-demo/map/night-look.js": "9558ed36c2a7ebb2f673fef2c5bd05dccb17cee5c1e0194a0ad55b4314dd4b8e",
+    "src/web-demo/map/preview.html": "cf3f2603546134a205dda7ed8f9b991bf4eb619c7ac7555fadf628173e059507",
+    "src/web-demo/map/preview.js": "545cda9e0b4fd95d64db0cc8c33c2197816d53cfcbfa83478ff056579fe38f09",
+    "src/web-demo/map/preview.vite.config.js": "328ba251bd5d018e1b211d5544b70d925fad56715fef7532b6be80641abdaf84",
+    "src/web-demo/network/controls.js": "eb7dfbb23c0b0e7eabecff02002b9b2f2c0ddebcf6637ebe97e9ae65bcabf489",
+    "src/web-demo/network/protocol.js": "18ba00c41281defada71c2c40c39211202e1c4bbbdf705965f2a8c2659568ac4",
+    "src/web-demo/network/session.js": "ed007f5e5803c8e51ad20e07376d43a27a627b85bb10fe2e6f224a9781dc90d1",
+    "src/web-demo/render/quality.js": "62219df0fe5ca2edfc3271a2e17aa2278da2d18f3c763a1734db80be5f1ceb1d",
+    "src/web-demo/render/static-instances.js": "0cb29d3235f3ebeb29096f193e3d5a6115584cd9d85ed98be1faedde2928f453",
+    "src/web-demo/render/visual-updates.js": "7566718d75a1f7022062072fac0ca2e79476c8cb8669a1e2c7cd0f5d8e26e09d",
+    "src/web-demo/vietnam/ASSET_PROVENANCE.md": "85c4c27ac2666b6a00ae830fcb4ac627262b06afb2c7d0b8a5353beaad62af55",
+    "src/web-demo/vietnam/S05-browser.mjs": "5de6c7d4b94e4c14364fa77dbd847194b1bce52bfc54bd8f38994f3be0218c62",
+    "src/web-demo/vietnam/S05-i18n.mjs": "9f15c1a77eaf05987dfb2d9499fc523c3d353fc9c3a1cbe5cadf61c25df547e8",
+    "src/web-demo/vietnam/S05-runtime.mjs": "6eced4805ae0728aba2650f3f2652b2644a90c8a1369fa893092b5b8ca79c661",
+    "src/web-demo/vietnam/S05-verify-map.mjs": "2dbb2760b5190fa147e69760eadbc84cdab13b42080621abfbceb126a2859483",
+    "src/web-demo/vietnam/S05-verify.mjs": "a1c45b6c1fd6ef521043d5123cd6231e59a2a5f84dd235fa3638e7a1a7b15e7e",
+    "src/web-demo/vietnam/content.js": "1583daa62293d4e8fcdf80a8ede082a1c836212f0eca7fdfbdd4ba35ac05f685",
+    "src/web-demo/vietnam/events.js": "44189d05d4fc04f3d55fe57c706f034ff922c13f535969f3e627c887ffa7767e",
+    "src/web-demo/vietnam/index.js": "02a4d7f8edfdfc44876ac36c048e0c927776cee153e304890b998360b8a98014",
+    "src/web-demo/vietnam/night1-base.json": "e7940b6736b27d72a666b6fb411e54e1d8d7897543cc50f61584edc0d3fe33c3",
+    "src/web-demo/vietnam/preview.css": "51108a8dd8ec3ab90d16ccd443f869aa1463a611ba742e43793f2e0ffeb0d566",
+    "src/web-demo/vietnam/preview.html": "680c96379038b4c6e526371ce90b4b09cef9790cd48d58e54119bb5eed4d1f40",
+    "src/web-demo/vietnam/preview.js": "0052ed9bf2cddab27457e194516b4ce14baf0a85f675422365ed6169935d6a66",
+    "src/web-demo/vietnam/preview.vite.config.js": "67fd6d65261f490f060ddff2c1a0026f72bc88268f9feb7683b2502cb4a1e42e",
+    "src/web-demo/vietnam/signage.js": "f387c64c918e265321fed5ecfe6124350ed88596f35f5460f068ebdd31e04885",
+    "src/web-demo/vietnam/view.js": "d01a0294bed710b818532df808e611203859dbf18edbcaf9fcd0d955273d852d",
+    "src/world.js": "3f4d5779729c22476e87289f558b1e5cb36b0586e8682a0eb375e24bfdc33fcc"
+  },
+  "harnessHashes": {
+    "miquang-game-benchmark.mjs": "0e612a00ca1b49560ec88b668bc9a808444ef91e9dbaf5e0a81d6ec652dcf3c1",
+    "miquang-game-frame.mjs": "07eb9ea2a059212e737c994faa03acdabeb0504d354587fc71ac2e452c679b3e",
+    "miquang-game-plan.mjs": "21338697b394fdd8971593ac23920b6ad422211131852cc8f8e22f61dbeb3dd2",
+    "miquang-game-metrics.mjs": "432c290d2a4bb876ae4718f29cb6e3574fd9785594b89af912ce93ba10950486"
+  },
+  "scope": "Actual frozen V2 Game DEV source. Seven additional avatars/remote torches are labelled render fixtures only. Manual fixed-dt frame pump advances normal Game AI/street; no state/time/win injection.",
+  "cases": [
+    {
+      "id": "low-1-off",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1970.3999999985099,
+      "fixtureCompileMs": 17.600000001490116,
+      "compile": [
+        104.70000000298023,
+        17.600000001490116
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 100
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 469168371,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8362.390625,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.3999999985098839,
+          "p95": 3.2000000029802322
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6999999955296516
+        },
+        "renderSubmitMs": {
+          "p50": 2.1999999955296516,
+          "p95": 2.7999999970197678
+        },
+        "syncMs": {
+          "p50": 3.600000001490116,
+          "p95": 4.5
+        },
+        "totalMs": {
+          "p50": 8,
+          "p95": 10
+        },
+        "calls": {
+          "p50": 408,
+          "p95": 514
+        },
+        "triangles": {
+          "p50": 273578,
+          "p95": 469920
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 2.483374,
+          "p95": 3.273166
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-light",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1936.3000000044703,
+      "fixtureCompileMs": 18.899999998509884,
+      "compile": [
+        59.19999999552965,
+        18.899999998509884
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 142
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 563876290,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8401.719665999999,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.6999999955296516,
+          "p95": 3.2000000029802322
+        },
+        "fixtureMs": {
+          "p50": 0.29999999701976776,
+          "p95": 0.3999999985098839
+        },
+        "cullMs": {
+          "p50": 0.6000000014901161,
+          "p95": 0.8999999985098839
+        },
+        "renderSubmitMs": {
+          "p50": 2.7999999970197678,
+          "p95": 3.7999999970197678
+        },
+        "syncMs": {
+          "p50": 5.899999998509884,
+          "p95": 7.0999999940395355
+        },
+        "totalMs": {
+          "p50": 11.5,
+          "p95": 14.200000002980232
+        },
+        "calls": {
+          "p50": 450,
+          "p95": 556
+        },
+        "triangles": {
+          "p50": 550316,
+          "p95": 746658
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 4.4275,
+          "p95": 5.658666
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-1-retro",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1954.8999999985099,
+      "fixtureCompileMs": 17.100000001490116,
+      "compile": [
+        68.09999999403954,
+        17.100000001490116
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 100
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 484776492,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8091.585832999997,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.7000000029802322,
+          "p95": 3.5999999940395355
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6999999955296516
+        },
+        "renderSubmitMs": {
+          "p50": 2.2000000029802322,
+          "p95": 2.7000000029802322
+        },
+        "syncMs": {
+          "p50": 3.600000001490116,
+          "p95": 4.600000001490116
+        },
+        "totalMs": {
+          "p50": 8.699999995529652,
+          "p95": 10.799999997019768
+        },
+        "calls": {
+          "p50": 408,
+          "p95": 514
+        },
+        "triangles": {
+          "p50": 273578,
+          "p95": 469920
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 2.206625,
+          "p95": 3.26625
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-off",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1809.3999999985099,
+      "fixtureCompileMs": 16.600000001490116,
+      "compile": [
+        64.30000000447035,
+        16.600000001490116
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 142
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 897673156,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8427.101541999997,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.7000000029802322,
+          "p95": 3.399999998509884
+        },
+        "fixtureMs": {
+          "p50": 0.20000000298023224,
+          "p95": 0.30000000447034836
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6000000014901161
+        },
+        "renderSubmitMs": {
+          "p50": 2.399999998509884,
+          "p95": 2.899999998509884
+        },
+        "syncMs": {
+          "p50": 5.399999998509884,
+          "p95": 6.300000004470348
+        },
+        "totalMs": {
+          "p50": 10.700000002980232,
+          "p95": 12.600000001490116
+        },
+        "calls": {
+          "p50": 450,
+          "p95": 556
+        },
+        "triangles": {
+          "p50": 550316,
+          "p95": 746658
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 3.742958,
+          "p95": 4.791499
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-1-light",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1852.2999999970198,
+      "fixtureCompileMs": 16.100000001490116,
+      "compile": [
+        65.89999999850988,
+        16.100000001490116
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 100
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 558154546,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8245.412707999996,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 2,
+          "p95": 3.7999999970197678
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.6000000014901161
+        },
+        "renderSubmitMs": {
+          "p50": 2.100000001490116,
+          "p95": 2.399999998509884
+        },
+        "syncMs": {
+          "p50": 3.600000001490116,
+          "p95": 4.600000001490116
+        },
+        "totalMs": {
+          "p50": 8.899999998509884,
+          "p95": 10.800000004470348
+        },
+        "calls": {
+          "p50": 408,
+          "p95": 514
+        },
+        "triangles": {
+          "p50": 273578,
+          "p95": 469920
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 2.175875,
+          "p95": 3.239375
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "low-8-retro",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1804,
+      "fixtureCompileMs": 18.100000001490116,
+      "compile": [
+        54,
+        18.100000001490116
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          750,
+          525
+        ],
+        "dpr": 0.75,
+        "quality": "low",
+        "programs": 41,
+        "memory": {
+          "geometries": 846,
+          "textures": 142
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 555176844,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 9607.472792,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 2.100000001490116,
+          "p95": 3.600000001490116
+        },
+        "fixtureMs": {
+          "p50": 0.20000000298023224,
+          "p95": 0.30000000447034836
+        },
+        "cullMs": {
+          "p50": 0.5,
+          "p95": 0.7000000029802322
+        },
+        "renderSubmitMs": {
+          "p50": 2.5,
+          "p95": 2.9000000059604645
+        },
+        "syncMs": {
+          "p50": 6,
+          "p95": 6.9000000059604645
+        },
+        "totalMs": {
+          "p50": 11.700000002980232,
+          "p95": 13.5
+        },
+        "calls": {
+          "p50": 450,
+          "p95": 556
+        },
+        "triangles": {
+          "p50": 550316,
+          "p95": 746658
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 4.528708,
+          "p95": 5.463458
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-8-retro",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 2174.7999999970198,
+      "fixtureCompileMs": 151.79999999701977,
+      "compile": [
+        253.20000000298023,
+        151.79999999701977
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          1000,
+          700
+        ],
+        "dpr": 1,
+        "quality": "high",
+        "programs": 41,
+        "memory": {
+          "geometries": 1041,
+          "textures": 157
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 232636457,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 10251.817166,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.5,
+          "p95": 3
+        },
+        "fixtureMs": {
+          "p50": 0.20000000298023224,
+          "p95": 0.30000000447034836
+        },
+        "cullMs": {
+          "p50": 0.6999999955296516,
+          "p95": 0.8999999985098839
+        },
+        "renderSubmitMs": {
+          "p50": 2.899999998509884,
+          "p95": 3.8000000044703484
+        },
+        "syncMs": {
+          "p50": 9,
+          "p95": 12.5
+        },
+        "totalMs": {
+          "p50": 14.800000004470348,
+          "p95": 18.600000001490116
+        },
+        "calls": {
+          "p50": 528,
+          "p95": 732
+        },
+        "triangles": {
+          "p50": 634215,
+          "p95": 833119
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 7.3435,
+          "p95": 13.129666
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-1-light",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1954.1999999955297,
+      "fixtureCompileMs": 18.5,
+      "compile": [
+        93.80000000447035,
+        18.5
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          1000,
+          700
+        ],
+        "dpr": 1,
+        "quality": "high",
+        "programs": 41,
+        "memory": {
+          "geometries": 1041,
+          "textures": 115
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 535733395,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8471.373124999998,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.7000000029802322,
+          "p95": 3.2000000029802322
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.6999999955296516,
+          "p95": 0.8999999985098839
+        },
+        "renderSubmitMs": {
+          "p50": 2.8000000044703484,
+          "p95": 3.7000000029802322
+        },
+        "syncMs": {
+          "p50": 8.399999998509884,
+          "p95": 10
+        },
+        "totalMs": {
+          "p50": 13.899999998509884,
+          "p95": 16.200000002980232
+        },
+        "calls": {
+          "p50": 486,
+          "p95": 690
+        },
+        "triangles": {
+          "p50": 357477,
+          "p95": 556381
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 7.036916,
+          "p95": 10.181416
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-8-off",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1960.2999999970198,
+      "fixtureCompileMs": 20.400000005960464,
+      "compile": [
+        92.70000000298023,
+        20.400000005960464
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          1000,
+          700
+        ],
+        "dpr": 1,
+        "quality": "high",
+        "programs": 41,
+        "memory": {
+          "geometries": 1041,
+          "textures": 157
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 209691064,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 9240.117792000005,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.6000000014901161,
+          "p95": 3.100000001490116
+        },
+        "fixtureMs": {
+          "p50": 0.20000000298023224,
+          "p95": 0.30000000447034836
+        },
+        "cullMs": {
+          "p50": 0.6000000014901161,
+          "p95": 0.8999999985098839
+        },
+        "renderSubmitMs": {
+          "p50": 2.6999999955296516,
+          "p95": 3.2000000029802322
+        },
+        "syncMs": {
+          "p50": 9.299999997019768,
+          "p95": 12.399999998509884
+        },
+        "totalMs": {
+          "p50": 14.700000002980232,
+          "p95": 18
+        },
+        "calls": {
+          "p50": 528,
+          "p95": 732
+        },
+        "triangles": {
+          "p50": 634215,
+          "p95": 833119
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 7.5575,
+          "p95": 11.926999
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-1-retro",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1908.1000000014901,
+      "fixtureCompileMs": 17,
+      "compile": [
+        79.60000000149012,
+        17
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          1000,
+          700
+        ],
+        "dpr": 1,
+        "quality": "high",
+        "programs": 41,
+        "memory": {
+          "geometries": 1041,
+          "textures": 115
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 472829028,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8487.871709,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.8000000044703484,
+          "p95": 3.5
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.6000000014901161,
+          "p95": 0.8000000044703484
+        },
+        "renderSubmitMs": {
+          "p50": 2.5999999940395355,
+          "p95": 3.399999998509884
+        },
+        "syncMs": {
+          "p50": 8.399999998509884,
+          "p95": 9.700000002980232
+        },
+        "totalMs": {
+          "p50": 13.799999997019768,
+          "p95": 15.799999997019768
+        },
+        "calls": {
+          "p50": 486,
+          "p95": 690
+        },
+        "triangles": {
+          "p50": 357477,
+          "p95": 556381
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 7.073374,
+          "p95": 10.143791
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-8-light",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1832.2999999970198,
+      "fixtureCompileMs": 16.299999997019768,
+      "compile": [
+        80.29999999701977,
+        16.299999997019768
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          1000,
+          700
+        ],
+        "dpr": 1,
+        "quality": "high",
+        "programs": 41,
+        "memory": {
+          "geometries": 1041,
+          "textures": 157
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 916355325,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 9315.086917000008,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 1.8999999985098839,
+          "p95": 3.399999998509884
+        },
+        "fixtureMs": {
+          "p50": 0.20000000298023224,
+          "p95": 0.30000000447034836
+        },
+        "cullMs": {
+          "p50": 0.6000000014901161,
+          "p95": 0.7000000029802322
+        },
+        "renderSubmitMs": {
+          "p50": 2.600000001490116,
+          "p95": 3.2000000029802322
+        },
+        "syncMs": {
+          "p50": 9,
+          "p95": 12.199999995529652
+        },
+        "totalMs": {
+          "p50": 14.799999997019768,
+          "p95": 17.80000000447035
+        },
+        "calls": {
+          "p50": 528,
+          "p95": 732
+        },
+        "triangles": {
+          "p50": 634215,
+          "p95": 833119
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 7.324416,
+          "p95": 13.173374
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    },
+    {
+      "id": "high-1-off",
+      "route": [
+        {
+          "x": 470,
+          "z": 562
+        },
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 534
+        },
+        {
+          "x": 458,
+          "z": 530
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 514
+        },
+        {
+          "x": 454,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 510
+        },
+        {
+          "x": 446,
+          "z": 506
+        },
+        {
+          "x": 446,
+          "z": 502
+        },
+        {
+          "x": 446,
+          "z": 498
+        },
+        {
+          "x": 446,
+          "z": 494
+        },
+        {
+          "x": 446,
+          "z": 490
+        },
+        {
+          "x": 446,
+          "z": 486
+        },
+        {
+          "x": 446,
+          "z": 482
+        },
+        {
+          "x": 446,
+          "z": 478
+        },
+        {
+          "x": 446,
+          "z": 474
+        },
+        {
+          "x": 446,
+          "z": 470
+        }
+      ],
+      "roundLoadMs": 1778.6999999955297,
+      "fixtureCompileMs": 18.799999997019768,
+      "compile": [
+        72.79999999701977,
+        18.799999997019768
+      ],
+      "measuredStart": {
+        "x": 446.00000051096794,
+        "z": 476.92982660449076,
+        "elapsed": 35.00000000000063,
+        "lives": 3,
+        "phase": "explore",
+        "ai": {
+          "x": 478,
+          "z": 600.9700000000082,
+          "yaw": 0,
+          "s": "wander",
+          "a": "walk",
+          "v": 1.8,
+          "t": null,
+          "w": 0
+        },
+        "streetRevision": 2101
+      },
+      "end": {
+        "elapsed": 39.00000000000005,
+        "phase": "explore",
+        "lives": 3
+      },
+      "distance": 11.321273125892713,
+      "ai": {
+        "updates": 2340,
+        "distance": 16.22999999998524,
+        "activeDistance": 16.22999999998524,
+        "states": {
+          "grace": 1799,
+          "wander": 541
+        },
+        "measuredUpdates": 240,
+        "measuredDistance": 7.199999999993452,
+        "measuredActiveDistance": 7.199999999993452
+      },
+      "street": {
+        "distance": 53.724794732160035,
+        "samples": 2340,
+        "actorIds": [
+          "tourist:tourist-0",
+          "tourist:tourist-1",
+          "tourist:tourist-2",
+          "tourist:tourist-3",
+          "tourist:tourist-4",
+          "tourist:tourist-5",
+          "vendor:street:banh-bao"
+        ],
+        "coordinateSource": "modules.street.streetSnapshot(run.street)",
+        "revision": 2341,
+        "diagnostics": {
+          "actors": 2,
+          "missingKinds": [],
+          "audioSpeechReady": true,
+          "seenCues": 0,
+          "smoothing": {
+            "seconds": 0,
+            "hasCollisionQuery": true,
+            "enabled": false,
+            "tracks": 1,
+            "reasons": [
+              "disabled"
+            ]
+          }
+        }
+      },
+      "environment": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "vendor": "Google Inc. (Apple)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "canvas": [
+          1000,
+          700
+        ],
+        "dpr": 1,
+        "quality": "high",
+        "programs": 41,
+        "memory": {
+          "geometries": 1041,
+          "textures": 115
+        },
+        "passes": 2,
+        "gpuTimerAvailable": true,
+        "disjointSamples": 0,
+        "heapBytes": 564195603,
+        "playerAssetStatus": "development-fallback-selected-player-missing"
+      },
+      "glError": 0,
+      "wallMs": 8955.195374999996,
+      "errors": [],
+      "summary": {
+        "updateMs": {
+          "p50": 2.100000001490116,
+          "p95": 3.7000000029802322
+        },
+        "fixtureMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "cullMs": {
+          "p50": 0.6000000014901161,
+          "p95": 0.7000000029802322
+        },
+        "renderSubmitMs": {
+          "p50": 2.5,
+          "p95": 3.2000000029802322
+        },
+        "syncMs": {
+          "p50": 8,
+          "p95": 9.699999995529652
+        },
+        "totalMs": {
+          "p50": 13.699999995529652,
+          "p95": 16.299999997019768
+        },
+        "calls": {
+          "p50": 486,
+          "p95": 690
+        },
+        "triangles": {
+          "p50": 357477,
+          "p95": 556381
+        },
+        "gpuMs": {
+          "samples": 210,
+          "p50": 6.715791,
+          "p95": 8.881916
+        }
+      },
+      "pathHash": "13a7d61b2c49742e8ffe87c55c00233789fa461bd61e2396497c396b56fd9a94"
+    }
+  ],
+  "boot": [
+    {
+      "quality": "low",
+      "bootMs": 2154.310625,
+      "freshContext": true,
+      "cacheLimit": "OS/browser-driver cache not controlled",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:60422/@vite/client",
+          "duration": 160.5,
+          "transferSize": 222074,
+          "decodedBodySize": 221774
+        },
+        {
+          "name": "https://fonts.googleapis.com/css2?family=VT323&display=swap",
+          "duration": 176.20000000298023,
+          "transferSize": 759,
+          "decodedBodySize": 1227
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/main.js",
+          "duration": 27.899999998509884,
+          "transferSize": 197804,
+          "decodedBodySize": 197504
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three.js?v=0e6388e4",
+          "duration": 6.300000004470348,
+          "transferSize": 45970,
+          "decodedBodySize": 45670
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/level.js",
+          "duration": 11.300000004470348,
+          "transferSize": 246394,
+          "decodedBodySize": 246094
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/style.css",
+          "duration": 15.5,
+          "transferSize": 34857,
+          "decodedBodySize": 34557
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/audio.js",
+          "duration": 22.399999998509884,
+          "transferSize": 144093,
+          "decodedBodySize": 143793
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/input.js",
+          "duration": 28.399999998509884,
+          "transferSize": 49354,
+          "decodedBodySize": 49054
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/world.js",
+          "duration": 35.30000000447035,
+          "transferSize": 237823,
+          "decodedBodySize": 237523
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/transport-diagnostics.js",
+          "duration": 16.799999997019768,
+          "transferSize": 8483,
+          "decodedBodySize": 8183
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/contract.js",
+          "duration": 17.200000002980232,
+          "transferSize": 4654,
+          "decodedBodySize": 4354
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/providers.js",
+          "duration": 23.200000002980232,
+          "transferSize": 11131,
+          "decodedBodySize": 10831
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon.js",
+          "duration": 26.600000001490116,
+          "transferSize": 80977,
+          "decodedBodySize": 80677
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/net.js",
+          "duration": 29.700000002980232,
+          "transferSize": 118537,
+          "decodedBodySize": 118237
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/voice.js",
+          "duration": 30.799999997019768,
+          "transferSize": 91116,
+          "decodedBodySize": 90816
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/postfx.js",
+          "duration": 32.399999998509884,
+          "transferSize": 37980,
+          "decodedBodySize": 37680
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/game.js",
+          "duration": 31.899999998509884,
+          "transferSize": 98879,
+          "decodedBodySize": 98579
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/rng.js",
+          "duration": 35.69999999552965,
+          "transferSize": 5218,
+          "decodedBodySize": 4918
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/i18n.js",
+          "duration": 38.19999999552965,
+          "transferSize": 179733,
+          "decodedBodySize": 179433
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/config.js",
+          "duration": 38.5,
+          "transferSize": 27022,
+          "decodedBodySize": 26722
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/geography.js",
+          "duration": 39.79999999701977,
+          "transferSize": 32456,
+          "decodedBodySize": 32156
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/render/quality.js",
+          "duration": 40,
+          "transferSize": 9468,
+          "decodedBodySize": 9168
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/culling.js",
+          "duration": 41.20000000298023,
+          "transferSize": 42500,
+          "decodedBodySize": 42200
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three.module-CLUrgGcK.js?v=4635320e",
+          "duration": 72.79999999701977,
+          "transferSize": 5966397,
+          "decodedBodySize": 5966097
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/landmark-data.js",
+          "duration": 51.79999999701977,
+          "transferSize": 9198,
+          "decodedBodySize": 8898
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/street-layout.js",
+          "duration": 52.399999998509884,
+          "transferSize": 9498,
+          "decodedBodySize": 9198
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/object-placement.js",
+          "duration": 53.5,
+          "transferSize": 22929,
+          "decodedBodySize": 22629
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/quest-sites.js",
+          "duration": 55.899999998509884,
+          "transferSize": 66373,
+          "decodedBodySize": 66073
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/ground-surface.js",
+          "duration": 56.899999998509884,
+          "transferSize": 20440,
+          "decodedBodySize": 20140
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/street-space.js",
+          "duration": 57.599999994039536,
+          "transferSize": 45785,
+          "decodedBodySize": 45485
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/layout.js",
+          "duration": 57.900000005960464,
+          "transferSize": 13028,
+          "decodedBodySize": 12728
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_loaders_GLTFLoader__js.js?v=a4689866",
+          "duration": 47.399999998509884,
+          "transferSize": 344780,
+          "decodedBodySize": 344480
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_libs_meshopt___decoder__module__js.js?v=9f01aab4",
+          "duration": 47.80000000447035,
+          "transferSize": 75444,
+          "decodedBodySize": 75144
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_utils_BufferGeometryUtils__js.js?v=0a7d24df",
+          "duration": 48.400000005960464,
+          "transferSize": 112092,
+          "decodedBodySize": 111792
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-show.js",
+          "duration": 49.5,
+          "transferSize": 4703,
+          "decodedBodySize": 4403
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-water.js",
+          "duration": 51.399999998509884,
+          "transferSize": 18056,
+          "decodedBodySize": 17756
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/dragon-night.js",
+          "duration": 54.600000001490116,
+          "transferSize": 22135,
+          "decodedBodySize": 21835
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-head.js",
+          "duration": 54.5,
+          "transferSize": 61217,
+          "decodedBodySize": 60917
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/network/session.js",
+          "duration": 55.20000000298023,
+          "transferSize": 36610,
+          "decodedBodySize": 36310
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/peerjs.js?v=840f166a",
+          "duration": 53.70000000298023,
+          "transferSize": 797598,
+          "decodedBodySize": 797298
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/network/protocol.js",
+          "duration": 61.600000001490116,
+          "transferSize": 14415,
+          "decodedBodySize": 14115
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_postprocessing_EffectComposer__js.js?v=dfd45ecd",
+          "duration": 53.400000005960464,
+          "transferSize": 40745,
+          "decodedBodySize": 40445
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_postprocessing_RenderPass__js.js?v=ce4693d7",
+          "duration": 54.400000005960464,
+          "transferSize": 12741,
+          "decodedBodySize": 12441
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_postprocessing_ShaderPass__js.js?v=e7b4e53e",
+          "duration": 54.80000000447035,
+          "transferSize": 9970,
+          "decodedBodySize": 9670
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/analog.js",
+          "duration": 59.70000000298023,
+          "transferSize": 19043,
+          "decodedBodySize": 18743
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/adapters.js",
+          "duration": 58.79999999701977,
+          "transferSize": 5498,
+          "decodedBodySize": 5198
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/validation.js",
+          "duration": 58.899999998509884,
+          "transferSize": 31634,
+          "decodedBodySize": 31334
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/authority.js",
+          "duration": 59,
+          "transferSize": 71903,
+          "decodedBodySize": 71603
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/ui.js",
+          "duration": 61,
+          "transferSize": 73972,
+          "decodedBodySize": 73672
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/text.js",
+          "duration": 61.5,
+          "transferSize": 14771,
+          "decodedBodySize": 14471
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/player.js",
+          "duration": 61.900000005960464,
+          "transferSize": 43914,
+          "decodedBodySize": 43614
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/monsterAI.js",
+          "duration": 62.20000000298023,
+          "transferSize": 21849,
+          "decodedBodySize": 21549
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/navigation.js",
+          "duration": 62.600000001490116,
+          "transferSize": 9510,
+          "decodedBodySize": 9210
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/quest-props.js",
+          "duration": 63.20000000298023,
+          "transferSize": 3379,
+          "decodedBodySize": 3079
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/quest.js",
+          "duration": 63.5,
+          "transferSize": 25165,
+          "decodedBodySize": 24865
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/interp.js",
+          "duration": 63.899999998509884,
+          "transferSize": 17770,
+          "decodedBodySize": 17470
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/realism-assets.js",
+          "duration": 61.900000005960464,
+          "transferSize": 13683,
+          "decodedBodySize": 13383
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/textures.js",
+          "duration": 62.70000000298023,
+          "transferSize": 61644,
+          "decodedBodySize": 61344
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/sky.js",
+          "duration": 65.60000000149012,
+          "transferSize": 88272,
+          "decodedBodySize": 87972
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/landmarks.js",
+          "duration": 68.40000000596046,
+          "transferSize": 64092,
+          "decodedBodySize": 63792
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/city.js",
+          "duration": 67.90000000596046,
+          "transferSize": 260309,
+          "decodedBodySize": 260009
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/drops.js",
+          "duration": 69.60000000149012,
+          "transferSize": 15054,
+          "decodedBodySize": 14754
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/frontages.js",
+          "duration": 68.80000000447035,
+          "transferSize": 15283,
+          "decodedBodySize": 14983
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/scooter.js",
+          "duration": 70.29999999701977,
+          "transferSize": 26161,
+          "decodedBodySize": 25861
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/park-props.js",
+          "duration": 70.89999999850988,
+          "transferSize": 49845,
+          "decodedBodySize": 49545
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/apparitions.js",
+          "duration": 71.5,
+          "transferSize": 27394,
+          "decodedBodySize": 27094
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/night-look.js",
+          "duration": 73.10000000149012,
+          "transferSize": 37403,
+          "decodedBodySize": 37103
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/shrines.js",
+          "duration": 72.70000000298023,
+          "transferSize": 122596,
+          "decodedBodySize": 122296
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/render/static-instances.js",
+          "duration": 73.89999999850988,
+          "transferSize": 11413,
+          "decodedBodySize": 11113
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/foliage.js",
+          "duration": 74.19999999552965,
+          "transferSize": 4873,
+          "decodedBodySize": 4573
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/shell-copy.js",
+          "duration": 72,
+          "transferSize": 29540,
+          "decodedBodySize": 29240
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/vietnam/content.js",
+          "duration": 72.5,
+          "transferSize": 19725,
+          "decodedBodySize": 19425
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/map-data.js",
+          "duration": 71.70000000298023,
+          "transferSize": 12701,
+          "decodedBodySize": 12401
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_utils_SkeletonUtils__js.js?v=0419a752",
+          "duration": 36.099999994039536,
+          "transferSize": 34053,
+          "decodedBodySize": 33753
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-head-profiles.js",
+          "duration": 31,
+          "transferSize": 32289,
+          "decodedBodySize": 31989
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/Pass-BiB_5V_u.js?v=4635320e",
+          "duration": 26.799999997019768,
+          "transferSize": 12220,
+          "decodedBodySize": 11920
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/skyline-landmarks.js",
+          "duration": 9,
+          "transferSize": 31715,
+          "decodedBodySize": 31415
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/building-massing.js",
+          "duration": 9,
+          "transferSize": 24715,
+          "decodedBodySize": 24415
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/geometry.js",
+          "duration": 12.299999997019768,
+          "transferSize": 5366,
+          "decodedBodySize": 5066
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/item-models.js",
+          "duration": 12.600000001490116,
+          "transferSize": 47698,
+          "decodedBodySize": 47398
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/vietnam/signage.js",
+          "duration": 12.799999997019768,
+          "transferSize": 14825,
+          "decodedBodySize": 14525
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/copy.js",
+          "duration": 7.699999995529652,
+          "transferSize": 21243,
+          "decodedBodySize": 20943
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/vietnam/night1-base.json?import",
+          "duration": 9.399999998509884,
+          "transferSize": 118428,
+          "decodedBodySize": 118128
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/rings.js",
+          "duration": 9.5,
+          "transferSize": 8944,
+          "decodedBodySize": 8644
+        },
+        {
+          "name": "http://127.0.0.1:60422/@fs/Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game/node_modules/vite/dist/client/env.mjs",
+          "duration": 5.299999997019768,
+          "transferSize": 3778,
+          "decodedBodySize": 3478
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/data/danang-map.json",
+          "duration": 3.4000000059604645,
+          "transferSize": 1770533,
+          "decodedBodySize": 1770233
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/data/danang-streets.json",
+          "duration": 9.600000001490116,
+          "transferSize": 5234752,
+          "decodedBodySize": 5234452
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/index.js",
+          "duration": 9.399999998509884,
+          "transferSize": 103863,
+          "decodedBodySize": 103563
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/catalog.js",
+          "duration": 1.5,
+          "transferSize": 22408,
+          "decodedBodySize": 22108
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/inventory.js",
+          "duration": 1.8000000044703484,
+          "transferSize": 17960,
+          "decodedBodySize": 17660
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/concurrency.js",
+          "duration": 2.3000000044703484,
+          "transferSize": 20220,
+          "decodedBodySize": 19920
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/index.js",
+          "duration": 7,
+          "transferSize": 1714,
+          "decodedBodySize": 1414
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/props.js",
+          "duration": 1.6000000014901161,
+          "transferSize": 45462,
+          "decodedBodySize": 45162
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/state.js",
+          "duration": 2.7000000029802322,
+          "transferSize": 71947,
+          "decodedBodySize": 71647
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/view.js",
+          "duration": 3.2000000029802322,
+          "transferSize": 18222,
+          "decodedBodySize": 17922
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/index.js",
+          "duration": 0.8999999985098839,
+          "transferSize": 1976,
+          "decodedBodySize": 1676
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/simulation.js",
+          "duration": 1.8999999985098839,
+          "transferSize": 88082,
+          "decodedBodySize": 87782
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/view.js",
+          "duration": 2.2999999970197678,
+          "transferSize": 42195,
+          "decodedBodySize": 41895
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/interpolation.js",
+          "duration": 2.6999999955296516,
+          "transferSize": 20701,
+          "decodedBodySize": 20401
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/routes.js",
+          "duration": 1.7999999970197678,
+          "transferSize": 16090,
+          "decodedBodySize": 15790
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/index.js",
+          "duration": 1.5,
+          "transferSize": 21110,
+          "decodedBodySize": 20810
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/validation.js",
+          "duration": 2.5999999940395355,
+          "transferSize": 50018,
+          "decodedBodySize": 49718
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/snapshots.js",
+          "duration": 2.899999998509884,
+          "transferSize": 8150,
+          "decodedBodySize": 7850
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/authority.js",
+          "duration": 4.199999995529652,
+          "transferSize": 30934,
+          "decodedBodySize": 30634
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/sections.js",
+          "duration": 3.5,
+          "transferSize": 41654,
+          "decodedBodySize": 41354
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/cues.js",
+          "duration": 3.7000000029802322,
+          "transferSize": 12571,
+          "decodedBodySize": 12271
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/fuel.js",
+          "duration": 4.5,
+          "transferSize": 10226,
+          "decodedBodySize": 9926
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/payloads.js",
+          "duration": 5.100000001490116,
+          "transferSize": 12022,
+          "decodedBodySize": 11722
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/actors/index.js",
+          "duration": 1.6999999955296516,
+          "transferSize": 44013,
+          "decodedBodySize": 43713
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/actors/vehicle.js",
+          "duration": 1.8999999985098839,
+          "transferSize": 63135,
+          "decodedBodySize": 62835
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/anchors.js",
+          "duration": 1.2999999970197678,
+          "transferSize": 41200,
+          "decodedBodySize": 40900
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/routes.js",
+          "duration": 0.5,
+          "transferSize": 9153,
+          "decodedBodySize": 8853
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/queries.js",
+          "duration": 1,
+          "transferSize": 8434,
+          "decodedBodySize": 8134
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/fuel.js",
+          "duration": 1,
+          "transferSize": 11335,
+          "decodedBodySize": 11035
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/economy-view.js",
+          "duration": 1.3999999985098839,
+          "transferSize": 64787,
+          "decodedBodySize": 64487
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/world-fuel.js",
+          "duration": 1.3999999985098839,
+          "transferSize": 51991,
+          "decodedBodySize": 51691
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/index.js",
+          "duration": 1.1000000014901161,
+          "transferSize": 2022,
+          "decodedBodySize": 1722
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/visibility.js",
+          "duration": 1.0999999940395355,
+          "transferSize": 2791,
+          "decodedBodySize": 2491
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/torch-materials.js",
+          "duration": 1.6999999955296516,
+          "transferSize": 17553,
+          "decodedBodySize": 17253
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/flashlights.js",
+          "duration": 2.2999999970197678,
+          "transferSize": 32548,
+          "decodedBodySize": 32248
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/index.js",
+          "duration": 2.2999999970197678,
+          "transferSize": 56410,
+          "decodedBodySize": 56110
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/manifest.js",
+          "duration": 3.0999999940395355,
+          "transferSize": 6519,
+          "decodedBodySize": 6219
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/props/index.js",
+          "duration": 1.5,
+          "transferSize": 42330,
+          "decodedBodySize": 42030
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/index.js",
+          "duration": 1.1999999955296516,
+          "transferSize": 8010,
+          "decodedBodySize": 7710
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/recipe.js",
+          "duration": 1.8999999985098839,
+          "transferSize": 23118,
+          "decodedBodySize": 22818
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/sources.js",
+          "duration": 2.2999999970197678,
+          "transferSize": 27515,
+          "decodedBodySize": 27215
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/dialogue.js",
+          "duration": 3.1999999955296516,
+          "transferSize": 67993,
+          "decodedBodySize": 67693
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/items.js",
+          "duration": 4.100000001490116,
+          "transferSize": 49949,
+          "decodedBodySize": 49649
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/validate.js",
+          "duration": 5.0999999940395355,
+          "transferSize": 91150,
+          "decodedBodySize": 90850
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step0.mp3",
+          "duration": 3.1999999955296516,
+          "transferSize": 3166,
+          "decodedBodySize": 2866
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step1.mp3",
+          "duration": 3.1999999955296516,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step2.mp3",
+          "duration": 3.2999999970197678,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step3.mp3",
+          "duration": 3.3000000044703484,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step4.mp3",
+          "duration": 3.4000000059604645,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan1.mp3",
+          "duration": 3.5,
+          "transferSize": 37647,
+          "decodedBodySize": 37347
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan2.mp3",
+          "duration": 4.899999998509884,
+          "transferSize": 63352,
+          "decodedBodySize": 63052
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan3.mp3",
+          "duration": 5.300000004470348,
+          "transferSize": 70248,
+          "decodedBodySize": 69948
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan4.mp3",
+          "duration": 5.100000001490116,
+          "transferSize": 60844,
+          "decodedBodySize": 60544
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan5.mp3",
+          "duration": 5.100000001490116,
+          "transferSize": 22287,
+          "decodedBodySize": 21987
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/squeal.mp3",
+          "duration": 5.399999998509884,
+          "transferSize": 74323,
+          "decodedBodySize": 74023
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/fscream1.mp3",
+          "duration": 5,
+          "transferSize": 16018,
+          "decodedBodySize": 15718
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/fscream2.mp3",
+          "duration": 6.700000002980232,
+          "transferSize": 14451,
+          "decodedBodySize": 14151
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/fscream3.mp3",
+          "duration": 6.700000002980232,
+          "transferSize": 14451,
+          "decodedBodySize": 14151
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/howl.mp3",
+          "duration": 6.700000002980232,
+          "transferSize": 9561,
+          "decodedBodySize": 9261
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird1.mp3",
+          "duration": 6.799999997019768,
+          "transferSize": 8409,
+          "decodedBodySize": 8109
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird2.mp3",
+          "duration": 6.799999997019768,
+          "transferSize": 6681,
+          "decodedBodySize": 6381
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird3.mp3",
+          "duration": 6.799999997019768,
+          "transferSize": 5817,
+          "decodedBodySize": 5517
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird4.mp3",
+          "duration": 7.799999997019768,
+          "transferSize": 4665,
+          "decodedBodySize": 4365
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird5.mp3",
+          "duration": 7.699999995529652,
+          "transferSize": 9273,
+          "decodedBodySize": 8973
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/bark1.mp3",
+          "duration": 7.799999997019768,
+          "transferSize": 5817,
+          "decodedBodySize": 5517
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/bark2.mp3",
+          "duration": 8.099999994039536,
+          "transferSize": 6681,
+          "decodedBodySize": 6381
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/latch.mp3",
+          "duration": 8.099999994039536,
+          "transferSize": 4089,
+          "decodedBodySize": 3789
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/click.mp3",
+          "duration": 8.199999995529652,
+          "transferSize": 6393,
+          "decodedBodySize": 6093
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/creak1.mp3",
+          "duration": 9.299999997019768,
+          "transferSize": 8985,
+          "decodedBodySize": 8685
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/creak2.mp3",
+          "duration": 9.5,
+          "transferSize": 11001,
+          "decodedBodySize": 10701
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/dooropen.mp3",
+          "duration": 9.799999997019768,
+          "transferSize": 12153,
+          "decodedBodySize": 11853
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/doorclose.mp3",
+          "duration": 9.900000005960464,
+          "transferSize": 9273,
+          "decodedBodySize": 8973
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/metalhit.mp3",
+          "duration": 9.900000005960464,
+          "transferSize": 3166,
+          "decodedBodySize": 2866
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/metallight.mp3",
+          "duration": 9.800000004470348,
+          "transferSize": 4106,
+          "decodedBodySize": 3806
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/bell.mp3",
+          "duration": 15,
+          "transferSize": 18839,
+          "decodedBodySize": 18539
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch1.mp3",
+          "duration": 14.899999998509884,
+          "transferSize": 1285,
+          "decodedBodySize": 985
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch2.mp3",
+          "duration": 15,
+          "transferSize": 1598,
+          "decodedBodySize": 1298
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch3.mp3",
+          "duration": 16,
+          "transferSize": 1285,
+          "decodedBodySize": 985
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch4.mp3",
+          "duration": 16,
+          "transferSize": 1285,
+          "decodedBodySize": 985
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/uiclick.mp3",
+          "duration": 16,
+          "transferSize": 2225,
+          "decodedBodySize": 1925
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/uiselect.mp3",
+          "duration": 16.899999998509884,
+          "transferSize": 1598,
+          "decodedBodySize": 1298
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/pickup.mp3",
+          "duration": 17,
+          "transferSize": 7554,
+          "decodedBodySize": 7254
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/uierror.mp3",
+          "duration": 17,
+          "transferSize": 2225,
+          "decodedBodySize": 1925
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/models/cau-rong.glb",
+          "duration": 37.100000001490116,
+          "transferSize": 3108992,
+          "decodedBodySize": 3108692
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/actors/pursuer-high.glb",
+          "duration": 77,
+          "transferSize": 4462852,
+          "decodedBodySize": 4462552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/actors/pursuer-low.glb",
+          "duration": 15.899999998509884,
+          "transferSize": 1487108,
+          "decodedBodySize": 1486808
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/models/realism/player.glb",
+          "duration": 126,
+          "transferSize": 8625404,
+          "decodedBodySize": 8625104
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/street.glb",
+          "duration": 10.300000004470348,
+          "transferSize": 206672,
+          "decodedBodySize": 206372
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/food.glb",
+          "duration": 19.80000000447035,
+          "transferSize": 1515484,
+          "decodedBodySize": 1515184
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/road_color.jpg",
+          "duration": 21.100000001490116,
+          "transferSize": 63396,
+          "decodedBodySize": 63096
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/kitchen.glb",
+          "duration": 16.899999998509884,
+          "transferSize": 780676,
+          "decodedBodySize": 780376
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/altar.glb",
+          "duration": 29.5,
+          "transferSize": 991164,
+          "decodedBodySize": 990864
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/road_normal.jpg",
+          "duration": 28.19999999552965,
+          "transferSize": 346865,
+          "decodedBodySize": 346565
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/road_rough.jpg",
+          "duration": 29.19999999552965,
+          "transferSize": 174018,
+          "decodedBodySize": 173718
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/paving_color.jpg",
+          "duration": 30.899999998509884,
+          "transferSize": 151451,
+          "decodedBodySize": 151151
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/paving_rough.jpg",
+          "duration": 30.69999999552965,
+          "transferSize": 100018,
+          "decodedBodySize": 99718
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/paving_normal.jpg",
+          "duration": 31.299999997019768,
+          "transferSize": 355888,
+          "decodedBodySize": 355588
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/plaster_color.jpg",
+          "duration": 34.19999999552965,
+          "transferSize": 219227,
+          "decodedBodySize": 218927
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/plaster_normal.jpg",
+          "duration": 35.099999994039536,
+          "transferSize": 576987,
+          "decodedBodySize": 576687
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/plaster_rough.jpg",
+          "duration": 33.69999999552965,
+          "transferSize": 64444,
+          "decodedBodySize": 64144
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/concrete_color.jpg",
+          "duration": 34.69999999552965,
+          "transferSize": 57545,
+          "decodedBodySize": 57245
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/concrete_normal.jpg",
+          "duration": 35.69999999552965,
+          "transferSize": 181601,
+          "decodedBodySize": 181301
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/concrete_rough.jpg",
+          "duration": 37.79999999701977,
+          "transferSize": 46214,
+          "decodedBodySize": 45914
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/steel_color.jpg",
+          "duration": 38,
+          "transferSize": 96579,
+          "decodedBodySize": 96279
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/steel_normal.jpg",
+          "duration": 38.29999999701977,
+          "transferSize": 92193,
+          "decodedBodySize": 91893
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/steel_rough.jpg",
+          "duration": 38.70000000298023,
+          "transferSize": 136317,
+          "decodedBodySize": 136017
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/simmer.mp3",
+          "duration": 4.5,
+          "transferSize": 112929,
+          "decodedBodySize": 112629
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/river.mp3",
+          "duration": 4.800000004470348,
+          "transferSize": 168941,
+          "decodedBodySize": 168641
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/wind.mp3",
+          "duration": 5.300000004470348,
+          "transferSize": 196997,
+          "decodedBodySize": 196697
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/motorbike.mp3",
+          "duration": 4.300000004470348,
+          "transferSize": 37682,
+          "decodedBodySize": 37382
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/fire.mp3",
+          "duration": 4.399999998509884,
+          "transferSize": 126890,
+          "decodedBodySize": 126590
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/audition/vendor-maenavarro-new-10s.mp3",
+          "duration": 4.5,
+          "transferSize": 81250,
+          "decodedBodySize": 80950
+        }
+      ]
+    },
+    {
+      "quality": "high",
+      "bootMs": 1066.1997499999998,
+      "freshContext": true,
+      "cacheLimit": "OS/browser-driver cache not controlled",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:60422/@vite/client",
+          "duration": 9.699999995529652,
+          "transferSize": 222074,
+          "decodedBodySize": 221774
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/main.js",
+          "duration": 13.600000001490116,
+          "transferSize": 197804,
+          "decodedBodySize": 197504
+        },
+        {
+          "name": "https://fonts.googleapis.com/css2?family=VT323&display=swap",
+          "duration": 148.70000000298023,
+          "transferSize": 759,
+          "decodedBodySize": 1227
+        },
+        {
+          "name": "http://127.0.0.1:60422/@fs/Users/doandothanhdanh/Desktop/ZAH_CODE/main_project/backrooms-game/node_modules/vite/dist/client/env.mjs",
+          "duration": 3.2000000029802322,
+          "transferSize": 3778,
+          "decodedBodySize": 3478
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three.js?v=0e6388e4",
+          "duration": 2.1999999955296516,
+          "transferSize": 45970,
+          "decodedBodySize": 45670
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/style.css",
+          "duration": 2.5999999940395355,
+          "transferSize": 34857,
+          "decodedBodySize": 34557
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/audio.js",
+          "duration": 7.199999995529652,
+          "transferSize": 144093,
+          "decodedBodySize": 143793
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/transport-diagnostics.js",
+          "duration": 3.3000000044703484,
+          "transferSize": 8483,
+          "decodedBodySize": 8183
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/contract.js",
+          "duration": 3.7000000029802322,
+          "transferSize": 4654,
+          "decodedBodySize": 4354
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/input.js",
+          "duration": 12,
+          "transferSize": 49354,
+          "decodedBodySize": 49054
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/world.js",
+          "duration": 21.30000000447035,
+          "transferSize": 237823,
+          "decodedBodySize": 237523
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/level.js",
+          "duration": 31.100000001490116,
+          "transferSize": 246394,
+          "decodedBodySize": 246094
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/providers.js",
+          "duration": 7.700000002980232,
+          "transferSize": 11131,
+          "decodedBodySize": 10831
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon.js",
+          "duration": 10.200000002980232,
+          "transferSize": 80977,
+          "decodedBodySize": 80677
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/net.js",
+          "duration": 14.100000001490116,
+          "transferSize": 118537,
+          "decodedBodySize": 118237
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/voice.js",
+          "duration": 15.300000004470348,
+          "transferSize": 91116,
+          "decodedBodySize": 90816
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/game.js",
+          "duration": 16.80000000447035,
+          "transferSize": 98879,
+          "decodedBodySize": 98579
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/postfx.js",
+          "duration": 18.600000001490116,
+          "transferSize": 37980,
+          "decodedBodySize": 37680
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/rng.js",
+          "duration": 21.899999998509884,
+          "transferSize": 5218,
+          "decodedBodySize": 4918
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/config.js",
+          "duration": 25.80000000447035,
+          "transferSize": 27022,
+          "decodedBodySize": 26722
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/i18n.js",
+          "duration": 25.30000000447035,
+          "transferSize": 179733,
+          "decodedBodySize": 179433
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/geography.js",
+          "duration": 26.700000002980232,
+          "transferSize": 32456,
+          "decodedBodySize": 32156
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/render/quality.js",
+          "duration": 27,
+          "transferSize": 9468,
+          "decodedBodySize": 9168
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/culling.js",
+          "duration": 32.100000001490116,
+          "transferSize": 42500,
+          "decodedBodySize": 42200
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three.module-CLUrgGcK.js?v=4635320e",
+          "duration": 75.5,
+          "transferSize": 5966397,
+          "decodedBodySize": 5966097
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_libs_meshopt___decoder__module__js.js?v=9f01aab4",
+          "duration": 52.19999999552965,
+          "transferSize": 75444,
+          "decodedBodySize": 75144
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_loaders_GLTFLoader__js.js?v=a4689866",
+          "duration": 51.899999998509884,
+          "transferSize": 344780,
+          "decodedBodySize": 344480
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_utils_BufferGeometryUtils__js.js?v=0a7d24df",
+          "duration": 53.099999994039536,
+          "transferSize": 112092,
+          "decodedBodySize": 111792
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-show.js",
+          "duration": 53.69999999552965,
+          "transferSize": 4703,
+          "decodedBodySize": 4403
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-water.js",
+          "duration": 55.099999994039536,
+          "transferSize": 18056,
+          "decodedBodySize": 17756
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-head.js",
+          "duration": 56.099999994039536,
+          "transferSize": 61217,
+          "decodedBodySize": 60917
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/dragon-night.js",
+          "duration": 56.80000000447035,
+          "transferSize": 22135,
+          "decodedBodySize": 21835
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/peerjs.js?v=840f166a",
+          "duration": 57.399999998509884,
+          "transferSize": 797598,
+          "decodedBodySize": 797298
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/network/session.js",
+          "duration": 58,
+          "transferSize": 36610,
+          "decodedBodySize": 36310
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/network/protocol.js",
+          "duration": 64.39999999850988,
+          "transferSize": 14415,
+          "decodedBodySize": 14115
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/adapters.js",
+          "duration": 62.600000001490116,
+          "transferSize": 5498,
+          "decodedBodySize": 5198
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/authority.js",
+          "duration": 62.30000000447035,
+          "transferSize": 71903,
+          "decodedBodySize": 71603
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/validation.js",
+          "duration": 63.20000000298023,
+          "transferSize": 31634,
+          "decodedBodySize": 31334
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/ui.js",
+          "duration": 64.39999999850988,
+          "transferSize": 73972,
+          "decodedBodySize": 73672
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/player.js",
+          "duration": 65.70000000298023,
+          "transferSize": 43914,
+          "decodedBodySize": 43614
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/monsterAI.js",
+          "duration": 66.20000000298023,
+          "transferSize": 21849,
+          "decodedBodySize": 21549
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/navigation.js",
+          "duration": 66.60000000149012,
+          "transferSize": 9510,
+          "decodedBodySize": 9210
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/quest-props.js",
+          "duration": 66.79999999701977,
+          "transferSize": 3379,
+          "decodedBodySize": 3079
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/quest.js",
+          "duration": 67.29999999701977,
+          "transferSize": 25165,
+          "decodedBodySize": 24865
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/text.js",
+          "duration": 67.70000000298023,
+          "transferSize": 14771,
+          "decodedBodySize": 14471
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/interp.js",
+          "duration": 68.39999999850988,
+          "transferSize": 17770,
+          "decodedBodySize": 17470
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_postprocessing_EffectComposer__js.js?v=dfd45ecd",
+          "duration": 67.59999999403954,
+          "transferSize": 40745,
+          "decodedBodySize": 40445
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_postprocessing_RenderPass__js.js?v=ce4693d7",
+          "duration": 67.89999999850988,
+          "transferSize": 12741,
+          "decodedBodySize": 12441
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_postprocessing_ShaderPass__js.js?v=e7b4e53e",
+          "duration": 68.29999999701977,
+          "transferSize": 9970,
+          "decodedBodySize": 9670
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/analog.js",
+          "duration": 68.59999999403954,
+          "transferSize": 19043,
+          "decodedBodySize": 18743
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/realism-assets.js",
+          "duration": 65.30000000447035,
+          "transferSize": 13683,
+          "decodedBodySize": 13383
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/textures.js",
+          "duration": 66.40000000596046,
+          "transferSize": 61644,
+          "decodedBodySize": 61344
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/sky.js",
+          "duration": 67.40000000596046,
+          "transferSize": 88272,
+          "decodedBodySize": 87972
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/city.js",
+          "duration": 69.70000000298023,
+          "transferSize": 260309,
+          "decodedBodySize": 260009
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/landmarks.js",
+          "duration": 70.40000000596046,
+          "transferSize": 64092,
+          "decodedBodySize": 63792
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/frontages.js",
+          "duration": 70.70000000298023,
+          "transferSize": 15283,
+          "decodedBodySize": 14983
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/drops.js",
+          "duration": 71.5,
+          "transferSize": 15054,
+          "decodedBodySize": 14754
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/scooter.js",
+          "duration": 72.30000000447035,
+          "transferSize": 26161,
+          "decodedBodySize": 25861
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/park-props.js",
+          "duration": 72.90000000596046,
+          "transferSize": 49845,
+          "decodedBodySize": 49545
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/apparitions.js",
+          "duration": 73.20000000298023,
+          "transferSize": 27394,
+          "decodedBodySize": 27094
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/night-look.js",
+          "duration": 74.80000000447035,
+          "transferSize": 37403,
+          "decodedBodySize": 37103
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/shrines.js",
+          "duration": 74.5,
+          "transferSize": 122596,
+          "decodedBodySize": 122296
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/render/static-instances.js",
+          "duration": 75.10000000149012,
+          "transferSize": 11413,
+          "decodedBodySize": 11113
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/foliage.js",
+          "duration": 76.39999999850988,
+          "transferSize": 4873,
+          "decodedBodySize": 4573
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/shell-copy.js",
+          "duration": 73.09999999403954,
+          "transferSize": 29540,
+          "decodedBodySize": 29240
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/vietnam/content.js",
+          "duration": 73.5,
+          "transferSize": 19725,
+          "decodedBodySize": 19425
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/map-data.js",
+          "duration": 73.20000000298023,
+          "transferSize": 12701,
+          "decodedBodySize": 12401
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/landmark-data.js",
+          "duration": 68.29999999701977,
+          "transferSize": 9198,
+          "decodedBodySize": 8898
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/street-layout.js",
+          "duration": 68.5,
+          "transferSize": 9498,
+          "decodedBodySize": 9198
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/object-placement.js",
+          "duration": 69.20000000298023,
+          "transferSize": 22929,
+          "decodedBodySize": 22629
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/quest-sites.js",
+          "duration": 69.89999999850988,
+          "transferSize": 66373,
+          "decodedBodySize": 66073
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/ground-surface.js",
+          "duration": 70.10000000149012,
+          "transferSize": 20440,
+          "decodedBodySize": 20140
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/street-space.js",
+          "duration": 70.80000000447035,
+          "transferSize": 45785,
+          "decodedBodySize": 45485
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/map/layout.js",
+          "duration": 71,
+          "transferSize": 13028,
+          "decodedBodySize": 12728
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/three_addons_utils_SkeletonUtils__js.js?v=0419a752",
+          "duration": 40.5,
+          "transferSize": 34053,
+          "decodedBodySize": 33753
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/dragon-head-profiles.js",
+          "duration": 37.30000000447035,
+          "transferSize": 32289,
+          "decodedBodySize": 31989
+        },
+        {
+          "name": "http://127.0.0.1:60422/raw/verification/s04-render/actual-game-80c20f95/vite-cache/deps/Pass-BiB_5V_u.js?v=4635320e",
+          "duration": 18.19999999552965,
+          "transferSize": 12220,
+          "decodedBodySize": 11920
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/building-massing.js",
+          "duration": 12,
+          "transferSize": 24715,
+          "decodedBodySize": 24415
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/geometry.js",
+          "duration": 12.100000001490116,
+          "transferSize": 5366,
+          "decodedBodySize": 5066
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/skyline-landmarks.js",
+          "duration": 12.700000002980232,
+          "transferSize": 31715,
+          "decodedBodySize": 31415
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/vietnam/signage.js",
+          "duration": 12.899999998509884,
+          "transferSize": 14825,
+          "decodedBodySize": 14525
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/item-models.js",
+          "duration": 13.299999997019768,
+          "transferSize": 47698,
+          "decodedBodySize": 47398
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/copy.js",
+          "duration": 8.299999997019768,
+          "transferSize": 21243,
+          "decodedBodySize": 20943
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/web-demo/vietnam/night1-base.json?import",
+          "duration": 10,
+          "transferSize": 118428,
+          "decodedBodySize": 118128
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/rings.js",
+          "duration": 9.899999998509884,
+          "transferSize": 8944,
+          "decodedBodySize": 8644
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/data/danang-map.json",
+          "duration": 7.700000002980232,
+          "transferSize": 1770533,
+          "decodedBodySize": 1770233
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/data/danang-streets.json",
+          "duration": 12.800000004470348,
+          "transferSize": 5234752,
+          "decodedBodySize": 5234452
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/index.js",
+          "duration": 3,
+          "transferSize": 103863,
+          "decodedBodySize": 103563
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/catalog.js",
+          "duration": 2.399999998509884,
+          "transferSize": 22408,
+          "decodedBodySize": 22108
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/inventory.js",
+          "duration": 2.7999999970197678,
+          "transferSize": 17960,
+          "decodedBodySize": 17660
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/economy/concurrency.js",
+          "duration": 3.100000001490116,
+          "transferSize": 20220,
+          "decodedBodySize": 19920
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/index.js",
+          "duration": 0.5,
+          "transferSize": 1714,
+          "decodedBodySize": 1414
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/view.js",
+          "duration": 1.5999999940395355,
+          "transferSize": 18222,
+          "decodedBodySize": 17922
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/state.js",
+          "duration": 1.0999999940395355,
+          "transferSize": 71947,
+          "decodedBodySize": 71647
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/ritual/props.js",
+          "duration": 2.2999999970197678,
+          "transferSize": 45462,
+          "decodedBodySize": 45162
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/index.js",
+          "duration": 0.6000000014901161,
+          "transferSize": 1976,
+          "decodedBodySize": 1676
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/simulation.js",
+          "duration": 1.3000000044703484,
+          "transferSize": 88082,
+          "decodedBodySize": 87782
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/view.js",
+          "duration": 1.7000000029802322,
+          "transferSize": 42195,
+          "decodedBodySize": 41895
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/interpolation.js",
+          "duration": 2.2000000029802322,
+          "transferSize": 20701,
+          "decodedBodySize": 20401
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/street/routes.js",
+          "duration": 0.6999999955296516,
+          "transferSize": 16090,
+          "decodedBodySize": 15790
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/index.js",
+          "duration": 0.5,
+          "transferSize": 21110,
+          "decodedBodySize": 20810
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/validation.js",
+          "duration": 1,
+          "transferSize": 50018,
+          "decodedBodySize": 49718
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/authority.js",
+          "duration": 1.5,
+          "transferSize": 30934,
+          "decodedBodySize": 30634
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/snapshots.js",
+          "duration": 1.7999999970197678,
+          "transferSize": 8150,
+          "decodedBodySize": 7850
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/payloads.js",
+          "duration": 2,
+          "transferSize": 12022,
+          "decodedBodySize": 11722
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/sections.js",
+          "duration": 2.5,
+          "transferSize": 41654,
+          "decodedBodySize": 41354
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/cues.js",
+          "duration": 2.7999999970197678,
+          "transferSize": 12571,
+          "decodedBodySize": 12271
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/network/fuel.js",
+          "duration": 3.100000001490116,
+          "transferSize": 10226,
+          "decodedBodySize": 9926
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/actors/index.js",
+          "duration": 0.6000000014901161,
+          "transferSize": 44013,
+          "decodedBodySize": 43713
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/actors/vehicle.js",
+          "duration": 0.7999999970197678,
+          "transferSize": 63135,
+          "decodedBodySize": 62835
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/anchors.js",
+          "duration": 0.8000000044703484,
+          "transferSize": 41200,
+          "decodedBodySize": 40900
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/routes.js",
+          "duration": 0.3999999985098839,
+          "transferSize": 9153,
+          "decodedBodySize": 8853
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/queries.js",
+          "duration": 0.5,
+          "transferSize": 8434,
+          "decodedBodySize": 8134
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/fuel.js",
+          "duration": 0.3999999985098839,
+          "transferSize": 11335,
+          "decodedBodySize": 11035
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/city/economy-view.js",
+          "duration": 0.7999999970197678,
+          "transferSize": 64787,
+          "decodedBodySize": 64487
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/gameplay/world-fuel.js",
+          "duration": 0.7000000029802322,
+          "transferSize": 51991,
+          "decodedBodySize": 51691
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/index.js",
+          "duration": 0.5,
+          "transferSize": 2022,
+          "decodedBodySize": 1722
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/flashlights.js",
+          "duration": 0.6000000014901161,
+          "transferSize": 32548,
+          "decodedBodySize": 32248
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/visibility.js",
+          "duration": 0.9000000059604645,
+          "transferSize": 2791,
+          "decodedBodySize": 2491
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/render/torch-materials.js",
+          "duration": 1.3000000044703484,
+          "transferSize": 17553,
+          "decodedBodySize": 17253
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/index.js",
+          "duration": 0.8000000044703484,
+          "transferSize": 56410,
+          "decodedBodySize": 56110
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/manifest.js",
+          "duration": 0.3999999985098839,
+          "transferSize": 6519,
+          "decodedBodySize": 6219
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/props/index.js",
+          "duration": 0.6999999955296516,
+          "transferSize": 42330,
+          "decodedBodySize": 42030
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/index.js",
+          "duration": 0.7000000029802322,
+          "transferSize": 8010,
+          "decodedBodySize": 7710
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/sources.js",
+          "duration": 1,
+          "transferSize": 27515,
+          "decodedBodySize": 27215
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/items.js",
+          "duration": 1.7000000029802322,
+          "transferSize": 49949,
+          "decodedBodySize": 49649
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/recipe.js",
+          "duration": 2,
+          "transferSize": 23118,
+          "decodedBodySize": 22818
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/dialogue.js",
+          "duration": 2.7000000029802322,
+          "transferSize": 67993,
+          "decodedBodySize": 67693
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/claude/catalog/validate.js",
+          "duration": 3.5,
+          "transferSize": 91150,
+          "decodedBodySize": 90850
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step0.mp3",
+          "duration": 2.899999998509884,
+          "transferSize": 3166,
+          "decodedBodySize": 2866
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step1.mp3",
+          "duration": 3,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step2.mp3",
+          "duration": 3,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step3.mp3",
+          "duration": 3.399999998509884,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/step4.mp3",
+          "duration": 3.5,
+          "transferSize": 2852,
+          "decodedBodySize": 2552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan1.mp3",
+          "duration": 3.5,
+          "transferSize": 37647,
+          "decodedBodySize": 37347
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan2.mp3",
+          "duration": 4.299999997019768,
+          "transferSize": 63352,
+          "decodedBodySize": 63052
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan3.mp3",
+          "duration": 5.9000000059604645,
+          "transferSize": 70248,
+          "decodedBodySize": 69948
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan4.mp3",
+          "duration": 5.700000002980232,
+          "transferSize": 60844,
+          "decodedBodySize": 60544
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/moan5.mp3",
+          "duration": 6.5,
+          "transferSize": 22287,
+          "decodedBodySize": 21987
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/squeal.mp3",
+          "duration": 7.300000004470348,
+          "transferSize": 74323,
+          "decodedBodySize": 74023
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/fscream1.mp3",
+          "duration": 7,
+          "transferSize": 16018,
+          "decodedBodySize": 15718
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/fscream2.mp3",
+          "duration": 10.300000004470348,
+          "transferSize": 14451,
+          "decodedBodySize": 14151
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/fscream3.mp3",
+          "duration": 10.399999998509884,
+          "transferSize": 14451,
+          "decodedBodySize": 14151
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/howl.mp3",
+          "duration": 11.100000001490116,
+          "transferSize": 9561,
+          "decodedBodySize": 9261
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird1.mp3",
+          "duration": 11.5,
+          "transferSize": 8409,
+          "decodedBodySize": 8109
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird2.mp3",
+          "duration": 12.299999997019768,
+          "transferSize": 6681,
+          "decodedBodySize": 6381
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird3.mp3",
+          "duration": 12.299999997019768,
+          "transferSize": 5817,
+          "decodedBodySize": 5517
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird4.mp3",
+          "duration": 14.399999998509884,
+          "transferSize": 4665,
+          "decodedBodySize": 4365
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/weird5.mp3",
+          "duration": 14.5,
+          "transferSize": 9273,
+          "decodedBodySize": 8973
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/bark1.mp3",
+          "duration": 15.200000002980232,
+          "transferSize": 5817,
+          "decodedBodySize": 5517
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/bark2.mp3",
+          "duration": 15.399999998509884,
+          "transferSize": 6681,
+          "decodedBodySize": 6381
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/latch.mp3",
+          "duration": 15.899999998509884,
+          "transferSize": 4089,
+          "decodedBodySize": 3789
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/click.mp3",
+          "duration": 16.299999997019768,
+          "transferSize": 6393,
+          "decodedBodySize": 6093
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/creak1.mp3",
+          "duration": 16.5,
+          "transferSize": 8985,
+          "decodedBodySize": 8685
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/creak2.mp3",
+          "duration": 16.799999997019768,
+          "transferSize": 11001,
+          "decodedBodySize": 10701
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/dooropen.mp3",
+          "duration": 17.399999998509884,
+          "transferSize": 12153,
+          "decodedBodySize": 11853
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/doorclose.mp3",
+          "duration": 17.599999994039536,
+          "transferSize": 9273,
+          "decodedBodySize": 8973
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/metalhit.mp3",
+          "duration": 18.399999998509884,
+          "transferSize": 3166,
+          "decodedBodySize": 2866
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/metallight.mp3",
+          "duration": 19.200000002980232,
+          "transferSize": 4106,
+          "decodedBodySize": 3806
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/bell.mp3",
+          "duration": 19.700000002980232,
+          "transferSize": 18839,
+          "decodedBodySize": 18539
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch1.mp3",
+          "duration": 19.5,
+          "transferSize": 1285,
+          "decodedBodySize": 985
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch2.mp3",
+          "duration": 20.100000001490116,
+          "transferSize": 1598,
+          "decodedBodySize": 1298
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch3.mp3",
+          "duration": 20.100000001490116,
+          "transferSize": 1285,
+          "decodedBodySize": 985
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/glitch4.mp3",
+          "duration": 21.30000000447035,
+          "transferSize": 1285,
+          "decodedBodySize": 985
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/uiclick.mp3",
+          "duration": 21.200000002980232,
+          "transferSize": 2225,
+          "decodedBodySize": 1925
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/uiselect.mp3",
+          "duration": 22.100000001490116,
+          "transferSize": 1598,
+          "decodedBodySize": 1298
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/pickup.mp3",
+          "duration": 22.19999999552965,
+          "transferSize": 7554,
+          "decodedBodySize": 7254
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/sfx/uierror.mp3",
+          "duration": 22.69999999552965,
+          "transferSize": 2225,
+          "decodedBodySize": 1925
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/models/cau-rong.glb",
+          "duration": 35.79999999701977,
+          "transferSize": 3108992,
+          "decodedBodySize": 3108692
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/actors/pursuer-low.glb",
+          "duration": 28.600000001490116,
+          "transferSize": 1487108,
+          "decodedBodySize": 1486808
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/actors/pursuer-high.glb",
+          "duration": 49.5,
+          "transferSize": 4462852,
+          "decodedBodySize": 4462552
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/models/realism/player.glb",
+          "duration": 92.20000000298023,
+          "transferSize": 8625404,
+          "decodedBodySize": 8625104
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/street.glb",
+          "duration": 22.400000005960464,
+          "transferSize": 206672,
+          "decodedBodySize": 206372
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/kitchen.glb",
+          "duration": 31.80000000447035,
+          "transferSize": 780676,
+          "decodedBodySize": 780376
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/food.glb",
+          "duration": 31.600000001490116,
+          "transferSize": 1515484,
+          "decodedBodySize": 1515184
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/miquang/claude/altar.glb",
+          "duration": 39.20000000298023,
+          "transferSize": 991164,
+          "decodedBodySize": 990864
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/road_color.jpg",
+          "duration": 36.20000000298023,
+          "transferSize": 63396,
+          "decodedBodySize": 63096
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/road_normal.jpg",
+          "duration": 37.600000001490116,
+          "transferSize": 346865,
+          "decodedBodySize": 346565
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/road_rough.jpg",
+          "duration": 40.100000001490116,
+          "transferSize": 174018,
+          "decodedBodySize": 173718
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/paving_color.jpg",
+          "duration": 41.600000001490116,
+          "transferSize": 151451,
+          "decodedBodySize": 151151
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/paving_rough.jpg",
+          "duration": 43.100000001490116,
+          "transferSize": 100018,
+          "decodedBodySize": 99718
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/paving_normal.jpg",
+          "duration": 47,
+          "transferSize": 355888,
+          "decodedBodySize": 355588
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/plaster_color.jpg",
+          "duration": 47.899999998509884,
+          "transferSize": 219227,
+          "decodedBodySize": 218927
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/plaster_rough.jpg",
+          "duration": 49.899999998509884,
+          "transferSize": 64444,
+          "decodedBodySize": 64144
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/concrete_color.jpg",
+          "duration": 51.79999999701977,
+          "transferSize": 57545,
+          "decodedBodySize": 57245
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/plaster_normal.jpg",
+          "duration": 72.19999999552965,
+          "transferSize": 576987,
+          "decodedBodySize": 576687
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/concrete_normal.jpg",
+          "duration": 71.60000000149012,
+          "transferSize": 181601,
+          "decodedBodySize": 181301
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/concrete_rough.jpg",
+          "duration": 68.59999999403954,
+          "transferSize": 46214,
+          "decodedBodySize": 45914
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/steel_color.jpg",
+          "duration": 71.69999999552965,
+          "transferSize": 96579,
+          "decodedBodySize": 96279
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/steel_normal.jpg",
+          "duration": 72.29999999701977,
+          "transferSize": 92193,
+          "decodedBodySize": 91893
+        },
+        {
+          "name": "http://127.0.0.1:60422/assets/tex/steel_rough.jpg",
+          "duration": 76.09999999403954,
+          "transferSize": 136317,
+          "decodedBodySize": 136017
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/simmer.mp3",
+          "duration": 3.5,
+          "transferSize": 112929,
+          "decodedBodySize": 112629
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/fire.mp3",
+          "duration": 3.600000001490116,
+          "transferSize": 126890,
+          "decodedBodySize": 126590
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/river.mp3",
+          "duration": 3.7000000029802322,
+          "transferSize": 168941,
+          "decodedBodySize": 168641
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/wind.mp3",
+          "duration": 3.899999998509884,
+          "transferSize": 196997,
+          "decodedBodySize": 196697
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/assets/motorbike.mp3",
+          "duration": 3.100000001490116,
+          "transferSize": 37682,
+          "decodedBodySize": 37382
+        },
+        {
+          "name": "http://127.0.0.1:60422/src/miquang/audio/audition/vendor-maenavarro-new-10s.mp3",
+          "duration": 3.600000001490116,
+          "transferSize": 81250,
+          "decodedBodySize": 80950
+        }
+      ]
+    }
+  ],
+  "status": "completed"
+}

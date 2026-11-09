@@ -1,5 +1,7 @@
 # Next actual-Game render benchmark — CPU preparation only
 
+Latest status: the separately authorized corrected matrix on80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6 completed12/12 cases with finite/clock/AI/street/path guards. See S04-ACTUAL-GAME-RESULTS.md and its new GPU-DONE marker. No more GPU work planned. Earlier preparation/invalidated-attempt notes below remain historical.
+
 Status update: the first authorized attempt on be83337 was stopped and INVALIDATED due to a street-coordinate instrumentation bug. See S04-ACTUAL-GAME-ATTEMPT.md and S04-ACTUAL-GAME-GPU-DONE.json. CPU correction is prepared/tested; a new root grant and reviewed freeze are required. Preparation notes below describe the intended matrix, not passed GPU evidence.
 
 No new browser/GPU run. Latest assembly was inspected read-only (d6205d2 then5511a0b during preparation); these are **not** the final approved test freeze. Previous S04 static e153ad0 city measurements are not substituted for this actual V2 Game test. Wait for root's new GPU slot after S06 capture and S02 full round, and for the exact committed frozen source.
