@@ -911,10 +911,11 @@ body.ingame #scan{display:none}
   #hud, #touch { --mq-row: min(var(--row), 150px); }
   #objective.mq-guide { top: calc(var(--mq-row) + 78px); }
 }
-/* 320px wide: the inventory column reaches 168px with six long names and the map
+/* 320px wide: the inventory column reaches 186px with six long names in the
+   Linux fallback font (168px on macOS). Leave a gap below either font; the map
    buttons sit mid-screen, so the row drops and the card keeps only the task. */
 @media (pointer: coarse) and (max-width: 340px) and (orientation: portrait) {
-  #hud, #touch { --mq-row: 172px; }
-  #objective.mq-guide { width: 165px; }
+  #hud, #touch { --mq-row: 192px; }
+  #objective.mq-guide { width: 145px; }
   #objective.mq-guide .mq-guide-tag, #objective.mq-guide .mq-guide-hint, #objective.mq-guide .mq-guide-next, #objective.mq-guide .mq-guide-detail { display: none; }
 }
