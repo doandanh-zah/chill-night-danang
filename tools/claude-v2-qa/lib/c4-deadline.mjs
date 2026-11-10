@@ -14,21 +14,28 @@ export const isDeadline = (error) => error?.code === 'C4_DEADLINE';
 
 export function createBudget(name, ms) {
   const deadline = Date.now() + ms, running = new Set();
-  const remaining = () => deadline - Date.now();
+  let spent = false;
+  const remaining = () => spent ? 0 : deadline - Date.now();
   const budget = {
     name, ms, remaining,
     expired: () => remaining() <= 0,
     inFlight: () => [...running],
     // Refuses to start once spent. The abandoned call is left to settle unobserved.
     async guard(label, fn, maxMs = Infinity) {
-      const available = Math.min(maxMs, remaining());
+      const left = remaining(), available = Math.min(maxMs, left);
+      const consumesBudget = available === left;
       if (available <= 0) throw new DeadlineError(name, label, ms, true);
       running.add(label);
       let timer;
       const work = Promise.resolve().then(fn);
       work.catch(() => {});
       const timeout = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new DeadlineError(name, label, available, available >= remaining() - 1)), available);
+        timer = setTimeout(() => {
+          // Node timers can fire just before the Date clock reaches the deadline.
+          // Once the whole budget timed out, it must never admit new work again.
+          if (consumesBudget) spent = true;
+          reject(new DeadlineError(name, label, available, consumesBudget));
+        }, available);
       });
       try { return await Promise.race([work, timeout]); }
       finally { clearTimeout(timer); running.delete(label); }

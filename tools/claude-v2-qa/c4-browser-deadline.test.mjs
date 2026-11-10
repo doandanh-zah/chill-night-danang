@@ -232,6 +232,19 @@ test('[CPU module] the budget refuses new work once spent and rejects a call tha
   await assert.rejects(step.guard('thrown', async () => { throw new TypeError('x'); }, 30), TypeError);
 });
 
+test('[CPU module] a whole-budget timer stays spent even before the Date clock advances', async () => {
+  const originalNow = Date.now, fixed = originalNow();
+  let calls = 0;
+  try {
+    Date.now = () => fixed;
+    const budget = createBudget('early-timer', 5);
+    await assert.rejects(budget.guard('hung', never), (e) => isDeadline(e) && e.exhausted);
+    await assert.rejects(budget.guard('late', () => { calls++; }), isDeadline);
+    assert.equal(calls, 0);
+    assert.equal(budget.expired(), true);
+  } finally { Date.now = originalNow; }
+});
+
 test('[CPU module] the fallback refuses anything that is not a direct child and never signals a reused PID', async (t) => {
   // Recording signal: even if this guard regressed, no real process could be touched.
   const recorded = [];
