@@ -47,6 +47,8 @@ jobs:
         run: npm run verify:s03
       - name: Validate capture authority, local threat and ending lifecycle without a GPU
         run: node --test tools/s02-life-events.test.mjs tools/s02-local-threat.test.mjs tools/s02-capture-main.test.mjs tools/s02-capture-game.test.mjs tools/s02-reconnect-envelope.test.mjs tools/s02-coop-v2/lifecycle.test.mjs tools/s02-coop-v2/runner-config.test.mjs tools/s04-render/capture-game-policy.test.mjs
+      - name: Refuse missing capture evidence and enforce bounded runner cleanup
+        run: node --test tools/claude-v2-qa/c4-browser-policy.test.mjs tools/claude-v2-qa/c4-browser-deadline.test.mjs
       - name: Validate render bounds and budgets without a GPU
         run: |
           node tools/s04-render/verify.mjs
@@ -65,6 +67,7 @@ jobs:
       - name: Validate Mi Quang atomic economy and parallel kitchen altar
         run: |
           node tools/miquang-economy-test.mjs
+          node --test --test-concurrency=1 --test-name-pattern='recovery|invariants: fuzz counts' tools/claude-v2-loop/loop.test.mjs
           node --test tools/miquang-ritual-logic.test.mjs tools/miquang-ritual-view.test.mjs
           node tools/miquang-ritual-s07-smoke.mjs "$GITHUB_WORKSPACE/src/miquang/economy/index.js"
       - name: Validate analog clock torch ownership and injected catalog without GPU
@@ -75,6 +78,10 @@ jobs:
           node tools/miquang-c1-integration.mjs
           node --test tools/miquang-catalog-injection.test.mjs
           node --test tools/claude-v2-guidance/selector.test.mjs
+      - name: Validate touch HUD geometry with WebGL disabled
+        env:
+          TOUCH_FIXTURE_OUT: raw/verification/ci-touch-hud
+        run: node tools/claude-v2-guidance/touch-layout-fixture.mjs
       - name: Validate finished economy prop placement and shared resource cleanup
         run: node tools/miquang-economy-view-verify.mjs "$GITHUB_WORKSPACE"
       - name: Validate portable actor geometry skin motion and cleanup
