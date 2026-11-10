@@ -8,6 +8,8 @@ import { createEconomy, recoverPlayerEconomy, FIXTURE_ANCHORS } from '../../src/
 import { touristValuation } from '../../src/miquang/economy/catalog.js';
 import { CLAUDE_CATALOG, TEAM_SHOPPING_LIST } from '../../src/miquang/claude/catalog/index.js';
 import { ITEM_IDS, ACTION_KINDS } from '../../src/miquang/contract.js';
+import * as THREE from 'three';
+import { createEconomyView, ECONOMY_VIEW_LIMITS } from '../../src/miquang/city/economy-view.js';
 import { Bot, DT, act, altarSpot, cashSpot, createRound, dist, droppedCount, heldCount, itemsAnywhere, kitchenSpot, route, runBots, shop, shopSpot, syncLedger, validateSnapshot, walletTotal, droppedCash } from './harness.mjs';
 import { ALTAR, FUEL_ROUTES, GARNISH, KIT, STOCK, WEST, buildPartyPlan, recoverPile, soloChain } from './scripts.mjs';
 import { fuzzRound, missingRequirements, remainingRequirements } from './fuzz.mjs';
@@ -650,6 +652,39 @@ test('recovery site limit: straight-line choice on the bridge deck can be the lo
   const [siteId] = recoverySites(g);
   assert.ok(EAST_SITES.includes(siteId), 'straight-line nearest is east');
   assert.ok(route(entry, deck, cashSpot(round, 'cash-0-1')).length < route(entry, deck, cashSpot(round, siteId)).length, 'real navigation says west is the shorter walk from here');
+});
+
+// 5c. Recovery drop view ------------------------------------------------------
+test('drop view: more than eight types at one site still draws the meal, within the same budget', () => {
+  // Real capture then disconnects at one site. Finished prop factories are CPU stand-ins.
+  const round = createRound({ players: 4 }), { g, entry } = round;
+  const give = (id, items) => { for (const itemId of items) { const r = g.modules.economy.applyInventoryTransaction(g.run.economy, { give: [{ ownerId: id, itemId, qty: 1 }] }); assert.equal(r.accepted, true, r.reason); g.run.economy = r.state; } };
+  give('p0', ['mi_quang', 'pork', 'shrimp', 'herbs', 'peanuts']);
+  give('p1', ['pot', 'bowl_set', 'firewood', 'stove_frame', 'lighter', 'incense']);
+  give('p2', ['candles', 'flowers', 'seasoning']);
+  g.run.economy.wallets.p0 = 5000;
+  teleport(round, 'p0', cashSpot(round, 'cash-0-0'));
+  assert.equal(g.loseTeamLife({ eventId: 'view:carrier', reason: 'ghost_capture', actorId: 'p0', at: g.now }).accepted, true);
+  const siteId = Object.values(g.run.economy.drops).find(d => d.itemId === 'mi_quang').siteId;
+  for (const id of ['p1', 'p2']) { teleport(round, id, cashSpot(round, siteId)); g.playerUnavailable(id); }
+  assert.equal(Object.values(g.run.economy.drops).filter(d => d.siteId === siteId).length, 15);
+  let created = 0;
+  const scene = new THREE.Scene(), view = createEconomyView({
+    scene, anchors: round.anchors, assets: {}, heightAt: (x, z) => entry.level.visualHeightAt(x, z),
+    createItemVisual: ({ itemId }) => { created++; return { root: Object.assign(new THREE.Mesh(new THREE.BoxGeometry(.1, .1, .1), new THREE.MeshBasicMaterial()), { name: itemId }), dispose() {} }; },
+    createCanvas: () => ({ getContext: () => ({ fillRect() {}, strokeRect() {}, fillText() {} }) }),
+  });
+  const camera = cashSpot(round, siteId), snapshot = g.snapshot();
+  const drawn = () => { view.update(snapshot, 0, camera); const seen = []; view.root.traverse(o => { if (o.name.startsWith('economy-drop-slot') && o.visible) seen.push(o.userData.itemId); }); return seen; };
+  const first = drawn();
+  assert.ok(first.includes('mi_quang'), `meal drawn, got ${first}`);
+  assert.equal(first.length, ECONOMY_VIEW_LIMITS.dropsPerSite);
+  assert.equal(view.diagnostics().omittedDrops, 7);
+  assert.equal(view.diagnostics().dropSlots, ECONOMY_VIEW_LIMITS.drops, 'pool was not enlarged');
+  const instances = created;
+  for (let i = 0; i < 40; i++) assert.deepEqual(drawn(), first, 'stable selection');
+  assert.equal(created, instances, 'pooled instances reused');
+  view.dispose();
 });
 
 // 6. Real map interaction points ----------------------------------------------
