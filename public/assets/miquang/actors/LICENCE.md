@@ -23,3 +23,5 @@ Photo reference only: https://soha.vn/chang-trai-ban-banh-bao-dao-gay-sot-voi-nh
 Player and tourist currently reuse the existing `assets/models/realism/player.glb`, unchanged. Its separate `player.licence.json` documents MakeHuman/MPFB/system assets and existing Quaternius motion as CC0. This is a development fallback, not the newly requested player model; no new selected player file was found in `glb new` or approved model-selection documents at this checkpoint. No N1/Cô Ba asset is included in this package.
 
 Low derivative follow-up: skin weights on the body left calf were transferred from the matching High surface (45 vertices). Geometry, UVs, materials, embedded images, bind matrices and all animation clips are unchanged; no new model or source motion was substituted.
+
+Runtime locomotion follow-up: S06 authored suspended-pursuit key poses in `src/miquang/actors/authored-glide.js`, baked to Three AnimationClips at bundle load. Source GLBs, original idle/capture/death clips and skin/geometry are unchanged. This is original authored motion, not source-supplied mocap.

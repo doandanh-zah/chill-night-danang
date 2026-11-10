@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import {createPursuerAnimation, createPursuerPresentation} from '../../src/miquang/actors/pursuer-motion.js';
 import {createMiquangActor, loadMiquangCharacterAssets} from '../../src/miquang/actors/index.js';
 import {cpuGLTF} from './verify.mjs';
+import {authorPursuerGlide} from '../../src/miquang/actors/authored-glide.js';
+import {createThighClothProbe} from './robe-checks.mjs';
 
 const sameQuaternion = (a, b) => a.toArray().every((v, i) => Math.abs(v - b.toArray()[i]) < 1e-10);
 
@@ -63,6 +65,7 @@ test('turn presentation follows the short arc, converges, and resets at a discon
   let stoppedPose;
   for (let i = 0; i < 90; i++) stoppedPose = stopped.update(0, 'run', 4.5, 1 / 60, false, 0);
   assert.ok(stoppedPose.amount < .0001, 'blocked root suppresses the large shuffle despite intended AI speed');
+  assert.equal(stoppedPose.animation,'idle','confirmed stop blends to the original idle');
 });
 
 test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and bounded skin', async () => {
@@ -126,4 +129,36 @@ test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and
   }
   a.dispose(); b.dispose(); assets.dispose();
   assert.equal(assets.activeActors, 0); assert.equal(assets.disposed, true);
+});
+
+test('authored glide loops are closed, deterministic, articulated and independent of original capture/portrait', async () => {
+  for(const lod of ['high','low']){
+    const gltf=await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`),before=gltf.animations.map(c=>c.toJSON());
+    const clips=authorPursuerGlide(gltf.scene),again=authorPursuerGlide(gltf.scene);
+    assert.deepEqual(gltf.animations.map(c=>c.toJSON()),before,'source idle/capture/death and all GLB motions are untouched');
+    assert.equal(clips.walk.duration,3);assert.equal(clips.run.duration,1.8);
+    for(const [name,clip]of Object.entries(clips))for(const [i,track]of clip.tracks.entries()){
+      assert.ok([...track.values].every(Number.isFinite));assert.deepEqual(track.values,again[name].tracks[i].values);
+      const size=track.getValueSize();assert.deepEqual([...track.values.slice(0,size)],[...track.values.slice(-size)],'no loop seam');
+      if(track.ValueTypeName==='quaternion')for(let k=0;k<track.values.length;k+=4)assert.ok(Math.abs(Math.hypot(...track.values.slice(k,k+4))-1)<1e-5);
+    }
+    const head=clips.run.tracks.find(t=>t.name==='Head.quaternion');
+    const q0=new THREE.Quaternion().fromArray(head.values),angles=[];for(let i=0;i<head.values.length;i+=4)angles.push(q0.angleTo(new THREE.Quaternion().fromArray(head.values,i)));
+    assert.ok(Math.max(...angles)>.15,'head has authored orientation changes, not just vertical translation');
+    const mixer=new THREE.AnimationMixer(gltf.scene),actions={walk:mixer.clipAction(clips.walk)},player=createPursuerAnimation(mixer,actions);
+    player.play('walk');for(let i=0;i<120;i++)player.update(1/60,1.8);const slow=actions.walk.getEffectiveTimeScale();
+    for(let i=0;i<120;i++)player.update(1/60,3);assert.ok(actions.walk.getEffectiveTimeScale()>slow,'tempo follows observed travel');
+    mixer.stopAllAction();mixer.uncacheRoot(gltf.scene);
+  }
+});
+
+test('hover-relative cloth probe removes common lift but still rejects real body/cloth penetration', async () => {
+  const gltf=await cpuGLTF('public/assets/miquang/actors/pursuer-low.glb'),root=gltf.scene;
+  const probe=createThighClothProbe(root,{frame:root,followHips:true}),before=probe();
+  root.getObjectByName('Hips').position.y+=.12;root.updateMatrixWorld(true);const lifted=probe();
+  assert.ok(Math.abs(before.maxPenetration-lifted.maxPenetration)<1e-6);assert.equal(before.tested,lifted.tested);
+  root.traverse(mesh=>{if(!mesh.isSkinnedMesh||!mesh.material.name.includes('25'))return;
+    const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+.03);
+  });root.updateMatrixWorld(true);
+  assert.ok(probe().maxPenetration>.02,'lift normalization cannot hide a real relative surface defect');
 });

@@ -99,3 +99,21 @@ The motion profile renders only Low at6m and3m, capped120s per source, and saves
 Optional CPU assembly after capture: `ffmpeg -framerate 24 -i motion-6m-%03d.png -c:v libx264 -pix_fmt yuv420p motion-6m.mp4` (likewise3m). Label every sequence SYNTHETIC ASSET VISUAL, never Game/AI/lives/round acceptance. No High/multi-quality benchmark is added. CPU syntax, a renderer-spy VM and --prepare were checked; no native appearance is established by preparation.
 
 One granted pair completed:188 native PNG frames per source, no errors, source hashes matched and browser/Vite cleanup confirmed. The matched3m sheet shows small upper-body changes; leg cadence is still unconvincing, so natural gait/skin acceptance remains open. See [S04 synthetic comparison results](../../docs/miquang-v2/S04-SYNTHETIC-588-VS90-RESULTS.md). Further native work needs a new root grant.
+
+## Suspended pursuit v1 — CPU-ready, new native grant required
+
+The actor now authors three normal AnimationClips from six fixed key poses in `src/miquang/actors/authored-glide.js`. Patrol is a 3 s suspension; chase is a 1.8 s asymmetric reach/hang cycle. Source GLBs/skin and original idle/capture/death remain unchanged. The previous procedural shuffle overlay is removed. This is intentional hover, not a claim of convincing human gait.
+
+Reuse `matched-travel-90d0e25.json` so root travel and follow-camera input are shared with previous comparisons. `S06_MOTION_VIEW_ANGLE=0` is frontal;45 is three-quarter. One declared angle per invocation keeps the prior 188-frame/source cap. Each native invocation still needs a separate root grant matching the new runtime SHA, clean source and a new output directory. No launch is authorized by this README.
+
+CPU-only preparation (source must already be committed):
+
+```sh
+S06_CAPTURE_PROFILE=motion \
+S06_MOTION_SOURCE_REF=<exact new runtime SHA> \
+S06_MOTION_VIEW_ANGLE=45 \
+S06_MOTION_POSE_FILE=tools/miquang-actors/fixtures/matched-travel-90d0e25.json \
+node tools/miquang-actors/capture.mjs --prepare
+```
+
+The capture verifies the new authored module source as well as index/pursuer-motion. Raw and Vite-transformed response hashes remain recorded. After a source/scoped grant, inspect continuous Low at 3 m/6 m in both declared views for hand silhouette, head orientation, hovering soles, cuff/robe deformation and turn response. Actual Game still needs a normal AI approach/corner/stop/capture observation; studio stepping cannot establish that. Root retains sensory acceptance and scheduling.
