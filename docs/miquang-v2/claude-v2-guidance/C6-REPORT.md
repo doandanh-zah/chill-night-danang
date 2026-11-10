@@ -66,17 +66,21 @@ Two separate faults, measured at 844x390 before the change:
 
 Committed `touch-*.png` carry a visible `WebGL-disabled` label.
 
-### Known limits and out-of-scope findings
+### Follow-up: safe area, notices, thumb controls, keyboard
 
-Recorded by the fixture rather than counted as failures:
+Later pass on integration `14a3fce`, after the lead role moved to Claude. The items this section previously listed as out of scope are now fixed in one block at the end of `src/style.css`, and the fixture asserts them.
 
-- 800x270 with the keyboard up (135 px layout height): the sticky dialog header overlaps the focused field. `#mq-dialog` is out of scope; `scroll-padding-top` on it would fix this. Keyboard height is approximated by shrinking the layout viewport, not a real on-screen keyboard.
-- Open `#route-panel` meets `#mq-progress` at portrait 320, 360 and 390 (four viewports with the notch variant). Moving progress caused this at 360 and 390; at 320 they already met. Coarse portrait sits behind the `#rotate` notice in game.
+- `#mq-team`, `#hud #inv`, `#feed` and `#nav-guide` respect the safe area.
+- Tablets and touch hybrids keep the map and inventory buttons left of the thumb cluster. On phones in landscape that column now follows the right inset, which also fixes the 932x430 notch case.
+- `#feed` no longer overlaps the map column at 568x320 and 800x270. At 568x320 a wide wallet stays clear of `#hud #inv`.
+- Under 200 px of height the dialog title stops being sticky, so it no longer covers the focused price field.
 
-Outside the CSS scope given to C6, measured or seen in the fixture and left alone:
+Fixture on this stylesheet: 16 viewports, 112 HUD states, 9.606 assertions, 0 failures, 20 known limits. Same checks on the `14a3fce` stylesheet: 247 failures.
 
-- With notch insets, `#mq-team`, `#hud #inv`, `#nav-guide` and `#feed` stay at fixed offsets outside the safe area. `#mq-team` holds the lives and wallet, so this one matters most.
-- On tablets and the touch hybrid, the thumb buttons cover `#btn-map` and `#btn-inventory` at the bottom right (`touch-tablet-landscape-sell.png`).
-- At 568x320 and 800x270, `#feed` overlaps `#btn-map`, and at 568x320 a very long wallet runs under `#inv`.
+### Known limits
 
-Still unverified: the real Game on a phone, real safe areas, real on-screen keyboards, contrast over the lit city. C5 recovery copy is unchanged: the `ui.js` inventory note still says items return to the first cash point, and needs updating when C5 sends the new wording.
+- All 20 are coarse portrait layouts: open `#route-panel` meets `#mq-progress` at 320, 360 and 390 wide, `#feed` meets the inventory button at 320 and 360, and `#mq-team` meets `#hud #inv` on a tablet in portrait with long text. Coarse portrait sits behind the `#rotate` notice in game, so these layouts are not playable.
+- `#feed` clips long notices where it is narrow: at 568x320 and 800x270. The 800x270 case keeps 70 px so it stays above the thumb cluster.
+- Keyboard height is approximated by shrinking the layout viewport, not a real on-screen keyboard. Safe areas are emulated through CDP.
+
+Still unverified: the real Game on a phone, real safe areas, real on-screen keyboards, contrast over the lit city.

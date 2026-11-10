@@ -55,10 +55,10 @@ const longest=()=>{const g=createRound(2);setWallet(g,'p1',90000);give(g,'p0',{b
 const CASES={start:()=>STAGES.start(),sell:longest,stove:()=>STAGES.rich(),cooking:()=>STAGES.cooking(),offer:()=>STAGES.readyToOffer(),ritual:()=>STAGES.readyForRitual(),worst:worstRound};
 const states=Object.fromEntries(Object.entries(CASES).map(([name,make])=>[name,view(make())]));
 const worstLives=structuredClone(states.worst);worstLives.snapshot.teamLives=1;states.worst=worstLives;
-const FEED_LONG='Mất một mạng chung. Đồ đang ở điểm tiền đầu tiên, cả đội cùng đi lấy trước khi quay lại bếp.';
+const FEED_LONG='Mất một mạng chung. Đồ đang ở điểm tiền gần đó nhất, cả đội cùng đi lấy trước khi quay lại bếp.';
 
-// Measured and reported, not counted: each needs a change outside this stream's scope.
-const KNOWN_LIMITS=[{match:/^landscape-inapp-800x270: focused field in view/,reason:'#mq-dialog is out of scope; a 135px layout height leaves the sticky header over the field. Needs scroll-padding-top on the dialog.'},{match:/^portrait-\d+(-notch)?: route panel overlaps progress/,reason:'#route-panel is out of scope. Moving progress right makes it meet the open panel at 360 and 390 wide; at 320 they already met. Coarse portrait sits behind the #rotate notice in game.'}];
+// Measured and reported, not counted. Each entry needs a stated reason.
+const KNOWN_LIMITS=[{match:/^(portrait-\d+(-notch)?|tablet-portrait)(\/[a-z]+)?: (route panel overlaps progress|feed overlaps btn-inventory|mq-team overlaps inv)/,reason:'Coarse portrait sits behind the #rotate notice in game, so this layout is not playable.'}];
 const failures=[],known=[],results=[];let assertions=0;
 const check=(ok,label,detail)=>{assertions++;if(ok)return;const text=detail===undefined?label:`${label} ${JSON.stringify(detail)}`,limit=KNOWN_LIMITS.find(k=>k.match.test(label));if(limit)known.push({text,reason:limit.reason});else failures.push(text);};
 const intersect=(a,b)=>Math.min(a.right,b.right)-Math.max(a.x,b.x)>OVERLAP_EPS&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>OVERLAP_EPS;
@@ -140,10 +140,11 @@ try{
    if(controls.mic&&controls.menu)check(!intersect(controls.mic,controls.menu),`${label}: MIC overlaps II`);
    // Baseline-derived floors: other thumb controls must not shrink.
    if(touch&&m.coarse){const ui=parseFloat(m.ui)||1,floor={interact:68*ui,sprint:52*ui,flash:52*ui,crouch:44*ui};for(const [act,w] of Object.entries(floor))if(m.tbtns[act])check(m.tbtns[act].width>=w-0.5,`${label}: ${act} keeps its size`,{w:m.tbtns[act].width,floor:w});}
-   for(const n of ['mq-progress','mq-kitchen','mq-altar','objective'])inSafe(P[n],n);
-   const panelPairs=[['mq-progress','mq-team'],['mq-progress','objective'],['mq-progress','inv'],['mq-progress','feed'],['objective','mq-team'],['objective','inv'],['objective','nav-guide'],['objective','feed'],['objective','btn-map'],['objective','btn-inventory']];
+   for(const n of ['mq-progress','mq-kitchen','mq-altar','objective','mq-team','inv','nav-guide','feed','btn-map','btn-inventory'])inSafe(P[n],n);
+   const panelPairs=[['mq-progress','mq-team'],['mq-progress','objective'],['mq-progress','inv'],['mq-progress','feed'],['objective','mq-team'],['objective','inv'],['objective','nav-guide'],['objective','feed'],['objective','btn-map'],['objective','btn-inventory'],['feed','btn-map'],['feed','btn-inventory'],['feed','inv'],['mq-team','inv'],['inv','btn-map'],['inv','btn-inventory'],['nav-guide','btn-map'],['nav-guide','btn-inventory']];
    for(const [a,b] of panelPairs)if(P[a]&&P[b])check(!intersect(P[a],P[b]),`${label}: ${a} overlaps ${b}`,[round(P[a]),round(P[b])]);
    if(P.objective)for(const [act,r] of Object.entries(m.tbtns))if(r&&act!=='mic'&&act!=='menu')check(!intersect(P.objective,r),`${label}: guide overlaps ${act}`,[round(P.objective),round(r)]);
+   for(const [act,r] of Object.entries(m.tbtns))if(r&&act!=='mic'&&act!=='menu')for(const n of ['btn-map','btn-inventory','feed','inv'])if(P[n])check(!intersect(r,P[n]),`${label}: ${act} overlaps ${n}`,[round(r),round(P[n])]);
    results.push({viewport:tag,state:name,ui:m.ui,coarse:m.coarse,title:m.title,mic:round(m.tbtns.mic),menu:round(m.tbtns.menu),progress:round(P['mq-progress']),objective:round(P.objective)});
    if(SHOT_STATES.has(name))await shot(page,`touch-${tag}-${name}`);
   }
@@ -228,14 +229,11 @@ try{
    check(s.micCovered,`${tag}: ${screen} screen covers MIC`);
   }
 
-  // Out of this stream's CSS scope: recorded so a notch problem is visible, not asserted.
-  if(vp.inset!==NO_INSET){const m=await page.evaluate(measure);results.push({viewport:tag,state:'out-of-scope-safe-area',outside:['mq-team','inv','nav-guide','feed','btn-map','btn-inventory'].filter(n=>{const r=m.panels[n];return r&&(r.x<vp.inset.left-OVERLAP_EPS||r.right>vp.w-vp.inset.right+OVERLAP_EPS||r.y<vp.inset.top-OVERLAP_EPS||r.bottom>vp.h-vp.inset.bottom+OVERLAP_EPS);})});}
   check(errors.length===0,`${tag}: no page errors`,errors);
   await context.close();
  }
  await writeFile(join(outDir,'results.json'),JSON.stringify({assertions,failures,known,results},null,1));
- console.log(`viewports ${VIEWPORTS.length}, hud state combinations ${results.filter(r=>r.state!=='out-of-scope-safe-area').length}, assertions ${assertions}, failures ${failures.length}`);
- for(const r of results.filter(r=>r.state==='out-of-scope-safe-area'))console.log(`out of scope, outside safe area at ${r.viewport}: ${r.outside.join(', ')||'none'}`);
+ console.log(`viewports ${VIEWPORTS.length}, hud state combinations ${results.length}, assertions ${assertions}, failures ${failures.length}`);
  for(const k of known)console.log('KNOWN LIMIT',k.text,'|',k.reason);
  for(const f of failures)console.error('FAIL',f);
  process.exitCode=failures.length?1:0;
