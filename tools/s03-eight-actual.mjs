@@ -9,6 +9,75 @@ import {bounded,validateFixturePlan,sha256} from './s04-render/capture-game-poli
 import {createProbeSupervisor,publicStaticAssetPath} from './s03-production-recorder.mjs';
 import {loadQaBuild,verifyQaPin,verifyQaFiles,safeTransferLabel,addTransfer} from './s03-eight-qa-build.mjs';
 const exec=promisify(execFile);
+const resourcePhases=new Set(['source','qa-pin','ps-rss','memory-pressure','ownership','rss-parse','numeric-policy']);
+const commandCodes=new Set(['ETIMEDOUT','ENOENT','EACCES','EPERM','EIO','ENOMEM','EAGAIN','ESRCH','ENOBUFS','ERR_CHILD_PROCESS_STDIO_MAXBUFFER']);
+const commandSignals=new Set(['SIGTERM','SIGKILL','SIGINT','SIGABRT','SIGSEGV','SIGHUP']);
+const ownershipSites=new Set(['launch','launch-late','resource','pre-kill','hard-wall','cleanup-guard','launch-settlement','cleanup','browser-close']);
+const ownershipReasons=new Set(['ownership-snapshot-failed','owned-kill-failed','browser-namespace-missing','initial-ownership-missing','launch-ownership-unconfirmed']);
+const requestCodes=new Set(['ERR_ABORTED','ERR_FAILED','ERR_CONNECTION_REFUSED','ERR_CONNECTION_RESET','ERR_CONNECTION_CLOSED','ERR_CONNECTION_TIMED_OUT','ERR_TIMED_OUT',
+ 'ERR_NETWORK_CHANGED','ERR_INTERNET_DISCONNECTED','ERR_NAME_NOT_RESOLVED','ERR_HTTP2_PROTOCOL_ERROR','ERR_QUIC_PROTOCOL_ERROR','ERR_CONTENT_LENGTH_MISMATCH',
+ 'ERR_INCOMPLETE_CHUNKED_ENCODING','ERR_CACHE_MISS','ERR_BLOCKED_BY_CLIENT','ERR_SSL_PROTOCOL_ERROR'].map(c=>'net::'+c));
+// Only scalar allowlisted metadata crosses into the report. Never copy messages,
+// command/args, stdout/stderr contents, arbitrary codes or request URLs.
+export function eightCommandError(error,timeoutMs=null){
+ const bytes=value=>typeof value==='string'?Buffer.byteLength(value):Buffer.isBuffer(value)?value.length:null;
+ const size=value=>{const n=bytes(value);return n===null?null:Math.min(n,8*1024**2);};
+ return{code:Number.isInteger(error?.code)&&error.code>=0&&error.code<=255?error.code:commandCodes.has(error?.code)?error.code:error?.code==null?null:'unrecognized',
+  signal:commandSignals.has(error?.signal)?error.signal:null,killed:typeof error?.killed==='boolean'?error.killed:null,timeoutMs:timeoutMs===1000?1000:null,
+  stdoutBytes:size(error?.stdout),stderrBytes:size(error?.stderr),outputBytesCapped:[error?.stdout,error?.stderr].some(v=>(bytes(v)??0)>8*1024**2)};
+}
+export function createEightDiagnostics(report,elapsed){
+ const data=report.diagnostics={firstResourceFailure:null,lastSuccessfulResource:null,ownershipErrors:[],ownershipErrorsDropped:0};
+ const at=()=>Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.trunc(elapsed())||0));
+ return{
+  resourceFailure(phase,error){if(!data.firstResourceFailure)data.firstResourceFailure={atMs:at(),phase:resourcePhases.has(phase)?phase:'unknown',
+   ...eightCommandError(error,['ps-rss','memory-pressure','ownership'].includes(phase)?1000:null)};},
+  resourceSuccess(sample){data.lastSuccessfulResource={atMs:at(),...sample};},
+  ownershipFailure(site,reason,error){if(data.ownershipErrors.length<16)data.ownershipErrors.push({atMs:at(),site:ownershipSites.has(site)?site:'unknown',
+   reason:ownershipReasons.has(reason)?reason:'unknown',...eightCommandError(error,['ownership-snapshot-failed','owned-kill-failed'].includes(reason)?1000:null)});
+   else data.ownershipErrorsDropped=Math.min(Number.MAX_SAFE_INTEGER,data.ownershipErrorsDropped+1);},
+  requestFailure(actor,stage,assetPath,errorText){if(report.issues.length>=100)return;
+   report.issues.push({actor:Number.isInteger(actor)&&actor>=0&&actor<8?actor:null,stage:/^[a-z0-9-]{1,80}$/.test(stage)?stage:'unknown',kind:'requestfailed',
+    assetPath:typeof assetPath==='string'&&assetPath.length<=256&&/^\/assets\/[a-zA-Z0-9_./-]+$/.test(assetPath)?assetPath:undefined,
+    atMs:at(),errorCode:requestCodes.has(errorText)?errorText:'unrecognized',guardAlreadyRecorded:!!report.resourceStop});},
+ };
+}
+export function createEightOwnershipTracking({getOwned,report,diagnostics}){
+ let ownershipError;
+ const fail=(reason,site,error)=>{ownershipError=reason;diagnostics.ownershipFailure(site,reason,error);};
+ return{
+  get error(){return ownershipError;},fail,
+  snapshot(site){const owned=getOwned();if(!owned)return null;try{return owned.snapshot();}catch(error){fail('ownership-snapshot-failed',site,error);
+   if(site==='resource')diagnostics.resourceFailure('ownership',error);return null;}},
+  kill(site){try{const owned=getOwned();if(owned)report.cleanup.killedOwned=owned.kill();}catch(error){fail('owned-kill-failed',site,error);}},
+ };
+}
+// Scoped dependency injection exercises the actual resource guard on CPU. The
+// source freeze, commands/timeouts, ownership helper and policy remain unchanged.
+export function createEightResourceCheck({report,diagnostics,frozen,verifyPin,command,browserServer,ownershipSnapshot,runnerRss,killResource,ended,now=Date.now}){
+ let busy=false,lastFrozenCheck=0;
+ const phase=(name,fn)=>{try{const result=fn();return result?.then?result.catch(error=>{diagnostics.resourceFailure(name,error);throw error;}):result;}
+  catch(error){diagnostics.resourceFailure(name,error);throw error;}};
+ return async()=>{
+  if(busy||ended())return;busy=true;
+  try{
+   if(now()-lastFrozenCheck>5000){phase('source',frozen);await phase('qa-pin',verifyPin);lastFrozenCheck=now();report.sourceGuardChecks=(report.sourceGuardChecks||0)+1;}
+   const result=await Promise.all([
+    phase('ps-rss',()=>command('ps',['-axo','pid=,ppid=,rss='],{timeout:1000,maxBuffer:2*1024**2})),
+    phase('memory-pressure',()=>command('memory_pressure',['-Q'],{timeout:1000,maxBuffer:16384})),
+   ]);
+   const free=phase('memory-pressure',()=>Number(/memory free percentage:\s*(\d+)%/.exec(result[1].stdout)?.[1]));
+   const server=browserServer(),liveOwned=server?phase('ownership',()=>{const rows=ownershipSnapshot('resource');if(rows===null)throw Error('ownership-unavailable');return rows;}):[];
+   const rss=phase('rss-parse',()=>(server?parseProcessTree(result[0].stdout,server.process().pid,liveOwned.map(r=>r.pid)):0)+runnerRss());
+   report.maxRssBytes=Math.max(report.maxRssBytes,rss);report.minMemoryFreePercent=Math.min(report.minMemoryFreePercent,free);
+   const sample={httpBytes:report.httpBytes,rtcBytes:report.rtcBytes,rssBytes:rss,memoryFreePercent:free};
+   // Keep the original ownership/RSS/policy order. A missing percentage is
+   // diagnosed here, then the unchanged numeric policy performs the rejection.
+   if(!Number.isFinite(free))diagnostics.resourceFailure('memory-pressure',result[1]);
+   const stop=phase('numeric-policy',()=>resourceStop(sample));diagnostics.resourceSuccess({...sample,stop});if(stop)killResource(stop);
+  }catch(error){diagnostics.resourceFailure('unknown',error);if(!ended())killResource('resource-observation-failed');}finally{busy=false;}
+ };
+}
 export async function runEight(env=process.env){
  const ref=requireEightGrant(env),root=resolve(env.S03_EIGHT_SOURCE_ROOT),scope=env.S03_EIGHT_SCOPE,relayMode=env.S03_EIGHT_RELAY_MODE;
  if(process.platform!=='darwin')throw Error('Reviewed RAM/native-Metal policy requires macOS');
@@ -35,44 +104,35 @@ export async function runEight(env=process.env){
  if(sha256(JSON.stringify(report.sourceHashes))!==qa.meta.sourceManifestSha256||report.harnessHashes['tools/s03-eight-qa-build.mjs']!==qa.meta.builderSha256)throw Error('Source/build content provenance mismatch');
  report.qaBuild={kind:qa.meta.kind,label:qa.meta.label,path:qa.path,sha256:qa.metadataSha256,sourceRef:qa.meta.sourceRef,entry:qa.meta.entry,totals:qa.meta.totals};
  report.http={bytesByClass:{},bytesByAsset:{},statuses:{},encodings:{},cache:{servedFromCache:0,disk:0,serviceWorker:0,prefetch:0}};report.entryProof=[];
- let vite,server,browser,owned,pendingLaunch,ownershipError,ended=false,stage='preflight',hostToken,tokenRead,monitor,deadlineTimer,wallTimer,monitorBusy=false,active=true,abort;
- const contexts=[],pages=[],observedPages=[],started=Date.now(),deadline=started+PLAN.scenarioMs;let telemetryBusy=false,lastFrozenCheck=0;
+ let vite,server,browser,owned,pendingLaunch,ended=false,stage='preflight',hostToken,tokenRead,monitor,deadlineTimer,wallTimer,active=true,abort;
+ const contexts=[],pages=[],observedPages=[],started=Date.now(),deadline=started+PLAN.scenarioMs;let telemetryBusy=false;
+ const diagnostics=createEightDiagnostics(report,()=>Date.now()-started);
  const failure=new Promise((_,reject)=>{abort=code=>{if(active)reject(Error(code));};});failure.catch(()=>{});
- const ownershipSnapshot=()=>{if(!owned)return null;try{return owned.snapshot();}catch{ownershipError='ownership-snapshot-failed';return null;}};
- const killOwned=()=>{try{if(owned)report.cleanup.killedOwned=owned.kill();}catch{ownershipError='owned-kill-failed';}};
- const killResource=code=>{report.resourceStop??={code,atMs:Date.now()-started};ownershipSnapshot();killOwned();abort(code);};
+ const ownership=createEightOwnershipTracking({getOwned:()=>owned,report,diagnostics}),ownershipFailure=ownership.fail,ownershipSnapshot=ownership.snapshot,killOwned=ownership.kill;
+ const killResource=code=>{report.resourceStop??={code,atMs:Date.now()-started};ownershipSnapshot('pre-kill');killOwned('pre-kill');abort(code);};
  const remaining=(ms=10000)=>{if(ended||Date.now()>=deadline)throw Error('scenario-deadline');return Math.min(ms,deadline-Date.now());};
- const task=(fn,ms=10000,label=stage)=>Promise.race([bounded(Promise.resolve().then(()=>{remaining();stage=label;return fn();}),remaining(ms),label+'-timeout'),failure]);
+ const task=(fn,ms=10000,label=stage,telemetry=false)=>Promise.race([bounded(Promise.resolve().then(()=>{remaining();if(!telemetry)stage=label;return fn();}),remaining(ms),label+'-timeout'),failure]);
  const probe=createProbeSupervisor({maxGapMs:PLAN.probeGapMs,run:async()=>{
   const rows=[];for(let i=0;i<observedPages.length;i+=2)rows.push(...await Promise.all(observedPages.slice(i,i+2).map(p=>p.evaluate(()=>window.__s03EightGame?.read()??window.__s03EightTransport.read()))));return rows;
  }});
  const sample=async()=>{
-  const read=await task(()=>probe.take(500),1000,'observation');
+  const read=await task(()=>probe.take(500),1000,'observation',true);
   if(read.status==='error'||read.status==='gap')throw Error('native-observation-unavailable');
   if(!read.last)return null;
   const rows=read.last.value;report.rtcBytes=Math.max(report.rtcBytes,rows.reduce((n,r)=>n+(r.bytes||0),0));
   if(report.rtcBytes>=PLAN.rtcStop)killResource('rtc-stop');return rows;
  };
  const wait=async(predicate,ms,label)=>{
+  stage=label;
   const until=Math.min(deadline,Date.now()+ms);while(Date.now()<until){const rows=await sample();if(rows&&predicate(rows))return rows;
    await task(()=>new Promise(r=>setTimeout(r,250)),500,label);}
   throw Error(label+'-timeout');
  };
- const resourceCheck=async()=>{
-  if(monitorBusy||ended)return;monitorBusy=true;
-  try{
-   if(Date.now()-lastFrozenCheck>5000){frozen();await verifyQaPin(qa);lastFrozenCheck=Date.now();report.sourceGuardChecks=(report.sourceGuardChecks||0)+1;}
-   const result=await Promise.all([exec('ps',['-axo','pid=,ppid=,rss='],{timeout:1000,maxBuffer:2*1024**2}),exec('memory_pressure',['-Q'],{timeout:1000,maxBuffer:16384})]);
-   const free=Number(/memory free percentage:\s*(\d+)%/.exec(result[1].stdout)?.[1]);
-   const liveOwned=server?ownershipSnapshot():[];if(server&&liveOwned===null)throw Error('ownership-unavailable');
-   const rss=(server?parseProcessTree(result[0].stdout,server.process().pid,liveOwned.map(r=>r.pid)):0)+process.memoryUsage().rss;
-   report.maxRssBytes=Math.max(report.maxRssBytes,rss);report.minMemoryFreePercent=Math.min(report.minMemoryFreePercent,free);
-   const stop=resourceStop({httpBytes:report.httpBytes,rtcBytes:report.rtcBytes,rssBytes:rss,memoryFreePercent:free});if(stop)killResource(stop);
-  }catch{if(!ended)killResource('resource-observation-failed');}finally{monitorBusy=false;}
- };
+ const resourceCheck=createEightResourceCheck({report,diagnostics,frozen,verifyPin:()=>verifyQaPin(qa),command:exec,browserServer:()=>server,
+  ownershipSnapshot,runnerRss:()=>process.memoryUsage().rss,killResource,ended:()=>ended});
  const signal=()=>abort('operator-stop');process.once('SIGTERM',signal);process.once('SIGINT',signal);
- wallTimer=setTimeout(()=>{ended=true;active=false;clearInterval(monitor);killOwned();try{vite?.httpServer?.closeAllConnections();}catch{}
-  report.passed=false;report.cleanup.hardWall=true;report.cleanup.ownedSurvivors=ownershipSnapshot();report.cleanup.gpuReleased=false;
+ wallTimer=setTimeout(()=>{ended=true;active=false;clearInterval(monitor);killOwned('hard-wall');try{vite?.httpServer?.closeAllConnections();}catch{}
+  report.passed=false;report.cleanup.hardWall=true;report.cleanup.ownedSurvivors=ownershipSnapshot('hard-wall');report.cleanup.gpuReleased=false;
   void Promise.all([writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2)),writeFile(resolve(out,'GPU-DONE.json'),JSON.stringify({status:'cleanup-required',sourceRef:ref,...report.cleanup}))]).finally(()=>process.exit(1));setTimeout(()=>process.exit(1),1000).unref();
  },PLAN.scenarioMs+PLAN.cleanupMs);
  try{
@@ -90,10 +150,10 @@ export async function runEight(env=process.env){
    '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']}).then(s=>{
     server=s;report.gpuLaunched=true;const ns=s.process().spawnargs.find(a=>a.startsWith('--user-data-dir='))?.slice('--user-data-dir='.length);
     report.browserNamespace=ns??null;owned=createOwnedProcesses(s.process().pid,ns??'');
-    if(!ns)ownershipError='browser-namespace-missing';if(!ownershipSnapshot()?.some(r=>r.pid===s.process().pid))ownershipError='initial-ownership-missing';
-    if(ended)killOwned();return s;
+    if(!ns)ownershipFailure('browser-namespace-missing','launch');if(!ownershipSnapshot('launch')?.some(r=>r.pid===s.process().pid))ownershipFailure('initial-ownership-missing','launch');
+    if(ended)killOwned('launch-late');return s;
    });
-  await task(()=>pendingLaunch,16000,'native-launch');if(ownershipError)throw Error(ownershipError);
+  await task(()=>pendingLaunch,16000,'native-launch');if(ownership.error)throw Error(ownership.error);
   report.gpuLaunched=true;browser=await task(()=>chromium.connect(server.wsEndpoint(),{timeout:remaining()}));
   monitor=setInterval(()=>{if(ended||telemetryBusy)return;telemetryBusy=true;
    (async()=>{await resourceCheck();if(observedPages.length&&!ended)await sample();})().catch(()=>{if(!ended)abort('telemetry-unavailable');}).finally(()=>{telemetryBusy=false;});},1000);
@@ -102,7 +162,8 @@ export async function runEight(env=process.env){
    const c=await task(()=>browser.newContext({viewport:PLAN.viewport,deviceScaleFactor:1,permissions:['microphone'],serviceWorkers:'block'}));contexts.push(c);report.contextsCreated=contexts.length;
    await task(()=>c.addInitScript(installEightTransport,{forceRelay:relayMode==='required-relay'}));
    const p=await task(()=>c.newPage());pages.push(p);p.on('pageerror',()=>{report.pageErrors++;abort('page-error');});
-   p.on('requestfailed',r=>{if(report.issues.length<100)report.issues.push({actor:i,stage,kind:'requestfailed',assetPath:publicStaticAssetPath(r.url(),network.origin)});});
+   p.on('requestfailed',r=>{const path=publicStaticAssetPath(r.url(),network.origin);
+    diagnostics.requestFailure(i,stage,path&&Object.hasOwn(qa.meta.files,path)?path:undefined,r.failure()?.errorText);});
    const proof={context:i,path:qa.meta.entry.path,verified:false};report.entryProof.push(proof);const entryTasks=[];
    p.on('response',r=>{
     const label=safeTransferLabel(r.url(),network.origin,network.serviceUrl,qa.meta.files),key=label.kind+':'+r.status();report.http.statuses[key]=(report.http.statuses[key]||0)+1;
@@ -160,21 +221,21 @@ export async function runEight(env=process.env){
  finally{
   ended=true;active=false;clearTimeout(deadlineTimer);clearInterval(monitor);probe.stop();process.off('SIGTERM',signal);process.off('SIGINT',signal);
   report.scenarioMs=Date.now()-started;const clean=Date.now();
-  const cleanupGuard=setTimeout(()=>{report.cleanup.forcedDeadline=true;killOwned();try{vite?.httpServer?.closeAllConnections();}catch{}},PLAN.cleanupMs-1000);cleanupGuard.unref();
-  if(pendingLaunch&&!server)await bounded(pendingLaunch,2000,'launch-settlement').catch(()=>{ownershipError='launch-ownership-unconfirmed';});ownershipSnapshot();
+  const cleanupGuard=setTimeout(()=>{report.cleanup.forcedDeadline=true;killOwned('cleanup-guard');try{vite?.httpServer?.closeAllConnections();}catch{}},PLAN.cleanupMs-1000);cleanupGuard.unref();
+  if(pendingLaunch&&!server)await bounded(pendingLaunch,2000,'launch-settlement').catch(error=>ownershipFailure('launch-ownership-unconfirmed','launch-settlement',error));ownershipSnapshot('cleanup');
   await Promise.all(pages.map(p=>bounded(p.evaluate(()=>window.__s03EightGame?.stop()),500,'observer-stop').catch(()=>{})));
   report.cleanup.ui=await Promise.all(pages.map(p=>bounded(p.evaluate(()=>{const id=document.getElementById('lobby')?.classList.contains('show')?'btn-leave':'btn-quit';document.getElementById(id)?.click();return id;}),1000,'ui-quit').catch(()=>null)));
   if(tokenRead)await bounded(tokenRead,500,'host-token').catch(()=>{});
   if(hostToken)report.cleanup.hostLeaseRevoked=await fetch(network.serviceUrl+'/api/session',{method:'DELETE',headers:{Authorization:'Bearer '+hostToken},signal:AbortSignal.timeout(3000)}).then(r=>[204,401].includes(r.status),()=>false);hostToken=undefined;
   report.cleanup.media=await Promise.all(pages.map(p=>bounded(p.evaluate(()=>window.__s03EightTransport.read()),1000,'media-cleanup').then(r=>({allTracksEnded:r.allTracksEnded,allPcsClosed:r.allPcsClosed})).catch(()=>({unavailable:true}))));
   report.cleanup.contexts=await Promise.all(contexts.map(c=>bounded(c.close(),5000,'context-close').then(()=>true,()=>false)));
-  if(server){await bounded(server.close(),3000,'browser-close').catch(()=>killOwned());const p=server.process();report.cleanup.browserExited=p.exitCode!==null||p.signalCode!==null;}
-  if(ownershipSnapshot()?.length)killOwned();await new Promise(r=>setTimeout(r,250));
-  report.cleanup.ownedSurvivors=ownershipSnapshot();report.cleanup.ownedHistory=owned?.history()??[];report.cleanup.ownershipError=ownershipError??null;
+  if(server){await bounded(server.close(),3000,'browser-close').catch(()=>killOwned('browser-close'));const p=server.process();report.cleanup.browserExited=p.exitCode!==null||p.signalCode!==null;}
+  if(ownershipSnapshot('cleanup')?.length)killOwned('cleanup');await new Promise(r=>setTimeout(r,250));
+  report.cleanup.ownedSurvivors=ownershipSnapshot('cleanup');report.cleanup.ownedHistory=owned?.history()??[];report.cleanup.ownershipError=ownership.error??null;
   if(vite)report.cleanup.viteClosed=await bounded(vite.close(),3000,'vite-close').then(()=>true,()=>false);
   try{frozen();report.sourceStillFrozen=true;await verifyQaPin(qa);await verifyQaFiles(qa.meta,dirname(qa.path));report.qaBuildStillVerified=true;}catch{report.sourceStillFrozen=false;report.qaBuildStillVerified=false;}
   report.cleanup.ms=Date.now()-clean;clearTimeout(cleanupGuard);
-  report.cleanup.gpuReleased=releasedOwned({attempted:report.gpuLaunchAttempted,tracked:!!owned,ownershipError,survivors:owned?report.cleanup.ownedSurvivors:report.gpuLaunchAttempted?null:[],viteClosed:!vite||report.cleanup.viteClosed===true});
+  report.cleanup.gpuReleased=releasedOwned({attempted:report.gpuLaunchAttempted,tracked:!!owned,ownershipError:ownership.error,survivors:owned?report.cleanup.ownedSurvivors:report.gpuLaunchAttempted?null:[],viteClosed:!vite||report.cleanup.viteClosed===true});
   report.eightActualGames=report.actualGamesStarted===8&&report.after?.length===8&&report.after.every(r=>r.sameGame&&!r.destroyed);
   report.passed&&=report.scenarioMs<=PLAN.scenarioMs&&report.cleanup.ms<=PLAN.cleanupMs&&!report.cleanup.forcedDeadline&&report.sourceStillFrozen&&report.qaBuildStillVerified&&report.entryProof.length===8&&report.entryProof.every(p=>p.verified&&p.domMatches)&&
    contexts.length===8&&report.actualGamesStarted===8&&report.cleanup.contexts.every(Boolean)&&report.cleanup.gpuReleased===true&&report.cleanup.viteClosed===true&&report.cleanup.hostLeaseRevoked===true&&
