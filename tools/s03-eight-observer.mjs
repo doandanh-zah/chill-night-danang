@@ -24,11 +24,11 @@ export function installEightTransport({forceRelay}){
  };
 }
 
-export async function installEightGameObserver(){
+// The served build is bundled, so a /src/ module path does not exist in the page.
+export function installEightGameObserver({NETWORK_VERSION}){
  const g=window.__cnd?.game,n=g?.net,t=window.__s03EightTransport;
  if(!g?.started||g.roster.length!==8||n?.solo||!n?.session?.ice?.relayReady||!g.voice||!t)throw Error('Eight-player actual managed Game required');
  if(window.__s03EightGame)throw Error('Single observer installation');
- const{NETWORK_VERSION}=await import('/src/web-demo/network/protocol.js');
  const peer=n.id,actor=g.myId,round=g.run.roundId,cache=new Map();
  const hash=async s=>{if(!cache.has(s))cache.set(s,crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')));return cache.get(s);};
  const d={faultCount:0,validStarts:0,rejects:0,hostLost:0,faceStarts:0},trace=[],ready=new Set(),resumed=new Set();

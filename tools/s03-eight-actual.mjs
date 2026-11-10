@@ -8,7 +8,11 @@ import {installEightTransport,installEightGameObserver} from './s03-eight-observ
 import {bounded,validateFixturePlan,sha256} from './s04-render/capture-game-policy.mjs';
 import {createProbeSupervisor,publicStaticAssetPath} from './s03-production-recorder.mjs';
 import {loadQaBuild,verifyQaPin,verifyQaFiles,safeTransferLabel,addTransfer} from './s03-eight-qa-build.mjs';
+import {NETWORK_VERSION} from '../src/web-demo/network/protocol.js';
 const exec=promisify(execFile);
+// ps -o lstart,command exceeded 1s while eight Games loaded (attempts 2 and 3), and one
+// timeout fails the release gate for good. A real ownership failure still fails it.
+const OWNERSHIP_TIMEOUT_MS=3000;
 const resourcePhases=new Set(['source','qa-pin','ps-rss','memory-pressure','ownership','rss-parse','numeric-policy']);
 const commandCodes=new Set(['ETIMEDOUT','ENOENT','EACCES','EPERM','EIO','ENOMEM','EAGAIN','ESRCH','ENOBUFS','ERR_CHILD_PROCESS_STDIO_MAXBUFFER']);
 const commandSignals=new Set(['SIGTERM','SIGKILL','SIGINT','SIGABRT','SIGSEGV','SIGHUP']);
@@ -23,7 +27,7 @@ export function eightCommandError(error,timeoutMs=null){
  const bytes=value=>typeof value==='string'?Buffer.byteLength(value):Buffer.isBuffer(value)?value.length:null;
  const size=value=>{const n=bytes(value);return n===null?null:Math.min(n,8*1024**2);};
  return{code:Number.isInteger(error?.code)&&error.code>=0&&error.code<=255?error.code:commandCodes.has(error?.code)?error.code:error?.code==null?null:'unrecognized',
-  signal:commandSignals.has(error?.signal)?error.signal:null,killed:typeof error?.killed==='boolean'?error.killed:null,timeoutMs:timeoutMs===1000?1000:null,
+  signal:commandSignals.has(error?.signal)?error.signal:null,killed:typeof error?.killed==='boolean'?error.killed:null,timeoutMs:timeoutMs===1000||timeoutMs===OWNERSHIP_TIMEOUT_MS?timeoutMs:null,
   stdoutBytes:size(error?.stdout),stderrBytes:size(error?.stderr),outputBytesCapped:[error?.stdout,error?.stderr].some(v=>(bytes(v)??0)>8*1024**2)};
 }
 export function createEightDiagnostics(report,elapsed){
@@ -31,10 +35,10 @@ export function createEightDiagnostics(report,elapsed){
  const at=()=>Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.trunc(elapsed())||0));
  return{
   resourceFailure(phase,error){if(!data.firstResourceFailure)data.firstResourceFailure={atMs:at(),phase:resourcePhases.has(phase)?phase:'unknown',
-   ...eightCommandError(error,['ps-rss','memory-pressure','ownership'].includes(phase)?1000:null)};},
+   ...eightCommandError(error,phase==='ownership'?OWNERSHIP_TIMEOUT_MS:['ps-rss','memory-pressure'].includes(phase)?1000:null)};},
   resourceSuccess(sample){data.lastSuccessfulResource={atMs:at(),...sample};},
   ownershipFailure(site,reason,error){if(data.ownershipErrors.length<16)data.ownershipErrors.push({atMs:at(),site:ownershipSites.has(site)?site:'unknown',
-   reason:ownershipReasons.has(reason)?reason:'unknown',...eightCommandError(error,['ownership-snapshot-failed','owned-kill-failed'].includes(reason)?1000:null)});
+   reason:ownershipReasons.has(reason)?reason:'unknown',...eightCommandError(error,['ownership-snapshot-failed','owned-kill-failed'].includes(reason)?OWNERSHIP_TIMEOUT_MS:null)});
    else data.ownershipErrorsDropped=Math.min(Number.MAX_SAFE_INTEGER,data.ownershipErrorsDropped+1);},
   requestFailure(actor,stage,assetPath,errorText){if(report.issues.length>=100)return;
    report.issues.push({actor:Number.isInteger(actor)&&actor>=0&&actor<8?actor:null,stage:/^[a-z0-9-]{1,80}$/.test(stage)?stage:'unknown',kind:'requestfailed',
@@ -149,7 +153,7 @@ export async function runEight(env=process.env){
    '--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required',
    '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']}).then(s=>{
     server=s;report.gpuLaunched=true;const ns=s.process().spawnargs.find(a=>a.startsWith('--user-data-dir='))?.slice('--user-data-dir='.length);
-    report.browserNamespace=ns??null;owned=createOwnedProcesses(s.process().pid,ns??'');
+    report.browserNamespace=ns??null;owned=createOwnedProcesses(s.process().pid,ns??'',{timeoutMs:OWNERSHIP_TIMEOUT_MS});
     if(!ns)ownershipFailure('browser-namespace-missing','launch');if(!ownershipSnapshot('launch')?.some(r=>r.pid===s.process().pid))ownershipFailure('initial-ownership-missing','launch');
     if(ended)killOwned('launch-late');return s;
    });
@@ -201,7 +205,7 @@ export async function runEight(env=process.env){
    (relayMode!=='required-relay'||p.local==='relay'&&p.remote==='relay')).length===7),20000,'lobby-audio-mesh');
   await task(()=>pages[0].locator('#btn-start').click(),5000,'start-eight-games');
   for(const p of pages){await task(()=>p.waitForFunction(()=>window.__cnd?.game?.started,null,{timeout:remaining(30000)}),30000,'actual-game-start');
-   await task(()=>p.evaluate(installEightGameObserver),3000,'observe-actual-game');report.actualGamesStarted++;}
+   await task(()=>p.evaluate(installEightGameObserver,{NETWORK_VERSION}),3000,'observe-actual-game');report.actualGamesStarted++;}
   const relayRequired=relayMode==='required-relay';
   await wait(rows=>meshReady(rows,relayRequired),20000,'full-mesh');
   let index=1;
