@@ -1,0 +1,8 @@
+PASS    N01   [critical] Replayed packet is applied once per actor
+PASS    N02   [critical] Client cannot author identity, position, time, money or lives
+PASS    N03   [high] Unknown peer and over-limit ledgers fail closed
+PASS    N04   [critical] Snapshot schema: one life integer 0..3, no per-player lives, ≤8 players
+PASS    N05   [high] Snapshot receiver trusts only the host and only rising revisions
+PASS    N06   [critical] Incompatible action/run/snapshot versions and missing life-ledger fields fail closed
+
+PASS 6  FAIL 0  NOTE 0  BLOCKED 0

@@ -1,0 +1,21 @@
+{
+  "sourceBase": "c5ca8d7585eb9b43bb98cffa6a849e85687edce1",
+  "c5ReadOnlySource": "2c4ece8bc07575e7d305cd938a8211858df37ca4",
+  "scope": "CPU QA only; no runtime files modified",
+  "qaFiles": {
+    "tools/miquang-claude-qa-authority.mjs": "0eb8422ecda0604d16073b8bdf48d3f32caa8bbe41c898fe7003b93a901154d6",
+    "tools/miquang-claude-qa-network.mjs": "636ed1af5b533210176056e9dbf698efa25b53ea944f7389c396de768738680b",
+    "tools/miquang-claude-qa-lib.mjs": "fc47b37ec3e5396c31fa1524234baf8a8150db4454976e6a10818598328082ec",
+    "tools/miquang-claude-qa-contract.test.mjs": "c1ffccc4868ac283c714b5cb0317ebc4e0f7beecd4956684b02545f47d1501f5"
+  },
+  "originalQAIdenticalToC5": true,
+  "evidence": {
+    "before.json": "26e9b97c7ed23c0bfbe38ff45d2563a3773223647af57e39b76f9028ad964657",
+    "mutation-controls.txt": "aa8fc1c7effc813581d1ac806c6fd29af01300187dfca3ee7068a85fe6a2153f",
+    "moving-wip.json": "176bae7e6940eebd8a0498f197b1c09cd6465f888a4c502e72a603d16e367d29",
+    "c5.json": "43c0b509514ba4723de706bb498db4589bf027176a3c1b21c204fac3621c1178",
+    "after.json": "cf3b6af0c7edb2ab5b776bce71b144b3d5b87ce711f18a0b92132e254becbf29",
+    "authority-final.txt": "bcbf9d6a517081b4b9321a1ebb4a27c3173ee9019d25325f159659a5018fa6ad",
+    "network-final.txt": "4c57f527bc43f8efe7e48ea91a07dc051e5cde5d675d6a1966210fb1ddf3305a"
+  }
+}
