@@ -5,14 +5,15 @@ export const PLAN=Object.freeze({base:'99ddc814c1c8f6ba24c37202d93d9eb38ddd180f'
  rssBytes:6*1024**3,rssStop:5.5*1024**3,minMemoryFreePercent:20,minHostBytes:16*1024**3,
  settleMs:5000,probeGapMs:15000,ownershipHelper:'tools/s01-rotation/owned-processes.mjs',
  dataEndpoints:14,audioEndpoints:56,audioPairs:28,attempts:1,
- scopes:['resume'],relayModes:['observe','required-relay'],recommendedRelayMode:'observe',historyRunner:'tools/s03-induced-resume.mjs with S03_RESUME_SCOPE=resume-history, separate two-context grant',boundary:'Eight local DEV rendered Games and fake mics on one machine through reviewed managed fixture. Selected native ICE paths are reported; only required-relay scope requires all TURN paths. Not eight physical users/Wi-Fi networks, human audio or natural ICE expiry.'});
+ serving:'QA-instrumented bundled/minified, not public production bytes',scopes:['resume'],relayModes:['observe','required-relay'],recommendedRelayMode:'observe',historyRunner:'tools/s03-induced-resume.mjs with S03_RESUME_SCOPE=resume-history, separate two-context grant',boundary:'Eight local QA rendered Games and fake mics on one machine through reviewed managed fixture. Selected native ICE paths are reported; only required-relay scope requires all TURN paths. Not eight physical users/Wi-Fi networks, human audio or natural ICE expiry.'});
 export function requireEightGrant(env){
  const ref=env.S03_EIGHT_SOURCE_REF;
  if(!/^[a-f0-9]{40}$/.test(ref??'')||env.S03_EIGHT_GPU_GRANT!==ref)throw Error('Fresh exact-source S03_EIGHT_GPU_GRANT required');
  if(!PLAN.scopes.includes(env.S03_EIGHT_SCOPE))throw Error('Explicit resume scope required; history uses separate two-context runner');
  if(!PLAN.relayModes.includes(env.S03_EIGHT_RELAY_MODE))throw Error('Explicit observe or required-relay mode required');
  if(!env.S03_EIGHT_SOURCE_ROOT||!env.S03_EIGHT_FIXTURE_PLAN||!env.S03_EIGHT_OUT||!/^[a-f0-9]{64}$/.test(env.S03_EIGHT_FIXTURE_SHA256??''))throw Error('Source root, fixture/hash and new output path required');
- for(const key of['S03_EIGHT_SOURCE_ROOT','S03_EIGHT_FIXTURE_PLAN','S03_EIGHT_OUT','TMPDIR'])if(!env[key]||!resolve(env[key]).startsWith('/Volumes/ChillNightDev/'))throw Error('Source, fixture, output and TMPDIR must be on SSD');
+ if(!env.S03_EIGHT_QA_BUILD||!/^[a-f0-9]{64}$/.test(env.S03_EIGHT_QA_SHA256??''))throw Error('Reviewed QA build metadata path/hash required');
+ for(const key of['S03_EIGHT_SOURCE_ROOT','S03_EIGHT_FIXTURE_PLAN','S03_EIGHT_OUT','S03_EIGHT_QA_BUILD','TMPDIR'])if(!env[key]||!resolve(env[key]).startsWith('/Volumes/ChillNightDev/'))throw Error('Source, fixture, build, output and TMPDIR must be on SSD');
  return ref;
 }
 export function parseProcessTree(text,pid,extraOwned=[]){
