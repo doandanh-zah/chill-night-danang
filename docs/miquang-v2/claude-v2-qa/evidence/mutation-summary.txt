@@ -1,0 +1,84 @@
+== reader-primes-never
+not ok 6 - [CPU module] reader: first receive primes silently, later entries once in ledger order, captureEvents local ghost only
+not ok 8 - [CPU module] explicit prime requires a fresh projection; beginRound is the only round reset and close is final
+not ok 25 - [CPU module] a capture missed during a link gap is primed silently; the next capture plays exactly once
+# pass 24
+# fail 3
+== game-face-all
+not ok 10 - [CPU module] ghost capture of a guest: only that guest gets face and capture cue; teammates get caption and generic cue
+not ok 11 - [CPU module] ghost capture of the host: host gets the face; a guest teammate does not
+# pass 25
+# fail 2
+== main-no-baseline
+not ok 25 - [CPU module] a capture missed during a link gap is primed silently; the next capture plays exactly once
+# pass 26
+# fail 1
+== authority-no-dedupe
+not ok 2 - [CPU module] replayed penalty ID spends no life and appends nothing, even after the grace window
+# pass 26
+# fail 1
+== main-no-defer
+not ok 13 - [CPU module] final life on a guest: face first, end panel deferred only for the victim, terminal state once and immediate
+not ok 14 - [CPU module] final-life reveal with no rendered frames still ends through the bounded watchdog
+# pass 25
+# fail 2
+== reader-replays-all
+not ok 6 - [CPU module] reader: first receive primes silently, later entries once in ledger order, captureEvents local ghost only
+not ok 7 - [CPU module] reader refuses replayed revision, regressing clock, rewritten history, wrong host, wrong round and roster drift
+not ok 8 - [CPU module] explicit prime requires a fresh projection; beginRound is the only round reset and close is final
+not ok 12 - [CPU module] non-ghost penalties never fabricate a face or capture cue, including for the victim
+not ok 16 - [CPU module] retransmitted and later-revision snapshots do not replay the face, the cue or spend a life
+not ok 17 - [CPU module] backgrounded client stays silent and is not retro-scared on foreground; next capture plays once
+not ok 24 - [CPU module] a capture before rotation is not replayed by the directed start, snapshot or ready round-trip
+not ok 25 - [CPU module] a capture missed during a link gap is primed silently; the next capture plays exactly once
+# pass 19
+# fail 8
+
+# Wave of 2026-11-10. Everything above is historical, at d554c53.
+
+== expected-correctness tests (c4-exits, name pattern 'expected') with C4_SOURCE_ROOT at d554c53
+not ok 1 - [CPU module] exit E, F5 expected: a member-check outage during a real link loss is classified as service-unavailable, not unauthorized, and still ends the roun
+not ok 2 - [CPU module] F5 expected: a transient member-check failure spends one attempt and a later attempt resumes the same Game
+not ok 3 - [CPU module] F5 expected: member-check HTTP 503 on resume is reported as network-service-unavailable
+not ok 4 - [CPU module] F5 expected: member-check HTTP 429 on resume is reported as network-service-unavailable
+ok 5 - [CPU module] F5 expected: member-check HTTP 403 on resume is reported as unauthorized
+ok 6 - [CPU module] F5 expected: member-check HTTP 401 on resume is reported as unauthorized
+ok 7 - [CPU module] F5 expected: member-check allowed:false on resume is reported as unauthorized
+not ok 8 - [CPU module] F2 expected: a guest resuming after the host pressed Again is replayed into the current lobby and can play the next round
+not ok 9 - [CPU module] F3 expected: a live capture during a pending healthy rotation is presented once and not re-presented
+not ok 10 - [CPU module] F3 expected: a completed healthy rotation leaves a jumpscare on screen running
+ok 11 - [CPU module] F3 expected, boundary: a link that dies while a replacement is pending still primes silently, and the next capture plays once
+# pass 4
+# fail 7
+
+== mutations of the prepared runner, patched copies outside the repo
+missing-not-failed: not ok 2 - [CPU module] a coherent run with no faces or cues exits non-zero through the real pass
+missing-not-failed: not ok 15 - [CPU module] all three ghost captures with no face events and cue 0 is a failure, not a structural pass (PR69 review)
+missing-not-failed: not ok 16 - [CPU module] each local capture needs its own face and its own cue, the final life included
+missing-not-failed: not ok 18 - [CPU module] silence is only excused by positive evidence of a real gap
+missing-not-failed: # pass 14
+missing-not-failed: # fail 4
+cue-not-per-event: not ok 16 - [CPU module] each local capture needs its own face and its own cue, the final life included
+cue-not-per-event: # pass 17
+cue-not-per-event: # fail 1
+silent-counts-as-pass: not ok 3 - [CPU module] silent history is reported as inconclusive with its own exit code
+silent-counts-as-pass: not ok 17 - [CPU module] history primed after a real gap neither fails nor counts as presented
+silent-counts-as-pass: # pass 16
+silent-counts-as-pass: # fail 2
+guard-does-not-race: not ok 4 - [CPU module] a page.evaluate that never returns is stopped by the scenario budget, and owned processes are reaped
+guard-does-not-race: not ok 5 - [CPU module] a browser launch that never returns is stopped by the scenario budget
+guard-does-not-race: not ok 6 - [CPU module] hung screenshot, video finalization, context, browser, server and Vite close are all bounded by the cleanup budget
+guard-does-not-race: not ok 7 - [CPU module] video finalization that hangs after a clean close is bounded on its own
+guard-does-not-race: not ok 8 - [CPU module] the budget refuses new work once spent and rejects a call that never settles
+guard-does-not-race: # pass 13
+guard-does-not-race: # fail 5
+fallback-noop: not ok 4 - [CPU module] a page.evaluate that never returns is stopped by the scenario budget, and owned processes are reaped
+fallback-noop: not ok 6 - [CPU module] hung screenshot, video finalization, context, browser, server and Vite close are all bounded by the cleanup budget
+fallback-noop: # pass 16
+fallback-noop: # fail 2
+adopt-any: not ok 9 - [CPU module] the fallback refuses anything that is not a direct child and never signals a reused PID
+adopt-any: # pass 17
+adopt-any: # fail 1
+trace-uses-status: not ok 1 - [CPU module] a coherent run exits 0, closes in order and reads every event rather than the last 16
+trace-uses-status: # pass 17
+trace-uses-status: # fail 1
