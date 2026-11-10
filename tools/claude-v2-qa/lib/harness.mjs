@@ -6,6 +6,10 @@
 // Substituted: PeerJS DataConnection, DOM elements, renderer/post/voice/audio output,
 // capture view (the real createCaptureSignal clock is kept, WebGL is not).
 // A pass here says nothing about WebRTC, shaders, audible sound or human play.
+//
+// First import on purpose: game modules are loaded dynamically below and need the PeerJS
+// and view substitutions. `node --import .../register.mjs` still works; it is the same module.
+import './register.mjs';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import { randomBytes, webcrypto } from 'node:crypto';
@@ -191,7 +195,12 @@ export class Client {
   get audio() { return this.run('audio'); }
   get captureView() { return this.captureViews.at(-1); }
   get title() { return this.el('title-msg').textContent; }
-  async host() { await this.el('btn-host').onclick(); await settle(); return this.net.code; }
+  // main.js reports a failed host only through title-msg and a console.warn this VM silences.
+  async host() {
+    await this.el('btn-host').onclick(); await settle();
+    if (!this.net) throw Error(`host failed for ${this.name}: ${this.title || 'no title-msg'}`);
+    return this.net.code;
+  }
   async join(code) { this.el('code').value = code; await this.el('btn-join').onclick(); await settle(); }
   captionLog() { return this.captions ??= []; }
 }
