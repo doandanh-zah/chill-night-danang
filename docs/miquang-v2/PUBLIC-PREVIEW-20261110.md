@@ -1,3 +1,25 @@
+# Public preview — current release, 10 November 2026
+
+Playtest: https://chillnight-miquang-preview-20261110.onrender.com
+
+This isolated preview is live at `507c84b044c042de8ea77988637101daee3e5439`, branch `codex/miquang-preview-20261110`, Render deploy `dep-dbp9dpgm7kps73a8iaug`. The build guard permits exactly this commit; auto-deploy remains off. Canonical main and https://chillnight.thezah.space remain unchanged.
+
+The release includes authored suspended ghost motion, capture face/horror routing, C6 guidance and touch MIC/pause layout, nearest-known-site recovery/meal draw priority, reconnect corrections and the approved bánh-bao recording A. CPU/module/build/DOM checks and source-pinned native evidence have distinct boundaries; this is a playtest, not a claim that all eight-player/device/performance gates passed.
+
+- Hosted CI [42752158947](https://github.com/doandanh-zah/chill-night-danang/actions/runs/42752158947) passed at this exact release. The early-timer budget defect and Linux narrow-HUD regression are covered by new checks.
+- Public entry `./assets/index-F95ngbR9.js`,478075bytes,SHA256 `c97df18ddd8a002c7cdb05aa8a9ed25b30edb93fb92443162766726758fd4f72` matched a pristine managed-network build byte-for-byte. Proof: `/Volumes/ChillNightDev/artifacts/preview-507c84b/entry-check.json`.
+- Existing backend stays `https://chillnight-network-test-20261109.onrender.com` (`srv-dbopuu1srm7s73cogkn0`,source`f85110d5a264b733cfaf096968d58c1fb995c7a5`). No provider, credential, paid plan, domain or backend policy change.
+- Fresh public two-Game/two-fake-mic smoke **PASS**,50.493s,HTTP54224167bytes and sampled RTC733647bytes. Both clocks00:00→00:05, HUD/frames/data/audio RTP advance, and data/audio selected relay/relay. Both loaded-entry pins matched; no private DEV hook. Two pre-admission backend request failures and cleanup request/401 remain retained. Old host lease revoked; tracks/PCs/contexts/browser closed, external supervisor ownedSurvivors[]. This is not eight-user, human-mic/listening, pointer-lock or full-round acceptance. Evidence: `S03-evidence/public-507c84b/`.
+- Local eight-context attempt2 at507c84b stopped on `resource-observation-failed`/`ownership-snapshot-failed` at31.922s, before any accepted Game observation. All8entry pins matched; HTTP209317314bytes,RTC5481934bytes,RSS3964928000bytes,minimum free memory25%,pageErrors0. It is a retained failure, not eight-player acceptance. Original cleanup says GPUreleasefalse/mediaunavailable; later independent exact-namespace/PID/start-time/port check confirms release separately. S03 owns the CPU diagnosis; no third native attempt has been granted.
+
+Raw release evidence lives on SSD. Shared free-resource quotas and cold starts still apply; remaining workspace allowance was not inspected and no unlimited-free claim is made.
+
+---
+
+## Historical deployment26edf62 (superseded, retained evidence)
+
+Everything below describes the former release and must not be attributed to507c84b.
+
 # Public preview — 10 November 2026
 
 Playtest: https://chillnight-miquang-preview-20261110.onrender.com

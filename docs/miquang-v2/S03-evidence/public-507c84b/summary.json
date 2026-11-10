@@ -1,0 +1,159 @@
+{
+  "source": "507c84b044c042de8ea77988637101daee3e5439",
+  "deployId": "dep-dbp9dpgm7kps73a8iaug",
+  "passed": true,
+  "checks": {
+    "publicEntryIdentity": true,
+    "productionWithoutPrivateHandle": true,
+    "uiCreateJoinAndTwoPlayerRoster": true,
+    "twoFakeMicsRelayRtpInLobby": true,
+    "twoProductionGamesStarted": true,
+    "gameClocksFramesAndRelayedDataAdvance": true,
+    "bidirectionalFakeMicRtpAdvancesInGame": true
+  },
+  "elapsedMs": 50493,
+  "httpEncodedBytes": 54224167,
+  "candidatePairBytes": 733647,
+  "issues": [
+    {
+      "atMs": 23774,
+      "stage": "host-ui",
+      "kind": "requestfailed",
+      "message": "backend-other",
+      "category": "browser",
+      "fingerprint": "1c3ab58aad04894e"
+    },
+    {
+      "atMs": 35778,
+      "stage": "host-ui",
+      "kind": "requestfailed",
+      "message": "backend-other",
+      "category": "browser",
+      "fingerprint": "1c3ab58aad04894e"
+    },
+    {
+      "atMs": 50259,
+      "stage": "cleanup",
+      "kind": "requestfailed",
+      "message": "session-api",
+      "category": "browser",
+      "fingerprint": "21388be944ea54c4"
+    },
+    {
+      "atMs": 50278,
+      "stage": "cleanup",
+      "kind": "console-error",
+      "message": "Failed to load resource: the server responded with a status of 401 ()",
+      "category": "browser",
+      "fingerprint": "d3896fd78f62c1f3"
+    }
+  ],
+  "observations": [
+    {
+      "clockBefore": "00:00",
+      "clockAfter": "00:05",
+      "ui": {
+        "screen": "play",
+        "ingame": true,
+        "hud": true,
+        "clock": "00:05",
+        "lives": 3,
+        "roster": 2,
+        "privateDevHookPresent": false
+      },
+      "connections": [
+        {
+          "kind": "data",
+          "path": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "audioSentDelta": 0,
+          "audioReceivedDelta": 0
+        },
+        {
+          "kind": "audio",
+          "path": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "audioSentDelta": 19365,
+          "audioReceivedDelta": 19211
+        }
+      ]
+    },
+    {
+      "clockBefore": "00:00",
+      "clockAfter": "00:05",
+      "ui": {
+        "screen": "play",
+        "ingame": true,
+        "hud": true,
+        "clock": "00:05",
+        "lives": 3,
+        "roster": 2,
+        "privateDevHookPresent": false
+      },
+      "connections": [
+        {
+          "kind": "data",
+          "path": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "audioSentDelta": 0,
+          "audioReceivedDelta": 0
+        },
+        {
+          "kind": "audio",
+          "path": {
+            "localType": "relay",
+            "remoteType": "relay",
+            "relayProtocol": "udp"
+          },
+          "audioSentDelta": 19214,
+          "audioReceivedDelta": 19364
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "ui": [
+      {
+        "handler": "btn-quit"
+      },
+      {
+        "handler": "btn-quit"
+      }
+    ],
+    "leases": [
+      {
+        "deleteStatus": 401,
+        "oldHostLeaseRevoked": true
+      }
+    ],
+    "media": [
+      {
+        "allCapturedTracksEnded": true,
+        "allPcsClosed": true
+      },
+      {
+        "allCapturedTracksEnded": true,
+        "allPcsClosed": true
+      }
+    ],
+    "contextsClosed": true,
+    "browserClosed": true,
+    "noLocalServerStarted": true,
+    "contextsRequestedClosed": 2
+  },
+  "supervision": {
+    "forced": false,
+    "elapsedMs": 50609,
+    "ownedSurvivors": []
+  },
+  "boundary": "Two local native browser contexts against the exact public production build, two fake microphones and forced relay. Not eight physical users, human listening, full round, trusted pointer-lock, FPS or phone acceptance."
+}
