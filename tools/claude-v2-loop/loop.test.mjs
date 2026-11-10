@@ -7,9 +7,14 @@ import { LIMITS } from '../../src/miquang/economy/catalog.js';
 import { createEconomy } from '../../src/miquang/economy/index.js';
 import { touristValuation } from '../../src/miquang/economy/catalog.js';
 import { CLAUDE_CATALOG, TEAM_SHOPPING_LIST } from '../../src/miquang/claude/catalog/index.js';
+import { ITEM_IDS } from '../../src/miquang/contract.js';
 import { Bot, DT, act, altarSpot, cashSpot, createRound, dist, droppedCount, heldCount, itemsAnywhere, kitchenSpot, route, runBots, shop, shopSpot, syncLedger, validateSnapshot, walletTotal, droppedCash } from './harness.mjs';
 import { ALTAR, FUEL_ROUTES, GARNISH, KIT, STOCK, WEST, buildPartyPlan, recoverPile, soloChain } from './scripts.mjs';
 import { fuzzRound, missingRequirements, remainingRequirements } from './fuzz.mjs';
+
+// Same DOM-free shim as tools/s02-capture-game.test.mjs: only the host handler runs.
+globalThis.matchMedia = () => ({ matches: false }); globalThis.window = {};
+const { Game } = await import('../../src/game.js');
 
 const assertWon = (round, label) => {
   assert.equal(round.g.run.phase, 'won', `${label}: phase`);
@@ -142,6 +147,16 @@ test('stock: selling out then the 45s restock restores capacity exactly once, no
   tickFor(g, Math.max(0, at - g.now) + 200);
   assert.equal(e().stock.bottled_water, cap);
   assert.equal(e().nextRestockAt > at, true);
+});
+
+test('invariants: fuzz counts attempted and applied losses separately, from the accepted loss', () => {
+  // A constant stream repeats the injected loss with no tick between requests.
+  const r = fuzzRound({ seed: 1, players: 1, steps: 5, rng: () => .97 });
+  assert.deepEqual(r.failures, []);
+  assert.equal(r.counts.deathsAttempted, 5);
+  assert.equal(r.counts.deathsApplied, 1);
+  assert.deepEqual(r.counts.deathsRefused, { damage_grace: 4 });
+  assert.equal(r.penaltiesAccepted, 1, 'authority ledger agrees with the fuzz counter');
 });
 
 test('invariants: fuzzed reducers conserve cash and goods and keep everything obtainable', () => {
@@ -349,8 +364,30 @@ test('recovery: meal carrier disconnects; meal recovered, teammate finishes, rej
   tickFor(g, 500);
   teleport(round, 'p1', cashSpot(round, drop.siteId));
   assert.equal(doAct(round, 'p1', { kind: 'take_item', dropId: drop.id, qty: 1 }).accepted, true);
-  assert.equal(g.modules.economy.registerEconomyPlayer(g.run.economy, 'p0', g.context('p0')).accepted, true);
+  tickFor(g, 300);
+  const ledger = () => ({ cash: walletTotal(g) + droppedCash(g), items: Object.fromEntries(ITEM_IDS.map(item => [item, itemsAnywhere(g, item)])), drops: structuredClone(g.run.economy.drops) });
+  const beforeRejoin = ledger();
+  // The actual host handler commits the returned state and restores membership.
+  Object.assign(g, { publish() {} });
+  Game.prototype.reconnect.call(g, 'p0');
+  assert.equal(g.run.players.p0.connected, true);
+  assert.equal(g.run.players.p0.holding, false);
+  assert.ok(g.context('p1').alivePlayers.includes('p0'), 'rejoiner is a live party member');
+  assert.equal(g.run.economy.wallets.p0, 0, 'rejoin wallet is empty, not undefined');
+  assert.deepEqual(g.run.economy.inventories.p0, {}, 'rejoin bag is empty');
+  assert.deepEqual(ledger(), beforeRejoin, 'rejoin creates no cash, items or recovery drops');
+  assert.equal(itemsAnywhere(g, 'mi_quang'), 1, 'the single meal is still only with the teammate');
+  assert.equal(heldCount(g, 'mi_quang'), 1);
+  assert.equal(droppedCount(g, 'mi_quang'), 0);
   assert.equal(validateSnapshot(round).accepted, true);
+  // A repeated resume must not re-register or re-grant anything.
+  Game.prototype.reconnect.call(g, 'p0');
+  assert.equal(g.modules.economy.registerEconomyPlayer(g.run.economy, 'p0', g.context('p0')).reason, 'invalid_join');
+  assert.deepEqual(ledger(), beforeRejoin);
+  // The rejoined player can act again, proving the membership is real.
+  teleport(round, 'p0', cashSpot(round, 'cash-0-0'));
+  assert.equal(doAct(round, 'p0', { kind: 'cash_pickup', cashSiteId: 'cash-0-1' }).accepted, true);
+  assert.equal(g.run.economy.wallets.p0, LIMITS.cashAmount);
 });
 
 test('recovery: final holder captured mid-hold cancels progress with no win', () => {

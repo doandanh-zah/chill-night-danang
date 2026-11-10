@@ -42,7 +42,7 @@ export function fuzzRound({ seed, players, steps, rng = mulberry(seed * 26544357
   const spot = a => a.approach ?? a;
   const altar = anchors.altar.approach;
   const kitchen = () => anchors.kitchenSites.find(k => k.id === (g.run.ritual.kitchen.siteId ?? 'kitchen-0'));
-  const counts = { accepted: 0, rejected: 0, deaths: 0, disconnects: 0, rejoins: 0, reasons: {} };
+  const counts = { accepted: 0, rejected: 0, deathsAttempted: 0, deathsApplied: 0, deathsRefused: {}, disconnects: 0, rejoins: 0, reasons: {} };
   let cashCreated = 0, sold = 0, spent = 0, eventSerial = 0;
   const bought = Object.fromEntries(ITEM_IDS.map(i => [i, 0]));
   const seen = new Set();
@@ -114,7 +114,13 @@ export function fuzzRound({ seed, players, steps, rng = mulberry(seed * 26544357
       const kind = pick(['place_altar', 'place_offering', 'ritual_start']);
       issue(id, kind === 'place_altar' ? { kind, itemId: pick(['altar_table', 'incense', 'candles', 'flowers', 'offering_plate']) } : kind === 'place_offering' ? { kind, itemId: pick(['mi_quang', 'banh_bao']) } : { kind }, altar);
     }
-    else if (roll < .98) { g.run.teamLives = 3; g.run.lifeEvents = []; /* fixture: keep the round alive so recovery is exercised repeatedly */ g.loseTeamLife({ eventId: `fz:${++eventSerial}`, reason: 'convoy_hit', actorId: id, at: g.now }); counts.deaths++; }
+    else if (roll < .98) {
+      g.run.teamLives = 3; g.run.lifeEvents = []; // fixture: keep the round alive so recovery is exercised repeatedly
+      const loss = g.loseTeamLife({ eventId: `fz:${++eventSerial}`, reason: 'convoy_hit', actorId: id, at: g.now });
+      counts.deathsAttempted++;
+      if (loss.accepted) counts.deathsApplied++;
+      else counts.deathsRefused[loss.reason] = (counts.deathsRefused[loss.reason] || 0) + 1;
+    }
     else if (live.length > 1) { g.playerUnavailable(id); counts.disconnects++; }
     if (rng() < .03) for (const p of playerIds) if (!g.run.players[p].connected) {
       const rejoin = economy => economy.registerEconomyPlayer(g.run.economy, p, g.context(p));
@@ -126,5 +132,7 @@ export function fuzzRound({ seed, players, steps, rng = mulberry(seed * 26544357
     if (failures.length > 8) break;
   }
   check('end');
-  return { counts, failures, phase: g.run.phase, cashCreated, sold, spent, seed, players };
+  // Every accepted life loss in the authority ledger, including module-originated ones.
+  const penaltiesAccepted = [...g.penalties.values()].filter(result => result.accepted).length;
+  return { counts, failures, phase: g.run.phase, cashCreated, sold, spent, seed, players, penaltiesAccepted };
 }
