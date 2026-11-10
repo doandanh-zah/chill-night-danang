@@ -5,6 +5,7 @@ import {resolve,relative} from 'node:path';
 import {createHash} from 'node:crypto';
 import {PLAN,requireGrant,requestPolicy} from './policy.mjs';
 import {persistPublicCameraVideo} from '../miquang-public-camera-policy.mjs';
+import {createOwnedProcesses} from './owned-processes.mjs';
 
 if(!process.argv.includes('--run')){console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,plan:PLAN},null,2));process.exit(0);}
 requireGrant(process.env); // before any browser/server import or launch
@@ -15,20 +16,23 @@ const assertFrozen=()=>{if(git('rev-parse','HEAD')!==PLAN.source)throw Error('So
 assertFrozen();await mkdir(out,{recursive:true});await writeFile(resolve(out,'ATTEMPT-STARTED'),'One root-granted attempt. Never reload/retry.\n',{flag:'wx'});
 const report={plan:PLAN,source:PLAN.source,sourceHashes:{},harnessCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:ownRoot,encoding:'utf8'}).trim(),harnessHashes:{},startedAt:new Date().toISOString(),errors:[],gpuLaunched:false,completed:false,cleanup:{},boundary:PLAN.boundary};
 for(const p of git('ls-files','src','public/assets','index.html','package.json','package-lock.json','tools/s02-coop-v2/tactics.mjs','tools/s02-coop-v2/plan.mjs').split('\n'))report.sourceHashes[p]=hash(await readFile(resolve(sourceRoot,p)));
-for(const p of ['policy.mjs','observer.mjs','run.mjs','decode.mjs'])report.harnessHashes[p]=hash(await readFile(new URL(p,import.meta.url)));
+for(const p of ['policy.mjs','observer.mjs','run.mjs','decode.mjs','owned-processes.mjs'])report.harnessHashes[p]=hash(await readFile(new URL(p,import.meta.url)));
 report.harnessHashes['../miquang-public-camera-policy.mjs']=hash(await readFile(new URL('../miquang-public-camera-policy.mjs',import.meta.url)));
-let vite,server,browser,context,page,video,browserPid,hardTimer;const start=Date.now(),streamed={samples:[],events:[]};
+let vite,server,browser,context,page,video,browserPid,owned,ownershipError,hardTimer;const start=Date.now(),streamed={samples:[],events:[]};
 const bound=(promise,ms,code)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(code)),Math.max(1,ms));})]).finally(()=>clearTimeout(timer));};
 const remaining=ms=>Math.min(ms,PLAN.scenarioMs-(Date.now()-start));
 const save=()=>writeFile(resolve(out,'report.json'),JSON.stringify({...report,wallMs:Date.now()-start},null,2)+'\n');
-const alive=()=>{if(!browserPid)return false;try{process.kill(browserPid,0);return true;}catch{return false;}};
-const kill=()=>{if(alive())try{process.kill(browserPid,'SIGKILL');}catch{}};
-hardTimer=setTimeout(()=>{kill();report.errors.push({kind:'hard-deadline',message:'240s including cleanup exceeded'});report.cleanup.deadlineKilled=true;report.cleanup.browserExited=!alive();void Promise.all([save(),writeFile(resolve(out,'trace-streamed.json'),JSON.stringify(streamed))]).finally(()=>process.exit(1));setTimeout(()=>process.exit(1),1000).unref();},PLAN.wallMs);
+const snapshot=()=>{if(!owned)return[];try{return owned.snapshot();}catch(e){ownershipError=e.message;report.cleanup.ownershipError=e.message;return null;}};
+const kill=()=>{if(owned)try{report.cleanup.killedOwned=owned.kill();}catch(e){ownershipError=e.message;report.cleanup.ownershipError=e.message;}};
+hardTimer=setTimeout(()=>{kill();report.errors.push({kind:'hard-deadline',message:'240s including cleanup exceeded'});report.cleanup.deadlineKilled=true;report.cleanup.ownedSurvivors=snapshot();report.cleanup.gpuReleased=false;void Promise.all([save(),writeFile(resolve(out,'trace-streamed.json'),JSON.stringify(streamed)),writeFile(resolve(out,'GPU-DONE.json'),JSON.stringify({status:'cleanup-required',source:PLAN.source,...report.cleanup}))]).finally(()=>process.exit(1));setTimeout(()=>process.exit(1),1000).unref();},PLAN.wallMs);
 try {
   const {createServer}=await import('vite'),{chromium}=await import('playwright');
   vite=await createServer({root:sourceRoot,configFile:false,envFile:false,cacheDir:resolve(out,'vite-cache'),logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false,fs:{allow:[sourceRoot,ownRoot]}}});
   await bound(vite.listen(),remaining(10000),'vite-start-timeout');report.port=vite.httpServer.address().port;
   server=await chromium.launchServer({headless:true,timeout:remaining(15000),args:['--enable-gpu','--ignore-gpu-blocklist','--use-angle=metal']});browserPid=server.process().pid;report.gpuLaunched=true;report.browserPid=browserPid;
+  const namespace=server.process().spawnargs.find(a=>a.startsWith('--user-data-dir='))?.slice('--user-data-dir='.length);
+  report.browserNamespace=namespace??null;owned=createOwnedProcesses(browserPid,namespace??'');if(!snapshot())throw Error('Owned PID snapshot unavailable');
+  if(!namespace){ownershipError='Owned browser user-data namespace unavailable';throw Error(ownershipError);}
   browser=await chromium.connect(server.wsEndpoint(),{timeout:remaining(10000)});
   context=await bound(browser.newContext({viewport:PLAN.viewport,deviceScaleFactor:1,permissions:[],serviceWorkers:'block',recordVideo:{dir:resolve(out,'video-temporary'),size:PLAN.viewport}}),remaining(5000),'context-timeout');
   await context.addInitScript(plan=>{localStorage.setItem('cnd.lang','en');localStorage.setItem('cnd.settings',JSON.stringify({quality:plan.quality,fps:plan.fps,analog:plan.analog,vol:0,ambVol:0,name:'S01 rotation'}));},PLAN);
@@ -56,6 +60,7 @@ try {
   if(!report.completed)throw Error(report.latest?.failure??'Scenario deadline/incomplete');
 } catch(error){report.errors.push({kind:'runner',message:error.stack});}
 finally {
+  snapshot(); // retain descendants before a close can reparent them
   if(page) {
     await bound(page.evaluate(()=>{window.__s01Rotation?.stop();return window.__s01Rotation?.export();}),1500,'trace-export-timeout').then(data=>writeFile(resolve(out,'trace.json'),JSON.stringify(data,null,2)+'\n')).catch(e=>report.errors.push({kind:'trace-save',message:e.message}));
     // UI quit observation is separate from guaranteed process teardown. On a
@@ -67,9 +72,10 @@ finally {
   // Reuse the corrected connected-recorder helper from PR50. No remote path().
   if(video)await persistPublicCameraVideo(video,resolve(out,'solo-continuous.webm'),bound).then(()=>report.cleanup.videoSaved=true).catch(e=>report.cleanup.videoError=e.message);
   if(server)await bound(server.close(),4000,'browser-server-close-timeout').catch(e=>{report.cleanup.browserError=e.message;kill();});
-  kill();await new Promise(r=>setTimeout(r,100));report.cleanup.browserExited=!alive();
+  if(snapshot()?.length)kill();await new Promise(r=>setTimeout(r,250));report.cleanup.ownedSurvivors=snapshot();report.cleanup.ownedHistory=owned?.history()??[];
+  report.cleanup.browserExited=Array.isArray(report.cleanup.ownedSurvivors)&&!report.cleanup.ownedSurvivors.some(r=>r.pid===browserPid);
   if(vite)await bound(vite.close(),3000,'vite-close-timeout').then(()=>report.cleanup.viteClosed=true).catch(e=>report.cleanup.viteError=e.message);
-  report.cleanup.gpuReleased=report.cleanup.browserExited&&(!vite||report.cleanup.viteClosed===true);
+  report.cleanup.gpuReleased=!ownershipError&&Array.isArray(report.cleanup.ownedSurvivors)&&report.cleanup.ownedSurvivors.length===0&&(!report.gpuLaunched||!!owned)&&(!vite||report.cleanup.viteClosed===true);
   try{assertFrozen();for(const[p,h]of Object.entries(report.sourceHashes))if(hash(await readFile(resolve(sourceRoot,p)))!==h)throw Error(`Source hash changed: ${p}`);report.sourceUnchanged=true;}catch(e){report.errors.push({kind:'source-integrity',message:e.message});}
   report.visualAcceptance='pending-decode-and-human-review';report.audioRecorded=false;
   await save();await writeFile(resolve(out,'GPU-DONE.json'),JSON.stringify({status:report.cleanup.gpuReleased?'released':'cleanup-required',source:PLAN.source,wallMs:Date.now()-start,...report.cleanup},null,2)+'\n');clearTimeout(hardTimer);

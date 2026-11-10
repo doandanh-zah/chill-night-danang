@@ -48,5 +48,5 @@ test('runner keeps native rAF and uses corrected recorder; future observer write
   assert(!/setManualFrames|renderNow|\.update\(dt|Object\.assign\(g\.me|g\.me\.\w+\s*=(?!=)|g\.ai\.\w+\s*=|g\.elapsed\s*=/.test(observer));
   assert(!/video\.path\(|page\.reload\(/.test(runner));assert(runner.includes('persistPublicCameraVideo(video'));
   assert(runner.indexOf('context.close()')<runner.indexOf('persistPublicCameraVideo(video'));assert(runner.indexOf('persistPublicCameraVideo(video')<runner.indexOf('server.close()'));
-  assert(runner.includes('PLAN.wallMs'));assert(runner.includes("process.kill(browserPid,'SIGKILL')"));
+  assert(runner.includes('PLAN.wallMs'));assert(runner.includes('owned.kill()'));assert(runner.includes('ownedSurvivors.length===0'));
 });
