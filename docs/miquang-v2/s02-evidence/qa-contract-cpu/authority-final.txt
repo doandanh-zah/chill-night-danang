@@ -1,0 +1,3 @@
+PASS    A21   [critical] Authority refuses incompatible versions without consuming an action or changing state
+
+PASS 1  FAIL 0  NOTE 0  BLOCKED 0

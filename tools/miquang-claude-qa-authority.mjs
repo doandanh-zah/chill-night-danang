@@ -2,7 +2,6 @@
 import { Suite, load, assert, eq, clone, blocked, fixtureAnchors, FIXTURE_LABEL, realCity, QA_KIND_REMAP } from './miquang-claude-qa-lib.mjs';
 
 export const suite = new Suite('authority');
-const VERSION = 'cnd-mi-quang-1';
 const opts = { requires: ['game', 'economy', 'ritual'], fixture: FIXTURE_LABEL };
 const ROUND = 'round-qa-authority';
 
@@ -12,6 +11,7 @@ const permissiveWorld = { canMove: () => true, lineOfSight: () => true, escapeFo
 
 async function auth({ players = ['p1', 'p2'], anchors = fixtureAnchors(), seed = 48271, world = permissiveWorld } = {}) {
   const { GameAuthority } = await load('game');
+  const { MIQUANG_VERSION: VERSION } = await load('game', 'src/miquang/contract.js');
   const { economyAnchors } = await load('game', 'src/miquang/gameplay/adapters.js');
   const economy = await load('economy'), ritual = await load('ritual'), street = await load('street');
   const adapted = economyAnchors(anchors, street), modules = { economy, ritual, street };
@@ -99,7 +99,7 @@ function ritualPlaced(h, actor) {
   chain.forEach(f => f());
 }
 
-suite.case('A08', 'Completing the ritual through GameAuthority wins the round', { ...opts, severity: 'critical', fixture: `${FIXTURE_LABEL}; banh_bao injected because A11 blocks buying it` }, async () => {
+suite.case('A08', 'Completing the ritual through GameAuthority wins the round', { ...opts, severity: 'critical', fixture: `${FIXTURE_LABEL}; banh_bao injected to isolate ritual logic; vendor buying is checked by A11` }, async () => {
   const h = await auth({ players: ['p1'] }); ritualPlaced(h, 'p1');
   h.tick(4);
   eq(h.a.run.phase, 'offering', 'phase enters offering when ready');
@@ -261,4 +261,20 @@ suite.case('L01', 'No legacy egg/naming/soul/Cô Ba content in player-facing dat
   const hits = []; const walk = (v, path) => { if (typeof v === 'string') { if (banned.test(v)) hits.push(`${path}: ${v}`); } else if (v && typeof v === 'object') for (const [k, c] of Object.entries(v)) walk(c, `${path}.${k}`); };
   walk(texts, 'copy'); assert(!hits.length, 'legacy content present', hits);
   assert(!E.DEFAULT_CATALOG.items.egg && !Object.keys(E.DEFAULT_CATALOG.items).some(k => /egg|name|soul/.test(k)), 'no legacy item ids');
+});
+
+// The valid fixture follows the source contract; incompatible packets still fail closed.
+suite.case('A21', 'Authority refuses incompatible versions without consuming an action or changing state', { ...opts, severity: 'critical' }, async () => {
+  const h = await auth(); h.fund('p1', 100000); h.move('p1', h.anchors.shops.find(s => s.id === 'shop_drinks')); h.tick();
+  const valid = h.envelope('shop_buy', { shopId: 'shop_drinks', itemId: 'bottled_water', qty: 1 });
+  const before = clone(h.a.snapshot());
+  for (const version of ['cnd-mi-quang-1', 'qa-unsupported-version', undefined]) {
+    assert(version !== valid.version, 'negative version must differ from current contract');
+    const action = { ...valid, version }; if (version === undefined) delete action.version;
+    const r = h.a.action('p1', action);
+    eq(r.reason, 'incompatible_version', 'incompatible version refused at authority boundary');
+    eq(h.a.snapshot(), before, 'rejected version leaves state intact');
+  }
+  assert(h.a.action('p1', valid).accepted, 'valid retry with same actionId commits');
+  eq(h.a.action('p1', valid).reason, 'action_replayed', 'valid action is still deduplicated');
 });
