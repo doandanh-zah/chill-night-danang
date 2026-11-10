@@ -213,7 +213,9 @@ test('[CPU module] hung screenshot, video finalization, context, browser, server
 test('[CPU module] video finalization that hangs after a clean close is bounded on its own', async (t) => {
   const out = scratch();
   const { deps } = fakeDeps({ traces: coherentTraces(), out, hang: { videoSave: true } });
-  const { report, exitCode } = await runBrowserPass({ ...deps, limits: FAST });
+  // Isolate the 150ms video-step timeout from slow CI filesystem/report writes.
+  // Whole-cleanup exhaustion is exercised separately with the unchanged FAST cap.
+  const { report, exitCode } = await runBrowserPass({ ...deps, limits: { ...FAST, cleanupMs: 5000 } });
   assert.equal(report.cleanup['context-close-host'], 'ok');
   assert.equal(report.cleanup['video-save-host'], 'deadline');
   assert.equal(report.cleanup['browser-close'], 'ok', 'later steps still run');
