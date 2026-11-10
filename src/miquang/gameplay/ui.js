@@ -13,12 +13,13 @@ export class GameplayUI{
  get openNow(){return this.dialog.open;}
  update(snapshot,objectives){
   const $=id=>document.getElementById(id),id=this.game.myId,inv=snapshot.economy?.inventories?.[id]||{};
-  $('mq-lives').textContent=`${'♥'.repeat(snapshot.teamLives)}${'♡'.repeat(3-snapshot.teamLives)} · ${this.vi?'Mạng chung cả đội':'Shared team lives'}`;
+  $('mq-lives').textContent=`${'♥'.repeat(snapshot.teamLives)}${'♡'.repeat(3-snapshot.teamLives)} ${snapshot.teamLives}/3 · ${this.vi?'Mạng chung cả đội':'Shared team lives'}`;
   $('mq-wallet').textContent=`${this.vi?'Ví của bạn':'Your wallet'} · ${money(snapshot.economy?.wallets?.[id])}`;$('inv').textContent=`${Object.keys(inv).length}/6 · ${Object.entries(inv).map(([item,n])=>`${label(item,getLang())} ×${n}`).join(' · ')}`;
-  $('mq-kitchen').textContent=objectives?.kitchen.complete?(this.vi?'Bếp · Đã phục vụ':'Kitchen · Served'):this.vi?'Bếp · '+(objectives?.kitchen.steps[0]?.label||'Chuẩn bị'):'Kitchen · '+(objectives?.kitchen.stage||'setup');
+  $('mq-kitchen').textContent=objectives?.kitchen.complete?(this.vi?'Bếp · Đã phục vụ':'Kitchen · Served'):this.vi?'Bếp · '+(objectives?.kitchen.steps[0]?.label||'Chuẩn bị').split(' — ')[0]:'Kitchen · '+(objectives?.kitchen.stage||'setup');
   $('mq-altar').textContent=this.vi?'Bàn thờ · '+(objectives?.altar.complete?'Đã dựng':`${snapshot.ritual?.altar.items.length||0}/5`):`Altar · ${snapshot.ritual?.altar.items.length||0}/5`;
   const hint=snapshot.elapsed<30?(this.vi?`Ma bắt đầu đi săn sau ${Math.ceil(30-snapshot.elapsed)} giây.`:`Pursuit starts in ${Math.ceil(30-snapshot.elapsed)} seconds.`):(this.vi?'Ma đang tuần tra. Chạy và lắng nghe đường phố.':'The pursuer is active. Keep moving and listen.');$('night-hint').textContent=hint;
-  this.renderGuidance(selectGuidance({snapshot,objectives,actorId:id,now:this.game.now,lang:getLang(),touch:this.touch,captureActive:this.game.capture?.active===true}),hint);
+  const captureActive=this.game.capture?.active===true;$('mq-progress').classList.toggle('mq-progress-yield',captureActive||this.game.finished===true);
+  this.renderGuidance(selectGuidance({snapshot,objectives,actorId:id,now:this.game.now,lang:getLang(),touch:this.touch,captureActive}),hint);
   const t=snapshot.elapsed||0;$('clock').textContent=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
   const hold=$('hold'),progress=objectives?.final.progress||0;hold.classList.toggle('hidden',!objectives?.final.holdingActorId);hold.firstElementChild.style.width=`${progress*100}%`;
   this.syncDialog(snapshot);
@@ -34,7 +35,7 @@ export class GameplayUI{
   if(second)el.append(part('span','mq-guide-next',`${guide.nextLabel}: ${second.title}`));
   el.append(part('small','mq-guide-hint',hint));
  }
- yieldGuidance(){document.getElementById('objective')?.classList.add('mq-guide-yield');this.guideSignature=null;}
+ yieldGuidance(){document.getElementById('objective')?.classList.add('mq-guide-yield');document.getElementById('mq-progress')?.classList.add('mq-progress-yield');this.guideSignature=null;}
  dialogSignature(s){
   if(!this.target||!s.economy)return null;const t=this.target,e=s.economy,id=this.game.myId,inv=e.inventories[id]||{};
   let value;
@@ -89,7 +90,7 @@ export class GameplayUI{
    }
    if(target.type==='altar'&&objectives.final.ready){const info=document.createElement('p');info.textContent=this.vi?'Đóng bảng rồi giữ E / nút tương tác liên tục 6 giây. Rời đi hoặc bị bắt sẽ ngắt lễ.':'Close this panel and hold E / Interact for six seconds. Moving away or capture interrupts it.';this.form.append(info);}
   }else if(target.type==='inventory'){
-   const note=document.createElement('p');note.textContent=this.vi?'Đặt đồ xuống tại các điểm nhặt tiền để đồng đội lấy. Khi bị bắt hoặc rời phòng, đồ và tiền trở về điểm tiền đầu tiên trên bản đồ.':'Leave items at cash points for teammates. Capture or disconnect recovers holdings to the first cash point on the map.';this.form.append(note);
+   const note=document.createElement('p');note.textContent=this.vi?'Đặt đồ xuống tại các điểm nhặt tiền để đồng đội lấy. Khi bị bắt hoặc rời phòng, đồ và tiền được giữ tại điểm tiền gần đó nhất.':'Leave items at cash points for teammates. Capture or disconnect recovers holdings to the nearest cash point.';this.form.append(note);
    for(const [item,n] of Object.entries(inv))button(`${this.vi?'Đặt xuống':'Drop'} ${label(item,lang)} (${n})`,{kind:'drop_item',itemId:item,qty:1});
    const field=document.createElement('label');field.innerHTML=`${this.vi?'Chuyển tiền':'Transfer cash'}<input name="amount" inputmode="numeric" value="5000" aria-describedby="mq-error"><select name="recipient">${Object.values(snapshot.players).filter(p=>p.id!==id&&p.connected).map(p=>`<option value="${L(p.id)}">${L(this.game.players.get(p.id)?.name||p.id)}</option>`).join('')}</select>`;this.form.append(field);
    const send=button(this.vi?'Chuyển':'Transfer',{});send.onclick=()=>{const amount=parsePrice(field.querySelector('input').value,10000000),recipientId=field.querySelector('select').value;if(!amount||!recipientId)return;this.send({kind:'transfer_cash',recipientId,amount});};
