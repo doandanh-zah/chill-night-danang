@@ -936,6 +936,7 @@ body.ingame #scan{display:none}
 }
 @media (max-width: 700px) and (min-height: 521px) {
   #mq-team { left: max(10px, env(safe-area-inset-left)); top: max(36px, env(safe-area-inset-top)); }
+  #hud #inv { right: max(10px, env(safe-area-inset-right)); }
   #feed { right: auto; left: max(10px, env(safe-area-inset-left)); }
   #nav-guide { left: max(10px, env(safe-area-inset-left)); }
 }
