@@ -1,0 +1,300 @@
+{
+  "scope": "SYNTHETIC fixed-step asset visual only, not Game/rAF/AI/lives/round/FPS evidence",
+  "pairAttempts": 1,
+  "sources": {
+    "old588": {
+      "runtimeRef": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
+      "toolHead": "92ba982adddcb45c620f7d12b5f69c28b9617153",
+      "runtimeFileCount": 212,
+      "toolHashes": {
+        "tools/miquang-actors/studio.js": "46310f86adfa27890350e9449f65a45cf5a7a8120bd392ddaa61d338c5687c57",
+        "tools/miquang-actors/capture.mjs": "80d6f15cab2501ef36e8347c5e05ffdb9e24546390559836aff977f23329e134"
+      },
+      "nativeRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "sourceStillMatched": true,
+      "browserClosed": true,
+      "wallMs": 10123,
+      "errors": [],
+      "failure": null,
+      "assetHashes": {
+        "/assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+        "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+        "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+      },
+      "servedRuntimeRawHashes": {
+        "src/miquang/actors/index.js": "9f806d3c6125ef588f29c389c1687bc295a1f77174e58c8e290e3ad0c1b832c9",
+        "src/miquang/actors/pursuer-motion.js": "8476867d2f148184f1e9e9407975fda6b1952506fa9675960cc866baf1668f4d",
+        "src/miquang/actors/vehicle.js": "77e773ac2a9a11e6dff51b4f9ccac23237682ef387d3bbf65e844df3a412aca1",
+        "tools/miquang-actors/studio.js": "46310f86adfa27890350e9449f65a45cf5a7a8120bd392ddaa61d338c5687c57"
+      },
+      "servedModuleHashes": {
+        "/src/miquang/actors/index.js": "57975a14a8f1090cc377582d8389edfbfa18b31ceed87b892545d549ab981d1b",
+        "/src/miquang/actors/vehicle.js": "6dff98fd3fc88139d46f8aa200affefb13833ae3b6cd479f87042ac830309738",
+        "/src/miquang/actors/pursuer-motion.js": "604951d09b9cf9328de201d2e706cd3364f5709d240c47e51f55eb0f75fbdb0a",
+        "/src/miquang/actors/index.js?raw": "7b51ffee1b36d6398072af26b6fbe784d4fd7c0d4df02416f9de8a56e87d6e36",
+        "/src/miquang/actors/pursuer-motion.js?raw": "5da589a42908f91f6fb682c1ae0035cf5237e9d7f50e383e6f2d8d50d5532b6f",
+        "/src/miquang/actors/vehicle.js?raw": "9a37da563461abe6277d7e37974b83d6080c0140f59f8f7ee68671bece195836"
+      },
+      "nativeReportSha256": "9cc8ef4b51f845f3b524ad7f4b35caed9e7a23bd072c700b179dc97e82d8e91a"
+    },
+    "new90": {
+      "runtimeRef": "90d0e250ea66acb9aa785bdd64e9c2437e2c2c20",
+      "toolHead": "f6cd699213d59d39f0074bc0e3eb9fc25c1f3c4d",
+      "runtimeFileCount": 212,
+      "toolHashes": {
+        "tools/miquang-actors/studio.js": "46310f86adfa27890350e9449f65a45cf5a7a8120bd392ddaa61d338c5687c57",
+        "tools/miquang-actors/capture.mjs": "80d6f15cab2501ef36e8347c5e05ffdb9e24546390559836aff977f23329e134"
+      },
+      "nativeRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "sourceStillMatched": true,
+      "browserClosed": true,
+      "wallMs": 8626,
+      "errors": [],
+      "failure": null,
+      "assetHashes": {
+        "/assets/miquang/actors/pursuer-low.glb": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+        "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+        "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+      },
+      "servedRuntimeRawHashes": {
+        "src/miquang/actors/index.js": "5650c6bde5376e3c9941963d4fa7beb5863d8f899f8aff9b95b2f8c45df7e2f6",
+        "src/miquang/actors/pursuer-motion.js": "82e47759284ce089178853637ccc670b80f1e9193b189d82b4be5ee70726b5c2",
+        "src/miquang/actors/vehicle.js": "77e773ac2a9a11e6dff51b4f9ccac23237682ef387d3bbf65e844df3a412aca1",
+        "tools/miquang-actors/studio.js": "46310f86adfa27890350e9449f65a45cf5a7a8120bd392ddaa61d338c5687c57"
+      },
+      "servedModuleHashes": {
+        "/src/miquang/actors/index.js": "480cdd2439a396864c73ebbc1a85d902c8a55f198c79a33ee75413f4228065d4",
+        "/src/miquang/actors/vehicle.js": "3d4b1a8ab5c42df8f876d48bb60cb7947cc1b92d5a3e85337ed54ae6957221e1",
+        "/src/miquang/actors/pursuer-motion.js": "a3b903c02e96407b6e44fc9aef7c5f2edef0b72ced1faae28ba5775801ed5ba8",
+        "/src/miquang/actors/index.js?raw": "22cb863005b777452621f098a0b8c9ab7a56bc732a4f1841bda7d7119e133637",
+        "/src/miquang/actors/pursuer-motion.js?raw": "a6dfe3db57a40f8dfafccf1ce757764a1ef71b2c76c104f27c54ddb17a06257d",
+        "/src/miquang/actors/vehicle.js?raw": "9a37da563461abe6277d7e37974b83d6080c0140f59f8f7ee68671bece195836"
+      },
+      "nativeReportSha256": "b5441eca0b6e2b084d7a18459a367733f9968afeeb34f408ae9546b8c6af952a"
+    }
+  },
+  "matched": {
+    "toolHashesIdentical": true,
+    "poseSha256": "0772673687662654ff8651b5a46b0b81b82d95e63832efe11085b4547df3239a",
+    "frameCountPerSource": 188,
+    "framesPerDistance": 94,
+    "fixedPlaybackFps": 24,
+    "lastPoseSeconds": 3.875,
+    "cameraMetres": [
+      6,
+      3
+    ],
+    "FOV": 72,
+    "quality": "low",
+    "lighting": "same existing neutral studio hemi/key/rim",
+    "rootCameraFrameDataIdentical": true
+  },
+  "runtimeFilesDifferOnly": [
+    "src/miquang/actors/index.js",
+    "src/miquang/actors/pursuer-motion.js"
+  ],
+  "visualReview": {
+    "upperBodyChangeVisible": true,
+    "notes": [
+      "new90 shows greater head/neck tilt, shoulder/torso sway and arm pose changes in matched3m phases",
+      "legs remain close/straight and changes are small; not convincing evidence of a natural readable stride",
+      "at6m differences are subtler",
+      "no whole-sequence clipping or physical foot-contact acceptance from selected crops"
+    ],
+    "naturalGaitAccepted": false,
+    "skinClippingAccepted": false,
+    "rootFeedback": "Root independently reviewed3m contact sheet and agreed upper-body improvement is small and leg cadence remains unconvincing"
+  },
+  "gpuRelease": {
+    "status": "released",
+    "pairAttempts": 1,
+    "sources": {
+      "old588": {
+        "runtime": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
+        "tool": "92ba982adddcb45c620f7d12b5f69c28b9617153",
+        "browserClosed": true,
+        "frames": 188,
+        "wallMs": 10123,
+        "reportSha256": "9cc8ef4b51f845f3b524ad7f4b35caed9e7a23bd072c700b179dc97e82d8e91a"
+      },
+      "new90": {
+        "runtime": "90d0e250ea66acb9aa785bdd64e9c2437e2c2c20",
+        "tool": "f6cd699213d59d39f0074bc0e3eb9fc25c1f3c4d",
+        "browserClosed": true,
+        "frames": 188,
+        "wallMs": 8626,
+        "reportSha256": "b5441eca0b6e2b084d7a18459a367733f9968afeeb34f408ae9546b8c6af952a"
+      }
+    },
+    "viteClosed": [
+      5266,
+      5267
+    ],
+    "visualAccepted": false,
+    "boundary": "Synthetic asset visual only; no Game/AI/lives/FPS acceptance"
+  },
+  "rawRoot": "/Volumes/ChillNightDev/artifacts/s04-synthetic-588-vs90-attempt1",
+  "cpuVideos": [
+    {
+      "file": "old588/motion-6m.mp4",
+      "bytes": 90683,
+      "sha256": "66605a6ceaccb7b377b5a53bfb0ecd918fd65e96af6717c4f96667893cec1614",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    },
+    {
+      "file": "old588/motion-3m.mp4",
+      "bytes": 163079,
+      "sha256": "ec8308daf625e839f4d0ebef5dbdaf22a159c88f6a07fb3f0bda6f236e95b74c",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    },
+    {
+      "file": "new90/motion-6m.mp4",
+      "bytes": 109472,
+      "sha256": "bfb849cc8a44851d30a8032e27ff2a21dbca775b2af98a8b2c2d2a0d355c6b41",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    },
+    {
+      "file": "new90/motion-3m.mp4",
+      "bytes": 205702,
+      "sha256": "f6acff6b5fcde52229f4e16b0b1d68bbaa41fcea952de05b07e42edf57bcf396",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    },
+    {
+      "file": "compare-6m.mp4",
+      "bytes": 191491,
+      "sha256": "39001f91f91645e3ed810d8d3b460789c06f8fdc941fde9e6a10c76bad353351",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    },
+    {
+      "file": "compare-3m.mp4",
+      "bytes": 360897,
+      "sha256": "9d59b538f65e6a6860fdfe211edb753c74bf4ce082454601ad4e29dee6cee074",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    }
+  ],
+  "contactSheets": {
+    "compare-3m-contact.png": {
+      "sha256": "4736928f4baf5479686f47cf0948d68e816530bc3a644282f6f1003e06a0a0c3",
+      "phasesSeconds": [
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      "layout": "old588 top; new90 bottom; identical actor crop and native caption header; no enhancement"
+    },
+    "compare-6m-contact.png": {
+      "sha256": "88050db43ca2868423cc9a802de33c5ece1ad922f8e7b5728bbfbdbf12f2c313",
+      "phasesSeconds": [
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      "layout": "old588 top; new90 bottom; identical actor crop and native caption header; no enhancement"
+    }
+  },
+  "boundaries": [
+    "one approved pair only; no retry/extra native job",
+    "same GLB/skin bytes; real runtime per baseline, verified on disk and served origin",
+    "translated observed XZ path, recentered and flat studio y=0, tool-follow camera, synthetic24fps dt",
+    "no Game, public pointer-lock, audio, physical phone, High or benchmark acceptance"
+  ],
+  "commonStudioWarning": "Both Vite sessions logged PCFSoftShadowMap removal and fallback to PCFShadowMap; no error recorded."
+}

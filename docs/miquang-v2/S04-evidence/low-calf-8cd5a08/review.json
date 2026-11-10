@@ -1,0 +1,107 @@
+{
+  "scope": "Synthetic fixed-step asset visual; not Game/human/FPS acceptance",
+  "candidateNativeAttempts": 1,
+  "baselineRecaptured": false,
+  "candidateRef": "8cd5a08ae856c7c4cfe15147c075c1e7568bbdc5",
+  "retainedBaselineRef": "90d0e250ea66acb9aa785bdd64e9c2437e2c2c20",
+  "candidateLowSha256": "6e4f4dc444677c4dd13d74f0cb6e570b2d35b86aac099aae10a1a8b9e7e9a023",
+  "baselineLowSha256": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+  "sameHighSha256": true,
+  "poseSha256": "0772673687662654ff8651b5a46b0b81b82d95e63832efe11085b4547df3239a",
+  "candidateFrames": 188,
+  "wallMs": 9322,
+  "runtimeFiles": 212,
+  "nativeRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "errors": [],
+  "failure": null,
+  "sourceStillMatched": true,
+  "browserClosed": true,
+  "viteClosed": true,
+  "port": 5268,
+  "gpuDone": {
+    "sourceRef": "8cd5a08ae856c7c4cfe15147c075c1e7568bbdc5",
+    "status": "released",
+    "browserClosed": true,
+    "failure": null,
+    "visualAccepted": false
+  },
+  "rawRoot": "/Volumes/ChillNightDev/artifacts/s04-low-calf-8cd5a08-attempt1",
+  "rawReportSha256": "cc7d127f1f06e1767dfa61a9fe0421a71066a1b8e7c6ef1fabda7cc7d2ef9afc",
+  "baselineReportSha256": "b5441eca0b6e2b084d7a18459a367733f9968afeeb34f408ae9546b8c6af952a",
+  "contactSheet": {
+    "file": "compare-new90-vs-calf-knees-3m.png",
+    "sha256": "eef86bc2c69ec6491c6e0085a74491ce8e14d7315415ef3d49d22ccb5fbb7fb3",
+    "top": "retained new90",
+    "bottom": "candidate8cd5a08",
+    "phasesSeconds": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "method": "identical calf/knee crops,2x nearest-neighbor, original caption header; no generated detail"
+  },
+  "existingCpuVideos": [
+    {
+      "file": "compare-new90-vs-calf-3m.mp4",
+      "sha256": "8cdf00d82961e6364e3e70237b84ddd27626fe3c1b756460eb796fc4ff68996d",
+      "bytes": 401981,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    },
+    {
+      "file": "compare-new90-vs-calf-6m.mp4",
+      "sha256": "5b8d2ced6c3b691f63618a1ba7462b0396ff01dfded9c53eea952e42d9eaaaa3",
+      "bytes": 210019,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 2560,
+            "height": 900,
+            "avg_frame_rate": "24/1",
+            "nb_read_frames": "94"
+          }
+        ],
+        "format": {
+          "duration": "3.916667"
+        }
+      }
+    }
+  ],
+  "visualReview": {
+    "difference": "very small in frontal view; no convincing step/cadence improvement",
+    "largeNewMeshFailureObservedInReviewedCrops": false,
+    "naturalGaitAccepted": false,
+    "wholeSequenceClippingAccepted": false,
+    "rootFeedback": "Root reviewed original report and3m sheet; agrees difference is very small and stiff-gait acceptance stays open",
+    "boundary": "Owner/root CPU rig-weight repair is separate evidence; frontal camera and selected crops limit depth/knee/stride judgments"
+  },
+  "runtimeDifferencesVsRetainedBaseline": [
+    "public/assets/miquang/actors/LICENCE.md",
+    "public/assets/miquang/actors/manifest.json",
+    "public/assets/miquang/actors/pursuer-low.glb",
+    "src/miquang/actors/index.js",
+    "src/miquang/gameplay/text.js",
+    "src/miquang/gameplay/ui.js",
+    "src/style.css"
+  ]
+}

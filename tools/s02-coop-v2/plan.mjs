@@ -36,7 +36,8 @@ export function selectIntent({s,id,chefId,role,targets,memory={},vendorPlan}){
  const targetFor=item=>targets.filter(t=>t.type==='shop'&&e.shops[t.id]?.stock[item]>0).sort((a,b)=>a.distance-b.distance)[0];
  const pickup=items=>targets.find(t=>t.type==='drop'&&items.includes(t.itemId)&&!inv[t.itemId]&&hasSlot(t.itemId));
  const buy=(items,{batch=false}={})=>{
-  const missing=items.filter(i=>!inv[i]),target=missing.map(targetFor).find(Boolean);if(!target)return null;
+  const missing=items.filter(i=>!inv[i]),choices=missing.map(item=>({item,target:targetFor(item)})).filter(c=>c.target&&hasSlot(c.item));
+  const target=(batch?choices[0]:choices.find(c=>e.items[c.item].price<=wallet))?.target;if(!target)return null;
   const offered=missing.filter(i=>e.shops[target.id]?.stock[i]>0),cost=offered.reduce((n,i)=>n+(e.items[i]?.price||0),0);
   if(batch&&wallet<cost)return{kind:'wait-funds',target,needed:cost-wallet};
   const item=offered.find(i=>hasSlot(i)&&e.items[i].price<=wallet);return item?{kind:'buy',target,action:{kind:'shop_buy',shopId:target.id,itemId:item,qty:1}}:null;
@@ -48,7 +49,7 @@ export function selectIntent({s,id,chefId,role,targets,memory={},vendorPlan}){
  if(inv.banh_bao&&a.items.includes('offering_plate'))return{kind:'ritual',target:point('altar'),action:{kind:'place_offering',itemId:'banh_bao'}};
  const desired=role==='chef'?chefDemand(s,id):ALTAR.filter(i=>!a.items.includes(i));
  const recovered=pickup([...desired,...(!k.fuel&&role==='chef'&&!inv.firewood&&!inv.charcoal?['firewood','charcoal']:[]),role==='chef'?'mi_quang':'banh_bao']);
- if(recovered)return{kind:'pickup',target:recovered,action:recovered.action};
+ if(recovered&&role!=='chef')return{kind:'pickup',target:recovered,action:recovered.action};
  if(role==='chef'){
   // Go south for wood during the opening grace, not north into the first patrol.
   if(!k.fuel&&!inv.firewood&&!inv.charcoal){const fuel=pickup(['firewood','charcoal']);if(fuel)return{kind:'pickup',target:fuel,action:fuel.action};}
@@ -57,14 +58,21 @@ export function selectIntent({s,id,chefId,role,targets,memory={},vendorPlan}){
   if(k.stove&&!k.pot&&inv.pot)ops.push({kind:'place_pot'});
   if(k.stove&&!k.fuel&&(inv.firewood||inv.charcoal))ops.push({kind:'add_fuel',itemId:inv.firewood?'firewood':'charcoal'});
   if(k.pot&&k.fuel&&!k.lit&&inv.lighter)ops.push({kind:'light_stove'});
+  const setupOp=ops[0];
   if(k.pot)for(const itemId of (k.stage==='setup'?STOCK:k.stage==='assembly'?GARNISH:[]))if(inv[itemId]&&!k.ingredients.includes(itemId))ops.push({kind:'add_ingredient',itemId});
   if(k.lit&&['setup','assembly'].includes(k.stage)&&(k.stage==='setup'?STOCK:GARNISH).every(i=>k.ingredients.includes(i)))ops.push({kind:'cook_start'});
   if(k.stage==='ready'&&inv.bowl_set)ops.push({kind:'serve'});
   // Keep the whole initial cookware batch together rather than shuttle each
  // affordable piece separately. Once setup is complete, deliver partial loads.
   const completeSetup=SETUP.every(i=>inv[i]);
+  if(setupOp&&(k.stove||completeSetup))return{kind:'ritual',target:point('kitchen'),action:setupOp};
+  if(recovered)return{kind:'pickup',target:recovered,action:recovered.action};
+  // Fill the current stock/garnish load with affordable supplies before the
+  // return trip. Every purchase still goes through the ordinary one-item UI.
+  // If funds/slots/stock run out, deliver held items instead of waiting on them.
+  const purchase=buy(desired,{batch:!k.stove});if(purchase?.kind==='buy')return purchase;
   if(ops.length&&(k.stove||completeSetup))return{kind:'ritual',target:point('kitchen'),action:ops[0]};
-  const purchase=buy(desired,{batch:!k.stove});if(purchase)return purchase;
+  if(purchase)return purchase;
   return{kind:'wait-cooking-or-funds',target:point('kitchen')};
  }
  const chefNeeds=chefDemand(s,chefId),chefGap=Math.max(0,chefNeeds.reduce((n,i)=>n+(e.items[i]?.price||0),0)-(e.wallets[chefId]||0));
@@ -81,8 +89,9 @@ export function selectIntent({s,id,chefId,role,targets,memory={},vendorPlan}){
   return{kind:'wait-cash',target:targets.filter(t=>t.type==='shop'&&e.shops[t.id]?.stock.bottled_water>0)[0]};
  }
  const altarOp=ALTAR.find(i=>!a.items.includes(i)&&inv[i]&&(i==='altar_table'||a.items.includes('altar_table')));
+ const altarBuy=buy(ALTAR.filter(i=>!a.items.includes(i)),{batch:true});if(altarBuy?.kind==='buy')return altarBuy;
  if(altarOp)return{kind:'ritual',target:point('altar'),action:{kind:'place_altar',itemId:altarOp}};
- const altarBuy=buy(ALTAR.filter(i=>!a.items.includes(i)),{batch:true});if(altarBuy)return altarBuy;
+ if(altarBuy)return altarBuy;
  if(!a.offerings.includes('banh_bao')&&!inv.banh_bao){
   const v=s.street.vendor,target={...v,type:'vendor',id:v.id,title:'Bánh bao',distance:dist(memory.me??v,v)};
   if(v.state==='stopped')return{kind:'vendor-buy',target,action:{kind:'vendor_buy',shopId:v.id,itemId:'banh_bao',qty:1}};

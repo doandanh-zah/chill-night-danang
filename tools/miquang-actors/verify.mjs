@@ -6,7 +6,7 @@ import {createMiquangActor,loadMiquangCharacterAssets,ACTOR_KINDS,ACTOR_BUDGETS}
 import {createVendorVehicle} from '../../src/miquang/actors/vehicle.js';
 import {inspect} from './inspect.mjs';
 import {measureCaptureStretch,assertCaptureStretch} from './stretch.mjs';
-import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection,unchangedBufferSignature} from './robe-checks.mjs';
+import {protectedGeometrySignature,captureClipSignature,glideMotionMetrics,thighClothMetrics,cuffIslandOwners,assertRobeCorrection,unchangedBufferSignature,calfWeightProfile} from './robe-checks.mjs';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {RECORDED_SOURCE_HASH,auditOriginalSource} from './source-audit.mjs';
@@ -32,6 +32,8 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
  const assets=await loadMiquangCharacterAssets({loader});assert.match(assets.status.player,/missing/);
  for(const key of ['high','low']){
   const t=assets.templates[key];assert.deepEqual(Object.keys(t.clips).sort(),['capture','chase','death','idle','run','turn','walk']);
+  const calves=calfWeightProfile({scene:t.root});
+  for(const profile of calves){assert.ok(profile.vertices>=20);assert.ok(profile.meanWeights[profile.side+'Leg']>.5,'Calf must follow its knee bone, not the thigh/foot');assert.ok((profile.dominant[profile.side+'Leg']||0)/profile.vertices>.6,'Calf knee ownership lost');}
   assert.ok(t.height>1.8&&t.height<2.0);
   const probeMixer=new T.AnimationMixer(t.root);const bonePoint=(name,clip,time)=>{probeMixer.stopAllAction();const action=probeMixer.clipAction(t.clips[clip]);action.setLoop(T.LoopOnce,1).play();action.time=time;probeMixer.update(0);t.root.updateMatrixWorld(true);return t.root.getObjectByName(name).getWorldPosition(new T.Vector3());};
   const hand0=bonePoint('LeftHand','capture',0),hand1=bonePoint('LeftHand','capture',.6);assert.ok(hand0.distanceTo(hand1)>.4,'Capture must reach forward');
@@ -56,7 +58,7 @@ export async function verify({source,reportPath='docs/miquang-v2/s06-evidence/cp
  const actors=ACTOR_KINDS.map((kind,i)=>createMiquangActor({kind,id:i,assets,appearance:kind==='player'?{color:0x886622}:{}}));const survivor=actors[1];actors[0].dispose();assert.equal(sharedDisposals,0);survivor.update({speed:5,state:'chasing'},.1);assets.dispose();assert.equal(assets.disposed,false);assert.throws(()=>createMiquangActor({kind:'player',assets}),/disposed/);
  for(const a of actors){a.dispose();a.dispose();}assert.equal(assets.activeActors,0);assert.equal(assets.disposed,true);assert.equal(sharedDisposals,shared.size);report.lifecycle={actors:ACTOR_KINDS.length+2,sharedGeometries:shared.size,disposedExactlyOnce:true,deferredBundleDestruction:true};
  let cleanedAfterFailure=0;const partial=[];
- await assert.rejects(loadMiquangCharacterAssets({onProgress:()=>{throw Error('UI callback');},loader:{async loadAsync(url){if(url.endsWith('pursuer-low.glb'))throw Error('missing selected ghost LOD');const g=await cpuGLTF('public/'+url);g.scene.traverse(o=>{if(o.isMesh){partial.push(o.geometry);o.geometry.addEventListener('dispose',()=>cleanedAfterFailure++);}});return g;}}}),/Selected ghost assets could not load/);
+ await assert.rejects(loadMiquangCharacterAssets({onProgress:()=>{throw Error('UI callback');},loader:{async loadAsync(url){if(url.endsWith('pursuer-low.glb'))throw Error('missing selected ghost LOD');const g=await cpuGLTF('public/'+url);g.scene.traverse(o=>{if(o.isMesh){partial.push(o.geometry);o.geometry.addEventListener('dispose',()=>cleanedAfterFailure++);}});return g;}}}),/Character assets could not load: pursuer low/);
  assert.equal(cleanedAfterFailure,new Set(partial).size);report.lifecycle.failedSelectedLoadRejectsWithoutFallback=true;report.lifecycle.partialLoadCleaned=true;
  const before=JSON.parse(await fs.readFile('docs/miquang-v2/s06-evidence/before-capture-stretch.json','utf8'));assert.throws(()=>assertCaptureStretch(before.samples),/stretch/);report.beforeDefectRejected=true;report.captureStretch={};
  for(const lod of ['high','low']){const samples=measureCaptureStretch(await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`));assertCaptureStretch(samples);report.captureStretch[lod]=samples;}
