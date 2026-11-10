@@ -42,7 +42,7 @@ export function fuzzRound({ seed, players, steps, rng = mulberry(seed * 26544357
   const spot = a => a.approach ?? a;
   const altar = anchors.altar.approach;
   const kitchen = () => anchors.kitchenSites.find(k => k.id === (g.run.ritual.kitchen.siteId ?? 'kitchen-0'));
-  const counts = { accepted: 0, rejected: 0, deathsAttempted: 0, deathsApplied: 0, deathsRefused: {}, disconnects: 0, rejoins: 0, reasons: {} };
+  const counts = { accepted: 0, rejected: 0, deathsAttempted: 0, deathsApplied: 0, deathsRefused: {}, disconnects: 0, rejoins: 0, recoveredTo: {}, reasons: {} };
   let cashCreated = 0, sold = 0, spent = 0, eventSerial = 0;
   const bought = Object.fromEntries(ITEM_IDS.map(i => [i, 0]));
   const seen = new Set();
@@ -86,6 +86,17 @@ export function fuzzRound({ seed, players, steps, rng = mulberry(seed * 26544357
     else { counts.rejected++; counts.reasons[r.reason] = (counts.reasons[r.reason] || 0) + 1; }
     return r;
   };
+  // Checks each recovery independently of the reducer: a host-side pose only, one
+  // existing cash site, and that site is the closest apron by straight line.
+  const dropQuantities = () => Object.fromEntries(Object.values(g.run.economy.drops).map(d => [d.id, d.qty]));
+  const noteRecovery = (actorId, before) => {
+    const grew = Object.values(g.run.economy.drops).filter(d => d.qty > (before[d.id] ?? 0));
+    if (!grew.length) return;
+    const siteIds = [...new Set(grew.map(d => d.siteId))], p = g.run.players[actorId];
+    const expected = [...anchors.cashSites].sort((a, b) => ((a.x - p.x) ** 2 + (a.z - p.z) ** 2) - ((b.x - p.x) ** 2 + (b.z - p.z) ** 2) || (a.id < b.id ? -1 : 1))[0].id;
+    if (siteIds.length !== 1 || siteIds[0] !== expected) failures.push(`recovery ${actorId}: sites ${siteIds} expected ${expected}`);
+    counts.recoveredTo[siteIds[0]] = (counts.recoveredTo[siteIds[0]] || 0) + 1;
+  };
   const connected = () => Object.values(g.run.players).filter(p => p.connected).map(p => p.id);
   const items = ITEM_IDS.filter(i => i !== 'mi_quang');
   for (let n = 0; n < steps && !g.terminal; n++) {
@@ -116,12 +127,12 @@ export function fuzzRound({ seed, players, steps, rng = mulberry(seed * 26544357
     }
     else if (roll < .98) {
       g.run.teamLives = 3; g.run.lifeEvents = []; // fixture: keep the round alive so recovery is exercised repeatedly
-      const loss = g.loseTeamLife({ eventId: `fz:${++eventSerial}`, reason: 'convoy_hit', actorId: id, at: g.now });
+      const before = dropQuantities(), loss = g.loseTeamLife({ eventId: `fz:${++eventSerial}`, reason: 'convoy_hit', actorId: id, at: g.now });
       counts.deathsAttempted++;
-      if (loss.accepted) counts.deathsApplied++;
+      if (loss.accepted) { counts.deathsApplied++; noteRecovery(id, before); }
       else counts.deathsRefused[loss.reason] = (counts.deathsRefused[loss.reason] || 0) + 1;
     }
-    else if (live.length > 1) { g.playerUnavailable(id); counts.disconnects++; }
+    else if (live.length > 1) { const before = dropQuantities(); g.playerUnavailable(id); counts.disconnects++; noteRecovery(id, before); }
     if (rng() < .03) for (const p of playerIds) if (!g.run.players[p].connected) {
       const rejoin = economy => economy.registerEconomyPlayer(g.run.economy, p, g.context(p));
       const r = rejoin(g.modules.economy); if (r.accepted) { g.run.economy = r.state; g.run.players[p].connected = true; g.run.players[p].holding = false; counts.rejoins++; }

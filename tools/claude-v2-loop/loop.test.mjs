@@ -4,10 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameAuthority } from '../../src/miquang/gameplay/authority.js';
 import { LIMITS } from '../../src/miquang/economy/catalog.js';
-import { createEconomy } from '../../src/miquang/economy/index.js';
+import { createEconomy, recoverPlayerEconomy, FIXTURE_ANCHORS } from '../../src/miquang/economy/index.js';
 import { touristValuation } from '../../src/miquang/economy/catalog.js';
 import { CLAUDE_CATALOG, TEAM_SHOPPING_LIST } from '../../src/miquang/claude/catalog/index.js';
-import { ITEM_IDS } from '../../src/miquang/contract.js';
+import { ITEM_IDS, ACTION_KINDS } from '../../src/miquang/contract.js';
 import { Bot, DT, act, altarSpot, cashSpot, createRound, dist, droppedCount, heldCount, itemsAnywhere, kitchenSpot, route, runBots, shop, shopSpot, syncLedger, validateSnapshot, walletTotal, droppedCash } from './harness.mjs';
 import { ALTAR, FUEL_ROUTES, GARNISH, KIT, STOCK, WEST, buildPartyPlan, recoverPile, soloChain } from './scripts.mjs';
 import { fuzzRound, missingRequirements, remainingRequirements } from './fuzz.mjs';
@@ -329,7 +329,7 @@ test('recovery: carrier loses life with goods and cash; pile conserves all and i
   for (const [item, n] of heldBefore) assert.equal(droppedCount(g, item), n);
   assert.equal(droppedCash(g), cashBefore);
   tickFor(g, 300);
-  teleport(round, 'p1', cashSpot(round, g.run.economy.recoverySiteId));
+  teleport(round, 'p1', cashSpot(round, Object.values(g.run.economy.drops).find(d => d.itemId === 'pork').siteId));
   for (const drop of Object.values(g.run.economy.drops).filter(d => d.itemId === 'pork')) assert.equal(doAct(round, 'p1', { kind: 'take_item', dropId: drop.id, qty: 1 }).accepted, true);
   const cashDrop = Object.values(g.run.economy.drops).find(d => d.itemId === null);
   tickFor(g, 300);
@@ -431,6 +431,225 @@ test('recovery: three lost lives end the round once, no win afterwards', () => {
   assert.equal(g.run.phase, 'lost');
   assert.equal(g.endCount, 1);
   assert.equal(g.finish('won'), false);
+});
+
+// 5b. Recovery site selection on the real city -------------------------------
+const WEST_SITES = ['cash-0-0', 'cash-0-1', 'cash-0-2'], EAST_SITES = ['cash-1-0', 'cash-1-1', 'cash-1-2'];
+const totals = g => ({ cash: walletTotal(g) + droppedCash(g), items: Object.fromEntries(ITEM_IDS.map(item => [item, itemsAnywhere(g, item)])) });
+const recoverySites = g => [...new Set(Object.values(g.run.economy.drops).filter(d => !g.run.economy.fuelSites[d.siteId]).map(d => d.siteId))];
+const spotOf = (round, id) => { const a = [...round.anchors.shops, ...round.anchors.kitchenSites].find(s => s.id === id); return a.approach ?? a; };
+// A carrier with real purchased goods and cash, ready to be moved to a test pose.
+function carrierRound(players = 2) {
+  const round = createRound({ players });
+  grant(round, 'p0', 60000);
+  assert.equal(buyAt(round, 'p0', WEST.ingredients, 'pork').accepted, true);
+  assert.equal(buyAt(round, 'p0', WEST.ingredients, 'shrimp').accepted, true);
+  return round;
+}
+// Teammate actually retrieves everything at the chosen site through real actions.
+function retrieveAll(round, id, siteId) {
+  const { g } = round;
+  tickFor(g, 300);
+  teleport(round, id, cashSpot(round, siteId));
+  for (const drop of Object.values(g.run.economy.drops).filter(d => d.siteId === siteId)) {
+    const r = drop.itemId === null ? doAct(round, id, { kind: 'cash_pickup', dropId: drop.id }) : doAct(round, id, { kind: 'take_item', dropId: drop.id, qty: drop.qty });
+    assert.equal(r.accepted, true, r.reason);
+    tickFor(g, 300);
+  }
+}
+
+for (const [bank, sites, others, spots] of [
+  ['west', WEST_SITES, EAST_SITES, ['water-bach-dang', 'ingredients-tran-phu', 'cookware-west', 'fuel-west', 'altar-supplies-west', 'kitchen-0']],
+  ['east', EAST_SITES, WEST_SITES, ['water-east', 'ingredients-east', 'cookware-east', 'fuel-east', 'altar-supplies-east', 'kitchen-1']],
+]) test(`recovery site: disconnect on the ${bank} bank of the real city recovers on that bank`, () => {
+  for (const spot of spots) {
+    const round = carrierRound(), { g, entry } = round, pose = spotOf(round, spot), before = totals(g);
+    teleport(round, 'p0', pose);
+    g.playerUnavailable('p0');
+    const [siteId, ...extra] = recoverySites(g);
+    assert.deepEqual(extra, [], `${spot}: one pile`);
+    assert.ok(sites.includes(siteId), `${spot}: ${siteId}`);
+    // Real navigation confirms the fixture: the chosen pile really is the shorter walk.
+    assert.ok(route(entry, pose, cashSpot(round, siteId)).length < route(entry, pose, cashSpot(round, others[0])).length, spot);
+    assert.deepEqual(totals(g), before, `${spot}: nothing created or lost`);
+    assert.equal(validateSnapshot(round).accepted, true, spot);
+    retrieveAll(round, 'p1', siteId);
+    assert.equal(g.run.economy.inventories.p1.pork, 1);
+    assert.equal(g.run.economy.inventories.p1.shrimp, 1);
+    assert.deepEqual(totals(g), before, `${spot}: conserved after retrieval`);
+    assert.deepEqual(recoverySites(g), []);
+  }
+});
+
+test('recovery site: every safe respawn in the real city recovers captures on its own bank', () => {
+  for (const [respawnId, sites] of [['respawn-0', WEST_SITES], ['respawn-1', WEST_SITES], ['respawn-2', WEST_SITES], ['respawn-3', EAST_SITES], ['respawn-4', EAST_SITES]]) {
+    const round = carrierRound(), { g, rawAnchors } = round, respawn = rawAnchors.safeRespawns.find(s => s.id === respawnId), before = totals(g);
+    teleport(round, 'p0', { x: respawn.x + .5, z: respawn.z });
+    assert.equal(g.loseTeamLife({ eventId: `respawn:${respawnId}`, reason: 'ghost_capture', actorId: 'p0', at: g.now }).accepted, true);
+    assert.deepEqual([g.run.players.p0.x, g.run.players.p0.z], [respawn.x, respawn.z], respawnId);
+    const [siteId] = recoverySites(g);
+    assert.ok(sites.includes(siteId), `${respawnId}: ${siteId}`);
+    assert.deepEqual(totals(g), before, respawnId);
+    assert.equal(validateSnapshot(round).accepted, true, respawnId);
+  }
+});
+
+test('recovery site: capture uses the pose after the safe respawn, disconnect the last accepted pose', () => {
+  const at = cashRound => cashSpot(cashRound, 'cash-0-1');
+  const capture = carrierRound(), left = carrierRound();
+  teleport(capture, 'p0', at(capture));
+  teleport(left, 'p0', at(left));
+  capture.g.loseTeamLife({ eventId: 'source:capture', reason: 'ghost_capture', actorId: 'p0', at: capture.g.now });
+  left.g.playerUnavailable('p0');
+  const respawn = capture.rawAnchors.safeRespawns.find(s => s.id === 'respawn-0');
+  assert.deepEqual([capture.g.run.players.p0.x, capture.g.run.players.p0.z], [respawn.x, respawn.z], 'loseTeamLife moved the pose first');
+  assert.deepEqual(recoverySites(capture.g), ['cash-0-2'], 'nearest to the respawn, not to where the capture happened');
+  assert.deepEqual(recoverySites(left.g), ['cash-0-1'], 'nearest to the last accepted pose');
+  // Far east, capture and disconnect at the same pose both stay on the east bank.
+  const far = carrierRound(), east = spotOf(far, 'cookware-east');
+  teleport(far, 'p0', east);
+  far.g.loseTeamLife({ eventId: 'source:east', reason: 'ghost_capture', actorId: 'p0', at: far.g.now });
+  assert.ok(EAST_SITES.includes(recoverySites(far.g)[0]));
+  assert.notEqual(recoverySites(far.g)[0], 'cash-0-0');
+});
+
+test('recovery site: with no safe respawn anchors, a capture stays at the capture pose', () => {
+  const base = createRound({ players: 2 }), anchors = { ...base.anchors, safeRespawns: [] };
+  const g = new GameAuthority({ seed: 31415, roundId: 'c5-no-respawn', playerIds: ['p0', 'p1'], anchors, modules: base.g.modules, world: base.g.worldAuthority });
+  g.isHost = true;
+  g.run.economy.wallets.p0 = 7000;
+  const east = cashSpot(base, 'cash-1-2');
+  g.setPose('p0', { x: east.x, z: east.z, holding: false });
+  assert.equal(g.loseTeamLife({ eventId: 'no-respawn', reason: 'ghost_capture', actorId: 'p0', at: g.now }).accepted, true);
+  assert.deepEqual([g.run.players.p0.x, g.run.players.p0.z], [east.x, east.z]);
+  assert.deepEqual(Object.values(g.run.economy.drops).filter(d => d.itemId === null).map(d => [d.siteId, d.qty]), [['cash-1-2', 7000]]);
+});
+
+test('recovery site: rejoin reads no position and never moves or adds to the pile', () => {
+  const round = carrierRound(), { g } = round;
+  teleport(round, 'p0', spotOf(round, 'water-east'));
+  g.playerUnavailable('p0');
+  const drops = structuredClone(g.run.economy.drops), before = totals(g);
+  assert.ok(EAST_SITES.includes(recoverySites(g)[0]));
+  Object.assign(g, { publish() {} });
+  // The stale pose is on the east bank; a rejoin must not relocate anything from it.
+  Game.prototype.reconnect.call(g, 'p0');
+  assert.equal(g.run.players.p0.connected, true);
+  assert.deepEqual(g.run.economy.drops, drops);
+  assert.deepEqual(totals(g), before);
+  assert.equal(g.run.economy.wallets.p0, 0);
+  assert.deepEqual(g.run.economy.inventories.p0, {});
+});
+
+test('recovery site: selection is deterministic, validated and has a fixture fallback', () => {
+  const anchors = { shops: createRound({ players: 1 }).anchors.shops, tourists: [{ id: 't0' }], cashSites: [{ id: 'site_b', x: 10, z: 0 }, { id: 'site_a', x: -10, z: 0 }, { id: 'site_c', x: 500, z: 500 }] };
+  const make = cashSites => createEconomy({ seed: 1, playerIds: ['p0'], catalog: CLAUDE_CATALOG, anchors: { ...anchors, cashSites }, roundId: 'c5-select' });
+  const recover = (state, playerPos, a = { ...anchors, cashSites: Object.keys(state.cashSites).map(id => anchors.cashSites.find(s => s.id === id) ?? { id }) }) => {
+    state.wallets.p0 = 1000;
+    const r = recoverPlayerEconomy(state, 'p0', { roundId: 'c5-select', now: 0, playerPos, anchors: a });
+    assert.equal(r.accepted, true);
+    return r.events[0].siteId;
+  };
+  // Exact tie breaks on the lower ID whichever way the anchors are ordered.
+  assert.equal(recover(make(anchors.cashSites), { x: 0, z: 0 }), 'site_a');
+  assert.equal(recover(make([...anchors.cashSites].reverse()), { x: 0, z: 0 }), 'site_a');
+  assert.equal(recover(make(anchors.cashSites), { x: 490, z: 490 }), 'site_c');
+  // An unknown or malformed site never wins, however close it claims to be.
+  const state = make(anchors.cashSites);
+  assert.equal(recover(state, { x: 0, z: 0 }, { cashSites: [{ id: 'not_a_site', x: 0, z: 0 }, { id: 'site_c', x: 500, z: 500 }, { id: 'site_b', x: NaN, z: 0 }, null, 'bad'] }), 'site_c');
+  // No usable coordinates or pose: the first cash site, exactly as before.
+  const first = make(anchors.cashSites).recoverySiteId;
+  assert.equal(first, 'site_b');
+  assert.equal(recover(make(anchors.cashSites), { x: 0, z: 0 }, {}), first);
+  assert.equal(recover(make(anchors.cashSites), { x: 0, z: 0 }, { cashSites: [{ id: 'site_a' }] }), first);
+  assert.equal(recover(make(anchors.cashSites), { x: NaN, z: 0 }), first);
+  assert.equal(recover(make(anchors.cashSites), { x: 1e9, z: 0 }), first);
+  const fixture = createEconomy({ seed: 1, playerIds: ['p0'], roundId: 'c5-select' });
+  fixture.wallets.p0 = 1;
+  assert.equal(recoverPlayerEconomy(fixture, 'p0', { roundId: 'c5-select', now: 0, playerPos: { x: 1, z: 1 }, anchors: FIXTURE_ANCHORS }).events[0].siteId, 'fixture_cash_1');
+});
+
+test('recovery site: a client cannot supply a coordinate or site through the real action path', () => {
+  const round = carrierRound(), { g } = round;
+  teleport(round, 'p0', cashSpot(round, 'cash-1-0'));
+  tickFor(g, 300);
+  assert.equal(act(round, 'p0', { kind: 'drop_item', itemId: 'pork', qty: 1, x: 447, z: 475 }).reason, 'client_authority_field');
+  assert.equal(act(round, 'p0', { kind: 'drop_item', itemId: 'pork', qty: 1, siteId: 'cash-0-0' }).reason, 'invalid_action');
+  assert.equal(act(round, 'p0', { kind: 'drop_item', itemId: 'pork', qty: 1, playerPos: { x: 447, z: 475 } }).reason, 'invalid_action');
+  assert.equal(droppedCount(g, 'pork'), 0);
+  assert.equal(g.run.economy.inventories.p0.pork, 1);
+  assert.equal(g.modules.economy.recoverPlayerEconomy.length, 3, 'host hook, not an action kind');
+  assert.equal(ACTION_KINDS.includes('recover'), false);
+});
+
+test('recovery site: replayed capture, repeated disconnect and repeated rejoin never duplicate holdings', () => {
+  const round = carrierRound(3), { g } = round;
+  teleport(round, 'p0', spotOf(round, 'water-east'));
+  const event = { eventId: 'replay:capture', reason: 'ghost_capture', actorId: 'p0', at: g.now };
+  assert.equal(g.loseTeamLife(event).accepted, true);
+  const afterCapture = totals(g), drops = structuredClone(g.run.economy.drops), lives = g.run.teamLives;
+  assert.equal(g.loseTeamLife(event).reason, 'event_replayed');
+  assert.equal(g.run.teamLives, lives);
+  assert.deepEqual(g.run.economy.drops, drops);
+  assert.deepEqual(totals(g), afterCapture);
+  // A carrier who leaves twice recovers once; only the first call does anything.
+  grant(round, 'p1', 9000);
+  assert.equal(buyAt(round, 'p1', 'ingredients-east', 'herbs').accepted, true);
+  const beforeLeave = totals(g);
+  assert.equal(g.playerUnavailable('p1'), true);
+  assert.equal(g.playerUnavailable('p1'), false);
+  assert.deepEqual(totals(g), beforeLeave);
+  assert.equal(droppedCount(g, 'herbs'), 1);
+  Object.assign(g, { publish() {} });
+  Game.prototype.reconnect.call(g, 'p1');
+  Game.prototype.reconnect.call(g, 'p1');
+  assert.equal(g.modules.economy.registerEconomyPlayer(g.run.economy, 'p1', g.context('p1')).reason, 'invalid_join');
+  assert.deepEqual(totals(g), beforeLeave);
+  assert.equal(g.run.economy.wallets.p1, 0);
+});
+
+test('recovery site: scoped concurrency, a pile on one bank does not stale a take on the other', () => {
+  const setup = () => {
+    const round = createRound({ players: 4 });
+    for (const id of ['p2', 'p3']) grant(round, id, 40000);
+    assert.equal(buyAt(round, 'p2', WEST.ingredients, 'pork').accepted, true);
+    teleport(round, 'p2', cashSpot(round, 'cash-0-0'));
+    assert.equal(doAct(round, 'p2', { kind: 'drop_item', itemId: 'pork', qty: 1 }).accepted, true);
+    tickFor(round.g, 300);
+    teleport(round, 'p1', cashSpot(round, 'cash-0-0'));
+    return { round, g: round.g, pile: Object.values(round.g.run.economy.drops).find(d => d.itemId === 'pork' && d.siteId === 'cash-0-0') };
+  };
+  // A disconnect on the east bank lands east and leaves the west pile's revision alone.
+  const east = setup();
+  assert.equal(buyAt(east.round, 'p3', 'ingredients-east', 'shrimp').accepted, true);
+  teleport(east.round, 'p3', cashSpot(east.round, 'cash-1-0'));
+  const observed = east.g.run.economy.revision;
+  east.g.playerUnavailable('p3');
+  assert.ok(east.g.run.economy.revision > observed);
+  assert.ok(EAST_SITES.includes(Object.values(east.g.run.economy.drops).find(d => d.itemId === 'shrimp').siteId));
+  tickFor(east.g, 300);
+  const taken = act(east.round, 'p1', { kind: 'take_item', dropId: east.pile.id, qty: 1 }, { expectedRevision: observed });
+  assert.equal(taken.accepted, true, taken.reason);
+  // A recovery merging into a watched pile does stale a take from before the merge.
+  const west = setup();
+  assert.equal(buyAt(west.round, 'p3', WEST.ingredients, 'pork').accepted, true);
+  teleport(west.round, 'p3', cashSpot(west.round, 'cash-0-0'));
+  const stale = west.g.run.economy.revision;
+  west.g.playerUnavailable('p3');
+  assert.equal(west.g.run.economy.drops[west.pile.id].qty, 2, 'recovery merged into the same pile');
+  tickFor(west.g, 300);
+  assert.equal(act(west.round, 'p1', { kind: 'take_item', dropId: west.pile.id, qty: 1 }, { expectedRevision: stale }).reason, 'stale_revision');
+});
+
+test('recovery site limit: straight-line choice on the bridge deck can be the longer walk', () => {
+  // Documents a known limit rather than a goal: the selector has no route data.
+  const round = carrierRound(), { g, entry } = round, deck = { x: 900, z: 580 };
+  assert.equal(entry.level.isOpen(entry.level.openCellAt(deck.x, deck.z)), true);
+  teleport(round, 'p0', deck);
+  g.playerUnavailable('p0');
+  const [siteId] = recoverySites(g);
+  assert.ok(EAST_SITES.includes(siteId), 'straight-line nearest is east');
+  assert.ok(route(entry, deck, cashSpot(round, 'cash-0-1')).length < route(entry, deck, cashSpot(round, siteId)).length, 'real navigation says west is the shorter walk from here');
 });
 
 // 6. Real map interaction points ----------------------------------------------

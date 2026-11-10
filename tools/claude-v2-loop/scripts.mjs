@@ -199,13 +199,15 @@ export function* soloChain(bot, { fuelRoute = 'buy-firewood', bank = WEST, hooks
 
 // Walk to the recovery pile and take back every listed item plus any cash.
 export function* recoverPile(bot, items = null) {
-  const siteId = bot.g.run.economy.recoverySiteId, site = cashSpot(bot.round, siteId);
-  yield* bot.walkTo(site);
-  for (const drop of Object.values(bot.g.run.economy.drops)) {
-    if (drop.siteId !== siteId) continue;
-    if (drop.itemId === null) { yield* bot.must({ kind: 'cash_pickup', dropId: drop.id }); continue; }
-    if (items && !items.includes(drop.itemId)) continue;
-    for (let i = 0; i < drop.qty; i++) yield* bot.must({ kind: 'take_item', dropId: drop.id, qty: 1 });
+  // Recovery picks a site at capture time, so read it back from where the goods are.
+  const cashIds = bot.round.anchors.cashSites.map(c => c.id);
+  const wanted = d => cashIds.includes(d.siteId) && (d.itemId === null || !items || items.includes(d.itemId));
+  for (const siteId of [...new Set(Object.values(bot.g.run.economy.drops).filter(wanted).map(d => d.siteId))]) {
+    yield* bot.walkTo(cashSpot(bot.round, siteId));
+    for (const drop of Object.values(bot.g.run.economy.drops).filter(d => d.siteId === siteId && wanted(d))) {
+      if (drop.itemId === null) { yield* bot.must({ kind: 'cash_pickup', dropId: drop.id }); continue; }
+      for (let i = 0; i < drop.qty; i++) yield* bot.must({ kind: 'take_item', dropId: drop.id, qty: 1 });
+    }
   }
 }
 export { Bot, shop };
