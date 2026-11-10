@@ -1,0 +1,304 @@
+{
+  "kind": "s03-eight-attempt2-cpu-evidence-audit",
+  "auditedAt": "2026-11-10T04:15:35.235Z",
+  "sourceRef": "507c84b044c042de8ea77988637101daee3e5439",
+  "nativeAttemptOwner": "root",
+  "nativeRunsDuringAudit": 0,
+  "providerCallsDuringAudit": 0,
+  "passed": false,
+  "eightActualGames": false,
+  "verification": {
+    "sourceFiles": 309,
+    "harnessFiles": 7,
+    "qaOutputFiles": 136,
+    "sourceManifestSha256": "7d443e1d309c6060b6e643af92df4cbfe4fac99e1d0c0a1bf12896268e503384",
+    "builderSha256": "f3baf912b622bc1d680336aa912268e873e6e2c20c7e7a01ed7773eaa79f1f40",
+    "sourceClean": true,
+    "allHashesMatched": true,
+    "qaMetadataSha256": "20157d2000cb374ea1fcc30b2e39818b8e62f7cafd60628249ab4feb2ab6da79",
+    "qaEntry": {
+      "path": "/assets/index-fRz8AnhU.js",
+      "file": "assets/index-fRz8AnhU.js",
+      "bytes": 478944,
+      "sha256": "a211645207de3a73d7ef3bdbafe728537a5158a9c4bac7f3355f6553aa9e5093",
+      "class": "js",
+      "estimatedPreviewBytes": 160260
+    },
+    "qaViteVersion": "8.3.7"
+  },
+  "observed": {
+    "scope": "resume",
+    "relayMode": "observe",
+    "contextsCreated": 8,
+    "acceptedGameObserverCounter": 0,
+    "counterBoundary": "Counter increments after Game observer installation; zero does not prove zero app Games started.",
+    "entryProofCount": 8,
+    "metalRenderers": 8,
+    "lobby": [
+      {
+        "context": 0,
+        "micLiveCount": 1,
+        "dataConnected": 7,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 1,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 2,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 3,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 4,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 5,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 6,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      },
+      {
+        "context": 7,
+        "micLiveCount": 1,
+        "dataConnected": 1,
+        "audioConnected": 7,
+        "audioPositiveBothWays": 7,
+        "audioHostHost": 7
+      }
+    ],
+    "uniquePeerMappingVerified": false,
+    "gameBeforeAfterSaved": false,
+    "faultSaved": false,
+    "assessmentSaved": false,
+    "sampleRows": 0,
+    "stills": 0,
+    "pageErrors": 0,
+    "sourceGuardChecks": 5,
+    "sourceStillFrozen": true,
+    "qaBuildStillVerified": true
+  },
+  "failure": {
+    "stage": "observe-actual-game",
+    "code": "resource-observation-failed",
+    "resourceStop": {
+      "code": "resource-observation-failed",
+      "atMs": 31922
+    },
+    "originalResourceCause": "not persisted; unknown",
+    "lastSuccessfulMetricsAreAbortMetrics": false
+  },
+  "metrics": {
+    "scenarioMs": 33160,
+    "cleanupMs": 1099,
+    "runnerTotalMs": 34259,
+    "externalSupervisorElapsedMs": 34870,
+    "httpBytes": 209317314,
+    "httpMiB": 199.62054634094238,
+    "rtcBytes": 5481934,
+    "rtcMiB": 5.22797966003418,
+    "maxRssBytes": 3964928000,
+    "maxRssGiB": 3.692626953125,
+    "minMemoryFreePercent": 25
+  },
+  "bounds": {
+    "scenarioMs": 240000,
+    "cleanupMs": 30000,
+    "totalMs": 270000,
+    "httpEarlyBytes": 234881024,
+    "httpCapBytes": 268435456,
+    "rtcEarlyBytes": 50331648,
+    "rtcCapBytes": 67108864,
+    "rssEarlyBytes": 5905580032,
+    "rssCapBytes": 6442450944,
+    "minMemoryFreePercent": 20
+  },
+  "issues": {
+    "count": 37,
+    "kinds": {
+      "requestfailed": 37
+    },
+    "stages": {
+      "observation": 31,
+      "title-ready-4": 5,
+      "observe-actual-game": 1
+    },
+    "paths": {
+      "/assets/miquang/claude/street.glb": 7,
+      "/assets/miquang/claude/kitchen.glb": 4,
+      "/assets/miquang/actors/pursuer-low.glb": 6,
+      "/assets/miquang/claude/food.glb": 5,
+      "/assets/miquang/claude/altar.glb": 6,
+      "/assets/models/cau-rong.glb": 6,
+      "/assets/models/realism/player.glb": 2,
+      "unavailable": 1
+    },
+    "withTimestamp": 0,
+    "withError": 0
+  },
+  "http": {
+    "bytesByClass": {
+      "html": 33544,
+      "css": 60552,
+      "js": 3383544,
+      "external": 154899,
+      "json": 12248864,
+      "audio": 10122848,
+      "texture": 21304592,
+      "glb": 161988338,
+      "frontend-other": 0,
+      "network": 20133
+    },
+    "topAssets": [
+      {
+        "path": "/assets/models/realism/player.glb",
+        "bytes": 68962618
+      },
+      {
+        "path": "/assets/miquang/actors/pursuer-high.glb",
+        "bytes": 35702648
+      },
+      {
+        "path": "/assets/models/cau-rong.glb",
+        "bytes": 24109270
+      },
+      {
+        "path": "/assets/data/danang-streets.json",
+        "bytes": 9795880
+      },
+      {
+        "path": "/assets/miquang/actors/pursuer-low.glb",
+        "bytes": 9462238
+      },
+      {
+        "path": "/assets/miquang/claude/food.glb",
+        "bytes": 9396053
+      },
+      {
+        "path": "/assets/miquang/claude/altar.glb",
+        "bytes": 6831946
+      },
+      {
+        "path": "/assets/miquang/claude/kitchen.glb",
+        "bytes": 5940660
+      },
+      {
+        "path": "/assets/tex/plaster_normal.jpg",
+        "bytes": 4616080
+      },
+      {
+        "path": "/assets/tex/paving_normal.jpg",
+        "bytes": 2847288
+      }
+    ],
+    "statuses": {
+      "html:200": 8,
+      "css:200": 8,
+      "js:200": 216,
+      "external:200": 32,
+      "json:200": 16,
+      "frontend-other:200": 264,
+      "audio:200": 360,
+      "glb:200": 64,
+      "texture:200": 120,
+      "network:200": 23,
+      "network:201": 8,
+      "frontend-other:404": 1
+    },
+    "encodings": {
+      "gzip": 208,
+      "identity": 584
+    },
+    "cache": {
+      "servedFromCache": 0,
+      "disk": 0,
+      "serviceWorker": 0,
+      "prefetch": 0
+    }
+  },
+  "cleanup": {
+    "runner": {
+      "gpuMarker": "cleanup-required",
+      "gpuReleased": false,
+      "ownershipError": "ownership-snapshot-failed",
+      "ownedHistoryCount": 13,
+      "killedOwnedCount": 13,
+      "ownedSurvivors": [],
+      "contextsClosed": 8,
+      "browserExited": true,
+      "viteClosed": true,
+      "hostLeaseRevoked": true,
+      "exactDeleteStatus": "not persisted; boolean accepts 204 or 401",
+      "uiObserved": 0,
+      "mediaUnavailable": 8,
+      "postRunRoomMemberCounts": "not queried; unavailable"
+    },
+    "laterIndependentRelease": {
+      "observedAt": "2026-11-10T03:57:48.791Z",
+      "browserNamespace": "/Volumes/ChillNightDev/tmp/playwright_chromiumdev_profile-Pw5gAt",
+      "historyCount": 13,
+      "originalOwnershipError": "ownership-snapshot-failed",
+      "originalGpuReleased": false,
+      "namespaceSurvivors": [],
+      "identitySurvivors": [],
+      "viteClosed": true,
+      "externalSupervisorSurvivors": [],
+      "independentReleased": true
+    }
+  },
+  "supervisor": {
+    "forced": false,
+    "exit": {
+      "code": 1,
+      "signal": null
+    },
+    "errors": [
+      "spawnSync ps ETIMEDOUT",
+      "spawnSync ps ETIMEDOUT",
+      "spawnSync ps ETIMEDOUT",
+      "spawnSync ps ETIMEDOUT"
+    ],
+    "finalCleanup": {
+      "term": [],
+      "kill": [],
+      "survivors": [],
+      "tableError": null
+    },
+    "ownedSurvivors": [],
+    "ownedHistoryBoundary": "The external script stores its final observe() here, not cumulative history; the empty array is not proof of no earlier owned processes."
+  },
+  "diagnosticProposal": "Separate minimal diagnostic-only patch: first failure phase and sanitized command metadata, ownership event times, last successful resource scalars, requestfailed observation times and allowlisted net error codes, application phase separate from telemetry. Preserve all existing fail-closed gates, exact PID ownership, budgets and fresh native grant."
+}

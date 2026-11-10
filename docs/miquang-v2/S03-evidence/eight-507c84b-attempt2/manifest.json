@@ -1,0 +1,73 @@
+{
+  "kind": "s03-eight-attempt2-artifact-manifest",
+  "auditedAt": "2026-11-10T04:15:35.235Z",
+  "sourceRef": "507c84b044c042de8ea77988637101daee3e5439",
+  "files": [
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2/report.json",
+      "bytes": 106983,
+      "sha256": "c6b3248570d5ca6e226e782e9841ccd8ae527d9940d6202541fa6edee08435fc"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2/GPU-DONE.json",
+      "bytes": 37782,
+      "sha256": "de0b686f6f3305a11f0b8827578997d5a495d5e194643018875ff501b2bb6ec0"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2-supervision.json",
+      "bytes": 987,
+      "sha256": "1bfc6aece2a9046b5768264645045bedc773571e6bc250ad225b1d31c613b412"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2-command.log",
+      "bytes": 122,
+      "sha256": "cde111afbe11c20ff6019c3b1919613b9fdd64b84791c888ce20d1fffdc9b780"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2/root-independent-release.json",
+      "bytes": 393,
+      "sha256": "a84e25e90e30f0f2671af492be337d14f12354c69cc733ae4fcf7fc8423abb0a"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-qa-507c84b/qa-build.json",
+      "bytes": 72298,
+      "sha256": "20157d2000cb374ea1fcc30b2e39818b8e62f7cafd60628249ab4feb2ab6da79"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/tmp/root-s03-eight-507c84b-supervise.mjs",
+      "bytes": 3334,
+      "sha256": "5fd770680381b3d8fdfe801411a4b10a93d90ed812698757e16e8cbb1b86443c"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/verification/s03-eight-507c84b/tools/claude-v2-qa/lib/c4-deadline.mjs",
+      "bytes": 5364,
+      "sha256": "01639ab0b55ad1b4338beb34fa67605fb7d00139efbfd2f4b3c1e0a6134ed1fe"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/tmp/s03-eight-broker-7b1623e/fixture.json",
+      "bytes": 164,
+      "sha256": "08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/verification/s03-eight-507c84b/tools/s03-eight-actual.mjs",
+      "bytes": 21829,
+      "sha256": "491a6baa8f9d2e129c346a08538ff7b8977d9fa9370531b1eef6c2f3fdfd2a14"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/verification/s03-eight-507c84b/tools/s01-rotation/owned-processes.mjs",
+      "bytes": 1574,
+      "sha256": "ebdec8549dafcb804ea8834aea4033455094641ed7247e424e9140def3520264"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2-audit/audit.mjs",
+      "bytes": 9836,
+      "sha256": "65924188ba6b250b4d14f8178e0f9e4153a10f36b513852e7827f1d8283e185d"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/s03-eight-507c84b-attempt2-audit/summary.json",
+      "bytes": 8400,
+      "sha256": "fca1d31f58d8a3c8bbc747950afa77b227f1171a92721b0d184e98770ce67832"
+    }
+  ],
+  "rawPreservation": "Original report and GPU marker were read only; no audit rewrite or release override."
+}
