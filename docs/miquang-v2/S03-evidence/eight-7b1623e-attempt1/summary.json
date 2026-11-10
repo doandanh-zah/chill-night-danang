@@ -1,0 +1,89 @@
+{
+  "status": "partial-http-guard",
+  "passed": false,
+  "sourceRef": "7b1623eaea2c6b7f533e84e6a31c49e8b372b982",
+  "scope": "resume",
+  "relayMode": "observe",
+  "contextsCreated": 6,
+  "actualGamesStarted": 0,
+  "eightActualGames": false,
+  "micsEnabled": 0,
+  "guestFaultCount": 0,
+  "coverage": {
+    "eightGames": false,
+    "voiceMesh": false,
+    "gameResume": false,
+    "captureHistory": false,
+    "actualIceRoutes": "No per-path game/mesh snapshot reached; do not infer WAN/relay acceptance"
+  },
+  "failure": {
+    "stage": "title-5",
+    "code": "http-stop"
+  },
+  "resourceStop": {
+    "code": "http-stop",
+    "atMs": 12216
+  },
+  "metrics": {
+    "scenarioMs": 12309,
+    "cleanupMs": 4957,
+    "totalMs": 17266,
+    "httpBytes": 235831773,
+    "httpMiB": 224.90670490264893,
+    "rtcBytes": 140748,
+    "rtcMiB": 0.13422775268554688,
+    "rssBytes": 2922102784,
+    "rssGiB": 2.7214202880859375,
+    "minMemoryFreePercent": 41
+  },
+  "sourceVerification": {
+    "sourceFiles": 309,
+    "harnessFiles": 6,
+    "independentlyRehashedAfterCleanup": true,
+    "mismatches": []
+  },
+  "cleanup": {
+    "hostLeaseRevoked": true,
+    "contextsClosed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mediaProbe": "unavailable after guard killed browser; not a track/PC-state pass",
+    "browserExited": true,
+    "observedOwnedProcesses": 11,
+    "ownedSurvivors": [],
+    "independentOwnedSurvivors": [],
+    "ownershipError": null,
+    "viteClosed": true,
+    "gpuReleased": true
+  },
+  "broker": {
+    "pid": 39573,
+    "keptRunning": true,
+    "path": "/Volumes/ChillNightDev/tmp/s03-eight-broker-7b1623e/fixture.json",
+    "sha256": "08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555"
+  },
+  "rawArtifacts": {
+    "report": "/Volumes/ChillNightDev/artifacts/s03-eight-7b1623e-attempt1/report.json",
+    "reportSha256": "112ae252c492ce0cedeb484546b9d68ad7041fd7faf6b1253246fef2c5ec404d",
+    "gpuDone": "/Volumes/ChillNightDev/artifacts/s03-eight-7b1623e-attempt1/GPU-DONE.json",
+    "gpuDoneSha256": "23d07604d264c3d599a5bf7ffb0ed008ed3687308dfb25d350cbf6de9b3f6644",
+    "log": "/Volumes/ChillNightDev/tmp/s03-eight-7b1623e-attempt1.log"
+  },
+  "limits": {
+    "scenarioMs": 240000,
+    "cleanupMs": 30000,
+    "httpBytes": 268435456,
+    "httpStop": 234881024,
+    "rtcBytes": 67108864,
+    "rtcStop": 50331648,
+    "rssBytes": 6442450944,
+    "rssStop": 5905580032,
+    "minMemoryFreePercent": 20
+  },
+  "boundary": "One exact-source attempt, no retry or cap/mode change. Six browser contexts are not six started Games, and no eight-person/voice/resume/WAN acceptance was achieved."
+}
