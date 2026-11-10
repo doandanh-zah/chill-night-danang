@@ -111,7 +111,9 @@ export function createEconomyView({scene,anchors,fuelAnchors=[],assets={},create
       for(const slot of cash){if(!slot.visual)instantiate(slot,'cash_drop',[.22,.09,.22]);slot.node.visible=!!slot.visual&&economy.cashSites?.[slot.id]?.available===true;}
       const wanted=entries(economy.drops).filter(([key,d])=>d&&key===d.id&&sites.has(d.siteId)&&Number.isFinite(d.qty)&&d.qty>0&&(d.itemId===null||typeof d.itemId==='string'));
       const cp=camera?.position??camera;
-      wanted.sort((a,b)=>{if(point(cp)){const p=sites.get(a[1].siteId),q=sites.get(b[1].siteId),delta=Math.hypot(p.x-cp.x,p.z-cp.z)-Math.hypot(q.x-cp.x,q.z-cp.z);if(delta)return delta;}return a[0]<b[0]?-1:a[0]>b[0]?1:0;});
+      // The per-site cap can hide piles; the cooked meal has no shop, so it is never the one left out.
+      const meal=d=>d.itemId==='mi_quang'?0:1;
+      wanted.sort((a,b)=>{if(point(cp)){const p=sites.get(a[1].siteId),q=sites.get(b[1].siteId),delta=Math.hypot(p.x-cp.x,p.z-cp.z)-Math.hypot(q.x-cp.x,q.z-cp.z);if(delta)return delta;}return meal(a[1])-meal(b[1])||(a[0]<b[0]?-1:a[0]>b[0]?1:0);});
       const selected=[],perSite=new Map();for(const row of wanted){const n=perSite.get(row[1].siteId)??0;if(selected.length>=pool.length||n>=ECONOMY_VIEW_LIMITS.dropsPerSite)continue;perSite.set(row[1].siteId,n+1);selected.push({key:row[0],drop:row[1],offset:offsets[n]});}
       omittedDrops=wanted.length-selected.length;const used=new Set();for(const slot of pool)slot.node.visible=false;
       for(const row of selected){const itemId=row.drop.itemId??'cash_drop';let slot=pool.find(s=>!used.has(s)&&s.key===row.key&&s.itemId===itemId)??pool.find(s=>!used.has(s)&&s.itemId===itemId)??pool.find(s=>!used.has(s)&&!s.visual)??pool.find(s=>!used.has(s));used.add(slot);

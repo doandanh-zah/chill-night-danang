@@ -12,6 +12,7 @@ const validTime = value => Number.isFinite(value) && value >= 0 && value <= Numb
 const integer = (value, max) => Number.isSafeInteger(value) && value > 0 && value <= max;
 const hasNear = (context, field, id) => Array.isArray(context[field]) && context[field].includes(id);
 const usableSeed = value => (typeof value === 'string' && value.length > 0 && value.length <= 128) || Number.isSafeInteger(value);
+const point = p => record(p) && [p.x, p.z].every(n => Number.isFinite(n) && Math.abs(n) <= 1_000_000);
 
 export function createEconomy({ seed, playerIds, catalog = DEFAULT_CATALOG, anchors = FIXTURE_ANCHORS, roundId = null } = {}) {
   if (!usableSeed(seed) || !Array.isArray(playerIds) || playerIds.length < 1 || playerIds.length > LIMITS.players ||
@@ -259,13 +260,44 @@ export function reduceEconomy(state, actorId, action, context) {
   return { accepted: true, state: stampEconomyChange(state, next, { actors: [actorId] }), events };
 }
 
-// HOST INTERNAL lifecycle hook. All holdings go to the known reachable cash-site apron.
+// Picks the existing cash-site apron closest to the host's current pose for this
+// actor. context.playerPos and context.anchors are built by GameAuthority.context:
+// nothing here is read from an action payload, and only IDs already in
+// state.cashSites can win, so a drop can never appear at an arbitrary location.
+//
+// STRAIGHT-LINE ONLY. This compares squared distance between two points; it knows
+// nothing about the river, buildings or walkable routes, and is not pathfinding.
+// Exact ties break on the lower site ID, independent of anchor order. Fixtures whose
+// anchors carry no coordinates, or a pose that is not finite, use the first cash site.
+function recoverySite(state, context) {
+  const sites = context.anchors?.cashSites;
+  if (!point(context.playerPos) || !Array.isArray(sites)) return state.recoverySiteId;
+  let best = null;
+  for (const site of sites) {
+    const apron = site?.approach ?? site;
+    if (!validId(site?.id) || !owns(state.cashSites, site.id) || !point(apron)) continue;
+    const distance = (apron.x - context.playerPos.x) ** 2 + (apron.z - context.playerPos.z) ** 2;
+    if (!best || distance < best.distance || (distance === best.distance && site.id < best.id)) best = { id: site.id, distance };
+  }
+  return best?.id ?? state.recoverySiteId;
+}
+
+// HOST INTERNAL lifecycle hook. All holdings go to one known cash-site apron.
 // Never serialize a client-supplied world position into a recovery drop.
+//
+// Which pose is available depends on the caller in gameplay/authority.js:
+// - capture: loseTeamLife moves the pose to the nearest safe respawn BEFORE this
+//   runs, so the pile lands by the respawn, not where the capture happened. With no
+//   safe respawn anchors the pose is left alone and the capture position is used.
+// - disconnect: the last pose the host accepted before the link was lost.
+// - rejoin: never reaches here. registerEconomyPlayer gives an empty bag and wallet;
+//   the pile stays where the disconnect put it.
 export function recoverPlayerEconomy(state, actorId, context, { disconnect = false } = {}) {
   if (!hostContext(state, context) || !validId(actorId) || !owns(state.wallets, actorId)) return no(state, 'invalid_recovery');
   const next = structuredClone(state);
-  for (const [itemId, qty] of Object.entries(next.inventories[actorId])) addDrop(next, next.recoverySiteId, itemId, qty);
-  if (next.wallets[actorId]) addDrop(next, next.recoverySiteId, null, next.wallets[actorId]);
+  const siteId = recoverySite(next, context);
+  for (const [itemId, qty] of Object.entries(next.inventories[actorId])) addDrop(next, siteId, itemId, qty);
+  if (next.wallets[actorId]) addDrop(next, siteId, null, next.wallets[actorId]);
   next.wallets[actorId] = 0;
   next.inventories[actorId] = {};
   for (const tourist of Object.values(next.tourists)) if (tourist.offer?.actorId === actorId) finishTourist(tourist, context.now);
@@ -277,7 +309,7 @@ export function recoverPlayerEconomy(state, actorId, context, { disconnect = fal
   next.roundId = context.roundId;
   next.now = context.now;
   next.revision++;
-  return { accepted: true, state: stampEconomyChange(state, next, { actors: [actorId] }), events: [{ type: 'holdings_recovered', actorId, siteId: next.recoverySiteId }] };
+  return { accepted: true, state: stampEconomyChange(state, next, { actors: [actorId] }), events: [{ type: 'holdings_recovered', actorId, siteId }] };
 }
 
 export function registerEconomyPlayer(state, actorId, context) {
@@ -290,7 +322,6 @@ export function registerEconomyPlayer(state, actorId, context) {
 // support the optional fuelSites snapshot section before S02 enables this hook.
 // Finite one-time seeding; no client create/refill action and no guessed locations.
 export function seedWorldFuelDrops(state, fuelSites, context) {
-  const point = p => record(p) && [p.x, p.z].every(n => Number.isFinite(n) && Math.abs(n) <= 1_000_000);
   if (!hostContext(state, context) || !Array.isArray(fuelSites) || fuelSites.length < 1 || fuelSites.length > 16 ||
       !Array.isArray(context.approvedFuelSiteIds)) return no(state, 'invalid_fuel_sites');
   if (Object.keys(state.fuelSites || {}).length + fuelSites.length > 16) return no(state, 'fuel_site_limit');

@@ -1,0 +1,4760 @@
+{
+ "label": "CPU reducer simulation (no browser, no GPU, integrated Game pending)",
+ "seed": 31415,
+ "fuzz": [
+  {
+   "seed": 11,
+   "players": 1,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 693,
+   "rejected": 2803,
+   "deathsAttempted": 77,
+   "deathsApplied": 62,
+   "deathsRefused": {
+    "damage_grace": 15
+   },
+   "penaltiesAccepted": 63,
+   "disconnects": 0,
+   "rejoins": 0,
+   "recoveredTo": {
+    "cash-0-2": 41,
+    "cash-0-1": 6,
+    "cash-1-0": 7,
+    "cash-1-2": 5
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 12,
+   "players": 2,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 816,
+   "rejected": 2697,
+   "deathsAttempted": 80,
+   "deathsApplied": 66,
+   "deathsRefused": {
+    "damage_grace": 14
+   },
+   "penaltiesAccepted": 66,
+   "disconnects": 51,
+   "rejoins": 50,
+   "recoveredTo": {
+    "cash-0-1": 9,
+    "cash-0-2": 56,
+    "cash-1-2": 12,
+    "cash-1-0": 20,
+    "cash-1-1": 3
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 13,
+   "players": 4,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 985,
+   "rejected": 2519,
+   "deathsAttempted": 91,
+   "deathsApplied": 86,
+   "deathsRefused": {
+    "damage_grace": 5
+   },
+   "penaltiesAccepted": 86,
+   "disconnects": 80,
+   "rejoins": 80,
+   "recoveredTo": {
+    "cash-1-0": 27,
+    "cash-0-2": 75,
+    "cash-0-1": 14,
+    "cash-1-2": 18,
+    "cash-0-0": 6,
+    "cash-1-1": 4
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 14,
+   "players": 8,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 1162,
+   "rejected": 2370,
+   "deathsAttempted": 87,
+   "deathsApplied": 84,
+   "deathsRefused": {
+    "damage_grace": 3
+   },
+   "penaltiesAccepted": 85,
+   "disconnects": 75,
+   "rejoins": 73,
+   "recoveredTo": {
+    "cash-1-2": 18,
+    "cash-0-2": 72,
+    "cash-0-1": 9,
+    "cash-1-0": 28,
+    "cash-1-1": 1,
+    "cash-0-0": 3
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 15,
+   "players": 8,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 1179,
+   "rejected": 2408,
+   "deathsAttempted": 77,
+   "deathsApplied": 75,
+   "deathsRefused": {
+    "damage_grace": 2
+   },
+   "penaltiesAccepted": 75,
+   "disconnects": 91,
+   "rejoins": 89,
+   "recoveredTo": {
+    "cash-1-0": 32,
+    "cash-0-0": 5,
+    "cash-1-2": 16,
+    "cash-0-2": 62,
+    "cash-0-1": 15
+   },
+   "phase": "explore"
+  }
+ ],
+ "recovery": {
+  "selector": "straight-line squared distance only; routes below are measurement, not what the runtime uses",
+  "spacingMetres": 40,
+  "samples": 473,
+  "unroutable": 2,
+  "nearestByWalk": 466,
+  "longerWalk": 5,
+  "walkMetres": {
+   "fixedCash00": {
+    "mean": 841.5,
+    "max": 1730.5
+   },
+   "selected": {
+    "mean": 548.1,
+    "max": 1298.2
+   }
+  },
+  "mismatches": [
+   {
+    "x": 820,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 817.6,
+    "otherBankMetres": 455.9,
+    "extraMetres": 361.7
+   },
+   {
+    "x": 860,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 796,
+    "otherBankMetres": 495.9,
+    "extraMetres": 300.1
+   },
+   {
+    "x": 900,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 737.6,
+    "otherBankMetres": 535.9,
+    "extraMetres": 201.7
+   },
+   {
+    "x": 940,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 697.7,
+    "otherBankMetres": 575.9,
+    "extraMetres": 121.8
+   },
+   {
+    "x": 980,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 657.8,
+    "otherBankMetres": 615.9,
+    "extraMetres": 41.9
+   }
+  ],
+  "respawns": [
+   {
+    "id": "respawn-0",
+    "x": 471,
+    "z": 562,
+    "siteId": "cash-0-2",
+    "metres": 94.8,
+    "fixedCash00Metres": 96.8
+   },
+   {
+    "id": "respawn-1",
+    "x": 471,
+    "z": 330,
+    "siteId": "cash-0-1",
+    "metres": 282.7,
+    "fixedCash00Metres": 280.8
+   },
+   {
+    "id": "respawn-2",
+    "x": 278,
+    "z": 798,
+    "siteId": "cash-0-2",
+    "metres": 400.8,
+    "fixedCash00Metres": 402.8
+   },
+   {
+    "id": "respawn-3",
+    "x": 1127,
+    "z": 429,
+    "siteId": "cash-1-0",
+    "metres": 8.2,
+    "fixedCash00Metres": 1309.4
+   },
+   {
+    "id": "respawn-4",
+    "x": 1320,
+    "z": 800,
+    "siteId": "cash-1-2",
+    "metres": 686.3,
+    "fixedCash00Metres": 1100
+   }
+  ]
+ },
+ "speeds": {
+  "walk": 3,
+  "sprint": 5.8,
+  "sprintCycleMean": 3.948
+ },
+ "unreachable": 0,
+ "matrixSize": 465,
+ "itineraries": [
+  {
+   "name": "Solo west, scripted order (altar goods first, two ingredient trips)",
+   "stops": [
+    "spawn",
+    "cash-0-0",
+    "water-bach-dang",
+    "altar-supplies-west",
+    "altar",
+    "cookware-west",
+    "kitchen-0",
+    "ingredients-tran-phu",
+    "kitchen-0",
+    "ingredients-tran-phu",
+    "kitchen-0",
+    "altar",
+    "vendor-stage-west",
+    "altar"
+   ],
+   "metres": 2682.9,
+   "walkMinutes": 14.9,
+   "legs": [
+    {
+     "from": "spawn",
+     "to": "cash-0-0",
+     "metres": 96.8,
+     "straight": 90.2,
+     "detour": 1.07,
+     "walkSeconds": 32.3,
+     "sprintCycleSeconds": 24.5
+    },
+    {
+     "from": "cash-0-0",
+     "to": "water-bach-dang",
+     "metres": 3.2,
+     "straight": 3.2,
+     "detour": 1,
+     "walkSeconds": 1.1,
+     "sprintCycleSeconds": 0.8
+    },
+    {
+     "from": "water-bach-dang",
+     "to": "altar-supplies-west",
+     "metres": 381.5,
+     "straight": 380.9,
+     "detour": 1,
+     "walkSeconds": 127.2,
+     "sprintCycleSeconds": 96.6
+    },
+    {
+     "from": "altar-supplies-west",
+     "to": "altar",
+     "metres": 254.8,
+     "straight": 236.5,
+     "detour": 1.08,
+     "walkSeconds": 84.9,
+     "sprintCycleSeconds": 64.6
+    },
+    {
+     "from": "altar",
+     "to": "cookware-west",
+     "metres": 216.6,
+     "straight": 212.8,
+     "detour": 1.02,
+     "walkSeconds": 72.2,
+     "sprintCycleSeconds": 54.9
+    },
+    {
+     "from": "cookware-west",
+     "to": "kitchen-0",
+     "metres": 206.4,
+     "straight": 192.7,
+     "detour": 1.07,
+     "walkSeconds": 68.8,
+     "sprintCycleSeconds": 52.3
+    },
+    {
+     "from": "kitchen-0",
+     "to": "ingredients-tran-phu",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "ingredients-tran-phu",
+     "to": "kitchen-0",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "kitchen-0",
+     "to": "ingredients-tran-phu",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "ingredients-tran-phu",
+     "to": "kitchen-0",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "kitchen-0",
+     "to": "altar",
+     "metres": 22,
+     "straight": 22,
+     "detour": 1,
+     "walkSeconds": 7.3,
+     "sprintCycleSeconds": 5.6
+    },
+    {
+     "from": "altar",
+     "to": "vendor-stage-west",
+     "metres": 42,
+     "straight": 42,
+     "detour": 1,
+     "walkSeconds": 14,
+     "sprintCycleSeconds": 10.6
+    },
+    {
+     "from": "vendor-stage-west",
+     "to": "altar",
+     "metres": 42,
+     "straight": 42,
+     "detour": 1,
+     "walkSeconds": 14,
+     "sprintCycleSeconds": 10.6
+    }
+   ]
+  },
+  {
+   "name": "Solo west, world firewood detour instead of buying fuel",
+   "stops": [
+    "spawn",
+    "cash-0-0",
+    "water-bach-dang",
+    "altar-supplies-west",
+    "altar",
+    "cookware-west",
+    "fuel:firewood:west",
+    "kitchen-0",
+    "ingredients-tran-phu",
+    "kitchen-0",
+    "ingredients-tran-phu",
+    "kitchen-0",
+    "altar",
+    "vendor-stage-west",
+    "altar"
+   ],
+   "metres": 2699.4,
+   "walkMinutes": 15,
+   "legs": [
+    {
+     "from": "spawn",
+     "to": "cash-0-0",
+     "metres": 96.8,
+     "straight": 90.2,
+     "detour": 1.07,
+     "walkSeconds": 32.3,
+     "sprintCycleSeconds": 24.5
+    },
+    {
+     "from": "cash-0-0",
+     "to": "water-bach-dang",
+     "metres": 3.2,
+     "straight": 3.2,
+     "detour": 1,
+     "walkSeconds": 1.1,
+     "sprintCycleSeconds": 0.8
+    },
+    {
+     "from": "water-bach-dang",
+     "to": "altar-supplies-west",
+     "metres": 381.5,
+     "straight": 380.9,
+     "detour": 1,
+     "walkSeconds": 127.2,
+     "sprintCycleSeconds": 96.6
+    },
+    {
+     "from": "altar-supplies-west",
+     "to": "altar",
+     "metres": 254.8,
+     "straight": 236.5,
+     "detour": 1.08,
+     "walkSeconds": 84.9,
+     "sprintCycleSeconds": 64.6
+    },
+    {
+     "from": "altar",
+     "to": "cookware-west",
+     "metres": 216.6,
+     "straight": 212.8,
+     "detour": 1.02,
+     "walkSeconds": 72.2,
+     "sprintCycleSeconds": 54.9
+    },
+    {
+     "from": "cookware-west",
+     "to": "fuel:firewood:west",
+     "metres": 166,
+     "straight": 147.6,
+     "detour": 1.13,
+     "walkSeconds": 55.3,
+     "sprintCycleSeconds": 42.1
+    },
+    {
+     "from": "fuel:firewood:west",
+     "to": "kitchen-0",
+     "metres": 56.9,
+     "straight": 55.2,
+     "detour": 1.03,
+     "walkSeconds": 19,
+     "sprintCycleSeconds": 14.4
+    },
+    {
+     "from": "kitchen-0",
+     "to": "ingredients-tran-phu",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "ingredients-tran-phu",
+     "to": "kitchen-0",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "kitchen-0",
+     "to": "ingredients-tran-phu",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "ingredients-tran-phu",
+     "to": "kitchen-0",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "kitchen-0",
+     "to": "altar",
+     "metres": 22,
+     "straight": 22,
+     "detour": 1,
+     "walkSeconds": 7.3,
+     "sprintCycleSeconds": 5.6
+    },
+    {
+     "from": "altar",
+     "to": "vendor-stage-west",
+     "metres": 42,
+     "straight": 42,
+     "detour": 1,
+     "walkSeconds": 14,
+     "sprintCycleSeconds": 10.6
+    },
+    {
+     "from": "vendor-stage-west",
+     "to": "altar",
+     "metres": 42,
+     "straight": 42,
+     "detour": 1,
+     "walkSeconds": 14,
+     "sprintCycleSeconds": 10.6
+    }
+   ]
+  },
+  {
+   "name": "Altar supply run from kitchen",
+   "stops": [
+    "kitchen-0",
+    "altar-supplies-west",
+    "altar"
+   ],
+   "metres": 475.5,
+   "walkMinutes": 2.64,
+   "legs": [
+    {
+     "from": "kitchen-0",
+     "to": "altar-supplies-west",
+     "metres": 220.7,
+     "straight": 214.7,
+     "detour": 1.03,
+     "walkSeconds": 73.6,
+     "sprintCycleSeconds": 55.9
+    },
+    {
+     "from": "altar-supplies-west",
+     "to": "altar",
+     "metres": 254.8,
+     "straight": 236.5,
+     "detour": 1.08,
+     "walkSeconds": 84.9,
+     "sprintCycleSeconds": 64.6
+    }
+   ]
+  },
+  {
+   "name": "Ingredient round trip from kitchen",
+   "stops": [
+    "kitchen-0",
+    "ingredients-tran-phu",
+    "kitchen-0"
+   ],
+   "metres": 708.8,
+   "walkMinutes": 3.94,
+   "legs": [
+    {
+     "from": "kitchen-0",
+     "to": "ingredients-tran-phu",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    },
+    {
+     "from": "ingredients-tran-phu",
+     "to": "kitchen-0",
+     "metres": 354.4,
+     "straight": 305.1,
+     "detour": 1.16,
+     "walkSeconds": 118.1,
+     "sprintCycleSeconds": 89.8
+    }
+   ]
+  },
+  {
+   "name": "Cookware to kitchen",
+   "stops": [
+    "cookware-west",
+    "kitchen-0"
+   ],
+   "metres": 206.4,
+   "walkMinutes": 1.15,
+   "legs": [
+    {
+     "from": "cookware-west",
+     "to": "kitchen-0",
+     "metres": 206.4,
+     "straight": 192.7,
+     "detour": 1.07,
+     "walkSeconds": 68.8,
+     "sprintCycleSeconds": 52.3
+    }
+   ]
+  },
+  {
+   "name": "Cross-river kitchen-1 to altar",
+   "stops": [
+    "kitchen-1",
+    "altar"
+   ],
+   "metres": 1146.4,
+   "walkMinutes": 6.37,
+   "legs": [
+    {
+     "from": "kitchen-1",
+     "to": "altar",
+     "metres": 1146.4,
+     "straight": 671.4,
+     "detour": 1.71,
+     "walkSeconds": 382.1,
+     "sprintCycleSeconds": 290.4
+    }
+   ]
+  },
+  {
+   "name": "East shopping then west altar",
+   "stops": [
+    "spawn",
+    "water-east",
+    "cash-1-0"
+   ],
+   "metres": 1178.2,
+   "walkMinutes": 6.54,
+   "legs": [
+    {
+     "from": "spawn",
+     "to": "water-east",
+     "metres": 1174.5,
+     "straight": 671.5,
+     "detour": 1.75,
+     "walkSeconds": 391.5,
+     "sprintCycleSeconds": 297.5
+    },
+    {
+     "from": "water-east",
+     "to": "cash-1-0",
+     "metres": 3.7,
+     "straight": 3.7,
+     "detour": 1,
+     "walkSeconds": 1.2,
+     "sprintCycleSeconds": 0.9
+    }
+   ]
+  }
+ ],
+ "vendor": {
+  "routeLengthMetres": 790.2,
+  "crossings": 3,
+  "passesNearWestStage": [
+   3.4,
+   148.3,
+   306.9,
+   465.5,
+   624.1,
+   782.7,
+   941.3,
+   1099.9
+  ],
+  "gapSeconds": [
+   144.9,
+   158.6,
+   158.6,
+   158.6,
+   158.6,
+   158.6,
+   158.6
+  ],
+  "signalWindowsSeconds": [
+   9.5,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1,
+   12.2,
+   8.6,
+   5.6,
+   2.1
+  ],
+  "meanSignalWindow": 6.99
+ },
+ "solo": [
+  {
+   "players": 1,
+   "seed": 31415,
+   "fuelRoute": "buy-firewood",
+   "speed": 3,
+   "phase": "won",
+   "seconds": 1441.4,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 105000,
+   "spent": 151000,
+   "bought": {
+    "bottled_water": 10,
+    "altar_table": 1,
+    "incense": 1,
+    "candles": 1,
+    "flowers": 1,
+    "offering_plate": 1,
+    "stove_frame": 1,
+    "pot": 1,
+    "lighter": 1,
+    "bowl_set": 1,
+    "firewood": 1,
+    "pork": 1,
+    "shrimp": 1,
+    "seasoning": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "sesame_cracker": 1,
+    "banh_bao": 1
+   },
+   "rejections": {
+    "cooldown": 81
+   },
+   "walked": [
+    3453
+   ],
+   "timeline": [
+    {
+     "at": 0,
+     "actor": "p0",
+     "event": "budget",
+     "need": 115000
+    },
+    {
+     "at": 350,
+     "actor": "p0",
+     "event": "funded"
+    },
+    {
+     "at": 568.7,
+     "actor": "p0",
+     "event": "altar_built"
+    },
+    {
+     "at": 711.4,
+     "actor": "p0",
+     "event": "stove_lit"
+    },
+    {
+     "at": 780.6,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 991.3,
+     "actor": "p0",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 1060.5,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 1280.2,
+     "actor": "p0",
+     "event": "meal_served"
+    },
+    {
+     "at": 1418.6,
+     "actor": "p0",
+     "event": "vendor_stopped",
+     "waitedSeconds": 117
+    },
+    {
+     "at": 1421.8,
+     "actor": "p0",
+     "event": "bun_bought"
+    }
+   ]
+  },
+  {
+   "players": 1,
+   "seed": 31415,
+   "fuelRoute": "buy-charcoal",
+   "speed": 3,
+   "phase": "won",
+   "seconds": 1441.4,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 105000,
+   "spent": 152000,
+   "bought": {
+    "bottled_water": 10,
+    "altar_table": 1,
+    "incense": 1,
+    "candles": 1,
+    "flowers": 1,
+    "offering_plate": 1,
+    "stove_frame": 1,
+    "pot": 1,
+    "lighter": 1,
+    "bowl_set": 1,
+    "charcoal": 1,
+    "pork": 1,
+    "shrimp": 1,
+    "seasoning": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "sesame_cracker": 1,
+    "banh_bao": 1
+   },
+   "rejections": {
+    "cooldown": 81
+   },
+   "walked": [
+    3453
+   ],
+   "timeline": [
+    {
+     "at": 0,
+     "actor": "p0",
+     "event": "budget",
+     "need": 116000
+    },
+    {
+     "at": 350,
+     "actor": "p0",
+     "event": "funded"
+    },
+    {
+     "at": 568.7,
+     "actor": "p0",
+     "event": "altar_built"
+    },
+    {
+     "at": 711.4,
+     "actor": "p0",
+     "event": "stove_lit"
+    },
+    {
+     "at": 780.6,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 991.3,
+     "actor": "p0",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 1060.5,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 1280.2,
+     "actor": "p0",
+     "event": "meal_served"
+    },
+    {
+     "at": 1418.6,
+     "actor": "p0",
+     "event": "vendor_stopped",
+     "waitedSeconds": 117
+    },
+    {
+     "at": 1421.8,
+     "actor": "p0",
+     "event": "bun_bought"
+    }
+   ]
+  },
+  {
+   "players": 1,
+   "seed": 31415,
+   "fuelRoute": "world-firewood",
+   "speed": 3,
+   "phase": "won",
+   "seconds": 1441.4,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 105000,
+   "spent": 148000,
+   "bought": {
+    "bottled_water": 10,
+    "altar_table": 1,
+    "incense": 1,
+    "candles": 1,
+    "flowers": 1,
+    "offering_plate": 1,
+    "stove_frame": 1,
+    "pot": 1,
+    "lighter": 1,
+    "bowl_set": 1,
+    "pork": 1,
+    "shrimp": 1,
+    "seasoning": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "sesame_cracker": 1,
+    "banh_bao": 1
+   },
+   "rejections": {
+    "cooldown": 78
+   },
+   "walked": [
+    3461
+   ],
+   "timeline": [
+    {
+     "at": 0,
+     "actor": "p0",
+     "event": "budget",
+     "need": 112000
+    },
+    {
+     "at": 310.6,
+     "actor": "p0",
+     "event": "funded"
+    },
+    {
+     "at": 565.9,
+     "actor": "p0",
+     "event": "altar_built"
+    },
+    {
+     "at": 713.8,
+     "actor": "p0",
+     "event": "stove_lit"
+    },
+    {
+     "at": 783,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 991.3,
+     "actor": "p0",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 1060.5,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 1280.2,
+     "actor": "p0",
+     "event": "meal_served"
+    },
+    {
+     "at": 1418.6,
+     "actor": "p0",
+     "event": "vendor_stopped",
+     "waitedSeconds": 117
+    },
+    {
+     "at": 1421.8,
+     "actor": "p0",
+     "event": "bun_bought"
+    }
+   ]
+  },
+  {
+   "players": 1,
+   "seed": 31415,
+   "fuelRoute": "world-charcoal",
+   "speed": 3,
+   "phase": "won",
+   "seconds": 1600,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 105000,
+   "spent": 148000,
+   "bought": {
+    "bottled_water": 10,
+    "altar_table": 1,
+    "incense": 1,
+    "candles": 1,
+    "flowers": 1,
+    "offering_plate": 1,
+    "stove_frame": 1,
+    "pot": 1,
+    "lighter": 1,
+    "bowl_set": 1,
+    "pork": 1,
+    "shrimp": 1,
+    "seasoning": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "sesame_cracker": 1,
+    "banh_bao": 1
+   },
+   "rejections": {
+    "cooldown": 78
+   },
+   "walked": [
+    4017
+   ],
+   "timeline": [
+    {
+     "at": 0,
+     "actor": "p0",
+     "event": "budget",
+     "need": 112000
+    },
+    {
+     "at": 310.6,
+     "actor": "p0",
+     "event": "funded"
+    },
+    {
+     "at": 565.9,
+     "actor": "p0",
+     "event": "altar_built"
+    },
+    {
+     "at": 899.3,
+     "actor": "p0",
+     "event": "stove_lit"
+    },
+    {
+     "at": 968.5,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 1178.1,
+     "actor": "p0",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 1247.3,
+     "actor": "p0",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 1463.4,
+     "actor": "p0",
+     "event": "meal_served"
+    },
+    {
+     "at": 1577.2,
+     "actor": "p0",
+     "event": "vendor_stopped",
+     "waitedSeconds": 92.4
+    },
+    {
+     "at": 1580.4,
+     "actor": "p0",
+     "event": "bun_bought"
+    }
+   ]
+  }
+ ],
+ "soloSprintCycle": {
+  "players": 1,
+  "seed": 31415,
+  "fuelRoute": "buy-firewood",
+  "speed": 3.9476923076923076,
+  "phase": "won",
+  "seconds": 1120.1,
+  "lives": 3,
+  "endCount": 1,
+  "sold": 105000,
+  "spent": 151000,
+  "bought": {
+   "bottled_water": 10,
+   "altar_table": 1,
+   "incense": 1,
+   "candles": 1,
+   "flowers": 1,
+   "offering_plate": 1,
+   "stove_frame": 1,
+   "pot": 1,
+   "lighter": 1,
+   "bowl_set": 1,
+   "firewood": 1,
+   "pork": 1,
+   "shrimp": 1,
+   "seasoning": 1,
+   "rice_noodles": 1,
+   "herbs": 1,
+   "peanuts": 1,
+   "sesame_cracker": 1,
+   "banh_bao": 1
+  },
+  "rejections": {
+   "cooldown": 81
+  },
+  "walked": [
+   3453
+  ],
+  "timeline": [
+   {
+    "at": 0,
+    "actor": "p0",
+    "event": "budget",
+    "need": 115000
+   },
+   {
+    "at": 285.3,
+    "actor": "p0",
+    "event": "funded"
+   },
+   {
+    "at": 451.9,
+    "actor": "p0",
+    "event": "altar_built"
+   },
+   {
+    "at": 560.6,
+    "actor": "p0",
+    "event": "stove_lit"
+   },
+   {
+    "at": 613.4,
+    "actor": "p0",
+    "event": "convoy_dodge"
+   },
+   {
+    "at": 780.2,
+    "actor": "p0",
+    "event": "stock_cooking"
+   },
+   {
+    "at": 856,
+    "actor": "p0",
+    "event": "convoy_dodge"
+   },
+   {
+    "at": 1018.6,
+    "actor": "p0",
+    "event": "meal_served"
+   },
+   {
+    "at": 1101.4,
+    "actor": "p0",
+    "event": "vendor_stopped",
+    "waitedSeconds": 66.5
+   },
+   {
+    "at": 1103.8,
+    "actor": "p0",
+    "event": "bun_bought"
+   }
+  ]
+ },
+ "seeds": [
+  {
+   "seed": 7,
+   "seconds": 1441.4,
+   "funded": 308.7,
+   "walked": 3441,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 48271,
+   "seconds": 1441.4,
+   "funded": 312.6,
+   "walked": 3446,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 2552276197,
+   "seconds": 1441.4,
+   "funded": 310.3,
+   "walked": 3445,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 2965222949,
+   "seconds": 1441.4,
+   "funded": 312.1,
+   "walked": 3448,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 2710392082,
+   "seconds": 1441.4,
+   "funded": 311.3,
+   "walked": 3450,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 1,
+   "seconds": 1441.4,
+   "funded": 313.6,
+   "walked": 3454,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 2,
+   "seconds": 1441.4,
+   "funded": 314.1,
+   "walked": 3460,
+   "phase": "won",
+   "waitedForRestock": 0
+  },
+  {
+   "seed": 3,
+   "seconds": 1441.4,
+   "funded": 309.8,
+   "walked": 3446,
+   "phase": "won",
+   "waitedForRestock": 0
+  }
+ ],
+ "party": [
+  {
+   "players": 2,
+   "seed": 31415,
+   "speed": 3,
+   "phase": "won",
+   "seconds": 1282.8,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 316000,
+   "spent": 219000,
+   "bought": {
+    "bottled_water": 27,
+    "stove_frame": 1,
+    "pot": 1,
+    "lighter": 1,
+    "bowl_set": 1,
+    "firewood": 1,
+    "pork": 1,
+    "shrimp": 1,
+    "seasoning": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "sesame_cracker": 1,
+    "altar_table": 1,
+    "incense": 1,
+    "candles": 1,
+    "flowers": 1,
+    "offering_plate": 1,
+    "banh_bao": 1
+   },
+   "rejections": {
+    "cooldown": 168
+   },
+   "walked": [
+    2843,
+    2116
+   ],
+   "timeline": [
+    {
+     "at": 343.4,
+     "actor": "p1",
+     "event": "kit_ready"
+    },
+    {
+     "at": 412.6,
+     "actor": "p1",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 709.3,
+     "actor": "p1",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 927.8,
+     "actor": "p1",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 1073.4,
+     "actor": "p1",
+     "event": "garnish_cooking"
+    },
+    {
+     "at": 1081.4,
+     "actor": "p1",
+     "event": "meal_served"
+    },
+    {
+     "at": 1134.7,
+     "actor": "p0",
+     "event": "altar_built"
+    },
+    {
+     "at": 1260,
+     "actor": "p0",
+     "event": "vendor_stopped",
+     "waitedSeconds": 111.3
+    },
+    {
+     "at": 1263.2,
+     "actor": "p0",
+     "event": "bun_bought"
+    }
+   ]
+  },
+  {
+   "players": 4,
+   "seed": 31415,
+   "speed": 3,
+   "phase": "won",
+   "seconds": 773.2,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 211000,
+   "spent": 199000,
+   "bought": {
+    "bottled_water": 22,
+    "altar_table": 1,
+    "pork": 1,
+    "incense": 1,
+    "shrimp": 1,
+    "stove_frame": 1,
+    "candles": 1,
+    "seasoning": 1,
+    "pot": 1,
+    "flowers": 1,
+    "lighter": 1,
+    "offering_plate": 1,
+    "bowl_set": 1,
+    "firewood": 1,
+    "banh_bao": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "sesame_cracker": 1
+   },
+   "rejections": {
+    "cooldown": 147
+   },
+   "walked": [
+    1881,
+    677,
+    1401,
+    634
+   ],
+   "timeline": [
+    {
+     "at": 357.6,
+     "actor": "p3",
+     "event": "altar_built"
+    },
+    {
+     "at": 386,
+     "actor": "p1",
+     "event": "kit_ready"
+    },
+    {
+     "at": 386,
+     "actor": "p2",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 455.2,
+     "actor": "p2",
+     "event": "convoy_dodge"
+    },
+    {
+     "at": 467,
+     "actor": "p3",
+     "event": "vendor_stopped",
+     "waitedSeconds": 94.1
+    },
+    {
+     "at": 470.2,
+     "actor": "p3",
+     "event": "bun_bought"
+    },
+    {
+     "at": 751.8,
+     "actor": "p2",
+     "event": "garnish_cooking"
+    },
+    {
+     "at": 759.8,
+     "actor": "p1",
+     "event": "meal_served"
+    }
+   ]
+  },
+  {
+   "players": 8,
+   "seed": 31415,
+   "speed": 3,
+   "phase": "won",
+   "seconds": 450.2,
+   "lives": 3,
+   "endCount": 1,
+   "sold": 95000,
+   "spent": 159000,
+   "bought": {
+    "bottled_water": 12,
+    "banh_bao": 1,
+    "altar_table": 1,
+    "rice_noodles": 1,
+    "herbs": 1,
+    "peanuts": 1,
+    "pork": 1,
+    "stove_frame": 1,
+    "incense": 1,
+    "sesame_cracker": 1,
+    "shrimp": 1,
+    "pot": 1,
+    "candles": 1,
+    "seasoning": 1,
+    "lighter": 1,
+    "flowers": 1,
+    "bowl_set": 1,
+    "offering_plate": 1,
+    "firewood": 1
+   },
+   "rejections": {
+    "cash_unavailable": 8,
+    "cooldown": 116
+   },
+   "walked": [
+    879,
+    922,
+    676,
+    679,
+    678,
+    541,
+    84,
+    73
+   ],
+   "timeline": [
+    {
+     "at": 149.8,
+     "actor": "p6",
+     "event": "vendor_stopped",
+     "waitedSeconds": 103.6
+    },
+    {
+     "at": 153,
+     "actor": "p6",
+     "event": "bun_bought"
+    },
+    {
+     "at": 382.6,
+     "actor": "p2",
+     "event": "kit_ready"
+    },
+    {
+     "at": 383.8,
+     "actor": "p3",
+     "event": "stock_cooking"
+    },
+    {
+     "at": 392.6,
+     "actor": "p5",
+     "event": "altar_built"
+    },
+    {
+     "at": 428.8,
+     "actor": "p4",
+     "event": "garnish_cooking"
+    },
+    {
+     "at": 436.8,
+     "actor": "p2",
+     "event": "meal_served"
+    }
+   ]
+  }
+ ],
+ "matrix": {
+  "spawn | water-bach-dang": {
+   "metres": 99.9,
+   "straight": 93.3,
+   "detour": 1.07,
+   "walkSeconds": 33.3,
+   "sprintCycleSeconds": 25.3
+  },
+  "spawn | water-east": {
+   "metres": 1174.5,
+   "straight": 671.5,
+   "detour": 1.75,
+   "walkSeconds": 391.5,
+   "sprintCycleSeconds": 297.5
+  },
+  "spawn | tourist-0": {
+   "metres": 212,
+   "straight": 212,
+   "detour": 1,
+   "walkSeconds": 70.7,
+   "sprintCycleSeconds": 53.7
+  },
+  "spawn | tourist-1": {
+   "metres": 62,
+   "straight": 62,
+   "detour": 1,
+   "walkSeconds": 20.7,
+   "sprintCycleSeconds": 15.7
+  },
+  "spawn | tourist-2": {
+   "metres": 142.4,
+   "straight": 138.3,
+   "detour": 1.03,
+   "walkSeconds": 47.5,
+   "sprintCycleSeconds": 36.1
+  },
+  "spawn | tourist-3": {
+   "metres": 1011.5,
+   "straight": 656.4,
+   "detour": 1.54,
+   "walkSeconds": 337.2,
+   "sprintCycleSeconds": 256.2
+  },
+  "spawn | tourist-4": {
+   "metres": 1002.8,
+   "straight": 696.2,
+   "detour": 1.44,
+   "walkSeconds": 334.3,
+   "sprintCycleSeconds": 254
+  },
+  "spawn | tourist-5": {
+   "metres": 1221,
+   "straight": 893.8,
+   "detour": 1.37,
+   "walkSeconds": 407,
+   "sprintCycleSeconds": 309.3
+  },
+  "spawn | vendor-stage-west": {
+   "metres": 30.7,
+   "straight": 30.1,
+   "detour": 1.02,
+   "walkSeconds": 10.2,
+   "sprintCycleSeconds": 7.8
+  },
+  "water-bach-dang | water-east": {
+   "metres": 1281.4,
+   "straight": 681.9,
+   "detour": 1.88,
+   "walkSeconds": 427.1,
+   "sprintCycleSeconds": 324.6
+  },
+  "ingredients-tran-phu | spawn": {
+   "metres": 316.1,
+   "straight": 219.9,
+   "detour": 1.44,
+   "walkSeconds": 105.4,
+   "sprintCycleSeconds": 80.1
+  },
+  "ingredients-tran-phu | water-bach-dang": {
+   "metres": 292.6,
+   "straight": 128.8,
+   "detour": 2.27,
+   "walkSeconds": 97.5,
+   "sprintCycleSeconds": 74.1
+  },
+  "ingredients-tran-phu | water-east": {
+   "metres": 1467.6,
+   "straight": 748.9,
+   "detour": 1.96,
+   "walkSeconds": 489.2,
+   "sprintCycleSeconds": 371.8
+  },
+  "ingredients-tran-phu | tourist-0": {
+   "metres": 493.1,
+   "straight": 90.8,
+   "detour": 5.43,
+   "walkSeconds": 164.4,
+   "sprintCycleSeconds": 124.9
+  },
+  "ingredients-tran-phu | tourist-1": {
+   "metres": 343.1,
+   "straight": 164.9,
+   "detour": 2.08,
+   "walkSeconds": 114.4,
+   "sprintCycleSeconds": 86.9
+  },
+  "ingredients-tran-phu | tourist-2": {
+   "metres": 406.3,
+   "straight": 352.7,
+   "detour": 1.15,
+   "walkSeconds": 135.4,
+   "sprintCycleSeconds": 102.9
+  },
+  "ingredients-tran-phu | tourist-3": {
+   "metres": 1304.7,
+   "straight": 728,
+   "detour": 1.79,
+   "walkSeconds": 434.9,
+   "sprintCycleSeconds": 330.5
+  },
+  "ingredients-tran-phu | tourist-4": {
+   "metres": 1296.1,
+   "straight": 852.5,
+   "detour": 1.52,
+   "walkSeconds": 432,
+   "sprintCycleSeconds": 328.3
+  },
+  "ingredients-tran-phu | tourist-5": {
+   "metres": 1514.4,
+   "straight": 1079,
+   "detour": 1.4,
+   "walkSeconds": 504.8,
+   "sprintCycleSeconds": 383.6
+  },
+  "ingredients-tran-phu | kitchen-0": {
+   "metres": 354.4,
+   "straight": 305.1,
+   "detour": 1.16,
+   "walkSeconds": 118.1,
+   "sprintCycleSeconds": 89.8
+  },
+  "ingredients-tran-phu | kitchen-1": {
+   "metres": 1462,
+   "straight": 747.8,
+   "detour": 1.96,
+   "walkSeconds": 487.3,
+   "sprintCycleSeconds": 370.4
+  },
+  "ingredients-tran-phu | vendor-stage-west": {
+   "metres": 313.7,
+   "straight": 250,
+   "detour": 1.25,
+   "walkSeconds": 104.6,
+   "sprintCycleSeconds": 79.5
+  },
+  "cookware-west | spawn": {
+   "metres": 272,
+   "straight": 247.9,
+   "detour": 1.1,
+   "walkSeconds": 90.7,
+   "sprintCycleSeconds": 68.9
+  },
+  "cookware-west | water-bach-dang": {
+   "metres": 349.6,
+   "straight": 314.2,
+   "detour": 1.11,
+   "walkSeconds": 116.5,
+   "sprintCycleSeconds": 88.6
+  },
+  "cookware-west | ingredients-tran-phu": {
+   "metres": 496.9,
+   "straight": 402.4,
+   "detour": 1.23,
+   "walkSeconds": 165.6,
+   "sprintCycleSeconds": 125.9
+  },
+  "cookware-west | fuel-west": {
+   "metres": 298.2,
+   "straight": 267.6,
+   "detour": 1.11,
+   "walkSeconds": 99.4,
+   "sprintCycleSeconds": 75.5
+  },
+  "cookware-west | water-east": {
+   "metres": 1421.5,
+   "straight": 874.6,
+   "detour": 1.63,
+   "walkSeconds": 473.8,
+   "sprintCycleSeconds": 360.1
+  },
+  "cookware-west | ingredients-east": {
+   "metres": 1192.7,
+   "straight": 930.9,
+   "detour": 1.28,
+   "walkSeconds": 397.6,
+   "sprintCycleSeconds": 302.1
+  },
+  "cookware-west | fuel-east": {
+   "metres": 1769.2,
+   "straight": 1099.3,
+   "detour": 1.61,
+   "walkSeconds": 589.7,
+   "sprintCycleSeconds": 448.2
+  },
+  "cookware-west | tourist-0": {
+   "metres": 482.6,
+   "straight": 436,
+   "detour": 1.11,
+   "walkSeconds": 160.9,
+   "sprintCycleSeconds": 122.3
+  },
+  "cookware-west | tourist-1": {
+   "metres": 332.6,
+   "straight": 299.3,
+   "detour": 1.11,
+   "walkSeconds": 110.9,
+   "sprintCycleSeconds": 84.3
+  },
+  "cookware-west | tourist-2": {
+   "metres": 188.5,
+   "straight": 169.2,
+   "detour": 1.11,
+   "walkSeconds": 62.8,
+   "sprintCycleSeconds": 47.7
+  },
+  "cookware-west | tourist-3": {
+   "metres": 1253,
+   "straight": 863.8,
+   "detour": 1.45,
+   "walkSeconds": 417.7,
+   "sprintCycleSeconds": 317.4
+  },
+  "cookware-west | tourist-4": {
+   "metres": 1219.3,
+   "straight": 822.4,
+   "detour": 1.48,
+   "walkSeconds": 406.4,
+   "sprintCycleSeconds": 308.9
+  },
+  "cookware-west | tourist-5": {
+   "metres": 1432.2,
+   "straight": 958.7,
+   "detour": 1.49,
+   "walkSeconds": 477.4,
+   "sprintCycleSeconds": 362.8
+  },
+  "cookware-west | kitchen-0": {
+   "metres": 206.4,
+   "straight": 192.7,
+   "detour": 1.07,
+   "walkSeconds": 68.8,
+   "sprintCycleSeconds": 52.3
+  },
+  "cookware-west | kitchen-1": {
+   "metres": 1416,
+   "straight": 875.9,
+   "detour": 1.62,
+   "walkSeconds": 472,
+   "sprintCycleSeconds": 358.7
+  },
+  "cookware-west | fuel:firewood:west": {
+   "metres": 166,
+   "straight": 147.6,
+   "detour": 1.13,
+   "walkSeconds": 55.3,
+   "sprintCycleSeconds": 42.1
+  },
+  "cookware-west | fuel:charcoal:west": {
+   "metres": 456.5,
+   "straight": 406.9,
+   "detour": 1.12,
+   "walkSeconds": 152.2,
+   "sprintCycleSeconds": 115.6
+  },
+  "cookware-west | fuel:firewood:east": {
+   "metres": 1213.3,
+   "straight": 840.3,
+   "detour": 1.44,
+   "walkSeconds": 404.4,
+   "sprintCycleSeconds": 307.3
+  },
+  "cookware-west | fuel:charcoal:east": {
+   "metres": 1200.4,
+   "straight": 931,
+   "detour": 1.29,
+   "walkSeconds": 400.1,
+   "sprintCycleSeconds": 304.1
+  },
+  "cookware-west | vendor-stage-west": {
+   "metres": 248.7,
+   "straight": 233.6,
+   "detour": 1.06,
+   "walkSeconds": 82.9,
+   "sprintCycleSeconds": 63
+  },
+  "fuel-west | spawn": {
+   "metres": 372.5,
+   "straight": 307.6,
+   "detour": 1.21,
+   "walkSeconds": 124.2,
+   "sprintCycleSeconds": 94.4
+  },
+  "fuel-west | water-bach-dang": {
+   "metres": 423.5,
+   "straight": 292.3,
+   "detour": 1.45,
+   "walkSeconds": 141.2,
+   "sprintCycleSeconds": 107.3
+  },
+  "fuel-west | ingredients-tran-phu": {
+   "metres": 357.9,
+   "straight": 282.7,
+   "detour": 1.27,
+   "walkSeconds": 119.3,
+   "sprintCycleSeconds": 90.7
+  },
+  "fuel-west | water-east": {
+   "metres": 1521.8,
+   "straight": 971.2,
+   "detour": 1.57,
+   "walkSeconds": 507.3,
+   "sprintCycleSeconds": 385.5
+  },
+  "fuel-west | ingredients-east": {
+   "metres": 1332.1,
+   "straight": 1117.7,
+   "detour": 1.19,
+   "walkSeconds": 444,
+   "sprintCycleSeconds": 337.4
+  },
+  "fuel-west | tourist-0": {
+   "metres": 560.2,
+   "straight": 362.5,
+   "detour": 1.55,
+   "walkSeconds": 186.7,
+   "sprintCycleSeconds": 141.9
+  },
+  "fuel-west | tourist-1": {
+   "metres": 409.6,
+   "straight": 309.3,
+   "detour": 1.32,
+   "walkSeconds": 136.5,
+   "sprintCycleSeconds": 103.8
+  },
+  "fuel-west | tourist-2": {
+   "metres": 400.4,
+   "straight": 352.6,
+   "detour": 1.14,
+   "walkSeconds": 133.5,
+   "sprintCycleSeconds": 101.4
+  },
+  "fuel-west | tourist-3": {
+   "metres": 1358.8,
+   "straight": 954.1,
+   "detour": 1.42,
+   "walkSeconds": 452.9,
+   "sprintCycleSeconds": 344.2
+  },
+  "fuel-west | tourist-4": {
+   "metres": 1358.7,
+   "straight": 999.6,
+   "detour": 1.36,
+   "walkSeconds": 452.9,
+   "sprintCycleSeconds": 344.2
+  },
+  "fuel-west | tourist-5": {
+   "metres": 1571.6,
+   "straight": 1178,
+   "detour": 1.33,
+   "walkSeconds": 523.9,
+   "sprintCycleSeconds": 398.1
+  },
+  "fuel-west | kitchen-0": {
+   "metres": 377.3,
+   "straight": 333.5,
+   "detour": 1.13,
+   "walkSeconds": 125.8,
+   "sprintCycleSeconds": 95.6
+  },
+  "fuel-west | kitchen-1": {
+   "metres": 1516.2,
+   "straight": 971.1,
+   "detour": 1.56,
+   "walkSeconds": 505.4,
+   "sprintCycleSeconds": 384.1
+  },
+  "fuel-west | fuel:firewood:west": {
+   "metres": 378.2,
+   "straight": 331.8,
+   "detour": 1.14,
+   "walkSeconds": 126.1,
+   "sprintCycleSeconds": 95.8
+  },
+  "fuel-west | fuel:charcoal:west": {
+   "metres": 443.3,
+   "straight": 296.7,
+   "detour": 1.49,
+   "walkSeconds": 147.8,
+   "sprintCycleSeconds": 112.3
+  },
+  "fuel-west | fuel:firewood:east": {
+   "metres": 1330.9,
+   "straight": 936.2,
+   "detour": 1.42,
+   "walkSeconds": 443.6,
+   "sprintCycleSeconds": 337.1
+  },
+  "fuel-west | fuel:charcoal:east": {
+   "metres": 1339.8,
+   "straight": 1119.4,
+   "detour": 1.2,
+   "walkSeconds": 446.6,
+   "sprintCycleSeconds": 339.4
+  },
+  "fuel-west | vendor-stage-west": {
+   "metres": 367.6,
+   "straight": 321.5,
+   "detour": 1.14,
+   "walkSeconds": 122.5,
+   "sprintCycleSeconds": 93.1
+  },
+  "altar-supplies-west | spawn": {
+   "metres": 298,
+   "straight": 296.2,
+   "detour": 1.01,
+   "walkSeconds": 99.3,
+   "sprintCycleSeconds": 75.5
+  },
+  "altar-supplies-west | water-bach-dang": {
+   "metres": 381.5,
+   "straight": 380.9,
+   "detour": 1,
+   "walkSeconds": 127.2,
+   "sprintCycleSeconds": 96.6
+  },
+  "altar-supplies-west | ingredients-tran-phu": {
+   "metres": 531,
+   "straight": 488.7,
+   "detour": 1.09,
+   "walkSeconds": 177,
+   "sprintCycleSeconds": 134.5
+  },
+  "altar-supplies-west | cookware-west": {
+   "metres": 121.3,
+   "straight": 120.4,
+   "detour": 1.01,
+   "walkSeconds": 40.4,
+   "sprintCycleSeconds": 30.7
+  },
+  "altar-supplies-west | fuel-west": {
+   "metres": 420.3,
+   "straight": 387.7,
+   "detour": 1.08,
+   "walkSeconds": 140.1,
+   "sprintCycleSeconds": 106.5
+  },
+  "altar-supplies-west | water-east": {
+   "metres": 1434.9,
+   "straight": 843.9,
+   "detour": 1.7,
+   "walkSeconds": 478.3,
+   "sprintCycleSeconds": 363.5
+  },
+  "altar-supplies-west | ingredients-east": {
+   "metres": 1203,
+   "straight": 851.5,
+   "detour": 1.41,
+   "walkSeconds": 401,
+   "sprintCycleSeconds": 304.7
+  },
+  "altar-supplies-west | cookware-east": {
+   "metres": 1205.4,
+   "straight": 1040.3,
+   "detour": 1.16,
+   "walkSeconds": 401.8,
+   "sprintCycleSeconds": 305.3
+  },
+  "altar-supplies-west | fuel-east": {
+   "metres": 1779.5,
+   "straight": 1007.6,
+   "detour": 1.77,
+   "walkSeconds": 593.2,
+   "sprintCycleSeconds": 450.8
+  },
+  "altar-supplies-west | cash-0-0": {
+   "metres": 378.2,
+   "straight": 377.7,
+   "detour": 1,
+   "walkSeconds": 126.1,
+   "sprintCycleSeconds": 95.8
+  },
+  "altar-supplies-west | cash-0-1": {
+   "metres": 380.2,
+   "straight": 379.7,
+   "detour": 1,
+   "walkSeconds": 126.7,
+   "sprintCycleSeconds": 96.3
+  },
+  "altar-supplies-west | cash-0-2": {
+   "metres": 376.2,
+   "straight": 375.7,
+   "detour": 1,
+   "walkSeconds": 125.4,
+   "sprintCycleSeconds": 95.3
+  },
+  "altar-supplies-west | cash-1-0": {
+   "metres": 1436.5,
+   "straight": 844.3,
+   "detour": 1.7,
+   "walkSeconds": 478.8,
+   "sprintCycleSeconds": 363.9
+  },
+  "altar-supplies-west | cash-1-1": {
+   "metres": 1435.1,
+   "straight": 845.7,
+   "detour": 1.7,
+   "walkSeconds": 478.4,
+   "sprintCycleSeconds": 363.5
+  },
+  "altar-supplies-west | cash-1-2": {
+   "metres": 1433.5,
+   "straight": 846,
+   "detour": 1.69,
+   "walkSeconds": 477.8,
+   "sprintCycleSeconds": 363.1
+  },
+  "altar-supplies-west | tourist-0": {
+   "metres": 521.1,
+   "straight": 504.6,
+   "detour": 1.03,
+   "walkSeconds": 173.7,
+   "sprintCycleSeconds": 132
+  },
+  "altar-supplies-west | tourist-1": {
+   "metres": 371.1,
+   "straight": 356.6,
+   "detour": 1.04,
+   "walkSeconds": 123.7,
+   "sprintCycleSeconds": 94
+  },
+  "altar-supplies-west | tourist-2": {
+   "metres": 174.2,
+   "straight": 169.2,
+   "detour": 1.03,
+   "walkSeconds": 58.1,
+   "sprintCycleSeconds": 44.1
+  },
+  "altar-supplies-west | tourist-3": {
+   "metres": 1266.4,
+   "straight": 836.5,
+   "detour": 1.51,
+   "walkSeconds": 422.1,
+   "sprintCycleSeconds": 320.8
+  },
+  "altar-supplies-west | tourist-4": {
+   "metres": 1229.7,
+   "straight": 750.3,
+   "detour": 1.64,
+   "walkSeconds": 409.9,
+   "sprintCycleSeconds": 311.5
+  },
+  "altar-supplies-west | tourist-5": {
+   "metres": 1442.5,
+   "straight": 861.4,
+   "detour": 1.67,
+   "walkSeconds": 480.8,
+   "sprintCycleSeconds": 365.4
+  },
+  "altar-supplies-west | kitchen-0": {
+   "metres": 220.7,
+   "straight": 214.7,
+   "detour": 1.03,
+   "walkSeconds": 73.6,
+   "sprintCycleSeconds": 55.9
+  },
+  "altar-supplies-west | kitchen-1": {
+   "metres": 1429.3,
+   "straight": 845.8,
+   "detour": 1.69,
+   "walkSeconds": 476.4,
+   "sprintCycleSeconds": 362.1
+  },
+  "altar-supplies-west | fuel:firewood:west": {
+   "metres": 165.9,
+   "straight": 159.7,
+   "detour": 1.04,
+   "walkSeconds": 55.3,
+   "sprintCycleSeconds": 42
+  },
+  "altar-supplies-west | fuel:charcoal:west": {
+   "metres": 490.5,
+   "straight": 490,
+   "detour": 1,
+   "walkSeconds": 163.5,
+   "sprintCycleSeconds": 124.2
+  },
+  "altar-supplies-west | fuel:firewood:east": {
+   "metres": 1226.7,
+   "straight": 810.9,
+   "detour": 1.51,
+   "walkSeconds": 408.9,
+   "sprintCycleSeconds": 310.7
+  },
+  "altar-supplies-west | fuel:charcoal:east": {
+   "metres": 1210.7,
+   "straight": 850.8,
+   "detour": 1.42,
+   "walkSeconds": 403.6,
+   "sprintCycleSeconds": 306.7
+  },
+  "altar-supplies-west | vendor-stage-west": {
+   "metres": 274.9,
+   "straight": 272.1,
+   "detour": 1.01,
+   "walkSeconds": 91.6,
+   "sprintCycleSeconds": 69.6
+  },
+  "ingredients-east | spawn": {
+   "metres": 985.5,
+   "straight": 816.4,
+   "detour": 1.21,
+   "walkSeconds": 328.5,
+   "sprintCycleSeconds": 249.6
+  },
+  "ingredients-east | water-bach-dang": {
+   "metres": 1081.5,
+   "straight": 869.1,
+   "detour": 1.24,
+   "walkSeconds": 360.5,
+   "sprintCycleSeconds": 274
+  },
+  "ingredients-east | ingredients-tran-phu": {
+   "metres": 1283.8,
+   "straight": 975.7,
+   "detour": 1.32,
+   "walkSeconds": 427.9,
+   "sprintCycleSeconds": 325.2
+  },
+  "ingredients-east | water-east": {
+   "metres": 663.7,
+   "straight": 401.9,
+   "detour": 1.65,
+   "walkSeconds": 221.2,
+   "sprintCycleSeconds": 168.1
+  },
+  "ingredients-east | tourist-0": {
+   "metres": 1194.7,
+   "straight": 902.1,
+   "detour": 1.32,
+   "walkSeconds": 398.2,
+   "sprintCycleSeconds": 302.6
+  },
+  "ingredients-east | tourist-1": {
+   "metres": 1041,
+   "straight": 837.4,
+   "detour": 1.24,
+   "walkSeconds": 347,
+   "sprintCycleSeconds": 263.7
+  },
+  "ingredients-east | tourist-2": {
+   "metres": 1028.6,
+   "straight": 778.3,
+   "detour": 1.32,
+   "walkSeconds": 342.9,
+   "sprintCycleSeconds": 260.5
+  },
+  "ingredients-east | tourist-3": {
+   "metres": 498,
+   "straight": 425.4,
+   "detour": 1.17,
+   "walkSeconds": 166,
+   "sprintCycleSeconds": 126.1
+  },
+  "ingredients-east | tourist-4": {
+   "metres": 137.7,
+   "straight": 123.4,
+   "detour": 1.12,
+   "walkSeconds": 45.9,
+   "sprintCycleSeconds": 34.9
+  },
+  "ingredients-east | tourist-5": {
+   "metres": 211.8,
+   "straight": 200,
+   "detour": 1.06,
+   "walkSeconds": 70.6,
+   "sprintCycleSeconds": 53.6
+  },
+  "ingredients-east | kitchen-0": {
+   "metres": 981.2,
+   "straight": 786.2,
+   "detour": 1.25,
+   "walkSeconds": 327.1,
+   "sprintCycleSeconds": 248.6
+  },
+  "ingredients-east | kitchen-1": {
+   "metres": 661,
+   "straight": 406.9,
+   "detour": 1.62,
+   "walkSeconds": 220.3,
+   "sprintCycleSeconds": 167.4
+  },
+  "ingredients-east | vendor-stage-west": {
+   "metres": 962.5,
+   "straight": 797.9,
+   "detour": 1.21,
+   "walkSeconds": 320.8,
+   "sprintCycleSeconds": 243.8
+  },
+  "cookware-east | spawn": {
+   "metres": 976.7,
+   "straight": 905.2,
+   "detour": 1.08,
+   "walkSeconds": 325.6,
+   "sprintCycleSeconds": 247.4
+  },
+  "cookware-east | water-bach-dang": {
+   "metres": 1072.7,
+   "straight": 924.8,
+   "detour": 1.16,
+   "walkSeconds": 357.6,
+   "sprintCycleSeconds": 271.7
+  },
+  "cookware-east | ingredients-tran-phu": {
+   "metres": 1274.9,
+   "straight": 998.1,
+   "detour": 1.28,
+   "walkSeconds": 425,
+   "sprintCycleSeconds": 323
+  },
+  "cookware-east | cookware-west": {
+   "metres": 1188,
+   "straight": 1088.3,
+   "detour": 1.09,
+   "walkSeconds": 396,
+   "sprintCycleSeconds": 300.9
+  },
+  "cookware-east | fuel-west": {
+   "metres": 1326.4,
+   "straight": 1210,
+   "detour": 1.1,
+   "walkSeconds": 442.1,
+   "sprintCycleSeconds": 336
+  },
+  "cookware-east | water-east": {
+   "metres": 438.4,
+   "straight": 251.3,
+   "detour": 1.74,
+   "walkSeconds": 146.1,
+   "sprintCycleSeconds": 111.1
+  },
+  "cookware-east | ingredients-east": {
+   "metres": 426.4,
+   "straight": 347.4,
+   "detour": 1.23,
+   "walkSeconds": 142.1,
+   "sprintCycleSeconds": 108
+  },
+  "cookware-east | fuel-east": {
+   "metres": 930.2,
+   "straight": 479.1,
+   "detour": 1.94,
+   "walkSeconds": 310.1,
+   "sprintCycleSeconds": 235.6
+  },
+  "cookware-east | tourist-0": {
+   "metres": 1185.8,
+   "straight": 910.3,
+   "detour": 1.3,
+   "walkSeconds": 395.3,
+   "sprintCycleSeconds": 300.4
+  },
+  "cookware-east | tourist-1": {
+   "metres": 1032.2,
+   "straight": 902.2,
+   "detour": 1.14,
+   "walkSeconds": 344.1,
+   "sprintCycleSeconds": 261.5
+  },
+  "cookware-east | tourist-2": {
+   "metres": 1023.4,
+   "straight": 920,
+   "detour": 1.11,
+   "walkSeconds": 341.1,
+   "sprintCycleSeconds": 259.2
+  },
+  "cookware-east | tourist-3": {
+   "metres": 353.8,
+   "straight": 274.9,
+   "detour": 1.29,
+   "walkSeconds": 117.9,
+   "sprintCycleSeconds": 89.6
+  },
+  "cookware-east | tourist-4": {
+   "metres": 475.5,
+   "straight": 350.2,
+   "detour": 1.36,
+   "walkSeconds": 158.5,
+   "sprintCycleSeconds": 120.4
+  },
+  "cookware-east | tourist-5": {
+   "metres": 616,
+   "straight": 539.9,
+   "detour": 1.14,
+   "walkSeconds": 205.3,
+   "sprintCycleSeconds": 156.1
+  },
+  "cookware-east | kitchen-0": {
+   "metres": 972.3,
+   "straight": 909,
+   "detour": 1.07,
+   "walkSeconds": 324.1,
+   "sprintCycleSeconds": 246.3
+  },
+  "cookware-east | kitchen-1": {
+   "metres": 433.6,
+   "straight": 253.3,
+   "detour": 1.71,
+   "walkSeconds": 144.5,
+   "sprintCycleSeconds": 109.8
+  },
+  "cookware-east | fuel:firewood:west": {
+   "metres": 1029,
+   "straight": 942.7,
+   "detour": 1.09,
+   "walkSeconds": 343,
+   "sprintCycleSeconds": 260.7
+  },
+  "cookware-east | fuel:charcoal:west": {
+   "metres": 1236.2,
+   "straight": 981.8,
+   "detour": 1.26,
+   "walkSeconds": 412.1,
+   "sprintCycleSeconds": 313.2
+  },
+  "cookware-east | fuel:firewood:east": {
+   "metres": 331.9,
+   "straight": 283.7,
+   "detour": 1.17,
+   "walkSeconds": 110.6,
+   "sprintCycleSeconds": 84.1
+  },
+  "cookware-east | fuel:charcoal:east": {
+   "metres": 434.1,
+   "straight": 355,
+   "detour": 1.22,
+   "walkSeconds": 144.7,
+   "sprintCycleSeconds": 110
+  },
+  "cookware-east | vendor-stage-west": {
+   "metres": 953.7,
+   "straight": 897.3,
+   "detour": 1.06,
+   "walkSeconds": 317.9,
+   "sprintCycleSeconds": 241.6
+  },
+  "fuel-east | spawn": {
+   "metres": 1545.1,
+   "straight": 1011.5,
+   "detour": 1.53,
+   "walkSeconds": 515,
+   "sprintCycleSeconds": 391.4
+  },
+  "fuel-east | water-bach-dang": {
+   "metres": 1641.1,
+   "straight": 1070.9,
+   "detour": 1.53,
+   "walkSeconds": 547,
+   "sprintCycleSeconds": 415.7
+  },
+  "fuel-east | ingredients-tran-phu": {
+   "metres": 1843.4,
+   "straight": 1182.1,
+   "detour": 1.56,
+   "walkSeconds": 614.5,
+   "sprintCycleSeconds": 466.9
+  },
+  "fuel-east | fuel-west": {
+   "metres": 1894.2,
+   "straight": 1305.8,
+   "detour": 1.45,
+   "walkSeconds": 631.4,
+   "sprintCycleSeconds": 479.8
+  },
+  "fuel-east | water-east": {
+   "metres": 1198.2,
+   "straight": 601.8,
+   "detour": 1.99,
+   "walkSeconds": 399.4,
+   "sprintCycleSeconds": 303.5
+  },
+  "fuel-east | ingredients-east": {
+   "metres": 563.1,
+   "straight": 215.2,
+   "detour": 2.62,
+   "walkSeconds": 187.7,
+   "sprintCycleSeconds": 142.6
+  },
+  "fuel-east | tourist-0": {
+   "metres": 1754.3,
+   "straight": 1111.4,
+   "detour": 1.58,
+   "walkSeconds": 584.8,
+   "sprintCycleSeconds": 444.4
+  },
+  "fuel-east | tourist-1": {
+   "metres": 1600.6,
+   "straight": 1037.8,
+   "detour": 1.54,
+   "walkSeconds": 533.5,
+   "sprintCycleSeconds": 405.5
+  },
+  "fuel-east | tourist-2": {
+   "metres": 1588.2,
+   "straight": 957.9,
+   "detour": 1.66,
+   "walkSeconds": 529.4,
+   "sprintCycleSeconds": 402.3
+  },
+  "fuel-east | tourist-3": {
+   "metres": 1043.1,
+   "straight": 626.9,
+   "detour": 1.66,
+   "walkSeconds": 347.7,
+   "sprintCycleSeconds": 264.2
+  },
+  "fuel-east | tourist-4": {
+   "metres": 695.7,
+   "straight": 335.6,
+   "detour": 2.07,
+   "walkSeconds": 231.9,
+   "sprintCycleSeconds": 176.2
+  },
+  "fuel-east | tourist-5": {
+   "metres": 434.4,
+   "straight": 161.5,
+   "detour": 2.69,
+   "walkSeconds": 144.8,
+   "sprintCycleSeconds": 110.1
+  },
+  "fuel-east | kitchen-0": {
+   "metres": 1540.8,
+   "straight": 972.3,
+   "detour": 1.58,
+   "walkSeconds": 513.6,
+   "sprintCycleSeconds": 390.3
+  },
+  "fuel-east | kitchen-1": {
+   "metres": 1193.4,
+   "straight": 606.6,
+   "detour": 1.97,
+   "walkSeconds": 397.8,
+   "sprintCycleSeconds": 302.3
+  },
+  "fuel-east | fuel:firewood:west": {
+   "metres": 1596,
+   "straight": 980.5,
+   "detour": 1.63,
+   "walkSeconds": 532,
+   "sprintCycleSeconds": 404.3
+  },
+  "fuel-east | fuel:charcoal:west": {
+   "metres": 1804.7,
+   "straight": 1168.6,
+   "detour": 1.54,
+   "walkSeconds": 601.6,
+   "sprintCycleSeconds": 457.1
+  },
+  "fuel-east | fuel:firewood:east": {
+   "metres": 1001.1,
+   "straight": 612.3,
+   "detour": 1.63,
+   "walkSeconds": 333.7,
+   "sprintCycleSeconds": 253.6
+  },
+  "fuel-east | fuel:charcoal:east": {
+   "metres": 555.9,
+   "straight": 209.8,
+   "detour": 2.65,
+   "walkSeconds": 185.3,
+   "sprintCycleSeconds": 140.8
+  },
+  "fuel-east | vendor-stage-west": {
+   "metres": 1522.2,
+   "straight": 990.7,
+   "detour": 1.54,
+   "walkSeconds": 507.4,
+   "sprintCycleSeconds": 385.6
+  },
+  "altar-supplies-east | spawn": {
+   "metres": 1183.5,
+   "straight": 927.1,
+   "detour": 1.28,
+   "walkSeconds": 394.5,
+   "sprintCycleSeconds": 299.8
+  },
+  "altar-supplies-east | water-bach-dang": {
+   "metres": 1279.5,
+   "straight": 922.4,
+   "detour": 1.39,
+   "walkSeconds": 426.5,
+   "sprintCycleSeconds": 324.1
+  },
+  "altar-supplies-east | ingredients-tran-phu": {
+   "metres": 1481.8,
+   "straight": 967,
+   "detour": 1.53,
+   "walkSeconds": 493.9,
+   "sprintCycleSeconds": 375.4
+  },
+  "altar-supplies-east | cookware-west": {
+   "metres": 1394.9,
+   "straight": 1144.1,
+   "detour": 1.22,
+   "walkSeconds": 465,
+   "sprintCycleSeconds": 353.3
+  },
+  "altar-supplies-east | fuel-west": {
+   "metres": 1533.2,
+   "straight": 1214.7,
+   "detour": 1.26,
+   "walkSeconds": 511.1,
+   "sprintCycleSeconds": 388.4
+  },
+  "altar-supplies-east | altar-supplies-west": {
+   "metres": 1405.6,
+   "straight": 1120.3,
+   "detour": 1.25,
+   "walkSeconds": 468.5,
+   "sprintCycleSeconds": 356
+  },
+  "altar-supplies-east | water-east": {
+   "metres": 426.6,
+   "straight": 279.4,
+   "detour": 1.53,
+   "walkSeconds": 142.2,
+   "sprintCycleSeconds": 108.1
+  },
+  "altar-supplies-east | ingredients-east": {
+   "metres": 670.6,
+   "straight": 570.7,
+   "detour": 1.18,
+   "walkSeconds": 223.5,
+   "sprintCycleSeconds": 169.9
+  },
+  "altar-supplies-east | cookware-east": {
+   "metres": 297.1,
+   "straight": 240.3,
+   "detour": 1.24,
+   "walkSeconds": 99,
+   "sprintCycleSeconds": 75.3
+  },
+  "altar-supplies-east | fuel-east": {
+   "metres": 1175.2,
+   "straight": 719,
+   "detour": 1.63,
+   "walkSeconds": 391.7,
+   "sprintCycleSeconds": 297.7
+  },
+  "altar-supplies-east | cash-0-0": {
+   "metres": 1276.4,
+   "straight": 923.3,
+   "detour": 1.38,
+   "walkSeconds": 425.5,
+   "sprintCycleSeconds": 323.3
+  },
+  "altar-supplies-east | cash-0-1": {
+   "metres": 1278.3,
+   "straight": 922.8,
+   "detour": 1.39,
+   "walkSeconds": 426.1,
+   "sprintCycleSeconds": 323.8
+  },
+  "altar-supplies-east | cash-0-2": {
+   "metres": 1274.5,
+   "straight": 923.8,
+   "detour": 1.38,
+   "walkSeconds": 424.8,
+   "sprintCycleSeconds": 322.8
+  },
+  "altar-supplies-east | cash-1-0": {
+   "metres": 429.3,
+   "straight": 279.7,
+   "detour": 1.53,
+   "walkSeconds": 143.1,
+   "sprintCycleSeconds": 108.7
+  },
+  "altar-supplies-east | cash-1-1": {
+   "metres": 428.2,
+   "straight": 278.3,
+   "detour": 1.54,
+   "walkSeconds": 142.7,
+   "sprintCycleSeconds": 108.5
+  },
+  "altar-supplies-east | cash-1-2": {
+   "metres": 429.1,
+   "straight": 278.2,
+   "detour": 1.54,
+   "walkSeconds": 143,
+   "sprintCycleSeconds": 108.7
+  },
+  "altar-supplies-east | tourist-0": {
+   "metres": 1392.7,
+   "straight": 876.2,
+   "detour": 1.59,
+   "walkSeconds": 464.2,
+   "sprintCycleSeconds": 352.8
+  },
+  "altar-supplies-east | tourist-1": {
+   "metres": 1239,
+   "straight": 908,
+   "detour": 1.36,
+   "walkSeconds": 413,
+   "sprintCycleSeconds": 313.9
+  },
+  "altar-supplies-east | tourist-2": {
+   "metres": 1232.7,
+   "straight": 976.1,
+   "detour": 1.26,
+   "walkSeconds": 410.9,
+   "sprintCycleSeconds": 312.3
+  },
+  "altar-supplies-east | tourist-3": {
+   "metres": 435.1,
+   "straight": 283.9,
+   "detour": 1.53,
+   "walkSeconds": 145,
+   "sprintCycleSeconds": 110.2
+  },
+  "altar-supplies-east | tourist-4": {
+   "metres": 704.8,
+   "straight": 540.3,
+   "detour": 1.3,
+   "walkSeconds": 234.9,
+   "sprintCycleSeconds": 178.5
+  },
+  "altar-supplies-east | tourist-5": {
+   "metres": 858.9,
+   "straight": 769.1,
+   "detour": 1.12,
+   "walkSeconds": 286.3,
+   "sprintCycleSeconds": 217.6
+  },
+  "altar-supplies-east | kitchen-0": {
+   "metres": 1179.2,
+   "straight": 953.4,
+   "detour": 1.24,
+   "walkSeconds": 393.1,
+   "sprintCycleSeconds": 298.7
+  },
+  "altar-supplies-east | kitchen-1": {
+   "metres": 421.8,
+   "straight": 276.8,
+   "detour": 1.52,
+   "walkSeconds": 140.6,
+   "sprintCycleSeconds": 106.8
+  },
+  "altar-supplies-east | fuel:firewood:west": {
+   "metres": 1235.8,
+   "straight": 996.8,
+   "detour": 1.24,
+   "walkSeconds": 411.9,
+   "sprintCycleSeconds": 313.1
+  },
+  "altar-supplies-east | fuel:charcoal:west": {
+   "metres": 1443.1,
+   "straight": 950.3,
+   "detour": 1.52,
+   "walkSeconds": 481,
+   "sprintCycleSeconds": 365.5
+  },
+  "altar-supplies-east | fuel:firewood:east": {
+   "metres": 456.5,
+   "straight": 310.5,
+   "detour": 1.47,
+   "walkSeconds": 152.2,
+   "sprintCycleSeconds": 115.6
+  },
+  "altar-supplies-east | fuel:charcoal:east": {
+   "metres": 678.3,
+   "straight": 578.6,
+   "detour": 1.17,
+   "walkSeconds": 226.1,
+   "sprintCycleSeconds": 171.8
+  },
+  "altar-supplies-east | vendor-stage-west": {
+   "metres": 1160.6,
+   "straight": 927.1,
+   "detour": 1.25,
+   "walkSeconds": 386.9,
+   "sprintCycleSeconds": 294
+  },
+  "cash-0-0 | spawn": {
+   "metres": 96.8,
+   "straight": 90.2,
+   "detour": 1.07,
+   "walkSeconds": 32.3,
+   "sprintCycleSeconds": 24.5
+  },
+  "cash-0-0 | water-bach-dang": {
+   "metres": 3.2,
+   "straight": 3.2,
+   "detour": 1,
+   "walkSeconds": 1.1,
+   "sprintCycleSeconds": 0.8
+  },
+  "cash-0-0 | ingredients-tran-phu": {
+   "metres": 297.3,
+   "straight": 131.5,
+   "detour": 2.26,
+   "walkSeconds": 99.1,
+   "sprintCycleSeconds": 75.3
+  },
+  "cash-0-0 | cookware-west": {
+   "metres": 344.7,
+   "straight": 311.3,
+   "detour": 1.11,
+   "walkSeconds": 114.9,
+   "sprintCycleSeconds": 87.3
+  },
+  "cash-0-0 | fuel-west": {
+   "metres": 430.1,
+   "straight": 291.5,
+   "detour": 1.48,
+   "walkSeconds": 143.4,
+   "sprintCycleSeconds": 109
+  },
+  "cash-0-0 | water-east": {
+   "metres": 1278.3,
+   "straight": 682.2,
+   "detour": 1.87,
+   "walkSeconds": 426.1,
+   "sprintCycleSeconds": 323.8
+  },
+  "cash-0-0 | ingredients-east": {
+   "metres": 1085.3,
+   "straight": 867.9,
+   "detour": 1.25,
+   "walkSeconds": 361.8,
+   "sprintCycleSeconds": 274.9
+  },
+  "cash-0-0 | cookware-east": {
+   "metres": 1081.4,
+   "straight": 924.8,
+   "detour": 1.17,
+   "walkSeconds": 360.5,
+   "sprintCycleSeconds": 273.9
+  },
+  "cash-0-0 | fuel-east": {
+   "metres": 1661.8,
+   "straight": 1069.5,
+   "detour": 1.55,
+   "walkSeconds": 553.9,
+   "sprintCycleSeconds": 421
+  },
+  "cash-0-0 | cash-0-1": {
+   "metres": 2,
+   "straight": 2,
+   "detour": 1,
+   "walkSeconds": 0.7,
+   "sprintCycleSeconds": 0.5
+  },
+  "cash-0-0 | cash-0-2": {
+   "metres": 2,
+   "straight": 2,
+   "detour": 1,
+   "walkSeconds": 0.7,
+   "sprintCycleSeconds": 0.5
+  },
+  "cash-0-0 | cash-1-0": {
+   "metres": 1279.9,
+   "straight": 684.1,
+   "detour": 1.87,
+   "walkSeconds": 426.6,
+   "sprintCycleSeconds": 324.2
+  },
+  "cash-0-0 | cash-1-1": {
+   "metres": 1278.5,
+   "straight": 685.2,
+   "detour": 1.87,
+   "walkSeconds": 426.2,
+   "sprintCycleSeconds": 323.9
+  },
+  "cash-0-0 | cash-1-2": {
+   "metres": 1277,
+   "straight": 686.1,
+   "detour": 1.86,
+   "walkSeconds": 425.7,
+   "sprintCycleSeconds": 323.5
+  },
+  "cash-0-0 | tourist-0": {
+   "metres": 260.8,
+   "straight": 127.1,
+   "detour": 2.05,
+   "walkSeconds": 86.9,
+   "sprintCycleSeconds": 66.1
+  },
+  "cash-0-0 | tourist-1": {
+   "metres": 110.8,
+   "straight": 34,
+   "detour": 3.26,
+   "walkSeconds": 36.9,
+   "sprintCycleSeconds": 28.1
+  },
+  "cash-0-0 | tourist-2": {
+   "metres": 236.9,
+   "straight": 227.4,
+   "detour": 1.04,
+   "walkSeconds": 79,
+   "sprintCycleSeconds": 60
+  },
+  "cash-0-0 | tourist-3": {
+   "metres": 1115.4,
+   "straight": 664.2,
+   "detour": 1.68,
+   "walkSeconds": 371.8,
+   "sprintCycleSeconds": 282.5
+  },
+  "cash-0-0 | tourist-4": {
+   "metres": 1106.6,
+   "straight": 745.7,
+   "detour": 1.48,
+   "walkSeconds": 368.9,
+   "sprintCycleSeconds": 280.3
+  },
+  "cash-0-0 | tourist-5": {
+   "metres": 1324.8,
+   "straight": 959.4,
+   "detour": 1.38,
+   "walkSeconds": 441.6,
+   "sprintCycleSeconds": 335.6
+  },
+  "cash-0-0 | kitchen-0": {
+   "metres": 188.1,
+   "straight": 178.1,
+   "detour": 1.06,
+   "walkSeconds": 62.7,
+   "sprintCycleSeconds": 47.6
+  },
+  "cash-0-0 | kitchen-1": {
+   "metres": 1272.7,
+   "straight": 681.8,
+   "detour": 1.87,
+   "walkSeconds": 424.2,
+   "sprintCycleSeconds": 322.4
+  },
+  "cash-0-0 | fuel:firewood:west": {
+   "metres": 225.2,
+   "straight": 225.2,
+   "detour": 1,
+   "walkSeconds": 75.1,
+   "sprintCycleSeconds": 57
+  },
+  "cash-0-0 | fuel:charcoal:west": {
+   "metres": 326.2,
+   "straight": 125.6,
+   "detour": 2.6,
+   "walkSeconds": 108.7,
+   "sprintCycleSeconds": 82.6
+  },
+  "cash-0-0 | fuel:firewood:east": {
+   "metres": 1087.4,
+   "straight": 647.3,
+   "detour": 1.68,
+   "walkSeconds": 362.5,
+   "sprintCycleSeconds": 275.5
+  },
+  "cash-0-0 | fuel:charcoal:east": {
+   "metres": 1093,
+   "straight": 870.8,
+   "detour": 1.26,
+   "walkSeconds": 364.3,
+   "sprintCycleSeconds": 276.9
+  },
+  "cash-0-0 | vendor-stage-west": {
+   "metres": 126.1,
+   "straight": 120.2,
+   "detour": 1.05,
+   "walkSeconds": 42,
+   "sprintCycleSeconds": 31.9
+  },
+  "cash-0-1 | spawn": {
+   "metres": 98.7,
+   "straight": 92.2,
+   "detour": 1.07,
+   "walkSeconds": 32.9,
+   "sprintCycleSeconds": 25
+  },
+  "cash-0-1 | water-bach-dang": {
+   "metres": 1.2,
+   "straight": 1.2,
+   "detour": 1,
+   "walkSeconds": 0.4,
+   "sprintCycleSeconds": 0.3
+  },
+  "cash-0-1 | ingredients-tran-phu": {
+   "metres": 295.6,
+   "straight": 129.8,
+   "detour": 2.28,
+   "walkSeconds": 98.5,
+   "sprintCycleSeconds": 74.9
+  },
+  "cash-0-1 | cookware-west": {
+   "metres": 346.7,
+   "straight": 313.1,
+   "detour": 1.11,
+   "walkSeconds": 115.6,
+   "sprintCycleSeconds": 87.8
+  },
+  "cash-0-1 | fuel-west": {
+   "metres": 432.1,
+   "straight": 292,
+   "detour": 1.48,
+   "walkSeconds": 144,
+   "sprintCycleSeconds": 109.5
+  },
+  "cash-0-1 | water-east": {
+   "metres": 1280.3,
+   "straight": 682,
+   "detour": 1.88,
+   "walkSeconds": 426.8,
+   "sprintCycleSeconds": 324.3
+  },
+  "cash-0-1 | ingredients-east": {
+   "metres": 1087.3,
+   "straight": 868.7,
+   "detour": 1.25,
+   "walkSeconds": 362.4,
+   "sprintCycleSeconds": 275.4
+  },
+  "cash-0-1 | cookware-east": {
+   "metres": 1083.4,
+   "straight": 924.8,
+   "detour": 1.17,
+   "walkSeconds": 361.1,
+   "sprintCycleSeconds": 274.4
+  },
+  "cash-0-1 | fuel-east": {
+   "metres": 1663.8,
+   "straight": 1070.4,
+   "detour": 1.55,
+   "walkSeconds": 554.6,
+   "sprintCycleSeconds": 421.5
+  },
+  "cash-0-1 | cash-0-2": {
+   "metres": 4,
+   "straight": 4,
+   "detour": 1,
+   "walkSeconds": 1.3,
+   "sprintCycleSeconds": 1
+  },
+  "cash-0-1 | cash-1-0": {
+   "metres": 1281.9,
+   "straight": 684,
+   "detour": 1.87,
+   "walkSeconds": 427.3,
+   "sprintCycleSeconds": 324.7
+  },
+  "cash-0-1 | cash-1-1": {
+   "metres": 1280.5,
+   "straight": 685.1,
+   "detour": 1.87,
+   "walkSeconds": 426.8,
+   "sprintCycleSeconds": 324.4
+  },
+  "cash-0-1 | cash-1-2": {
+   "metres": 1278.9,
+   "straight": 686,
+   "detour": 1.86,
+   "walkSeconds": 426.3,
+   "sprintCycleSeconds": 324
+  },
+  "cash-0-1 | tourist-0": {
+   "metres": 262.7,
+   "straight": 125.1,
+   "detour": 2.1,
+   "walkSeconds": 87.6,
+   "sprintCycleSeconds": 66.5
+  },
+  "cash-0-1 | tourist-1": {
+   "metres": 112.7,
+   "straight": 35.5,
+   "detour": 3.18,
+   "walkSeconds": 37.6,
+   "sprintCycleSeconds": 28.6
+  },
+  "cash-0-1 | tourist-2": {
+   "metres": 238.9,
+   "straight": 229.4,
+   "detour": 1.04,
+   "walkSeconds": 79.6,
+   "sprintCycleSeconds": 60.5
+  },
+  "cash-0-1 | tourist-3": {
+   "metres": 1117.3,
+   "straight": 664,
+   "detour": 1.68,
+   "walkSeconds": 372.4,
+   "sprintCycleSeconds": 283
+  },
+  "cash-0-1 | tourist-4": {
+   "metres": 1108.5,
+   "straight": 746.4,
+   "detour": 1.49,
+   "walkSeconds": 369.5,
+   "sprintCycleSeconds": 280.8
+  },
+  "cash-0-1 | tourist-5": {
+   "metres": 1326.8,
+   "straight": 960.5,
+   "detour": 1.38,
+   "walkSeconds": 442.3,
+   "sprintCycleSeconds": 336.1
+  },
+  "cash-0-1 | kitchen-0": {
+   "metres": 190.1,
+   "straight": 180,
+   "detour": 1.06,
+   "walkSeconds": 63.4,
+   "sprintCycleSeconds": 48.1
+  },
+  "cash-0-1 | kitchen-1": {
+   "metres": 1274.7,
+   "straight": 681.6,
+   "detour": 1.87,
+   "walkSeconds": 424.9,
+   "sprintCycleSeconds": 322.9
+  },
+  "cash-0-1 | fuel:firewood:west": {
+   "metres": 227.2,
+   "straight": 227.2,
+   "detour": 1,
+   "walkSeconds": 75.7,
+   "sprintCycleSeconds": 57.6
+  },
+  "cash-0-1 | fuel:charcoal:west": {
+   "metres": 328.2,
+   "straight": 123.7,
+   "detour": 2.65,
+   "walkSeconds": 109.4,
+   "sprintCycleSeconds": 83.1
+  },
+  "cash-0-1 | fuel:firewood:east": {
+   "metres": 1089.4,
+   "straight": 647.2,
+   "detour": 1.68,
+   "walkSeconds": 363.1,
+   "sprintCycleSeconds": 276
+  },
+  "cash-0-1 | fuel:charcoal:east": {
+   "metres": 1095,
+   "straight": 871.6,
+   "detour": 1.26,
+   "walkSeconds": 365,
+   "sprintCycleSeconds": 277.4
+  },
+  "cash-0-1 | vendor-stage-west": {
+   "metres": 128.1,
+   "straight": 122.1,
+   "detour": 1.05,
+   "walkSeconds": 42.7,
+   "sprintCycleSeconds": 32.4
+  },
+  "cash-0-2 | spawn": {
+   "metres": 94.8,
+   "straight": 88.3,
+   "detour": 1.07,
+   "walkSeconds": 31.6,
+   "sprintCycleSeconds": 24
+  },
+  "cash-0-2 | water-bach-dang": {
+   "metres": 5.2,
+   "straight": 5.2,
+   "detour": 1,
+   "walkSeconds": 1.7,
+   "sprintCycleSeconds": 1.3
+  },
+  "cash-0-2 | ingredients-tran-phu": {
+   "metres": 299.2,
+   "straight": 133.3,
+   "detour": 2.25,
+   "walkSeconds": 99.7,
+   "sprintCycleSeconds": 75.8
+  },
+  "cash-0-2 | cookware-west": {
+   "metres": 342.7,
+   "straight": 309.5,
+   "detour": 1.11,
+   "walkSeconds": 114.2,
+   "sprintCycleSeconds": 86.8
+  },
+  "cash-0-2 | fuel-west": {
+   "metres": 428.1,
+   "straight": 291,
+   "detour": 1.47,
+   "walkSeconds": 142.7,
+   "sprintCycleSeconds": 108.4
+  },
+  "cash-0-2 | water-east": {
+   "metres": 1276.4,
+   "straight": 682.4,
+   "detour": 1.87,
+   "walkSeconds": 425.5,
+   "sprintCycleSeconds": 323.3
+  },
+  "cash-0-2 | ingredients-east": {
+   "metres": 1083.4,
+   "straight": 867.2,
+   "detour": 1.25,
+   "walkSeconds": 361.1,
+   "sprintCycleSeconds": 274.4
+  },
+  "cash-0-2 | cookware-east": {
+   "metres": 1079.5,
+   "straight": 924.8,
+   "detour": 1.17,
+   "walkSeconds": 359.8,
+   "sprintCycleSeconds": 273.4
+  },
+  "cash-0-2 | fuel-east": {
+   "metres": 1659.9,
+   "straight": 1068.6,
+   "detour": 1.55,
+   "walkSeconds": 553.3,
+   "sprintCycleSeconds": 420.5
+  },
+  "cash-0-2 | cash-1-0": {
+   "metres": 1278,
+   "straight": 684.3,
+   "detour": 1.87,
+   "walkSeconds": 426,
+   "sprintCycleSeconds": 323.7
+  },
+  "cash-0-2 | cash-1-1": {
+   "metres": 1276.6,
+   "straight": 685.4,
+   "detour": 1.86,
+   "walkSeconds": 425.5,
+   "sprintCycleSeconds": 323.4
+  },
+  "cash-0-2 | cash-1-2": {
+   "metres": 1275,
+   "straight": 686.3,
+   "detour": 1.86,
+   "walkSeconds": 425,
+   "sprintCycleSeconds": 323
+  },
+  "cash-0-2 | tourist-0": {
+   "metres": 258.8,
+   "straight": 129.1,
+   "detour": 2.01,
+   "walkSeconds": 86.3,
+   "sprintCycleSeconds": 65.6
+  },
+  "cash-0-2 | tourist-1": {
+   "metres": 108.8,
+   "straight": 32.5,
+   "detour": 3.35,
+   "walkSeconds": 36.3,
+   "sprintCycleSeconds": 27.6
+  },
+  "cash-0-2 | tourist-2": {
+   "metres": 234.2,
+   "straight": 225.4,
+   "detour": 1.04,
+   "walkSeconds": 78.1,
+   "sprintCycleSeconds": 59.3
+  },
+  "cash-0-2 | tourist-3": {
+   "metres": 1113.4,
+   "straight": 664.5,
+   "detour": 1.68,
+   "walkSeconds": 371.1,
+   "sprintCycleSeconds": 282
+  },
+  "cash-0-2 | tourist-4": {
+   "metres": 1104.6,
+   "straight": 745,
+   "detour": 1.48,
+   "walkSeconds": 368.2,
+   "sprintCycleSeconds": 279.8
+  },
+  "cash-0-2 | tourist-5": {
+   "metres": 1322.9,
+   "straight": 958.3,
+   "detour": 1.38,
+   "walkSeconds": 441,
+   "sprintCycleSeconds": 335.1
+  },
+  "cash-0-2 | kitchen-0": {
+   "metres": 183,
+   "straight": 176.1,
+   "detour": 1.04,
+   "walkSeconds": 61,
+   "sprintCycleSeconds": 46.4
+  },
+  "cash-0-2 | kitchen-1": {
+   "metres": 1270.8,
+   "straight": 682,
+   "detour": 1.86,
+   "walkSeconds": 423.6,
+   "sprintCycleSeconds": 321.9
+  },
+  "cash-0-2 | fuel:firewood:west": {
+   "metres": 223.2,
+   "straight": 223.2,
+   "detour": 1,
+   "walkSeconds": 74.4,
+   "sprintCycleSeconds": 56.5
+  },
+  "cash-0-2 | fuel:charcoal:west": {
+   "metres": 324.2,
+   "straight": 127.4,
+   "detour": 2.54,
+   "walkSeconds": 108.1,
+   "sprintCycleSeconds": 82.1
+  },
+  "cash-0-2 | fuel:firewood:east": {
+   "metres": 1085.5,
+   "straight": 647.5,
+   "detour": 1.68,
+   "walkSeconds": 361.8,
+   "sprintCycleSeconds": 275
+  },
+  "cash-0-2 | fuel:charcoal:east": {
+   "metres": 1091.1,
+   "straight": 870,
+   "detour": 1.25,
+   "walkSeconds": 363.7,
+   "sprintCycleSeconds": 276.4
+  },
+  "cash-0-2 | vendor-stage-west": {
+   "metres": 124.2,
+   "straight": 118.3,
+   "detour": 1.05,
+   "walkSeconds": 41.4,
+   "sprintCycleSeconds": 31.5
+  },
+  "cash-1-0 | spawn": {
+   "metres": 1208.3,
+   "straight": 673,
+   "detour": 1.8,
+   "walkSeconds": 402.8,
+   "sprintCycleSeconds": 306.1
+  },
+  "cash-1-0 | water-bach-dang": {
+   "metres": 1304.3,
+   "straight": 683.9,
+   "detour": 1.91,
+   "walkSeconds": 434.8,
+   "sprintCycleSeconds": 330.4
+  },
+  "cash-1-0 | ingredients-tran-phu": {
+   "metres": 1506.6,
+   "straight": 751.3,
+   "detour": 2.01,
+   "walkSeconds": 502.2,
+   "sprintCycleSeconds": 381.6
+  },
+  "cash-1-0 | cookware-west": {
+   "metres": 1419.7,
+   "straight": 875.5,
+   "detour": 1.62,
+   "walkSeconds": 473.2,
+   "sprintCycleSeconds": 359.6
+  },
+  "cash-1-0 | fuel-west": {
+   "metres": 1558,
+   "straight": 973,
+   "detour": 1.6,
+   "walkSeconds": 519.3,
+   "sprintCycleSeconds": 394.7
+  },
+  "cash-1-0 | water-east": {
+   "metres": 3.7,
+   "straight": 3.7,
+   "detour": 1,
+   "walkSeconds": 1.2,
+   "sprintCycleSeconds": 0.9
+  },
+  "cash-1-0 | ingredients-east": {
+   "metres": 677.4,
+   "straight": 398.4,
+   "detour": 1.7,
+   "walkSeconds": 225.8,
+   "sprintCycleSeconds": 171.6
+  },
+  "cash-1-0 | cookware-east": {
+   "metres": 441.1,
+   "straight": 248.5,
+   "detour": 1.77,
+   "walkSeconds": 147,
+   "sprintCycleSeconds": 111.7
+  },
+  "cash-1-0 | fuel-east": {
+   "metres": 1212.1,
+   "straight": 598.1,
+   "detour": 2.03,
+   "walkSeconds": 404,
+   "sprintCycleSeconds": 307
+  },
+  "cash-1-0 | cash-1-1": {
+   "metres": 1.4,
+   "straight": 1.4,
+   "detour": 1,
+   "walkSeconds": 0.5,
+   "sprintCycleSeconds": 0.4
+  },
+  "cash-1-0 | cash-1-2": {
+   "metres": 2,
+   "straight": 2,
+   "detour": 1,
+   "walkSeconds": 0.7,
+   "sprintCycleSeconds": 0.5
+  },
+  "cash-1-0 | tourist-0": {
+   "metres": 1417.5,
+   "straight": 662.8,
+   "detour": 2.14,
+   "walkSeconds": 472.5,
+   "sprintCycleSeconds": 359.1
+  },
+  "cash-1-0 | tourist-1": {
+   "metres": 1263.8,
+   "straight": 663.7,
+   "detour": 1.9,
+   "walkSeconds": 421.3,
+   "sprintCycleSeconds": 320.1
+  },
+  "cash-1-0 | tourist-2": {
+   "metres": 1257.5,
+   "straight": 706.4,
+   "detour": 1.78,
+   "walkSeconds": 419.2,
+   "sprintCycleSeconds": 318.5
+  },
+  "cash-1-0 | tourist-3": {
+   "metres": 162.3,
+   "straight": 30.4,
+   "detour": 5.34,
+   "walkSeconds": 54.1,
+   "sprintCycleSeconds": 41.1
+  },
+  "cash-1-0 | tourist-4": {
+   "metres": 714,
+   "straight": 319.4,
+   "detour": 2.24,
+   "walkSeconds": 238,
+   "sprintCycleSeconds": 180.9
+  },
+  "cash-1-0 | tourist-5": {
+   "metres": 895.8,
+   "straight": 591.5,
+   "detour": 1.51,
+   "walkSeconds": 298.6,
+   "sprintCycleSeconds": 226.9
+  },
+  "cash-1-0 | kitchen-0": {
+   "metres": 1204,
+   "straight": 688.2,
+   "detour": 1.75,
+   "walkSeconds": 401.3,
+   "sprintCycleSeconds": 305
+  },
+  "cash-1-0 | kitchen-1": {
+   "metres": 8.5,
+   "straight": 8.5,
+   "detour": 1,
+   "walkSeconds": 2.8,
+   "sprintCycleSeconds": 2.2
+  },
+  "cash-1-0 | fuel:firewood:west": {
+   "metres": 1260.6,
+   "straight": 728,
+   "detour": 1.73,
+   "walkSeconds": 420.2,
+   "sprintCycleSeconds": 319.3
+  },
+  "cash-1-0 | fuel:charcoal:west": {
+   "metres": 1467.8,
+   "straight": 734.9,
+   "detour": 2,
+   "walkSeconds": 489.3,
+   "sprintCycleSeconds": 371.8
+  },
+  "cash-1-0 | fuel:firewood:east": {
+   "metres": 186.8,
+   "straight": 36.8,
+   "detour": 5.07,
+   "walkSeconds": 62.3,
+   "sprintCycleSeconds": 47.3
+  },
+  "cash-1-0 | fuel:charcoal:east": {
+   "metres": 685.1,
+   "straight": 406,
+   "detour": 1.69,
+   "walkSeconds": 228.4,
+   "sprintCycleSeconds": 173.6
+  },
+  "cash-1-0 | vendor-stage-west": {
+   "metres": 1185.3,
+   "straight": 668.7,
+   "detour": 1.77,
+   "walkSeconds": 395.1,
+   "sprintCycleSeconds": 300.3
+  },
+  "cash-1-1 | spawn": {
+   "metres": 1207.2,
+   "straight": 674.2,
+   "detour": 1.79,
+   "walkSeconds": 402.4,
+   "sprintCycleSeconds": 305.8
+  },
+  "cash-1-1 | water-bach-dang": {
+   "metres": 1303.2,
+   "straight": 685,
+   "detour": 1.9,
+   "walkSeconds": 434.4,
+   "sprintCycleSeconds": 330.1
+  },
+  "cash-1-1 | ingredients-tran-phu": {
+   "metres": 1505.4,
+   "straight": 752.3,
+   "detour": 2,
+   "walkSeconds": 501.8,
+   "sprintCycleSeconds": 381.3
+  },
+  "cash-1-1 | cookware-west": {
+   "metres": 1418.6,
+   "straight": 876.8,
+   "detour": 1.62,
+   "walkSeconds": 472.9,
+   "sprintCycleSeconds": 359.3
+  },
+  "cash-1-1 | fuel-west": {
+   "metres": 1556.9,
+   "straight": 974.1,
+   "detour": 1.6,
+   "walkSeconds": 519,
+   "sprintCycleSeconds": 394.4
+  },
+  "cash-1-1 | water-east": {
+   "metres": 3.8,
+   "straight": 3.8,
+   "detour": 1,
+   "walkSeconds": 1.3,
+   "sprintCycleSeconds": 1
+  },
+  "cash-1-1 | ingredients-east": {
+   "metres": 676.3,
+   "straight": 399,
+   "detour": 1.69,
+   "walkSeconds": 225.4,
+   "sprintCycleSeconds": 171.3
+  },
+  "cash-1-1 | cookware-east": {
+   "metres": 440,
+   "straight": 247.8,
+   "detour": 1.78,
+   "walkSeconds": 146.7,
+   "sprintCycleSeconds": 111.5
+  },
+  "cash-1-1 | fuel-east": {
+   "metres": 1211,
+   "straight": 598.5,
+   "detour": 2.02,
+   "walkSeconds": 403.7,
+   "sprintCycleSeconds": 306.8
+  },
+  "cash-1-1 | cash-1-2": {
+   "metres": 1.4,
+   "straight": 1.4,
+   "detour": 1,
+   "walkSeconds": 0.5,
+   "sprintCycleSeconds": 0.4
+  },
+  "cash-1-1 | tourist-0": {
+   "metres": 1416.4,
+   "straight": 663.7,
+   "detour": 2.13,
+   "walkSeconds": 472.1,
+   "sprintCycleSeconds": 358.8
+  },
+  "cash-1-1 | tourist-1": {
+   "metres": 1262.7,
+   "straight": 664.8,
+   "detour": 1.9,
+   "walkSeconds": 420.9,
+   "sprintCycleSeconds": 319.9
+  },
+  "cash-1-1 | tourist-2": {
+   "metres": 1255.5,
+   "straight": 707.7,
+   "detour": 1.77,
+   "walkSeconds": 418.5,
+   "sprintCycleSeconds": 318
+  },
+  "cash-1-1 | tourist-3": {
+   "metres": 161.2,
+   "straight": 30.5,
+   "detour": 5.29,
+   "walkSeconds": 53.7,
+   "sprintCycleSeconds": 40.8
+  },
+  "cash-1-1 | tourist-4": {
+   "metres": 712.9,
+   "straight": 320.3,
+   "detour": 2.23,
+   "walkSeconds": 237.6,
+   "sprintCycleSeconds": 180.6
+  },
+  "cash-1-1 | tourist-5": {
+   "metres": 894.7,
+   "straight": 592.3,
+   "detour": 1.51,
+   "walkSeconds": 298.2,
+   "sprintCycleSeconds": 226.6
+  },
+  "cash-1-1 | kitchen-0": {
+   "metres": 1202.8,
+   "straight": 689.5,
+   "detour": 1.74,
+   "walkSeconds": 400.9,
+   "sprintCycleSeconds": 304.7
+  },
+  "cash-1-1 | kitchen-1": {
+   "metres": 8.1,
+   "straight": 8.1,
+   "detour": 1,
+   "walkSeconds": 2.7,
+   "sprintCycleSeconds": 2
+  },
+  "cash-1-1 | fuel:firewood:west": {
+   "metres": 1259.5,
+   "straight": 729.3,
+   "detour": 1.73,
+   "walkSeconds": 419.8,
+   "sprintCycleSeconds": 319
+  },
+  "cash-1-1 | fuel:charcoal:west": {
+   "metres": 1466.7,
+   "straight": 735.9,
+   "detour": 1.99,
+   "walkSeconds": 488.9,
+   "sprintCycleSeconds": 371.5
+  },
+  "cash-1-1 | fuel:firewood:east": {
+   "metres": 185.7,
+   "straight": 37.9,
+   "detour": 4.9,
+   "walkSeconds": 61.9,
+   "sprintCycleSeconds": 47
+  },
+  "cash-1-1 | fuel:charcoal:east": {
+   "metres": 684,
+   "straight": 406.6,
+   "detour": 1.68,
+   "walkSeconds": 228,
+   "sprintCycleSeconds": 173.3
+  },
+  "cash-1-1 | vendor-stage-west": {
+   "metres": 1184.2,
+   "straight": 669.9,
+   "detour": 1.77,
+   "walkSeconds": 394.7,
+   "sprintCycleSeconds": 300
+  },
+  "cash-1-2 | spawn": {
+   "metres": 1207.7,
+   "straight": 675,
+   "detour": 1.79,
+   "walkSeconds": 402.6,
+   "sprintCycleSeconds": 305.9
+  },
+  "cash-1-2 | water-bach-dang": {
+   "metres": 1303.7,
+   "straight": 685.9,
+   "detour": 1.9,
+   "walkSeconds": 434.6,
+   "sprintCycleSeconds": 330.2
+  },
+  "cash-1-2 | ingredients-tran-phu": {
+   "metres": 1506,
+   "straight": 753.3,
+   "detour": 2,
+   "walkSeconds": 502,
+   "sprintCycleSeconds": 381.5
+  },
+  "cash-1-2 | cookware-west": {
+   "metres": 1419.1,
+   "straight": 877.3,
+   "detour": 1.62,
+   "walkSeconds": 473,
+   "sprintCycleSeconds": 359.5
+  },
+  "cash-1-2 | fuel-west": {
+   "metres": 1557.4,
+   "straight": 975,
+   "detour": 1.6,
+   "walkSeconds": 519.1,
+   "sprintCycleSeconds": 394.5
+  },
+  "cash-1-2 | water-east": {
+   "metres": 5.2,
+   "straight": 5.2,
+   "detour": 1,
+   "walkSeconds": 1.7,
+   "sprintCycleSeconds": 1.3
+  },
+  "cash-1-2 | ingredients-east": {
+   "metres": 676.8,
+   "straight": 397.8,
+   "detour": 1.7,
+   "walkSeconds": 225.6,
+   "sprintCycleSeconds": 171.5
+  },
+  "cash-1-2 | cookware-east": {
+   "metres": 440.9,
+   "straight": 246.6,
+   "detour": 1.79,
+   "walkSeconds": 147,
+   "sprintCycleSeconds": 111.7
+  },
+  "cash-1-2 | fuel-east": {
+   "metres": 1211.9,
+   "straight": 597.2,
+   "detour": 2.03,
+   "walkSeconds": 404,
+   "sprintCycleSeconds": 307
+  },
+  "cash-1-2 | tourist-0": {
+   "metres": 1416.9,
+   "straight": 664.8,
+   "detour": 2.13,
+   "walkSeconds": 472.3,
+   "sprintCycleSeconds": 358.9
+  },
+  "cash-1-2 | tourist-1": {
+   "metres": 1263.2,
+   "straight": 665.7,
+   "detour": 1.9,
+   "walkSeconds": 421.1,
+   "sprintCycleSeconds": 320
+  },
+  "cash-1-2 | tourist-2": {
+   "metres": 1256.9,
+   "straight": 708.3,
+   "detour": 1.77,
+   "walkSeconds": 419,
+   "sprintCycleSeconds": 318.4
+  },
+  "cash-1-2 | tourist-3": {
+   "metres": 161.7,
+   "straight": 31.9,
+   "detour": 5.07,
+   "walkSeconds": 53.9,
+   "sprintCycleSeconds": 41
+  },
+  "cash-1-2 | tourist-4": {
+   "metres": 713.4,
+   "straight": 319.3,
+   "detour": 2.23,
+   "walkSeconds": 237.8,
+   "sprintCycleSeconds": 180.7
+  },
+  "cash-1-2 | tourist-5": {
+   "metres": 895.7,
+   "straight": 591.1,
+   "detour": 1.52,
+   "walkSeconds": 298.6,
+   "sprintCycleSeconds": 226.9
+  },
+  "cash-1-2 | kitchen-0": {
+   "metres": 1203.4,
+   "straight": 690.1,
+   "detour": 1.74,
+   "walkSeconds": 401.1,
+   "sprintCycleSeconds": 304.8
+  },
+  "cash-1-2 | kitchen-1": {
+   "metres": 9.4,
+   "straight": 9.4,
+   "detour": 1,
+   "walkSeconds": 3.1,
+   "sprintCycleSeconds": 2.4
+  },
+  "cash-1-2 | fuel:firewood:west": {
+   "metres": 1260,
+   "straight": 729.8,
+   "detour": 1.73,
+   "walkSeconds": 420,
+   "sprintCycleSeconds": 319.2
+  },
+  "cash-1-2 | fuel:charcoal:west": {
+   "metres": 1467.3,
+   "straight": 736.9,
+   "detour": 1.99,
+   "walkSeconds": 489.1,
+   "sprintCycleSeconds": 371.7
+  },
+  "cash-1-2 | fuel:firewood:east": {
+   "metres": 186.2,
+   "straight": 38.8,
+   "detour": 4.8,
+   "walkSeconds": 62.1,
+   "sprintCycleSeconds": 47.2
+  },
+  "cash-1-2 | fuel:charcoal:east": {
+   "metres": 684.5,
+   "straight": 405.4,
+   "detour": 1.69,
+   "walkSeconds": 228.2,
+   "sprintCycleSeconds": 173.4
+  },
+  "cash-1-2 | vendor-stage-west": {
+   "metres": 1184.7,
+   "straight": 670.6,
+   "detour": 1.77,
+   "walkSeconds": 394.9,
+   "sprintCycleSeconds": 300.1
+  },
+  "tourist-0 | water-bach-dang": {
+   "metres": 263.9,
+   "straight": 124,
+   "detour": 2.13,
+   "walkSeconds": 88,
+   "sprintCycleSeconds": 66.8
+  },
+  "tourist-0 | water-east": {
+   "metres": 1382.9,
+   "straight": 660.3,
+   "detour": 2.09,
+   "walkSeconds": 461,
+   "sprintCycleSeconds": 350.3
+  },
+  "tourist-0 | tourist-1": {
+   "metres": 150,
+   "straight": 150,
+   "detour": 1,
+   "walkSeconds": 50,
+   "sprintCycleSeconds": 38
+  },
+  "tourist-0 | tourist-2": {
+   "metres": 351.4,
+   "straight": 350.1,
+   "detour": 1,
+   "walkSeconds": 117.1,
+   "sprintCycleSeconds": 89
+  },
+  "tourist-0 | tourist-3": {
+   "metres": 1220,
+   "straight": 639,
+   "detour": 1.91,
+   "walkSeconds": 406.7,
+   "sprintCycleSeconds": 309
+  },
+  "tourist-0 | tourist-4": {
+   "metres": 1211.2,
+   "straight": 778.7,
+   "detour": 1.56,
+   "walkSeconds": 403.7,
+   "sprintCycleSeconds": 306.8
+  },
+  "tourist-0 | tourist-5": {
+   "metres": 1429.5,
+   "straight": 1015.3,
+   "detour": 1.41,
+   "walkSeconds": 476.5,
+   "sprintCycleSeconds": 362.1
+  },
+  "tourist-0 | vendor-stage-west": {
+   "metres": 246.4,
+   "straight": 240.3,
+   "detour": 1.03,
+   "walkSeconds": 82.1,
+   "sprintCycleSeconds": 62.4
+  },
+  "tourist-1 | water-bach-dang": {
+   "metres": 113.9,
+   "straight": 36.4,
+   "detour": 3.13,
+   "walkSeconds": 38,
+   "sprintCycleSeconds": 28.8
+  },
+  "tourist-1 | water-east": {
+   "metres": 1232.9,
+   "straight": 661.9,
+   "detour": 1.86,
+   "walkSeconds": 411,
+   "sprintCycleSeconds": 312.3
+  },
+  "tourist-1 | tourist-2": {
+   "metres": 204.4,
+   "straight": 200.2,
+   "detour": 1.02,
+   "walkSeconds": 68.1,
+   "sprintCycleSeconds": 51.8
+  },
+  "tourist-1 | tourist-3": {
+   "metres": 1069.9,
+   "straight": 644.8,
+   "detour": 1.66,
+   "walkSeconds": 356.6,
+   "sprintCycleSeconds": 271
+  },
+  "tourist-1 | tourist-4": {
+   "metres": 1061.1,
+   "straight": 715.5,
+   "detour": 1.48,
+   "walkSeconds": 353.7,
+   "sprintCycleSeconds": 268.8
+  },
+  "tourist-1 | tourist-5": {
+   "metres": 1279.4,
+   "straight": 926.5,
+   "detour": 1.38,
+   "walkSeconds": 426.5,
+   "sprintCycleSeconds": 324.1
+  },
+  "tourist-1 | vendor-stage-west": {
+   "metres": 93.4,
+   "straight": 90.8,
+   "detour": 1.03,
+   "walkSeconds": 31.1,
+   "sprintCycleSeconds": 23.7
+  },
+  "tourist-2 | water-bach-dang": {
+   "metres": 238.6,
+   "straight": 230.6,
+   "detour": 1.03,
+   "walkSeconds": 79.5,
+   "sprintCycleSeconds": 60.4
+  },
+  "tourist-2 | water-east": {
+   "metres": 1262.8,
+   "straight": 705.6,
+   "detour": 1.79,
+   "walkSeconds": 420.9,
+   "sprintCycleSeconds": 319.9
+  },
+  "tourist-2 | tourist-3": {
+   "metres": 1094.3,
+   "straight": 695.1,
+   "detour": 1.57,
+   "walkSeconds": 364.8,
+   "sprintCycleSeconds": 277.2
+  },
+  "tourist-2 | tourist-4": {
+   "metres": 1062.6,
+   "straight": 665.2,
+   "detour": 1.6,
+   "walkSeconds": 354.2,
+   "sprintCycleSeconds": 269.2
+  },
+  "tourist-2 | tourist-5": {
+   "metres": 1275.4,
+   "straight": 826.4,
+   "detour": 1.54,
+   "walkSeconds": 425.1,
+   "sprintCycleSeconds": 323.1
+  },
+  "tourist-2 | vendor-stage-west": {
+   "metres": 110,
+   "straight": 110,
+   "detour": 1,
+   "walkSeconds": 36.7,
+   "sprintCycleSeconds": 27.9
+  },
+  "tourist-3 | water-bach-dang": {
+   "metres": 1142.1,
+   "straight": 663.9,
+   "detour": 1.72,
+   "walkSeconds": 380.7,
+   "sprintCycleSeconds": 289.3
+  },
+  "tourist-3 | water-east": {
+   "metres": 163.1,
+   "straight": 26.8,
+   "detour": 6.09,
+   "walkSeconds": 54.4,
+   "sprintCycleSeconds": 41.3
+  },
+  "tourist-3 | tourist-4": {
+   "metres": 551.8,
+   "straight": 342,
+   "detour": 1.61,
+   "walkSeconds": 183.9,
+   "sprintCycleSeconds": 139.8
+  },
+  "tourist-3 | tourist-5": {
+   "metres": 754.7,
+   "straight": 616.8,
+   "detour": 1.22,
+   "walkSeconds": 251.6,
+   "sprintCycleSeconds": 191.2
+  },
+  "tourist-3 | vendor-stage-west": {
+   "metres": 1023.1,
+   "straight": 653.2,
+   "detour": 1.57,
+   "walkSeconds": 341,
+   "sprintCycleSeconds": 259.2
+  },
+  "tourist-4 | water-bach-dang": {
+   "metres": 1105.7,
+   "straight": 746.8,
+   "detour": 1.48,
+   "walkSeconds": 368.6,
+   "sprintCycleSeconds": 280.1
+  },
+  "tourist-4 | water-east": {
+   "metres": 687.5,
+   "straight": 322.5,
+   "detour": 2.13,
+   "walkSeconds": 229.2,
+   "sprintCycleSeconds": 174.1
+  },
+  "tourist-4 | tourist-5": {
+   "metres": 313.3,
+   "straight": 280.8,
+   "detour": 1.12,
+   "walkSeconds": 104.4,
+   "sprintCycleSeconds": 79.4
+  },
+  "tourist-4 | vendor-stage-west": {
+   "metres": 986.7,
+   "straight": 678.8,
+   "detour": 1.45,
+   "walkSeconds": 328.9,
+   "sprintCycleSeconds": 249.9
+  },
+  "tourist-5 | water-bach-dang": {
+   "metres": 1284.4,
+   "straight": 961.1,
+   "detour": 1.34,
+   "walkSeconds": 428.1,
+   "sprintCycleSeconds": 325.4
+  },
+  "tourist-5 | water-east": {
+   "metres": 868.9,
+   "straight": 594.9,
+   "detour": 1.46,
+   "walkSeconds": 289.6,
+   "sprintCycleSeconds": 220.1
+  },
+  "tourist-5 | vendor-stage-west": {
+   "metres": 1165.5,
+   "straight": 870.6,
+   "detour": 1.34,
+   "walkSeconds": 388.5,
+   "sprintCycleSeconds": 295.2
+  },
+  "kitchen-0 | spawn": {
+   "metres": 88.5,
+   "straight": 88.5,
+   "detour": 1,
+   "walkSeconds": 29.5,
+   "sprintCycleSeconds": 22.4
+  },
+  "kitchen-0 | water-bach-dang": {
+   "metres": 195.9,
+   "straight": 181.2,
+   "detour": 1.08,
+   "walkSeconds": 65.3,
+   "sprintCycleSeconds": 49.6
+  },
+  "kitchen-0 | water-east": {
+   "metres": 1213.7,
+   "straight": 687.1,
+   "detour": 1.77,
+   "walkSeconds": 404.6,
+   "sprintCycleSeconds": 307.5
+  },
+  "kitchen-0 | tourist-0": {
+   "metres": 300.3,
+   "straight": 300.2,
+   "detour": 1,
+   "walkSeconds": 100.1,
+   "sprintCycleSeconds": 76.1
+  },
+  "kitchen-0 | tourist-1": {
+   "metres": 151.3,
+   "straight": 150.3,
+   "detour": 1.01,
+   "walkSeconds": 50.4,
+   "sprintCycleSeconds": 38.3
+  },
+  "kitchen-0 | tourist-2": {
+   "metres": 50,
+   "straight": 50,
+   "detour": 1,
+   "walkSeconds": 16.7,
+   "sprintCycleSeconds": 12.7
+  },
+  "kitchen-0 | tourist-3": {
+   "metres": 1045.2,
+   "straight": 675,
+   "detour": 1.55,
+   "walkSeconds": 348.4,
+   "sprintCycleSeconds": 264.8
+  },
+  "kitchen-0 | tourist-4": {
+   "metres": 1010.3,
+   "straight": 670.1,
+   "detour": 1.51,
+   "walkSeconds": 336.8,
+   "sprintCycleSeconds": 255.9
+  },
+  "kitchen-0 | tourist-5": {
+   "metres": 1223.1,
+   "straight": 845.8,
+   "detour": 1.45,
+   "walkSeconds": 407.7,
+   "sprintCycleSeconds": 309.8
+  },
+  "kitchen-0 | kitchen-1": {
+   "metres": 1208.2,
+   "straight": 688.1,
+   "detour": 1.76,
+   "walkSeconds": 402.7,
+   "sprintCycleSeconds": 306
+  },
+  "kitchen-0 | vendor-stage-west": {
+   "metres": 60,
+   "straight": 60,
+   "detour": 1,
+   "walkSeconds": 20,
+   "sprintCycleSeconds": 15.2
+  },
+  "kitchen-1 | spawn": {
+   "metres": 1201,
+   "straight": 671.8,
+   "detour": 1.79,
+   "walkSeconds": 400.3,
+   "sprintCycleSeconds": 304.2
+  },
+  "kitchen-1 | water-bach-dang": {
+   "metres": 1297,
+   "straight": 681.5,
+   "detour": 1.9,
+   "walkSeconds": 432.3,
+   "sprintCycleSeconds": 328.5
+  },
+  "kitchen-1 | water-east": {
+   "metres": 5.1,
+   "straight": 5.1,
+   "detour": 1,
+   "walkSeconds": 1.7,
+   "sprintCycleSeconds": 1.3
+  },
+  "kitchen-1 | tourist-0": {
+   "metres": 1410.2,
+   "straight": 659,
+   "detour": 2.14,
+   "walkSeconds": 470.1,
+   "sprintCycleSeconds": 357.2
+  },
+  "kitchen-1 | tourist-1": {
+   "metres": 1256.5,
+   "straight": 661.7,
+   "detour": 1.9,
+   "walkSeconds": 418.8,
+   "sprintCycleSeconds": 318.3
+  },
+  "kitchen-1 | tourist-2": {
+   "metres": 1249.3,
+   "straight": 706.9,
+   "detour": 1.77,
+   "walkSeconds": 416.4,
+   "sprintCycleSeconds": 316.5
+  },
+  "kitchen-1 | tourist-3": {
+   "metres": 155,
+   "straight": 23,
+   "detour": 6.73,
+   "walkSeconds": 51.7,
+   "sprintCycleSeconds": 39.3
+  },
+  "kitchen-1 | tourist-4": {
+   "metres": 706.7,
+   "straight": 327.5,
+   "detour": 2.16,
+   "walkSeconds": 235.6,
+   "sprintCycleSeconds": 179
+  },
+  "kitchen-1 | tourist-5": {
+   "metres": 885.2,
+   "straight": 600,
+   "detour": 1.48,
+   "walkSeconds": 295.1,
+   "sprintCycleSeconds": 224.2
+  },
+  "kitchen-1 | vendor-stage-west": {
+   "metres": 1178,
+   "straight": 667.9,
+   "detour": 1.76,
+   "walkSeconds": 392.7,
+   "sprintCycleSeconds": 298.4
+  },
+  "altar | spawn": {
+   "metres": 71.9,
+   "straight": 71.9,
+   "detour": 1,
+   "walkSeconds": 24,
+   "sprintCycleSeconds": 18.2
+  },
+  "altar | water-bach-dang": {
+   "metres": 171.2,
+   "straight": 165.2,
+   "detour": 1.04,
+   "walkSeconds": 57.1,
+   "sprintCycleSeconds": 43.4
+  },
+  "altar | ingredients-tran-phu": {
+   "metres": 352,
+   "straight": 291.2,
+   "detour": 1.21,
+   "walkSeconds": 117.3,
+   "sprintCycleSeconds": 89.2
+  },
+  "altar | cookware-west": {
+   "metres": 216.6,
+   "straight": 212.8,
+   "detour": 1.02,
+   "walkSeconds": 72.2,
+   "sprintCycleSeconds": 54.9
+  },
+  "altar | fuel-west": {
+   "metres": 382.2,
+   "straight": 338.6,
+   "detour": 1.13,
+   "walkSeconds": 127.4,
+   "sprintCycleSeconds": 96.8
+  },
+  "altar | altar-supplies-west": {
+   "metres": 254.8,
+   "straight": 236.5,
+   "detour": 1.08,
+   "walkSeconds": 84.9,
+   "sprintCycleSeconds": 64.6
+  },
+  "altar | water-east": {
+   "metres": 1152,
+   "straight": 670.5,
+   "detour": 1.72,
+   "walkSeconds": 384,
+   "sprintCycleSeconds": 291.8
+  },
+  "altar | ingredients-east": {
+   "metres": 959.8,
+   "straight": 779.3,
+   "detour": 1.23,
+   "walkSeconds": 319.9,
+   "sprintCycleSeconds": 243.1
+  },
+  "altar | cookware-east": {
+   "metres": 963.6,
+   "straight": 894.7,
+   "detour": 1.08,
+   "walkSeconds": 321.2,
+   "sprintCycleSeconds": 244.1
+  },
+  "altar | fuel-east": {
+   "metres": 1536.3,
+   "straight": 968,
+   "detour": 1.59,
+   "walkSeconds": 512.1,
+   "sprintCycleSeconds": 389.2
+  },
+  "altar | altar-supplies-east": {
+   "metres": 1167.4,
+   "straight": 935.3,
+   "detour": 1.25,
+   "walkSeconds": 389.1,
+   "sprintCycleSeconds": 295.7
+  },
+  "altar | cash-0-0": {
+   "metres": 168.1,
+   "straight": 162.1,
+   "detour": 1.04,
+   "walkSeconds": 56,
+   "sprintCycleSeconds": 42.6
+  },
+  "altar | cash-0-1": {
+   "metres": 170,
+   "straight": 164,
+   "detour": 1.04,
+   "walkSeconds": 56.7,
+   "sprintCycleSeconds": 43.1
+  },
+  "altar | cash-0-2": {
+   "metres": 166.2,
+   "straight": 160.2,
+   "detour": 1.04,
+   "walkSeconds": 55.4,
+   "sprintCycleSeconds": 42.1
+  },
+  "altar | cash-1-0": {
+   "metres": 1153.6,
+   "straight": 671.7,
+   "detour": 1.72,
+   "walkSeconds": 384.5,
+   "sprintCycleSeconds": 292.2
+  },
+  "altar | cash-1-1": {
+   "metres": 1152.2,
+   "straight": 672.9,
+   "detour": 1.71,
+   "walkSeconds": 384.1,
+   "sprintCycleSeconds": 291.9
+  },
+  "altar | cash-1-2": {
+   "metres": 1150.6,
+   "straight": 673.6,
+   "detour": 1.71,
+   "walkSeconds": 383.5,
+   "sprintCycleSeconds": 291.5
+  },
+  "altar | tourist-0": {
+   "metres": 286.2,
+   "straight": 281.8,
+   "detour": 1.02,
+   "walkSeconds": 95.4,
+   "sprintCycleSeconds": 72.5
+  },
+  "altar | tourist-1": {
+   "metres": 133.4,
+   "straight": 132.7,
+   "detour": 1.01,
+   "walkSeconds": 44.5,
+   "sprintCycleSeconds": 33.8
+  },
+  "altar | tourist-2": {
+   "metres": 69.9,
+   "straight": 69.9,
+   "detour": 1,
+   "walkSeconds": 23.3,
+   "sprintCycleSeconds": 17.7
+  },
+  "altar | tourist-3": {
+   "metres": 989,
+   "straight": 657.9,
+   "detour": 1.5,
+   "walkSeconds": 329.7,
+   "sprintCycleSeconds": 250.5
+  },
+  "altar | tourist-4": {
+   "metres": 986.5,
+   "straight": 662,
+   "detour": 1.49,
+   "walkSeconds": 328.8,
+   "sprintCycleSeconds": 249.9
+  },
+  "altar | tourist-5": {
+   "metres": 1199.3,
+   "straight": 843.9,
+   "detour": 1.42,
+   "walkSeconds": 399.8,
+   "sprintCycleSeconds": 303.8
+  },
+  "altar | kitchen-0": {
+   "metres": 22,
+   "straight": 22,
+   "detour": 1,
+   "walkSeconds": 7.3,
+   "sprintCycleSeconds": 5.6
+  },
+  "altar | kitchen-1": {
+   "metres": 1146.4,
+   "straight": 671.4,
+   "detour": 1.71,
+   "walkSeconds": 382.1,
+   "sprintCycleSeconds": 290.4
+  },
+  "altar | fuel:firewood:west": {
+   "metres": 79.5,
+   "straight": 77.1,
+   "detour": 1.03,
+   "walkSeconds": 26.5,
+   "sprintCycleSeconds": 20.1
+  },
+  "altar | fuel:charcoal:west": {
+   "metres": 313.3,
+   "straight": 287,
+   "detour": 1.09,
+   "walkSeconds": 104.4,
+   "sprintCycleSeconds": 79.4
+  },
+  "altar | fuel:firewood:east": {
+   "metres": 961.1,
+   "straight": 635.7,
+   "detour": 1.51,
+   "walkSeconds": 320.4,
+   "sprintCycleSeconds": 243.5
+  },
+  "altar | fuel:charcoal:east": {
+   "metres": 967.5,
+   "straight": 780.9,
+   "detour": 1.24,
+   "walkSeconds": 322.5,
+   "sprintCycleSeconds": 245.1
+  },
+  "altar | vendor-stage-west": {
+   "metres": 42,
+   "straight": 42,
+   "detour": 1,
+   "walkSeconds": 14,
+   "sprintCycleSeconds": 10.6
+  },
+  "fuel:firewood:west | spawn": {
+   "metres": 138.7,
+   "straight": 138.7,
+   "detour": 1,
+   "walkSeconds": 46.2,
+   "sprintCycleSeconds": 35.1
+  },
+  "fuel:firewood:west | water-bach-dang": {
+   "metres": 228.4,
+   "straight": 228.4,
+   "detour": 1,
+   "walkSeconds": 76.1,
+   "sprintCycleSeconds": 57.9
+  },
+  "fuel:firewood:west | ingredients-tran-phu": {
+   "metres": 407.5,
+   "straight": 346.8,
+   "detour": 1.18,
+   "walkSeconds": 135.8,
+   "sprintCycleSeconds": 103.2
+  },
+  "fuel:firewood:west | water-east": {
+   "metres": 1244.1,
+   "straight": 727.1,
+   "detour": 1.71,
+   "walkSeconds": 414.7,
+   "sprintCycleSeconds": 315.1
+  },
+  "fuel:firewood:west | ingredients-east": {
+   "metres": 1040.9,
+   "straight": 801.5,
+   "detour": 1.3,
+   "walkSeconds": 347,
+   "sprintCycleSeconds": 263.7
+  },
+  "fuel:firewood:west | tourist-0": {
+   "metres": 350.7,
+   "straight": 350.3,
+   "detour": 1,
+   "walkSeconds": 116.9,
+   "sprintCycleSeconds": 88.8
+  },
+  "fuel:firewood:west | tourist-1": {
+   "metres": 200.7,
+   "straight": 200.4,
+   "detour": 1,
+   "walkSeconds": 66.9,
+   "sprintCycleSeconds": 50.8
+  },
+  "fuel:firewood:west | tourist-2": {
+   "metres": 24.3,
+   "straight": 23.4,
+   "detour": 1.04,
+   "walkSeconds": 8.1,
+   "sprintCycleSeconds": 6.2
+  },
+  "fuel:firewood:west | tourist-3": {
+   "metres": 1081.1,
+   "straight": 716.3,
+   "detour": 1.51,
+   "walkSeconds": 360.4,
+   "sprintCycleSeconds": 273.9
+  },
+  "fuel:firewood:west | tourist-4": {
+   "metres": 1067.6,
+   "straight": 688.6,
+   "detour": 1.55,
+   "walkSeconds": 355.9,
+   "sprintCycleSeconds": 270.4
+  },
+  "fuel:firewood:west | tourist-5": {
+   "metres": 1280.4,
+   "straight": 848.2,
+   "detour": 1.51,
+   "walkSeconds": 426.8,
+   "sprintCycleSeconds": 324.3
+  },
+  "fuel:firewood:west | kitchen-0": {
+   "metres": 56.9,
+   "straight": 55.2,
+   "detour": 1.03,
+   "walkSeconds": 19,
+   "sprintCycleSeconds": 14.4
+  },
+  "fuel:firewood:west | kitchen-1": {
+   "metres": 1238.5,
+   "straight": 728.3,
+   "detour": 1.7,
+   "walkSeconds": 412.8,
+   "sprintCycleSeconds": 313.7
+  },
+  "fuel:firewood:west | vendor-stage-west": {
+   "metres": 116.1,
+   "straight": 112.9,
+   "detour": 1.03,
+   "walkSeconds": 38.7,
+   "sprintCycleSeconds": 29.4
+  },
+  "fuel:charcoal:west | spawn": {
+   "metres": 284.5,
+   "straight": 215.2,
+   "detour": 1.32,
+   "walkSeconds": 94.8,
+   "sprintCycleSeconds": 72.1
+  },
+  "fuel:charcoal:west | water-bach-dang": {
+   "metres": 327.7,
+   "straight": 122.6,
+   "detour": 2.67,
+   "walkSeconds": 109.2,
+   "sprintCycleSeconds": 83
+  },
+  "fuel:charcoal:west | ingredients-tran-phu": {
+   "metres": 339,
+   "straight": 16.7,
+   "detour": 20.3,
+   "walkSeconds": 113,
+   "sprintCycleSeconds": 85.9
+  },
+  "fuel:charcoal:west | water-east": {
+   "metres": 1436.1,
+   "straight": 732.5,
+   "detour": 1.96,
+   "walkSeconds": 478.7,
+   "sprintCycleSeconds": 363.8
+  },
+  "fuel:charcoal:west | ingredients-east": {
+   "metres": 1243.3,
+   "straight": 961.8,
+   "detour": 1.29,
+   "walkSeconds": 414.4,
+   "sprintCycleSeconds": 314.9
+  },
+  "fuel:charcoal:west | tourist-0": {
+   "metres": 461.6,
+   "straight": 74.1,
+   "detour": 6.23,
+   "walkSeconds": 153.9,
+   "sprintCycleSeconds": 116.9
+  },
+  "fuel:charcoal:west | tourist-1": {
+   "metres": 311.6,
+   "straight": 158.1,
+   "detour": 1.97,
+   "walkSeconds": 103.9,
+   "sprintCycleSeconds": 78.9
+  },
+  "fuel:charcoal:west | tourist-2": {
+   "metres": 372.7,
+   "straight": 350.1,
+   "detour": 1.06,
+   "walkSeconds": 124.2,
+   "sprintCycleSeconds": 94.4
+  },
+  "fuel:charcoal:west | tourist-3": {
+   "metres": 1273.1,
+   "straight": 711.5,
+   "detour": 1.79,
+   "walkSeconds": 424.4,
+   "sprintCycleSeconds": 322.5
+  },
+  "fuel:charcoal:west | tourist-4": {
+   "metres": 1264.6,
+   "straight": 838.5,
+   "detour": 1.51,
+   "walkSeconds": 421.5,
+   "sprintCycleSeconds": 320.3
+  },
+  "fuel:charcoal:west | tourist-5": {
+   "metres": 1482.8,
+   "straight": 1066.7,
+   "detour": 1.39,
+   "walkSeconds": 494.3,
+   "sprintCycleSeconds": 375.6
+  },
+  "fuel:charcoal:west | kitchen-0": {
+   "metres": 322.1,
+   "straight": 301.8,
+   "detour": 1.07,
+   "walkSeconds": 107.4,
+   "sprintCycleSeconds": 81.6
+  },
+  "fuel:charcoal:west | kitchen-1": {
+   "metres": 1430.5,
+   "straight": 731.3,
+   "detour": 1.96,
+   "walkSeconds": 476.8,
+   "sprintCycleSeconds": 362.4
+  },
+  "fuel:charcoal:west | fuel:firewood:west": {
+   "metres": 360.3,
+   "straight": 345.3,
+   "detour": 1.04,
+   "walkSeconds": 120.1,
+   "sprintCycleSeconds": 91.3
+  },
+  "fuel:charcoal:west | fuel:firewood:east": {
+   "metres": 1245.2,
+   "straight": 698.8,
+   "detour": 1.78,
+   "walkSeconds": 415.1,
+   "sprintCycleSeconds": 315.4
+  },
+  "fuel:charcoal:west | vendor-stage-west": {
+   "metres": 282.1,
+   "straight": 245.3,
+   "detour": 1.15,
+   "walkSeconds": 94,
+   "sprintCycleSeconds": 71.5
+  },
+  "fuel:firewood:east | spawn": {
+   "metres": 1012.2,
+   "straight": 636.4,
+   "detour": 1.59,
+   "walkSeconds": 337.4,
+   "sprintCycleSeconds": 256.4
+  },
+  "fuel:firewood:east | water-bach-dang": {
+   "metres": 1108.2,
+   "straight": 647.1,
+   "detour": 1.71,
+   "walkSeconds": 369.4,
+   "sprintCycleSeconds": 280.7
+  },
+  "fuel:firewood:east | ingredients-tran-phu": {
+   "metres": 1310.4,
+   "straight": 715.2,
+   "detour": 1.83,
+   "walkSeconds": 436.8,
+   "sprintCycleSeconds": 331.9
+  },
+  "fuel:firewood:east | water-east": {
+   "metres": 187.6,
+   "straight": 35.1,
+   "detour": 5.34,
+   "walkSeconds": 62.5,
+   "sprintCycleSeconds": 47.5
+  },
+  "fuel:firewood:east | ingredients-east": {
+   "metres": 481.3,
+   "straight": 407.5,
+   "detour": 1.18,
+   "walkSeconds": 160.4,
+   "sprintCycleSeconds": 121.9
+  },
+  "fuel:firewood:east | tourist-0": {
+   "metres": 1221.3,
+   "straight": 626.9,
+   "detour": 1.95,
+   "walkSeconds": 407.1,
+   "sprintCycleSeconds": 309.4
+  },
+  "fuel:firewood:east | tourist-1": {
+   "metres": 1067.7,
+   "straight": 626.9,
+   "detour": 1.7,
+   "walkSeconds": 355.9,
+   "sprintCycleSeconds": 270.5
+  },
+  "fuel:firewood:east | tourist-2": {
+   "metres": 1058.9,
+   "straight": 671.3,
+   "detour": 1.58,
+   "walkSeconds": 353,
+   "sprintCycleSeconds": 268.2
+  },
+  "fuel:firewood:east | tourist-3": {
+   "metres": 29,
+   "straight": 29,
+   "detour": 1,
+   "walkSeconds": 9.7,
+   "sprintCycleSeconds": 7.3
+  },
+  "fuel:firewood:east | tourist-4": {
+   "metres": 517.9,
+   "straight": 319.2,
+   "detour": 1.62,
+   "walkSeconds": 172.6,
+   "sprintCycleSeconds": 131.2
+  },
+  "fuel:firewood:east | tourist-5": {
+   "metres": 720.8,
+   "straight": 596.2,
+   "detour": 1.21,
+   "walkSeconds": 240.3,
+   "sprintCycleSeconds": 182.6
+  },
+  "fuel:firewood:east | kitchen-0": {
+   "metres": 1007.8,
+   "straight": 652.4,
+   "detour": 1.54,
+   "walkSeconds": 335.9,
+   "sprintCycleSeconds": 255.3
+  },
+  "fuel:firewood:east | kitchen-1": {
+   "metres": 182,
+   "straight": 35.7,
+   "detour": 5.1,
+   "walkSeconds": 60.7,
+   "sprintCycleSeconds": 46.1
+  },
+  "fuel:firewood:east | fuel:firewood:west": {
+   "metres": 1064.5,
+   "straight": 692.7,
+   "detour": 1.54,
+   "walkSeconds": 354.8,
+   "sprintCycleSeconds": 269.6
+  },
+  "fuel:firewood:east | vendor-stage-west": {
+   "metres": 989.2,
+   "straight": 632.3,
+   "detour": 1.56,
+   "walkSeconds": 329.7,
+   "sprintCycleSeconds": 250.6
+  },
+  "fuel:charcoal:east | spawn": {
+   "metres": 990.3,
+   "straight": 818.5,
+   "detour": 1.21,
+   "walkSeconds": 330.1,
+   "sprintCycleSeconds": 250.9
+  },
+  "fuel:charcoal:east | water-bach-dang": {
+   "metres": 1086.3,
+   "straight": 872,
+   "detour": 1.25,
+   "walkSeconds": 362.1,
+   "sprintCycleSeconds": 275.2
+  },
+  "fuel:charcoal:east | ingredients-tran-phu": {
+   "metres": 1288.5,
+   "straight": 979.2,
+   "detour": 1.32,
+   "walkSeconds": 429.5,
+   "sprintCycleSeconds": 326.4
+  },
+  "fuel:charcoal:east | water-east": {
+   "metres": 667.7,
+   "straight": 409.5,
+   "detour": 1.63,
+   "walkSeconds": 222.6,
+   "sprintCycleSeconds": 169.1
+  },
+  "fuel:charcoal:east | ingredients-east": {
+   "metres": 8,
+   "straight": 8,
+   "detour": 1,
+   "walkSeconds": 2.7,
+   "sprintCycleSeconds": 2
+  },
+  "fuel:charcoal:east | tourist-0": {
+   "metres": 1199.4,
+   "straight": 905.9,
+   "detour": 1.32,
+   "walkSeconds": 399.8,
+   "sprintCycleSeconds": 303.8
+  },
+  "fuel:charcoal:east | tourist-1": {
+   "metres": 1045.8,
+   "straight": 840.1,
+   "detour": 1.24,
+   "walkSeconds": 348.6,
+   "sprintCycleSeconds": 264.9
+  },
+  "fuel:charcoal:east | tourist-2": {
+   "metres": 1033.3,
+   "straight": 779.1,
+   "detour": 1.33,
+   "walkSeconds": 344.4,
+   "sprintCycleSeconds": 261.8
+  },
+  "fuel:charcoal:east | tourist-3": {
+   "metres": 502,
+   "straight": 432.9,
+   "detour": 1.16,
+   "walkSeconds": 167.3,
+   "sprintCycleSeconds": 127.2
+  },
+  "fuel:charcoal:east | tourist-4": {
+   "metres": 139.7,
+   "straight": 127.3,
+   "detour": 1.1,
+   "walkSeconds": 46.6,
+   "sprintCycleSeconds": 35.4
+  },
+  "fuel:charcoal:east | tourist-5": {
+   "metres": 207.7,
+   "straight": 192,
+   "detour": 1.08,
+   "walkSeconds": 69.2,
+   "sprintCycleSeconds": 52.6
+  },
+  "fuel:charcoal:east | kitchen-0": {
+   "metres": 986,
+   "straight": 787.6,
+   "detour": 1.25,
+   "walkSeconds": 328.7,
+   "sprintCycleSeconds": 249.8
+  },
+  "fuel:charcoal:east | kitchen-1": {
+   "metres": 665,
+   "straight": 414.5,
+   "detour": 1.6,
+   "walkSeconds": 221.7,
+   "sprintCycleSeconds": 168.5
+  },
+  "fuel:charcoal:east | fuel:firewood:west": {
+   "metres": 1041.1,
+   "straight": 802.3,
+   "detour": 1.3,
+   "walkSeconds": 347,
+   "sprintCycleSeconds": 263.7
+  },
+  "fuel:charcoal:east | fuel:charcoal:west": {
+   "metres": 1249.8,
+   "straight": 965.3,
+   "detour": 1.29,
+   "walkSeconds": 416.6,
+   "sprintCycleSeconds": 316.6
+  },
+  "fuel:charcoal:east | fuel:firewood:east": {
+   "metres": 462.6,
+   "straight": 414.8,
+   "detour": 1.12,
+   "walkSeconds": 154.2,
+   "sprintCycleSeconds": 117.2
+  },
+  "fuel:charcoal:east | vendor-stage-west": {
+   "metres": 967.3,
+   "straight": 799.9,
+   "detour": 1.21,
+   "walkSeconds": 322.4,
+   "sprintCycleSeconds": 245
+  },
+  "vendor-stage-west | water-bach-dang": {
+   "metres": 129.2,
+   "straight": 123.3,
+   "detour": 1.05,
+   "walkSeconds": 43.1,
+   "sprintCycleSeconds": 32.7
+  },
+  "vendor-stage-west | water-east": {
+   "metres": 1150.4,
+   "straight": 667.3,
+   "detour": 1.72,
+   "walkSeconds": 383.5,
+   "sprintCycleSeconds": 291.4
+  }
+ }
+}
