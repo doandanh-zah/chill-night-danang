@@ -1,0 +1,29 @@
+{
+  "source": "111cdcc3d68fdb722214755ef5067bf323d1c4c8",
+  "deployId": "dep-dbpdc16c6qcc73abu930",
+  "deployIdOrigin": "/Volumes/ChillNightDev/artifacts/codex-deploy-111cdcc-iindG2jX/deployment-proof.json; Render itself not readable from the Claude session",
+  "site": "https://chillnight-miquang-preview-20261110.onrender.com",
+  "entry": "./assets/index-DX8amCjg.js",
+  "status": 200,
+  "contentType": "application/javascript",
+  "bytes": 478075,
+  "sha256": "c97df18ddd8a002c7cdb05aa8a9ed25b30edb93fb92443162766726758fd4f72",
+  "stylesheet": {
+    "path": "./assets/index-BjbNDVJ7.css",
+    "bytes": 31312,
+    "sha256": "e75967b54ff93ec4fe6044d5fe6dcc504f0056f4e34042cd659b37a1368b5bbb"
+  },
+  "sameAsLocalManagedBuild": true,
+  "comparedFiles": {
+    "scope": "index.html and every .js/.css under dist/assets",
+    "same": 29,
+    "diff": 0
+  },
+  "pristineBuild": "/Volumes/ChillNightDev/verification/preview-111cdcc-build (git archive + npm ci --include=dev, local Node 22.23.2)",
+  "note": "Entry bytes and SHA256 equal the 507c84b entry; only the file name changed. The CSS file is what carries this release.",
+  "buildEnvironment": {
+    "VITE_NETWORK_MODE": "managed",
+    "VITE_NETWORK_URL": "https://chillnight-network-test-20261109.onrender.com",
+    "VITE_FORCE_RELAY": "unset"
+  }
+}
