@@ -9,7 +9,18 @@
     "originalSha256": "23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed",
     "sourceRig": false,
     "sourceAnimationCount": 0,
-    "locomotion": "restrained robed-ghost glide; host pursuit/root unchanged",
+    "locomotion": "authored suspended pursuit: buoyant body, asymmetric hanging arms, delayed head/turn response; host root unchanged",
+    "runtimeMotion": {
+      "version": "suspended-pursuit-v1",
+      "source": "src/miquang/actors/authored-glide.js",
+      "cyclesSeconds": {
+        "walk": 3,
+        "run": 1.8,
+        "chase": 1.8
+      },
+      "glbClipsChanged": false,
+      "visualAccepted": false
+    },
     "islandCorrection": "bounded cloth-only cuff/waist islands retargeted from skirt to forearm; no geometry deleted",
     "calfCorrection": "Low body left calf skin weights transferred from matching High surface; 45 vertices; geometry, clips and right calf unchanged"
   },

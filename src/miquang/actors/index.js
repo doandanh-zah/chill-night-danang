@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { createVendorVehicle } from './vehicle.js';
 import { createPursuerAnimation, createPursuerPresentation, createPursuerArticulation } from './pursuer-motion.js';
+import { authorPursuerGlide } from './authored-glide.js';
 
 export const ACTOR_KINDS = Object.freeze(['player','pursuer','tourist','vendor_rider','rowdy_rider']);
 export const ACTOR_BUDGETS = Object.freeze({pursuerHighTriangles:52000,pursuerLowTriangles:14000,vehicleHighTriangles:18000,vehicleLowTriangles:11000,lodDistance:24,shadowDistance:32,cullDistance:125});
@@ -18,11 +19,12 @@ function transientLoadError(error){
 }
 const clipName=n=>n.toLowerCase().replace(/[^a-z]/g,'');
 function resources(root){const gs=new Set(),ms=new Set(),ts=new Set();root.traverse(o=>{if(!o.isMesh)return;gs.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v);}});return {gs,ms,ts};}
-function template(gltf){
+function template(gltf,pursuer=false){
  const root=gltf.scene;root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(root);
  const clips={};for(const c of gltf.animations)clips[clipName(c.name)]=c;
  if(!clips.capture&&(clips.attack||clips.punch))clips.capture=clips.attack||clips.punch;
  const height=b.max.y-b.min.y;if(!Number.isFinite(height)||height<.01)throw Error('Invalid character bounds');
+ if(pursuer&&clips.walk&&clips.run)Object.assign(clips,authorPursuerGlide(root));
  return {root,clips,height,floor:b.min.y,centerX:(b.min.x+b.max.x)/2,centerZ:(b.min.z+b.max.z)/2};
 }
 /** Caller owns one bundle across rounds. dispose() defers shared destruction until the last actor is disposed. */
@@ -50,7 +52,7 @@ export async function loadMiquangCharacterAssets({onProgress,baseUrl='',loader=n
    // Retain every returned scene before validation, including a rejected model.
    if(gltf?.scene?.traverse)ownedRoots.add(gltf.scene);
    if(Array.isArray(gltf?.scenes))for(const root of gltf.scenes)if(root?.traverse)ownedRoots.add(root);
-   stage='validation';loaded[key]=template(gltf);progress.set(key,1);notify();
+   stage='validation';loaded[key]=template(gltf,key!=='player');progress.set(key,1);notify();
   }catch(cause){failures.set(key,{key,path,stage,attempts,cause});}
  });await Promise.all(jobs);
  function destroy(){const gs=new Set(),ms=new Set(),ts=new Set();for(const root of ownedRoots){const r=resources(root);r.gs.forEach(x=>gs.add(x));r.ms.forEach(x=>ms.add(x));r.ts.forEach(x=>ts.add(x));}gs.forEach(x=>x.dispose());ms.forEach(x=>x.dispose());ts.forEach(x=>x.dispose());}
@@ -125,7 +127,7 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
     const motion=known.includes(pose.animation)?pose.animation:known.includes(state)?state:(speed>3?'run':speed>.12?'walk':'idle');
     const travelSpeed=dt>0&&!jumped?Math.min(7,travel/dt):speed;
     const viewMotion=presentation?.update(root.rotation.y,motion,speed,dt,jumped||!root.visible,travelSpeed);
-    for(const v of variants){v.holder.visible=v===active;v.play(motion);v.advance(dt,speed);if(viewMotion){v.holder.rotation.y=viewMotion.yawOffset;v.articulate.apply(viewMotion);}v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
+    for(const v of variants){v.holder.visible=v===active;v.play(viewMotion?.animation??motion);v.advance(dt,viewMotion?.speed??speed);if(viewMotion){v.holder.rotation.y=viewMotion.yawOffset;v.articulate.apply(viewMotion);}v.model.traverse(o=>{if(o.isMesh)o.castShadow=quality!=='low'&&distance<ACTOR_BUDGETS.shadowDistance;});}
     localLight.set(.19,1.24,.18);
    }
    root.updateMatrixWorld(true);lightOrigin.copy(localLight);root.localToWorld(lightOrigin);

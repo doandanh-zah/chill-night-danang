@@ -7,6 +7,8 @@ const profile=process.env.S06_CAPTURE_PROFILE||'robe';
 if(!['full','robe','cuff-low','motion'].includes(profile))throw Error('S06_CAPTURE_PROFILE must be full, robe, cuff-low or motion');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 let motion=null;
+const viewAngle=Number(process.env.S06_MOTION_VIEW_ANGLE??0);
+if(![0,45].includes(viewAngle))throw Error('Motion view must be0 or45 degrees');
 if(profile==='motion'){
  const sourceRef=process.env.S06_MOTION_SOURCE_REF,poseFile=process.env.S06_MOTION_POSE_FILE;
  if(!/^[a-f0-9]{40}$/.test(sourceRef??'')||!poseFile)throw Error('Exact runtime source and shared observed-pose file required');
@@ -18,7 +20,7 @@ if(profile==='motion'){
  if(poses.fps!==24||!Array.isArray(poses.frames)||poses.frames.length<24||poses.frames.length>120)throw Error('Expected1–5s of matched24fps observed-path frames');
  for(const [i,f]of poses.frames.entries())if(![f.x,f.y,f.z,f.yaw,f.speed,f.dt].every(Number.isFinite)||f.speed<0||f.speed>7||Math.abs(f.dt-(i?1/24:0))>1e-9||!['walk','chase'].includes(f.state))throw Error('Invalid matched travel frame');
  if(poses.frames.slice(1).reduce((sum,f,i)=>sum+Math.hypot(f.x-poses.frames[i].x,f.z-poses.frames[i].z),0)<1)throw Error('Observed path must actually translate the actor');
- motion={sourceRef,toolCommit:git('rev-parse','HEAD').toString().trim(),runtimeHashes,toolHashes:Object.fromEntries(await Promise.all(['tools/miquang-actors/studio.js','tools/miquang-actors/capture.mjs'].map(async p=>[p,hash(await fs.readFile(p))]))),poseFile,poseSha256:hash(poseBytes),poses};
+ motion={sourceRef,viewAngle,toolCommit:git('rev-parse','HEAD').toString().trim(),runtimeHashes,toolHashes:Object.fromEntries(await Promise.all(['tools/miquang-actors/studio.js','tools/miquang-actors/capture.mjs'].map(async p=>[p,hash(await fs.readFile(p))]))),poseFile,poseSha256:hash(poseBytes),poses};
  if(process.argv.includes('--prepare')){console.log(JSON.stringify({prepared:true,gpuLaunched:false,scope:'Synthetic asset visual only; fixed24fps frame stepping, no Game/AI/lives/round proof',...motion},null,2));process.exit(0);}
  if(process.env.S06_GPU_GRANTED!=='1'||process.env.S06_MOTION_GPU_GRANT!==sourceRef)throw Error('No motion launch: new root grant must match runtime source, plus existing S06 GPU gate');
  if(!process.env.S06_CAPTURE_OUT)throw Error('Explicit synthetic evidence output required');
@@ -86,7 +88,7 @@ page.on('response',response=>{
   // GLBs alone cannot detect accidentally serving the other runtime: both
   // sources share identical skin bytes. Verify source text from this origin,
   // and retain hashes of the executed Vite-transformed actor modules too.
-  for(const path of ['src/miquang/actors/index.js','src/miquang/actors/pursuer-motion.js','src/miquang/actors/vehicle.js','tools/miquang-actors/studio.js']){
+  for(const path of ['src/miquang/actors/index.js','src/miquang/actors/pursuer-motion.js','src/miquang/actors/vehicle.js','src/miquang/actors/authored-glide.js','tools/miquang-actors/studio.js'].filter(p=>({...motion.runtimeHashes,...motion.toolHashes})[p])){
    const source=await page.evaluate(async p=>(await import('/'+p+'?raw')).default,path);
    servedRuntimeRawHashes[path]=hash(source);if(servedRuntimeRawHashes[path]!==({...motion.runtimeHashes,...motion.toolHashes})[path])throw Error(`Wrong served runtime/tool origin: ${path}`);
   }
@@ -95,9 +97,9 @@ page.on('response',response=>{
   if(!/Metal/.test(nativeRenderer)||/SwiftShader|software/i.test(nativeRenderer))throw Error('Native Metal required for matched asset review');
   for(const cameraMetres of [6,3])for(const [i,travelFrame]of motion.poses.frames.entries()){
    if(Date.now()-started>120000)throw Error('Synthetic source wall-time cap120s reached');
-   const name=`motion-${cameraMetres}m-${String(i).padStart(3,'0')}`,options={kind:'pursuer',quality:'low',state:travelFrame.state,time:i/motion.poses.fps,resetPose:i===0,cameraMetres,travelFrame};
+   const name=`motion-${cameraMetres}m-${String(i).padStart(3,'0')}`,options={kind:'pursuer',quality:'low',state:travelFrame.state,time:i/motion.poses.fps,resetPose:i===0,cameraMetres,travelFrame,viewAngle};
    const stats=await page.evaluate(o=>window.s06.render(o),options);
-   if(stats.actors.length!==1||stats.actors[0].lod!=='low'||!stats.actors[0].visible||stats.cameraFov!==72)throw Error('Matched Low/FOV72 actor view failed');
+   if(stats.actors.length!==1||stats.actors[0].lod!=='low'||!stats.actors[0].visible||stats.cameraFov!==72||stats.viewAngle!==viewAngle)throw Error('Matched Low/FOV72 actor view failed');
    await page.screenshot({path:`${dir}/${name}.png`});shots.push({name,...options,...stats});
   }
  }
