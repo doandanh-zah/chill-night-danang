@@ -2,10 +2,10 @@
 // Chromium user-data directory, including reparented children. PID start time
 // prevents killing an unrelated process after reuse. No process-name-wide kill.
 import {execFileSync} from 'node:child_process';
-export function createOwnedProcesses(rootPid,namespace='') {
+export function createOwnedProcesses(rootPid,namespace='',{timeoutMs=1000}={}) {
   const known=new Map();
   function snapshot() {
-    const rows=execFileSync('ps',['-axo','pid=,ppid=,lstart=,command='],{encoding:'utf8',timeout:1000,maxBuffer:8*1024*1024}).split('\n').flatMap(line=>{
+    const rows=execFileSync('ps',['-axo','pid=,ppid=,lstart=,command='],{encoding:'utf8',timeout:timeoutMs,maxBuffer:8*1024*1024}).split('\n').flatMap(line=>{
       const m=line.match(/^\s*(\d+)\s+(\d+)\s+(\S+\s+\S+\s+\d+\s+\S+\s+\d+)\s+(.+)$/);
       return m?[{pid:Number(m[1]),ppid:Number(m[2]),started:m[3],command:m[4]}]:[];
     });
