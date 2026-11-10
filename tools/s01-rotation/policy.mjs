@@ -16,6 +16,16 @@ export function requireGrant(env) {
   for (const key of ['S01_ROTATION_SOURCE_ROOT', 'S01_ROTATION_OUT']) if (!env[key]) throw Error(`${key} required`);
 }
 
+export function requestPolicy(url, method, localOrigin) {
+  if (!['GET','HEAD','OPTIONS'].includes(method)) return 'block';
+  const u=new URL(url);
+  if(u.origin===localOrigin) return 'local-read';
+  // Only index.html's exact public font stylesheet gets a deterministic local
+  // fallback. Empty CSS causes no font download; no scene/runtime body is edited.
+  if(method==='GET' && u.href==='https://fonts.googleapis.com/css2?family=VT323&display=swap') return 'expected-font-fallback';
+  return 'block';
+}
+
 // Top-left 164x16 pixels of the 1000x700 video: 8 magic + 24 ID + 8 checksum
 // bits, 4px cells with a black margin. IDs reference observer samples, not clocks.
 export const MARKER = Object.freeze({x: 0, y: 0, width: 164, height: 16, cell: 4, magic: 0xa7});

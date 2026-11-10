@@ -8,11 +8,12 @@ Runtime source: **ee47be9b77dd9d3891c4194468f2b05df3921045**. This PR adds tools
 
 CPU level/navigation seed 48271 has swept-clear paths totalling about **259 m**, from spawn to the former thin-facade/canopy case, then to the west bridge approach. Native Solo uses the ordinary UI's random seed and records it; it recomputes paths with the actual Game collision service including live shop colliders. It never moves the player by assigning a pose.
 
-Existing focused render tests (6) cover torch slots/material leases/facade culling. New tests (5) check grant refusal, marker corruption, missing/held/dropped/motionless video, observer boundaries and real **CPU VP8/YUV420 codec** ID/PTS decoding. No test opens a browser. CPU codec fixtures are synthetic markers, not game footage.
+Existing focused render tests (6) cover torch slots/material leases/facade culling. New tests (6) check grant refusal, font/request policy, marker corruption, missing/held/dropped/motionless video, observer boundaries and real **CPU VP8/YUV420 codec** ID/PTS decoding. No test opens a browser. CPU codec fixtures are synthetic markers, not game footage.
 
 ## Proposed bounded native attempt
 
 - **One attempt, one browser/context, one normal UI Solo, High / 30 fps / analog light / 1000x700 DPR1.** Microphone permission remains empty; audio gains are zero and audio is not verified. Local Vite only; no room/provider/deployment write.
+- The exact `GET https://fonts.googleapis.com/css2?family=VT323&display=swap` from runtime HTML receives HTTP 200 empty local CSS, recorded under `expectedFontFallback`, without a scene error. HUD uses its browser fallback font; font appearance is outside acceptance. No font bytes are fetched. Every other external request, another loopback origin, and every write remain blocked/errors. Page and console errors remain enabled; runtime HTML/scene modules are not rewritten.
 - **240 s total:** scenario deadline 210 s including boot/walking/turns, 30 s cleanup reserve. Node watchdog kills the owned browser on hard deadline; every page evaluation and cleanup await is bounded. No reload/retry, second quality run or forced continuation after failure.
 - Stations: spawn `(470.9,562)` for house/river; former thin facades and canopy `(445.9259,475.0498)`; west bridge approach `(474,600)` for bridge/river/buildings.
 - At each station, settle movement; apply ordinary F Input if needed; one continuous clockwise 360° with local torch on over 10 s, then counterclockwise 360° with torch off over 10 s. Street actor torches remain real and are counted separately. Travel uses the existing S02 navigator and normal W Input, at walking speed.

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
-import {PLAN,MARKER,markerBits,decodeMarker,requireGrant,assessMapping} from './policy.mjs';
+import {PLAN,MARKER,markerBits,decodeMarker,requireGrant,assessMapping,requestPolicy} from './policy.mjs';
 
 export function markerRGB(id) {
   const rgb=Buffer.alloc(MARKER.width*MARKER.height*3);
@@ -16,6 +16,12 @@ test('source/scope/exclusive grant gates launch; prepare has no browser dependen
   const run=new URL('./run.mjs',import.meta.url).pathname;
   const prepared=spawnSync(process.execPath,[run],{encoding:'utf8'});assert.equal(prepared.status,0,prepared.stderr);assert.equal(JSON.parse(prepared.stdout).gpuLaunched,false);
   const refused=spawnSync(process.execPath,[run,'--run'],{encoding:'utf8',env:{PATH:process.env.PATH}});assert.notEqual(refused.status,0);assert.match(refused.stderr,/grant/);
+});
+test('exact VT323 GET receives expected local CSS fallback; other externals and all writes fail closed',()=>{
+  const origin='http://127.0.0.1:54321',font='https://fonts.googleapis.com/css2?family=VT323&display=swap';
+  assert.equal(requestPolicy(font,'GET',origin),'expected-font-fallback');
+  assert.equal(requestPolicy(origin+'/src/main.js','GET',origin),'local-read');
+  for(const [url,method]of [[font,'POST'],[origin+'/api/room','POST'],[origin+'/src/main.js','DELETE'],['https://fonts.gstatic.com/a.woff2','GET'],[font+'&extra=1','GET'],['https://evil.example/a','GET'],['http://127.0.0.1:54322/a','GET']])assert.equal(requestPolicy(url,method,origin),'block',`${method} ${url}`);
 });
 test('visible marker round-trips 24-bit IDs and refuses corruption/ambiguity',()=>{
   for(const id of [1,255,256,12345,0xffffff])assert.equal(decodeMarker(markerRGB(id)),id);

@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,relative} from 'node:path';
 import {createHash} from 'node:crypto';
-import {PLAN,requireGrant} from './policy.mjs';
+import {PLAN,requireGrant,requestPolicy} from './policy.mjs';
 import {persistPublicCameraVideo} from '../miquang-public-camera-policy.mjs';
 
 if(!process.argv.includes('--run')){console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,plan:PLAN},null,2));process.exit(0);}
@@ -32,7 +32,15 @@ try {
   browser=await chromium.connect(server.wsEndpoint(),{timeout:remaining(10000)});
   context=await bound(browser.newContext({viewport:PLAN.viewport,deviceScaleFactor:1,permissions:[],serviceWorkers:'block',recordVideo:{dir:resolve(out,'video-temporary'),size:PLAN.viewport}}),remaining(5000),'context-timeout');
   await context.addInitScript(plan=>{localStorage.setItem('cnd.lang','en');localStorage.setItem('cnd.settings',JSON.stringify({quality:plan.quality,fps:plan.fps,analog:plan.analog,vol:0,ambVol:0,name:'S01 rotation'}));},PLAN);
-  await context.route('**/*',async route=>{const r=route.request(),url=new URL(r.url());if(url.hostname==='127.0.0.1'&&['GET','HEAD','OPTIONS'].includes(r.method()))return route.continue();report.errors.push({kind:'blocked-external-or-write',url:url.origin+url.pathname,method:r.method()});return route.abort();});
+  await context.route('**/*',async route=>{
+    const r=route.request(),url=new URL(r.url()),policy=requestPolicy(r.url(),r.method(),`http://127.0.0.1:${report.port}`);
+    if(policy==='local-read')return route.continue();
+    if(policy==='expected-font-fallback'){
+      (report.expectedFontFallback??=[]).push({url:r.url(),method:r.method(),action:'HTTP 200 empty local CSS; browser fallback font; no external font fetch'});
+      return route.fulfill({status:200,contentType:'text/css',body:'/* S01 expected offline VT323 fallback: no external font fetch. */'});
+    }
+    report.errors.push({kind:'blocked-external-or-write',url:url.origin+url.pathname,method:r.method()});return route.abort();
+  });
   page=await context.newPage();video=page.video();await page.exposeBinding('__s01RotationSink',(_source,value)=>{if(value.sample&&streamed.samples.length<24000)streamed.samples.push(value.sample);if(value.event&&streamed.events.length<100)streamed.events.push(value.event);});
   page.on('pageerror',e=>report.errors.push({kind:'pageerror',message:e.message}));page.on('console',m=>{if(m.type()==='error')report.errors.push({kind:'console',message:m.text()});});
   page.setDefaultTimeout(5000);await page.goto(`http://127.0.0.1:${report.port}`,{timeout:remaining(35000),waitUntil:'domcontentloaded'});await page.locator('#title.show').waitFor({timeout:remaining(30000)});
