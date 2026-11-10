@@ -68,6 +68,7 @@ jobs:
         run: |
           node tools/miquang-economy-test.mjs
           node --test --test-concurrency=1 --test-name-pattern='recovery|invariants: fuzz counts' tools/claude-v2-loop/loop.test.mjs
+          QA_ROOT="$GITHUB_WORKSPACE" node --test tools/miquang-claude-qa-contract.test.mjs
           node --test tools/miquang-ritual-logic.test.mjs tools/miquang-ritual-view.test.mjs
           node tools/miquang-ritual-s07-smoke.mjs "$GITHUB_WORKSPACE/src/miquang/economy/index.js"
       - name: Validate analog clock torch ownership and injected catalog without GPU
