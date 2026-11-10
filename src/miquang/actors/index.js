@@ -3,7 +3,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { createVendorVehicle } from './vehicle.js';
 import { createPursuerAnimation, createPursuerPresentation, createPursuerArticulation } from './pursuer-motion.js';
-import { authorPursuerGlide } from './authored-glide.js';
 
 export const ACTOR_KINDS = Object.freeze(['player','pursuer','tourist','vendor_rider','rowdy_rider']);
 export const ACTOR_BUDGETS = Object.freeze({pursuerHighTriangles:52000,pursuerLowTriangles:14000,vehicleHighTriangles:18000,vehicleLowTriangles:11000,lodDistance:24,shadowDistance:32,cullDistance:125});
@@ -19,12 +18,12 @@ function transientLoadError(error){
 }
 const clipName=n=>n.toLowerCase().replace(/[^a-z]/g,'');
 function resources(root){const gs=new Set(),ms=new Set(),ts=new Set();root.traverse(o=>{if(!o.isMesh)return;gs.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){ms.add(m);for(const v of Object.values(m))if(v?.isTexture)ts.add(v);}});return {gs,ms,ts};}
-function template(gltf,pursuer=false){
+function template(gltf){
  const root=gltf.scene;root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(root);
  const clips={};for(const c of gltf.animations)clips[clipName(c.name)]=c;
  if(!clips.capture&&(clips.attack||clips.punch))clips.capture=clips.attack||clips.punch;
+ if(!clips.scream&&clips.capture)clips.scream=clips.capture;
  const height=b.max.y-b.min.y;if(!Number.isFinite(height)||height<.01)throw Error('Invalid character bounds');
- if(pursuer&&clips.walk&&clips.run)Object.assign(clips,authorPursuerGlide(root));
  return {root,clips,height,floor:b.min.y,centerX:(b.min.x+b.max.x)/2,centerZ:(b.min.z+b.max.z)/2};
 }
 /** Caller owns one bundle across rounds. dispose() defers shared destruction until the last actor is disposed. */
@@ -52,7 +51,7 @@ export async function loadMiquangCharacterAssets({onProgress,baseUrl='',loader=n
    // Retain every returned scene before validation, including a rejected model.
    if(gltf?.scene?.traverse)ownedRoots.add(gltf.scene);
    if(Array.isArray(gltf?.scenes))for(const root of gltf.scenes)if(root?.traverse)ownedRoots.add(root);
-   stage='validation';loaded[key]=template(gltf,key!=='player');progress.set(key,1);notify();
+   stage='validation';loaded[key]=template(gltf);progress.set(key,1);notify();
   }catch(cause){failures.set(key,{key,path,stage,attempts,cause});}
  });await Promise.all(jobs);
  function destroy(){const gs=new Set(),ms=new Set(),ts=new Set();for(const root of ownedRoots){const r=resources(root);r.gs.forEach(x=>gs.add(x));r.ms.forEach(x=>ms.add(x));r.ts.forEach(x=>ts.add(x));}gs.forEach(x=>x.dispose());ms.forEach(x=>x.dispose());ts.forEach(x=>x.dispose());}
@@ -76,10 +75,10 @@ function animatedClone(t,height,pursuer=false){
  const model=cloneSkeleton(t.root),scale=height/t.height;
  const holder=new THREE.Group();holder.add(model);model.scale.multiplyScalar(scale);model.position.x-=t.centerX*scale;model.position.y-=t.floor*scale;model.position.z-=t.centerZ*scale;
  const mixer=new THREE.AnimationMixer(model),actions={};for(const [name,c] of Object.entries(t.clips))actions[name]=mixer.clipAction(c);
- for(const name of ['death','capture','attack'])if(actions[name]){actions[name].setLoop(THREE.LoopOnce,1);actions[name].clampWhenFinished=true;}
+ for(const name of ['death','capture','attack','scream'])if(actions[name]){actions[name].setLoop(THREE.LoopOnce,1);actions[name].clampWhenFinished=true;}
  const animation=pursuer?createPursuerAnimation(mixer,actions):null,articulate=pursuer?createPursuerArticulation(model):null;
  let current;
- return {holder,model,mixer,actions,articulate,
+ return {holder,model,mixer,actions,articulate,headBone:pursuer?model.getObjectByName('Head'):null,
   play(name){
    if(animation){animation.play(name);return;}
    const a=actions[name]||actions[name==='chase'?'run':name==='capture'?'attack':'idle']||actions.idle;
@@ -123,7 +122,7 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
    else{
     active=kind==='pursuer'?variants[quality==='low'||distance>ACTOR_BUDGETS.lodDistance?1:0]:variants[0];
     const state=({capturing:'capture',attack:'capture',chasing:'chase',dead:'death',turning:'turn'})[pose.state]||pose.state;const speed=Math.abs(finite(pose.speed));
-    const known=['idle','walk','run','turn','chase','capture','death'];
+    const known=['idle','walk','run','turn','chase','capture','death','scream'];
     const motion=known.includes(pose.animation)?pose.animation:known.includes(state)?state:(speed>3?'run':speed>.12?'walk':'idle');
     const travelSpeed=dt>0&&!jumped?Math.min(7,travel/dt):speed;
     const viewMotion=presentation?.update(root.rotation.y,motion,speed,dt,jumped||!root.visible,travelSpeed);
@@ -133,7 +132,9 @@ export function createMiquangActor({kind,id,appearance={},assets,quality='high'}
    root.updateMatrixWorld(true);lightOrigin.copy(localLight);root.localToWorld(lightOrigin);
    const pitch=THREE.MathUtils.clamp(finite(pose.pitch),-1.35,1.35);lightDir.set(0,Math.sin(pitch),Math.cos(pitch));root.getWorldQuaternion(worldQ);lightDir.applyQuaternion(worldQ).normalize();
    // Capture camera should look at this point from >=cameraClearance; never parent camera to head.
-   head.set(0,kind==='pursuer'?1.67:1.58,.09);revealAnchor.copy(head);root.localToWorld(revealAnchor);
+   // The face follows the Head bone, so the capture close-up stays on it through a crouch or lunge.
+   if(active?.headBone){revealAnchor.set(0,.1,.1);active.headBone.localToWorld(revealAnchor);}
+   else{head.set(0,kind==='pursuer'?1.67:1.58,.09);revealAnchor.copy(head);root.localToWorld(revealAnchor);}
   },
   dispose(){if(disposed)return;disposed=true;root.removeFromParent();vehicle?.dispose();variants.forEach(v=>v.dispose());ownMaterials.forEach(m=>m.dispose());root.clear();release();}
  };

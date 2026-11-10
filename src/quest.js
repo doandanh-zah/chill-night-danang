@@ -12,8 +12,8 @@ export function nearbyTargets(snapshot,anchors,position,modules,lang='vi'){
  }
  const objectives=snapshot.ritual&&modules.ritual?.getObjectives(snapshot.ritual,snapshot.economy);
  const kitchen=snapshot.ritual?.kitchen;
- for(const a of anchors.kitchenSites)if(!kitchen?.siteId||kitchen.siteId===a.id)add(a,'kitchen',lang==='vi'?'Nấu mì Quảng':'Cook mì Quảng',{steps:objectives?.kitchen.steps||[]});
- add({...anchors.altar,id:'altar'},'altar',lang==='vi'?'Bàn thờ trước Cầu Rồng':'Dragon Bridge altar',{steps:objectives?.altar.steps||[],finalReady:objectives?.final.ready});
+ for(const a of anchors.kitchenSites)if(!kitchen?.siteId||kitchen.siteId===a.id)add(a,'kitchen',lang==='vi'?'Chỗ nhóm bếp cũ':'An old cooking spot',{steps:objectives?.kitchen.steps||[]});
+ add({...anchors.altar,id:'altar'},'altar',lang==='vi'?'Khoảng trống trước đầu rồng':'A clearing before the dragon',{steps:objectives?.altar.steps||[],finalReady:objectives?.final.ready});
  return targets.sort((a,b)=>a.distance-b.distance);
 }
 

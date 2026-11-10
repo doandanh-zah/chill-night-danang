@@ -30,10 +30,9 @@ try{for(const [width,height] of [[1280,800],[390,844],[844,390]]){
   window.ui.update(snap,{kitchen:{complete:false,stage:'setup',steps:[{label:'Thêm nước, tôm thịt và nêm nước dùng'}]},altar:{complete:false},final:{ready:false}});
   document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));document.getElementById('hud').classList.remove('hidden');
   document.getElementById('feed').textContent='One shared life lost. Holdings are at the first cash point. Collect them together before returning to the kitchen.';
-  document.getElementById('nav-target').textContent='Quầy nước Bạch Đằng';document.getElementById('nav-detail').textContent='95 m';document.getElementById('nav-status').textContent='M · Bản đồ / chọn điểm';
  });
- const hud=await page.evaluate(()=>{const ids=['mq-team','mq-progress','inv','objective','night-hint','nav-guide','feed'];return Object.fromEntries(ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[id,{x:r.x,y:r.y,right:r.right,bottom:r.bottom}];}));});
- for(const [a,b] of [['mq-team','inv'],['mq-team','mq-progress'],['mq-progress','objective'],['objective','night-hint'],['objective','nav-guide'],['night-hint','nav-guide'],['night-hint','feed'],['objective','feed'],['inv','feed'],['mq-team','feed'],['mq-progress','feed'],['nav-guide','feed']]){const x=hud[a],y=hud[b];assert.ok(Math.min(x.right,y.right)-Math.max(x.x,y.x)<=1||Math.min(x.bottom,y.bottom)-Math.max(x.y,y.y)<=1,`${width}x${height}: ${a} overlaps ${b}`);}
+ const hud=await page.evaluate(()=>{const ids=['mq-team','btn-map','btn-inventory','feed'];return Object.fromEntries(ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return[id,{x:r.x,y:r.y,right:r.right,bottom:r.bottom}];}));});
+ for(const [a,b] of [['mq-team','btn-map'],['mq-team','btn-inventory'],['mq-team','feed'],['btn-map','feed'],['btn-inventory','feed']]){const x=hud[a],y=hud[b];assert.ok(Math.min(x.right,y.right)-Math.max(x.x,y.x)<=1||Math.min(x.bottom,y.bottom)-Math.max(x.y,y.y)<=1,`${width}x${height}: ${a} overlaps ${b}`);}
  const feed=await page.locator('#feed').boundingBox();assert(feed.x>=0&&feed.y>=0&&feed.x+feed.width<=width+1&&feed.y+feed.height<=height+1,`${width}x${height}: notice outside viewport`);
  assert(await page.locator('#feed').evaluate(el=>el.scrollHeight<=el.clientHeight+1),`${width}x${height}: populated notice clipped`);
  await page.screenshot({path:`docs/miquang-v2/s02-evidence/dom-hud-${width}x${height}.png`});

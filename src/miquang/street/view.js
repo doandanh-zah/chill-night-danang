@@ -1,4 +1,4 @@
-import { STREET_VERSION,STREET_LIMITS } from './simulation.js';
+import { STREET_VERSION,STREET_LIMITS,VENDOR_CALL_RANGE } from './simulation.js';
 import { finite,distance } from './routes.js';
 import { streetText } from './copy.js';
 import {createStreetPoseTrack,renderWindow} from './interpolation.js';
@@ -56,14 +56,14 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
         const first=!seen.has(e.eventId);seen.add(e.eventId);
         if(e.kind==='vendor_call'&&snapshot.vendor.state==='stopped')continue;
         const convoyCue=['convoy_approach','convoy_near'].includes(e.kind);
-        const audible=e.position&&listener&&distance(e.position,listener)<(convoyCue?90:26);
+        const audible=e.position&&listener&&distance(e.position,listener)<(convoyCue?90:VENDOR_CALL_RANGE);
         const relevant=audible||(e.kind==='convoy_approach'&&e.actorIds?.includes(localActorId()));
         if(suppressed||!relevant||e.expiresAt<=snapshot.now)continue;
         candidates.push(e);
         // First snapshot is a silent baseline; only newly observed fresh cues play.
         if(initialized&&first&&audible&&snapshot.now-e.at<.3&&handles.size<2){
           let h;
-          if(e.kind==='vendor_call'&&snapshot.vendor.state!=='stopped'&&audio?.vendorSpeechReady===true)h=audio.playVendorCall?.({eventId:e.eventId,position:e.position});
+          if(e.kind==='vendor_call'&&snapshot.vendor.state!=='stopped'&&audio?.vendorSpeechReady===true)h=audio.playVendorCall?.({eventId:e.eventId,position:e.position,distance:distance(e.position,listener)});
           else if(convoyCue)h=audio?.playStreetCue?.('approach',{eventId:e.eventId,position:e.position});
           if(h)handles.set(h,{kind:e.kind,position:e.position});
         }
@@ -73,7 +73,7 @@ export function createStreetView({scene,assets,createActor=assets?.createActor,a
         const authoritative=meta.kind==='vendor_call'?snapshot.vendor:(snapshot.convoy.riders.find(r=>r.active)??(snapshot.convoy.state==='approaching'?meta.position:null));
         const source=authoritative&&(renderedPositions.get(authoritative.id)??authoritative);
         if(h.ended){handles.delete(h);continue;}
-        if(!source||!listener||distance(source,listener)>(meta.kind==='vendor_call'?26:90)){h.stop?.();handles.delete(h);continue;}
+        if(!source||!listener||distance(source,listener)>(meta.kind==='vendor_call'?VENDOR_CALL_RANGE:90)){h.stop?.();handles.delete(h);continue;}
         h.setPosition?.(source.x,(source.y??heightAt(source.x,source.z))+1.3,source.z);
       }
       while(seen.size>128)seen.delete(seen.values().next().value);

@@ -4,8 +4,6 @@ import * as THREE from 'three';
 import {createPursuerAnimation, createPursuerPresentation} from '../../src/miquang/actors/pursuer-motion.js';
 import {createMiquangActor, loadMiquangCharacterAssets} from '../../src/miquang/actors/index.js';
 import {cpuGLTF} from './verify.mjs';
-import {authorPursuerGlide} from '../../src/miquang/actors/authored-glide.js';
-import {createThighClothProbe} from './robe-checks.mjs';
 
 const sameQuaternion = (a, b) => a.toArray().every((v, i) => Math.abs(v - b.toArray()[i]) < 1e-10);
 
@@ -110,14 +108,14 @@ test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and
   assert.ok(sameQuaternion(bones[0].quaternion, q), 'zero-delta mixer optimization cannot accumulate overlay');
   // Check the authored one-shot after all locomotion/turn overlays have run.
   a.update({...fixed, animation: 'capture', state: 'capture', speed: 0}, .1);
-  for (let i = 0; i < 12; i++) a.update({...fixed, animation: 'capture', speed: 0}, .1);
+  for (let i = 0; i < 30; i++) a.update({...fixed, animation: 'capture', speed: 0}, .1);
   const capturePose = bones[0].quaternion.clone();
   for (let i = 0; i < 20; i++) a.update({...fixed, animation: 'capture', speed: 0}, .1);
   assert.ok(sameQuaternion(bones[0].quaternion, capturePose), 'held capture pose stable');
   for (const [i, lod] of ['high', 'low'].entries()) {
     const template = assets.templates[lod], mixer = new THREE.AnimationMixer(template.root);
     const reference = mixer.clipAction(template.clips.capture);
-    reference.setLoop(THREE.LoopOnce, 1); reference.clampWhenFinished = true; reference.play(); mixer.update(1.3);
+    reference.setLoop(THREE.LoopOnce, 1); reference.clampWhenFinished = true; reference.play(); mixer.update(3);
     models[i].traverse(bone => {
       if (bone.isBone) {
         const source = template.root.getObjectByName(bone.name);
@@ -131,20 +129,16 @@ test('actual High/Low GLBs retain roots, independent poses, synchronized LOD and
   assert.equal(assets.activeActors, 0); assert.equal(assets.disposed, true);
 });
 
-test('authored glide loops are closed, deterministic, articulated and independent of original capture/portrait', async () => {
+test('Mixamo locomotion loops stay in place and tempo follows travel', async () => {
   for(const lod of ['high','low']){
-    const gltf=await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`),before=gltf.animations.map(c=>c.toJSON());
-    const clips=authorPursuerGlide(gltf.scene),again=authorPursuerGlide(gltf.scene);
-    assert.deepEqual(gltf.animations.map(c=>c.toJSON()),before,'source idle/capture/death and all GLB motions are untouched');
-    assert.equal(clips.walk.duration,3);assert.equal(clips.run.duration,1.8);
-    for(const [name,clip]of Object.entries(clips))for(const [i,track]of clip.tracks.entries()){
-      assert.ok([...track.values].every(Number.isFinite));assert.deepEqual(track.values,again[name].tracks[i].values);
-      const size=track.getValueSize();assert.deepEqual([...track.values.slice(0,size)],[...track.values.slice(-size)],'no loop seam');
-      if(track.ValueTypeName==='quaternion')for(let k=0;k<track.values.length;k+=4)assert.ok(Math.abs(Math.hypot(...track.values.slice(k,k+4))-1)<1e-5);
+    const gltf=await cpuGLTF(`public/assets/miquang/actors/pursuer-${lod}.glb`),clips=Object.fromEntries(gltf.animations.map(c=>[c.name,c]));
+    for(const name of ['walk','run','chase']){
+      const hips=clips[name].tracks.find(t=>t.name==='Hips.position'),size=hips.getValueSize(),first=hips.values.slice(0,size),last=hips.values.slice(-size);
+      assert.ok(Math.hypot(last[0]-first[0],last[2]-first[2])<1e-3,`${name} root returns to its start, the host owns travel`);
+      for(let i=0;i<hips.values.length;i+=size)assert.ok(Math.hypot(hips.values[i],hips.values[i+2])<.5,`${name} hips stay under the actor`);
     }
-    const head=clips.run.tracks.find(t=>t.name==='Head.quaternion');
-    const q0=new THREE.Quaternion().fromArray(head.values),angles=[];for(let i=0;i<head.values.length;i+=4)angles.push(q0.angleTo(new THREE.Quaternion().fromArray(head.values,i)));
-    assert.ok(Math.max(...angles)>.15,'head has authored orientation changes, not just vertical translation');
+    const head=clips.scream.tracks.find(t=>t.name==='Hips.position'),heights=[];for(let i=1;i<head.values.length;i+=3)heights.push(head.values[i]);
+    assert.ok(Math.max(...heights)-Math.min(...heights)>.15,'scream crouches instead of holding still');
     const mixer=new THREE.AnimationMixer(gltf.scene),actions={walk:mixer.clipAction(clips.walk)},player=createPursuerAnimation(mixer,actions);
     player.play('walk');for(let i=0;i<120;i++)player.update(1/60,1.8);const slow=actions.walk.getEffectiveTimeScale();
     for(let i=0;i<120;i++)player.update(1/60,3);assert.ok(actions.walk.getEffectiveTimeScale()>slow,'tempo follows observed travel');
@@ -152,13 +146,12 @@ test('authored glide loops are closed, deterministic, articulated and independen
   }
 });
 
-test('hover-relative cloth probe removes common lift but still rejects real body/cloth penetration', async () => {
-  const gltf=await cpuGLTF('public/assets/miquang/actors/pursuer-low.glb'),root=gltf.scene;
-  const probe=createThighClothProbe(root,{frame:root,followHips:true}),before=probe();
-  root.getObjectByName('Hips').position.y+=.12;root.updateMatrixWorld(true);const lifted=probe();
-  assert.ok(Math.abs(before.maxPenetration-lifted.maxPenetration)<1e-6);assert.equal(before.tested,lifted.tested);
-  root.traverse(mesh=>{if(!mesh.isSkinnedMesh||!mesh.material.name.includes('25'))return;
-    const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+.03);
-  });root.updateMatrixWorld(true);
-  assert.ok(probe().maxPenetration>.02,'lift normalization cannot hide a real relative surface defect');
+test('scream plays once and holds its last pose until the ghost moves on', async () => {
+  const assets=await loadMiquangCharacterAssets({loader:{loadAsync:url=>cpuGLTF(`public/${url}`)}}),a=createMiquangActor({kind:'pursuer',id:'a',assets});
+  const pose={x:0,z:0,yaw:0,animation:'scream',speed:0,cameraDistance:5};
+  for(let i=0;i<40;i++)a.update(pose,.1);
+  const head=a.root.children[0].children[0].getObjectByName('Head').quaternion.clone();
+  for(let i=0;i<20;i++)a.update(pose,.1);
+  assert.ok(sameQuaternion(a.root.children[0].children[0].getObjectByName('Head').quaternion,head),'no restart after the clip ends');
+  a.dispose();assets.dispose();
 });

@@ -34,6 +34,8 @@ function site(level,target,{radius=.4,footprint=0,offRoad=true,onRoad=false,sepa
   throw new Error(`No clear city anchor near ${target}`);
 }
 
+const clearSite=(level,target,options)=>{try{return site(level,target,options);}catch{return null;}};
+
 // Contract revision 1: pure data, no quest/economy/story/Three objects. One
 // coherent 1600×1200m district, distributed across both banks and bridge.
 export function buildMiquangAnchors(level) {
@@ -61,6 +63,9 @@ function buildAnchors(level,vendorMode) {
   const kitchenSites=[[480,650],[1110,420]].map((p,i)=>({id:`kitchen-${i}`,...site(level,p,{radius:.5,footprint:2,separateFrom:shops,separation:5})}));
   const altarAt=site(level,[494,628],{radius:.5,footprint:2});
   const altar={...altarAt,heading:Math.atan2(800-altarAt.x,594.354-altarAt.z),approach:site(level,[altarAt.x-3,altarAt.z+3],{radius:.5})};
+  // Separate starts for each player; assignPlayerSpawns picks from these per round.
+  const playerSpawns=[[470.9,562],[450,330],[280,800],[470,430],[380,620],[520,760],[330,470],[1120,430],[1320,800],[1100,620],[1240,560],[1180,920],[560,640],[420,720],[1020,500],[1260,720]].flatMap(p=>{const found=clearSite(level,p,{radius:1.3,footprint:1.3}),clue=found&&clearSite(level,[found.x+3,found.z+3],{radius:.4,footprint:.5});return found&&clue?[{start:found,clue}]:[];}).map(({start,clue},i)=>({id:`spawn-${i}`,...start,clue}));
+  const clueSites=playerSpawns.map(({id,clue})=>({id:id.replace('spawn','clue'),spawnId:id,...clue}));for(const s of playerSpawns)delete s.clue;
   const safeRespawns=[[470.9,562],[450,330],[280,800],[1120,430],[1320,800]].map((p,i)=>({id:`respawn-${i}`,...site(level,p,{radius:1.3,footprint:1.3})}));
   // Road-centre routes are resolved through the actual navigation/collider
   // graph below; do not interpolate a guessed straight line through houses.
@@ -117,5 +122,5 @@ function buildAnchors(level,vendorMode) {
   const vendorRoute=vendorMode==='local'?sampledVendor:compactRoadSamples(sampledVendor);
   if(vendorRoute.length>512)throw new Error('City vendor route exceeds S05 point budget');
   const convoyRoutes=[roadPath('convoy-west',[[380,280],[365,480],[350,720]]),roadPath('convoy-east',[[1110,240],[1130,480],[1150,820]])];
-  return{shops,cashSites,tourists,kitchenSites,altar,vendorRoute,convoyRoutes,safeRespawns};
+  return{shops,cashSites,tourists,kitchenSites,altar,vendorRoute,convoyRoutes,safeRespawns,playerSpawns,clueSites};
 }

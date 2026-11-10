@@ -1,5 +1,5 @@
 import {getLang} from '../../i18n.js';
-import {label,money,errorText,selectGuidance} from './text.js';
+import {label,money,errorText} from './text.js';
 export const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function parsePrice(value,max){if(typeof value!=='string'||!/^\d{1,7}$/.test(value.trim()))return null;const n=Number(value);return Number.isSafeInteger(n)&&n>0&&n<=max?n:null;}
 const ECONOMIC=new Set(['cash_pickup','shop_buy','vendor_buy','offer_water','trade_reply','drop_item','take_item','transfer_cash']);
@@ -13,29 +13,12 @@ export class GameplayUI{
  get openNow(){return this.dialog.open;}
  update(snapshot,objectives){
   const $=id=>document.getElementById(id),id=this.game.myId,inv=snapshot.economy?.inventories?.[id]||{};
-  $('mq-lives').textContent=`${'♥'.repeat(snapshot.teamLives)}${'♡'.repeat(3-snapshot.teamLives)} ${snapshot.teamLives}/3 · ${this.vi?'Mạng chung cả đội':'Shared team lives'}`;
-  $('mq-wallet').textContent=`${this.vi?'Ví của bạn':'Your wallet'} · ${money(snapshot.economy?.wallets?.[id])}`;$('inv').textContent=`${Object.keys(inv).length}/6 · ${Object.entries(inv).map(([item,n])=>`${label(item,getLang())} ×${n}`).join(' · ')}`;
-  $('mq-kitchen').textContent=objectives?.kitchen.complete?(this.vi?'Bếp · Đã phục vụ':'Kitchen · Served'):this.vi?'Bếp · '+(objectives?.kitchen.steps[0]?.label||'Chuẩn bị').split(' — ')[0]:'Kitchen · '+(objectives?.kitchen.stage||'setup');
-  $('mq-altar').textContent=this.vi?'Bàn thờ · '+(objectives?.altar.complete?'Đã dựng':`${snapshot.ritual?.altar.items.length||0}/5`):`Altar · ${snapshot.ritual?.altar.items.length||0}/5`;
-  const hint=snapshot.elapsed<30?(this.vi?`Ma bắt đầu đi săn sau ${Math.ceil(30-snapshot.elapsed)} giây.`:`Pursuit starts in ${Math.ceil(30-snapshot.elapsed)} seconds.`):(this.vi?'Ma đang tuần tra. Chạy và lắng nghe đường phố.':'The pursuer is active. Keep moving and listen.');$('night-hint').textContent=hint;
-  const captureActive=this.game.capture?.active===true;$('mq-progress').classList.toggle('mq-progress-yield',captureActive||this.game.finished===true);
-  this.renderGuidance(selectGuidance({snapshot,objectives,actorId:id,now:this.game.now,lang:getLang(),touch:this.touch,captureActive}),hint);
+  const lives=$('mq-lives');lives.textContent=`${'♥'.repeat(snapshot.teamLives)}${'♡'.repeat(3-snapshot.teamLives)}`;lives.setAttribute('aria-label',this.vi?`Còn ${snapshot.teamLives} trên 3 mạng chung của cả đội`:`${snapshot.teamLives} of 3 shared team lives left`);
+  $('mq-wallet').textContent=money(snapshot.economy?.wallets?.[id]);$('mq-bag').textContent=`${Object.keys(inv).length}/6`;
   const t=snapshot.elapsed||0;$('clock').textContent=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-  const hold=$('hold'),progress=objectives?.final.progress||0;hold.classList.toggle('hidden',!objectives?.final.holdingActorId);hold.firstElementChild.style.width=`${progress*100}%`;
+  const hold=$('hold'),clue=this.game.story?.progress||0,progress=clue||objectives?.final.progress||0;hold.classList.toggle('hidden',!clue&&!objectives?.final.holdingActorId);hold.firstElementChild.style.width=`${progress*100}%`;
   this.syncDialog(snapshot);
  }
- renderGuidance(guide,hint){
-  const el=document.getElementById('objective');el.classList.add('mq-guide');el.classList.toggle('mq-guide-yield',!guide.visible||this.game.finished===true);
-  if(!guide.visible)return;
-  const signature=JSON.stringify([guide.tag,guide.nextLabel,guide.tasks.map(t=>[t.title,t.detail]),guide.pending,hint]);if(signature===this.guideSignature)return;this.guideSignature=signature;
-  if(guide.pending.length)el.dataset.guidePending=guide.pending.join(' ');else delete el.dataset.guidePending;
-  const part=(tag,className,text)=>{const node=document.createElement(tag);node.className=className;node.textContent=text;return node;},[first,second]=guide.tasks,title=part('strong','mq-guide-title',first.title);title.setAttribute('role','status');
-  el.replaceChildren(part('span','mq-guide-tag',guide.tag),title);
-  if(first.detail)el.append(part('span','mq-guide-detail',first.detail));
-  if(second)el.append(part('span','mq-guide-next',`${guide.nextLabel}: ${second.title}`));
-  el.append(part('small','mq-guide-hint',hint));
- }
- yieldGuidance(){document.getElementById('objective')?.classList.add('mq-guide-yield');document.getElementById('mq-progress')?.classList.add('mq-progress-yield');this.guideSignature=null;}
  dialogSignature(s){
   if(!this.target||!s.economy)return null;const t=this.target,e=s.economy,id=this.game.myId,inv=e.inventories[id]||{};
   let value;
@@ -53,7 +36,7 @@ export class GameplayUI{
   for(const el of this.form.querySelectorAll('[data-wait-until]')){const seconds=Math.max(0,Math.ceil((Number(el.dataset.waitUntil)-(this.game.now??0))/1000)),text=(this.vi?'Đang nấu · ':'Cooking · ')+seconds+'s';if(el.textContent!==text)el.textContent=text;}
  }
  open(target){if(this.disposed)return;this.lastRenderedKey=null;this.lastError='';this.target=target;this.game.cancelHold();this.game.input.enabled=false;this.game.input.keys.clear();this.game.input.resetTouchState();this.render();if(!this.dialog.open)this.dialog.showModal();this.game.input.releaseLock();this.form.querySelector('input,button,select')?.focus();}
- close(resume=true){if(!resume&&this.game.finished)this.yieldGuidance();this.dialog.close();this.target=null;this.lastRenderedKey=null;this.lastError='';this.game.cancelHold();this.game.input.keys.clear();this.game.input.resetTouchState();if(resume&&!this.game.finished){this.game.input.enabled=true;this.game.input.requestLock();}}
+ close(resume=true){this.dialog.close();this.target=null;this.lastRenderedKey=null;this.lastError='';this.game.cancelHold();this.game.input.keys.clear();this.game.input.resetTouchState();if(resume&&!this.game.finished){this.game.input.enabled=true;this.game.input.requestLock();}}
  feedback(result){if(this.disposed)return;this.pending=false;const el=document.getElementById('mq-error');if(!result.accepted){this.lastError=errorText(result.reason,getLang());if(this.target)this.render();else if(el)el.textContent=this.lastError;}else if(this.target){this.lastError='';this.render();}}
  async send(action){if(this.disposed||this.pending)return;this.pending=true;this.lastError='';this.form.querySelectorAll('button').forEach(b=>b.disabled=true);const intent=ECONOMIC.has(action.kind)?{...action,expectedRevision:this.quoteRevision}:action;const result=await this.game.request(intent);if(!result.accepted||this.game.isHost)this.feedback(result);}
  render(){
@@ -64,7 +47,7 @@ export class GameplayUI{
   if(changed&&target.type==='tourist')for(const saved of draft)if(saved.name==='risk'&&saved.checked){saved.checked=false;this.lastError=this.vi?'Khách hoặc túi đồ đã đổi. Kiểm tra và xác nhận lại giá.':'The tourist or your holdings changed. Review and confirm the price again.';}
   this.lastRenderedKey=key;this.renderSignature=nextSignature;this.quoteRevision=e.revision;
   document.getElementById('mq-heading').textContent=target.title;this.form.replaceChildren();
-  const p=document.createElement('p');p.textContent=money(e.wallets[id])+' · '+Object.keys(inv).length+'/6';this.form.append(p);
+  const p=document.createElement('p');p.textContent=money(e.wallets[id])+' · '+Object.keys(inv).length+'/6';if(target.type!=='journal')this.form.append(p);
   const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.dataset.actionKey=JSON.stringify(action);b.onclick=()=>this.send(action);this.form.append(b);return b;};
   if(target.type==='shop'||target.type==='vendor'){
    const shop=e.shops[target.id];if(shop)for(const [item,n] of Object.entries(shop.stock)){const cost=e.items[item]?.price;const b=button(`${label(item,lang)} · ${money(cost)} · ${this.vi?'Còn':'Stock'} ${n}`,{kind:target.type==='vendor'?'vendor_buy':'shop_buy',shopId:target.id,itemId:item,qty:1});b.disabled=n<1||e.wallets[id]<cost;}
@@ -89,12 +72,18 @@ export class GameplayUI{
     const b=button(this.vi?s.label:(s.kind.replaceAll('_',' ')+(item?' · '+label(item,lang):'')),action);b.disabled=!!s.itemId&&!inv[s.itemId]||!!s.alternatives&&!item;
    }
    if(target.type==='altar'&&objectives.final.ready){const info=document.createElement('p');info.textContent=this.vi?'Đóng bảng rồi giữ E / nút tương tác liên tục 6 giây. Rời đi hoặc bị bắt sẽ ngắt lễ.':'Close this panel and hold E / Interact for six seconds. Moving away or capture interrupts it.';this.form.append(info);}
+  }else if(target.type==='journal'){
+   const notes=this.game.story?.notes||[],line=(text,className)=>{const el=document.createElement('p');el.className=className;el.textContent=text;this.form.append(el);};
+   if(target.intro)line(target.intro,'mq-note-intro');
+   for(const f of notes)line(this.vi?f.vi:f.en,'mq-note');
+   line(this.vi?'Mỗi người giữ một phần câu chuyện. Hãy kể cho nhau nghe.':'Each of you holds part of the story. Tell each other.','mq-note-intro');
   }else if(target.type==='inventory'){
+   if(this.game.story?.notes.length){const journal=button(this.vi?'Sổ tay':'Notebook',{});journal.onclick=()=>this.open({type:'journal',title:this.vi?'Sổ tay':'Notebook'});}
    const note=document.createElement('p');note.textContent=this.vi?'Đặt đồ xuống tại các điểm nhặt tiền để đồng đội lấy. Khi bị bắt hoặc rời phòng, đồ và tiền được giữ tại điểm tiền gần đó nhất.':'Leave items at cash points for teammates. Capture or disconnect recovers holdings to the nearest cash point.';this.form.append(note);
    for(const [item,n] of Object.entries(inv))button(`${this.vi?'Đặt xuống':'Drop'} ${label(item,lang)} (${n})`,{kind:'drop_item',itemId:item,qty:1});
    const field=document.createElement('label');field.innerHTML=`${this.vi?'Chuyển tiền':'Transfer cash'}<input name="amount" inputmode="numeric" value="5000" aria-describedby="mq-error"><select name="recipient">${Object.values(snapshot.players).filter(p=>p.id!==id&&p.connected).map(p=>`<option value="${L(p.id)}">${L(this.game.players.get(p.id)?.name||p.id)}</option>`).join('')}</select>`;this.form.append(field);
    const send=button(this.vi?'Chuyển':'Transfer',{});send.onclick=()=>{const amount=parsePrice(field.querySelector('input').value,10000000),recipientId=field.querySelector('select').value;if(!amount||!recipientId)return;this.send({kind:'transfer_cash',recipientId,amount});};
-  }else if(target.type==='map'){const auto=button(this.vi?'Theo việc cần làm tiếp':'Follow next task',{});auto.onclick=()=>{this.game.navigation.selected=null;this.close();};for(const t of this.game.navigation.targets||[]){const b=button(`${t.title} · ${Math.round(t.distance)}m`,{});b.onclick=()=>{this.game.navigation.selected=t.id;this.close();};}}
+  }
   const status=document.createElement('p');status.id='mq-error';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.textContent=this.lastError;this.form.append(status);
   for(const saved of draft){const el=[...this.form.querySelectorAll('input[name],select[name]')].find(x=>x.name===saved.name);if(!el)continue;if(el.type==='checkbox')el.checked=saved.checked;else el.value=saved.value;
    if(saved.active&&this.dialog.open){el.focus();if(typeof saved.start==='number'&&typeof el.setSelectionRange==='function')el.setSelectionRange(saved.start,saved.end);}}

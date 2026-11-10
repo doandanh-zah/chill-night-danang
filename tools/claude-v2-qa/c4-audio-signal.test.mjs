@@ -12,6 +12,8 @@ function fakeContext() {
   const c = { state: 'running', currentTime: 0, sampleRate: 8000, started: [],
     createGain: () => ({ ...node(), gain: param() }),
     createBiquadFilter: () => ({ ...node(), frequency: param(), Q: param() }),
+    createDynamicsCompressor: () => ({ ...node(), threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }),
+    destination: node(),
     createBufferSource: () => { const s = { ...node(), buffer: null, loop: false, playbackRate: param(), onended: null, stops: 0, start() { c.started.push(s); }, stop() { s.stops++; } }; return s; },
     createBuffer: (channels, length, sampleRate) => buffer(length, sampleRate),
     decodeAudioData: async () => buffer(8000, 8000),
@@ -48,7 +50,7 @@ test('[CPU module] audio routing: capture is independent of the ordinary failure
 });
 
 test('[CPU module] audio routing: terminal stop leaves the capture source running and an ordinary stop ends it', async () => {
-  const captureSource = (ctx) => ctx.started.find((s) => Math.abs(s.buffer.duration - 1.8) < 0.01);
+  const captureSource = (ctx) => ctx.started.find((s) => Math.abs(s.buffer.duration - 2.4) < 0.01);
   const preserved = await adapter();
   preserved.api.event('capture', { id: `${ROUND}:life:0` });
   const held = captureSource(preserved.ctx);

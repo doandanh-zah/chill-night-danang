@@ -1,0 +1,13 @@
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { RAW, req, bundle } from './bundle.mjs';
+const { chromium } = req('playwright');
+const code = await bundle(join(import.meta.dirname, 'convert-page.js'));
+const browser = await chromium.launch({ headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal'] });
+const page = await browser.newPage(); page.on('pageerror', e => console.error('[err]', e.message)); page.on('console', m => { if (['error', 'warning'].includes(m.type())) console.error('[page]', m.text().slice(0, 240)); });
+await page.goto('about:blank'); await page.addScriptTag({ content: code });
+const clips = {}; for (const f of (await readdir(RAW)).filter(f => f.startsWith('clip-'))) clips[f.slice(5, -4)] = (await readFile(join(RAW, f))).toString('base64');
+const r = await page.evaluate(([c, k]) => window.convert(c, k, ['walk', 'run'], { scream: [0.55, 2.35] }, { walk: 2.2, run: 1.3 }), [(await readFile(join(RAW, 'character-zombiegirl.fbx'))).toString('base64'), clips]);
+const out = join(RAW, 'build'); await mkdir(out, { recursive: true });
+await writeFile(join(out, 'ghost-source.glb'), Buffer.from(r.glb, 'base64'));
+console.log(JSON.stringify(r.log, null, 1)); await browser.close();

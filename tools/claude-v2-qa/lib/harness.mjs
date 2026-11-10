@@ -308,7 +308,7 @@ export async function warmup({ host, guests }, seconds = 31) {
   await settle(60);
 }
 
-export async function ghostCapture(host, victimId, { guests = [], limit = 60 } = {}) {
+export async function ghostCapture(host, victimId, { guests = [], limit = 150 } = {}) {
   const game = host.game, before = game.run.lifeEvents.length;
   const place = (id, x, z) => { if (id === game.myId) { game.me.x = x; game.me.z = z; } else Object.assign(game.run.players[id], { x, z }); };
   // Coarse steps while the ghost cannot act, so simulated time stays inside the real

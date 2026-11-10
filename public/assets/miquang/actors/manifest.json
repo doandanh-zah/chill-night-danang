@@ -1,141 +1,167 @@
 {
   "version": 1,
   "selectedGhost": {
-    "title": "Ghost (3d-inktober2019)",
-    "author": "rocco_caprio",
-    "source": "https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b",
-    "licence": "CC BY 4.0",
-    "originalBytes": 56081920,
-    "originalSha256": "23213d93c92fc4dd56796d91f89497964c3af0e48a0b965cf5794a7d61d323ed",
-    "sourceRig": false,
-    "sourceAnimationCount": 0,
-    "locomotion": "authored suspended pursuit: buoyant body, asymmetric hanging arms, delayed head/turn response; host root unchanged",
-    "runtimeMotion": {
-      "version": "suspended-pursuit-v1",
-      "source": "src/miquang/actors/authored-glide.js",
-      "cyclesSeconds": {
-        "walk": 3,
-        "run": 1.8,
-        "chase": 1.8
-      },
-      "glbClipsChanged": false,
-      "visualAccepted": false
+    "title": "Zombiegirl W Kurniawan",
+    "source": "https://www.mixamo.com",
+    "licence": "Adobe Mixamo terms",
+    "motions": {
+      "idle": "Zombie Idle (twitching)",
+      "walk": "Walking (zombie), played 2.2x",
+      "run": "Zombie Run, played 1.3x",
+      "chase": "Zombie Run, played 1.3x",
+      "scream": "Zombie Scream, 0.55-2.35 s",
+      "capture": "Zombie Headbutt",
+      "death": "Zombie Death",
+      "turn": "Zombie Turn"
     },
-    "islandCorrection": "bounded cloth-only cuff/waist islands retargeted from skirt to forearm; no geometry deleted",
-    "calfCorrection": "Low body left calf skin weights transferred from matching High surface; 45 vertices; geometry, clips and right calf unchanged"
+    "pipeline": "tools/miquang-actors/mixamo"
   },
   "assets": [
     {
       "id": "pursuer-high",
       "url": "assets/miquang/actors/pursuer-high.glb",
-      "bytes": 4462552,
-      "sha256": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
-      "triangles": 49777,
-      "skinJoints": 21,
+      "bytes": 1922124,
+      "sha256": "edb25df10bef87cb636fa5ade550a0c2d477b6f0283be77701d504fede153684",
+      "triangles": 7448,
+      "skinJoints": 51,
       "clips": [
-        "idle",
-        "walk",
-        "run",
-        "turn",
-        "chase",
         "capture",
-        "death"
+        "chase",
+        "death",
+        "idle",
+        "run",
+        "scream",
+        "turn",
+        "walk"
       ],
       "embeddedImages": [
         {
-          "mimeType": "image/png",
+          "mimeType": "image/jpeg",
           "width": 1024,
           "height": 1024,
-          "bytes": 587487
+          "bytes": 260672
         },
         {
           "mimeType": "image/jpeg",
           "width": 1024,
           "height": 1024,
-          "bytes": 149861
+          "bytes": 347191
         },
         {
           "mimeType": "image/png",
           "width": 1024,
           "height": 1024,
-          "bytes": 201906
-        },
-        {
-          "mimeType": "image/png",
-          "width": 1024,
-          "height": 1024,
-          "bytes": 739534
-        },
-        {
-          "mimeType": "image/jpeg",
-          "width": 1024,
-          "height": 1024,
-          "bytes": 130585
-        },
-        {
-          "mimeType": "image/png",
-          "width": 1024,
-          "height": 1024,
-          "bytes": 306716
+          "bytes": 402225
         }
       ],
-      "decodedTextureBytesEstimateWithMips": 33554432
+      "materials": [
+        {
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0,
+            "roughnessFactor": 0.88,
+            "baseColorTexture": {
+              "index": 0,
+              "texCoord": 0
+            }
+          },
+          "normalTexture": {
+            "index": 1,
+            "texCoord": 0
+          },
+          "name": "ZombieGirl_body_Material"
+        },
+        {
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0,
+            "roughnessFactor": 0.88,
+            "baseColorTexture": {
+              "index": 2,
+              "texCoord": 0
+            }
+          },
+          "normalTexture": {
+            "index": 1,
+            "texCoord": 0
+          },
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "name": "ZombieGirl_Material"
+        }
+      ]
     },
     {
       "id": "pursuer-low",
       "url": "assets/miquang/actors/pursuer-low.glb",
-      "bytes": 1486808,
-      "sha256": "6e4f4dc444677c4dd13d74f0cb6e570b2d35b86aac099aae10a1a8b9e7e9a023",
-      "triangles": 12439,
-      "skinJoints": 21,
+      "bytes": 1249948,
+      "sha256": "c0c9be3d562ccabaac476513d9c81783dac28b4e80dad1fe307d1bda5070d6a3",
+      "triangles": 7448,
+      "skinJoints": 51,
       "clips": [
-        "idle",
-        "walk",
-        "run",
-        "turn",
-        "chase",
         "capture",
-        "death"
+        "chase",
+        "death",
+        "idle",
+        "run",
+        "scream",
+        "turn",
+        "walk"
       ],
       "embeddedImages": [
         {
-          "mimeType": "image/png",
+          "mimeType": "image/jpeg",
           "width": 512,
           "height": 512,
-          "bytes": 196503
+          "bytes": 92520
         },
         {
           "mimeType": "image/jpeg",
           "width": 512,
           "height": 512,
-          "bytes": 48576
+          "bytes": 117146
         },
         {
           "mimeType": "image/png",
           "width": 512,
           "height": 512,
-          "bytes": 72121
-        },
-        {
-          "mimeType": "image/png",
-          "width": 512,
-          "height": 512,
-          "bytes": 209603
-        },
-        {
-          "mimeType": "image/jpeg",
-          "width": 512,
-          "height": 512,
-          "bytes": 39861
-        },
-        {
-          "mimeType": "image/png",
-          "width": 512,
-          "height": 512,
-          "bytes": 95575
+          "bytes": 128248
         }
       ],
-      "decodedTextureBytesEstimateWithMips": 8388608
+      "materials": [
+        {
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0,
+            "roughnessFactor": 0.88,
+            "baseColorTexture": {
+              "index": 0,
+              "texCoord": 0
+            }
+          },
+          "normalTexture": {
+            "index": 1,
+            "texCoord": 0
+          },
+          "name": "ZombieGirl_body_Material"
+        },
+        {
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0,
+            "roughnessFactor": 0.88,
+            "baseColorTexture": {
+              "index": 2,
+              "texCoord": 0
+            }
+          },
+          "normalTexture": {
+            "index": 1,
+            "texCoord": 0
+          },
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "name": "ZombieGirl_Material"
+        }
+      ]
     }
   ],
   "player": {
@@ -175,14 +201,10 @@
   },
   "integration": {
     "selectedPlayerMissing": true,
-    "requiresOnscreenGhostAttribution": true,
+    "requiresOnscreenGhostAttribution": false,
     "gameplayAndS05WiringOwnedElsewhere": true,
     "physicalDeviceTested": false,
     "firstPersonSelfModelHidden": true,
-    "appearanceAcceptancePassed": false,
-    "selectedGhostTargetedAppearancePassed": false,
-    "targetedRobeCuffRegressionPassed": false,
-    "currentAssetVisualCaptured": false,
-    "visualReview": "current asset hashes await a fresh isolated visual capture; CPU correction is not appearance acceptance"
+    "visualReview": "contact sheets of every clip were reviewed; physical phones and overall art acceptance remain separate"
   }
 }

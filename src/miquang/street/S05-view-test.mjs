@@ -13,7 +13,7 @@ view.update(snap(.1,1,[cue('new',.1)]),.1,{x:0,z:0});assert.equal(calls,1);
 view.update(snap(.2,2,[cue('new',.1)]),.1,{x:0,z:0});assert.equal(calls,1,'repeated event silent');
 assert(!view.update(snap(.1,2),0,{x:0,z:0}),'backwards host time rejected');
 const moving=snap(.3,3,[cue('new',.1)]);moving.vendor.x=10;view.update(moving,.1,{x:0,z:0});assert.equal(positions.at(-1)[0],10,'panner follows moving vendor');
-view.update(moving,0,{x:100,z:0});assert.equal(stops,1,'out of range source stopped');
+view.update(moving,0,{x:400,z:0});assert.equal(stops,1,'out of range source stopped');
 view.update({...snap(.4,4),active:false},.1,{x:0,z:0});assert.equal(disposed,made,'inactive snapshot removes actors');
 view.dispose();view.dispose();assert.equal(disposed,made,'idempotent cleanup');
 let tries=0;const absent=createStreetView({scene,createActor(){tries++;throw Error('missing');}});

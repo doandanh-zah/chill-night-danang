@@ -56,7 +56,7 @@ export function createPursuerPresentation() {
       heading+=angle(yaw-heading)*ease(9,dt);
       observedSpeed+=(Math.max(0,travelSpeed)-observedSpeed)*ease(7,dt);
       if(observedSpeed>.12)moving=true;else if(observedSpeed<.06)moving=false;
-      const terminal=motion==='capture'||motion==='death',locomotion=gait(motion);
+      const terminal=['capture','death','scream'].includes(motion),locomotion=gait(motion);
       return {yawOffset:angle(heading-yaw),turn:terminal?0:THREE.MathUtils.clamp(angle(yaw-heading),-.65,.65),
         animation:locomotion&&(!moving||speed<=.12)?'idle':motion,speed:observedSpeed,
         amount:terminal?0:THREE.MathUtils.clamp(observedSpeed/(motion==='walk'?1.8:4.5),0,1)};
