@@ -1,5 +1,5 @@
 import {resolve} from 'node:path';
-export const PLAN=Object.freeze({base:'ee47be9b77dd9d3891c4194468f2b05df3921045',contexts:8,actualGames:8,protocolOnlyParticipants:0,fakeMics:8,
+export const PLAN=Object.freeze({base:'99ddc814c1c8f6ba24c37202d93d9eb38ddd180f',contexts:8,actualGames:8,protocolOnlyParticipants:0,fakeMics:8,
  viewport:{width:480,height:300},quality:'low',fps:30,scenarioMs:240000,cleanupMs:30000,
  httpBytes:256*1024**2,httpStop:224*1024**2,rtcBytes:64*1024**2,rtcStop:48*1024**2,
  rssBytes:6*1024**3,rssStop:5.5*1024**3,minMemoryFreePercent:20,minHostBytes:16*1024**3,

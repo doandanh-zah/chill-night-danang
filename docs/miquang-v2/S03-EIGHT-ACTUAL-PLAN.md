@@ -1,11 +1,13 @@
 # Eight actual Games / fake voice / one induced data-link resume
 
-Preparation only. Runtime base `ee47be9b77dd9d3891c4194468f2b05df3921045`.
+Preparation only. Initial common checkpoint `ee47be9b77dd9d3891c4194468f2b05df3921045`.
+Current integration base `99ddc814c1c8f6ba24c37202d93d9eb38ddd180f`, including
+reviewed authored glide `6b32648a1a809cf64eff11ed9a9f7c532c9b932f`.
 Read C4 `CLAUDE-V2-HANDOFF.md`; F2/F3/F5 are already fixed. No app/runtime, C4 QA,
 C5 economy/recovery/economy-view/authority or C6 touch-HUD code changes here.
 Source freeze must include this runner and S01's reviewed owned-process helper.
-This branch consumes that helper through integration base `a615635`; its app/
-server runtime tree is unchanged from the common ee47be9 checkpoint.
+This branch consumes S01's helper through integration ancestry. Game/Net/voice
+are unchanged from ee47be9; the new actor clip/binding is included in the freeze.
 
 ## Proposed first native grant
 
