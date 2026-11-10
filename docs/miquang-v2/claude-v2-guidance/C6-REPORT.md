@@ -39,6 +39,44 @@ Everything needed was reachable from `ui.js`, so no Codex request is required fo
 - Portrait phones in-game show the existing rotate notice (`body.ingame #rotate`). The fixture does not set that class, so portrait is checked as a layout only.
 - No physical phone.
 
-## Observation for the owner of touch layout
+## Touch HUD follow-up, 10 November 2026
 
-Pre-existing, not caused by this change: at coarse-pointer sizes the MIC and II buttons overlap the `Bàn thờ` row of `#mq-progress` (visible in the 844x390 and 390x844 screenshots). The rules involved are `.t-mic`/`.t-menu` at `--row` and `#mq-progress`; neither changed here.
+Base checkpoint: `a615635`, branch `codex/miquang-v2-claude-c6-touch`. Evidence level for everything in this section: DOM in one headless Chromium with GPU and WebGL off (the fixture asserts `getContext('webgl')` is null). No Game, WebGL scene, GPU, RTC or physical phone. A DOM background is not actual street contrast.
+
+### Root cause
+
+Two separate faults, measured at 844x390 before the change:
+
+1. `--row` (`T + 78px`, set for the attribution line) places MIC and II at y 84..130, x 12..102. `#mq-progress` has its own fixed `left:18px; top:80px`, so its rows sit at x 18..192, y 80..101 and 103..124. Nothing relates the two positions.
+2. `.t-mic, .t-menu` offset II by `--btn`, but the later `.tbtn` rule (same specificity) sizes both at `--s`. II therefore starts inside MIC. The old guidance fixture missed the true sizes because it never ran `Input`, so `--ui` stayed 1.
+
+### What changed
+
+- `src/style.css`: `#mq-progress` starts after the two buttons on their row, and one size drives both buttons, never below 44 CSS px (the old `--s` reached 28.6 at `--ui` 0.55). The guide card follows the same row and uses the safe-area left inset. At 340 px tall or less the card drops tag, hint and second task; at 300 or less it keeps only the task title. At 320 px wide in portrait it is compact too. The non-coarse `.t-mic` / `.t-menu` base rules moved right of the progress column for touch hardware with a fine primary pointer.
+- `src/miquang/gameplay/ui.js`: lives read `♥♥♡ 2/3 · Mạng chung cả đội`. `#mq-progress` yields during capture and after the round finishes, as the guide already did, so nothing in this column sits over the capture face. Progress shows only the part of a step label before ` — `, so `Bếp · Đang nấu` stays on one line.
+- Not changed: selector logic, `input.js`, button `data-act` routing, voice, capture rendering.
+
+### Verification
+
+`node tools/claude-v2-guidance/touch-layout-fixture.mjs` uses the real `index.html`, `style.css`, `GameplayUI` and `Input`, and reducer-produced states. 16 viewports (phone landscape down to 800x270, portrait down to 320, tablets, desktop, a fine-pointer touch hybrid, notch insets through CDP), 7 HUD states each, including six long items, a 12.345.000 ₫ wallet and the last life.
+
+- Asserts measured rects: MIC and II against each other, progress rows, team, guide, route panel, inventory, notice, map buttons and REC text; 44 px targets; safe areas for the in-scope elements; hit tests at button centres; capture, recovery and finished-round yield.
+- Real touch taps reach `Input` as `mute` and `menu`, and only those. `V` and `P` route on keyboard. In a modal, MIC behind it cannot be hit and a tap there does not toggle the mic; Tab stays inside; Escape closes and restores input. Pause and end actions stay reachable above the touch layer.
+- Same checks against the old stylesheet (`TOUCH_FIXTURE_CSS`): 800 failures of 6582, including every overlap above. With this change: 0 failures, 5 known limits below.
+
+Committed `touch-*.png` carry a visible `WebGL-disabled` label.
+
+### Known limits and out-of-scope findings
+
+Recorded by the fixture rather than counted as failures:
+
+- 800x270 with the keyboard up (135 px layout height): the sticky dialog header overlaps the focused field. `#mq-dialog` is out of scope; `scroll-padding-top` on it would fix this. Keyboard height is approximated by shrinking the layout viewport, not a real on-screen keyboard.
+- Open `#route-panel` meets `#mq-progress` at portrait 320, 360 and 390 (four viewports with the notch variant). Moving progress caused this at 360 and 390; at 320 they already met. Coarse portrait sits behind the `#rotate` notice in game.
+
+Outside the CSS scope given to C6, measured or seen in the fixture and left alone:
+
+- With notch insets, `#mq-team`, `#hud #inv`, `#nav-guide` and `#feed` stay at fixed offsets outside the safe area. `#mq-team` holds the lives and wallet, so this one matters most.
+- On tablets and the touch hybrid, the thumb buttons cover `#btn-map` and `#btn-inventory` at the bottom right (`touch-tablet-landscape-sell.png`).
+- At 568x320 and 800x270, `#feed` overlaps `#btn-map`, and at 568x320 a very long wallet runs under `#inv`.
+
+Still unverified: the real Game on a phone, real safe areas, real on-screen keyboards, contrast over the lit city. C5 recovery copy is unchanged: the `ui.js` inventory note still says items return to the first cash point, and needs updating when C5 sends the new wording.

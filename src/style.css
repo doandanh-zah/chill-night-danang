@@ -575,16 +575,18 @@ select:focus {
   height: 90px;
   border-radius: 16px;
 }
+/* Fine primary pointer with touch hardware: right of the progress column, whose
+   width is capped at min(360px, 70vw). Phones and tablets use the coarse rules. */
 .t-mic {
-  left: max(16px, env(safe-area-inset-left));
-  top: calc(max(12px, env(safe-area-inset-top)) + 40px);
+  left: calc(max(18px, env(safe-area-inset-left)) + min(360px, 70vw) + 8px);
+  top: 100px;
   width: 52px;
   height: 52px;
   font-size: 16px;
 }
 .t-menu {
-  left: calc(max(16px, env(safe-area-inset-left)) + 62px);
-  top: calc(max(12px, env(safe-area-inset-top)) + 43px);
+  left: calc(max(18px, env(safe-area-inset-left)) + min(360px, 70vw) + 70px);
+  top: 103px;
   width: 46px;
   height: 46px;
 }
@@ -871,3 +873,48 @@ body.ingame #scan{display:none}
 #objective.mq-guide .mq-guide-hint{font-size:12px;color:#b9c8d2}
 @media(max-width:700px),(max-height:520px){#objective.mq-guide{gap:2px}#objective.mq-guide .mq-guide-title{font-size:14px}#objective.mq-guide .mq-guide-detail{font-size:12px}#objective.mq-guide .mq-guide-next{font-size:12px}#objective.mq-guide .mq-guide-tag,#objective.mq-guide .mq-guide-hint{font-size:11px}}
 @media(max-width:700px) and (min-height:521px){#objective.mq-guide{width:min(340px,calc(100vw - 20px));max-width:none}}
+#mq-progress.mq-progress-yield{visibility:hidden}
+
+/* Touch top lane. --row pins MIC and II below the attribution line, while
+   #mq-progress kept its own fixed left and top, so both occupied one rectangle.
+   Progress now starts after the two buttons and shares their row. The later .tbtn
+   rule sizes both at --s while their offsets used --btn, so MIC also overlapped
+   II; one size now drives both. --ui can shrink --s below 44px, these do not. */
+@media (pointer: coarse) {
+  #hud, #touch {
+    --mq-tap: max(44px, var(--s));
+    --mq-row: var(--row);
+    --mq-lane: calc(var(--L) + 2 * (var(--mq-tap) + var(--gap)));
+  }
+  .t-mic, .t-menu { top: var(--mq-row); width: var(--mq-tap); height: var(--mq-tap); }
+  .t-menu { left: calc(var(--L) + var(--mq-tap) + var(--gap)); }
+  #mq-progress { left: var(--mq-lane); top: var(--mq-row); max-width: min(360px, calc(100vw - var(--mq-lane) - var(--R))); }
+  #objective.mq-guide { left: var(--L); top: calc(var(--mq-row) + 90px); }
+}
+/* Tablets keep the taller team row, which ends below the phone-sized --row. */
+@media (pointer: coarse) and (min-height: 521px) {
+  #hud, #touch { --mq-row: max(var(--row), 92px); }
+}
+@media (pointer: coarse) and (max-height: 520px) {
+  /* Right edge stops short of the inventory and notice columns. */
+  #mq-progress { max-width: min(360px, calc(65vw - 16px - var(--mq-lane))); }
+  #objective.mq-guide { top: calc(var(--mq-row) + var(--mq-tap) + 8px); max-width: min(50vw, calc(100vw - var(--L) - 313px)); }
+}
+/* In-app browsers: keep the task itself; the map and route panels need the height. */
+@media (pointer: coarse) and (max-height: 340px) {
+  #objective.mq-guide .mq-guide-tag, #objective.mq-guide .mq-guide-hint, #objective.mq-guide .mq-guide-next { display: none; }
+}
+@media (pointer: coarse) and (max-height: 300px) {
+  #objective.mq-guide .mq-guide-detail { display: none; }
+}
+@media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
+  #hud, #touch { --mq-row: min(var(--row), 150px); }
+  #objective.mq-guide { top: calc(var(--mq-row) + 78px); }
+}
+/* 320px wide: the inventory column reaches 168px with six long names and the map
+   buttons sit mid-screen, so the row drops and the card keeps only the task. */
+@media (pointer: coarse) and (max-width: 340px) and (orientation: portrait) {
+  #hud, #touch { --mq-row: 172px; }
+  #objective.mq-guide { width: 165px; }
+  #objective.mq-guide .mq-guide-tag, #objective.mq-guide .mq-guide-hint, #objective.mq-guide .mq-guide-next, #objective.mq-guide .mq-guide-detail { display: none; }
+}
