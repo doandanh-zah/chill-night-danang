@@ -1,0 +1,170 @@
+// --prepare/default is CPU-only; no browser/Vite import, HTTP or listener.
+import {execFileSync,execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
+import {PLAN,requireEightGrant,parseProcessTree,resourceStop,meshReady,assessEight,releasedOwned} from './s03-eight-policy.mjs';
+import {installEightTransport,installEightGameObserver} from './s03-eight-observer.mjs';
+import {bounded,validateFixturePlan,sha256} from './s04-render/capture-game-policy.mjs';
+import {createProbeSupervisor,publicStaticAssetPath} from './s03-production-recorder.mjs';
+const exec=promisify(execFile);
+export async function runEight(env=process.env){
+ const ref=requireEightGrant(env),root=resolve(env.S03_EIGHT_SOURCE_ROOT),scope=env.S03_EIGHT_SCOPE,relayMode=env.S03_EIGHT_RELAY_MODE;
+ if(process.platform!=='darwin')throw Error('Reviewed RAM/native-Metal policy requires macOS');
+ const git=(...a)=>execFileSync('git',a,{cwd:root,encoding:'utf8'});
+ const frozen=()=>{if(git('rev-parse','HEAD').trim()!==ref)throw Error('Frozen HEAD changed');git('diff','--exit-code','HEAD','--');
+  if(git('ls-files','--others','--exclude-standard','--','src','public','tools','index.html').trim())throw Error('Untracked served source');};
+ frozen();if(fileURLToPath(import.meta.url)!==resolve(root,'tools/s03-eight-actual.mjs'))throw Error('Execute runner from source freeze');
+ const bytes=await readFile(env.S03_EIGHT_FIXTURE_PLAN);if(sha256(bytes)!==env.S03_EIGHT_FIXTURE_SHA256)throw Error('Fixture hash mismatch');
+ const fixture=JSON.parse(bytes),network=validateFixturePlan(fixture);
+ if(fixture.rotationResume||network.origin!=='http://127.0.0.1:60440'||network.serviceUrl!=='http://127.0.0.1:60441')throw Error('Reviewed local fixture only; no TTL adapter');
+ if(Number(execFileSync('sysctl',['-n','hw.memsize'],{encoding:'utf8'}))<PLAN.minHostBytes)throw Error('At least16GiB host RAM required');
+ const out=resolve(env.S03_EIGHT_OUT);if(out===root||out.startsWith(root+'/'))throw Error('Output outside source required');
+ await mkdir(out,{recursive:false});await writeFile(resolve(out,'ATTEMPT-STARTED'),ref+'\n',{flag:'wx'});
+ const report={plan:PLAN,sourceRef:ref,scope,relayMode,fixtureSha256:sha256(bytes),harnessHashes:{},startedAt:new Date().toISOString(),
+  passed:false,gpuLaunched:false,contextsCreated:0,actualGamesStarted:0,httpBytes:0,rtcBytes:0,maxRssBytes:0,minMemoryFreePercent:100,
+  pageErrors:0,issues:[],stills:[],cleanup:{},samples:[],sourceHashes:{}};
+ for(const file of['tools/s03-eight-actual.mjs','tools/s03-eight-observer.mjs','tools/s03-eight-policy.mjs','tools/s03-production-recorder.mjs','tools/s04-render/capture-game-policy.mjs',PLAN.ownershipHelper])report.harnessHashes[file]=sha256(await readFile(resolve(root,file)));
+ const{createOwnedProcesses}=await import(pathToFileURL(resolve(root,PLAN.ownershipHelper)).href);
+ const {createReadStream}=await import('node:fs');const{createHash}=await import('node:crypto');
+ for(const file of git('ls-files','-z','src','public','index.html','package.json','package-lock.json').split('\0').filter(Boolean)){
+  const h=createHash('sha256');for await(const part of createReadStream(resolve(root,file)))h.update(part);report.sourceHashes[file]=h.digest('hex');
+ }
+ let vite,server,browser,owned,pendingLaunch,ownershipError,ended=false,stage='preflight',hostToken,tokenRead,monitor,deadlineTimer,wallTimer,monitorBusy=false,active=true,abort;
+ const contexts=[],pages=[],observedPages=[],started=Date.now(),deadline=started+PLAN.scenarioMs;let telemetryBusy=false,lastFrozenCheck=0;
+ const failure=new Promise((_,reject)=>{abort=code=>{if(active)reject(Error(code));};});failure.catch(()=>{});
+ const ownershipSnapshot=()=>{if(!owned)return null;try{return owned.snapshot();}catch{ownershipError='ownership-snapshot-failed';return null;}};
+ const killOwned=()=>{try{if(owned)report.cleanup.killedOwned=owned.kill();}catch{ownershipError='owned-kill-failed';}};
+ const killResource=code=>{report.resourceStop??={code,atMs:Date.now()-started};ownershipSnapshot();killOwned();abort(code);};
+ const remaining=(ms=10000)=>{if(ended||Date.now()>=deadline)throw Error('scenario-deadline');return Math.min(ms,deadline-Date.now());};
+ const task=(fn,ms=10000,label=stage)=>Promise.race([bounded(Promise.resolve().then(()=>{remaining();stage=label;return fn();}),remaining(ms),label+'-timeout'),failure]);
+ const probe=createProbeSupervisor({maxGapMs:PLAN.probeGapMs,run:async()=>{
+  const rows=[];for(let i=0;i<observedPages.length;i+=2)rows.push(...await Promise.all(observedPages.slice(i,i+2).map(p=>p.evaluate(()=>window.__s03EightGame?.read()??window.__s03EightTransport.read()))));return rows;
+ }});
+ const sample=async()=>{
+  const read=await task(()=>probe.take(500),1000,'observation');
+  if(read.status==='error'||read.status==='gap')throw Error('native-observation-unavailable');
+  if(!read.last)return null;
+  const rows=read.last.value;report.rtcBytes=Math.max(report.rtcBytes,rows.reduce((n,r)=>n+(r.bytes||0),0));
+  if(report.rtcBytes>=PLAN.rtcStop)killResource('rtc-stop');return rows;
+ };
+ const wait=async(predicate,ms,label)=>{
+  const until=Math.min(deadline,Date.now()+ms);while(Date.now()<until){const rows=await sample();if(rows&&predicate(rows))return rows;
+   await task(()=>new Promise(r=>setTimeout(r,250)),500,label);}
+  throw Error(label+'-timeout');
+ };
+ const resourceCheck=async()=>{
+  if(monitorBusy||ended)return;monitorBusy=true;
+  try{
+   if(Date.now()-lastFrozenCheck>5000){frozen();lastFrozenCheck=Date.now();report.sourceGuardChecks=(report.sourceGuardChecks||0)+1;}
+   const result=await Promise.all([exec('ps',['-axo','pid=,ppid=,rss='],{timeout:1000,maxBuffer:2*1024**2}),exec('memory_pressure',['-Q'],{timeout:1000,maxBuffer:16384})]);
+   const free=Number(/memory free percentage:\s*(\d+)%/.exec(result[1].stdout)?.[1]);
+   const liveOwned=server?ownershipSnapshot():[];if(server&&liveOwned===null)throw Error('ownership-unavailable');
+   const rss=(server?parseProcessTree(result[0].stdout,server.process().pid,liveOwned.map(r=>r.pid)):0)+process.memoryUsage().rss;
+   report.maxRssBytes=Math.max(report.maxRssBytes,rss);report.minMemoryFreePercent=Math.min(report.minMemoryFreePercent,free);
+   const stop=resourceStop({httpBytes:report.httpBytes,rtcBytes:report.rtcBytes,rssBytes:rss,memoryFreePercent:free});if(stop)killResource(stop);
+  }catch{if(!ended)killResource('resource-observation-failed');}finally{monitorBusy=false;}
+ };
+ const signal=()=>abort('operator-stop');process.once('SIGTERM',signal);process.once('SIGINT',signal);
+ wallTimer=setTimeout(()=>{ended=true;active=false;clearInterval(monitor);killOwned();try{vite?.httpServer?.closeAllConnections();}catch{}
+  report.passed=false;report.cleanup.hardWall=true;report.cleanup.ownedSurvivors=ownershipSnapshot();report.cleanup.gpuReleased=false;
+  void Promise.all([writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2)),writeFile(resolve(out,'GPU-DONE.json'),JSON.stringify({status:'cleanup-required',sourceRef:ref,...report.cleanup}))]).finally(()=>process.exit(1));setTimeout(()=>process.exit(1),1000).unref();
+ },PLAN.scenarioMs+PLAN.cleanupMs);
+ try{
+  deadlineTimer=setTimeout(()=>abort('scenario-deadline'),PLAN.scenarioMs);
+  await resourceCheck();if(report.resourceStop)throw Error(report.resourceStop.code);
+  const ready=await task(()=>fetch(network.serviceUrl+'/readyz',{signal:AbortSignal.timeout(3000)}).then(r=>r.json()),3500,'fixture-readiness');
+  if(!ready.ready||!ready.relayReady)throw Error('fixture-not-relay-ready');
+  const{createServer}=await task(()=>import('vite'));
+  vite=await task(()=>createServer({root,configFile:false,envFile:false,logLevel:'error',cacheDir:resolve(out,'vite-cache'),
+   define:{'import.meta.env.VITE_NETWORK_URL':JSON.stringify(network.serviceUrl)},server:{host:'127.0.0.1',port:network.port,strictPort:true,hmr:false}}));await task(()=>vite.listen());
+  const{chromium}=await task(()=>import('playwright'));
+  report.gpuLaunchAttempted=true;
+  pendingLaunch=chromium.launchServer({headless:true,timeout:remaining(15000),args:['--enable-gpu','--ignore-gpu-blocklist','--use-angle=metal',
+   '--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required',
+   '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']}).then(s=>{
+    server=s;report.gpuLaunched=true;const ns=s.process().spawnargs.find(a=>a.startsWith('--user-data-dir='))?.slice('--user-data-dir='.length);
+    report.browserNamespace=ns??null;owned=createOwnedProcesses(s.process().pid,ns??'');
+    if(!ns)ownershipError='browser-namespace-missing';if(!ownershipSnapshot()?.some(r=>r.pid===s.process().pid))ownershipError='initial-ownership-missing';
+    if(ended)killOwned();return s;
+   });
+  await task(()=>pendingLaunch,16000,'native-launch');if(ownershipError)throw Error(ownershipError);
+  report.gpuLaunched=true;browser=await task(()=>chromium.connect(server.wsEndpoint(),{timeout:remaining()}));
+  monitor=setInterval(()=>{if(ended||telemetryBusy)return;telemetryBusy=true;
+   (async()=>{await resourceCheck();if(observedPages.length&&!ended)await sample();})().catch(()=>{if(!ended)abort('telemetry-unavailable');}).finally(()=>{telemetryBusy=false;});},1000);
+  // Sequential title boot/admission bounds simultaneous asset downloads and GPU compile.
+  for(let i=0;i<8;i++){
+   const c=await task(()=>browser.newContext({viewport:PLAN.viewport,deviceScaleFactor:1,permissions:['microphone'],serviceWorkers:'block'}));contexts.push(c);report.contextsCreated=contexts.length;
+   await task(()=>c.addInitScript(installEightTransport,{forceRelay:relayMode==='required-relay'}));
+   const p=await task(()=>c.newPage());pages.push(p);p.on('pageerror',()=>{report.pageErrors++;abort('page-error');});
+   p.on('requestfailed',r=>{if(report.issues.length<100)report.issues.push({actor:i,stage,kind:'requestfailed',assetPath:publicStaticAssetPath(r.url(),network.origin)});});
+   p.on('response',r=>{if(i===0&&r.url()===network.serviceUrl+'/api/rooms'&&r.request().method()==='POST'&&r.status()===201)tokenRead=r.json().then(b=>{hostToken=b.token;}).catch(()=>{});});
+   const cdp=await task(()=>c.newCDPSession(p)),sizes=new Map();await task(()=>cdp.send('Network.enable'));
+   const meter=(id,n,final)=>{const old=sizes.get(id)||0,next=final?Math.max(old,n):old+n;sizes.set(id,next);report.httpBytes+=next-old;if(report.httpBytes>=PLAN.httpStop)killResource('http-stop');};
+   cdp.on('Network.dataReceived',e=>meter(e.requestId,Math.max(0,e.encodedDataLength||0),false));cdp.on('Network.loadingFinished',e=>meter(e.requestId,Math.max(0,e.encodedDataLength||0),true));
+   await task(()=>p.goto(network.origin,{waitUntil:'domcontentloaded',timeout:remaining(25000)}),25000,'title-'+i);
+   await task(()=>p.locator('#title.show').waitFor({timeout:remaining(25000)}),25000,'title-ready-'+i);
+   observedPages.push(p);
+   await task(()=>p.locator('#name').fill('S03 '+i,{timeout:remaining()}));
+   if(i===0){await task(()=>p.locator('#btn-host').click({timeout:remaining()}));await task(()=>p.locator('#lobby.show').waitFor({timeout:remaining(20000)}),20000,'host-lobby');}
+   else{const code=(await task(()=>pages[0].locator('#lobby-code').textContent())).trim();await task(()=>p.locator('#code').fill(code));await task(()=>p.locator('#btn-join').click());}
+   await task(()=>p.waitForFunction(count=>document.querySelectorAll('#lobby-players li').length===count,i+1,{timeout:remaining(15000)}),15000,'admission-'+i);
+   await resourceCheck();if(report.resourceStop)throw Error(report.resourceStop.code);
+  }
+  report.nativeRenderers=[];
+  for(const p of pages){const renderer=await task(()=>p.evaluate(()=>{const gl=window.__cnd.post.renderer.getContext(),d=gl.getExtension('WEBGL_debug_renderer_info');return{renderer:gl.getParameter(d?d.UNMASKED_RENDERER_WEBGL:gl.RENDERER),lost:gl.isContextLost()};}));
+   report.nativeRenderers.push(renderer);if(renderer.lost||!/Metal/.test(renderer.renderer)||/SwiftShader|llvmpipe|software/i.test(renderer.renderer))throw Error('native-Metal-required');}
+  for(const p of pages)await task(()=>p.locator('#btn-mic').click({timeout:remaining()}),5000,'enable-fake-mic');
+  report.lobbyMesh=await wait(rows=>rows.length===8&&rows.every(r=>r.micLiveCount>=1&&r.pcs.filter(p=>p.kind==='audio'&&p.state==='connected'&&p.sent>0&&p.received>0&&
+   (relayMode!=='required-relay'||p.local==='relay'&&p.remote==='relay')).length===7),20000,'lobby-audio-mesh');
+  await task(()=>pages[0].locator('#btn-start').click(),5000,'start-eight-games');
+  for(const p of pages){await task(()=>p.waitForFunction(()=>window.__cnd?.game?.started,null,{timeout:remaining(30000)}),30000,'actual-game-start');
+   await task(()=>p.evaluate(installEightGameObserver),3000,'observe-actual-game');report.actualGamesStarted++;}
+  const relayRequired=relayMode==='required-relay';
+  await wait(rows=>meshReady(rows,relayRequired),20000,'full-mesh');
+  let index=1;
+  // Require a fresh single-flight sample before fault, not cached lobby/mesh data.
+  const now=Date.now();report.before=await wait(rows=>meshReady(rows,relayRequired)&&rows.every(r=>r.at>=now&&!r.faceActive&&r.seconds>=2&&r.revision>1&&r.frames>0),10000,'pre-fault');
+  report.fault={index,...await task(()=>pages[index].evaluate(()=>window.__s03EightGame.closeGuestLink()),2000,'one-guest-close')};
+  let admittedAt;
+  report.after=await wait(rows=>{
+   if(rows.length!==8||rows.some(r=>!r.sameGame||r.destroyed||r.closed||r.rejects||r.hostLost||r.finished))throw Error('actual-game-or-resume-failed');
+   if(!admittedAt&&rows[index].validStarts===1&&rows[0].readyPeers.includes(rows[index].id))admittedAt=Date.now();
+   if(!admittedAt||Date.now()-admittedAt<PLAN.settleMs)return false;
+   report.assessment=assessEight({...report,after:rows});return report.assessment.passed;
+  },20000,'post-resume');
+  for(const i of[0,index,index===7?6:7]){const name='actual-game-'+i+'.png';await task(()=>pages[i].screenshot({path:resolve(out,name),timeout:remaining(1500)}),1500,'still');report.stills.push(name);}
+  report.passed=report.assessment.passed&&report.pageErrors===0;
+ }catch(error){report.failure={stage,code:/^[a-z0-9-]{1,80}$/.test(error.message)?error.message:'stage-failed'};}
+ finally{
+  ended=true;active=false;clearTimeout(deadlineTimer);clearInterval(monitor);probe.stop();process.off('SIGTERM',signal);process.off('SIGINT',signal);
+  report.scenarioMs=Date.now()-started;const clean=Date.now();
+  const cleanupGuard=setTimeout(()=>{report.cleanup.forcedDeadline=true;killOwned();try{vite?.httpServer?.closeAllConnections();}catch{}},PLAN.cleanupMs-1000);cleanupGuard.unref();
+  if(pendingLaunch&&!server)await bounded(pendingLaunch,2000,'launch-settlement').catch(()=>{ownershipError='launch-ownership-unconfirmed';});ownershipSnapshot();
+  await Promise.all(pages.map(p=>bounded(p.evaluate(()=>window.__s03EightGame?.stop()),500,'observer-stop').catch(()=>{})));
+  report.cleanup.ui=await Promise.all(pages.map(p=>bounded(p.evaluate(()=>{const id=document.getElementById('lobby')?.classList.contains('show')?'btn-leave':'btn-quit';document.getElementById(id)?.click();return id;}),1000,'ui-quit').catch(()=>null)));
+  if(tokenRead)await bounded(tokenRead,500,'host-token').catch(()=>{});
+  if(hostToken)report.cleanup.hostLeaseRevoked=await fetch(network.serviceUrl+'/api/session',{method:'DELETE',headers:{Authorization:'Bearer '+hostToken},signal:AbortSignal.timeout(3000)}).then(r=>[204,401].includes(r.status),()=>false);hostToken=undefined;
+  report.cleanup.media=await Promise.all(pages.map(p=>bounded(p.evaluate(()=>window.__s03EightTransport.read()),1000,'media-cleanup').then(r=>({allTracksEnded:r.allTracksEnded,allPcsClosed:r.allPcsClosed})).catch(()=>({unavailable:true}))));
+  report.cleanup.contexts=await Promise.all(contexts.map(c=>bounded(c.close(),5000,'context-close').then(()=>true,()=>false)));
+  if(server){await bounded(server.close(),3000,'browser-close').catch(()=>killOwned());const p=server.process();report.cleanup.browserExited=p.exitCode!==null||p.signalCode!==null;}
+  if(ownershipSnapshot()?.length)killOwned();await new Promise(r=>setTimeout(r,250));
+  report.cleanup.ownedSurvivors=ownershipSnapshot();report.cleanup.ownedHistory=owned?.history()??[];report.cleanup.ownershipError=ownershipError??null;
+  if(vite)report.cleanup.viteClosed=await bounded(vite.close(),3000,'vite-close').then(()=>true,()=>false);
+  try{frozen();report.sourceStillFrozen=true;}catch{report.sourceStillFrozen=false;}
+  report.cleanup.ms=Date.now()-clean;clearTimeout(cleanupGuard);
+  report.cleanup.gpuReleased=releasedOwned({attempted:report.gpuLaunchAttempted,tracked:!!owned,ownershipError,survivors:owned?report.cleanup.ownedSurvivors:report.gpuLaunchAttempted?null:[],viteClosed:!vite||report.cleanup.viteClosed===true});
+  report.eightActualGames=report.actualGamesStarted===8&&report.after?.length===8&&report.after.every(r=>r.sameGame&&!r.destroyed);
+  report.passed&&=report.scenarioMs<=PLAN.scenarioMs&&report.cleanup.ms<=PLAN.cleanupMs&&!report.cleanup.forcedDeadline&&report.sourceStillFrozen&&
+   contexts.length===8&&report.actualGamesStarted===8&&report.cleanup.contexts.every(Boolean)&&report.cleanup.gpuReleased===true&&report.cleanup.viteClosed===true&&report.cleanup.hostLeaseRevoked===true&&
+   !report.resourceStop&&report.minMemoryFreePercent>=PLAN.minMemoryFreePercent&&report.cleanup.media.every(m=>m.allTracksEnded&&m.allPcsClosed)&&report.httpBytes<=PLAN.httpBytes&&report.rtcBytes<=PLAN.rtcBytes&&report.maxRssBytes<=PLAN.rssBytes;
+  await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(resolve(out,'GPU-DONE.json'),JSON.stringify({status:report.cleanup.gpuReleased?'released':'cleanup-required',sourceRef:ref,...report.cleanup},null,2)+'\n');clearTimeout(wallTimer);
+  console.log(JSON.stringify({passed:report.passed,artifact:resolve(out,'report.json'),gpuReleased:report.cleanup.gpuReleased}));
+ }
+ return report.passed;
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ if(!process.argv.includes('--run'))console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,serversStarted:false,plan:PLAN},null,2));
+ else runEight().then(ok=>{process.exitCode=ok?0:1;}).catch(e=>{console.error(e.message);process.exitCode=1;});
+}

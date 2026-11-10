@@ -72,6 +72,8 @@ test('launch grant fails closed and prepare starts no browser, HTTP or server', 
   assert.throws(() => requireGrant({}));
   assert.throws(() => requireGrant({ ...env, S03_RESUME_GPU_GRANT: 'c'.repeat(40) }));
   assert.equal(requireGrant(env), ref);
+  assert.equal(requireGrant({...env,S03_RESUME_SCOPE:'resume-history'}),ref);
+  assert.throws(()=>requireGrant({...env,S03_RESUME_SCOPE:'invalid'}));
   const tool = new URL('../tools/s03-induced-resume.mjs', import.meta.url);
   const prepared = JSON.parse(execFileSync(process.execPath, [tool.pathname, '--prepare'], { encoding: 'utf8' }));
   assert.equal(prepared.gpuLaunched, false); assert.equal(prepared.httpSent, false); assert.equal(prepared.serversStarted, false);
