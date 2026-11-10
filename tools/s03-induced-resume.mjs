@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bounded, validateFixturePlan } from './s04-render/capture-game-policy.mjs';
 
 export const PLAN = Object.freeze({ kind: 'induced data-link resume', contexts: 2, attempts: 1,
@@ -12,6 +12,7 @@ export const PLAN = Object.freeze({ kind: 'induced data-link resume', contexts: 
   boundary: 'Local DEV actual Game with real broker fixture. No natural ICE-rotation, WAN, eight-player or human-audio claim.' });
 const sha = value => createHash('sha256').update(value).digest('hex');
 export function requireGrant(env) {
+  if(env.S03_RESUME_SCOPE!==undefined&&!['resume','resume-history'].includes(env.S03_RESUME_SCOPE))throw Error('Unknown two-context resume scope');
   const ref = env.S03_RESUME_SOURCE_REF;
   if (!/^[a-f0-9]{40}$/.test(ref ?? '') || env.S03_RESUME_GPU_GRANT !== ref)
     throw Error('Fresh S03_RESUME_GPU_GRANT equal to exact S03_RESUME_SOURCE_REF required');
@@ -142,14 +143,19 @@ export async function run(env = process.env) {
   await writeFile(resolve(out, 'ATTEMPT-STARTED'), sourceRef + '\n', { flag: 'wx' });
   const report = { plan: PLAN, sourceRef, fixtureSha256: sha(fixtureBytes), harnessSha256: sha(await readFile(fileURLToPath(import.meta.url))),
     startedAt: new Date().toISOString(), gpuLaunched: false, passed: false, pageErrors: 0, cleanup: {} };
-  let vite, server, browser, hostToken, tokenRead, ended = false, stage = 'initialization';
+  const ownershipHelper='tools/s01-rotation/owned-processes.mjs';
+  const{createOwnedProcesses}=await import(pathToFileURL(resolve(sourceRoot,ownershipHelper)).href);
+  report.ownershipHelperSha256=sha(await readFile(resolve(sourceRoot,ownershipHelper)));
+  let vite, server, browser, hostToken, tokenRead, owned, ownershipError, pendingLaunch, ended = false, stage = 'initialization';
+  const snapshot=()=>{if(!owned)return null;try{return owned.snapshot();}catch{ownershipError='ownership-snapshot-failed';return null;}};
+  const killOwned=()=>{try{if(owned)report.cleanup.killedOwned=owned.kill();}catch{ownershipError='owned-kill-failed';}};
   const pages = [], contexts = [], started = Date.now(), deadline = started + PLAN.scenarioMs;
   const remaining = (max = 10000) => {
     if (ended || Date.now() >= deadline) throw Error('120-second scenario stopped');
     return Math.min(max, deadline - Date.now());
   };
   const task = (fn, max, label) => bounded(Promise.resolve().then(() => { remaining(); stage = label; return fn(); }), remaining(max), label);
-  const observe = () => Promise.all(pages.map(p => task(() => p.evaluate(() => window.__s03InducedResume.read()), 2000, 'observation')));
+  const observe = () => {if(owned&&snapshot()===null)throw Error('ownership-unavailable');return Promise.all(pages.map(p => task(() => p.evaluate(() => window.__s03InducedResume.read()), 2000, 'observation')));};
   const pause = () => task(() => new Promise(r => setTimeout(r, PLAN.sampleMs)), 200, 'sample gap');
   try {
     const { createServer } = await task(() => import('vite'), 10000, 'Vite import');
@@ -158,10 +164,14 @@ export async function run(env = process.env) {
       server: { host: '127.0.0.1', port: network.port, strictPort: true, hmr: false } }), 5000, 'Vite create');
     await task(() => vite.listen(), 5000, 'Vite listen');
     const { chromium } = await task(() => import('playwright'), 10000, 'Playwright import');
-    server = await task(() => chromium.launchServer({ headless: true, timeout: remaining(15000), args: [
+    report.gpuLaunchAttempted=true;
+    pendingLaunch=chromium.launchServer({ headless: true, timeout: remaining(15000), args: [
       '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal', '--autoplay-policy=no-user-gesture-required',
       '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-    ] }), 15000, 'Chromium launch');
+    ] }).then(s=>{server=s;report.gpuLaunched=true;const ns=s.process().spawnargs.find(a=>a.startsWith('--user-data-dir='))?.slice('--user-data-dir='.length);
+      report.browserNamespace=ns??null;owned=createOwnedProcesses(s.process().pid,ns??'');if(!ns||!snapshot()?.some(r=>r.pid===s.process().pid))ownershipError='launch-ownership-unconfirmed';
+      if(ended)killOwned();return s;});
+    await task(()=>pendingLaunch,16000,'Chromium launch');if(ownershipError)throw Error(ownershipError);
     report.gpuLaunched = true;
     browser = await task(() => chromium.connect(server.wsEndpoint(), { timeout: remaining() }), 10000, 'browser connect');
     for (let i = 0; i < 2; i++) {
@@ -194,7 +204,11 @@ export async function run(env = process.env) {
     await click(0, '#btn-start');
     await Promise.all(pages.map(p => task(() => p.waitForFunction(() => window.__cnd?.game?.started, null, { timeout: remaining(35000) }), 35000, 'actual Game start')));
     await Promise.all(pages.map((p, i) => task(() => p.evaluate(installObserver, i === 0 ? 'host' : 'guest'), 3000, 'observer install')));
-    do { report.before = await observe(); if (report.before.every(r => r.seconds >= 5 && !r.faceActive && r.audioReady && r.visible)) break; await pause(); } while (remaining());
+    report.scope=env.S03_RESUME_SCOPE??'resume';
+    do { report.before = await observe();
+      const history=report.scope!=='resume-history'||report.before[1].ledger.some(e=>e.actor==='guest'&&e.reason==='ghost_capture');
+      if (history&&report.before.every(r => r.seconds >= 5 && !r.faceActive && r.audioReady && r.visible)) break; await pause();
+    } while (remaining());
     assertFrozen();
     report.fault = await task(() => pages[1].evaluate(() => window.__s03InducedResume.closeGuestLink()), 2000, 'single guest conn.close');
     let resumedAt;
@@ -207,7 +221,7 @@ export async function run(env = process.env) {
       if (resumedAt && Date.now() - resumedAt >= 5000) {
         report.continued = rows;
         report.assessment = assessResume({ ...report, faultCount: report.fault.faultCount });
-        if (report.assessment.passed) { report.passed = report.pageErrors === 0; break; }
+        if (report.assessment.passed&&(report.scope!=='resume-history'||report.assessment.oldCaptureHistory==='observed-no-replay')) { report.passed = report.pageErrors === 0; break; }
       }
       await pause();
     }
@@ -218,6 +232,8 @@ export async function run(env = process.env) {
   } finally {
     ended = true; report.scenarioWallMs = Date.now() - started;
     const cleanupAt = Date.now();
+    const cleanupGuard=setTimeout(()=>{report.cleanup.forcedDeadline=true;killOwned();try{vite?.httpServer?.closeAllConnections();}catch{}},PLAN.cleanupMs-1000);cleanupGuard.unref();
+    if(pendingLaunch&&!server)await bounded(pendingLaunch,2000,'launch settlement').catch(()=>{ownershipError='launch-ownership-unconfirmed';});snapshot();
     report.last = await Promise.all(pages.map(p => bounded(p.evaluate(() => window.__s03InducedResume?.read() ?? null), 500, 'final observation').catch(() => null)));
     await Promise.all(pages.map(p => bounded(p.evaluate(() => window.__s03InducedResume?.stop()), 500, 'stop observer').catch(() => {})));
     report.cleanup.uiReturnedToTitle = await Promise.all(pages.map(p => bounded((async () => {
@@ -234,19 +250,22 @@ export async function run(env = process.env) {
     hostToken = undefined;
     report.cleanup.contextsClosed = await Promise.all(contexts.map(c => bounded(c.close(), 5000, 'context close').then(() => true, () => false)));
     if (server) {
-      await bounded(server.close(), 3000, 'server close').catch(async () => {
-        await bounded(server.kill(), 1000, 'server kill').catch(() => server.process()?.kill('SIGKILL'));
-      });
+      await bounded(server.close(), 3000, 'server close').catch(()=>killOwned());
       const proc = server.process(); report.cleanup.browserExited = !!proc && (proc.exitCode !== null || proc.signalCode !== null);
     }
     if (vite) report.cleanup.viteClosed = await bounded(vite.close(), 3000, 'Vite close').then(() => true, () => false);
+    if(snapshot()?.length)killOwned();await new Promise(r=>setTimeout(r,250));
+    report.cleanup.ownedSurvivors=snapshot();report.cleanup.ownedHistory=owned?.history()??[];report.cleanup.ownershipError=ownershipError??null;
+    report.cleanup.gpuReleased=!ownershipError&&(!report.gpuLaunchAttempted||!!owned&&Array.isArray(report.cleanup.ownedSurvivors)&&report.cleanup.ownedSurvivors.length===0)&&(!vite||report.cleanup.viteClosed===true);
     try { assertFrozen(); report.sourceStillFrozen = true; } catch { report.sourceStillFrozen = false; }
     report.cleanup.wallMs = Date.now() - cleanupAt;
+    clearTimeout(cleanupGuard);
     report.passed &&= report.scenarioWallMs <= PLAN.scenarioMs && report.cleanup.wallMs <= PLAN.cleanupMs &&
-      contexts.length === 2 && report.cleanup.contextsClosed.every(Boolean) && report.cleanup.browserExited &&
+      contexts.length === 2 && report.cleanup.contextsClosed.every(Boolean) && report.cleanup.gpuReleased && !report.cleanup.forcedDeadline &&
       report.cleanup.viteClosed && report.cleanup.ownLeaseRevoked === true && report.sourceStillFrozen;
     await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
-    console.log(JSON.stringify({ passed: report.passed, gpuLaunched: report.gpuLaunched, report: resolve(out, 'report.json') }));
+    await writeFile(resolve(out,'GPU-DONE.json'),JSON.stringify({status:report.cleanup.gpuReleased?'released':'cleanup-required',sourceRef,...report.cleanup},null,2)+'\n');
+    console.log(JSON.stringify({ passed: report.passed, gpuLaunched: report.gpuLaunched, gpuReleased:report.cleanup.gpuReleased, report: resolve(out, 'report.json') }));
   }
   return report.passed;
 }
