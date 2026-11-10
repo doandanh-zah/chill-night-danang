@@ -36,9 +36,10 @@ test('parent exit alone never releases GPU ownership; children or unknown snapsh
 });
 test('exact-source scope/SSD gates and prepare refuse native work without reviewed grant',()=>{
  const base='/Volumes/ChillNightDev/test',ref='a'.repeat(40),env={S03_EIGHT_SOURCE_REF:ref,S03_EIGHT_GPU_GRANT:ref,S03_EIGHT_SCOPE:'resume',S03_EIGHT_RELAY_MODE:'observe',
-  S03_EIGHT_SOURCE_ROOT:base,S03_EIGHT_FIXTURE_PLAN:base+'/fixture.json',S03_EIGHT_FIXTURE_SHA256:'b'.repeat(64),S03_EIGHT_OUT:base+'/output',TMPDIR:base+'/tmp'};
+  S03_EIGHT_SOURCE_ROOT:base,S03_EIGHT_FIXTURE_PLAN:base+'/fixture.json',S03_EIGHT_FIXTURE_SHA256:'b'.repeat(64),S03_EIGHT_QA_BUILD:base+'/qa-build.json',S03_EIGHT_QA_SHA256:'d'.repeat(64),S03_EIGHT_OUT:base+'/output',TMPDIR:base+'/tmp'};
  assert.equal(requireEightGrant(env),ref);assert.throws(()=>requireEightGrant({}));assert.throws(()=>requireEightGrant({...env,S03_EIGHT_GPU_GRANT:'c'.repeat(40)}));
  assert.throws(()=>requireEightGrant({...env,S03_EIGHT_SCOPE:'resume-history'}));assert.throws(()=>requireEightGrant({...env,TMPDIR:'/tmp'}));
+ assert.throws(()=>requireEightGrant({...env,S03_EIGHT_QA_BUILD:undefined}));
  const tool=new URL('../tools/s03-eight-actual.mjs',import.meta.url).pathname;
  const r=spawnSync(process.execPath,[tool,'--prepare'],{env:{PATH:process.env.PATH},encoding:'utf8',timeout:5000});assert.equal(r.status,0,r.stderr);
  const p=JSON.parse(r.stdout);assert(p.prepared);assert.equal(p.gpuLaunched,false);assert.equal(p.httpSent,false);assert.equal(p.serversStarted,false);assert.equal(p.plan.actualGames,8);assert.equal(p.plan.protocolOnlyParticipants,0);

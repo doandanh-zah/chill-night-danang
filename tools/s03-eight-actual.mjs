@@ -2,11 +2,12 @@
 import {execFileSync,execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {resolve} from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve,dirname} from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';
 import {PLAN,requireEightGrant,parseProcessTree,resourceStop,meshReady,assessEight,releasedOwned} from './s03-eight-policy.mjs';
 import {installEightTransport,installEightGameObserver} from './s03-eight-observer.mjs';
 import {bounded,validateFixturePlan,sha256} from './s04-render/capture-game-policy.mjs';
 import {createProbeSupervisor,publicStaticAssetPath} from './s03-production-recorder.mjs';
+import {loadQaBuild,verifyQaPin,verifyQaFiles,safeTransferLabel,addTransfer} from './s03-eight-qa-build.mjs';
 const exec=promisify(execFile);
 export async function runEight(env=process.env){
  const ref=requireEightGrant(env),root=resolve(env.S03_EIGHT_SOURCE_ROOT),scope=env.S03_EIGHT_SCOPE,relayMode=env.S03_EIGHT_RELAY_MODE;
@@ -24,12 +25,16 @@ export async function runEight(env=process.env){
  const report={plan:PLAN,sourceRef:ref,scope,relayMode,fixtureSha256:sha256(bytes),harnessHashes:{},startedAt:new Date().toISOString(),
   passed:false,gpuLaunched:false,contextsCreated:0,actualGamesStarted:0,httpBytes:0,rtcBytes:0,maxRssBytes:0,minMemoryFreePercent:100,
   pageErrors:0,issues:[],stills:[],cleanup:{},samples:[],sourceHashes:{}};
- for(const file of['tools/s03-eight-actual.mjs','tools/s03-eight-observer.mjs','tools/s03-eight-policy.mjs','tools/s03-production-recorder.mjs','tools/s04-render/capture-game-policy.mjs',PLAN.ownershipHelper])report.harnessHashes[file]=sha256(await readFile(resolve(root,file)));
+ for(const file of['tools/s03-eight-actual.mjs','tools/s03-eight-observer.mjs','tools/s03-eight-policy.mjs','tools/s03-eight-qa-build.mjs','tools/s03-production-recorder.mjs','tools/s04-render/capture-game-policy.mjs',PLAN.ownershipHelper])report.harnessHashes[file]=sha256(await readFile(resolve(root,file)));
  const{createOwnedProcesses}=await import(pathToFileURL(resolve(root,PLAN.ownershipHelper)).href);
  const {createReadStream}=await import('node:fs');const{createHash}=await import('node:crypto');
  for(const file of git('ls-files','-z','src','public','index.html','package.json','package-lock.json').split('\0').filter(Boolean)){
   const h=createHash('sha256');for await(const part of createReadStream(resolve(root,file)))h.update(part);report.sourceHashes[file]=h.digest('hex');
  }
+ const qa=await loadQaBuild({metadataPath:env.S03_EIGHT_QA_BUILD,metadataSha256:env.S03_EIGHT_QA_SHA256,sourceRef:ref,serviceUrl:network.serviceUrl});
+ if(sha256(JSON.stringify(report.sourceHashes))!==qa.meta.sourceManifestSha256||report.harnessHashes['tools/s03-eight-qa-build.mjs']!==qa.meta.builderSha256)throw Error('Source/build content provenance mismatch');
+ report.qaBuild={kind:qa.meta.kind,label:qa.meta.label,path:qa.path,sha256:qa.metadataSha256,sourceRef:qa.meta.sourceRef,entry:qa.meta.entry,totals:qa.meta.totals};
+ report.http={bytesByClass:{},bytesByAsset:{},statuses:{},encodings:{},cache:{servedFromCache:0,disk:0,serviceWorker:0,prefetch:0}};report.entryProof=[];
  let vite,server,browser,owned,pendingLaunch,ownershipError,ended=false,stage='preflight',hostToken,tokenRead,monitor,deadlineTimer,wallTimer,monitorBusy=false,active=true,abort;
  const contexts=[],pages=[],observedPages=[],started=Date.now(),deadline=started+PLAN.scenarioMs;let telemetryBusy=false,lastFrozenCheck=0;
  const failure=new Promise((_,reject)=>{abort=code=>{if(active)reject(Error(code));};});failure.catch(()=>{});
@@ -56,7 +61,7 @@ export async function runEight(env=process.env){
  const resourceCheck=async()=>{
   if(monitorBusy||ended)return;monitorBusy=true;
   try{
-   if(Date.now()-lastFrozenCheck>5000){frozen();lastFrozenCheck=Date.now();report.sourceGuardChecks=(report.sourceGuardChecks||0)+1;}
+   if(Date.now()-lastFrozenCheck>5000){frozen();await verifyQaPin(qa);lastFrozenCheck=Date.now();report.sourceGuardChecks=(report.sourceGuardChecks||0)+1;}
    const result=await Promise.all([exec('ps',['-axo','pid=,ppid=,rss='],{timeout:1000,maxBuffer:2*1024**2}),exec('memory_pressure',['-Q'],{timeout:1000,maxBuffer:16384})]);
    const free=Number(/memory free percentage:\s*(\d+)%/.exec(result[1].stdout)?.[1]);
    const liveOwned=server?ownershipSnapshot():[];if(server&&liveOwned===null)throw Error('ownership-unavailable');
@@ -75,9 +80,9 @@ export async function runEight(env=process.env){
   await resourceCheck();if(report.resourceStop)throw Error(report.resourceStop.code);
   const ready=await task(()=>fetch(network.serviceUrl+'/readyz',{signal:AbortSignal.timeout(3000)}).then(r=>r.json()),3500,'fixture-readiness');
   if(!ready.ready||!ready.relayReady)throw Error('fixture-not-relay-ready');
-  const{createServer}=await task(()=>import('vite'));
-  vite=await task(()=>createServer({root,configFile:false,envFile:false,logLevel:'error',cacheDir:resolve(out,'vite-cache'),
-   define:{'import.meta.env.VITE_NETWORK_URL':JSON.stringify(network.serviceUrl)},server:{host:'127.0.0.1',port:network.port,strictPort:true,hmr:false}}));await task(()=>vite.listen());
+  const{preview}=await task(()=>import('vite'));
+  vite=await task(()=>preview({root,configFile:false,envFile:false,base:'/',appType:'mpa',logLevel:'error',build:{outDir:qa.dist},
+   preview:{host:'127.0.0.1',port:network.port,strictPort:true,headers:{'Cache-Control':'no-store'}}}),10000,'qa-preview');
   const{chromium}=await task(()=>import('playwright'));
   report.gpuLaunchAttempted=true;
   pendingLaunch=chromium.launchServer({headless:true,timeout:remaining(15000),args:['--enable-gpu','--ignore-gpu-blocklist','--use-angle=metal',
@@ -98,12 +103,28 @@ export async function runEight(env=process.env){
    await task(()=>c.addInitScript(installEightTransport,{forceRelay:relayMode==='required-relay'}));
    const p=await task(()=>c.newPage());pages.push(p);p.on('pageerror',()=>{report.pageErrors++;abort('page-error');});
    p.on('requestfailed',r=>{if(report.issues.length<100)report.issues.push({actor:i,stage,kind:'requestfailed',assetPath:publicStaticAssetPath(r.url(),network.origin)});});
-   p.on('response',r=>{if(i===0&&r.url()===network.serviceUrl+'/api/rooms'&&r.request().method()==='POST'&&r.status()===201)tokenRead=r.json().then(b=>{hostToken=b.token;}).catch(()=>{});});
-   const cdp=await task(()=>c.newCDPSession(p)),sizes=new Map();await task(()=>cdp.send('Network.enable'));
-   const meter=(id,n,final)=>{const old=sizes.get(id)||0,next=final?Math.max(old,n):old+n;sizes.set(id,next);report.httpBytes+=next-old;if(report.httpBytes>=PLAN.httpStop)killResource('http-stop');};
+   const proof={context:i,path:qa.meta.entry.path,verified:false};report.entryProof.push(proof);const entryTasks=[];
+   p.on('response',r=>{
+    const label=safeTransferLabel(r.url(),network.origin,network.serviceUrl,qa.meta.files),key=label.kind+':'+r.status();report.http.statuses[key]=(report.http.statuses[key]||0)+1;
+    if(label.asset){const encoding=r.headers()['content-encoding']??'identity';report.http.encodings[encoding]=(report.http.encodings[encoding]||0)+1;}
+    if(r.url()===network.origin+qa.meta.entry.path&&r.request().resourceType()==='script')entryTasks.push(r.body().then(b=>{
+     proof.bytes=b.length;proof.sha256=sha256(b);proof.status=r.status();proof.verified=proof.status===200&&proof.bytes===qa.meta.entry.bytes&&proof.sha256===qa.meta.entry.sha256;if(!proof.verified)abort('qa-entry-bytes-mismatch');
+    }).catch(()=>abort('qa-entry-body-unavailable')));
+    if(i===0&&r.url()===network.serviceUrl+'/api/rooms'&&r.request().method()==='POST'&&r.status()===201)tokenRead=r.json().then(b=>{hostToken=b.token;}).catch(()=>{});
+   });
+   const cdp=await task(()=>c.newCDPSession(p)),sizes=new Map(),labels=new Map();await task(()=>cdp.send('Network.enable'));
+   await task(()=>cdp.send('Network.setCacheDisabled',{cacheDisabled:true}));
+   cdp.on('Network.requestWillBeSent',e=>labels.set(e.requestId,safeTransferLabel(e.request.url,network.origin,network.serviceUrl,qa.meta.files)));
+   cdp.on('Network.requestServedFromCache',()=>report.http.cache.servedFromCache++);
+   cdp.on('Network.responseReceived',e=>{for(const[k,flag]of[['disk','fromDiskCache'],['serviceWorker','fromServiceWorker'],['prefetch','fromPrefetchCache']])if(e.response[flag])report.http.cache[k]++;});
+   const meter=(id,n,final)=>{const old=sizes.get(id)||0,next=final?Math.max(old,n):old+n;sizes.set(id,next);report.httpBytes+=next-old;addTransfer(report.http,labels.get(id)??{kind:'unknown'},next-old);if(report.httpBytes>=PLAN.httpStop)killResource('http-stop');};
    cdp.on('Network.dataReceived',e=>meter(e.requestId,Math.max(0,e.encodedDataLength||0),false));cdp.on('Network.loadingFinished',e=>meter(e.requestId,Math.max(0,e.encodedDataLength||0),true));
    await task(()=>p.goto(network.origin,{waitUntil:'domcontentloaded',timeout:remaining(25000)}),25000,'title-'+i);
    await task(()=>p.locator('#title.show').waitFor({timeout:remaining(25000)}),25000,'title-ready-'+i);
+   const entries=await task(()=>p.locator('script[type="module"][src]').evaluateAll(nodes=>nodes.map(n=>n.src)));
+   proof.domMatches=entries.length===1&&entries[0]===network.origin+qa.meta.entry.path;
+   if(!entryTasks.length)throw Error('qa-entry-not-observed');await task(()=>Promise.all(entryTasks),3000,'qa-entry-check');
+   if(!proof.verified||!proof.domMatches)throw Error('qa-entry-reference-mismatch');
    observedPages.push(p);
    await task(()=>p.locator('#name').fill('S03 '+i,{timeout:remaining()}));
    if(i===0){await task(()=>p.locator('#btn-host').click({timeout:remaining()}));await task(()=>p.locator('#lobby.show').waitFor({timeout:remaining(20000)}),20000,'host-lobby');}
@@ -151,11 +172,11 @@ export async function runEight(env=process.env){
   if(ownershipSnapshot()?.length)killOwned();await new Promise(r=>setTimeout(r,250));
   report.cleanup.ownedSurvivors=ownershipSnapshot();report.cleanup.ownedHistory=owned?.history()??[];report.cleanup.ownershipError=ownershipError??null;
   if(vite)report.cleanup.viteClosed=await bounded(vite.close(),3000,'vite-close').then(()=>true,()=>false);
-  try{frozen();report.sourceStillFrozen=true;}catch{report.sourceStillFrozen=false;}
+  try{frozen();report.sourceStillFrozen=true;await verifyQaPin(qa);await verifyQaFiles(qa.meta,dirname(qa.path));report.qaBuildStillVerified=true;}catch{report.sourceStillFrozen=false;report.qaBuildStillVerified=false;}
   report.cleanup.ms=Date.now()-clean;clearTimeout(cleanupGuard);
   report.cleanup.gpuReleased=releasedOwned({attempted:report.gpuLaunchAttempted,tracked:!!owned,ownershipError,survivors:owned?report.cleanup.ownedSurvivors:report.gpuLaunchAttempted?null:[],viteClosed:!vite||report.cleanup.viteClosed===true});
   report.eightActualGames=report.actualGamesStarted===8&&report.after?.length===8&&report.after.every(r=>r.sameGame&&!r.destroyed);
-  report.passed&&=report.scenarioMs<=PLAN.scenarioMs&&report.cleanup.ms<=PLAN.cleanupMs&&!report.cleanup.forcedDeadline&&report.sourceStillFrozen&&
+  report.passed&&=report.scenarioMs<=PLAN.scenarioMs&&report.cleanup.ms<=PLAN.cleanupMs&&!report.cleanup.forcedDeadline&&report.sourceStillFrozen&&report.qaBuildStillVerified&&report.entryProof.length===8&&report.entryProof.every(p=>p.verified&&p.domMatches)&&
    contexts.length===8&&report.actualGamesStarted===8&&report.cleanup.contexts.every(Boolean)&&report.cleanup.gpuReleased===true&&report.cleanup.viteClosed===true&&report.cleanup.hostLeaseRevoked===true&&
    !report.resourceStop&&report.minMemoryFreePercent>=PLAN.minMemoryFreePercent&&report.cleanup.media.every(m=>m.allTracksEnded&&m.allPcsClosed)&&report.httpBytes<=PLAN.httpBytes&&report.rtcBytes<=PLAN.rtcBytes&&report.maxRssBytes<=PLAN.rssBytes;
   await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2)+'\n');
@@ -165,6 +186,9 @@ export async function runEight(env=process.env){
  return report.passed;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- if(!process.argv.includes('--run'))console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,serversStarted:false,plan:PLAN},null,2));
+ if(!process.argv.includes('--run')){
+  const qa=process.env.S03_EIGHT_QA_BUILD?await loadQaBuild({metadataPath:process.env.S03_EIGHT_QA_BUILD,metadataSha256:process.env.S03_EIGHT_QA_SHA256,sourceRef:process.env.S03_EIGHT_SOURCE_REF,serviceUrl:'http://127.0.0.1:60441'}):null;
+  console.log(JSON.stringify({prepared:true,gpuLaunched:false,httpSent:false,serversStarted:false,plan:PLAN,qaEstimate:qa?{kind:qa.meta.kind,sourceRef:qa.meta.sourceRef,entry:qa.meta.entry,totals:qa.meta.totals,boundary:qa.meta.transferEstimateBoundary}:null},null,2));
+ }
  else runEight().then(ok=>{process.exitCode=ok?0:1;}).catch(e=>{console.error(e.message);process.exitCode=1;});
 }
