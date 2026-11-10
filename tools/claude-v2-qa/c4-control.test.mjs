@@ -4,25 +4,14 @@
 // and which of the two source sides closes it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, realpathSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHarness, primeMapData, settle, fabric, until, expireIceSoon, REPO_ROOT } from './lib/harness.mjs';
+import { pinnedTree } from './lib/pinned-tree.mjs';
 
-const TMP = process.env.C4_TMP || '/Volumes/ChillNightDev/tmp/c4';
 const RECORDED = '2fb660908656b07246a8d1008ce54080c6fa91ce';
 const FIX = '3aacaee3894bd450e710f2d9125b9a3c7663f1c5';
-function tree(sha) {
-  const dir = join(TMP, `tree-${sha.slice(0, 7)}`);
-  if (!existsSync(join(dir, 'src/main.js'))) {
-    mkdirSync(dir, { recursive: true });
-    const tar = execFileSync('git', ['-C', REPO_ROOT, 'archive', sha, 'src', 'public/assets/data', 'package.json'], { maxBuffer: 1 << 30 });
-    execFileSync('tar', ['-x', '-C', dir], { input: tar, maxBuffer: 1 << 30 });
-  }
-  if (!existsSync(join(dir, 'node_modules'))) symlinkSync(realpathSync(join(REPO_ROOT, 'node_modules')), join(dir, 'node_modules'));
-  return dir;
-}
+const tree = (sha) => pinnedTree(sha);
 
 class StubGame {
   constructor(options) { Object.assign(this, options); this.started = false; this.finished = false; this.run = { roundId: options.roundId }; this.me = { camOverride: false }; this.reconnects = 0; this.players = new Map(); }

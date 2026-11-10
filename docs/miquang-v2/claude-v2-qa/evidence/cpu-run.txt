@@ -1,12 +1,28 @@
+# C4 CPU module run. Source 1403b2eb tree plus this commit's tools. Command: node --import ./tools/claude-v2-qa/lib/register.mjs --test --test-force-exit tools/claude-v2-qa/*.test.mjs
 ✔ [CPU module] audio routing: a stable life ID plays the capture sting once, alias included; foreign round refused
 ✔ [CPU module] audio routing: capture is independent of the ordinary failure and breath cooldown, generic failure never creates capture
 ✔ [CPU module] audio routing: terminal stop leaves the capture source running and an ordinary stop ends it
 ✔ [CPU module] FINDING F4: audio dedupe does not survive a stop and same-round restart
 ✔ [CPU module] capture clock: wrong victim, reason, round, unaccepted and duplicate receipts are refused
 ✔ [CPU module] capture clock: effect ends by the contract duration at any frame rate and consumes overlapping receipts
+✔ [CPU module] a coherent run exits 0, closes in order and reads every event rather than the last 16
+✔ [CPU module] a coherent run with no faces or cues exits non-zero through the real pass
+✔ [CPU module] silent history is reported as inconclusive with its own exit code
+✔ [CPU module] a page.evaluate that never returns is stopped by the scenario budget, and owned processes are reaped
+✔ [CPU module] a browser launch that never returns is stopped by the scenario budget
+✔ [CPU module] hung screenshot, video finalization, context, browser, server and Vite close are all bounded by the cleanup budget
+✔ [CPU module] video finalization that hangs after a clean close is bounded on its own
+✔ [CPU module] the budget refuses new work once spent and rejects a call that never settles
+✔ [CPU module] the fallback refuses anything that is not a direct child and never signals a reused PID
+✔ [CPU module] if the process table cannot be read, the fallback uses only its own child handle
+✔ [CPU module] the page tracker records a real gap and ignores a healthy rotation
 ✔ [CPU module] browser runner defaults to a no-launch plan and refuses --run without a grant
 ✔ [CPU module] grant must match the exact source SHA and fixture must declare the short real TURN lease
 ✔ [CPU module] browser assessment accepts a coherent trace and fails closed on each defect it exists to catch
+✔ [CPU module] all three ghost captures with no face events and cue 0 is a failure, not a structural pass (PR69 review)
+✔ [CPU module] each local capture needs its own face and its own cue, the final life included
+✔ [CPU module] history primed after a real gap neither fails nor counts as presented
+✔ [CPU module] silence is only excused by positive evidence of a real gap
 ✔ [CPU module] control main@2fb6609 + net@2fb6609, guest-initiated rotation: reproduces the recorded exit
 ✔ [CPU module] control main@2fb6609 + net@2fb6609, host-initiated rotation: reproduces the same exit
 ✔ [CPU module] control main@2fb6609 + net@3aacaee: the sender fix alone closes the path
@@ -14,17 +30,28 @@
 ✔ [CPU module] control main@checkpoint + net@checkpoint, guest-initiated rotation: closed
 ✔ [CPU module] exit A: dead link plus three dropped resume attempts leaves through hostlost to the title screen
 ✔ [CPU module] exit B: a 401 heartbeat after the member is removed leaves through session-expired
-✔ [CPU module] exit C: restarting the network service ends the round for every client despite healthy data links
+✔ [CPU module] exit C, F1 documented limit: restarting the network service ends the round for every client despite healthy data links
 ✔ [CPU module] exit D: a host-side close the guest cannot see expires the guest after the 12 s grace
-✔ [CPU module] exit E: a member-check service outage during a real link loss is reported to the guest as unauthorized and ends the round
+✔ [CPU module] exit E, F5 expected: a member-check outage during a real link loss is classified as service-unavailable, not unauthorized, and still ends the round fail-closed
+✔ [CPU module] F5 expected: a transient member-check failure spends one attempt and a later attempt resumes the same Game
+✔ [CPU module] F5 expected: member-check HTTP 503 on resume is reported as network-service-unavailable
+✔ [CPU module] F5 expected: member-check HTTP 429 on resume is reported as network-service-unavailable
+✔ [CPU module] F5 expected: member-check HTTP 403 on resume is reported as unauthorized
+✔ [CPU module] F5 expected: member-check HTTP 401 on resume is reported as unauthorized
+✔ [CPU module] F5 expected: member-check allowed:false on resume is reported as unauthorized
 ✔ [CPU module] no exit: the same service outage during a healthy make-before-break rotation keeps the guest playing
 ✔ [CPU module] exit F: a mismatched stamped header still leaves, with the version message rather than the started one
 ✔ [CPU module] only the host Again button returns a guest to the actual lobby
 ✔ [CPU module] a guest that missed the final snapshot converges to the end panel on resume, silently
-✔ [CPU module] FINDING F2: a guest resuming after the host pressed Again receives nothing and is left in a dead round
-✔ [CPU module] FINDING F3: a live capture on the first snapshot after a healthy rotation starts is silently primed
-✔ [CPU module] FINDING F3b: a rotation cancels a jumpscare already on screen
+✔ [CPU module] F2 expected: a guest resuming after the host pressed Again is replayed into the current lobby and can play the next round
+✔ [CPU module] F3 expected: a live capture during a pending healthy rotation is presented once and not re-presented
+✔ [CPU module] F3 expected: a completed healthy rotation leaves a jumpscare on screen running
+✔ [CPU module] F3 expected, boundary: a link that dies while a replacement is pending still primes silently, and the next capture plays once
 ✔ [CPU module] directed starts stay canonical for every resumed round message
+✔ [CPU module, historical d554c53] FINDING F2: a guest resuming after the host pressed Again receives nothing and is left in a dead round
+✔ [CPU module, historical d554c53] FINDING F3: a live capture on the first snapshot after a healthy rotation starts is silently primed
+✔ [CPU module, historical d554c53] FINDING F3b: a rotation cancels a jumpscare already on screen
+✔ [CPU module, historical d554c53] FINDING F5: a member-check service outage during a real link loss is reported to the guest as unauthorized and ends the round
 ✔ [CPU module] accepted losses append exactly-keyed events in remaining order, final event retained at terminal
 ✔ [CPU module] replayed penalty ID spends no life and appends nothing, even after the grace window
 ✔ [CPU module] grace-protected, wrong-time, unknown-reason, unknown-actor and post-terminal penalties do not append
@@ -50,15 +77,8 @@
 ✔ [CPU module] a real link loss inside the 12 s grace resumes the same round
 ✔ [CPU module] a capture before rotation is not replayed by the directed start, snapshot or ready round-trip
 ✔ [CPU module] a capture missed during a link gap is primed silently; the next capture plays exactly once
-(node:21467) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
 ✔ [CPU module] action retransmit across a resume cannot spend again
 ✔ [CPU module] NetworkSession with the shipped 600 s TTL and 90 s lease first refreshes ICE at the 540 s heartbeat
-ℹ tests 54
-ℹ suites 0
-ℹ pass 54
+ℹ tests 80
+ℹ pass 80
 ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 83560.06975

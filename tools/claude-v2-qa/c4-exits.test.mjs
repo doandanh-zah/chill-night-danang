@@ -14,9 +14,9 @@ async function prep(t, names = ['host', 'guest']) {
 }
 const failure = (client) => client.run('lastTransportFailure');
 const resumeAdmissions = (host) => host.net.transportTrace.filter((e) => e.reason === 'data-admitted' && e.resumed === true).length;
-function failMemberCheck(t) {
+function failMemberCheck(t, respond = () => Promise.reject(new Error('fixture-service-outage'))) {
   const real = globalThis.fetch;
-  globalThis.fetch = (url, init) => (String(url).includes('/api/session/member-check') ? Promise.reject(new Error('fixture-service-outage')) : real(url, init));
+  globalThis.fetch = (url, init) => (String(url).includes('/api/session/member-check') ? Promise.resolve().then(respond) : real(url, init));
   t.after(() => { globalThis.fetch = real; });
   return () => { globalThis.fetch = real; };
 }
@@ -42,7 +42,7 @@ test('[CPU module] exit B: a 401 heartbeat after the member is removed leaves th
   assert.equal(guest.title, guest.run("t('hostLost')"));
 });
 
-test('[CPU module] exit C: restarting the network service ends the round for every client despite healthy data links', async (t) => {
+test('[CPU module] exit C, F1 documented limit: restarting the network service ends the round for every client despite healthy data links', async (t) => {
   const { h, host, guest } = await prep(t);
   assert.equal(guest.net.hostConn.open, true);
   await h.restartService();
@@ -65,7 +65,7 @@ test('[CPU module] exit D: a host-side close the guest cannot see expires the gu
   assert.equal(failure(guest).reason, 'session-expired');
 });
 
-test('[CPU module] exit E: a member-check service outage during a real link loss is reported to the guest as unauthorized and ends the round', async (t) => {
+test('[CPU module] exit E, F5 expected: a member-check outage during a real link loss is classified as service-unavailable, not unauthorized, and still ends the round fail-closed', async (t) => {
   const { host, guest, ids } = await prep(t);
   failMemberCheck(t);
   const mark = fabric.frames.length;
@@ -73,10 +73,43 @@ test('[CPU module] exit E: a member-check service outage during a real link loss
   await until(() => guest.screen === 'title', 12000, 'exit');
   assert.equal(failure(guest).reason, 'host-recovery-exhausted');
   const rejects = fabric.frames.slice(mark).filter((f) => f.type === 'reject').map((f) => f.reason);
-  assert.ok(rejects.length >= 1);
-  assert.ok(rejects.every((reason) => reason === 'unauthorized'), `resume rejections: ${rejects}`);
+  assert.equal(rejects.length, 3, `every bounded attempt is answered: ${rejects}`);
+  assert.ok(rejects.every((reason) => reason === 'network-service-unavailable'), `resume rejections: ${rejects}`);
   assert.equal(host.game.run.players[ids.guest].connected, true, 'host still holds the seat while the guest has gone');
 });
+
+test('[CPU module] F5 expected: a transient member-check failure spends one attempt and a later attempt resumes the same Game', async (t) => {
+  const { host, guest } = await prep(t);
+  const game = guest.game, mark = fabric.frames.length;
+  const restore = failMemberCheck(t);
+  guest.net.hostConn.close();
+  await until(() => fabric.frames.slice(mark).some((f) => f.type === 'reject'), 5000, 'first refusal');
+  restore();
+  await until(() => resumeAdmissions(host) === 1, 9000, 'resume admission');
+  await settle(60);
+  assert.equal(fabric.frames.slice(mark).find((f) => f.type === 'reject').reason, 'network-service-unavailable');
+  assert.equal(guest.screen, null);
+  assert.equal(guest.game, game);
+  assert.equal(guest.net.hostConn.open, true);
+  assert.equal(failure(guest), null);
+});
+
+for (const [label, reason, respond] of [
+  ['HTTP 503', 'network-service-unavailable', () => new Response('{}', { status: 503 })],
+  ['HTTP 429', 'network-service-unavailable', () => new Response('{}', { status: 429 })],
+  ['HTTP 403', 'unauthorized', () => new Response('{"error":"host-required"}', { status: 403 })],
+  ['HTTP 401', 'unauthorized', () => new Response('{"error":"unauthorized"}', { status: 401 })],
+  ['allowed:false', 'unauthorized', () => new Response('{"allowed":false}', { status: 200 })],
+]) {
+  test(`[CPU module] F5 expected: member-check ${label} on resume is reported as ${reason}`, async (t) => {
+    const { guest } = await prep(t);
+    failMemberCheck(t, respond);
+    const mark = fabric.frames.length;
+    guest.net.hostConn.close();
+    await until(() => fabric.frames.slice(mark).some((f) => f.type === 'reject'), 5000, 'first refusal');
+    assert.equal(fabric.frames.slice(mark).find((f) => f.type === 'reject').reason, reason);
+  });
+}
 
 test('[CPU module] no exit: the same service outage during a healthy make-before-break rotation keeps the guest playing', async (t) => {
   const { host, guest } = await prep(t);
@@ -131,7 +164,7 @@ test('[CPU module] a guest that missed the final snapshot converges to the end p
   assert.equal(guest.game.finalCapturePresented, false);
 });
 
-test('[CPU module] FINDING F2: a guest resuming after the host pressed Again receives nothing and is left in a dead round', async (t) => {
+test('[CPU module] F2 expected: a guest resuming after the host pressed Again is replayed into the current lobby and can play the next round', async (t) => {
   const { host, guest, guests, ids } = await prep(t);
   await ghostCapture(host, ids.host, { guests });
   await ghostCapture(host, ids.guest, { guests });
@@ -142,44 +175,76 @@ test('[CPU module] FINDING F2: a guest resuming after the host pressed Again rec
   await until(() => host.screen === 'end', 3000, 'host end panel');
   host.el('btn-again').onclick();
   assert.equal(host.run('activeRoundId'), null);
+  const mark = fabric.frames.length;
   fabric.connectFilter = null;
   await until(() => resumeAdmissions(host) === 1, 9000, 'resume admission');
-  const mark = fabric.frames.length;
-  await settle(1200);
-  const delivered = fabric.frames.slice(mark).filter((f) => ['start', 'go', 'lobby', 'lobbyback', 'mq_snapshot'].includes(f.type)).map((f) => f.type);
-  assert.deepEqual(delivered, [], 'host sends nothing to the resumed guest');
-  assert.equal(guest.screen, null, 'guest stays on a round screen, not the lobby or title');
-  assert.notEqual(guest.game, null);
-  assert.equal(guest.game.finished, false);
-  assert.equal(guest.game.run.phase, 'explore');
-  assert.equal(guest.game.run.teamLives, 1, 'guest still shows a life the host round no longer has');
-  assert.equal(guest.net.hostConn.open, true, 'link is healthy so no hostlost ever fires');
+  await until(() => guest.screen === 'lobby', 3000, 'guest reaches the lobby');
+  const delivered = fabric.frames.slice(mark).filter((f) => ['start', 'go', 'lobby', 'lobbyback', 'mq_snapshot'].includes(f.type));
+  assert.deepEqual(delivered.map((f) => f.type), ['lobbyback', 'lobby'], 'lobby transition first, then the roster, and no stale round state');
+  const lobby = delivered[1].message;
+  assert.equal(lobby.network, NETWORK_VERSION);
+  assert.equal(lobby.mapVersion, guest.net.mapVersion);
+  assert.deepEqual(new Set(lobby.roster.map((p) => p.id)), new Set([ids.host, ids.guest]));
+  assert.equal(guest.game, null, 'the dead round is gone');
+  assert.equal(guest.net.closed, false);
+  assert.equal(guest.net.hostConn.open, true);
+  assert.equal(failure(guest), null);
+  host.el('btn-start').onclick();
+  await until(() => host.game?.started && guest.game?.started, 8000, 'next round started on both');
+  assert.equal(guest.game.run.roundId, host.game.run.roundId);
+  assert.equal(guest.game.run.teamLives, 3, 'fresh lives, not the stale one');
 });
 
-test('[CPU module] FINDING F3: a live capture on the first snapshot after a healthy rotation starts is silently primed', async (t) => {
+test('[CPU module] F3 expected: a live capture during a pending healthy rotation is presented once and not re-presented', async (t) => {
   const { host, guest, guests, ids } = await prep(t);
   fabric.connectFilter = (from, to, metadata) => (metadata?.resume ? 'drop' : undefined);
   guest.net.recoverHost();
-  assert.equal(guest.game.lifePresentationNeedsPrime, true);
+  assert.equal(guest.game.lifePresentationNeedsPrime, false, 'a healthy rotation does not prime');
   assert.equal(guest.net.hostConn.open, true, 'old data link is still healthy and delivering');
   const event = await ghostCapture(host, ids.guest, { guests });
   assert.equal(guest.game.run.lifeEvents.at(-1).eventId, event.eventId, 'event was received live on the healthy link');
-  assert.deepEqual(faces(guest), [], 'no face');
-  assert.equal(cues(guest, 'capture').length, 0, 'no cue');
+  assert.deepEqual(faces(guest), [event.eventId], 'face');
+  assert.equal(cues(guest, 'capture').length, 1, 'cue');
+  host.game.publish();
+  await settle(40);
+  assert.deepEqual(faces(guest), [event.eventId], 'a later snapshot does not replay it');
+  assert.equal(cues(guest, 'capture').length, 1);
 });
 
-test('[CPU module] FINDING F3b: a rotation cancels a jumpscare already on screen', async (t) => {
+test('[CPU module] F3 expected: a completed healthy rotation leaves a jumpscare on screen running', async (t) => {
   const { host, guest, guests, ids } = await prep(t);
-  await ghostCapture(host, ids.guest, { guests });
+  const event = await ghostCapture(host, ids.guest, { guests });
   assert.equal(guest.game.capture.active, true);
-  const cancels = guest.captureView.cancels;
+  const game = guest.game, cancels = guest.captureView.cancels, mark = fabric.frames.length;
   expireIceSoon(guest.net);
   await guest.net.session.heartbeat();
   await until(() => resumeAdmissions(host) === 1, 2000, 'resume admission');
   await settle(60);
-  assert.ok(guest.captureView.cancels > cancels);
-  assert.equal(guest.game.capture.active, false);
+  assert.equal(guest.captureView.cancels, cancels, 'not cancelled');
+  assert.equal(guest.game.capture.active, true);
+  assert.equal(guest.game, game);
   assert.equal(guest.screen, null);
+  assert.deepEqual(faces(guest), [event.eventId], 'resume does not start a second face');
+  assert.equal(cues(guest, 'capture').length, 1);
+  assert.equal(fabric.frames.slice(mark).filter((f) => f.type === '_bye').length, 0);
+});
+
+test('[CPU module] F3 expected, boundary: a link that dies while a replacement is pending still primes silently, and the next capture plays once', async (t) => {
+  const { host, guest, guests, ids } = await prep(t);
+  fabric.connectFilter = (from, to, metadata) => (metadata?.resume ? 'drop' : undefined);
+  guest.net.recoverHost();
+  guest.net.hostConn.close();
+  assert.equal(guest.game.lifePresentationNeedsPrime, true, 'a real gap primes');
+  const missed = await ghostCapture(host, ids.guest, { guests: [] });
+  fabric.connectFilter = null;
+  await until(() => resumeAdmissions(host) === 1, 9000, 'resume admission');
+  await settle(100);
+  assert.equal(guest.game.run.lifeEvents.at(-1).eventId, missed.eventId, 'ledger converged');
+  assert.deepEqual(faces(guest), [], 'missed history does not scare after the fact');
+  assert.equal(cues(guest, 'capture').length, 0);
+  const later = await ghostCapture(host, ids.guest, { guests });
+  assert.deepEqual(faces(guest), [later.eventId]);
+  assert.equal(cues(guest, 'capture').length, 1);
 });
 
 test('[CPU module] directed starts stay canonical for every resumed round message', async (t) => {

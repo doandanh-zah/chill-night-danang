@@ -1,8 +1,8 @@
-# C4 browser pass: capture, natural rotation and resume (prepared, not run)
+# C4 browser pass: capture, natural rotation and resume (prepared, NOT RUN)
 
-**Status: pending. Never executed.** C4 holds no GPU slot. The evidence level this pass would produce is **actual Game**; nothing in this repository currently carries that label from C4.
+**Status: NOT RUN.** C4 holds no GPU slot and has never launched this script. The only tests of it are CPU module, with a stand-in Playwright. The evidence level this pass would produce is **actual Game**; nothing in this repository currently carries that label from C4.
 
-Runner: `tools/claude-v2-qa/c4-browser-reconnect.mjs`. Gate and post-run assessment: `tools/claude-v2-qa/c4-browser-policy.mjs`. The default mode prints the plan and opens no browser, server or HTTP connection.
+Runner: `tools/claude-v2-qa/c4-browser-reconnect.mjs` (gate), `tools/claude-v2-qa/c4-browser-pass.mjs` (bounded scenario). Assessment: `tools/claude-v2-qa/c4-browser-policy.mjs`. Budgets and process fallback: `tools/claude-v2-qa/lib/c4-deadline.mjs`. The default mode prints the plan and opens no browser, server or HTTP connection.
 
 ## What it answers that CPU checks cannot
 
@@ -33,9 +33,31 @@ C4_BROWSER_OUT=/Volumes/ChillNightDev/artifacts/c4-browser-1 \
 node tools/claude-v2-qa/c4-browser-reconnect.mjs --run
 ```
 
-## Structural pass criteria (`assessBrowserTrace`)
+## Verdict (`assessBrowserTrace`)
 
-At least one `data-admitted resumed:true` inside the 45 to 90 s window; no `remote-bye`; same Game instance on both pages; guest never on title or lobby during the round; no duplicate or unattributed face; every face matches a local ghost ledger event; capture cue count equals face count; all three ledger entries agree across pages; no page or console error. The assessment fails closed on any missing field.
+| Verdict | Meaning | `structuralPassed` | Exit |
+|---|---|---|---|
+| `passed` | No defect, every local capture presented | true | 0 |
+| `inconclusive-silent-history` | No defect, but at least one capture was legitimately not presented, so its presentation is unproven | false, with empty `failures` | 3 |
+| `failed` | Any failure below | false | 1 |
+
+Required for no failure: at least one `data-admitted resumed:true` inside the 45 to 90 s window; no `remote-bye`; same Game instance on both pages; guest never on title or lobby during the round; three ghost entries in the ledger, a final-life entry, known victims, and agreement across pages; no page or console error.
+
+Completeness: **every local-victim ghost capture, including the final life, needs one face and one attributed capture cue**, and the page's cue total must equal the presented count. A face without a local ledger event fails.
+
+Intentional silence is separate and needs positive evidence, or the capture counts as missing. The tracker must record a gap with a close time: `data-gap` (current host link closed, `lifePresentationNeedsPrime` observed) or `background` (`document.hidden` observed). The capture's first ledger arrival must fall inside the gap or within 1500 ms after it. A make-before-break rotation is not a gap. A silent capture that still cued fails. `presentation.<actor>` and `silentHistory` list each case; silent captures are never counted as presented.
+
+## Budgets and cleanup
+
+The 180 s scenario budget starts before Vite and covers launch and play. The 45 s cleanup budget follows it: 37 s for graceful steps and 8 s reserved for the process fallback and the final report. Worst-case wall time is about 225 s.
+
+Each external call (`page.evaluate`, screenshot, context close, video finalization, browser, server and Vite close) is raced against its budget and a per-step limit (`plan.stepLimits`), because checking a deadline before an await cannot stop a hung await. Once a budget is spent, no new call starts. Synchronous `git` checks carry their own 10 s child timeout.
+
+After graceful steps the fallback signals only processes this runner launched: a direct child adopted by PID and start time, plus its descendants. SIGTERM, then SIGKILL. A reused PID is not signalled, and no process is matched by name. If the process table cannot be read, only Node's own child handle is killed.
+
+`report.json` is written atomically at each phase and during the round. A timed-out run keeps partial traces (`partialTraces`, `partialAssessment`), final screenshots if they complete, partial recordings in `recording-temporary`, and an `artifacts` list. Timed-out runs never get a pass: exit is 1 unless the outcome is `completed` and cleanup needed no fallback.
+
+**Untested until a granted run:** that Playwright's `launchServer().process()` is a direct child of this Node process. If it is not, adoption is refused and recorded in `cleanup.ownedRefused`, the fallback then does nothing, and the browser would need manual cleanup. Check this first on the granted machine.
 
 ## Still not established even if it passes
 
@@ -43,4 +65,4 @@ Face visibility and video continuity need human review (`visualReviewRequired:tr
 
 ## Overlap to resolve with Codex
 
-Integration commit `fdf6399` adds a Codex actual-Game induced data-link resume case, after this checkpoint. Root should decide whether that case, this natural-rotation pass, or both consume a GPU slot; the C4 runner stays unexecuted until then.
+Integration commit `fdf6399` adds a Codex actual-Game induced data-link resume case, and Codex S03 is preparing an actual network run. Root should decide whether that case, this natural-rotation pass, or one shared turn consumes the GPU slot. The C4 runner stays NOT RUN until then.
