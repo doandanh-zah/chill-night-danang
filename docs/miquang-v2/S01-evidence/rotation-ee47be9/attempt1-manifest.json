@@ -1,0 +1,204 @@
+{
+  "runtimeSource": "ee47be9b77dd9d3891c4194468f2b05df3921045",
+  "harnessCommit": "b0e56c303f5ca831680b6f8afd8106330b4aff1b",
+  "rawDirectory": "/Volumes/ChillNightDev/artifacts/s01-rotation-ee47be9-attempt1",
+  "scenarioCompleted": false,
+  "wallMs": 99074,
+  "failure": "Capture/recovery interrupted inspection",
+  "seed": 2390742103,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "expectedFontFallback": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=VT323&display=swap",
+      "method": "GET",
+      "action": "HTTP 200 empty local CSS; browser fallback font; no external font fetch"
+    }
+  ],
+  "traceSamples": 2742,
+  "decodedFrames": 2445,
+  "middleInvalid": 0,
+  "idRegression": false,
+  "segments": [
+    {
+      "name": "spawn-house-river:on-cw",
+      "pass": true,
+      "frames": 251,
+      "uniqueIds": 250,
+      "yawRadians": 6.282682652352203,
+      "maxGapMs": 40.0000000000027,
+      "maxYawStep": 0.0625176938064369,
+      "maxHoldMs": 79.99999999999918,
+      "first": {
+        "pts": 6.28,
+        "id": 53
+      },
+      "last": {
+        "pts": 16.28,
+        "id": 353
+      }
+    },
+    {
+      "name": "spawn-house-river:off-ccw",
+      "pass": true,
+      "frames": 251,
+      "uniqueIds": 251,
+      "yawRadians": -6.282368493086844,
+      "maxGapMs": 40.0000000000027,
+      "maxYawStep": 0.03600265181294837,
+      "maxHoldMs": 40.0000000000027,
+      "first": {
+        "pts": 16.88,
+        "id": 371
+      },
+      "last": {
+        "pts": 26.88,
+        "id": 671
+      }
+    },
+    {
+      "name": "thin-facades-canopy-3309:on-cw",
+      "pass": false,
+      "frames": 251,
+      "uniqueIds": 241,
+      "yawRadians": 6.283185307179587,
+      "maxGapMs": 40.00000000000625,
+      "maxYawStep": 0.1878672406846702,
+      "maxHoldMs": 280.00000000000114,
+      "first": {
+        "pts": 59.52,
+        "id": 1650
+      },
+      "last": {
+        "pts": 69.52,
+        "id": 1946
+      }
+    },
+    {
+      "name": "thin-facades-canopy-3309:off-ccw",
+      "pass": true,
+      "frames": 252,
+      "uniqueIds": 250,
+      "yawRadians": -6.283185307179586,
+      "maxGapMs": 40.00000000000625,
+      "maxYawStep": 0.06377433086787311,
+      "maxHoldMs": 79.9999999999983,
+      "first": {
+        "pts": 70.04,
+        "id": 1962
+      },
+      "last": {
+        "pts": 80.08,
+        "id": 2263
+      }
+    },
+    {
+      "name": "west-bridge-approach:on-cw",
+      "pass": false,
+      "frames": 0,
+      "uniqueIds": 0,
+      "yawRadians": 0,
+      "maxGapMs": 0,
+      "maxYawStep": 0,
+      "maxHoldMs": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "name": "west-bridge-approach:off-ccw",
+      "pass": false,
+      "frames": 0,
+      "uniqueIds": 0,
+      "yawRadians": 0,
+      "maxGapMs": 0,
+      "maxYawStep": 0,
+      "maxHoldMs": 0,
+      "first": null,
+      "last": null
+    }
+  ],
+  "cleanup": {
+    "uiReturnedToTitle": false,
+    "contextClosed": true,
+    "videoSaved": true,
+    "ownedSurvivors": [],
+    "browserExited": true,
+    "viteClosed": true,
+    "gpuReleased": true
+  },
+  "postCleanup": {
+    "ownedPidSurvivors": [],
+    "port": 64469,
+    "portClosed": true,
+    "harnessMismatch": [],
+    "sourceMismatch": [],
+    "sourceHead": "ee47be9b77dd9d3891c4194468f2b05df3921045",
+    "harnessHead": "b0e56c303f5ca831680b6f8afd8106330b4aff1b"
+  },
+  "artifacts": [
+    {
+      "path": "report.json",
+      "bytes": 42901,
+      "sha256": "11b91aa3dc71426bc9906e1ec7de2a73ded00e1320b8acdbcbd6cad014039105"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 3063009,
+      "sha256": "8910a0753ae30e0d3407876089efc39dd7f4b8a46085d59638482d80f5044a24"
+    },
+    {
+      "path": "trace-streamed.json",
+      "bytes": 3062893,
+      "sha256": "e597dda3f4352f24f9f21adf70044b0436b22d715b0a23c214f97cb5f38291de"
+    },
+    {
+      "path": "video-mapping.json",
+      "bytes": 172537,
+      "sha256": "05a2f4c541b2000a9d731cf35c5c4655234306cdf58b4a0756ff3f90da73f8ed"
+    },
+    {
+      "path": "selected-frames.json",
+      "bytes": 56579,
+      "sha256": "abc74fd91affe378ce5e93bc315d4bf28644443a4b6c18575048a05bce217319"
+    },
+    {
+      "path": "solo-continuous.webm",
+      "bytes": 11896022,
+      "sha256": "20c38072fd26d9560ffd7e78adad7c2a2db22d0a0bf87b1e1d3e258ecea2199c"
+    },
+    {
+      "path": "GPU-DONE.json",
+      "bytes": 7332,
+      "sha256": "00283f1c6167151a06595b351760b9fbf0dcee5ee7b0080b73290da0c3c1d6f6"
+    },
+    {
+      "path": "post-cleanup-verification.json",
+      "bytes": 7670,
+      "sha256": "718fb9abb8dc362058310e752157ffeff7386aa25e0f1ad6207f78d97c08f44b"
+    },
+    {
+      "path": "contact-native-1.png",
+      "bytes": 5994725,
+      "sha256": "0e12d75a11291179f460d6f2881916409ead9475fc55336feb3ac95f0dbf793f"
+    },
+    {
+      "path": "contact-native-2.png",
+      "bytes": 5320240,
+      "sha256": "e57e07d021c92d481cfba15bb3df4ae4821cd35e1bf4495be1a67b03b87752a9"
+    },
+    {
+      "path": "contact-native-3.png",
+      "bytes": 4645924,
+      "sha256": "50e2c343ac5ea9f2a2a056b7c5f7976f82fc23157e27c08d245f46f2195083e1"
+    },
+    {
+      "path": "contact-native-4.png",
+      "bytes": 6005591,
+      "sha256": "1e2803969ccdaf5ff3e9bd78d5f76ce3d8554536f29da0932df2755a43f7166d"
+    },
+    {
+      "path": "contact-native-5.png",
+      "bytes": 4049464,
+      "sha256": "6b3eccd0ea3baa54ade826253db8ec2c08ee25b046bd44b01927f7a955e08df4"
+    }
+  ]
+}
