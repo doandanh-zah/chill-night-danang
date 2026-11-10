@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 export const CAPTURE_GAME_PLAN = Object.freeze({
-  version: 's04-capture-game-1', contexts: 2, attempts: 1,
+  version: 's04-capture-game-2-timecode', contexts: 2, attempts: 1,
   scenarioMs: 180000, cleanupMs: 45000, sampleMs: 100, controlMs: 100,
   viewport: { width: 1000, height: 700 }, quality: 'low', fps: 30,
   expectedVictims: ['host', 'guest', 'guest'],

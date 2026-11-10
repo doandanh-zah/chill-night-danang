@@ -17,6 +17,11 @@ test('prepare and refused run open no browser/server and need no frozen source',
   assert(prepared.prepared); assert.equal(prepared.gpuLaunched, false); assert.equal(prepared.serversStarted, false); assert.equal(prepared.httpSent, false);
   const refused = spawnSync(process.execPath, [runner.pathname, '--run'], { encoding: 'utf8', env: { ...process.env, S04_CAPTURE_SOURCE_REF: '', S04_CAPTURE_GPU_GRANT: '' } });
   assert.equal(refused.status, 1); assert.match(refused.stderr, /No launch: require a new root/); assert.equal(refused.stdout, '');
+  const profileRefused = spawnSync(process.execPath, [runner.pathname, '--run'], { encoding: 'utf8', env: { ...process.env,
+    S04_CAPTURE_SOURCE_REF: source, S04_CAPTURE_GPU_GRANT: source, S04_CAPTURE_SOURCE_ROOT: '/absent',
+    S04_CAPTURE_FIXTURE_PLAN: '/absent.json', S04_CAPTURE_FIXTURE_SHA256: fixtureHash,
+    S04_CAPTURE_PROFILE: '1', S04_CAPTURE_PROFILE_GRANT: '' } });
+  assert.equal(profileRefused.status, 1); assert.match(profileRefused.stderr, /Separate exact-source profile grant required/);
 });
 
 test('fixture accepts ordinary S03 URL config and only a frozen owned optional ICE adapter', () => {
