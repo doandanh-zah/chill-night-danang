@@ -1,18 +1,31 @@
 // Serialized only after source/fixture/grant validation. Observation rAF never
 // steps/renders Game. Controller writes only normal Input keys/look deltas.
-export async function installCaptureGameObserver({ role }) {
+export async function installCaptureGameObserver({ role, profile = false }) {
   const g = window.__cnd?.game;
   if (!g?.started || !g.capture || !Array.isArray(g.run.lifeEvents)) throw Error('Final Game capture/lifeEvents binding missing');
   if (window.__s04CaptureGame) throw Error('Single installation per fresh round');
   const { createNavigator, drivePath } = await import('/tools/s02-coop-v2/tactics.mjs');
   const nav = createNavigator(g.level, g.worldAuthority);
   const data = { role, id: g.myId, roundId: g.run.roundId, seed: g.seed, events: [], samples: [], latest: null, stopReason: null,
-    endOverlap: false, boundary: 'Debug pose observations drive normal Input; not trusted public pointer-lock acceptance.' };
+    videoSamples: [], endOverlap: false, boundary: 'Debug pose observations drive normal Input; not trusted public pointer-lock acceptance.' };
+  // Same 40-bit checksummed format as S01. This joins decoded video PTS to
+  // observations; performance.now() is never treated as a video timestamp.
+  const marker = document.createElement('canvas'); marker.width = 164; marker.height = 16;
+  marker.style.cssText = 'position:fixed;left:0;top:0;width:164px;height:16px;z-index:2147483647;pointer-events:none';
+  marker.id = 's04-video-timecode'; document.body.append(marker);
+  const markerContext = marker.getContext('2d', { alpha: false });
+  let lastRender = -1;
+  const measure = (name, start) => { if (profile) {
+    performance.measure(name, { start, end: performance.now() }); performance.clearMeasures(name);
+  } };
   let raf, timer, previousFace = false, previousEnd = false, previousAudio = 0, previousLedger = '', faceEventId = null;
   let lastSample = -Infinity, previousGhost = null, aiDistance = 0, path = [], pathAt = -Infinity, targetKey = '', routeFailures = 0;
   const gait = data.gaitObservation = { status: role === 'guest' ? 'pending' : 'not-applicable', targetMs: 4000 };
   const stamp = () => ({ epochMs: Date.now(), perfMs: performance.now(), gameSeconds: g.elapsed, authorityMs: g.now });
-  const event = (kind, fields = {}) => data.events.push({ kind, ...stamp(), ...fields });
+  const event = (kind, fields = {}) => {
+    data.events.push({ kind, ...stamp(), ...fields });
+    if (profile) { const name = `s04:${role}:${kind}`; performance.mark(name); performance.clearMarks(name); }
+  };
   const ghostDistance = () => { const d = Math.hypot(g.me.x - g.mon?.x, g.me.z - g.mon?.z); return Number.isFinite(d) ? d : null; };
   function endGait(reason) {
     if (!['pending', 'observing'].includes(gait.status)) return;
@@ -46,9 +59,26 @@ export async function installCaptureGameObserver({ role }) {
     };
   }
   function observe() {
+    const observerStart = performance.now();
     try {
       if (role === 'guest' && g.run.lifeEvents.length > 1) endGait('life-event-before-or-during-observation');
       const s = read(); data.latest = s;
+      const renderFrame = window.__cnd.post.renderer.info.render.frame;
+      if (renderFrame !== lastRender) {
+        lastRender = renderFrame;
+        const id = data.videoSamples.length + 1;
+        if (id > 6000) { stop('video-observation-budget'); return; }
+        data.videoSamples.push({ id, perfMs: s.perfMs, epochMs: s.epochMs, gameSeconds: s.gameSeconds, renderFrame,
+          me: { ...s.me, yaw: g.me.yaw }, ghost: s.ghost, ghostDistanceMetres: s.ghostDistanceMetres,
+          gaitObserving: s.gaitObserving, faceActive: s.faceActive, endVisible: s.endVisible,
+          cameraPosition: g.camera.position.toArray(), cameraQuaternion: g.camera.quaternion.toArray() });
+        const bytes = [0xa7, id >>> 16, id >>> 8 & 255, id & 255]; bytes.push(bytes.reduce((a, b) => a ^ b));
+        markerContext.fillStyle = '#000'; markerContext.fillRect(0, 0, 164, 16);
+        bytes.forEach((b, j) => { for (let i = 0; i < 8; i++) {
+          markerContext.fillStyle = (b >>> (7 - i) & 1) ? '#fff' : '#000';
+          markerContext.fillRect(2 + (j * 8 + i) * 4, 2, 4, 12);
+        } });
+      }
       if (gait.status === 'observing' && s.ghostDistanceMetres !== null) {
         gait.minDistanceMetres = Math.min(gait.minDistanceMetres, s.ghostDistanceMetres);
         gait.maxDistanceMetres = Math.max(gait.maxDistanceMetres, s.ghostDistanceMetres);
@@ -68,8 +98,10 @@ export async function installCaptureGameObserver({ role }) {
       if (data.samples.length > 2000 || data.events.length > 256) { stop('observation-budget'); return; }
       raf = requestAnimationFrame(observe);
     } catch (error) { event('observer-error', { message: error.message }); stop('observer-error'); }
+    finally { measure(`s04:${role}:observer`, observerStart); }
   }
   function control() {
+    const controlStart = performance.now();
     try {
       if (data.stopReason) return;
       const run = g.run, input = g.input;
@@ -124,11 +156,12 @@ export async function installCaptureGameObserver({ role }) {
       if (path.length) drivePath({ me: g.me, path, input, world: g.worldAuthority, sprint: !lure, arrival: .3 });
       else input.keys.clear();
     } catch (error) { event('controller-error', { message: error.message }); stop('controller-error'); }
+    finally { measure(`s04:${role}:controller`, controlStart); }
   }
   window.__s04CaptureGame = {
     status: () => ({ id: data.id, role, roundId: data.roundId, latest: data.latest, events: data.events.slice(-16), stopReason: data.stopReason }),
     export: () => data,
-    stop() { stop('cleanup'); cancelAnimationFrame(raf); },
+    stop() { stop('cleanup'); cancelAnimationFrame(raf); marker.remove(); },
   };
   observe(); timer = setInterval(control, 100);
   return { id: data.id, role, roundId: data.roundId };
