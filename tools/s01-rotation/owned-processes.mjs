@@ -11,7 +11,7 @@ export function createOwnedProcesses(rootPid,namespace='') {
     });
     const root=rows.find(r=>r.pid===rootPid),ids=new Set();
     if(root&&(!known.has(rootPid)||known.get(rootPid).started===root.started))ids.add(rootPid);
-    for(const r of rows)if((namespace&&r.command.includes(namespace))||known.get(r.pid)?.started===r.started)ids.add(r.pid);
+    for(const r of rows)if((namespace&&r.command.split(/\s+/).includes('--user-data-dir='+namespace))||known.get(r.pid)?.started===r.started)ids.add(r.pid);
     let changed=true;while(changed){changed=false;for(const r of rows)if(ids.has(r.ppid)&&!ids.has(r.pid)){ids.add(r.pid);changed=true;}}
     const owned=rows.filter(r=>ids.has(r.pid));for(const r of owned)known.set(r.pid,r);
     return owned;

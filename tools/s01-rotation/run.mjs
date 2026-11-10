@@ -68,9 +68,11 @@ finally {
     await bound((async()=>{await page.keyboard.press('Escape');if(await page.locator('#pause.show').count())await page.locator('#btn-quit').click({timeout:1000});report.cleanup.uiReturnedToTitle=!!await page.locator('#title.show').count();})(),2000,'ui-quit-timeout').catch(e=>{report.cleanup.uiReturnedToTitle=false;report.cleanup.uiError=e.message;});
   }
   await writeFile(resolve(out,'trace-streamed.json'),JSON.stringify(streamed,null,2)+'\n');
+  snapshot(); // capture current renderer/GPU descendants before context teardown
   if(context)await bound(context.close(),7000,'context-close-timeout').then(()=>report.cleanup.contextClosed=true).catch(e=>report.cleanup.contextError=e.message);
   // Reuse the corrected connected-recorder helper from PR50. No remote path().
   if(video)await persistPublicCameraVideo(video,resolve(out,'solo-continuous.webm'),bound).then(()=>report.cleanup.videoSaved=true).catch(e=>report.cleanup.videoError=e.message);
+  snapshot(); // retain any new child before BrowserServer teardown/reparenting
   if(server)await bound(server.close(),4000,'browser-server-close-timeout').catch(e=>{report.cleanup.browserError=e.message;kill();});
   if(snapshot()?.length)kill();await new Promise(r=>setTimeout(r,250));report.cleanup.ownedSurvivors=snapshot();report.cleanup.ownedHistory=owned?.history()??[];
   report.cleanup.browserExited=Array.isArray(report.cleanup.ownedSurvivors)&&!report.cleanup.ownedSurvivors.some(r=>r.pid===browserPid);
