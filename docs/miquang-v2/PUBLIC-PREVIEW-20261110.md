@@ -2,6 +2,26 @@
 
 Playtest: https://chillnight-miquang-preview-20261110.onrender.com
 
+This isolated preview is live at `111cdcc3d68fdb722214755ef5067bf323d1c4c8`, branch `codex/miquang-preview-20261110`, Render deploy `dep-dbpdc16c6qcc73abu930` (id from `/Volumes/ChillNightDev/artifacts/codex-deploy-111cdcc-iindG2jX/deployment-proof.json`). The build-command guard and deploy were changed in Render outside the Claude session, which has no Render access, so the guard text and auto-deploy setting were not read back. Canonical main and https://chillnight.thezah.space were not touched by this release.
+
+The only deployable change from `507c84b` is 38 lines in `src/style.css`: HUD safe-area and thumb-control layout, checked at DOM level in `tools/claude-v2-guidance/touch-layout-fixture.mjs`. This is a playtest, not a claim that all eight-player, device or performance gates passed.
+
+- Hosted CI [42775363254](https://github.com/doandanh-zah/chill-night-danang/actions/runs/42775363254) passed at this exact release.
+- `index.html` and all JS/CSS under `assets/`, 29 files, matched a pristine managed-network build byte for byte. The entry `./assets/index-DX8amCjg.js`, 478075 bytes, SHA256 `c97df18ddd8a002c7cdb05aa8a9ed25b30edb93fb92443162766726758fd4f72`, has the same bytes as the `507c84b` entry under a new file name, so the stylesheet `./assets/index-BjbNDVJ7.css`, 31312 bytes, SHA256 `e75967b54ff93ec4fe6044d5fe6dcc504f0056f4e34042cd659b37a1368b5bbb`, is what identifies this release. Proof: `/Volumes/ChillNightDev/artifacts/preview-111cdcc/entry-check.json`.
+- Backend stays `https://chillnight-network-test-20261109.onrender.com` (`srv-dbopuu1srm7s73cogkn0`). No provider, credential, paid plan, domain or backend policy change was made by this release.
+- Fresh public two-Game/two-fake-mic smoke **PASS**, 50.124 s, HTTP 54224738 bytes, sampled RTC 713802 bytes. Clocks 00:00 to 00:04 and 00:00 to 00:05, frames, data and audio RTP advanced, data and audio selected relay/relay, both loaded-entry pins matched, no private DEV hook. The same four issues as the `507c84b` smoke are retained: two pre-admission backend request failures and a cleanup request failure with a 401. Old host lease revoked; tracks, peer connections, contexts and browser closed; external supervisor `ownedSurvivors` empty. Evidence: `S03-evidence/public-111cdcc/`.
+- Local eight-Game attempt 4 at this commit passed in one machine with fake microphones and a QA bundle. Raw evidence: `/Volumes/ChillNightDev/artifacts/s03-eight-111cdcc-attempt4`. It is not eight physical users.
+
+Not established by this release: human listening, trusted pointer lock, eight devices on separate Wi-Fi, a full round on this build, phone performance, real safe areas or real on-screen keyboards.
+
+Shared free-resource quotas and cold starts still apply; remaining workspace allowance was not inspected and no unlimited-free claim is made.
+
+---
+
+## Historical deployment 507c84b (superseded, retained evidence)
+
+Everything in this section describes the former release and must not be attributed to `111cdcc`.
+
 This isolated preview is live at `507c84b044c042de8ea77988637101daee3e5439`, branch `codex/miquang-preview-20261110`, Render deploy `dep-dbp9dpgm7kps73a8iaug`. The build guard permits exactly this commit; auto-deploy remains off. Canonical main and https://chillnight.thezah.space remain unchanged.
 
 The release includes authored suspended ghost motion, capture face/horror routing, C6 guidance and touch MIC/pause layout, nearest-known-site recovery/meal draw priority, reconnect corrections and the approved bánh-bao recording A. CPU/module/build/DOM checks and source-pinned native evidence have distinct boundaries; this is a playtest, not a claim that all eight-player/device/performance gates passed.

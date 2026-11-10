@@ -1,0 +1,35 @@
+{
+  "source": "111cdcc3d68fdb722214755ef5067bf323d1c4c8",
+  "rawFiles": [
+    {
+      "path": "/Volumes/ChillNightDev/verification/s03-eight-111cdcc/raw/verification/s03-production-preview-1794300871028/result.json",
+      "bytes": 15530,
+      "sha256": "dcae79a571174f3c4d527621e253d50fe4ac2298fd732eabc715d7bbdd4e6604"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/preview-111cdcc/entry-check.json",
+      "bytes": 1300,
+      "sha256": "bc4d1fbe6fed7f4012985bb9cf969cc198045d590f9b1c321e18c873b2bda56a"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/preview-111cdcc/public-smoke-command.log",
+      "bytes": 15897,
+      "sha256": "879aaab0bd4abf5fb7999256c2768718bf5281b5ddb2fb37ed64928cdcddaa91"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/preview-111cdcc/public-smoke-supervision.json",
+      "bytes": 11192,
+      "sha256": "5e326035562197bf89729256f529e1225115c13a85aae7dc8680419bb1816a05"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/artifacts/preview-111cdcc/public-smoke-plan.json",
+      "bytes": 904,
+      "sha256": "cde97569d7d7e2c176c1f25fe39851edc6b33cf8debc88e5c831e4e4cd2f7683"
+    },
+    {
+      "path": "/Volumes/ChillNightDev/tmp/root-preview-111cdcc-supervise.mjs",
+      "bytes": 2530,
+      "sha256": "8c56c2219b8a56a9ebf9f1a2e766b97b8d011febe2a56ba94e88328ad50d314a"
+    }
+  ]
+}
