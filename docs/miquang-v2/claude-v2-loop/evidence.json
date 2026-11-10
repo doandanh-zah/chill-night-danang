@@ -1,6 +1,231 @@
 {
  "label": "CPU reducer simulation (no browser, no GPU, integrated Game pending)",
  "seed": 31415,
+ "fuzz": [
+  {
+   "seed": 11,
+   "players": 1,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 693,
+   "rejected": 2803,
+   "deathsAttempted": 77,
+   "deathsApplied": 62,
+   "deathsRefused": {
+    "damage_grace": 15
+   },
+   "penaltiesAccepted": 63,
+   "disconnects": 0,
+   "rejoins": 0,
+   "recoveredTo": {
+    "cash-0-2": 41,
+    "cash-0-1": 6,
+    "cash-1-0": 7,
+    "cash-1-2": 5
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 12,
+   "players": 2,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 816,
+   "rejected": 2697,
+   "deathsAttempted": 80,
+   "deathsApplied": 66,
+   "deathsRefused": {
+    "damage_grace": 14
+   },
+   "penaltiesAccepted": 66,
+   "disconnects": 51,
+   "rejoins": 50,
+   "recoveredTo": {
+    "cash-0-1": 9,
+    "cash-0-2": 56,
+    "cash-1-2": 12,
+    "cash-1-0": 20,
+    "cash-1-1": 3
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 13,
+   "players": 4,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 985,
+   "rejected": 2519,
+   "deathsAttempted": 91,
+   "deathsApplied": 86,
+   "deathsRefused": {
+    "damage_grace": 5
+   },
+   "penaltiesAccepted": 86,
+   "disconnects": 80,
+   "rejoins": 80,
+   "recoveredTo": {
+    "cash-1-0": 27,
+    "cash-0-2": 75,
+    "cash-0-1": 14,
+    "cash-1-2": 18,
+    "cash-0-0": 6,
+    "cash-1-1": 4
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 14,
+   "players": 8,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 1162,
+   "rejected": 2370,
+   "deathsAttempted": 87,
+   "deathsApplied": 84,
+   "deathsRefused": {
+    "damage_grace": 3
+   },
+   "penaltiesAccepted": 85,
+   "disconnects": 75,
+   "rejoins": 73,
+   "recoveredTo": {
+    "cash-1-2": 18,
+    "cash-0-2": 72,
+    "cash-0-1": 9,
+    "cash-1-0": 28,
+    "cash-1-1": 1,
+    "cash-0-0": 3
+   },
+   "phase": "explore"
+  },
+  {
+   "seed": 15,
+   "players": 8,
+   "steps": 4000,
+   "failures": 0,
+   "accepted": 1179,
+   "rejected": 2408,
+   "deathsAttempted": 77,
+   "deathsApplied": 75,
+   "deathsRefused": {
+    "damage_grace": 2
+   },
+   "penaltiesAccepted": 75,
+   "disconnects": 91,
+   "rejoins": 89,
+   "recoveredTo": {
+    "cash-1-0": 32,
+    "cash-0-0": 5,
+    "cash-1-2": 16,
+    "cash-0-2": 62,
+    "cash-0-1": 15
+   },
+   "phase": "explore"
+  }
+ ],
+ "recovery": {
+  "selector": "straight-line squared distance only; routes below are measurement, not what the runtime uses",
+  "spacingMetres": 40,
+  "samples": 473,
+  "unroutable": 2,
+  "nearestByWalk": 466,
+  "longerWalk": 5,
+  "walkMetres": {
+   "fixedCash00": {
+    "mean": 841.5,
+    "max": 1730.5
+   },
+   "selected": {
+    "mean": 548.1,
+    "max": 1298.2
+   }
+  },
+  "mismatches": [
+   {
+    "x": 820,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 817.6,
+    "otherBankMetres": 455.9,
+    "extraMetres": 361.7
+   },
+   {
+    "x": 860,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 796,
+    "otherBankMetres": 495.9,
+    "extraMetres": 300.1
+   },
+   {
+    "x": 900,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 737.6,
+    "otherBankMetres": 535.9,
+    "extraMetres": 201.7
+   },
+   {
+    "x": 940,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 697.7,
+    "otherBankMetres": 575.9,
+    "extraMetres": 121.8
+   },
+   {
+    "x": 980,
+    "z": 580,
+    "selected": "cash-1-0",
+    "selectedMetres": 657.8,
+    "otherBankMetres": 615.9,
+    "extraMetres": 41.9
+   }
+  ],
+  "respawns": [
+   {
+    "id": "respawn-0",
+    "x": 471,
+    "z": 562,
+    "siteId": "cash-0-2",
+    "metres": 94.8,
+    "fixedCash00Metres": 96.8
+   },
+   {
+    "id": "respawn-1",
+    "x": 471,
+    "z": 330,
+    "siteId": "cash-0-1",
+    "metres": 282.7,
+    "fixedCash00Metres": 280.8
+   },
+   {
+    "id": "respawn-2",
+    "x": 278,
+    "z": 798,
+    "siteId": "cash-0-2",
+    "metres": 400.8,
+    "fixedCash00Metres": 402.8
+   },
+   {
+    "id": "respawn-3",
+    "x": 1127,
+    "z": 429,
+    "siteId": "cash-1-0",
+    "metres": 8.2,
+    "fixedCash00Metres": 1309.4
+   },
+   {
+    "id": "respawn-4",
+    "x": 1320,
+    "z": 800,
+    "siteId": "cash-1-2",
+    "metres": 686.3,
+    "fixedCash00Metres": 1100
+   }
+  ]
+ },
  "speeds": {
   "walk": 3,
   "sprint": 5.8,

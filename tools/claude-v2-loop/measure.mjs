@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import { routeGeometry, routePose } from '../../src/miquang/street/routes.js';
 import { Bot, DT, LABEL, ROOT, SPRINT, WALK, createRound, dist, realLevel, route, runBots, sprintCycleSpeed } from './harness.mjs';
 import { FUEL_ROUTES, buildPartyPlan, soloChain } from './scripts.mjs';
+import { fuzzRound } from './fuzz.mjs';
 
 const seed = 31415, round = createRound({ seed, players: 1 }), { entry, anchors, fuelSites } = round;
 const spot = a => a.approach ?? a;
@@ -66,10 +67,39 @@ function run(players, options = {}) {
   return { players, seed: options.seed ?? seed, fuelRoute: options.fuelRoute, speed: options.speed ?? WALK, phase: result.phase, seconds: +result.seconds.toFixed(1), lives: r.g.run.teamLives, endCount: r.g.endCount, sold: r.ledger.sold, spent: r.ledger.out, bought: r.ledger.bought, rejections: r.rejections, walked: bots.map(b => Math.round(b.walked)), timeline: timeline(bots) };
 }
 
+// Which cash site recovery actually picks on the real city, judged against real navigation.
+// The runtime selector only compares straight-line distance; the routes here are measurement.
+function recoverySiteEvidence(spacing = 40) {
+  const r = createRound({ seed, players: 1, roundId: 'c5-recovery-site' }), { level } = entry, cash = id => cashPoints[id];
+  const cashPoints = Object.fromEntries(anchors.cashSites.map(c => [c.id, { x: c.x, z: c.z }]));
+  const selected = playerPos => { const state = structuredClone(r.g.run.economy); state.wallets.p0 = 1; return r.g.modules.economy.recoverPlayerEconomy(state, 'p0', { roundId: r.g.run.roundId, now: r.g.now, playerPos, anchors }).events[0].siteId; };
+  const metres = (a, b) => route(entry, a, b)?.length ?? null;
+  const samples = [];
+  for (let z = 20; z < level.size.z - 20; z += spacing) for (let x = 20; x < level.size.x - 20; x += spacing) {
+    if (!level.isOpen(level.openCellAt(x, z)) || level.solidAt(x, z)) continue;
+    const p = { x, z }; level.collide(p, .35);
+    if (dist(p, { x, z }) < .01) samples.push(p);
+  }
+  let unroutable = 0, sameBank = 0; const mismatches = [], fixed = [], chosen = [];
+  for (const p of samples) {
+    const siteId = selected(p), other = siteId.startsWith('cash-0') ? 'cash-1-1' : 'cash-0-1';
+    const here = metres(p, cash(siteId)), there = metres(p, cash(other)), oldWalk = metres(p, cash('cash-0-0'));
+    if (here === null || there === null || oldWalk === null) { unroutable++; continue; }
+    fixed.push(oldWalk); chosen.push(here);
+    if (here <= there) sameBank++;
+    else mismatches.push({ x: p.x, z: p.z, selected: siteId, selectedMetres: +here.toFixed(1), otherBankMetres: +there.toFixed(1), extraMetres: +(here - there).toFixed(1) });
+  }
+  const mean = a => +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);
+  const respawns = entry.rawAnchors.safeRespawns.map(s => { const siteId = selected(s); return { id: s.id, x: s.x, z: s.z, siteId, metres: +metres(s, cash(siteId)).toFixed(1), fixedCash00Metres: +metres(s, cash('cash-0-0')).toFixed(1) }; });
+  return { selector: 'straight-line squared distance only; routes below are measurement, not what the runtime uses', spacingMetres: spacing, samples: samples.length, unroutable, nearestByWalk: sameBank, longerWalk: mismatches.length, walkMetres: { fixedCash00: { mean: mean(fixed), max: +Math.max(...fixed).toFixed(1) }, selected: { mean: mean(chosen), max: +Math.max(...chosen).toFixed(1) } }, mismatches, respawns };
+}
+const fuzz = [[11, 1], [12, 2], [13, 4], [14, 8], [15, 8]].map(([s, players]) => { const f = fuzzRound({ seed: s, players, steps: 4000 }); return { seed: s, players, steps: 4000, failures: f.failures.length, accepted: f.counts.accepted, rejected: f.counts.rejected, deathsAttempted: f.counts.deathsAttempted, deathsApplied: f.counts.deathsApplied, deathsRefused: f.counts.deathsRefused, penaltiesAccepted: f.penaltiesAccepted, disconnects: f.counts.disconnects, rejoins: f.counts.rejoins, recoveredTo: f.counts.recoveredTo, phase: f.phase }; });
+const recovery = recoverySiteEvidence();
+
 const solo = Object.keys(FUEL_ROUTES).map(fuelRoute => run(1, { fuelRoute }));
 const soloSprint = run(1, { fuelRoute: 'buy-firewood', speed: sprintRate });
 const seeds = [7, 48271, 2552276197, 2965222949, 2710392082, 1, 2, 3].map(s => { const x = run(1, { seed: s >>> 0 }); return { seed: s >>> 0, seconds: x.seconds, funded: x.timeline.find(t => t.event === 'funded')?.at, walked: x.walked[0], phase: x.phase, waitedForRestock: x.timeline.filter(t => t.event === 'waited_for_restock').length }; });
 const party = [2, 4, 8].map(n => run(n));
-const out = { label: LABEL, seed, speeds: { walk: WALK, sprint: SPRINT, sprintCycleMean: +sprintRate.toFixed(3) }, unreachable, matrixSize: Object.keys(matrix).length, itineraries, vendor: vendorProfile(), solo, soloSprintCycle: soloSprint, seeds, party, matrix };
+const out = { label: LABEL, seed, fuzz, recovery, speeds: { walk: WALK, sprint: SPRINT, sprintCycleMean: +sprintRate.toFixed(3) }, unreachable, matrixSize: Object.keys(matrix).length, itineraries, vendor: vendorProfile(), solo, soloSprintCycle: soloSprint, seeds, party, matrix };
 await writeFile(`${ROOT}docs/miquang-v2/claude-v2-loop/evidence.json`, `${JSON.stringify(out, null, 1)}\n`);
-console.log(JSON.stringify({ unreachable, itineraries: itineraries.map(i => [i.name, i.metres, i.walkMinutes]), vendor: { ...out.vendor, passesNearWestStage: out.vendor.passesNearWestStage.slice(0, 8), signalWindowsSeconds: undefined }, solo: solo.map(s => [s.fuelRoute, s.seconds, s.phase, s.sold, s.spent, s.rejections]), soloSprint: [soloSprint.seconds, soloSprint.phase], seeds, party: party.map(p => [p.players, p.seconds, p.phase, p.lives, p.rejections, p.walked]) }, null, 1));
+console.log(JSON.stringify({ fuzz, recovery: { ...recovery, mismatches: recovery.mismatches.slice(0, 8) }, unreachable, itineraries: itineraries.map(i => [i.name, i.metres, i.walkMinutes]), vendor: { ...out.vendor, passesNearWestStage: out.vendor.passesNearWestStage.slice(0, 8), signalWindowsSeconds: undefined }, solo: solo.map(s => [s.fuelRoute, s.seconds, s.phase, s.sold, s.spent, s.rejections]), soloSprint: [soloSprint.seconds, soloSprint.phase], seeds, party: party.map(p => [p.players, p.seconds, p.phase, p.lives, p.rejections, p.walked]) }, null, 1));
