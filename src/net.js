@@ -131,8 +131,14 @@ export class Net {
         pending = true;
         if (!resumed && this.locked) return this.reject(conn, 'started');
         if (msg.network !== NETWORK_VERSION || msg.gameplay !== this.gameplayVersion || msg.mapVersion !== this.mapVersion) return this.reject(conn, 'version-mismatch');
-        try { if (this.session && !(await this.session.checkMember(conn.peer)).allowed) return this.reject(conn, 'unauthorized'); }
-        catch { return this.reject(conn, 'unauthorized'); }
+        try { if (this.session && (await this.session.checkMember(conn.peer))?.allowed !== true) return this.reject(conn, 'unauthorized'); }
+        catch (error) {
+          // Unverified membership always denies this link. Distinguish transport/
+          // transient service failures from a definitive authorization refusal;
+          // the guest's existing bounded recovery may then try a fresh check.
+          const transient = error?.status == null || [408, 429].includes(error.status) || error.status >= 500;
+          return this.reject(conn, transient ? 'network-service-unavailable' : 'unauthorized');
+        }
         if (this.closed || (!resumed && this.conns.get(conn.peer) !== conn) || !conn.open) return;
         if (!resumed && this.locked) return this.reject(conn, 'started');
         const previous = this.conns.get(conn.peer);

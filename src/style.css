@@ -859,3 +859,15 @@ body.ingame #scan{display:none}
 #feed:empty{display:none}
 @media(max-width:700px) and (min-height:521px){#feed{top:355px;left:10px;right:auto;width:55vw;max-height:110px;font-size:12px}}
 @media(max-height:520px){#feed{top:108px;left:auto;right:12px;width:32vw;max-height:90px;font-size:12px}}
+
+/* Player guidance card: scoped to #objective.mq-guide only. Yields to the capture scene. */
+#objective.mq-guide{display:flex;flex-direction:column;gap:3px;max-height:none;overflow:visible;line-height:1.35;border-left:3px solid #d7b878}
+#objective.mq-guide ~ #night-hint{display:none}
+#objective.mq-guide.mq-guide-yield{visibility:hidden}
+#objective.mq-guide .mq-guide-tag{font-size:11px;letter-spacing:.04em;color:#c9b98a}
+#objective.mq-guide .mq-guide-title{font-size:17px;line-height:1.25;color:#fff4db}
+#objective.mq-guide .mq-guide-detail{font-size:14px;color:#efe6d3}
+#objective.mq-guide .mq-guide-next{font-size:13px;color:#d9cfb9}
+#objective.mq-guide .mq-guide-hint{font-size:12px;color:#b9c8d2}
+@media(max-width:700px),(max-height:520px){#objective.mq-guide{gap:2px}#objective.mq-guide .mq-guide-title{font-size:14px}#objective.mq-guide .mq-guide-detail{font-size:12px}#objective.mq-guide .mq-guide-next{font-size:12px}#objective.mq-guide .mq-guide-tag,#objective.mq-guide .mq-guide-hint{font-size:11px}}
+@media(max-width:700px) and (min-height:521px){#objective.mq-guide{width:min(340px,calc(100vw - 20px));max-width:none}}

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {createProbeSupervisor,redactDiagnostic} from './s03-production-recorder.mjs';
+import {createProbeSupervisor,redactDiagnostic,publicStaticAssetPath} from './s03-production-recorder.mjs';
 
 const site='https://chillnight-miquang-preview-20261110.onrender.com';
 const backend='https://chillnight-network-test-20261109.onrender.com';
@@ -103,7 +103,7 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const remaining=()=>Math.max(1,limits.scenarioMs-(Date.now()-started));
 const timeout=ms=>Math.min(ms,remaining());
 const routeKind=url=>{try{const u=new URL(url);if(u.origin===backend)return u.pathname==='/api/rooms'?'room-create':u.pathname.endsWith('/join')?'room-join':u.pathname.startsWith('/peerjs')?'signaling':u.pathname.startsWith('/api/')?'session-api':'backend-other';return u.origin===site?'static':'third-party';}catch{return'unknown';}};
-function issue(kind,text){if(report.issues.length>=100)return;report.issues.push({atMs:Date.now()-started,stage,kind,message:redactDiagnostic(text,[...diagnosticSecrets]),
+function issue(kind,text,assetPath){if(report.issues.length>=100)return;report.issues.push({atMs:Date.now()-started,stage,kind,message:redactDiagnostic(text,[...diagnosticSecrets]),...(assetPath?{assetPath}:{}),
  category:/webgl|gl_error|context lost/i.test(text)?'webgl':/shader/i.test(text)?'shader':/cors|origin.denied/i.test(text)?'origin':/ice|turn|peer|signal/i.test(text)?'rtc':'browser',
  fingerprint:createHash('sha256').update(String(text)).digest('hex').slice(0,16)});}
 async function sample(){
@@ -136,7 +136,7 @@ async function tab(label){
  page.setDefaultTimeout(8000);
  page.on('pageerror',error=>issue('pageerror',error.message));
  page.on('console',message=>{if(['error','warning'].includes(message.type()))issue('console-'+message.type(),message.text());});
- page.on('requestfailed',request=>issue('requestfailed',routeKind(request.url())));
+ page.on('requestfailed',request=>{const url=request.url();issue('requestfailed',routeKind(url),publicStaticAssetPath(url,site));});
  const entryTasks=[],entryProof={context:label==='S03 Host'?'host':'guest',path:entryUrl.pathname,verified:false};report.sourcePin.entries.push(entryProof);
  page.on('response',response=>{
   const category=routeKind(response.url()),key=category+':'+response.status();report.http.statuses[key]=(report.http.statuses[key]||0)+1;

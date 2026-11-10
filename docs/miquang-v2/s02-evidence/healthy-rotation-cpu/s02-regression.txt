@@ -1,0 +1,66 @@
+✔ exactly three shared lives for eight players; all reasons use one writer and terminal ordering (19.98025ms)
+✔ blocked contact IDs stay spent after recovery, anti-chain and new contacts recover (21.572291ms)
+✔ capture/disconnect preserve wallet and items at a reachable known recovery site (2.4705ms)
+✔ actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects (8.688708ms)
+✔ typed prices reject NaN, scientific notation, negative, decimal, bound overflow (0.158792ms)
+✔ warning is required before outrageous price; duplicate overprice costs only one life (2.4455ms)
+✔ ritual commit is atomic when inventory transaction fails; no emitted win/consumption (0.770041ms)
+✔ full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives (3.017584ms)
+✔ offscreen patrol activates exactly after 30 seconds with no task progress (0.521209ms)
+✔ stale/wrong-version/forged authority fields cannot spend stock or lives (1.66125ms)
+✔ bounded full-round ledgers refuse saturation without evicting old decisions (3.802875ms)
+✔ real parallel kitchen and altar progression, sustained hold, interrupted input and one win (123.3865ms)
+✔ mobile-vendor sale validates both modules and commits no street state when cash rejected (1.092708ms)
+✔ shop respite expires and cannot be extended by camping or rapid re-entry (8.978292ms)
+✔ actual Game terminal path publishes once before ending and real S03 receiver ends guest (5.542166ms)
+✔ actual Game update samples readonly voice once per active frame and stops when finished (0.336375ms)
+✔ actual recovery projection accepts cash above item cap and pooled team cash through S02 validator (2.762958ms)
+✔ actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage (57.476375ms)
+✔ approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron (2.597458ms)
+✔ derived penalty IDs fit a valid 96-character round without widening action IDs (0.298167ms)
+✔ default navigation starts at cash, then water and live tourists, and uses carried supplies first (0.366375ms)
+✔ actual Game request preserves a UI quote revision and only fills fresh non-dialog intents (0.100291ms)
+✔ vendor signal UI covers the actual safe braking range and dispatches the real S05 action (0.439459ms)
+✔ recovered meal remains reachable behind a full water stack; selected drops retain priority (0.246625ms)
+✔ recorded8df empty-water/fuel HUD states guide to shops automatically; stale destinations were manual pins (11.197ms)
+✔ host primes empty ledger; guest first authenticated historical snapshot is silent (15.660917ms)
+✔ authenticated active guest capture is local-only, once; repeated/newer same ledger and forged history are silent (7.677375ms)
+✔ terminal local capture publishes final zero once before end and latches only local final reveal (5.533917ms)
+✔ a preceding local face cannot delay teammate final loss; tourist and convoy never fabricate a face (9.555167ms)
+✔ same Game reconnect primes missed authenticated ledger silently, then accepts the next active capture (10.129792ms)
+✔ background/foreground baselines and first terminal snapshot stay silent; teardown closes reader/view (5.613167ms)
+✔ native background without document.hidden cannot start capture and foreground primes history (3.328083ms)
+✔ accepted reader ghost loss animates the world actor for one second without moving its root or changing motion wire (5.990834ms)
+{
+  "kind": "V2 main lifecycle VM, no GPU/mic",
+  "endcardRedrawOnce": true,
+  "qualityScopeFeedback": true,
+  "staleHostJoinAndStatus": true,
+  "cancelAndHostlost": true,
+  "mainDelegatesDisposal": true,
+  "reconnectStartGoSnapshot": true,
+  "earlyGoRetained": true,
+  "duplicateStartKeepsGame": true,
+  "staleCompileCannotReviveOrOverwrite": true
+}
+{"kind":"host loss local diagnostic retention","retainedBeforeClose":true,"bounded16Events":true,"noRawIdentityOrCredentialFields":true,"staleSessionIgnored":true}
+{"kind":"reconnect direct-start stamp and application reject retention","transportStamp":true,"rejectRetainedBeforeDispose":true,"versionMismatchHasAccurateCopy":true}
+✔ final local face runs after frozen post without simulation; tail preserved and result deferred (0.607667ms)
+✔ remote loss and win show immediately, with no synthetic post-stop failure (0.127ms)
+✔ background cancels final presentation; replay generation cancels pending callback (1152.075584ms)
+✔ watchdog reveals result within bounded wall time without rendered frames (1153.234375ms)
+✔ capture preparation gates readiness and obsolete loading cannot compile a replacement round (54.449709ms)
+✔ healthy guest rotation preserves presentation; only closed-link gaps prime, stale sessions do not (1.802125ms)
+✔ accepted ledger precedes recovery and final finish, retains exact causes and terminal zero (1.819041ms)
+✔ replays, grace, malformed and unrostered penalties add no event (1.350833ms)
+✔ guest restore retains historical ledger without mutating host or generating penalties (0.321167ms)
+✔ horror threat follows local target/proximity rather than distant teammate chase (0.653791ms)
+✔ grace, recovery, protection, hiding and background suppress local chase presentation (0.162041ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2541.808875

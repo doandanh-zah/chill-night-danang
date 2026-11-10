@@ -1,0 +1,296 @@
+{
+  "source": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
+  "seed": 2498119448,
+  "roundId": "bdea07ca-0c16-4b96-bbce-9b01d2495295",
+  "classification": "partial; Root requested shopping-policy review; no command channel, natural180s guard ended the run",
+  "stopReason": [
+    "no-canonical-progress-180s",
+    "no-canonical-progress-180s"
+  ],
+  "wallSeconds": 1291.572,
+  "fullPlaythrough": false,
+  "stockTrips": [
+    {
+      "itemId": "bottled_water",
+      "addAt": 475.577799999997,
+      "secondsBuyToAdd": null
+    },
+    {
+      "itemId": "pork",
+      "buyAt": 650.6756999999956,
+      "addAt": 792.376599999994,
+      "secondsBuyToAdd": 141.70089999999846,
+      "walletAfterBuy": 15000,
+      "inventoryAfterBuy": {
+        "lighter": 1,
+        "pork": 1
+      }
+    },
+    {
+      "itemId": "shrimp",
+      "buyAt": 967.5760999999941,
+      "addAt": 1108.4735,
+      "secondsBuyToAdd": 140.89740000000597,
+      "walletAfterBuy": 3000,
+      "inventoryAfterBuy": {
+        "lighter": 1,
+        "shrimp": 1
+      }
+    },
+    {
+      "itemId": "seasoning",
+      "secondsBuyToAdd": null
+    }
+  ],
+  "routeTargets": [
+    {
+      "at": 0.39619999999552963,
+      "target": "drop_1"
+    },
+    {
+      "at": 56.59579999999702,
+      "target": "cookware-west"
+    },
+    {
+      "at": 243.89539999999852,
+      "target": "kitchen-0"
+    },
+    {
+      "at": 324.295,
+      "target": "drop_5"
+    },
+    {
+      "at": 399.1946999999955,
+      "target": "kitchen-0"
+    },
+    {
+      "at": 475.77579999999705,
+      "target": "ingredients-tran-phu"
+    },
+    {
+      "at": 650.8766999999955,
+      "target": "kitchen-0"
+    },
+    {
+      "at": 792.5766999999955,
+      "target": "ingredients-tran-phu"
+    },
+    {
+      "at": 967.776099999994,
+      "target": "kitchen-0"
+    },
+    {
+      "at": 1109.475599999994,
+      "target": "ingredients-tran-phu"
+    }
+  ],
+  "routeStalls": [
+    {
+      "kind": "route-stall",
+      "epoch": 1794260233236,
+      "at": 909.774299999997,
+      "count": 1,
+      "target": "ingredients-tran-phu"
+    }
+  ],
+  "cases": [
+    {
+      "recordedAt": 725.0768999999985,
+      "intent": "ritual",
+      "target": "kitchen-0",
+      "from": {
+        "x": 395.5387315991629,
+        "z": 520.4047649300322,
+        "yaw": -1107.9025263819508,
+        "stamina": 1
+      },
+      "to": {
+        "x": 480,
+        "z": 650
+      },
+      "directClear": false,
+      "recomputedRoutePoints": 53,
+      "recomputedRouteSweptClear": true,
+      "localPlayerFixture": {
+        "arrived": true,
+        "seconds": 53.79999999999823,
+        "end": {
+          "x": 479.4553635848623,
+          "z": 649.4840163601467
+        },
+        "remaining": 0.750245254093807,
+        "maxExtraCollisionCorrection": 0
+      },
+      "boundary": "Recomputed route with normal standing LocalPlayer and5s replanning; no original cached waypoint/input/velocity trace, scan/threat/dialog timing or exact control replay."
+    },
+    {
+      "recordedAt": 900.0743999999985,
+      "intent": "buy",
+      "target": "ingredients-tran-phu",
+      "from": {
+        "x": 367.1574497502097,
+        "z": 501.877271334512,
+        "yaw": -1378.4823170264904,
+        "stamina": 1
+      },
+      "to": {
+        "x": 380,
+        "z": 361.8
+      },
+      "directClear": false,
+      "recomputedRoutePoints": 38,
+      "recomputedRouteSweptClear": true,
+      "localPlayerFixture": {
+        "arrived": true,
+        "seconds": 46.73333333333196,
+        "end": {
+          "x": 379.9135213444923,
+          "z": 362.55375781417655
+        },
+        "remaining": 0.7587024451592389,
+        "maxExtraCollisionCorrection": 0
+      },
+      "boundary": "Recomputed route with normal standing LocalPlayer and5s replanning; no original cached waypoint/input/velocity trace, scan/threat/dialog timing or exact control replay."
+    },
+    {
+      "recordedAt": 910.076299999997,
+      "intent": "buy",
+      "target": "ingredients-tran-phu",
+      "from": {
+        "x": 367.1451545653495,
+        "z": 501.1695856122806,
+        "yaw": -1394.9578998852792,
+        "stamina": 1
+      },
+      "to": {
+        "x": 380,
+        "z": 361.8
+      },
+      "directClear": false,
+      "recomputedRoutePoints": 38,
+      "recomputedRouteSweptClear": true,
+      "localPlayerFixture": {
+        "arrived": true,
+        "seconds": 46.49999999999864,
+        "end": {
+          "x": 379.91409539550966,
+          "z": 362.54872772026386
+        },
+        "remaining": 0.7536397018231817,
+        "maxExtraCollisionCorrection": 0
+      },
+      "boundary": "Recomputed route with normal standing LocalPlayer and5s replanning; no original cached waypoint/input/velocity trace, scan/threat/dialog timing or exact control replay."
+    }
+  ],
+  "final": {
+    "wallets": {
+      "noclip-lvl0-LEYGU": 3000,
+      "cnd-d0f7635e3071635c2a5205e4": 48000
+    },
+    "kitchen": {
+      "siteId": "kitchen-0",
+      "stove": true,
+      "pot": true,
+      "fuel": "firewood",
+      "lit": true,
+      "ingredients": [
+        "bottled_water",
+        "pork",
+        "shrimp"
+      ],
+      "stage": "setup",
+      "readyAt": null,
+      "served": false
+    },
+    "altar": {
+      "items": [
+        "altar_table"
+      ],
+      "offerings": []
+    },
+    "lifeEvents": [
+      {
+        "eventId": "ghost:bdea07ca-0c16-4b96-bbce-9b01d2495295:1",
+        "actorId": "cnd-d0f7635e3071635c2a5205e4",
+        "reason": "ghost_capture",
+        "remaining": 2,
+        "at": 84462.39999999851
+      }
+    ]
+  },
+  "transport": [
+    {
+      "counters": {
+        "received": 15858,
+        "sent": 21061,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      },
+      "trace": [
+        {
+          "at": 1794259320558,
+          "reason": "data-admitted",
+          "role": "host",
+          "link": 1,
+          "admitted": true,
+          "failure": false,
+          "connection": "connected",
+          "ice": "connected",
+          "resumed": false
+        }
+      ],
+      "links": [
+        {
+          "state": "connected",
+          "ice": "connected",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "counters": {
+        "received": 21081,
+        "sent": 15875,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      },
+      "trace": [
+        {
+          "at": 1794259320559,
+          "reason": "data-admitted",
+          "role": "guest",
+          "link": 1,
+          "admitted": true,
+          "failure": false,
+          "connection": "connected",
+          "ice": "connected",
+          "resumed": false
+        }
+      ],
+      "links": [
+        {
+          "state": "connected",
+          "ice": "connected",
+          "localType": "host",
+          "remoteType": "host",
+          "protocol": "udp"
+        }
+      ],
+      "failure": null
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "viteClosed": true,
+    "roomLeaseReleaseConfirmed": [
+      true,
+      true
+    ]
+  },
+  "boundary": "Trace evidence is actual; LocalPlayer geometry is post-run CPU fixture only. Not a new playthrough, AI/balance verdict or complete collision-path equivalence proof."
+}

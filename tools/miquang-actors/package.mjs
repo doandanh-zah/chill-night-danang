@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import { inspect } from './inspect.mjs';
+import { repairLowCalf } from './repair-low-calf.mjs';
 export async function packageGhost(input,output,size) {
  const b=await fs.readFile(input),jsonLength=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+jsonLength)),start=28+jsonLength;
  const imageViews=new Map(j.images.map(im=>[im.bufferView,im]));const baseColors=new Set(j.materials.map(m=>j.textures[m.pbrMetallicRoughness.baseColorTexture.index].source));
@@ -24,6 +25,8 @@ export async function packageGhost(input,output,size) {
 if(process.argv[1]?.endsWith('package.mjs')){
  const out='public/assets/miquang/actors';const reports=[];
  for(const [lod,size] of [['high',1024],['low',512]])reports.push(await packageGhost(`raw/miquang-actors/ghost-built/pursuer-${lod}.glb`,`${out}/pursuer-${lod}.glb`,size));
+ const calf=await repairLowCalf();reports[1]=await inspect(`${out}/pursuer-low.glb`);
+ if(calf.changedBytes)await fs.writeFile('docs/miquang-v2/s06-evidence/low-calf-repair.json',JSON.stringify(calf,null,2)+'\n');
  await fs.writeFile('docs/miquang-v2/s06-evidence/runtime-inventory.json',JSON.stringify(reports,null,2)+'\n');
  console.log(reports.map(r=>({file:r.file,bytes:r.bytes,triangles:r.triangles,sha256:r.sha256})));
 }

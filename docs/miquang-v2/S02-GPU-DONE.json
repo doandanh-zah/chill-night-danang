@@ -1,13 +1,15 @@
 {
   "released": true,
-  "at": "2026-11-09T19:34:06.489433+00:00",
-  "source": "2fb660908656b07246a8d1008ce54080c6fa91ce",
-  "status": "stopped",
+  "source": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "runnerSource": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
   "browserClosed": true,
-  "localServersClosed": true,
-  "runnerProcessStopped": true,
-  "fullPlaythrough": false,
-  "result": "One2fb grant: canonical sale191.59s, wood56.39s, stove319.06s, pot/fuel/lit469-470s. Guest Game disposed after resumed admission around541.26s; title says started. Controller stale Game guard closed round at host672.86s.2lives; full round not passed. No retry.",
-  "evidence": "s02-evidence/full-round-2fb6609/summary.json",
-  "next": "GPU released; transport diagnosis and owned hooks review only"
+  "viteClosed": true,
+  "roomLeaseReleaseConfirmed": [
+    true,
+    true
+  ],
+  "externalS03ServiceStopped": false,
+  "exitCode": 0,
+  "outcome": "won; one normal scripted local co-op full round",
+  "retry": false
 }

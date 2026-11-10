@@ -29,7 +29,7 @@ export function glideMotionMetrics(gltf){
   results.push({clip:name,maxFootExcursion,maxHipBob,maxHeadMotion});
  }mixer.stopAllAction();mixer.uncacheRoot(root);return results;
 }
-function worldVertices(mesh){mesh.skeleton?.update();const out=[];for(let i=0;i<mesh.geometry.attributes.position.count;i++){const p=new T.Vector3();mesh.getVertexPosition(i,p).applyMatrix4(mesh.matrixWorld);out.push(p);}return out;}
+function worldVertices(mesh,inverseFrame){mesh.skeleton?.update();const out=[];for(let i=0;i<mesh.geometry.attributes.position.count;i++){const p=new T.Vector3();mesh.getVertexPosition(i,p).applyMatrix4(mesh.matrixWorld);if(inverseFrame)p.applyMatrix4(inverseFrame);out.push(p);}return out;}
 // Project the front cloth envelope into XY bins, then compare exact barycentric depth
 // at actual thigh vertices. This is a narrow mesh probe, not a cloth physics solver.
 function clothEnvelope(meshes,vertices){
@@ -38,10 +38,16 @@ function clothEnvelope(meshes,vertices){
  if(maxY<.52||minY>.91||minX>.23||maxX<-.23||Math.max(a.z,b.z,c.z)<.015)continue;const denominator=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(Math.abs(denominator)<1e-12)continue;const t={a,b,c,denominator};for(let x=Math.floor(Math.max(-.23,minX)/size);x<=Math.floor(Math.min(.23,maxX)/size);x++)for(let y=Math.floor(Math.max(.52,minY)/size);y<=Math.floor(Math.min(.91,maxY)/size);y++){const key=x+','+y;if(!cells.has(key))cells.set(key,[]);cells.get(key).push(t);}}});
  return p=>{let front=-Infinity;for(const {a,b,c,denominator}of cells.get(Math.floor(p.x/size)+','+Math.floor(p.y/size))||[]){const u=((b.y-c.y)*(p.x-c.x)+(c.x-b.x)*(p.y-c.y))/denominator,w=((c.y-a.y)*(p.x-c.x)+(a.x-c.x)*(p.y-c.y))/denominator,v=1-u-w;if(u>=-1e-6&&w>=-1e-6&&v>=-1e-6)front=Math.max(front,u*a.z+w*b.z+v*c.z);}return front;};
 }
+export function createThighClothProbe(root,{frame}={}){
+ const body=[],cloth=[];root.traverse(m=>{if(!m.isSkinnedMesh)return;if(materials(m).includes('25'))body.push(m);if(materials(m).includes('28'))cloth.push(m);});root.updateMatrixWorld(true);
+ const inverseFrame=frame?new T.Matrix4().copy(frame.matrixWorld).invert():undefined;
+ const read=m=>worldVertices(m,inverseFrame);
+ const samples=[];body.forEach((m,k)=>{const rest=read(m),indices=m.geometry.attributes.skinIndex,weights=m.geometry.attributes.skinWeight;rest.forEach((p,i)=>{let thighWeight=0;for(let j=0;j<4;j++)if(/UpLeg$/.test(m.skeleton.bones[indices.getComponent(i,j)].name))thighWeight+=weights.getComponent(i,j);if(p.y>=.58&&p.y<=.86&&Math.abs(p.x)<.21&&thighWeight>.35)samples.push({mesh:k,index:i});});});
+ return ()=>{if(frame)inverseFrame.copy(frame.matrixWorld).invert();const bs=body.map(read),cs=cloth.map(read),front=clothEnvelope(cloth,cs);let maxPenetration=0,tested=0,missingEnvelope=0,over5mm=0;for(const sample of samples){const p=bs[sample.mesh][sample.index],z=front(p);if(!Number.isFinite(z)){missingEnvelope++;continue;}tested++;const depth=Math.max(0,p.z-z);maxPenetration=Math.max(maxPenetration,depth);if(depth>.005)over5mm++;}return {sampledThighVertices:samples.length,tested,missingEnvelope,maxPenetration,over5mm};};
+}
 export function thighClothMetrics(gltf){
- const root=gltf.scene,mixer=new T.AnimationMixer(root),body=[],cloth=[];root.traverse(m=>{if(!m.isSkinnedMesh)return;if(materials(m).includes('25'))body.push(m);if(materials(m).includes('28'))cloth.push(m);});root.updateMatrixWorld(true);
- const samples=[];body.forEach((m,k)=>{const rest=worldVertices(m),indices=m.geometry.attributes.skinIndex,weights=m.geometry.attributes.skinWeight;rest.forEach((p,i)=>{let thighWeight=0;for(let j=0;j<4;j++)if(/UpLeg$/.test(m.skeleton.bones[indices.getComponent(i,j)].name))thighWeight+=weights.getComponent(i,j);if(p.y>=.58&&p.y<=.86&&Math.abs(p.x)<.21&&thighWeight>.35)samples.push({mesh:k,index:i});});});
- const results=[];for(const name of ['walk','run','chase']){const clip=gltf.animations.find(c=>c.name.toLowerCase()===name);for(let phase=0;phase<=8;phase++){setClip(mixer,clip,clip.duration*phase/8);const bs=body.map(worldVertices),cs=cloth.map(worldVertices),front=clothEnvelope(cloth,cs);let maxPenetration=0,tested=0,missingEnvelope=0,over5mm=0;for(const sample of samples){const p=bs[sample.mesh][sample.index],z=front(p);if(!Number.isFinite(z)){missingEnvelope++;continue;}tested++;const depth=Math.max(0,p.z-z);maxPenetration=Math.max(maxPenetration,depth);if(depth>.005)over5mm++;}results.push({clip:name,phase:phase/8,sampledThighVertices:samples.length,tested,missingEnvelope,maxPenetration,over5mm});}}
+ const root=gltf.scene,mixer=new T.AnimationMixer(root),probe=createThighClothProbe(root);
+ const results=[];for(const name of ['walk','run','chase']){const clip=gltf.animations.find(c=>c.name.toLowerCase()===name);for(let phase=0;phase<=8;phase++){setClip(mixer,clip,clip.duration*phase/8);results.push({clip:name,phase:phase/8,...probe()});}}
  mixer.stopAllAction();mixer.uncacheRoot(root);return results;
 }
 export function cuffIslandOwners(gltf){
@@ -63,4 +69,27 @@ export function assertRobeCorrection(result,before){
  for(const m of result.thighCloth){if(m.sampledThighVertices<100||m.tested/m.sampledThighVertices<.99)throw Error(`Insufficient front-cloth envelope coverage ${m.clip} phase${m.phase}`);if(!Number.isFinite(m.maxPenetration)||m.maxPenetration>.005)throw Error(`Thigh/front-cloth depth exceeds5mm ${m.clip} phase${m.phase}: ${m.maxPenetration}`);}
  if(result.cuffIslands.length!==before.cuffIslands.length)throw Error('Cuff island geometry count changed');
  for(const island of result.cuffIslands){const side=island.min[0]+island.max[0]>0?'Left':'Right',armChain=new RegExp('^'+side+'(Shoulder|Arm|ForeArm|Hand)$');if(Object.keys(island.bones).some(n=>!armChain.test(n)))throw Error('Detached cuff island still owned by torso/skirt or opposite arm');}
+}
+
+export function calfWeightProfile(gltf) {
+  gltf.scene.updateMatrixWorld(true); const profiles = [];
+  for (const side of ['Left', 'Right']) {
+    const sums = {}, dominant = {}; let vertices = 0; const p = new T.Vector3();
+    gltf.scene.traverse(mesh => {
+      if (!mesh.isSkinnedMesh || !mesh.material.name.includes('25')) return;
+      const indices = mesh.geometry.attributes.skinIndex, weights = mesh.geometry.attributes.skinWeight;
+      for (let i = 0; i < indices.count; i++) {
+        p.fromBufferAttribute(mesh.geometry.attributes.position, i).applyMatrix4(mesh.matrixWorld);
+        if (p.y < .15 || p.y >= .5 || p.x * (side === 'Left' ? 1 : -1) < .04 || Math.abs(p.x) > .20) continue;
+        vertices++; let max = -1, owner;
+        for (let k = 0; k < 4; k++) {
+          const name = mesh.skeleton.bones[indices.getComponent(i, k)].name, weight = weights.getComponent(i, k);
+          sums[name] = (sums[name] || 0) + weight; if (weight > max) { max = weight; owner = name; }
+        }
+        dominant[owner] = (dominant[owner] || 0) + 1;
+      }
+    });
+    profiles.push({side, vertices, meanWeights: Object.fromEntries(Object.entries(sums).map(([name, total]) => [name, total / vertices])), dominant});
+  }
+  return profiles;
 }
