@@ -1,0 +1,145 @@
+{
+  "artifactRoot": "/Volumes/ChillNightDev/artifacts/s04-glide-99ddc81-attempt1",
+  "runtimeRef": "99ddc814c1c8f6ba24c37202d93d9eb38ddd180f",
+  "harnessCommit": "7cc5325f9c2fc4be87dfe14534ef53253b050e3e",
+  "sourceFilesIndependentlyRehashed": 321,
+  "harnessAndHelperFilesIndependentlyRehashed": 6,
+  "diagnosticTrace": {
+    "savedBytes": 0,
+    "fileExists": false,
+    "status": "failed",
+    "error": "trace completion timeout"
+  },
+  "rawFiles": {
+    "ATTEMPT-STARTED": {
+      "bytes": 54,
+      "sha256": "81aa8de11898c37fea802fa1dbfa2b9c42212654aaab43d88c68e33d7ef4dd85"
+    },
+    "EXTERNAL-GPU-DONE.json": {
+      "bytes": 12213,
+      "sha256": "87017df688fb75d93853957e25251603ffada6282c67c09447b57cb29c747989"
+    },
+    "GPU-DONE.json": {
+      "bytes": 964,
+      "sha256": "6296244c02f8b7af637cba91728363f652821df459f265bc54c2599969cb41b7"
+    },
+    "SUPERVISION-STARTED": {
+      "bytes": 42,
+      "sha256": "a97650ce8d4dbc27bc073f00bad6a35ba2e4fc092fc7c379a1e14a112f73d025"
+    },
+    "command.log": {
+      "bytes": 765,
+      "sha256": "1cbe7c593ff3ff089442862565aebb1ba6130f0909b609d157771e909cd0b541"
+    },
+    "gait-review-selection.json": {
+      "bytes": 97645,
+      "sha256": "e9b152dcb148b2c9767d126837a33473b0e7ebbafa642d675d639cb195e8c0e5"
+    },
+    "guest-approach-capture-71.4-77.6.mp4": {
+      "bytes": 1365092,
+      "sha256": "dbff4aa65dd574924244039b32b9fdef080a797abfb328d41b9d12fc5b602f6f"
+    },
+    "guest-continuous.webm": {
+      "bytes": 10537038,
+      "sha256": "5b30c3467910b4a1bb65e6d742183178b7f962ed3db037065a6185312fddab39"
+    },
+    "guest-end-panel-5.png": {
+      "bytes": 178459,
+      "sha256": "cea912d27c371d77aa102dfec9956212e56af911730e1873a2cb1f8340d8f3e4"
+    },
+    "guest-face-start-2.png": {
+      "bytes": 202402,
+      "sha256": "df8e260daae6e52a091e2838ac3c8e59626467d0f23aa3bcc25034e09b3f7876"
+    },
+    "guest-face-start-4.png": {
+      "bytes": 160659,
+      "sha256": "4f7aaf332b6a758fa18a63ef523c82040cfa0d38ebbb350839bbebe61c1db575"
+    },
+    "guest-gait-73.28.png": {
+      "bytes": 495095,
+      "sha256": "146373dbf92b972730dae8add6feef6db6025a37f76fc7a403588766cdbbecc4"
+    },
+    "guest-gait-native-contact.png": {
+      "bytes": 2397513,
+      "sha256": "7bf3e0cd3e7baae8c101a8be4d591e12847107e7a126e25019c505f6bdab9f66"
+    },
+    "guest-video-mapping.json": {
+      "bytes": 2178873,
+      "sha256": "839cb02b24c367ffab608f83a9910bb647a11065aaef869a28f41155935647f0"
+    },
+    "host-continuous.webm": {
+      "bytes": 9516145,
+      "sha256": "7b25cb98df73165e1050a7d5b6ec823811b3823d19d31dd909e0484655ab6f79"
+    },
+    "host-end-panel-3.png": {
+      "bytes": 191046,
+      "sha256": "b48db42ab6df5bddb772bc2b4eb37f89aa3d481d40a2d25f115f334891aa89e4"
+    },
+    "host-face-start-1.png": {
+      "bytes": 199840,
+      "sha256": "61360afbf9e64580b002065671859b10924523dc03e77b30284eee1e3c5489d0"
+    },
+    "host-video-mapping.json": {
+      "bytes": 2146800,
+      "sha256": "c6c2de28c731cb84bcd77382c59c24fb589c79b64e0458f51b680e1a668bf2f3"
+    },
+    "owned-processes.mjs": {
+      "bytes": 1574,
+      "sha256": "ebdec8549dafcb804ea8834aea4033455094641ed7247e424e9140def3520264"
+    },
+    "post-broker-probe.json": {
+      "bytes": 415,
+      "sha256": "2cc7e1ad1147817be5c3d048fe6287edf8190b8ed170a79a19271cc0c98fe4d7"
+    },
+    "post-cleanup-verification.json": {
+      "bytes": 341,
+      "sha256": "9ff8424e4e33564c0be2726ad1a100cb39ccfd8d4db974f6d3440efbf08f502e"
+    },
+    "report.json": {
+      "bytes": 8047649,
+      "sha256": "5f3dbad35f160418d601bd90b0eba36f29c69889663e0352ab78ef2309dedecd"
+    },
+    "selected-native-frames.json": {
+      "bytes": 5980,
+      "sha256": "ae875a042b607155876947d9198e7ec06d22de7d3892d53f0771e66aa315ef45"
+    },
+    "supervise.mjs": {
+      "bytes": 7058,
+      "sha256": "e87c337cd4e038190fb88d4cf1220df696d8719fd3f293487f50a49db57474d0"
+    },
+    "supervision.json": {
+      "bytes": 85690,
+      "sha256": "c7e01451880e22e1ebc2e2fcb5eb8d83ec92c910ab4429b9f2fbaf4607f14f02"
+    },
+    "zero-room-precheck.json": {
+      "bytes": 748,
+      "sha256": "194d410be9fdc916a3387b6fd7990516a45fb8e73c47c533daba5045afb519b5"
+    }
+  },
+  "copiedEvidence": {
+    "guest-approach-capture-71.4-77.6.mp4": {
+      "bytes": 1365092,
+      "sha256": "dbff4aa65dd574924244039b32b9fdef080a797abfb328d41b9d12fc5b602f6f"
+    },
+    "guest-end-panel-5.png": {
+      "bytes": 178459,
+      "sha256": "cea912d27c371d77aa102dfec9956212e56af911730e1873a2cb1f8340d8f3e4"
+    },
+    "guest-face-start-4.png": {
+      "bytes": 160659,
+      "sha256": "4f7aaf332b6a758fa18a63ef523c82040cfa0d38ebbb350839bbebe61c1db575"
+    },
+    "guest-gait-native-contact.png": {
+      "bytes": 2397513,
+      "sha256": "7bf3e0cd3e7baae8c101a8be4d591e12847107e7a126e25019c505f6bdab9f66"
+    },
+    "selected-native-frames.json": {
+      "bytes": 5980,
+      "sha256": "ae875a042b607155876947d9198e7ec06d22de7d3892d53f0771e66aa315ef45"
+    },
+    "summary.json": {
+      "bytes": 7849,
+      "sha256": "84670d98cfe4ff35929e30f9c5a1bf4a8de623a93602180b2c6a57407c2abd55"
+    }
+  }
+}
