@@ -26,6 +26,17 @@ All PTS/IDs below come from video pixels joined to the original trace, not game-
 
 Canopy-on video repeats ID **1889** at **PTS 67.480–67.720 s**; next changed ID 1891 is at 67.760 s (280 ms gate interval). The subsequent camera step to ID 1894 at 67.800 s is 0.18787 rad. These fail the previously fixed 200 ms / 0.13 rad limits; thresholds were not relaxed. The cause of this hold is not established, and it is not presented as a black-panel repro or an FPS benchmark.
 
+**Native timing concern, not attributable only to video encoding:** in the same `thin-facades-canopy-3309:on-cw` segment, trace ID **1890 → 1891** has a **266.6 ms page-perf gap**, **100.0 ms observed game-time gap**, and renderer frame-counter delta **2**. Thus a native observer/rAF sampling gap is present as well as repeated video pixels. These observations do not identify an encoder, GPU, CPU, shader or scheduling cause, and do not establish constant lag.
+
+| Sample ID | Decoded video PTS | Page perf | Observed game time | Renderer frame counter |
+|---|---|---|---|---|
+| 1889 | 67.480–67.720 s, repeated | 67503.0 ms | 63.0274 s | 3794 |
+| 1890 | Not present in decoded video | 67536.8 ms | 63.0606 s | 3796 |
+| 1891 | 67.760 s | 67803.4 ms | 63.1606 s | 3798 |
+| 1894 | 67.800 s | 67835.9 ms | 63.1960 s | 3804 |
+
+The PTS/ID association remains pixel-derived. In particular, ID 1890's perf time is not assigned an invented video timestamp. Coverage gates remain unchanged and the segment remains failed; no GPU repeat was run.
+
 ## Selected-pixel review, not a claim of continuous visual review
 
 S01 inspected 32 heading samples (8 from each recorded turn) and all 13 frames across/adjacent to the failed hold. Those are **45 selected decoded frames**, not inspection of every intervening pixel or watching the entire video continuously.

@@ -200,5 +200,28 @@
       "bytes": 4049464,
       "sha256": "6b3eccd0ea3baa54ade826253db8ec2c08ee25b046bd44b01927f7a955e08df4"
     }
-  ]
+  ],
+  "nativeTimingConcern": {
+    "segment": "thin-facades-canopy-3309:on-cw",
+    "fromId": 1890,
+    "toId": 1891,
+    "perfGapMs": 266.6,
+    "observedGameGapMs": 100.0,
+    "rendererFrameCounterDelta": 2,
+    "from": {
+      "perfMs": 67536.8,
+      "gameSeconds": 63.0606,
+      "renderFrame": 3796,
+      "decodedVideoPTS": []
+    },
+    "to": {
+      "perfMs": 67803.4,
+      "gameSeconds": 63.1606,
+      "renderFrame": 3798,
+      "decodedVideoPTS": [
+        67.76
+      ]
+    },
+    "interpretation": "Native observer/rAF sampling gap accompanies the video hold; cause unknown. Not encoder-only evidence, constant-lag proof or GPU-cause attribution. Gates unchanged; no native repeat."
+  }
 }
