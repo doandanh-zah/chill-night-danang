@@ -13,7 +13,7 @@ import {view,STAGES,createRound,setWallet,give} from './harness.mjs';
 
 const root=process.cwd();
 const outDir=process.env.TOUCH_FIXTURE_OUT||'/Volumes/ChillNightDev/tmp/c6-touch-fixture';
-const MIN_TAP=44,MIN_TITLE_PX=14,MIN_DETAIL_PX=12,OVERLAP_EPS=0.5;
+const MIN_TAP=44,HUD_AREA_LIMIT=.09,OVERLAP_EPS=0.5;
 const WEBGL_LABEL='WebGL-disabled DOM fixture · không phải game thật, không phải điện thoại thật';
 const NOTCH_LANDSCAPE={left:59,right:59,bottom:21,top:0},NOTCH_PORTRAIT={left:0,right:0,top:47,bottom:34},NO_INSET={left:0,right:0,top:0,bottom:0};
 // `kind`: coarse = phone/tablet touch, fine = mouse only, hybrid = fine primary
@@ -58,7 +58,7 @@ const worstLives=structuredClone(states.worst);worstLives.snapshot.teamLives=1;s
 const FEED_LONG='Mất một mạng chung. Đồ đang ở điểm tiền gần đó nhất, cả đội cùng đi lấy trước khi quay lại bếp.';
 
 // Measured and reported, not counted. Each entry needs a stated reason.
-const KNOWN_LIMITS=[{match:/^(portrait-\d+(-notch)?|tablet-portrait)(\/[a-z]+)?: (route panel overlaps progress|feed overlaps btn-inventory|mq-team overlaps inv)/,reason:'Coarse portrait sits behind the #rotate notice in game, so this layout is not playable.'}];
+const KNOWN_LIMITS=[{match:/^(portrait-\d+(-notch)?|tablet-portrait)(\/[a-z]+)?: (route panel overlaps mq-team|feed overlaps btn-inventory)/,reason:'Coarse portrait sits behind the #rotate notice in game, so this layout is not playable.'}];
 const failures=[],known=[],results=[];let assertions=0;
 const check=(ok,label,detail)=>{assertions++;if(ok)return;const text=detail===undefined?label:`${label} ${JSON.stringify(detail)}`,limit=KNOWN_LIMITS.find(k=>k.match.test(label));if(limit)known.push({text,reason:limit.reason});else failures.push(text);};
 const intersect=(a,b)=>Math.min(a.right,b.right)-Math.max(a.x,b.x)>OVERLAP_EPS&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>OVERLAP_EPS;
@@ -75,9 +75,8 @@ function measure(){
  const id=x=>rectOf(document.getElementById(x));
  const hudText=(()=>{const rec=document.getElementById('rec'),range=document.createRange();range.selectNodeContents(rec);const r=range.getBoundingClientRect();return r.width?{x:r.x,y:r.y,right:r.right,bottom:r.bottom}:null;})();
  const tbtns=Object.fromEntries([...document.querySelectorAll('#touch [data-act]')].map(el=>[el.dataset.act,rectOf(el)]));
- const clipped=[...['mq-kitchen','mq-altar','mq-lives','mq-wallet','objective'].map(x=>document.getElementById(x))].filter(el=>el&&getComputedStyle(el).visibility!=='hidden'&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)).map(el=>el.id);
- const title=document.querySelector('#objective .mq-guide-title'),detail=document.querySelector('#objective .mq-guide-detail');
- return{rec:hudText,tbtns,clipped,panels:Object.fromEntries(['mq-team','mq-progress','mq-kitchen','mq-altar','inv','objective','nav-guide','feed','btn-map','btn-inventory'].map(x=>[x,id(x)])),title:title?.textContent||'',titleSize:title?parseFloat(getComputedStyle(title).fontSize):null,detailSize:detail?parseFloat(getComputedStyle(detail).fontSize):null,wallet:document.getElementById('mq-wallet').textContent,lives:document.getElementById('mq-lives').textContent,overflow:[document.documentElement.scrollWidth,innerWidth],coarse:matchMedia('(pointer: coarse)').matches,ui:getComputedStyle(document.documentElement).getPropertyValue('--ui').trim(),hit:Object.fromEntries(['mic','menu'].map(act=>{const el=document.querySelector(`#touch [data-act="${act}"]`),r=el.getBoundingClientRect();if(!r.width)return[act,null];const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return[act,top===el];}))};
+ const clipped=[...['mq-lives','mq-wallet','mq-bag'].map(x=>document.getElementById(x))].filter(el=>el&&getComputedStyle(el).visibility!=='hidden'&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)).map(el=>el.id);
+ return{rec:hudText,tbtns,clipped,panels:Object.fromEntries(['mq-team','feed','btn-map','btn-inventory'].map(x=>[x,id(x)])),livesLabel:document.getElementById('mq-lives').getAttribute('aria-label')||'',wallet:document.getElementById('mq-wallet').textContent,lives:document.getElementById('mq-lives').textContent,overflow:[document.documentElement.scrollWidth,innerWidth],coarse:matchMedia('(pointer: coarse)').matches,ui:getComputedStyle(document.documentElement).getPropertyValue('--ui').trim(),hit:Object.fromEntries(['mic','menu'].map(act=>{const el=document.querySelector(`#touch [data-act="${act}"]`),r=el.getBoundingClientRect();if(!r.width)return[act,null];const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return[act,top===el];}))};
 }
 const applyState=(page,state)=>page.evaluate(({snapshot,objectives,now})=>{window.current=snapshot;window.game.now=now;window.ui.update(snapshot,objectives);},state);
 const shot=async(page,name)=>{await page.evaluate(label=>{let el=document.getElementById('fixture-label');if(!el){el=document.createElement('div');el.id='fixture-label';el.textContent=label;el.style.cssText='position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:99999;background:#7a0f0f;color:#fff;font:bold 11px/1.3 system-ui,sans-serif;padding:2px 8px;pointer-events:none;white-space:nowrap;max-width:100vw;overflow:hidden';document.body.append(el);}},WEBGL_LABEL);await page.screenshot({path:join(outDir,`${name}.png`)});await page.evaluate(()=>document.getElementById('fixture-label')?.remove());};
@@ -104,7 +103,6 @@ try{
    window.ui=new GameplayUI(window.game);
    document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));document.getElementById('hud').classList.remove('hidden');
    if(isTouch)document.getElementById('touch').classList.remove('hidden');
-   document.getElementById('nav-target').textContent='Quầy nước Bạch Đằng';document.getElementById('nav-detail').textContent='95 m';document.getElementById('nav-status').textContent='M · Bản đồ / chọn điểm';
    document.getElementById('feed').textContent=feed;
    const probe=document.createElement('div');probe.style.cssText='position:fixed;left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px)';document.body.append(probe);const s=getComputedStyle(probe),seen={left:parseFloat(s.left),top:parseFloat(s.top),right:parseFloat(s.right),bottom:parseFloat(s.bottom)};probe.remove();
    return{isTouch,seen,webgl,coarse:matchMedia('(pointer: coarse)').matches};
@@ -121,57 +119,45 @@ try{
    const m=await page.evaluate(measure);
    check(m.overflow[0]<=m.overflow[1],`${label}: page overflow`,m.overflow);
    check(!m.clipped.length,`${label}: text clipped`,m.clipped);
-   check(/^♥*♡* · Mạng chung cả đội$|^[♥♡]+ \d\/3 · Mạng chung cả đội$/.test(m.lives),`${label}: lives names the shared pool`,m.lives);
-   check((m.lives.match(/[♥♡]/g)||[]).length===3,`${label}: three life marks`,m.lives);
-   check(/^Ví của bạn · /.test(m.wallet),`${label}: wallet is personal`,m.wallet);
-   check(m.title.length>0,`${label}: guide names a next step`,m.title);
-   check(m.titleSize>=MIN_TITLE_PX&&(m.detailSize===null||m.detailSize>=MIN_DETAIL_PX),`${label}: guide text size`,[m.titleSize,m.detailSize]);
+   check(/^[♥♡]{3}$/.test(m.lives),`${label}: three life marks and nothing else`,m.lives);
+   check(/mạng chung/.test(m.livesLabel),`${label}: screen readers still hear the shared pool`,m.livesLabel);
+   check(/^[\d.,]+\s*(₫|đ)$/.test(m.wallet),`${label}: wallet is a bare amount`,m.wallet);
+   {const area=['mq-team','btn-map','btn-inventory'].reduce((sum,n)=>sum+(m.panels[n]?m.panels[n].width*m.panels[n].height:0),0)/(vp.w*vp.h);check(area<=HUD_AREA_LIMIT,`${label}: resting HUD stays small`,{area:+area.toFixed(3)});}
    const P=m.panels,controls=vp.kind==='fine'?{}:{mic:m.tbtns.mic,menu:m.tbtns.menu},inSafe=(r,n)=>{if(!r)return;check(r.x>=vp.inset.left-OVERLAP_EPS&&r.right<=vp.w-vp.inset.right+OVERLAP_EPS&&r.y>=vp.inset.top-OVERLAP_EPS&&r.bottom<=vp.h-vp.inset.bottom+OVERLAP_EPS,`${label}: ${n} inside safe area`,round(r));};
-   check(!!P.objective,`${label}: guide visible`);
    for(const [n,r] of Object.entries(controls)){
     check(!!r,`${label}: ${n} visible`);
     if(!r)continue;
     check(r.width>=MIN_TAP-0.01&&r.height>=MIN_TAP-0.01,`${label}: ${n} tap target at least ${MIN_TAP}px`,{w:r.width,h:r.height,ui:m.ui});
     inSafe(r,n);
     check(m.hit[n]===true,`${label}: ${n} centre hit-tests to the button`);
-    for(const other of ['mq-progress','mq-kitchen','mq-altar','mq-team','objective','nav-guide','inv','feed','btn-map','btn-inventory'])if(P[other])check(!intersect(r,P[other]),`${label}: ${n} overlaps ${other}`,[round(r),round(P[other])]);
+    for(const other of ['mq-team','feed','btn-map','btn-inventory'])if(P[other])check(!intersect(r,P[other]),`${label}: ${n} overlaps ${other}`,[round(r),round(P[other])]);
     if(m.rec)check(!intersect(r,m.rec),`${label}: ${n} overlaps REC text`,[round(r),round(m.rec)]);
    }
    if(controls.mic&&controls.menu)check(!intersect(controls.mic,controls.menu),`${label}: MIC overlaps II`);
    // Baseline-derived floors: other thumb controls must not shrink.
    if(touch&&m.coarse){const ui=parseFloat(m.ui)||1,floor={interact:68*ui,sprint:52*ui,flash:52*ui,crouch:44*ui};for(const [act,w] of Object.entries(floor))if(m.tbtns[act])check(m.tbtns[act].width>=w-0.5,`${label}: ${act} keeps its size`,{w:m.tbtns[act].width,floor:w});}
-   for(const n of ['mq-progress','mq-kitchen','mq-altar','objective','mq-team','inv','nav-guide','feed','btn-map','btn-inventory'])inSafe(P[n],n);
-   const panelPairs=[['mq-progress','mq-team'],['mq-progress','objective'],['mq-progress','inv'],['mq-progress','feed'],['objective','mq-team'],['objective','inv'],['objective','nav-guide'],['objective','feed'],['objective','btn-map'],['objective','btn-inventory'],['feed','btn-map'],['feed','btn-inventory'],['feed','inv'],['mq-team','inv'],['inv','btn-map'],['inv','btn-inventory'],['nav-guide','btn-map'],['nav-guide','btn-inventory']];
+   for(const n of ['mq-team','feed','btn-map','btn-inventory'])inSafe(P[n],n);
+   const panelPairs=[['feed','btn-map'],['feed','btn-inventory'],['feed','mq-team'],['mq-team','btn-map'],['mq-team','btn-inventory'],['btn-map','btn-inventory']];
    for(const [a,b] of panelPairs)if(P[a]&&P[b])check(!intersect(P[a],P[b]),`${label}: ${a} overlaps ${b}`,[round(P[a]),round(P[b])]);
-   if(P.objective)for(const [act,r] of Object.entries(m.tbtns))if(r&&act!=='mic'&&act!=='menu')check(!intersect(P.objective,r),`${label}: guide overlaps ${act}`,[round(P.objective),round(r)]);
-   for(const [act,r] of Object.entries(m.tbtns))if(r&&act!=='mic'&&act!=='menu')for(const n of ['btn-map','btn-inventory','feed','inv'])if(P[n])check(!intersect(r,P[n]),`${label}: ${act} overlaps ${n}`,[round(r),round(P[n])]);
-   results.push({viewport:tag,state:name,ui:m.ui,coarse:m.coarse,title:m.title,mic:round(m.tbtns.mic),menu:round(m.tbtns.menu),progress:round(P['mq-progress']),objective:round(P.objective)});
+   for(const [act,r] of Object.entries(m.tbtns))if(r&&act!=='mic'&&act!=='menu')for(const n of ['mq-team','btn-map','btn-inventory','feed'])if(P[n])check(!intersect(r,P[n]),`${label}: ${act} overlaps ${n}`,[round(r),round(P[n])]);
+   results.push({viewport:tag,state:name,ui:m.ui,coarse:m.coarse,mic:round(m.tbtns.mic),menu:round(m.tbtns.menu),team:round(P['mq-team']),map:round(P['btn-map']),bag:round(P['btn-inventory'])});
    if(SHOT_STATES.has(name))await shot(page,`touch-${tag}-${name}`);
   }
 
-  // Open route panel against the longest progress row.
+  // Open route panel against the team row.
   await applyState(page,states.worst);
-  const routeOpen=await page.evaluate(()=>{const el=document.getElementById('route-panel');el.classList.remove('hidden');const rect=x=>{const r=x.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom};},out={route:rect(el),progress:rect(document.getElementById('mq-progress')),mic:rect(document.querySelector('#touch [data-act="mic"]')),menu:rect(document.querySelector('#touch [data-act="menu"]'))};el.classList.add('hidden');return out;});
-  check(!intersect(routeOpen.route,routeOpen.progress),`${tag}: route panel overlaps progress`,[round(routeOpen.route),round(routeOpen.progress)]);
+  const routeOpen=await page.evaluate(()=>{const el=document.getElementById('route-panel');el.classList.remove('hidden');const rect=x=>{const r=x.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom};},out={route:rect(el),team:rect(document.getElementById('mq-team')),mic:rect(document.querySelector('#touch [data-act="mic"]')),menu:rect(document.querySelector('#touch [data-act="menu"]'))};el.classList.add('hidden');return out;});
+  check(!intersect(routeOpen.route,routeOpen.team),`${tag}: route panel overlaps mq-team`,[round(routeOpen.route),round(routeOpen.team)]);
   if(touch)for(const n of ['mic','menu'])check(!intersect(routeOpen.route,routeOpen[n]),`${tag}: route panel overlaps ${n}`,[round(routeOpen.route),round(routeOpen[n])]);
 
-  // Yield precedence: capture hides the guide and progress, the controls stay out of
-  // the central frame where the capture face is drawn.
-  const capture=await page.evaluate(({snapshot,objectives})=>{window.game.capture={active:true};window.ui.update(snapshot,objectives);const vis=x=>getComputedStyle(document.getElementById(x)).visibility;const during={objective:vis('objective'),progress:vis('mq-progress')};const zone={x:innerWidth*.25,right:innerWidth*.75,y:innerHeight*.25,bottom:innerHeight*.75};const hitsZone=el=>{const r=el.getBoundingClientRect();return !!r.width&&Math.min(r.right,zone.right)>Math.max(r.x,zone.x)&&Math.min(r.bottom,zone.bottom)>Math.max(r.y,zone.y);};const controls=[...document.querySelectorAll('#touch [data-act="mic"],#touch [data-act="menu"]')].filter(hitsZone).map(e=>e.dataset.act);window.game.capture={active:false};window.ui.update(snapshot,objectives);const after={objective:vis('objective'),progress:vis('mq-progress')};return{during,after,controls};},states.ritual);
-  check(capture.during.objective==='hidden'&&capture.during.progress==='hidden',`${tag}: capture yields guide and progress`,capture.during);
-  check(capture.after.objective==='visible'&&capture.after.progress==='visible',`${tag}: guide and progress return after capture`,capture.after);
+  // The controls stay out of the central frame where the capture face is drawn.
+  const capture=await page.evaluate(({snapshot,objectives})=>{window.game.capture={active:true};window.ui.update(snapshot,objectives);const zone={x:innerWidth*.25,right:innerWidth*.75,y:innerHeight*.25,bottom:innerHeight*.75};const hitsZone=el=>{const r=el.getBoundingClientRect();return !!r.width&&Math.min(r.right,zone.right)>Math.max(r.x,zone.x)&&Math.min(r.bottom,zone.bottom)>Math.max(r.y,zone.y);};const controls=[...document.querySelectorAll('#touch [data-act="mic"],#touch [data-act="menu"]')].filter(hitsZone).map(e=>e.dataset.act);window.game.capture={active:false};window.ui.update(snapshot,objectives);return{controls};},states.ritual);
   // Coarse portrait phones sit behind the #rotate notice in game, so the frame does not apply.
   if(!(vp.kind==='coarse'&&vp.w<vp.h))check(capture.controls.length===0,`${tag}: MIC/II outside central capture frame`,capture.controls);
   await page.evaluate(({snapshot,objectives})=>{window.game.capture={active:true};window.ui.update(snapshot,objectives);},states.ritual);
   await shot(page,`touch-${tag}-capture`);
   await page.evaluate(({snapshot,objectives})=>{window.game.capture={active:false};window.ui.update(snapshot,objectives);},states.ritual);
 
-  // Recovery hides the guide only; progress and lives stay readable. A finished round
-  // yields through close(false) when update() has stopped, as for a guest's final capture.
-  const recovery=await page.evaluate(({snapshot,objectives,now})=>{const copy=structuredClone(snapshot);copy.players.p0.recoverUntil=now+5000;window.current=copy;window.ui.update(copy,objectives);const vis=x=>getComputedStyle(document.getElementById(x)).visibility;const during={objective:vis('objective'),progress:vis('mq-progress')};window.current=snapshot;window.ui.update(snapshot,objectives);window.game.finished=true;window.ui.close(false);const finished={objective:vis('objective'),progress:vis('mq-progress')};window.game.finished=false;window.ui.update(snapshot,objectives);return{during,finished,restored:{objective:vis('objective'),progress:vis('mq-progress')}};},states.ritual);
-  check(recovery.during.objective==='hidden'&&recovery.during.progress==='visible',`${tag}: recovery hides guide only`,recovery.during);
-  check(recovery.finished.objective==='hidden'&&recovery.finished.progress==='hidden',`${tag}: finished round yields guide and progress`,recovery.finished);
-  check(recovery.restored.objective==='visible'&&recovery.restored.progress==='visible',`${tag}: next update restores`,recovery.restored);
 
   // Real touch routing: a tap on each control reaches Input as its own action.
   if(touchEvents){

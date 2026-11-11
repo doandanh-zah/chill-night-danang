@@ -68,7 +68,7 @@
           <button id="btn-lang" class="link">VI / EN</button>
         </div>
         <div id="title-msg" class="msg" role="status" aria-live="polite" aria-atomic="true"></div>
-        <details class="mq-credits"><summary>Nguồn hình ảnh/âm thanh / Assets &amp; audio</summary><p>Ghost (3d-inktober2019), rocco_caprio — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b" target="_blank" rel="noopener">Original model</a>. Rig, animation and optimization adapted for this game. Player preview: MPFB development asset; final player selection pending.</p><p>Tiếng rao bánh bao / Vendor call: maenavarro0929.Tt, qua <a href="https://tiengdong.com/tieng-rao-banh-bao" target="_blank" rel="noopener">TiếngĐộng.com</a>. Dùng miễn phí trong dự án theo nhà cung cấp / Free project use per <a href="https://tiengdong.com/copyright" target="_blank" rel="noopener">provider terms</a>.</p><p id="mq-fiction"></p></details>
+        <details class="mq-credits"><summary>Nguồn hình ảnh/âm thanh / Assets &amp; audio</summary><p>Ma / Ghost and motions: <a href="https://www.mixamo.com" target="_blank" rel="noopener">Adobe Mixamo</a>, adapted for this game. Player preview: MPFB development asset; final player selection pending.</p><p>Tiếng rao bánh bao / Vendor call: maenavarro0929.Tt, qua <a href="https://tiengdong.com/tieng-rao-banh-bao" target="_blank" rel="noopener">TiếngĐộng.com</a>. Dùng miễn phí trong dự án theo nhà cung cấp / Free project use per <a href="https://tiengdong.com/copyright" target="_blank" rel="noopener">provider terms</a>.</p><p id="mq-fiction"></p></details>
         <a class="android-download" href="/android/">↓ Android APK</a>
       </div>
     </div>
@@ -143,13 +143,10 @@
     <!-- HUD -->
     <div id="hud" class="hidden">
       <div id="rec">● REC <span id="clock">00:00</span></div>
-      <div id="mq-team"><strong id="mq-lives" role="status">♥♥♥ · Mạng chung</strong><span id="mq-wallet">0 ₫</span></div>
-      <div id="inv"></div>
-      <div id="mq-progress"><span id="mq-kitchen"></span><span id="mq-altar"></span></div>
-      <div id="mq-street-caption" role="status" aria-live="polite"></div><div id="objective"></div><div id="night-hint"></div>
-      <div id="nav-guide"><span id="nav-arrow" aria-hidden="true">↑</span><div><strong id="nav-target"></strong><div id="nav-detail"></div><small id="nav-status"></small></div></div>
-      <button id="btn-map" type="button" aria-label="Bản đồ / Map" aria-controls="route-panel" aria-expanded="false">M · Bản đồ / Map</button>
-      <button id="btn-inventory" type="button" aria-controls="mq-dialog">J · Túi đồ / Inventory</button>
+      <div id="mq-team"><strong id="mq-lives" role="status">♥♥♥</strong><span id="mq-wallet">0 ₫</span></div>
+      <div id="mq-street-caption" role="status" aria-live="polite"></div>
+      <button id="btn-map" type="button" aria-label="Bản đồ / Map" aria-controls="route-panel" aria-expanded="false"><span aria-hidden="true">🗺</span></button>
+      <button id="btn-inventory" type="button" aria-label="Túi đồ / Inventory" aria-controls="mq-dialog"><span aria-hidden="true">🎒</span> <span id="mq-bag">0/6</span></button>
       <div id="route-panel" class="hidden"><canvas id="route-map" role="img" data-i18n-aria="navMap"></canvas><small ></small></div>
       <div id="feed"></div>
       <div id="crosshair"></div>

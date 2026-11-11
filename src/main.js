@@ -180,7 +180,7 @@ function updateV2Copy(){const vi=getLang()==='vi';
  $('mq-title').textContent=vi?'MÌ QUẢNG\nLÚC HAI GIỜ':'MÌ QUẢNG\nAT TWO AM';
  $('mq-fiction').textContent=modules.catalog?.FICTION_NOTICE?.[vi?'vi':'en']||'';
  $('mq-tagline').textContent=vi?'Một đêm Đà Nẵng · 1–8 người · 3 mạng chung':'A Đà Nẵng night · 1–8 players · 3 shared lives';
- $('mq-howto').textContent=vi?'Nhặt tiền gần quầy nước, mua nước rồi tự nhập giá chào bán cho khách. Chia nhau mua đồ nấu mì tôm thịt và dựng bàn thờ trước Cầu Rồng. Đón xe để mua bánh bao. Dâng đủ lễ rồi giữ tương tác 6 giây. Sau 30 giây, ma bắt đầu săn dù đội đang làm gì. Bị bắt, hét giá quá cao hoặc va đoàn xe đều trừ cùng 3 mạng. Đồ và tiền được giữ tại điểm tiền gần đó nhất. WASD đi · Shift chạy · F đèn · E tương tác · J túi đồ · M bản đồ · V tắt mic.':'Collect cash near drink shops; buy water and type an offer to tourists. Split shopping, pork-and-shrimp cooking and altar preparation. Intercept the bun vendor. Offer the meal and bun, then hold Interact for six seconds. Pursuit begins after 30 seconds regardless of progress. Capture, outrageous prices and convoy impacts spend the same three lives. Holdings recover to the nearest cash point. WASD move · Shift sprint · F torch · E interact · J inventory · M map · V mute mic.';
+ $('mq-howto').textContent=vi?'Cả đội tỉnh dậy mỗi người một góc Đà Nẵng lúc hai giờ sáng. Tìm ánh lửa gần chỗ bạn đứng, mỗi người giữ một phần câu chuyện. Kể cho nhau nghe để biết phải làm gì và làm ở đâu. Có thứ gì đó đi lang thang trong đêm. Nó không đi mãi, và nó thấy ánh đèn từ xa. Cả đội có 3 mạng chung. WASD đi · Shift chạy · F đèn · E tương tác · J túi đồ · M bản đồ · V tắt mic.':'You wake up scattered across Đà Nẵng at two in the morning. Find the flame near you: each of you holds part of a story. Tell each other, and work out what must be done and where. Something walks the night. It never walks for long, and it sees torchlight from afar. The team shares 3 lives. WASD move · Shift run · F torch · E interact · J bag · M map · V mute.';
 }
 // ---------- title ----------
 function playerName() {
@@ -202,7 +202,7 @@ $('btn-lang').onclick = () => {
   updateConnectionCancel();
   if(lastNetworkStatus)renderNetworkStatus(lastNetworkStatus.session,lastNetworkStatus.state);
 };
-$('btn-map').onclick=e=>{e.stopPropagation();if(game?.started)game.ui.open({type:'map',title:getLang()==='vi'?'Chọn điểm đến':'Choose destination'});};
+$('btn-map').onclick=e=>{e.stopPropagation();if(game?.started)game.navigation.open=!game.navigation.open;};
 $('btn-howto').onclick = () => {cancelPendingConnection();show('howto');};
 $('btn-settings').onclick = () => {
   cancelPendingConnection();

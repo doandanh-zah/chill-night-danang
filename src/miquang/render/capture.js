@@ -4,12 +4,15 @@ import { createCaptureSignal } from './capture-signal.js';
 
 // Keep the selected face framed on narrow phones as well as landscape screens.
 // All positions are in the actor's own isolated scene, never the live camera.
+// How far back, in metres, the ghost starts its rush at the lens, and how long the rush takes.
+const LUNGE = 1.1, LUNGE_SECONDS = .16;
+
 export function captureFraming(aspect, clearance = .55, kick = 0) {
   aspect = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
   clearance = Number.isFinite(clearance) ? Math.max(.55, clearance) : .55;
   kick = Number.isFinite(kick) ? THREE.MathUtils.clamp(kick, 0, 1) : 0;
   const distance = clearance + .13 - .06 * kick;
-  const fov = Math.max(44, THREE.MathUtils.radToDeg(2 * Math.atan(.34 / (2 * distance * aspect))));
+  const fov = Math.max(44, THREE.MathUtils.radToDeg(2 * Math.atan(.26 / (2 * distance * aspect))));
   return { distance, fov: Math.min(120, fov), offsetX: .018 * kick, roll: .025 * kick };
 }
 
@@ -47,8 +50,7 @@ export function createCapturePresentation({ renderer, assets, roundId, localActo
   const key = new THREE.DirectionalLight(0xffe2c5, 3.2); key.position.set(.5, 2.2, 2);
   const rim = new THREE.DirectionalLight(0x7b9bb6, 1.2); rim.position.set(-1, 1.8, -2);
   scene.add(key, rim);
-  // Portrait is deliberately static: S06 owns world/rig capture animation.
-  // A fixed face also gives reduced-motion users an equally legible reveal.
+  // The ghost rushes the lens and screams; reduced motion gets one held frame of the same face.
   actor.root.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   const camera = new THREE.PerspectiveCamera(44, 1, .03, 10);
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true });
@@ -77,7 +79,9 @@ export function createCapturePresentation({ renderer, assets, roundId, localActo
   const composite = new THREE.Scene(); composite.add(quad);
   const screenCamera = new THREE.Camera();
   const size = new THREE.Vector2(), cssSize = new THREE.Vector2();
-  let disposed = false;
+  const portrait = { x: 0, y: 0, z: 0, yaw: 0, visible: true, cameraDistance: 1 };
+  const anchor = actor.revealAnchor.clone();
+  let disposed = false, lastElapsed, reduced = reducedMotion;
 
   function resize() {
     renderer.getDrawingBufferSize(size); renderer.getSize(cssSize);
@@ -92,16 +96,31 @@ export function createCapturePresentation({ renderer, assets, roundId, localActo
   function frameCamera(kick) {
     const f = captureFraming(camera.aspect, actor.cameraClearance, kick);
     camera.fov = f.fov;
-    camera.position.copy(actor.revealAnchor).add(new THREE.Vector3(f.offsetX, 0, f.distance));
+    camera.position.copy(anchor).add(new THREE.Vector3(f.offsetX, 0, f.distance));
     camera.up.set(Math.sin(f.roll), Math.cos(f.roll), 0);
-    camera.lookAt(actor.revealAnchor); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    camera.lookAt(anchor); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  }
+  // Settle out of the previous scream, then restart it so every capture plays from its first frame.
+  function restartScream() {
+    for (let i = 0; i < 3; i++) actor.update({ ...portrait, animation: 'idle' }, .1);
+    actor.update({ ...portrait, animation: 'scream', z: reduced ? 0 : -LUNGE }, 0);
+    if (reduced) for (let i = 0; i < 9; i++) actor.update({ ...portrait, animation: 'scream' }, .1);
+    anchor.copy(actor.revealAnchor).setZ(actor.revealAnchor.z - actor.root.position.z);
+  }
+  function animatePortrait(elapsed, dt) {
+    if (reduced) return;
+    const remaining = Math.max(0, 1 - elapsed / LUNGE_SECONDS);
+    actor.update({ ...portrait, animation: 'scream', z: -LUNGE * remaining * remaining }, dt);
+    // The lagging lens lets the head's crouch read on screen instead of being cancelled out.
+    const target = actor.revealAnchor.clone().setZ(actor.revealAnchor.z - actor.root.position.z);
+    anchor.lerp(target, 1 - Math.exp(-10 * dt));
   }
   const api = {
     trigger: receipt => !disposed && signal.trigger(receipt),
     get active() { return !disposed && signal.active; },
     get timeRemaining() { return disposed ? 0 : signal.timeRemaining; },
     get assetStatus() { return actor.assetStatus; },
-    setReducedMotion: value => signal.setReducedMotion(value),
+    setReducedMotion: value => { reduced = value === true; signal.setReducedMotion(value); },
     cancel: () => signal.cancel(),
     // Call during the existing loading shader warmup, under the same GPU grant.
     // Both compile dispatches restore state synchronously before promises settle.
@@ -128,7 +147,11 @@ export function createCapturePresentation({ renderer, assets, roundId, localActo
     },
     render(t) {
       const frame = signal.sample(t);
+      if (!frame.active) lastElapsed = undefined;
       if (disposed || !frame.active || frame.opacity <= 0) return frame;
+      if (lastElapsed === undefined) restartScream();
+      else animatePortrait(frame.elapsed, Math.max(0, frame.elapsed - lastElapsed));
+      lastElapsed = frame.elapsed;
       resize(); frameCamera(frame.kick);
       material.uniforms.opacity.value = frame.opacity;
       material.uniforms.flash.value = frame.flash;

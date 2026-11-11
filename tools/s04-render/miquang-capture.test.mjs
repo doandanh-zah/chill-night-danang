@@ -136,7 +136,7 @@ test('real selected asset renders only during capture, warms both targets and re
   assert.equal(r.renders[1].target, null); assert.deepEqual(r.renders[1].physical.toArray(), [0, 0, 600, 450]);
   assert.deepEqual(r.snapshot(), before);
   const portrait = r.renders[0], actor = portrait.scene.getObjectByName('miquang:pursuer:capture-portrait');
-  assert(actor); assert.equal(actor.position.length(), 0);
+  assert(actor); assert.deepEqual(actor.position.toArray(), [0, 0, -1.1], 'the rush starts behind the lens target');
   p.render(12); assert.equal(r.renders.length, 2);
   r.compileAsync = () => { throw Error('compile failed'); };
   await assert.rejects(p.prepare(), /compile failed/); assert.deepEqual(r.snapshot(), before);
@@ -153,19 +153,21 @@ test('real selected asset renders only during capture, warms both targets and re
 test('both real LOD heads fit phone/desktop framing and camera stays outside the selected mesh', async t => {
   const assets = await realAssets();
   for (const quality of ['low', 'high']) {
-    const r = rendererFixture(), p = createCapturePresentation({ renderer: r, assets, roundId: 'round-a', localActorId: 'me', quality });
-    p.render(0); p.trigger(receipt()); p.render(.001);
+    // Reduced motion holds the one still frame, so the framing is measured on the real scream pose.
+    const r = rendererFixture(), p = createCapturePresentation({ renderer: r, assets, roundId: 'round-a', localActorId: 'me', quality, reducedMotion: true });
+    p.render(0); p.trigger(receipt()); p.render(.3);
     const { scene, camera } = r.renders[0], actor = scene.getObjectByName('miquang:pursuer:capture-portrait');
-    const points = [], v = new T.Vector3(), triangle = new T.Triangle(), closest = new T.Vector3();
+    const points = [], face = [], v = new T.Vector3(), triangle = new T.Triangle(), closest = new T.Vector3(), target = new T.Vector3();
     let nearest = Infinity;
     actor.updateMatrixWorld(true);
+    const anchor = target.copy(camera.position).setZ(camera.position.z - captureFraming(camera.aspect, .55, 0).distance);
     actor.traverse(mesh => {
       if (!mesh.isMesh) return;
       for (let parent = mesh; parent && parent !== actor; parent = parent.parent) if (!parent.visible) return;
       mesh.skeleton?.update(); const count = mesh.geometry.attributes.position.count, index = mesh.geometry.index;
       for (let i = 0; i < count; i++) {
         mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
-        if (v.y >= 1.53) points.push(v.clone());
+        const fromFace = v.distanceTo(anchor); if (fromFace < .16) points.push(v.clone()); if (fromFace < .1) face.push(v.clone());
       }
       for (let i = 0; i < (index?.count ?? count); i += 3) {
         for (const [k, dest] of [[0, triangle.a], [1, triangle.b], [2, triangle.c]]) mesh.getVertexPosition(index ? index.getX(i + k) : i + k, dest).applyMatrix4(mesh.matrixWorld);
@@ -176,11 +178,11 @@ test('both real LOD heads fit phone/desktop framing and camera stays outside the
     let minCoverage = 1;
     for (const aspect of [320 / 700, 390 / 844, 4 / 3, 16 / 9, 21 / 9]) for (const kick of [0, 1]) {
       const f = captureFraming(aspect, .55, kick); assert(f.distance >= .55);
-      camera.aspect = aspect; camera.fov = f.fov; camera.position.set(f.offsetX, 1.67, .09 + f.distance);
-      camera.up.set(Math.sin(f.roll), Math.cos(f.roll), 0); camera.lookAt(0, 1.67, .09); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      camera.aspect = aspect; camera.fov = f.fov; camera.position.copy(anchor).add(new T.Vector3(f.offsetX, 0, f.distance));
+      camera.up.set(Math.sin(f.roll), Math.cos(f.roll), 0); camera.lookAt(anchor); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
       const projected = points.map(v => v.clone().project(camera));
-      const b = new T.Box3().setFromPoints(projected);
-      assert(b.min.x > -.95 && b.max.x < .95 && b.min.y > -.95 && b.max.y < .95, `${quality} head in frame ${aspect}: ${JSON.stringify(b)}`);
+      const b = new T.Box3().setFromPoints(projected), f2 = new T.Box3().setFromPoints(face.map(v => v.clone().project(camera)));
+      assert(f2.min.x > -.95 && f2.max.x < .95 && f2.min.y > -.95 && f2.max.y < .95, `${quality} face in frame ${aspect}: ${JSON.stringify(f2)}`);
       assert(b.max.y - b.min.y > .75, 'head occupies at least 37.5% of viewport height');
       minCoverage = Math.min(minCoverage, (b.max.y - b.min.y) / 2);
     }
