@@ -575,16 +575,18 @@ select:focus {
   height: 90px;
   border-radius: 16px;
 }
+/* Fine primary pointer with touch hardware: right of the progress column, whose
+   width is capped at min(360px, 70vw). Phones and tablets use the coarse rules. */
 .t-mic {
-  left: max(16px, env(safe-area-inset-left));
-  top: calc(max(12px, env(safe-area-inset-top)) + 40px);
+  left: calc(max(18px, env(safe-area-inset-left)) + min(360px, 70vw) + 8px);
+  top: 100px;
   width: 52px;
   height: 52px;
   font-size: 16px;
 }
 .t-menu {
-  left: calc(max(16px, env(safe-area-inset-left)) + 62px);
-  top: calc(max(12px, env(safe-area-inset-top)) + 43px);
+  left: calc(max(18px, env(safe-area-inset-left)) + min(360px, 70vw) + 70px);
+  top: 103px;
   width: 46px;
   height: 46px;
 }
@@ -823,3 +825,135 @@ body.ingame #scan{display:none}
 #title .title-wrap { flex-shrink: 0; margin-block: auto; }
 #btn-network-cancel { min-height: 44px; }
 .msg.pending { color: var(--dim); }
+
+/* Mì Quảng V2: readable DOM UI stays outside the analog camera pass. */
+#mq-title{white-space:pre-line;line-height:.9;font-size:clamp(42px,8vw,88px)}
+#mq-tagline{max-width:30rem;line-height:1.4}
+#mq-team{position:absolute;top:max(44px,env(safe-area-inset-top));left:18px;display:flex;gap:20px;align-items:center;background:#101517ed;border:1px solid #73654d;padding:8px 12px;font:18px/1.4 system-ui,sans-serif}
+#mq-lives{color:#f4ba9c}#mq-wallet{color:#f2dd9d;font-variant-numeric:tabular-nums}
+#mq-progress{position:absolute;top:100px;left:18px;display:flex;gap:6px;flex-direction:column;font:14px/1.4 system-ui,sans-serif;max-width:min(360px,70vw)}
+#mq-progress span{background:#101517e8;padding:5px 9px;border-left:2px solid #bda57a}
+#inv{top:auto;bottom:100px;left:18px;right:auto;max-width:min(560px,65vw);font:13px/1.5 system-ui,sans-serif;background:#101517df;padding:5px 8px}
+#objective{top:180px;max-width:min(430px,70vw);font-size:18px;line-height:1.3}#night-hint{top:230px;max-width:min(430px,70vw);font-size:16px}
+#btn-inventory,#btn-map{position:absolute;bottom:52px;right:18px;min-height:44px;padding:8px 14px;border:1px solid #a18c68;background:#141a1ded;color:#fff4db;pointer-events:auto;font:16px/1.3 system-ui,sans-serif}#btn-map{bottom:102px}
+#mq-dialog{color:#f2ead9;background:#151b1d;border:1px solid #9c8969;border-radius:0;width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 32px);padding:20px;font:16px/1.5 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+#mq-dialog::backdrop{background:#0009}.mq-dialog-head{display:flex;gap:16px;align-items:center;justify-content:space-between;position:sticky;top:-20px;background:#151b1d;z-index:2}
+#mq-heading{font-size:24px;line-height:1.2}.mq-dialog-head button{width:44px;height:44px;font:28px system-ui;background:#242e30;color:#fff;border:1px solid #9c8969;flex:none}
+#mq-form{display:flex;flex-direction:column;gap:12px}#mq-form p{margin:0}#mq-form label{display:flex;flex-direction:column;gap:7px}#mq-form .btn{min-height:44px;white-space:normal;text-align:left;font:16px/1.4 system-ui,sans-serif}
+#mq-form input,#mq-form select{width:100%;min-height:44px;background:#0c1113;border:1px solid #998668;color:#fff4dd;font:18px system-ui;padding:8px}#mq-form input[type=checkbox]{width:22px;min-height:22px;flex:none}#mq-form .mq-risk{flex-direction:row;align-items:center;background:#4a2420;padding:12px}#mq-price-note,#mq-error{font-size:14px}#mq-error{color:#ffc0a9;min-height:1.5em}
+:focus-visible{outline:3px solid #f5db99!important;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.mq-credits{font:12px/1.5 system-ui,sans-serif;max-width:440px;margin:12px auto}.mq-credits p{background:#111a1d;padding:12px}.mq-credits a{color:#efda9c}
+#mq-howto{line-height:1.65;max-width:58ch}#route-map{width:100%;height:auto}#route-panel{max-width:min(560px,80vw)}
+@media(max-width:700px){#mq-team{top:36px;left:10px;font-size:13px;gap:12px;padding:6px 8px}#mq-progress{top:80px;left:10px;font-size:12px;max-width:65vw}#objective{top:150px;left:10px;font-size:15px;max-width:65vw}#night-hint{top:195px;left:10px;font-size:13px;max-width:65vw}#inv{bottom:160px;left:10px;max-width:65vw;font-size:12px}#btn-inventory{right:10px;bottom:210px;font-size:12px}#btn-map{right:10px;bottom:260px;font-size:12px}#nav-guide{max-width:60vw}#mq-dialog{padding:16px}.mq-dialog-head{top:-16px}}
+@media(max-height:520px){#mq-progress{top:76px;gap:2px}#mq-progress span{padding:2px 6px}#objective{top:132px;max-width:58vw;font-size:14px}#night-hint{top:169px;font-size:12px}#inv{bottom:75px;max-width:45vw}#btn-inventory{bottom:72px;right:160px}#btn-map{bottom:122px;right:160px}#nav-guide{bottom:22px;max-width:44vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#btn-map{top:auto;left:auto;width:auto;height:auto}#mq-street-caption{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);max-width:min(600px,80vw);text-align:center;color:#fff1ce;font:16px/1.5 system-ui,sans-serif;background:#101517e8;padding:4px 10px}#mq-street-caption:empty{display:none}#mq-dialog{touch-action:pan-y;user-select:text;-webkit-user-select:text}
+/* V2 placement overrides the retired flex header and objective/navigation stack. */
+#hud #inv{position:absolute;top:14px;right:18px;left:auto;bottom:auto;width:min(420px,40vw);max-width:40vw;display:block;text-align:right;transform:none}
+#objective{left:18px;right:auto;top:174px;width:min(390px,55vw);max-width:55vw;text-align:left;color:#f2ead9;background:#101517ed;padding:8px 10px;font:15px/1.45 system-ui,sans-serif}
+#night-hint{top:254px;left:18px;max-width:min(390px,55vw);background:#101517d9;padding:5px 8px;font:13px/1.4 system-ui,sans-serif}
+#nav-guide{top:auto;bottom:24px;left:18px;max-width:min(340px,44vw);font:15px/1.4 system-ui,sans-serif}#nav-status{font-size:12px}
+@media(max-width:700px) and (min-height:521px){#mq-team{max-width:55vw;flex-wrap:wrap;gap:4px 12px}#mq-progress{top:114px;max-width:55vw}#objective{top:178px;left:10px;width:55vw;max-width:55vw;font-size:13px}#night-hint{top:285px;left:10px;max-width:55vw;font-size:12px}#hud #inv{top:14px;right:10px;width:35vw;max-width:35vw;font-size:12px}#nav-guide{left:10px;max-width:55vw;font-size:13px}}
+@media(max-height:520px){#objective{top:132px;left:10px;max-width:50vw;font-size:13px;padding:5px 8px}#night-hint{top:196px;left:10px;max-width:50vw;font-size:12px}#nav-guide{bottom:20px;left:10px;max-width:44vw;font-size:13px}#hud #inv{right:12px;max-width:35vw;font-size:12px}}
+@media(max-width:700px) and (min-height:521px){#objective{top:212px}}
+@media(max-height:520px){#mq-team{top:44px;font-size:13px;padding:6px 8px}#mq-progress{top:80px;font-size:12px}#mq-progress span{padding:2px 6px}#objective{top:136px}#night-hint{top:180px}}
+/* A populated recovery notice lives outside the objective/hint column. */
+#feed{left:auto;right:18px;top:110px;width:min(360px,34vw);max-width:none;max-height:120px;text-align:left;font:13px/1.45 system-ui,sans-serif;color:#fff1dd;background:#101517ed;padding:8px 10px;border-left:2px solid #c69d71;overflow-wrap:anywhere}
+#feed:empty{display:none}
+@media(max-width:700px) and (min-height:521px){#feed{top:355px;left:10px;right:auto;width:55vw;max-height:110px;font-size:12px}}
+@media(max-height:520px){#feed{top:108px;left:auto;right:12px;width:32vw;max-height:90px;font-size:12px}}
+
+/* Player guidance card: scoped to #objective.mq-guide only. Yields to the capture scene. */
+#objective.mq-guide{display:flex;flex-direction:column;gap:3px;max-height:none;overflow:visible;line-height:1.35;border-left:3px solid #d7b878}
+#objective.mq-guide ~ #night-hint{display:none}
+#objective.mq-guide.mq-guide-yield{visibility:hidden}
+#objective.mq-guide .mq-guide-tag{font-size:11px;letter-spacing:.04em;color:#c9b98a}
+#objective.mq-guide .mq-guide-title{font-size:17px;line-height:1.25;color:#fff4db}
+#objective.mq-guide .mq-guide-detail{font-size:14px;color:#efe6d3}
+#objective.mq-guide .mq-guide-next{font-size:13px;color:#d9cfb9}
+#objective.mq-guide .mq-guide-hint{font-size:12px;color:#b9c8d2}
+@media(max-width:700px),(max-height:520px){#objective.mq-guide{gap:2px}#objective.mq-guide .mq-guide-title{font-size:14px}#objective.mq-guide .mq-guide-detail{font-size:12px}#objective.mq-guide .mq-guide-next{font-size:12px}#objective.mq-guide .mq-guide-tag,#objective.mq-guide .mq-guide-hint{font-size:11px}}
+@media(max-width:700px) and (min-height:521px){#objective.mq-guide{width:min(340px,calc(100vw - 20px));max-width:none}}
+#mq-progress.mq-progress-yield{visibility:hidden}
+
+/* Touch top lane. --row pins MIC and II below the attribution line, while
+   #mq-progress kept its own fixed left and top, so both occupied one rectangle.
+   Progress now starts after the two buttons and shares their row. The later .tbtn
+   rule sizes both at --s while their offsets used --btn, so MIC also overlapped
+   II; one size now drives both. --ui can shrink --s below 44px, these do not. */
+@media (pointer: coarse) {
+  #hud, #touch {
+    --mq-tap: max(44px, var(--s));
+    --mq-row: var(--row);
+    --mq-lane: calc(var(--L) + 2 * (var(--mq-tap) + var(--gap)));
+  }
+  .t-mic, .t-menu { top: var(--mq-row); width: var(--mq-tap); height: var(--mq-tap); }
+  .t-menu { left: calc(var(--L) + var(--mq-tap) + var(--gap)); }
+  #mq-progress { left: var(--mq-lane); top: var(--mq-row); max-width: min(360px, calc(100vw - var(--mq-lane) - var(--R))); }
+  #objective.mq-guide { left: var(--L); top: calc(var(--mq-row) + 90px); }
+}
+/* Tablets keep the taller team row, which ends below the phone-sized --row. */
+@media (pointer: coarse) and (min-height: 521px) {
+  #hud, #touch { --mq-row: max(var(--row), 92px); }
+}
+@media (pointer: coarse) and (max-height: 520px) {
+  /* Right edge stops short of the inventory and notice columns. */
+  #mq-progress { max-width: min(360px, calc(65vw - 16px - var(--mq-lane))); }
+  #objective.mq-guide { top: calc(var(--mq-row) + var(--mq-tap) + 8px); max-width: min(50vw, calc(100vw - var(--L) - 313px)); }
+}
+/* In-app browsers: keep the task itself; the map and route panels need the height. */
+@media (pointer: coarse) and (max-height: 340px) {
+  #objective.mq-guide .mq-guide-tag, #objective.mq-guide .mq-guide-hint, #objective.mq-guide .mq-guide-next { display: none; }
+}
+@media (pointer: coarse) and (max-height: 300px) {
+  #objective.mq-guide .mq-guide-detail { display: none; }
+}
+@media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
+  #hud, #touch { --mq-row: min(var(--row), 150px); }
+  #objective.mq-guide { top: calc(var(--mq-row) + 78px); }
+}
+/* 320px wide: the inventory column reaches 186px with six long names in the
+   Linux fallback font (168px on macOS). Leave a gap below either font; the map
+   buttons sit mid-screen, so the row drops and the card keeps only the task. */
+@media (pointer: coarse) and (max-width: 340px) and (orientation: portrait) {
+  #hud, #touch { --mq-row: 192px; }
+  #objective.mq-guide { width: 145px; }
+  #objective.mq-guide .mq-guide-tag, #objective.mq-guide .mq-guide-hint, #objective.mq-guide .mq-guide-next, #objective.mq-guide .mq-guide-detail { display: none; }
+}
+
+/* HUD panels and the safe area. These rules come last because the panel offsets
+   above are fixed pixels from several earlier layers. */
+#mq-team { left: max(18px, env(safe-area-inset-left)); top: max(44px, env(safe-area-inset-top)); }
+#hud #inv { right: max(18px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); }
+#feed { right: max(18px, env(safe-area-inset-right)); }
+#nav-guide { left: max(18px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); }
+@media (max-height: 520px) {
+  #mq-team { left: max(10px, env(safe-area-inset-left)); }
+  #hud #inv { right: max(12px, env(safe-area-inset-right)); }
+  #feed { right: max(12px, env(safe-area-inset-right)); }
+  #nav-guide { left: max(10px, env(safe-area-inset-left)); bottom: max(20px, env(safe-area-inset-bottom)); }
+  /* The thumb cluster is offset by the inset, so the column left of it must be too. */
+  #btn-inventory, #btn-map { right: calc(160px + env(safe-area-inset-right)); }
+}
+@media (max-width: 700px) and (min-height: 521px) {
+  #mq-team { left: max(10px, env(safe-area-inset-left)); top: max(36px, env(safe-area-inset-top)); }
+  #hud #inv { right: max(10px, env(safe-area-inset-right)); }
+  #feed { right: auto; left: max(10px, env(safe-area-inset-left)); }
+  #nav-guide { left: max(10px, env(safe-area-inset-left)); }
+}
+/* Short in-app browsers: the map column sits 160px from the edge and #feed starts
+   at the same height, so the notices take only the strip right of it. */
+@media (max-height: 340px) { #feed { width: 140px; } }
+/* Below 300px the thumb cluster starts under the notices, so they stop above it. */
+@media (max-height: 300px) { #feed { max-height: 70px; } }
+/* An on-screen keyboard can leave under 200px: the sticky title would cover the field. */
+@media (max-height: 200px) { .mq-dialog-head { position: static; } }
+/* Small phones in landscape: a large wallet must stop before the inventory column. */
+@media (max-height: 520px) and (max-width: 600px) {
+  #mq-team { gap: 8px; font-size: 12px; padding: 6px; }
+  #hud #inv { max-width: 30vw; }
+  #feed { top: 118px; }
+}
+/* Tablets and hybrids: left of the thumb cluster instead of underneath it. */
+@media (min-width: 701px) and (min-height: 521px) {
+  body:has(#touch:not(.hidden)) #btn-inventory, body:has(#touch:not(.hidden)) #btn-map { right: calc(max(20px, env(safe-area-inset-right)) + 176px); }
+}

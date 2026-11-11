@@ -1,0 +1,596 @@
+{
+  "source": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "seed": 2965222949,
+  "roundId": "a0d6e0ed-8fc7-4a6c-8c24-c3cf01b14eaf",
+  "status": "stopped",
+  "fullPlaythrough": false,
+  "roundWallSeconds": 205.4,
+  "sourceAssetHashCount": 304,
+  "approvedAudioReady": [
+    true,
+    true
+  ],
+  "pageerrors": [],
+  "consoleErrors": [],
+  "cleanup": {
+    "browserClosed": true,
+    "viteClosed": true,
+    "localRoomClosed": true
+  },
+  "controllerSaleMilestoneFalseNegative": "Raw milestones omit sale; actual UI counteroffer accept and canonical water deletion/wallet increase confirm sale190.3534s. Missing stack was compared as undefined <1.",
+  "actors": [
+    {
+      "role": "chef",
+      "elapsed": 202.520700000003,
+      "phase": "explore",
+      "lives": 2,
+      "milestonesAsRecorded": {
+        "fuelCollected": 56.48780000000447
+      },
+      "cpu": {
+        "maxTickMs": 9.099999994039536,
+        "over250ms": 0
+      },
+      "canonicalEvents": [
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250845947,
+          "at": 0.13270000000298024,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250883293,
+          "at": 37.48790000000596,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250883692,
+          "at": 37.888,
+          "wallet": 1000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250886093,
+          "at": 40.28790000000596,
+          "wallet": 1000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250902292,
+          "at": 56.48780000000447,
+          "wallet": 1000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250927993,
+          "at": 82.18770000000298,
+          "wallet": 1000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250989393,
+          "at": 143.5876000000015,
+          "wallet": 1000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250989792,
+          "at": 143.98680000000448,
+          "wallet": 2000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250992892,
+          "at": 147.08770000000297,
+          "wallet": 2000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794251036193,
+          "at": 190.3875,
+          "wallet": 2000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794251037293,
+          "at": 191.4875,
+          "wallet": 11000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "stopped",
+          "epoch": 1794251048332,
+          "at": 202.520700000003,
+          "reason": "driver-teardown"
+        }
+      ],
+      "lastSample": {
+        "epoch": 1794251047893,
+        "at": 202.08740000000597,
+        "p": {
+          "x": 323.60945618480855,
+          "z": 759.7208377048404,
+          "yaw": -306.1522109358381,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "teammate-camera-los"
+        },
+        "lives": 2,
+        "wallet": 11000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "wait-funds",
+        "target": "cookware-west",
+        "counters": {
+          "received": 2468,
+          "sent": 3335,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 26,
+          "cachedEdges": 1856
+        }
+      },
+      "wallets": {
+        "noclip-lvl0-GWNMY": 11000,
+        "cnd-23dc689168623295e9f06d3a": 4000
+      },
+      "inventory": {
+        "noclip-lvl0-GWNMY": {
+          "firewood": 1
+        },
+        "cnd-23dc689168623295e9f06d3a": {}
+      },
+      "tourists": {
+        "tourist-0": {
+          "id": "tourist-0",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-1": {
+          "id": "tourist-1",
+          "window": 1,
+          "availableAt": 202287.5,
+          "offer": null
+        },
+        "tourist-2": {
+          "id": "tourist-2",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-3": {
+          "id": "tourist-3",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-4": {
+          "id": "tourist-4",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-5": {
+          "id": "tourist-5",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        }
+      },
+      "networkPhase": "hosting",
+      "counters": {
+        "received": 2474,
+        "sent": 3343,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      }
+    },
+    {
+      "role": "provisioner",
+      "elapsed": 202.520700000003,
+      "phase": "explore",
+      "lives": 2,
+      "milestonesAsRecorded": {},
+      "cpu": {
+        "maxTickMs": 14.899999998509884,
+        "over250ms": 0
+      },
+      "canonicalEvents": [
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250845957,
+          "at": 0.13279999999701977,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250883296,
+          "at": 37.48789999999851,
+          "wallet": 5000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794250883598,
+          "at": 37.82120000000298,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 1000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250883692,
+          "at": 37.854800000004474,
+          "wallet": 4000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794250885993,
+          "at": 40.18800000000745,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250886097,
+          "at": 40.28730000000447,
+          "wallet": 0,
+          "inv": {
+            "bottled_water": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250902297,
+          "at": 56.52110000000149,
+          "wallet": 0,
+          "inv": {
+            "bottled_water": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250927998,
+          "at": 82.22140000000596,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "recovery",
+          "epoch": 1794250927998,
+          "at": 82.22140000000596,
+          "count": 1
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250989397,
+          "at": 143.5851000000015,
+          "wallet": 5000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794250989698,
+          "at": 143.92080000000448,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 1000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250989796,
+          "at": 143.98679999999703,
+          "wallet": 4000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794250992798,
+          "at": 147.021,
+          "intent": {
+            "kind": "shop_buy",
+            "shopId": "water-bach-dang",
+            "itemId": "bottled_water",
+            "qty": 1
+          }
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794250992893,
+          "at": 147.05429999999703,
+          "wallet": 0,
+          "inv": {
+            "bottled_water": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794251035697,
+          "at": 189.92130000000446,
+          "intent": {
+            "kind": "offer_water",
+            "price": 20000
+          }
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794251036093,
+          "at": 190.28780000000447,
+          "intent": {
+            "kind": "trade_reply",
+            "reply": "accept"
+          }
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794251036193,
+          "at": 190.35340000000596,
+          "wallet": 13000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "ui-intent",
+          "epoch": 1794251037199,
+          "at": 191.4208999999985,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 9000,
+            "recipient": "chef"
+          }
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794251037297,
+          "at": 191.48729999999702,
+          "wallet": 4000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 2
+        },
+        {
+          "kind": "path-unavailable",
+          "epoch": 1794251047398,
+          "at": 201.6208999999985,
+          "target": "water-bach-dang",
+          "from": {
+            "x": 471.3705996787059,
+            "z": 502.9941175720439
+          },
+          "to": {
+            "x": 447,
+            "z": 471.8
+          },
+          "directClear": false
+        },
+        {
+          "kind": "stopped",
+          "epoch": 1794251047398,
+          "at": 201.6208999999985,
+          "reason": "three-unavailable-paths"
+        }
+      ],
+      "lastSample": {
+        "epoch": 1794251046797,
+        "at": 201.02080000000447,
+        "p": {
+          "x": 471.3705996787059,
+          "z": 502.9941175720439,
+          "yaw": -308.1146152652693,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 461.98550921632267,
+          "z": 532.8826034061972,
+          "at": 78.62110000000894,
+          "speed": 4.5,
+          "source": "camera-los"
+        },
+        "lives": 2,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3315,
+          "sent": 2454,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 57,
+          "cachedEdges": 4491
+        }
+      },
+      "wallets": {
+        "noclip-lvl0-GWNMY": 11000,
+        "cnd-23dc689168623295e9f06d3a": 4000
+      },
+      "inventory": {
+        "noclip-lvl0-GWNMY": {
+          "firewood": 1
+        },
+        "cnd-23dc689168623295e9f06d3a": {}
+      },
+      "tourists": {
+        "tourist-0": {
+          "id": "tourist-0",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-1": {
+          "id": "tourist-1",
+          "window": 1,
+          "availableAt": 202287.5,
+          "offer": null
+        },
+        "tourist-2": {
+          "id": "tourist-2",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-3": {
+          "id": "tourist-3",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-4": {
+          "id": "tourist-4",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        },
+        "tourist-5": {
+          "id": "tourist-5",
+          "window": 0,
+          "availableAt": 0,
+          "offer": null
+        }
+      },
+      "networkPhase": "joined",
+      "counters": {
+        "received": 3345,
+        "sent": 2476,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "source": "ee47be9b77dd9d3891c4194468f2b05df3921045",
+  "pass": true,
+  "sourceHashes": {
+    "src/city.js": "15a717e7783f9c02a1debd2ab354aca2b7ad25958a3095ca4e5c36943ca512ec",
+    "src/culling.js": "16c8f9f5465aa0caab5c943c4a2802fe82d7abbe8fbbf0e4500f8370f7b40a6f",
+    "src/world.js": "3f4d5779729c22476e87289f558b1e5cb36b0586e8682a0eb375e24bfdc33fcc",
+    "src/miquang/city/facade.js": "0491423044fb13d0ac33542430406cbf6a802a29c2df5b4004156d72ef575462",
+    "src/miquang/render/flashlights.js": "d12a99d463951b59073095574462ee5d156e67831868191b3769e32660c95666",
+    "src/main.js": "28d4de5cf0cb4f288508c5de3d8ee5287270285b9357f43f9e87f8727fb4d77c",
+    "src/game.js": "671a05e4507fa5efd6cf878fbd96f79d2da84976198ef8661153b7d635e12303",
+    "src/config.js": "e5a1d21e8cd140079e421071806889d05522bca5fa1794091f1f2863c3fcb8ce"
+  },
+  "seed": 48271,
+  "routes": [
+    {
+      "id": "spawn-house-river",
+      "length": 0,
+      "points": [
+        {
+          "x": 470.9,
+          "z": 562
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "thin-facades-canopy-3309",
+      "length": 109.13010644519575,
+      "points": [
+        {
+          "x": 470,
+          "z": 558
+        },
+        {
+          "x": 470,
+          "z": 554
+        },
+        {
+          "x": 470,
+          "z": 550
+        },
+        {
+          "x": 470,
+          "z": 546
+        },
+        {
+          "x": 470,
+          "z": 542
+        },
+        {
+          "x": 470,
+          "z": 538
+        },
+        {
+          "x": 466,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 538
+        },
+        {
+          "x": 462,
+          "z": 534
+        },
+        {
+          "x": 462,
+          "z": 530
+        },
+        {
+          "x": 462,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 526
+        },
+        {
+          "x": 458,
+          "z": 522
+        },
+        {
+          "x": 458,
+          "z": 518
+        },
+        {
+          "x": 458,
+          "z": 514
+        },
+        {
+          "x": 458,
+          "z": 510
+        },
+        {
+          "x": 458,
+          "z": 506
+        },
+        {
+          "x": 458,
+          "z": 502
+        },
+        {
+          "x": 458,
+          "z": 498
+        },
+        {
+          "x": 458,
+          "z": 494
+        },
+        {
+          "x": 458,
+          "z": 490
+        },
+        {
+          "x": 458,
+          "z": 486
+        },
+        {
+          "x": 454,
+          "z": 486
+        },
+        {
+          "x": 454,
+          "z": 482
+        },
+        {
+          "x": 450,
+          "z": 482
+        },
+        {
+          "x": 450,
+          "z": 478
+        },
+        {
+          "x": 445.9259,
+          "z": 475.0498
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "west-bridge-approach",
+      "length": 149.50224240019534,
+      "points": [
+        {
+          "x": 450,
+          "z": 478
+        },
+        {
+          "x": 450,
+          "z": 482
+        },
+        {
+          "x": 450,
+          "z": 486
+        },
+        {
+          "x": 450,
+          "z": 490
+        },
+        {
+          "x": 450,
+          "z": 494
+        },
+        {
+          "x": 450,
+          "z": 498
+        },
+        {
+          "x": 450,
+          "z": 502
+        },
+        {
+          "x": 450,
+          "z": 506
+        },
+        {
+          "x": 450,
+          "z": 510
+        },
+        {
+          "x": 450,
+          "z": 514
+        },
+        {
+          "x": 450,
+          "z": 518
+        },
+        {
+          "x": 450,
+          "z": 522
+        },
+        {
+          "x": 450,
+          "z": 526
+        },
+        {
+          "x": 450,
+          "z": 530
+        },
+        {
+          "x": 450,
+          "z": 534
+        },
+        {
+          "x": 450,
+          "z": 538
+        },
+        {
+          "x": 450,
+          "z": 542
+        },
+        {
+          "x": 450,
+          "z": 546
+        },
+        {
+          "x": 450,
+          "z": 550
+        },
+        {
+          "x": 450,
+          "z": 554
+        },
+        {
+          "x": 450,
+          "z": 558
+        },
+        {
+          "x": 450,
+          "z": 562
+        },
+        {
+          "x": 450,
+          "z": 566
+        },
+        {
+          "x": 450,
+          "z": 570
+        },
+        {
+          "x": 450,
+          "z": 574
+        },
+        {
+          "x": 450,
+          "z": 578
+        },
+        {
+          "x": 454,
+          "z": 578
+        },
+        {
+          "x": 454,
+          "z": 582
+        },
+        {
+          "x": 454,
+          "z": 586
+        },
+        {
+          "x": 458,
+          "z": 586
+        },
+        {
+          "x": 462,
+          "z": 586
+        },
+        {
+          "x": 462,
+          "z": 590
+        },
+        {
+          "x": 466,
+          "z": 590
+        },
+        {
+          "x": 466,
+          "z": 594
+        },
+        {
+          "x": 470,
+          "z": 594
+        },
+        {
+          "x": 470,
+          "z": 598
+        },
+        {
+          "x": 474,
+          "z": 600
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "routeMetres": 258.6323488453911,
+  "wallRays": [
+    {
+      "id": "infill/231/3595",
+      "exteriorHits": 1,
+      "nearest": [
+        463.60302182477284,
+        2.999962671300772,
+        525.050647451388
+      ]
+    },
+    {
+      "id": "infill/231/3597",
+      "exteriorHits": 1,
+      "nearest": [
+        463.6617228989123,
+        2.9999395374817555,
+        511.50790257588665
+      ]
+    },
+    {
+      "id": "infill/231/3598",
+      "exteriorHits": 1,
+      "nearest": [
+        463.6910737737128,
+        2.9999280544252063,
+        504.7364522212945
+      ]
+    },
+    {
+      "id": "infill/231/3599",
+      "exteriorHits": 1,
+      "nearest": [
+        463.72042416003546,
+        2.9999165715597664,
+        497.9651145619302
+      ]
+    },
+    {
+      "id": "infill/231/3600",
+      "exteriorHits": 1,
+      "nearest": [
+        463.7497718992649,
+        2.999904921766812,
+        491.1943876053409
+      ]
+    },
+    {
+      "id": "infill/231/3601",
+      "exteriorHits": 1,
+      "nearest": [
+        463.779121305132,
+        2.9998934392863523,
+        484.4232761438827
+      ]
+    }
+  ],
+  "approvedCanopyRetained": true,
+  "shellMeshes": 400,
+  "checkedTriangles": 196307,
+  "opposedNormals": 0,
+  "outsideSphereVertices": 0,
+  "cpuRotationSteps": 720,
+  "flashlightProfile": {
+    "color": 16773590,
+    "intensity": 36,
+    "distance": 44,
+    "angle": 0.5,
+    "penumbra": 0.7,
+    "decay": 0.9,
+    "remoteGain": 0.75
+  },
+  "limits": "CPU buffer/ray/layer/torch-transform checks only. Texture drawing, black-panel repro, GPU/post pixels, continuous video and flashlight appearance remain untested. CPU routes exclude runtime shop colliders; native navigator recomputes using actual Game world. No runtime bug established or source fix made."
+}

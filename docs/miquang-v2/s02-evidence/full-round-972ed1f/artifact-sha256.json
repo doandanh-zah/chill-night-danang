@@ -1,0 +1,36 @@
+{
+  "originalArtifactDirectory": "/Volumes/ChillNightDev/artifacts/s02-coop-972ed1f-attempt1",
+  "rawActorsRemainExternal": [
+    "actor-0.json",
+    "actor-1.json"
+  ],
+  "sha256": {
+    "ATTEMPT-STARTED": "e92c1bc6c1d3c7c949bd5624712f8d1a2269ce8d726be70cce3b7f17d41e7830",
+    "GPU-DONE.json": "743ce06accc082387d4858d174ac9e7ded645c3ed367e68eaeec742a63390bd9",
+    "actor-0.json": "bac34f249920523cd0e73455236ef6ff5bb4a0137975952d8d7ad20b30d9dd69",
+    "actor-1.json": "8f230a73fd16b3bd03f6fc2c30e82b700123a4a7a1f860dc164249bc1f2b7c33",
+    "final-0.png": "122351d75542429d209d97fb87667a4739eb0789d0b88632f6e1d9cd5d5a19a3",
+    "final-1.png": "99002690d88c5c458d4cd9c6fe97373a4b9cb10ee9ae961c1b8c24a8fd612098",
+    "latest-0.png": "87183374db79b87fe07db77ca9a682ed66332f5fbd0027e5a0df0470301347be",
+    "latest-1.png": "9ca502f8e0ebb75577ee776f2e74c7b04597eb59420f423f7189ed8af0971903",
+    "report.json": "c8033ae59257485e888f45d6dc18208f0ab1127b24597204c9270e38ab0624f6",
+    "review-stills/chef-carrying-setup-guide.json": "081a4fd9f0e9370185ef755821ba4fa12427a8edae068f8ab0968d9be1a41e48",
+    "review-stills/chef-carrying-setup-guide.png": "ee5372000c3efed3c334b9b161bd46edfd6044afbbbf507a62cb20a227c9ce86",
+    "review-stills/chef-garnish-batch-held.json": "0d87ba3d9683b850fc388028bf9366216ae7f789f9115abc31f77f47188cc68e",
+    "review-stills/chef-garnish-batch-held.png": "22382c5cb9e515b8208eb900a6bc389c08433eaec5f8fac7725758e8092e8b21",
+    "review-stills/chef-six-slot-garnish-bowl.json": "3e5bbb519e910c512b001f38e6c214e9f5a126608cdb502056157338da013257",
+    "review-stills/chef-six-slot-garnish-bowl.png": "c28b47b226ab8737d2d18896137b8777d124db4d209e8a571f3d237221c0a57c",
+    "review-stills/chef-stock-batch-held.json": "81b2cb42029aef09a9bdec96afb3a6a0f58a31323dca74c1c1664713fc5e1ed5",
+    "review-stills/chef-stock-batch-held.png": "12d9fae0f9b6845d89cc8620ada8bcaa49eb1ed4e82ced9229812c49e8021c20",
+    "review-stills/near-181-actor-0.json": "ac44a4f861350db3a68792dccc676ad1497468d059a58880c739b004592d3714",
+    "review-stills/near-181-actor-0.png": "77183799b1f61d7097ee9a868a50114b37850f6de7f199dcc9efc31d6d788555",
+    "review-stills/near-181-actor-1.json": "a853225369fb37d10474a6f7ef40423fe42c2745cf884a2d43e012ce119d58fd",
+    "review-stills/near-181-actor-1.png": "3346a31b1a22f86b2a26a63308b06f3b2783f37a3d85a520582ca2289f3cfcae",
+    "review-stills/stock-cooking-actor-0.json": "4535f9e19066fe17a2fbee620337b86fd80fbf2b255e9e840c3ecf5d984b651d",
+    "review-stills/stock-cooking-actor-0.png": "1336926bd929eb8fd8a7cad9b8e4a609e3e39826cea8d358880b1f6bd5f6db03",
+    "review-stills/stock-cooking-actor-1.json": "e52ef545dde4cbad31679618ece12049ca1bfe680b02aff22607ae9857e8729e",
+    "review-stills/stock-cooking-actor-1.png": "a29b1d43ca73ad2e9a48ebed3b75976814a47a2f55c37d71c3b53333609f8aa1",
+    "verification.json": "470e1b3a6c8db85922a6dea202cd41c8bd0f02b58abebb0fe61bcd9b80c67d0a",
+    "../s02-coop-972ed1f-attempt1.driver.log": "1016770acf07a2d6d7505a7406199f9b552d2f9ea3592af3b4ec13ec6390fdb8"
+  }
+}

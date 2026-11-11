@@ -1,0 +1,15 @@
+{
+  "released": true,
+  "source": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "runnerSource": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "browserClosed": true,
+  "viteClosed": true,
+  "roomLeaseReleaseConfirmed": [
+    true,
+    true
+  ],
+  "externalS03ServiceStopped": false,
+  "exitCode": 0,
+  "outcome": "won; one normal scripted local co-op full round",
+  "retry": false
+}

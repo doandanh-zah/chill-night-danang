@@ -1,0 +1,242 @@
+{
+  "runtimeRef": "99ddc814c1c8f6ba24c37202d93d9eb38ddd180f",
+  "harnessCommit": "7cc5325f9c2fc4be87dfe14534ef53253b050e3e",
+  "artifactRoot": "/Volumes/ChillNightDev/artifacts/s04-glide-99ddc81-attempt1",
+  "seed": 3391710330,
+  "roundId": "fe704d6c-f12a-4025-9e61-030e22623459",
+  "scenarioWallMs": 90593,
+  "cleanupWallMs": 2430,
+  "externalWallMs": 94113,
+  "structuralAssessment": {
+    "structuralPassed": true,
+    "checks": {
+      "sameRound": true,
+      "threeGhostCaptures": true,
+      "guestLedgerConverged": true,
+      "realTerminalLives": true,
+      "normalClocksAndAI": true,
+      "actor0LocalFaceOnly": true,
+      "actor0NoReplay": true,
+      "actor0SelectedGhostLow": true,
+      "actor0NoFaceOverEndPanel": true,
+      "actor0AudioReady": true,
+      "actor0CaptureAudio": true,
+      "actor0AudioTimestamps": true,
+      "actor0NoControllerFailure": true,
+      "actor1LocalFaceOnly": true,
+      "actor1NoReplay": true,
+      "actor1SelectedGhostLow": true,
+      "actor1NoFaceOverEndPanel": true,
+      "actor1AudioReady": true,
+      "actor1CaptureAudio": true,
+      "actor1AudioTimestamps": true,
+      "actor1NoControllerFailure": true,
+      "thirdLifeFaceBeforeEnd": true
+    },
+    "issues": [],
+    "visualReviewRequired": true,
+    "audioListeningProven": false
+  },
+  "nativeRenderers": [
+    {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "lost": false
+    },
+    {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "vendor": "Google Inc. (Apple)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "lost": false
+    }
+  ],
+  "errors": [
+    {
+      "actor": 1,
+      "kind": "console-error",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "profile": {
+    "requested": true,
+    "status": "failed",
+    "durationCapMs": 25000,
+    "maxBytes": 67108864,
+    "categories": [
+      "toplevel",
+      "devtools.timeline",
+      "v8",
+      "v8.execute",
+      "blink.user_timing",
+      "gpu",
+      "cc",
+      "disabled-by-default-devtools.timeline",
+      "disabled-by-default-v8.gc"
+    ],
+    "path": "/Volumes/ChillNightDev/artifacts/s04-glide-99ddc81-attempt1/diagnostic-trace.json",
+    "bytes": 0,
+    "startedEpochMs": 1794281626256,
+    "dataLossOccurred": null,
+    "perturbation": true,
+    "fpsAcceptance": false,
+    "clock": {
+      "perfMs": 71847.60000000894,
+      "epochMs": 1794281626314,
+      "mark": "s04-profile-clock:71847.600",
+      "actorId": "cnd-dca6635d1f4f4cc3518b5380"
+    },
+    "error": "trace completion timeout",
+    "detached": true,
+    "finishedEpochMs": 1794281645229
+  },
+  "gait": {
+    "status": "ended",
+    "targetMs": 4000,
+    "startedPerfMs": 71719.70000000298,
+    "maxDistanceMetres": 9.794155138954386,
+    "minDistanceMetres": 3.4377108720486684,
+    "durationMs": 4001.5,
+    "endReason": "window-elapsed"
+  },
+  "ledger": [
+    {
+      "eventId": "ghost:fe704d6c-f12a-4025-9e61-030e22623459:1",
+      "actorId": "noclip-lvl0-TMZ5Y",
+      "reason": "ghost_capture",
+      "remaining": 2,
+      "at": 30032.39999999106
+    },
+    {
+      "eventId": "ghost:fe704d6c-f12a-4025-9e61-030e22623459:2",
+      "actorId": "cnd-dca6635d1f4f4cc3518b5380",
+      "reason": "ghost_capture",
+      "remaining": 1,
+      "at": 69080.89999999106
+    },
+    {
+      "eventId": "ghost:fe704d6c-f12a-4025-9e61-030e22623459:3",
+      "actorId": "cnd-dca6635d1f4f4cc3518b5380",
+      "reason": "ghost_capture",
+      "remaining": 0,
+      "at": 79878.59999999404
+    }
+  ],
+  "faceIntervals": {
+    "host": [
+      {
+        "eventId": "ghost:fe704d6c-f12a-4025-9e61-030e22623459:1",
+        "startPerfMs": 37086.30000001192,
+        "durationMs": 1059.5
+      }
+    ],
+    "guest": [
+      {
+        "eventId": "ghost:fe704d6c-f12a-4025-9e61-030e22623459:2",
+        "startPerfMs": 76117.30000001192,
+        "durationMs": 1123.199999988079
+      },
+      {
+        "eventId": "ghost:fe704d6c-f12a-4025-9e61-030e22623459:3",
+        "startPerfMs": 86917.20000000298,
+        "durationMs": 1086.1000000089407
+      }
+    ]
+  },
+  "uiReturnedToTitle": [
+    true,
+    true
+  ],
+  "sourceStillFrozen": true,
+  "harnessStillFrozen": true,
+  "independentHashesMatch": true,
+  "preRoomProof": {
+    "pid": 39573,
+    "rooms": 0,
+    "members": 0,
+    "kind": "indirect inference approved by root, not direct live counts",
+    "proofPath": "/Volumes/ChillNightDev/tmp/s03-eight-broker-7b1623e/root-pre-s04-empty-probe.json",
+    "proofSha256": "6dabedecb1be29f7396f0c7fa9bbca01c7b24989646469b588b55ae4eb5ea8ca",
+    "proof": {
+      "observedAt": "2026-11-10T03:31:04.476Z",
+      "brokerPid": 39573,
+      "maxRooms": 1,
+      "boundary": "No counts endpoint. Successful create with maxRooms1 then host lease deletion demonstrates no room remains; not a direct live counts() read.",
+      "created201": true,
+      "deleted204": true,
+      "oldLease401": true
+    },
+    "rootAuthorization": "Root explicitly approved proceeding with indirect maxRooms1 probe boundary."
+  },
+  "postRoomProof": {
+    "observedAt": "2026-11-10T03:35:08.841Z",
+    "brokerPid": 39573,
+    "maxRooms": 1,
+    "boundary": "Indirect empty-room proof: successful ordinary create under maxRooms1 after Game UI quit, followed by probe host deletion204 and old probe lease401. Not direct counts(), and no access to original Game bearer tokens.",
+    "createStatus": 201,
+    "deleteStatus": 204,
+    "oldLeaseStatus": 401,
+    "indirectEmpty": true
+  },
+  "ownedSurvivors": [],
+  "userDataTokens": [
+    "--user-data-dir=/Volumes/ChillNightDev/tmp/playwright_chromiumdev_profile-Kq8cNI"
+  ],
+  "gpuReleased": true,
+  "sourceGuardMaxMs": 303.0028340000008,
+  "visualAccepted": false,
+  "audioListeningProven": false,
+  "fpsAcceptance": false,
+  "perturbedWorkload": true,
+  "videoMapping": {
+    "host": {
+      "knownFrames": 2051,
+      "unknownMiddle": 0,
+      "regression": false
+    },
+    "guest": {
+      "knownFrames": 2051,
+      "unknownMiddle": 0,
+      "regression": false
+    }
+  },
+  "gaitVideo": {
+    "firstPTS": 71.68,
+    "lastPTS": 75.64,
+    "mappedFrameCount": 100,
+    "firstId": 1938,
+    "lastId": 2057,
+    "distanceFirst": 9.7604995821708,
+    "distanceLast": 3.5376108720397457,
+    "inBand6to10Metres": {
+      "nativeFrames": 60,
+      "firstPTS": 71.68,
+      "lastPTS": 74.08,
+      "sampledSpanMs": 2400,
+      "boundary": "Span between first/last qualifying recorded frames; not an integral or continuous range guarantee."
+    }
+  },
+  "console401Correlation": {
+    "retainedRaw": [
+      {
+        "actor": 1,
+        "kind": "console-error",
+        "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      }
+    ],
+    "observationBound": "Console message was not present at final loop error check; both end panels were observed by that poll. It arrived afterward during final screenshot/export/cleanup window. No precise URL, method, requestId or timestamp was logged.",
+    "cleanupCandidate": "Concurrent UI quit calls NetworkSession.close/release; host DELETE /api/session expires guest too. A subsequent guest DELETE /api/session can return401.",
+    "exactNativeRequestAttributed": false,
+    "requestInitiatedInRoundExcluded": false,
+    "errorSuppressed": false
+  },
+  "independentPostCleanup": {
+    "ownedSurvivors": [],
+    "exactNamespaceTokens": [
+      "--user-data-dir=/Volumes/ChillNightDev/tmp/playwright_chromiumdev_profile-Kq8cNI"
+    ],
+    "vitePortClosed": true,
+    "broker": "39573 Tue Nov 10 10:02:20 2026     node tools/s03-capture-service.mjs --run",
+    "boundary": "Independent CPU-only post-cleanup check; no process killed."
+  }
+}

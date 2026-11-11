@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "checks": 198,
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "callsiteKeys": 53,
+  "voiceErrorKeys": 11,
+  "auditSource": "/private/tmp/chillnight-miquang-v2-20261109/integration",
+  "files": [
+    {
+      "path": "src/main.js",
+      "sha256": "ecd51ac8e97ea520e4232ccb172ed80f04099e7ad95a5d37c30ed2b61cc8a558"
+    },
+    {
+      "path": "src/voice.js",
+      "sha256": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d"
+    },
+    {
+      "path": "src/web-demo/network/controls.js",
+      "sha256": "eb7dfbb23c0b0e7eabecff02002b9b2f2c0ddebcf6637ebe97e9ae65bcabf489"
+    },
+    {
+      "path": "index.html",
+      "sha256": "45611d6e9845e1a807552f324b733d77e9c8c51d2b0b06accf62d6fb0f33c485"
+    }
+  ],
+  "scope": "CPU translation/actual shell callsite coverage; no network or mic permission attempt"
+}

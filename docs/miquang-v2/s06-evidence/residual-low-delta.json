@@ -1,0 +1,93 @@
+{
+  "beforeHash": "c5365d990df12f2a041347737176a86abf029888eee291e6a12cacb08dc3f984",
+  "afterHash": "17f296b39a021f6474cd6bedbc1294a484af05edff37c2859573bb1eea5e3817",
+  "highBlobUnchanged": true,
+  "lowNonSkinBuffersAndAllClipsUnchanged": true,
+  "changedVertexCount": 4,
+  "changes": [
+    {
+      "mesh": "lisaex_Material_#28_0003",
+      "vertex": 65,
+      "bindPosition": [
+        0.21160970628261566,
+        0.8304122686386108,
+        -0.011350439861416817
+      ],
+      "before": [
+        {
+          "bone": "LeftSkirt",
+          "weight": 1
+        }
+      ],
+      "after": [
+        {
+          "bone": "LeftForeArm",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#28_0003",
+      "vertex": 66,
+      "bindPosition": [
+        0.2121134251356125,
+        0.8426674008369446,
+        -0.027592504397034645
+      ],
+      "before": [
+        {
+          "bone": "LeftSkirt",
+          "weight": 1
+        }
+      ],
+      "after": [
+        {
+          "bone": "LeftForeArm",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#28_0003",
+      "vertex": 67,
+      "bindPosition": [
+        0.21993306279182434,
+        0.8862810730934143,
+        -0.05941712111234665
+      ],
+      "before": [
+        {
+          "bone": "LeftSkirt",
+          "weight": 1
+        }
+      ],
+      "after": [
+        {
+          "bone": "LeftForeArm",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mesh": "lisaex_Material_#28_0003",
+      "vertex": 68,
+      "bindPosition": [
+        0.21470393240451813,
+        0.8906239867210388,
+        -0.02542223408818245
+      ],
+      "before": [
+        {
+          "bone": "LeftSkirt",
+          "weight": 1
+        }
+      ],
+      "after": [
+        {
+          "bone": "LeftForeArm",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

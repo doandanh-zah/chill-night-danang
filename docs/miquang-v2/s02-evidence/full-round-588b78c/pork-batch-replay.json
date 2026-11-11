@@ -1,0 +1,119 @@
+{
+  "source": "588b78cc08a78957963b4d8145e6898cd7dbc1b1",
+  "rawArtifact": "/Volumes/ChillNightDev/artifacts/s02-coop-588b78c-attempt1/actor-0.json",
+  "rawSha256": "14f0f7823a9700d0a24ecbf33744a0e7c1e9f3664b7d0e7868b0a0676c02ecbd",
+  "boundary": "Selection-only reconstructed policy fixture, not a complete authenticated650s snapshot. Wallet/inventory are the first post-pork-purchase trace sample; prices/stock are from the final canonical projection (only positive availability matters here); placed setup/water and empty altar follow the recorded action chronology.",
+  "actorId": "noclip-lvl0-LEYGU",
+  "state": {
+    "elapsed": 651.0751999999956,
+    "phase": "explore",
+    "economy": {
+      "wallets": {
+        "noclip-lvl0-LEYGU": 15000
+      },
+      "inventories": {
+        "noclip-lvl0-LEYGU": {
+          "lighter": 1,
+          "pork": 1
+        }
+      },
+      "items": {
+        "bottled_water": {
+          "price": 4000
+        },
+        "rice_noodles": {
+          "price": 8000
+        },
+        "pork": {
+          "price": 12000
+        },
+        "shrimp": {
+          "price": 12000
+        },
+        "seasoning": {
+          "price": 3000
+        },
+        "herbs": {
+          "price": 3000
+        },
+        "peanuts": {
+          "price": 3000
+        },
+        "sesame_cracker": {
+          "price": 3000
+        },
+        "pot": {
+          "price": 10000
+        },
+        "bowl_set": {
+          "price": 6000
+        },
+        "firewood": {
+          "price": 3000
+        },
+        "charcoal": {
+          "price": 4000
+        },
+        "stove_frame": {
+          "price": 10000
+        },
+        "lighter": {
+          "price": 2000
+        },
+        "altar_table": {
+          "price": 15000
+        },
+        "incense": {
+          "price": 3000
+        },
+        "candles": {
+          "price": 3000
+        },
+        "flowers": {
+          "price": 5000
+        },
+        "offering_plate": {
+          "price": 4000
+        },
+        "banh_bao": {
+          "price": 6000
+        },
+        "mi_quang": {
+          "price": null
+        }
+      },
+      "shops": {
+        "ingredients-tran-phu": {
+          "stock": {
+            "rice_noodles": 3,
+            "pork": 3,
+            "shrimp": 4,
+            "seasoning": 4,
+            "herbs": 3,
+            "peanuts": 3,
+            "sesame_cracker": 3
+          }
+        }
+      }
+    },
+    "ritual": {
+      "kitchen": {
+        "siteId": "kitchen-0",
+        "stove": true,
+        "pot": true,
+        "fuel": "firewood",
+        "lit": true,
+        "ingredients": [
+          "bottled_water"
+        ],
+        "stage": "setup",
+        "readyAt": null,
+        "served": false
+      },
+      "altar": {
+        "items": [],
+        "offerings": []
+      }
+    }
+  }
+}

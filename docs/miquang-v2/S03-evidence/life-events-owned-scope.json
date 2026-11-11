@@ -1,0 +1,41 @@
+{
+  "base": "5983896dea3c3252f9fef6784ae4201022aff4c0",
+  "core": "2514dfdeab9200f82d24372dfa4888bb9b4d18e9",
+  "ownedCorePaths": [
+    "server/s03-fuel.test.mjs",
+    "server/s03-life-events.test.mjs",
+    "server/s03-miquang.test.mjs",
+    "src/miquang/network/index.js",
+    "src/miquang/network/life-events.js",
+    "src/miquang/network/snapshots.js",
+    "src/miquang/network/validation.js"
+  ],
+  "unchangedProtectedSha256": {
+    "src/miquang/contract.js": "edcbd1ac50d4b032d3ce0be0b0f76a4b744e4f31c1a0a801c11938412c031622",
+    "src/miquang/gameplay/authority.js": "e2da127cd0c634553c4debea142af099cd279ef5e0d7bf63945287b415bc764b",
+    "src/game.js": "4067a50182e718e7d60b7b6cb3a16a9f7a3dc73b706f4cc1b8b197575c79a508",
+    "src/main.js": "e93e9a71c424a5cf60eb1b677708434bb253c6a9db72f36f3fdb7d4e9390f963",
+    "src/net.js": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6",
+    "src/voice.js": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+    "server/network.mjs": "b06823e4807e31a7d61f830ea756ad6b8c62aa52fae9b946b652d43c22c1d65f",
+    "server/network-config.mjs": "e446d2a9072528437598c6685ceafbd887e26dd51bb24e6607c5eefbba6d95f3",
+    "server/turn-provider.mjs": "3555873bf42ec9dec5bf6b12d14dcfbbb1f7584184f2ff17c37e5c4870d31bce"
+  },
+  "tests": {
+    "s03": {
+      "passed": 62,
+      "failed": 0
+    },
+    "baselineS02Authority": {
+      "passed": 20,
+      "failed": 5,
+      "reason": "Required lifeEvents absent until owner persists/binds it; no validation relaxation"
+    }
+  },
+  "buildPassed": true,
+  "gpuOrBrowserRun": false,
+  "providerOrServerRuntimeChange": false,
+  "independentResumeFix": "3aacaee3894bd450e710f2d9125b9a3c7663f1c5 /PR54, root integrated separately",
+  "roundoffCorrection": "5fd0437ad77861356c86d21cee2841f4825df11a",
+  "clockRoundoffBound": "2*Number.EPSILON*Math.max(1,elapsed*1000) ms; <=2.7e-7ms at seven-day cap; genuine .01/1ms future rejected"
+}

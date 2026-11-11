@@ -1,0 +1,51 @@
+{
+  "pass": true,
+  "fuelAnchors": [
+    {
+      "id": "fuel:firewood:west",
+      "itemId": "firewood",
+      "qty": 2,
+      "x": 455,
+      "z": 700,
+      "approach": {
+        "x": 456.6,
+        "z": 700
+      }
+    },
+    {
+      "id": "fuel:charcoal:west",
+      "itemId": "charcoal",
+      "qty": 2,
+      "x": 395,
+      "z": 360,
+      "approach": {
+        "x": 396.6,
+        "z": 360
+      }
+    },
+    {
+      "id": "fuel:firewood:east",
+      "itemId": "firewood",
+      "qty": 2,
+      "x": 1094,
+      "z": 425,
+      "approach": {
+        "x": 1092.4,
+        "z": 425
+      }
+    },
+    {
+      "id": "fuel:charcoal:east",
+      "itemId": "charcoal",
+      "qty": 2,
+      "x": 1250,
+      "z": 808,
+      "approach": {
+        "x": 1251.6,
+        "z": 808
+      }
+    }
+  ],
+  "footprintSamples": 36,
+  "limits": "CPU reachable 1x1m footprint and approach/LOS proof. S07 host must seed once using approved IDs; S03 must validate optional fuelSites before root enables it. Existing take_item only, finite supply, no new mission/refill/penalty action. Final rendered piles and prop collisions require integration acceptance."
+}

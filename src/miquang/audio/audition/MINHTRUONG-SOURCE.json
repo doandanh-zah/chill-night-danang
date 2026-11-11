@@ -1,0 +1,45 @@
+{
+  "id": "vendor-minhtruong-replacement",
+  "file": "vendor-minhtruong-new-10s.mp3",
+  "title": "Tiếng rao Bánh bao đây, Bánh bao nóng hổi thơm ngon đây…",
+  "publisher": "TiếngĐộng.com",
+  "creditedCreator": "MinhTruong.Ty (as credited on the publisher page; original speaker/date not independently established)",
+  "sourceURL": "https://tiengdong.com/tieng-rao-banh-bao-day-banh-bao-nong-hoi-thom-ngon-day",
+  "downloadURL": "https://tiengdong.com/wp-content/uploads/tieng-rao-banh-bao-day-banh-bao-nong-hoi-thom-ngon-day-www_tiengdong_com.mp3",
+  "sourceBytes": 751176,
+  "sourceDuration": 44.042449,
+  "sourceSHA256": "54138eff821168f79c41b2cb0d8c51e97ef10a312df628b66c5190a390400ce3",
+  "sourcePageSHA256": "0317aecaf47777be62576fe74c29406c277ec66ffd4c1045d14bbfb6d7085904",
+  "permission": {
+    "type": "publisher-free-project-use-statement",
+    "url": "https://tiengdong.com/copyright",
+    "pageSHA256": "f95a448b7f7bd438eac6dd3f38d3b571896d0d2510a179ed93b9e98314ff38bc",
+    "grantRecord": "PUBLISHER-PERMISSION.json",
+    "attribution": "MinhTruong.Ty via TiếngĐộng.com — original sourceURL above",
+    "creditRequested": true,
+    "ccLicenseClaimed": false,
+    "thirdPartyOwnershipGuaranteed": false
+  },
+  "edit": {
+    "sourceStart": 0,
+    "sourceEnd": 10,
+    "duration": 10,
+    "channels": 1,
+    "sampleRate": 24000,
+    "bitrate": "64k",
+    "filter": "loudnorm=I=-20:TP=-6:LRA=7,afade=t=in:st=0:d=0.015,afade=t=out:st=9.92:d=0.08"
+  },
+  "derivedSHA256": "c40246e8faed72d75325f3c78004528553e849de182c0aca3b2768bc4c018b38",
+  "bytes": 80999,
+  "reviewDate": "2026-11-10",
+  "userApproval": "backup",
+  "agentListening": "not performed",
+  "runtimeSpeechEnabled": false,
+  "claimBoundary": "Actual user heard the10s clip and kept it as a partially familiar backup; not selected or enabled for runtime. Original performer/ownership remains unverified.",
+  "userDecision": {
+    "date": "2026-11-10",
+    "status": "backup",
+    "reviewer": "user",
+    "reason": "Cũng hơi hơi thôi, giữ làm phương án phụ, tìm cái khác nữa"
+  }
+}

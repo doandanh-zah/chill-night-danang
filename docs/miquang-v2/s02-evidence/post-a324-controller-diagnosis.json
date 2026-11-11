@@ -1,0 +1,103 @@
+{
+  "sourceRef": "a3242aa2dd017ae9deaf615af1cfaacc4a91247b",
+  "seed": 2552276197,
+  "boundary": "Post-run CPU diagnosis on exact recorded city seed and documented shop colliders; no Game, AI, browser, GPU or new playthrough",
+  "postRunTacticsHash": "edde710ea7b3e120755610b2bfb338d76b7ec1d70bedbd4c557f9dd76273af3f",
+  "chefIntentBefore": {
+    "kind": "pickup",
+    "target": "drop_2",
+    "item": "charcoal"
+  },
+  "chefIntentAfter": {
+    "kind": "wait-funds",
+    "target": "cookware-west"
+  },
+  "cases": [
+    {
+      "name": "provisioner-cash-to-water",
+      "from": {
+        "x": 446.0006413220355,
+        "z": 478.6472375420285,
+        "yaw": -56.547676892739865,
+        "stamina": 1
+      },
+      "to": {
+        "x": 447,
+        "z": 471.8
+      },
+      "directClear": true,
+      "oldPoints": 0,
+      "newPoints": 1,
+      "startCell": {
+        "x": 446,
+        "z": 478
+      },
+      "goalCell": {
+        "x": 446,
+        "z": 470
+      }
+    },
+    {
+      "name": "chef-selected-extra-coal",
+      "from": {
+        "x": 455.40842914712925,
+        "z": 698.2504479660173,
+        "yaw": -361.51249568973896,
+        "stamina": 1
+      },
+      "to": {
+        "x": 395,
+        "z": 360,
+        "id": "drop_2",
+        "type": "drop",
+        "title": "Than",
+        "itemId": "charcoal",
+        "action": {
+          "kind": "take_item",
+          "dropId": "drop_2",
+          "qty": 1
+        },
+        "distance": 343.6023047961627
+      },
+      "directClear": false,
+      "oldPoints": 0,
+      "newPoints": 0,
+      "startCell": {
+        "x": 454,
+        "z": 698
+      },
+      "goalCell": {
+        "x": 394,
+        "z": 362
+      }
+    },
+    {
+      "name": "chef-correct-cookware-target",
+      "from": {
+        "x": 455.40842914712925,
+        "z": 698.2504479660173,
+        "yaw": -361.51249568973896,
+        "stamina": 1
+      },
+      "to": {
+        "x": 321.8,
+        "z": 760,
+        "id": "cookware-west",
+        "type": "shop",
+        "title": "Mở quầy hàng",
+        "distance": 147.18770164507967
+      },
+      "directClear": false,
+      "oldPoints": 50,
+      "newPoints": 50,
+      "startCell": {
+        "x": 454,
+        "z": 698
+      },
+      "goalCell": {
+        "x": 322,
+        "z": 762
+      }
+    }
+  ]
+}

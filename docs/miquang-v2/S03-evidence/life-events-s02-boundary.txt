@@ -1,0 +1,263 @@
+TAP version 13
+# Subtest: exactly three shared lives for eight players; all reasons use one writer and terminal ordering
+ok 1 - exactly three shared lives for eight players; all reasons use one writer and terminal ordering
+  ---
+  duration_ms: 74.247
+  type: 'test'
+  ...
+# Subtest: blocked contact IDs stay spent after recovery, anti-chain and new contacts recover
+ok 2 - blocked contact IDs stay spent after recovery, anti-chain and new contacts recover
+  ---
+  duration_ms: 20.892375
+  type: 'test'
+  ...
+# Subtest: capture/disconnect preserve wallet and items at a reachable known recovery site
+ok 3 - capture/disconnect preserve wallet and items at a reachable known recovery site
+  ---
+  duration_ms: 2.578291
+  type: 'test'
+  ...
+# Subtest: actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects
+ok 4 - actual cash → purchase → negotiated sale; stale revision and duplicate have no side effects
+  ---
+  duration_ms: 12.214291
+  type: 'test'
+  ...
+# Subtest: typed prices reject NaN, scientific notation, negative, decimal, bound overflow
+ok 5 - typed prices reject NaN, scientific notation, negative, decimal, bound overflow
+  ---
+  duration_ms: 0.1865
+  type: 'test'
+  ...
+# Subtest: warning is required before outrageous price; duplicate overprice costs only one life
+ok 6 - warning is required before outrageous price; duplicate overprice costs only one life
+  ---
+  duration_ms: 2.165208
+  type: 'test'
+  ...
+# Subtest: ritual commit is atomic when inventory transaction fails; no emitted win/consumption
+ok 7 - ritual commit is atomic when inventory transaction fails; no emitted win/consumption
+  ---
+  duration_ms: 0.8475
+  type: 'test'
+  ...
+# Subtest: full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives
+not ok 8 - full public projection passes real S03 envelope with S02 section validation; cannot carry per-player lives
+  ---
+  duration_ms: 2.536208
+  type: 'test'
+  location: '/private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    invalid-snapshot-envelope
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:32:430)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: offscreen patrol activates exactly after 30 seconds with no task progress
+ok 9 - offscreen patrol activates exactly after 30 seconds with no task progress
+  ---
+  duration_ms: 0.633417
+  type: 'test'
+  ...
+# Subtest: stale/wrong-version/forged authority fields cannot spend stock or lives
+ok 10 - stale/wrong-version/forged authority fields cannot spend stock or lives
+  ---
+  duration_ms: 1.625084
+  type: 'test'
+  ...
+# Subtest: bounded full-round ledgers refuse saturation without evicting old decisions
+ok 11 - bounded full-round ledgers refuse saturation without evicting old decisions
+  ---
+  duration_ms: 3.366167
+  type: 'test'
+  ...
+# Subtest: real parallel kitchen and altar progression, sustained hold, interrupted input and one win
+not ok 12 - real parallel kitchen and altar progression, sustained hold, interrupted input and one win
+  ---
+  duration_ms: 117.530458
+  type: 'test'
+  location: '/private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:45:114)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mobile-vendor sale validates both modules and commits no street state when cash rejected
+ok 13 - mobile-vendor sale validates both modules and commits no street state when cash rejected
+  ---
+  duration_ms: 1.584208
+  type: 'test'
+  ...
+# Subtest: shop respite expires and cannot be extended by camping or rapid re-entry
+ok 14 - shop respite expires and cannot be extended by camping or rapid re-entry
+  ---
+  duration_ms: 9.253667
+  type: 'test'
+  ...
+# Subtest: actual Game terminal path publishes once before ending and real S03 receiver ends guest
+not ok 15 - actual Game terminal path publishes once before ending and real S03 receiver ends guest
+  ---
+  duration_ms: 2.015542
+  type: 'test'
+  location: '/private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    invalid-snapshot-envelope
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    Object.publishSnapshot (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:61:167)
+    GameAuthority.publish (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/src/game.js:80:101)
+    GameAuthority.checkEnd (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/src/game.js:104:115)
+    TestContext.<anonymous> (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:64:8)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+    run (node:internal/test_runner/harness:307:12)
+    test (node:internal/test_runner/harness:316:12)
+  ...
+# Subtest: actual Game update samples readonly voice once per active frame and stops when finished
+ok 16 - actual Game update samples readonly voice once per active frame and stops when finished
+  ---
+  duration_ms: 0.39175
+  type: 'test'
+  ...
+# Subtest: actual recovery projection accepts cash above item cap and pooled team cash through S02 validator
+not ok 17 - actual recovery projection accepts cash above item cap and pooled team cash through S02 validator
+  ---
+  duration_ms: 1.709375
+  type: 'test'
+  location: '/private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:75:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage
+ok 18 - actual Game update bounds full snapshots to 5Hz, keeps motion cadence and immediately publishes damage
+  ---
+  duration_ms: 34.432
+  type: 'test'
+  ...
+# Subtest: approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron
+not ok 19 - approved finite fuel snapshot passes S02/S03 validation and recovered fuel returns to cash apron
+  ---
+  duration_ms: 1.100875
+  type: 'test'
+  location: '/private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chillnight-miquang-v2-20261109/s03-life-events/tools/miquang-gameplay.test.mjs:96:35)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: derived penalty IDs fit a valid 96-character round without widening action IDs
+ok 20 - derived penalty IDs fit a valid 96-character round without widening action IDs
+  ---
+  duration_ms: 0.328084
+  type: 'test'
+  ...
+# Subtest: default navigation starts at cash, then water and live tourists, and uses carried supplies first
+ok 21 - default navigation starts at cash, then water and live tourists, and uses carried supplies first
+  ---
+  duration_ms: 0.384291
+  type: 'test'
+  ...
+# Subtest: actual Game request preserves a UI quote revision and only fills fresh non-dialog intents
+ok 22 - actual Game request preserves a UI quote revision and only fills fresh non-dialog intents
+  ---
+  duration_ms: 0.121958
+  type: 'test'
+  ...
+# Subtest: vendor signal UI covers the actual safe braking range and dispatches the real S05 action
+ok 23 - vendor signal UI covers the actual safe braking range and dispatches the real S05 action
+  ---
+  duration_ms: 0.642042
+  type: 'test'
+  ...
+# Subtest: recovered meal remains reachable behind a full water stack; selected drops retain priority
+ok 24 - recovered meal remains reachable behind a full water stack; selected drops retain priority
+  ---
+  duration_ms: 0.324416
+  type: 'test'
+  ...
+# Subtest: recorded8df empty-water/fuel HUD states guide to shops automatically; stale destinations were manual pins
+ok 25 - recorded8df empty-water/fuel HUD states guide to shops automatically; stale destinations were manual pins
+  ---
+  duration_ms: 6.954833
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 20
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1230.126458

@@ -1,0 +1,260 @@
+{
+  "source": "a3242aa2dd017ae9deaf615af1cfaacc4a91247b",
+  "seed": 2552276197,
+  "roundId": "a99b5004-63a5-4758-93cd-ee6f23374043",
+  "status": "stopped",
+  "fullPlaythrough": false,
+  "roundWallSeconds": 242.138,
+  "approvedAudioReady": [
+    true,
+    true
+  ],
+  "pageerrors": [],
+  "consoleErrors": [],
+  "sourceAssetHashCount": 302,
+  "cleanup": {
+    "browserClosed": true,
+    "viteClosed": true,
+    "localRoomClosed": true,
+    "runnerResidualProcess": "Owned PID94587 remained after report; terminated with SIGTERM after browser/Vite/HTTP service closed. No rerun."
+  },
+  "actors": [
+    {
+      "role": "chef",
+      "elapsed": 239.256200000003,
+      "phase": "explore",
+      "lives": 3,
+      "milestones": {
+        "fuelCollected": 58.57680000000447
+      },
+      "wallets": {
+        "noclip-lvl0-ZE6R7": 1000,
+        "cnd-ca5432c13424b067607ee806": 4000
+      },
+      "inventory": {
+        "noclip-lvl0-ZE6R7": {
+          "firewood": 1
+        },
+        "cnd-ca5432c13424b067607ee806": {}
+      },
+      "uiIntents": [],
+      "canonicalProgress": [
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794247951873,
+          "at": 0.2769000000059605,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794247990874,
+          "at": 39.27690000000596,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794247991273,
+          "at": 39.67670000000298,
+          "wallet": 1000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794248010174,
+          "at": 58.57680000000447,
+          "wallet": 1000,
+          "inv": {
+            "firewood": 1
+          },
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        }
+      ],
+      "nullRouteCount": 1447,
+      "lastSample": {
+        "epoch": 1794248189778,
+        "at": 238.02300000000744,
+        "p": {
+          "x": 455.40842914712925,
+          "z": 698.2504479660173,
+          "yaw": -361.51249568973896,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 440.1283655961522,
+          "z": 306.12367124146374,
+          "at": 217.44050000000746,
+          "speed": 1.8,
+          "source": "teammate-camera-los"
+        },
+        "lives": 3,
+        "wallet": 1000,
+        "inv": {
+          "firewood": 1
+        },
+        "intent": "pickup",
+        "target": "drop_2",
+        "counters": {
+          "received": 2933,
+          "sent": 3902,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1455,
+          "cachedEdges": 51682
+        }
+      },
+      "cpu": {
+        "maxTickMs": 231.69999999552965,
+        "over250ms": 0
+      },
+      "networkPhase": "hosting",
+      "counters": {
+        "received": 2946,
+        "sent": 3922,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      }
+    },
+    {
+      "role": "provisioner",
+      "elapsed": 239.32300000000745,
+      "phase": "explore",
+      "lives": 3,
+      "milestones": {},
+      "wallets": {
+        "noclip-lvl0-ZE6R7": 1000,
+        "cnd-ca5432c13424b067607ee806": 4000
+      },
+      "inventory": {
+        "noclip-lvl0-ZE6R7": {
+          "firewood": 1
+        },
+        "cnd-ca5432c13424b067607ee806": {}
+      },
+      "uiIntents": [
+        {
+          "kind": "ui-intent",
+          "epoch": 1794247991184,
+          "at": 39.61040000000596,
+          "intent": {
+            "kind": "transfer_cash",
+            "amount": 1000,
+            "recipient": "chef"
+          }
+        }
+      ],
+      "canonicalProgress": [
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794247951882,
+          "at": 0.31120000000298026,
+          "wallet": 0,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794247990882,
+          "at": 39.27720000000298,
+          "wallet": 5000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794247991283,
+          "at": 39.67689999999851,
+          "wallet": 4000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        },
+        {
+          "kind": "canonical-progress",
+          "epoch": 1794248010184,
+          "at": 58.61060000000149,
+          "wallet": 4000,
+          "inv": {},
+          "kitchen": "setup",
+          "altar": 0,
+          "offerings": 0,
+          "lives": 3
+        }
+      ],
+      "nullRouteCount": 898,
+      "lastSample": {
+        "epoch": 1794248189786,
+        "at": 238.01515000000597,
+        "p": {
+          "x": 461.9996348107762,
+          "z": 278.35931404910764,
+          "yaw": -268.6071882416345,
+          "stamina": 1
+        },
+        "seen": {
+          "x": 440.1283655961522,
+          "z": 306.12367124146374,
+          "at": 217.44050000000746,
+          "speed": 1.8,
+          "source": "camera-los"
+        },
+        "lives": 3,
+        "wallet": 4000,
+        "inv": {},
+        "intent": "buy",
+        "target": "water-bach-dang",
+        "counters": {
+          "received": 3902,
+          "sent": 2933,
+          "rejected": 0,
+          "backpressure": 0,
+          "stateThrottled": 0
+        },
+        "navigator": {
+          "replans": 1043,
+          "cachedEdges": 3704
+        }
+      },
+      "cpu": {
+        "maxTickMs": 27.099999994039536,
+        "over250ms": 0
+      },
+      "networkPhase": "joined",
+      "counters": {
+        "received": 3925,
+        "sent": 2949,
+        "rejected": 0,
+        "backpressure": 0,
+        "stateThrottled": 0
+      }
+    }
+  ]
+}

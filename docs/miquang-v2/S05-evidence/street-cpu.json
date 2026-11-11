@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "checks": 9458,
+  "fixture": "CPU fake straight roads and verified sidewalk callbacks; no actual city/model/network or audible voice proof",
+  "maxVendorSpeed": 12,
+  "convoyWarnings": 1,
+  "convoyLifeRequests": 1,
+  "snapshotBytes": 358
+}

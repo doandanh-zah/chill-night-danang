@@ -1,0 +1,32 @@
+{
+  "sourceURL": "https://freesound.org/people/SieuAmThanh/sounds/642289/",
+  "userDecision": {
+    "date": "2026-11-10",
+    "status": "rejected",
+    "reviewer": "user",
+    "reason": "Không rõ hoặc không đúng — tìm bản khác",
+    "scope": "Freesound642289 source family, including candidate/context cuts; do not offer recuts as a replacement"
+  },
+  "affectedHistoricalFiles": [
+    "vendor-candidate.mp3",
+    "vendor-source-context-12s.mp3",
+    "after-candidate.mp3"
+  ],
+  "runtimeSpeechEnabled": false,
+  "additionalRejections": [
+    {
+      "sourceURL": "https://tiengdong.com/tieng-rao-banh-bao-day-co-bac-oi-banh-bao-dac-biet-thom-ngon-co-bac-oi",
+      "sourceSHA256": "cb8f6f88aee9e550a7377261b701ba01673d1ab750dfd9d65ce7a10ce85d7d6e",
+      "userDecision": {
+        "date": "2026-11-10",
+        "status": "rejected",
+        "reviewer": "user",
+        "reason": "Chưa đúng, tìm mẫu khác",
+        "scope": "Entire94s co-bac-oi source; do not propose another cut"
+      },
+      "affectedHistoricalFiles": [
+        "vendor-tiengdong-new-8s.mp3"
+      ]
+    }
+  ]
+}

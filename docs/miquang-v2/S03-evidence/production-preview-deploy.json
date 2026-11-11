@@ -1,0 +1,8 @@
+{
+  "serviceId": "srv-dbp1b97f3r2c73ctrbd0",
+  "deployId": "dep-dbp1b9ff3r2c73ctrc30",
+  "status": "live",
+  "source": "8dfeb0476515f70495fa73d6bd892683ee763293",
+  "finishedAt": "2026-11-09T18:49:29.642906Z",
+  "verification": "Read-only Render get_deploy immediately before the single attempt; exact declared source matches live deploy"
+}

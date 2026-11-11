@@ -1,0 +1,22 @@
+{
+  "source": "972ed1f8ae17b115bbae21f7db154b171e9a604b",
+  "verifiedSourceAssetCount": 320,
+  "verifiedHarnessFiles": [
+    "run.mjs",
+    "runner-config.mjs",
+    "plan.mjs",
+    "browser-controller.mjs",
+    "lifecycle.mjs",
+    "s04-fixture-policy"
+  ],
+  "fixtureUnchanged": true,
+  "fullFinalProjectionEqual": false,
+  "finalHoldMs": 6034.9000000059605,
+  "sourceUnmodified": true,
+  "browserClosed": true,
+  "viteClosed": true,
+  "roomLeaseReleaseConfirmed": [
+    true,
+    true
+  ]
+}

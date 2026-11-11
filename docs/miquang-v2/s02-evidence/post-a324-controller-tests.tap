@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: no grant fails before server/browser imports; prepare launches no GPU
+ok 1 - no grant fails before server/browser imports; prepare launches no GPU
+  ---
+  duration_ms: 63.626833
+  type: 'test'
+  ...
+# Subtest: chef opens south with finite fuel, then waits for an affordable cookware batch
+ok 2 - chef opens south with finite fuel, then waits for an affordable cookware batch
+  ---
+  duration_ms: 0.589208
+  type: 'test'
+  ...
+# Subtest: cooking window plans four garnishes plus a bowl while keeping the reusable lighter: six slots
+ok 3 - cooking window plans four garnishes plus a bowl while keeping the reusable lighter: six slots
+  ---
+  duration_ms: 0.471958
+  type: 'test'
+  ...
+# Subtest: provisioner needs a canonical observed typed sale, reserves water money and uses UI bank transfers
+ok 4 - provisioner needs a canonical observed typed sale, reserves water money and uses UI bank transfers
+  ---
+  duration_ms: 0.140959
+  type: 'test'
+  ...
+# Subtest: funding excludes delivered/held supplies without inventing cash or replaying the recipe
+ok 5 - funding excludes delivered/held supplies without inventing cash or replaying the recipe
+  ---
+  duration_ms: 0.211667
+  type: 'test'
+  ...
+# Subtest: altar/bun belong to provisioner; cooked meal belongs to chef; final hold is normal input intent
+ok 6 - altar/bun belong to provisioner; cooked meal belongs to chef; final hold is normal input intent
+  ---
+  duration_ms: 0.138417
+  type: 'test'
+  ...
+# Subtest: hidden/behind-camera/grace-period ghost poses never become navigation knowledge
+ok 7 - hidden/behind-camera/grace-period ghost poses never become navigation knowledge
+  ---
+  duration_ms: 0.129542
+  type: 'test'
+  ...
+# Subtest: interception candidate satisfies actual front/side/braking geometry without stopping the vendor
+ok 8 - interception candidate satisfies actual front/side/braking geometry without stopping the vendor
+  ---
+  duration_ms: 0.097708
+  type: 'test'
+  ...
+# Subtest: weighted path and cover use collision-valid geometry, with no position writes
+ok 9 - weighted path and cover use collision-valid geometry, with no position writes
+  ---
+  duration_ms: 2.340833
+  type: 'test'
+  ...
+# Subtest: no nearby cover backs away on a swept-clear segment instead of continuing toward the observed ghost
+ok 10 - no nearby cover backs away on a swept-clear segment instead of continuing toward the observed ghost
+  ---
+  duration_ms: 0.365875
+  type: 'test'
+  ...
+# Subtest: one held fuel alternative suppresses the other original pile
+ok 11 - one held fuel alternative suppresses the other original pile
+  ---
+  duration_ms: 0.124834
+  type: 'test'
+  ...
+# Subtest: a clear world-space shop approach is usable when the nearest grid connector clips a stand
+ok 12 - a clear world-space shop approach is usable when the nearest grid connector clips a stand
+  ---
+  duration_ms: 0.085959
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.3275

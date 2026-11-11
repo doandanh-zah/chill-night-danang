@@ -1,0 +1,16 @@
+{
+  "source": "507c84b044c042de8ea77988637101daee3e5439",
+  "deployId": "dep-dbp9dpgm7kps73a8iaug",
+  "site": "https://chillnight-miquang-preview-20261110.onrender.com",
+  "entry": "./assets/index-F95ngbR9.js",
+  "status": 200,
+  "contentType": "application/javascript",
+  "bytes": 478075,
+  "sha256": "c97df18ddd8a002c7cdb05aa8a9ed25b30edb93fb92443162766726758fd4f72",
+  "sameAsLocalManagedBuild": true,
+  "buildEnvironment": {
+    "VITE_NETWORK_MODE": "managed",
+    "VITE_NETWORK_URL": "https://chillnight-network-test-20261109.onrender.com",
+    "VITE_FORCE_RELAY": "unset"
+  }
+}

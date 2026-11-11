@@ -1,5 +1,7 @@
 # S04 rendering checks
 
+Current authored-glide actual Game preparation (CPU only, pending a fresh root/S03 grant): [`S04-GLIDE-ACTUAL-GAME-PREPARATION.md`](../../docs/miquang-v2/S04-GLIDE-ACTUAL-GAME-PREPARATION.md). `capture-game-run.mjs --prepare` launches nothing. Capture videos now use S01-compatible visible IDs; `capture-game-decode.mjs /absolute/attempt host|guest` decodes retained media with CPU ffmpeg. Optional 25 s CDP diagnostics are off by default and require their own exact-source grant; they do not establish FPS acceptance.
+
 Run these commands from the repository root. Three.js and Vite use the existing node_modules; do not install into a shared symlink. Browser checks need Playwright available as `playwright`, or set `PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs`.
 
 ```sh

@@ -1,0 +1,28 @@
+{
+  "coreNetCommit": "1a984be530be99ee9c6304c079a36246205668fb",
+  "traceFoundation": "36ca0680e76058acaca431b8f84e1695a8e1d9b6",
+  "rootSource": "9bae3d8f677c769cbb21c8ee8a30b77d79883510",
+  "testedHarnessFull": "1a984be530be99ee9c6304c079a36246205668fb",
+  "testedHarnessAfterRetry": "739e447a7218ddb5a2f6c13a3ce347b106895b58",
+  "currentHarnessMetadataOnlyFollowup": "d9f7995f2118de29b3937ea4f3268e5ed016edfd",
+  "networkTests": 47,
+  "files": {
+    "src/net.js": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6",
+    "server/s03-trace.test.mjs": "3a795056c86b554b5fb78baaff758db1463ad8f2145396157ed5c2a9ea4a3d8a",
+    "tools/s03-v2-live.mjs": "734d513a69056560da6b1e63d4135715e832d77dd9025a780abdf90bf23f5aaa",
+    "tools/s03-v2-source.mjs": "20d2a5370d3c16924a18b2dfbf2bbaf0e8b4962692f7d159f1b99c29012d57be",
+    "tools/s03-v2-network.html": "48eb0f192a0cf26bbf30cf1d93515891bed3e12e7fdce7147be2a3ca3996d22c"
+  },
+  "voiceUnchangedSha256": "0c1de5b64ce0077bbe640de226a252a08e4eaf065499c6198c215929eb86164d",
+  "providerMutations": false,
+  "gameClassInvoked": false,
+  "gpuUsed": false,
+  "actualOldGameDisconnectCauseConfirmed": false,
+  "controlledBacklogMechanismReproducedAndFixed": true,
+  "errorLevelAppLogs": {
+    "start": "2026-11-09T16:25:00Z",
+    "end": "2026-11-09T16:47:58.902978201Z",
+    "entries": 0,
+    "boundary": "App errors only, not request/credential logs; not the old local S02 service"
+  }
+}

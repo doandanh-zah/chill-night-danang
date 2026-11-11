@@ -2,11 +2,11 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070a12" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="description" content="Đêm Rồng tắt lửa — game kinh dị co-op 1–8 người giữa Đà Nẵng lúc 2 giờ sáng. Theo ánh đèn lồng, tìm trứng thất lạc và gọi đúng tên người bên sông Hàn." />
+    <meta name="description" content="Mì Quảng lúc hai giờ — game kinh dị co-op 1–8 người ở Đà Nẵng. Cùng kiếm tiền, nấu mì tôm thịt và dâng lễ với ba mạng chung." />
     <meta name="application-name" content="Chill Night Danang" />
     <meta name="apple-mobile-web-app-title" content="Chill Night" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -14,8 +14,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:site_name" content="Chill Night Danang" />
-    <meta property="og:title" content="Chill Night Danang · Đêm Rồng tắt lửa" />
-    <meta property="og:description" content="Đà Nẵng, 2 giờ sáng. Theo ánh đèn lồng, tìm manh mối và cùng nhau vượt qua đêm Rồng tắt lửa. Game kinh dị co-op 1–8 người." />
+    <meta property="og:title" content="Chill Night Danang · Mì Quảng lúc hai giờ" />
+    <meta property="og:description" content="Đà Nẵng lúc 2 giờ sáng. Nấu mì Quảng, đón xe bánh bao và vượt qua cuộc săn với ba mạng chung." />
     <meta property="og:url" content="https://chillnight.thezah.space/" />
     <meta property="og:image" content="https://chillnight.thezah.space/brand/share-gameplay-v2.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ảnh chụp trong game: nhân vật ma trên Cầu Rồng lúc 2 giờ sáng" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chill Night Danang · Đêm Rồng tắt lửa" />
+    <meta name="twitter:title" content="Chill Night Danang · Mì Quảng lúc hai giờ" />
     <meta name="twitter:description" content="Game kinh dị co-op 1–8 người giữa Đà Nẵng lúc 2 giờ sáng." />
     <meta name="twitter:image" content="https://chillnight.thezah.space/brand/share-gameplay-v2.jpg" />
     <meta name="twitter:image:alt" content="Ảnh chụp trong game: nhân vật ma trên Cầu Rồng lúc 2 giờ sáng" />
@@ -51,15 +51,14 @@
     <!-- Title -->
     <div id="title" class="screen">
       <div class="title-wrap">
-        <div class="logo night-title">ĐÊM RỒNG<br>TẮT LỬA</div>
-        <div class="sub">ĐÀ NẴNG · ĐÊM 1 <span class="rec">● REC</span></div>
-        <p class="tagline" data-i18n="tagline"></p>
-        <input id="name" maxlength="14" autocomplete="off" data-i18n-ph="name" />
-        <label class="mode-label" for="night-mode">Mức sợ</label><select id="night-mode"><option value="casual" data-i18n="mode_casual">Bớt sợ · không hù bất ngờ</option><option value="horror" data-i18n="mode_full">Kinh dị · tối đa 2 lần hù</option></select>
+        <div id="mq-title" class="logo night-title">MÌ QUẢNG<br>LÚC HAI GIỜ</div>
+        <div class="sub">ĐÀ NẴNG · 02:00 <span class="rec">● REC</span></div>
+        <p id="mq-tagline" class="tagline"></p>
+        <input aria-label="Tên người chơi / Player name" id="name" maxlength="14" autocomplete="off" data-i18n-ph="name" />
         <button id="btn-solo" class="btn primary" data-i18n="solo"></button>
         <button id="btn-host" class="btn" data-i18n="host"></button>
         <div class="row">
-          <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" data-i18n-ph="code" />
+          <input aria-label="Mã phòng / Room code" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" data-i18n-ph="code" />
           <button id="btn-join" class="btn" data-i18n="join"></button>
         </div>
         <button id="btn-network-cancel" type="button" class="link hidden">Hủy kết nối</button>
@@ -69,6 +68,7 @@
           <button id="btn-lang" class="link">VI / EN</button>
         </div>
         <div id="title-msg" class="msg" role="status" aria-live="polite" aria-atomic="true"></div>
+        <details class="mq-credits"><summary>Nguồn hình ảnh/âm thanh / Assets &amp; audio</summary><p>Ghost (3d-inktober2019), rocco_caprio — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://sketchfab.com/3d-models/ghost-3d-inktober2019-58e1d961afb34cc2bd438526435c216b" target="_blank" rel="noopener">Original model</a>. Rig, animation and optimization adapted for this game. Player preview: MPFB development asset; final player selection pending.</p><p>Tiếng rao bánh bao / Vendor call: maenavarro0929.Tt, qua <a href="https://tiengdong.com/tieng-rao-banh-bao" target="_blank" rel="noopener">TiếngĐộng.com</a>. Dùng miễn phí trong dự án theo nhà cung cấp / Free project use per <a href="https://tiengdong.com/copyright" target="_blank" rel="noopener">provider terms</a>.</p><p id="mq-fiction"></p></details>
         <a class="android-download" href="/android/">↓ Android APK</a>
       </div>
     </div>
@@ -77,7 +77,7 @@
     <div id="howto" class="screen panel-screen">
       <div class="panel">
         <h2 data-i18n="howto"></h2>
-        <p class="howto" data-i18n-html="howtoText"></p>
+        <p id="mq-howto" class="howto"></p>
         <button class="btn back" data-i18n="back"></button>
       </div>
     </div>
@@ -97,6 +97,7 @@
             <option value="high" data-i18n="q_high"></option>
           </select>
         </label>
+        <label>Hình băng cũ / Old tape<select id="set-analog"><option value="off">Tắt / Off</option><option value="light">Nhẹ / Light</option><option value="retro">Băng cũ / Retro</option></select></label>
         <p id="quality-note" class="dim" role="status"></p>
         <label
           ><span data-i18n="fpsCap"></span>
@@ -142,16 +143,14 @@
     <!-- HUD -->
     <div id="hud" class="hidden">
       <div id="rec">● REC <span id="clock">00:00</span></div>
-      <div id="inv" aria-live="polite"></div>
-      <div id="objective"></div><div id="night-hint"></div>
-      <div id="night-street-caption" role="status" aria-live="polite"></div><div id="night-caption" role="status" aria-live="polite"></div>
-      <button id="night-skip" class="btn hidden">Q / chạm · Bỏ qua màn phun lửa</button>
-      <section id="night-naming" class="hidden" role="dialog" aria-modal="true" aria-labelledby="name-heading"><h2 id="name-heading">Người ấy tên gì?</h2><p>Đọc lại nhật ký · Chọn bằng 1, 2, 3 hoặc chạm tên.</p><div></div></section>
+      <div id="mq-team"><strong id="mq-lives" role="status">♥♥♥ · Mạng chung</strong><span id="mq-wallet">0 ₫</span></div>
+      <div id="inv"></div>
+      <div id="mq-progress"><span id="mq-kitchen"></span><span id="mq-altar"></span></div>
+      <div id="mq-street-caption" role="status" aria-live="polite"></div><div id="objective"></div><div id="night-hint"></div>
       <div id="nav-guide"><span id="nav-arrow" aria-hidden="true">↑</span><div><strong id="nav-target"></strong><div id="nav-detail"></div><small id="nav-status"></small></div></div>
-      <button id="btn-map" type="button" aria-controls="route-panel" aria-expanded="false" data-i18n="navMap"></button>
-      <button id="btn-journal" type="button" aria-controls="journal" data-i18n="journalBtn"></button>
-      <div id="journal" class="hidden" role="dialog" tabindex="0" aria-label="Sổ tay đêm" aria-live="polite"></div>
-      <div id="route-panel" class="hidden"><canvas id="route-map" role="img" data-i18n-aria="navMap"></canvas><small data-i18n="mapLegend"></small></div>
+      <button id="btn-map" type="button" aria-label="Bản đồ / Map" aria-controls="route-panel" aria-expanded="false">M · Bản đồ / Map</button>
+      <button id="btn-inventory" type="button" aria-controls="mq-dialog">J · Túi đồ / Inventory</button>
+      <div id="route-panel" class="hidden"><canvas id="route-map" role="img" data-i18n-aria="navMap"></canvas><small ></small></div>
       <div id="feed"></div>
       <div id="crosshair"></div>
       <div id="prompt"></div>
@@ -162,6 +161,7 @@
       <div id="mic-ind" class="hidden">🎙</div>
       <div id="spectate" class="hidden"></div>
     </div>
+    <dialog id="mq-dialog" aria-labelledby="mq-heading"><div class="mq-dialog-head"><h2 id="mq-heading"></h2><button type="button" id="mq-close" aria-label="Đóng / Close">×</button></div><div id="mq-form"></div></dialog>
     <div id="night-rim" aria-hidden="true"></div>
     <div id="hide-overlay" class="hidden"></div>
     <div id="fade"></div>

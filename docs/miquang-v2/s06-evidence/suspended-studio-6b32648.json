@@ -1,0 +1,114 @@
+{
+  "sourceRef": "6b32648a1a809cf64eff11ed9a9f7c532c9b932f",
+  "scope": "Single root-granted synthetic Low studio pair, angle0 then45, matched observed-path input. Not actual Game, normal-rAF/FPS, human-audio or final sensory acceptance.",
+  "artifactRoot": "/Volumes/ChillNightDev/artifacts/s06-suspended-6b32648-attempt1",
+  "poseSha256": "0772673687662654ff8651b5a46b0b81b82d95e63832efe11085b4547df3239a",
+  "angles": [
+    {
+      "name": "front",
+      "degrees": 0,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "framesByMetres": {
+        "3": 94,
+        "6": 94
+      },
+      "reportSha256": "96fdfdae7b45ccadee8c227fe2802cb9e320b32a0a34a6f9ffb26c787526fc46",
+      "sourceStillMatched": true,
+      "errors": [],
+      "browserClosed": true,
+      "servedRuntimeRawHashes": {
+        "src/miquang/actors/index.js": "b52ca298124f66a368434856edb65a5f4ad2efacc2f455dde906397ba4a90de8",
+        "src/miquang/actors/pursuer-motion.js": "4b892ef5a0d7fce5452992da6c94ef356ec315bf8bfd3e64d5c07f66b595772f",
+        "src/miquang/actors/vehicle.js": "77e773ac2a9a11e6dff51b4f9ccac23237682ef387d3bbf65e844df3a412aca1",
+        "src/miquang/actors/authored-glide.js": "3ac5e55db9683fba3dba15d118407dbd7796b7ef3db6da7b3a20ccf521c46117",
+        "tools/miquang-actors/studio.js": "598808bffb0fd398acc2f7533073b10763372f0822bed41e892c70c70d4ef2e1"
+      },
+      "assetHashes": {
+        "/assets/miquang/actors/pursuer-low.glb": "6e4f4dc444677c4dd13d74f0cb6e570b2d35b86aac099aae10a1a8b9e7e9a023",
+        "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+        "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+      }
+    },
+    {
+      "name": "three-quarter",
+      "degrees": 45,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "framesByMetres": {
+        "3": 94,
+        "6": 94
+      },
+      "reportSha256": "3a15a734117261d6ff94c3008e982ac4f5320dd8e4e68702254b5f54de9f10bf",
+      "sourceStillMatched": true,
+      "errors": [],
+      "browserClosed": true,
+      "servedRuntimeRawHashes": {
+        "src/miquang/actors/index.js": "b52ca298124f66a368434856edb65a5f4ad2efacc2f455dde906397ba4a90de8",
+        "src/miquang/actors/pursuer-motion.js": "4b892ef5a0d7fce5452992da6c94ef356ec315bf8bfd3e64d5c07f66b595772f",
+        "src/miquang/actors/vehicle.js": "77e773ac2a9a11e6dff51b4f9ccac23237682ef387d3bbf65e844df3a412aca1",
+        "src/miquang/actors/authored-glide.js": "3ac5e55db9683fba3dba15d118407dbd7796b7ef3db6da7b3a20ccf521c46117",
+        "tools/miquang-actors/studio.js": "598808bffb0fd398acc2f7533073b10763372f0822bed41e892c70c70d4ef2e1"
+      },
+      "assetHashes": {
+        "/assets/miquang/actors/pursuer-low.glb": "6e4f4dc444677c4dd13d74f0cb6e570b2d35b86aac099aae10a1a8b9e7e9a023",
+        "/assets/miquang/actors/pursuer-high.glb": "252f7142189b078f48698157dc6620d8854be8ac2f8a70e5772b44fd5d6cf18a",
+        "/assets/models/realism/player.glb": "fae1ddbcc272ffef1bdbf7362032ccb3f9307fa2c39b7274ad1213fe3f9791d3"
+      }
+    }
+  ],
+  "originalPNGsRetained": 376,
+  "derivedEncoding": {
+    "decoder": "CPU ffmpeg -hwaccel none",
+    "encoder": "CPU libx264",
+    "fps": 24,
+    "framesPerClip": 94,
+    "containerDurationSeconds": 3.9166666666666665,
+    "audio": false
+  },
+  "contactSheets": {
+    "phaseSeconds": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "topRow": "frontal0",
+    "bottomRow": "three-quarter45",
+    "threeMetreNativeCrop": [
+      432,
+      160,
+      416,
+      512
+    ],
+    "sixMetreNativeCrop": [
+      512,
+      288,
+      256,
+      320
+    ],
+    "caption": "original native caption strip scaled above each unscaled actor crop"
+  },
+  "derivedSha256": {
+    "front/motion-3m.mp4": "b68159dab6fe2cafa93bae55280c404f9050195d071664f08419ce1e656c07b3",
+    "front/motion-6m.mp4": "171ad5b8c723a7d6f6c92f8c47171ba91c03b5a41f4ac6f3284b2a204fd927c8",
+    "three-quarter/motion-3m.mp4": "0afd03a81049dd272de62a1d8a5d223cebaf3b6069852913bda95792620851c8",
+    "three-quarter/motion-6m.mp4": "995e9ef7798f447b4d2ccaf9af217497aff65b9072dc1c55f7a39ccb4114f7a4",
+    "compare-3m.mp4": "c7a027f3eb93965d4b6693852dda8c83a60f309bc95ad27e6b0670918dcb9990",
+    "compare-3m-crop.mp4": "7891b10c0fc52ea816bc3b7cfe2ff7fe59b11a157dbc49f186d00f78e0bcdb8d",
+    "contact-3m-crop.png": "fb52da9ae5c9f31b42691b0ed242865348f7fe7b4000852c27f37eb7985c934d",
+    "contact-6m-crop.png": "3988497cc3a9f6e2f11c962bfd5cd4d5e4202897cc39550d47b73dca6d9c1d64"
+  },
+  "cleanup": {
+    "status": "released",
+    "browserNamespacesRemaining": [],
+    "ownedSurvivors": [],
+    "viteListenerClosedAtRelease": true
+  },
+  "review": {
+    "mode": "Sequential frames and four-phase crops inspected; continuous clips assembled for root viewing, no real-time playback claim.",
+    "observed": "Arm/torso silhouettes change clearly across phases in both views; head tilt and buoyant body height also change. No obvious exploding skin or detached cuff in reviewed phases. Legs deliberately hang, not alternating stride.",
+    "initialReset": "Frame0 is an initial facing/idle reset before the heading/pose settle. Full videos and original frames retain it; it is not evidence of an actual Game corner/AI facing event.",
+    "visualAccepted": false,
+    "actualGameGranted": false,
+    "remaining": "Root continuous-cycle feel and actual-Game approach/corner/stop/capture observation remain open. Flat Low studio is not terrain/ground-contact proof."
+  }
+}

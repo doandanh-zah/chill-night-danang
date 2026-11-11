@@ -1,0 +1,66 @@
+{
+  "boundary": "CPU paired data links, actual Net/recorded Main reconnect and reject/start callbacks; no Game/renderer/provider or real full-round claim",
+  "frames": [
+    {
+      "direction": "guest-to-host",
+      "type": "hello",
+      "networkPresent": true,
+      "networkMatches": true,
+      "gameplayMatches": true,
+      "reason": null
+    },
+    {
+      "direction": "host-to-guest",
+      "type": "_admit",
+      "networkPresent": true,
+      "networkMatches": true,
+      "gameplayMatches": true,
+      "reason": null
+    },
+    {
+      "direction": "host-to-guest",
+      "type": "start",
+      "networkPresent": false,
+      "networkMatches": false,
+      "gameplayMatches": true,
+      "reason": null
+    },
+    {
+      "direction": "host-to-guest",
+      "type": "go",
+      "networkPresent": false,
+      "networkMatches": false,
+      "gameplayMatches": false,
+      "reason": null
+    },
+    {
+      "direction": "guest-to-host",
+      "type": "_bye",
+      "networkPresent": false,
+      "networkMatches": false,
+      "gameplayMatches": false,
+      "reason": null
+    }
+  ],
+  "guestDelivered": [
+    {
+      "type": "reject",
+      "reason": "version-mismatch",
+      "networkPresent": false
+    }
+  ],
+  "hostReceived": [],
+  "reconnectProjectionRequested": true,
+  "leftUi": true,
+  "uiMessage": "Ván đã bắt đầu.",
+  "hostResumeAdmitted": true,
+  "hostRemoteBye": true,
+  "hostRejected": 0,
+  "guestRejected": 0,
+  "guestHostlostEvents": 0,
+  "startedDelivered": false,
+  "mainReadyReturned": false,
+  "guestStayedOpen": false,
+  "mainSha256": "e93e9a71c424a5cf60eb1b677708434bb253c6a9db72f36f3fdb7d4e9390f963",
+  "netSha256": "d7f1c0172501a7efa15e0b76266e0ee99b69f65a40d17fd0434c581fc8f64ca6"
+}
