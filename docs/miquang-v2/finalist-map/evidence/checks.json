@@ -1,0 +1,30 @@
+{
+  "validatedAt": "2026-11-29T17:07:12.217603+00:00",
+  "runtimeSource": "455bf4cf8f4c324c535d787e370eaebe2ef42ef9",
+  "productionBuild": "PASS",
+  "v2City": "PASS",
+  "v2StreetSimulation": "PASS",
+  "facadeRegression": "PASS",
+  "evidenceValidation": "PASS",
+  "observations": 6498,
+  "screenshots": 18,
+  "videos": 2,
+  "checksBoundary": "Static/CPU plus map-only native diagnostic; no actual Game, physical phone or network acceptance.",
+  "toolingHashes": {
+    "tools/finalist-map/audit.mjs": "4b5b79694d13eabc0462363b04c34fceadae04f3ba9b4c8831ea8dfc2d20c8fc",
+    "tools/finalist-map/fixture.html": "6fa0d78caea2c28c2a0ea259fac522f0ba1c2ffa46b26b5541e9d6f88864f25a",
+    "tools/finalist-map/fixture.js": "c26f77f22e7327a73836ee39179e47a299d34aa9b8101d81c4f391d0d9f24796",
+    "tools/finalist-map/capture.mjs": "f4efb451166d942051a9446d07fc8354c4cc59bc99e199437a4f1b34bf6257e8",
+    "tools/finalist-map/verify-evidence.mjs": "a5cccc873db351f55f0b2e341bfcb5c21759a53b208bb3dcc3097940428fd2bf",
+    "tools/finalist-map/audit-dynamic.mjs": "0c7ea2f21dd993ec7ca2ebc617d509f62959311ff9f66bcad36cd3f67e01d493"
+  },
+  "runtimeDiff": "",
+  "executedHarnessHashes": {
+    "capture.mjs.txt": "819a500d6fb12cd89fe5ac8e42adc04a8b0c001dd3c5846a63f185f7b31eb8d7",
+    "fixture.js.txt": "c26f77f22e7327a73836ee39179e47a299d34aa9b8101d81c4f391d0d9f24796",
+    "fixture.html.txt": "6fa0d78caea2c28c2a0ea259fac522f0ba1c2ffa46b26b5541e9d6f88864f25a"
+  },
+  "dynamicShopApproaches": "PASS: 34 approaches and 508 rider route edges with 10 current shop circles",
+  "videoDecode": "PASS: both full VP8 streams decoded with ffmpeg -xerror",
+  "captureOutputGuards": "PASS: checkout root and existing attempt rejected before browser launch"
+}

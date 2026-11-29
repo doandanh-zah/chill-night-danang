@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "fixture": "Current Game shop-circle construction reproduced from src/game.js; no actual Game started",
+  "seed": 48271,
+  "shopRadius": 0.65,
+  "shopCircles": 10,
+  "approaches": 34,
+  "routeEdges": 508,
+  "limits": "Includes current ten shop circles only, not future PR95 story/spawn anchors or measured ritual/character prop mesh bounds. No network or browser gameplay acceptance."
+}
