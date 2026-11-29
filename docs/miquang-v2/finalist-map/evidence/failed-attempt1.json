@@ -1,0 +1,52 @@
+{
+  "source": "455bf4cf8f4c324c535d787e370eaebe2ef42ef9",
+  "finalistBaseSha": null,
+  "fixture": "Production-bundled V2 World + current PostFX; diagnostic daylight .85, fixed time, no Game/AI/shop/ritual actors/audio. Not production gameplay acceptance.",
+  "sourceHashes": {
+    "public/assets/data/danang-map.json": "18b66482b257d518675bd4ef42070bd4a82dc63e38e54ee955129e17bdd81838",
+    "public/assets/data/danang-streets.json": "250129a4ff15da434021d433e3fbc5e93f68dbf386aefdc66d8454543b8975b3",
+    "src/level.js": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f",
+    "src/city.js": "15a717e7783f9c02a1debd2ab354aca2b7ad25958a3095ca4e5c36943ca512ec",
+    "src/world.js": "3f4d5779729c22476e87289f558b1e5cb36b0586e8682a0eb375e24bfdc33fcc",
+    "src/geography.js": "a6c3f7ddb1a12f2b55e8ef14b32aa61d36988842fa4a833c015006946afb047d",
+    "src/building-massing.js": "46d4e1450b6b36c63a3d9cb9d861399c0be0a0bb67a1032c1ef8c4c46ce16a1d",
+    "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374",
+    "src/miquang/city/queries.js": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0"
+  },
+  "startedAt": "2026-11-29T14:07:11.905Z",
+  "videoEnabledDuringMeasurement": true,
+  "metric": "frameMs = rAF callback interval during continuous 4 m out/back and 360-degree rotation, after warm-up. submitMs = CPU time of update/culling/post submission; not GPU execution time. Draw/triangle counts accumulate all post passes (info.autoReset=false). Screenshot calls excluded from samples.",
+  "host": {
+    "platform": "darwin",
+    "release": "25.6.0",
+    "cpu": "Apple M2",
+    "cpus": 8,
+    "totalmem": 17179869184,
+    "freemem": 336756736,
+    "loadavg": [
+      6.16748046875,
+      5.06298828125,
+      3.7529296875
+    ]
+  },
+  "profiles": [],
+  "errors": [
+    {
+      "quality": "low",
+      "message": "fetch for \"http://127.0.0.1:49540/tools/finalist-map/assets/models/cau-rong.glb\" responded with 404: Not Found"
+    },
+    {
+      "message": "page.waitForFunction: Timeout 90000ms exceeded.\n    at /Volumes/Extreme SSD/06_Working/chillnight/finalist-map/tools/finalist-map/capture.mjs:45:16"
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "httpClosed": true,
+    "lockReleased": true
+  },
+  "origin": "http://127.0.0.1:49540",
+  "browser": "151.0.7922.34",
+  "completed": false,
+  "runtimeUnchanged": true,
+  "endedAt": "2026-11-29T14:08:49.447Z"
+}

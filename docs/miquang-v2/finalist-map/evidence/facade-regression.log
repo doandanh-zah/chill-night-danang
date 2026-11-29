@@ -1,0 +1,106 @@
+{
+  "pass": true,
+  "baselineRef": "80c20f9541b7e5fecb1fe0d9b8522eaaf6c5a8b6",
+  "baselineCitySha256": "4b9f6f94ff7d7a82ed7e534fb772ca615d331b34d5c57185a881c50c40e1a850",
+  "currentCitySha256": "15a717e7783f9c02a1debd2ab354aca2b7ad25958a3095ca4e5c36943ca512ec",
+  "helperSha256": "0491423044fb13d0ac33542430406cbf6a802a29c2df5b4004156d72ef575462",
+  "buildingDataHashUnchanged": "8f3342e115b4054d4f59461195593cb1710820b5a4107b1034cf40926dff00ec",
+  "partyWallSpanHashUnchanged": "918299b51aa7d66527a667e0359138e825ceba7642d568a410f8044910f21acb",
+  "results": [
+    {
+      "id": "infill/231/3595",
+      "beforeExteriorHits": 0,
+      "afterExteriorHits": 1,
+      "afterHit": [
+        463.60302182477284,
+        2.999962671300772,
+        525.050647451388
+      ],
+      "baselineInteriorHits": 1,
+      "afterInteriorHits": 0
+    },
+    {
+      "id": "infill/231/3597",
+      "beforeExteriorHits": 0,
+      "afterExteriorHits": 1,
+      "afterHit": [
+        463.6617228989123,
+        2.9999395374817555,
+        511.50790257588665
+      ],
+      "baselineInteriorHits": 1,
+      "afterInteriorHits": 0
+    },
+    {
+      "id": "infill/231/3598",
+      "beforeExteriorHits": 0,
+      "afterExteriorHits": 1,
+      "afterHit": [
+        463.6910737737128,
+        2.9999280544252063,
+        504.7364522212945
+      ],
+      "baselineInteriorHits": 1,
+      "afterInteriorHits": 0
+    },
+    {
+      "id": "infill/231/3599",
+      "beforeExteriorHits": 0,
+      "afterExteriorHits": 1,
+      "afterHit": [
+        463.72042416003546,
+        2.9999165715597664,
+        497.9651145619302
+      ],
+      "baselineInteriorHits": 1,
+      "afterInteriorHits": 0
+    },
+    {
+      "id": "infill/231/3600",
+      "beforeExteriorHits": 0,
+      "afterExteriorHits": 1,
+      "afterHit": [
+        463.7497718992649,
+        2.999904921766812,
+        491.1943876053409
+      ],
+      "baselineInteriorHits": 1,
+      "afterInteriorHits": 0
+    },
+    {
+      "id": "infill/231/3601",
+      "beforeExteriorHits": 0,
+      "afterExteriorHits": 1,
+      "afterHit": [
+        463.779121305132,
+        2.9998934392863523,
+        484.4232761438827
+      ],
+      "baselineInteriorHits": 1,
+      "afterInteriorHits": 0
+    }
+  ],
+  "control": "infill/231/3596 exterior hit before/after",
+  "before": {
+    "meshes": 774,
+    "vertices": 1371180,
+    "triangles": 668893,
+    "geometryBytes": 56187678,
+    "buildMs": 520.422959
+  },
+  "after": {
+    "meshes": 774,
+    "vertices": 1371180,
+    "triangles": 668893,
+    "geometryBytes": 56187678,
+    "buildMs": 570.8935419999998
+  },
+  "geometryDelta": {
+    "meshes": 0,
+    "vertices": 0,
+    "triangles": 0,
+    "bytes": 0
+  },
+  "changedOutlineEdgeDirections": 967,
+  "limits": "CPU actual full city mesh and independent Three FrontSide ray intersections. No texture drawing, Level generation, browser, GPU, exact image acceptance or black-panel turning proof. Boundary/collision inputs and party-wall spans unchanged; thin appendage topology remains a separate data-quality issue."
+}

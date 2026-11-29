@@ -1,0 +1,691 @@
+{
+  "source": "455bf4cf8f4c324c535d787e370eaebe2ef42ef9",
+  "finalistBaseSha": null,
+  "fixture": "Production-bundled V2 World + current PostFX; diagnostic daylight .85, fixed time, no Game/AI/shop/ritual actors/audio. Not production gameplay acceptance.",
+  "sourceHashes": {
+    "public/assets/data/danang-map.json": "18b66482b257d518675bd4ef42070bd4a82dc63e38e54ee955129e17bdd81838",
+    "public/assets/data/danang-streets.json": "250129a4ff15da434021d433e3fbc5e93f68dbf386aefdc66d8454543b8975b3",
+    "src/level.js": "ecf84427bc4f7711a1523743a0f950e6b1a423ae891ef17d29f50b31426d0c7f",
+    "src/city.js": "15a717e7783f9c02a1debd2ab354aca2b7ad25958a3095ca4e5c36943ca512ec",
+    "src/world.js": "3f4d5779729c22476e87289f558b1e5cb36b0586e8682a0eb375e24bfdc33fcc",
+    "src/geography.js": "a6c3f7ddb1a12f2b55e8ef14b32aa61d36988842fa4a833c015006946afb047d",
+    "src/building-massing.js": "46d4e1450b6b36c63a3d9cb9d861399c0be0a0bb67a1032c1ef8c4c46ce16a1d",
+    "src/miquang/city/anchors.js": "993e57b1741bb402d4eee7705164cc9769a3d707c45ddb7b954f6f3ceb9a2374",
+    "src/miquang/city/queries.js": "25120f1d361fa5c0e7ba1091e0400b5aedf0dc8e85f5e27725edc3e5be0cbfc0"
+  },
+  "startedAt": "2026-11-29T14:09:35.108Z",
+  "videoEnabledDuringMeasurement": true,
+  "metric": "frameMs = rAF callback interval during continuous 4 m out/back and 360-degree rotation, after warm-up. submitMs = CPU time of update/culling/post submission; not GPU execution time. Draw/triangle counts accumulate all post passes (info.autoReset=false). Screenshot calls excluded from samples.",
+  "host": {
+    "platform": "darwin",
+    "release": "25.6.0",
+    "cpu": "Apple M2",
+    "cpus": 8,
+    "totalmem": 17179869184,
+    "freemem": 445431808,
+    "loadavg": [
+      3.01953125,
+      4.30810546875,
+      3.65869140625
+    ]
+  },
+  "profiles": [
+    {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "settings": {
+        "seed": 48271,
+        "viewport": [
+          1280,
+          720
+        ],
+        "pixelRatio": 0.75,
+        "drawingBuffer": [
+          960,
+          540
+        ],
+        "fov": 68,
+        "time": 12,
+        "dawn": 0.85,
+        "flashlight": false,
+        "post": true,
+        "analog": "off",
+        "dynamicResolution": false
+      },
+      "inventory": {
+        "meshes": 2449,
+        "instances": 5225,
+        "materials": 203,
+        "geometries": 1930,
+        "lights": 2,
+        "shadowLights": 0,
+        "cityChunks": 200,
+        "groups": [
+          {
+            "name": "other-mesh",
+            "meshes": 1134,
+            "triangles": 469839,
+            "materials": 171
+          },
+          {
+            "name": "city-shell",
+            "meshes": 400,
+            "triangles": 196307,
+            "materials": 2
+          },
+          {
+            "name": "city-lit",
+            "meshes": 167,
+            "triangles": 33146,
+            "materials": 1
+          },
+          {
+            "name": "city-windows",
+            "meshes": 36,
+            "triangles": 54764,
+            "materials": 1
+          },
+          {
+            "name": "city-shutters",
+            "meshes": 30,
+            "triangles": 348,
+            "materials": 1
+          },
+          {
+            "name": "city-signs",
+            "meshes": 30,
+            "triangles": 416,
+            "materials": 1
+          },
+          {
+            "name": "city-metal",
+            "meshes": 35,
+            "triangles": 87704,
+            "materials": 1
+          },
+          {
+            "name": "city-awnings",
+            "meshes": 36,
+            "triangles": 182774,
+            "materials": 1
+          },
+          {
+            "name": "city-fineMetal",
+            "meshes": 36,
+            "triangles": 113374,
+            "materials": 1
+          },
+          {
+            "name": "other-instanced",
+            "meshes": 545,
+            "triangles": 516596,
+            "materials": 24
+          }
+        ],
+        "note": "Resident scene buffers including culled geometry; not submitted draw counts."
+      },
+      "quality": "low",
+      "stations": [
+        {
+          "id": "spawn",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 17.699999999999818
+          },
+          "submitMs": {
+            "p50": 2.199999988079071,
+            "p95": 2.9000000059604645
+          },
+          "calls": {
+            "p50": 431,
+            "p95": 517,
+            "max": 529
+          },
+          "triangles": {
+            "p50": 364638,
+            "p95": 422251,
+            "max": 433263
+          },
+          "screenshot": "low-spawn.png",
+          "raw": "low-spawn.json"
+        },
+        {
+          "id": "mission-street",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999891,
+            "p95": 16.80000000000109,
+            "max": 17.80000000000109
+          },
+          "submitMs": {
+            "p50": 1.899999976158142,
+            "p95": 2.5
+          },
+          "calls": {
+            "p50": 425,
+            "p95": 577,
+            "max": 586
+          },
+          "triangles": {
+            "p50": 304022,
+            "p95": 528610,
+            "max": 536844
+          },
+          "screenshot": "low-mission-street.png",
+          "raw": "low-mission-street.json"
+        },
+        {
+          "id": "west-bank",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.700000000000728,
+            "p95": 16.80000000000291,
+            "max": 17.700000000000728
+          },
+          "submitMs": {
+            "p50": 1.899999976158142,
+            "p95": 2.5
+          },
+          "calls": {
+            "p50": 422,
+            "p95": 524,
+            "max": 543
+          },
+          "triangles": {
+            "p50": 330849,
+            "p95": 446984,
+            "max": 464558
+          },
+          "screenshot": "low-west-bank.png",
+          "raw": "low-west-bank.json"
+        },
+        {
+          "id": "east-bank",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.700000000000728,
+            "p95": 16.900000000001455,
+            "max": 17.5
+          },
+          "submitMs": {
+            "p50": 2,
+            "p95": 2.5
+          },
+          "calls": {
+            "p50": 431,
+            "p95": 516,
+            "max": 524
+          },
+          "triangles": {
+            "p50": 342086,
+            "p95": 457343,
+            "max": 465830
+          },
+          "screenshot": "low-east-bank.png",
+          "raw": "low-east-bank.json"
+        },
+        {
+          "id": "bridge-west",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 17,
+            "max": 17.69999999999709
+          },
+          "submitMs": {
+            "p50": 1.9000000059604645,
+            "p95": 2.199999988079071
+          },
+          "calls": {
+            "p50": 429,
+            "p95": 506,
+            "max": 516
+          },
+          "triangles": {
+            "p50": 361540,
+            "p95": 409842,
+            "max": 418664
+          },
+          "screenshot": "low-bridge-west.png",
+          "raw": "low-bridge-west.json"
+        },
+        {
+          "id": "bridge-east",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.900000000001455,
+            "max": 17.69999999999709
+          },
+          "submitMs": {
+            "p50": 1.800000011920929,
+            "p95": 2.2999999821186066
+          },
+          "calls": {
+            "p50": 441,
+            "p95": 519,
+            "max": 534
+          },
+          "triangles": {
+            "p50": 319436,
+            "p95": 455124,
+            "max": 460791
+          },
+          "screenshot": "low-bridge-east.png",
+          "raw": "low-bridge-east.json"
+        },
+        {
+          "id": "kitchen-west",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.80000000000291,
+            "max": 17.60000000000582
+          },
+          "submitMs": {
+            "p50": 1.7000000178813934,
+            "p95": 2.199999988079071
+          },
+          "calls": {
+            "p50": 423,
+            "p95": 498,
+            "max": 523
+          },
+          "triangles": {
+            "p50": 355035,
+            "p95": 421973,
+            "max": 426276
+          },
+          "screenshot": "low-kitchen-west.png",
+          "raw": "low-kitchen-west.json"
+        },
+        {
+          "id": "kitchen-east",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.80000000000291,
+            "max": 17.69999999999709
+          },
+          "submitMs": {
+            "p50": 1.9000000059604645,
+            "p95": 2.4000000059604645
+          },
+          "calls": {
+            "p50": 435,
+            "p95": 515,
+            "max": 528
+          },
+          "triangles": {
+            "p50": 342332,
+            "p95": 459886,
+            "max": 468272
+          },
+          "screenshot": "low-kitchen-east.png",
+          "raw": "low-kitchen-east.json"
+        },
+        {
+          "id": "altar",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 17,
+            "max": 17.70000000001164
+          },
+          "submitMs": {
+            "p50": 1.7000000178813934,
+            "p95": 2.0999999940395355
+          },
+          "calls": {
+            "p50": 424,
+            "p95": 501,
+            "max": 517
+          },
+          "triangles": {
+            "p50": 362158,
+            "p95": 410027,
+            "max": 421260
+          },
+          "screenshot": "low-altar.png",
+          "raw": "low-altar.json"
+        }
+      ],
+      "video": "low-continuous.webm"
+    },
+    {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "settings": {
+        "seed": 48271,
+        "viewport": [
+          1280,
+          720
+        ],
+        "pixelRatio": 1,
+        "drawingBuffer": [
+          1280,
+          720
+        ],
+        "fov": 68,
+        "time": 12,
+        "dawn": 0.85,
+        "flashlight": false,
+        "post": true,
+        "analog": "off",
+        "dynamicResolution": false
+      },
+      "inventory": {
+        "meshes": 2449,
+        "instances": 5225,
+        "materials": 203,
+        "geometries": 1930,
+        "lights": 9,
+        "shadowLights": 0,
+        "cityChunks": 200,
+        "groups": [
+          {
+            "name": "other-mesh",
+            "meshes": 1134,
+            "triangles": 492855,
+            "materials": 171
+          },
+          {
+            "name": "city-shell",
+            "meshes": 400,
+            "triangles": 196307,
+            "materials": 2
+          },
+          {
+            "name": "city-lit",
+            "meshes": 167,
+            "triangles": 33146,
+            "materials": 1
+          },
+          {
+            "name": "city-windows",
+            "meshes": 36,
+            "triangles": 54764,
+            "materials": 1
+          },
+          {
+            "name": "city-shutters",
+            "meshes": 30,
+            "triangles": 348,
+            "materials": 1
+          },
+          {
+            "name": "city-signs",
+            "meshes": 30,
+            "triangles": 416,
+            "materials": 1
+          },
+          {
+            "name": "city-metal",
+            "meshes": 35,
+            "triangles": 87704,
+            "materials": 1
+          },
+          {
+            "name": "city-awnings",
+            "meshes": 36,
+            "triangles": 182774,
+            "materials": 1
+          },
+          {
+            "name": "city-fineMetal",
+            "meshes": 36,
+            "triangles": 113374,
+            "materials": 1
+          },
+          {
+            "name": "other-instanced",
+            "meshes": 545,
+            "triangles": 516596,
+            "materials": 24
+          }
+        ],
+        "note": "Resident scene buffers including culled geometry; not submitted draw counts."
+      },
+      "quality": "high",
+      "stations": [
+        {
+          "id": "spawn",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.699999999999818,
+            "p95": 16.800000000000182,
+            "max": 17.5
+          },
+          "submitMs": {
+            "p50": 2.7000000178813934,
+            "p95": 4
+          },
+          "calls": {
+            "p50": 566,
+            "p95": 663,
+            "max": 681
+          },
+          "triangles": {
+            "p50": 438809,
+            "p95": 485581,
+            "max": 495914
+          },
+          "screenshot": "high-spawn.png",
+          "raw": "high-spawn.json"
+        },
+        {
+          "id": "mission-street",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999891,
+            "p95": 16.80000000000109,
+            "max": 17.700000000000728
+          },
+          "submitMs": {
+            "p50": 2.5,
+            "p95": 3.600000023841858
+          },
+          "calls": {
+            "p50": 554,
+            "p95": 777,
+            "max": 785
+          },
+          "triangles": {
+            "p50": 390316,
+            "p95": 632179,
+            "max": 642073
+          },
+          "screenshot": "high-mission-street.png",
+          "raw": "high-mission-street.json"
+        },
+        {
+          "id": "west-bank",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.799999999999272,
+            "max": 17.700000000000728
+          },
+          "submitMs": {
+            "p50": 2.5,
+            "p95": 3
+          },
+          "calls": {
+            "p50": 563,
+            "p95": 703,
+            "max": 716
+          },
+          "triangles": {
+            "p50": 421732,
+            "p95": 544875,
+            "max": 557772
+          },
+          "screenshot": "high-west-bank.png",
+          "raw": "high-west-bank.json"
+        },
+        {
+          "id": "east-bank",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.799999999999272,
+            "max": 17.700000000000728
+          },
+          "submitMs": {
+            "p50": 2.5,
+            "p95": 3.2000000178813934
+          },
+          "calls": {
+            "p50": 546,
+            "p95": 672,
+            "max": 689
+          },
+          "triangles": {
+            "p50": 407805,
+            "p95": 548985,
+            "max": 564581
+          },
+          "screenshot": "high-east-bank.png",
+          "raw": "high-east-bank.json"
+        },
+        {
+          "id": "bridge-west",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.80000000000291,
+            "max": 17.5
+          },
+          "submitMs": {
+            "p50": 2.2999999821186066,
+            "p95": 2.9000000059604645
+          },
+          "calls": {
+            "p50": 563,
+            "p95": 660,
+            "max": 697
+          },
+          "triangles": {
+            "p50": 439377,
+            "p95": 469974,
+            "max": 480019
+          },
+          "screenshot": "high-bridge-west.png",
+          "raw": "high-bridge-west.json"
+        },
+        {
+          "id": "bridge-east",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 17.5,
+            "max": 17.700000000004366
+          },
+          "submitMs": {
+            "p50": 2.199999988079071,
+            "p95": 2.699999988079071
+          },
+          "calls": {
+            "p50": 543,
+            "p95": 649,
+            "max": 669
+          },
+          "triangles": {
+            "p50": 398215,
+            "p95": 551657,
+            "max": 569286
+          },
+          "screenshot": "high-bridge-east.png",
+          "raw": "high-bridge-east.json"
+        },
+        {
+          "id": "kitchen-west",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.80000000000291,
+            "max": 17.69999999999709
+          },
+          "submitMs": {
+            "p50": 2.4000000059604645,
+            "p95": 3
+          },
+          "calls": {
+            "p50": 553,
+            "p95": 682,
+            "max": 722
+          },
+          "triangles": {
+            "p50": 410384,
+            "p95": 484176,
+            "max": 502065
+          },
+          "screenshot": "high-kitchen-west.png",
+          "raw": "high-kitchen-west.json"
+        },
+        {
+          "id": "kitchen-east",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.80000000000291,
+            "max": 17.5
+          },
+          "submitMs": {
+            "p50": 2.4000000059604645,
+            "p95": 2.9000000059604645
+          },
+          "calls": {
+            "p50": 545,
+            "p95": 674,
+            "max": 697
+          },
+          "triangles": {
+            "p50": 408449,
+            "p95": 555460,
+            "max": 564940
+          },
+          "screenshot": "high-kitchen-east.png",
+          "raw": "high-kitchen-east.json"
+        },
+        {
+          "id": "altar",
+          "samples": 361,
+          "frameMs": {
+            "p50": 16.69999999999709,
+            "p95": 16.80000000000291,
+            "max": 17.69999999999709
+          },
+          "submitMs": {
+            "p50": 2.5,
+            "p95": 3.199999988079071
+          },
+          "calls": {
+            "p50": 554,
+            "p95": 662,
+            "max": 699
+          },
+          "triangles": {
+            "p50": 433983,
+            "p95": 465759,
+            "max": 477265
+          },
+          "screenshot": "high-altar.png",
+          "raw": "high-altar.json"
+        }
+      ],
+      "video": "high-continuous.webm"
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "browserClosed": true,
+    "httpClosed": true,
+    "lockReleased": true
+  },
+  "origin": "http://127.0.0.1:49584",
+  "browser": "151.0.7922.34",
+  "completed": true,
+  "runtimeUnchanged": true,
+  "endedAt": "2026-11-29T14:11:59.931Z"
+}

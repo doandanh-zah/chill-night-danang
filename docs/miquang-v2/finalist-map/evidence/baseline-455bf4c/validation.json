@@ -1,0 +1,203 @@
+{
+  "pass": true,
+  "verifiedAt": "2026-11-29T17:04:07.331Z",
+  "source": "455bf4cf8f4c324c535d787e370eaebe2ef42ef9",
+  "observations": 6498,
+  "shots": 18,
+  "videos": 2,
+  "files": {
+    "low-spawn.json": {
+      "bytes": 78100,
+      "sha256": "3c096344cec74bb2f438489c35a85ba770eef9e1095f2c8c6cbd5204ce9c7304"
+    },
+    "low-spawn.png": {
+      "bytes": 1105807,
+      "sha256": "b9f7b3ebbfe03aa2620a1ad340cea8ed853c0f3cef8f33736418f4b173608cc3"
+    },
+    "low-mission-street.json": {
+      "bytes": 80855,
+      "sha256": "25cc23f532d740727da7cdc1d35c9096a2d7be54fccd35544fccfed73254d290"
+    },
+    "low-mission-street.png": {
+      "bytes": 581403,
+      "sha256": "35dd0e5e587cdf8b80e88a0ac4cd20049fadef1982e3d5d66f440273db99db6a"
+    },
+    "low-west-bank.json": {
+      "bytes": 82255,
+      "sha256": "793f10b60f9f422bd934090ff11e654e1e3a3db92d4f23989c0b78468190fe15"
+    },
+    "low-west-bank.png": {
+      "bytes": 559771,
+      "sha256": "6aae14d01f22226c2b0bb39e3f07ce931c3191fc6f28ef0e2f4fdf3db82dbfbd"
+    },
+    "low-east-bank.json": {
+      "bytes": 75651,
+      "sha256": "88ef2cbd11ffd55bad5dbca79227d72081150d509efe46a2be031b4456ac59ee"
+    },
+    "low-east-bank.png": {
+      "bytes": 1046418,
+      "sha256": "41cd99f4ca045622442fa3485571671e625e710aaa8c08c3382a21acf44a3b15"
+    },
+    "low-bridge-west.json": {
+      "bytes": 75376,
+      "sha256": "75355400f5f94f21f2d8c0b5577d73cfa24c16d4543270c2c8cd33185b39ff05"
+    },
+    "low-bridge-west.png": {
+      "bytes": 231676,
+      "sha256": "ed72eb9bc62aa7137635ad33c0149cc0f091bc433eaeee0d6c94dc796f449dfa"
+    },
+    "low-bridge-east.json": {
+      "bytes": 81113,
+      "sha256": "0b75db927dc9b0032aa322487b485b17535518c55229ad63df27647b5e089e1d"
+    },
+    "low-bridge-east.png": {
+      "bytes": 212709,
+      "sha256": "d927d8707daff47612e1cbbd0f601407029a65642808f0ec2cdb545101f2c437"
+    },
+    "low-kitchen-west.json": {
+      "bytes": 81254,
+      "sha256": "af856f2faf7262c272bf0d089b6ae21d07d4dcb359eb8eadb1b389b7747c2587"
+    },
+    "low-kitchen-west.png": {
+      "bytes": 322722,
+      "sha256": "9b69e5abde86bf701d254fca8baea379e8730540532076d46bb1b110e46da589"
+    },
+    "low-kitchen-east.json": {
+      "bytes": 76309,
+      "sha256": "1a762be63fd800c4d23683bda325c4974aea77c89dca7ddd4555643c1795b1e7"
+    },
+    "low-kitchen-east.png": {
+      "bytes": 707424,
+      "sha256": "7dedd26d06e286669763909b079e0ffde56e97b9d9c8a04b95d71ced321cbb22"
+    },
+    "low-altar.json": {
+      "bytes": 81279,
+      "sha256": "23a53057465371b842f9574b9d3ba928e786d8d440e1e93b0f9f50defd1c4ddf"
+    },
+    "low-altar.png": {
+      "bytes": 381053,
+      "sha256": "5bbc666302c5cd8b7b9a770b6407caab41e96e6aaeca868d471f492fa06fd000"
+    },
+    "low-continuous.webm": {
+      "bytes": 8932718,
+      "sha256": "0ceb6ca3fcd2f87a5fc97184607c399c7822426e495fd8faebe6595b8c0b14d4"
+    },
+    "high-spawn.json": {
+      "bytes": 81047,
+      "sha256": "11a543e36493b99f78a324fbf0ddaa96218c1e34cab101724129fe06d9ee94f6"
+    },
+    "high-spawn.png": {
+      "bytes": 1391952,
+      "sha256": "06a4d75337569cea32401ecce3c2fcd0d0b460986974cd0fddc4e834c08aabf7"
+    },
+    "high-mission-street.json": {
+      "bytes": 79673,
+      "sha256": "d59fb23ca99028ea4ba48b98bc0cfeab3ef9a10013a2a5fd954454ec97991de1"
+    },
+    "high-mission-street.png": {
+      "bytes": 736624,
+      "sha256": "be705bbc9416876496dd82f99df3ee1ccb30743ce17e4d82e8a01e7eaf557f05"
+    },
+    "high-west-bank.json": {
+      "bytes": 82189,
+      "sha256": "152a4cd74b20abafc5290bc5cbf908574763c2a74cdef66cffee45eb68adbafa"
+    },
+    "high-west-bank.png": {
+      "bytes": 717686,
+      "sha256": "e6e9f25e13054212089110c49bc131e22261c2e84df79c2143dd066f3c2472a8"
+    },
+    "high-east-bank.json": {
+      "bytes": 76167,
+      "sha256": "dfbb8bc1cba2ccfe7da093de5b2be9facd0b8a7a421e22c72992387ac81a9698"
+    },
+    "high-east-bank.png": {
+      "bytes": 1243167,
+      "sha256": "a9b754e92426772c36f035dc5a4f71c8800592bb438b4f4246b69736b94df090"
+    },
+    "high-bridge-west.json": {
+      "bytes": 76786,
+      "sha256": "d64171e4a3ca882d11f342d1c0c7f475af954450b038b96bb353b76cb43405e5"
+    },
+    "high-bridge-west.png": {
+      "bytes": 206987,
+      "sha256": "6c501d9595666c4bb84a82e5f1237e5e066fb0b050c1db702c7bd08c365a2dbd"
+    },
+    "high-bridge-east.json": {
+      "bytes": 80039,
+      "sha256": "b3d6ed3c5b0a1c1885e3bf16c77aecd20839051f35c30a0022d83643497fa7f9"
+    },
+    "high-bridge-east.png": {
+      "bytes": 243438,
+      "sha256": "497c0d0784bfce2d8b01b33b068bbb96bca56fc3b87c95db637217b7e4fe2c72"
+    },
+    "high-kitchen-west.json": {
+      "bytes": 79773,
+      "sha256": "46da5390f6082a6b815703f229968364a7e7531a361fd55658a01cf057eb7c46"
+    },
+    "high-kitchen-west.png": {
+      "bytes": 336734,
+      "sha256": "93a6a42e3a3cb8bf067638528785947ec49c8cd35cd8c4596a6046cd4a7e4b43"
+    },
+    "high-kitchen-east.json": {
+      "bytes": 76556,
+      "sha256": "7019419d69edc4f2284d0a1640eb81f2d89c9ea11af97bc1d6a92c39d2e1c004"
+    },
+    "high-kitchen-east.png": {
+      "bytes": 866675,
+      "sha256": "1bf4721b8f97b93d9005312f57e97f2c9a80f75e03a3a835a26472a15806b833"
+    },
+    "high-altar.json": {
+      "bytes": 81346,
+      "sha256": "8e16a379634f48125d9294f464aa79c175557c666a16fbce1e45aca3d4f867fd"
+    },
+    "high-altar.png": {
+      "bytes": 367728,
+      "sha256": "abd863f433992fff99a0ae1e8bc89562fa995f147d1bf60b2c2c49f5ee63f9ac"
+    },
+    "high-continuous.webm": {
+      "bytes": 9087920,
+      "sha256": "f400b3ed3e6f14c69190a580b5af25a061d075d38598dbc7df2b174e21a3b783"
+    },
+    "report.json": {
+      "bytes": 18240,
+      "sha256": "972e81cde088e09e3fa32771de324491b515e8779ad74382b709bd5eae3e1c80"
+    }
+  },
+  "videoProbes": [
+    {
+      "quality": "low",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "72.360000",
+        "size": "8932718"
+      }
+    },
+    {
+      "quality": "high",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "71.560000",
+        "size": "9087920"
+      }
+    }
+  ],
+  "limits": "CPU raw-value/percentile/hash/image-decode/video-container/static-swept-collision checks. Video 25 fps cannot establish native display cadence or pop-in absence. Capture is World diagnostic, not actual Game traversal."
+}

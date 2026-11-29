@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "mapVersion": "danang-6-miquang-city-3362b5ec7800-f6ad839a3605",
+  "mapFileSha256": "18b66482b257d518675bd4ef42070bd4a82dc63e38e54ee955129e17bdd81838",
+  "streetsFileSha256": "250129a4ff15da434021d433e3fbc5e93f68dbf386aefdc66d8454543b8975b3",
+  "pairedSource": "3362b5ec78003eeb366a95bc476c6d8afba45ac3046464d072a3263729916944",
+  "layoutSha256": "f6ad839a3605a929528cbbe8f21d5224e9aad9517f94d2921838f7606360e813",
+  "buildings": 10786,
+  "removedVertices": 13510,
+  "maxAreaChange": 0.11999999999534339,
+  "partySamples": 40,
+  "setupSamples": 243,
+  "riderSamples": 11473,
+  "vendorMetres": 790.1557731726543,
+  "vendorBounds": {
+    "x0": 478,
+    "x1": 1250,
+    "z0": 574,
+    "z1": 610
+  },
+  "bridgeSamples": 2936,
+  "maxVendorGrade": 0.0442579857890113,
+  "verifiedSidewalkEscapes": 41,
+  "routePointCounts": [
+    21,
+    119,
+    371
+  ],
+  "limits": "CPU collider/rider envelope verification, no moving gameplay/AI or selected-asset/device proof. Routes are open polylines; reverse/brake at endpoints, never connect last to first through buildings."
+}
