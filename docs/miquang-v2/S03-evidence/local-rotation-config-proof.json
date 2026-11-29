@@ -1,0 +1,26 @@
+{
+  "cpuOnly": true,
+  "gpuLaunched": false,
+  "fixture": "actual createNetworkService/readConfig/HTTP room issuance on127.0.0.1; no Net/browser/Game/provider",
+  "ttl90Rejected": true,
+  "ttl120Accepted": true,
+  "issuedRemainingMs": 119875,
+  "relayReady": false,
+  "noTurnUrls": true,
+  "memberLeaseMs": 90000,
+  "normalHeartbeatMs": 15000,
+  "refreshLeadMs": 60000,
+  "expectedRotationAfterIssueMs": [
+    60000,
+    75000
+  ],
+  "roomDeleted204": true,
+  "oldHostIce401": true,
+  "counts": {
+    "rooms": 0,
+    "members": 0
+  },
+  "adapterPath": "tools/s03-local-rotation-fixture.mjs",
+  "adapterSha256": "aeb57b9ad8a9bff64700cfb2014fcef2c230f2b7ff56abc387dbbdd0e7e2cbfd",
+  "adapterTests": "Three additional CPU cases in server/s03-local-rotation.test.mjs;58/58 S03 suite pass on this isolated runtime branch. No automatic rotation/Game run."
+}

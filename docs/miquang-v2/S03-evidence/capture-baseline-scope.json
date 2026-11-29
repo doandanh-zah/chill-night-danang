@@ -1,0 +1,24 @@
+{
+  "base": "cb289439885da847bb4af64aa4d5908362536e0b",
+  "runningLauncherCommit": "ae71b89bdd69a5594b09dfb3435d247bb3e9ac09",
+  "runtimeFilesUnchangedFromBase": [
+    "server/network.mjs",
+    "server/network-config.mjs",
+    "server/turn-provider.mjs",
+    "src/web-demo/network/protocol.js",
+    "src/net.js",
+    "src/game.js",
+    "src/main.js"
+  ],
+  "fixtureSha256": "08487b54c21acf735aba752a452ab361b6b9d41bebd9b494c7576625cbae5555",
+  "s04ValidateFixturePlanAccepted": true,
+  "syntaxAndPreparePassed": true,
+  "oneRealRoomProbePassedAndRevoked": true,
+  "secretValuesPersisted": false,
+  "gpuOrBrowserLaunchedByS03": false,
+  "rotationRequested": false,
+  "publicProviderConfigurationChanged": false,
+  "serviceIntentionallyKeptRunningForS04": true,
+  "pid": 73161,
+  "session": 24726
+}
